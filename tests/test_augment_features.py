@@ -177,6 +177,13 @@ def test_item_grants_catch_named_and_generic_forms() -> None:
     assert "CompletedItem" in extract_item_grants("Gain 1 random completed item.", "X")
 
 
+def test_crafting_trigger_is_not_an_item_grant() -> None:
+    """Crafted Crafting: "craft a completed item" la dieu kien, khong tang do (duyet 2026-11-21)."""
+    desc = "Whenever you craft a completed item, gain @NumFreeRerolls@ rerolls."
+    assert extract_item_grants(desc, "Crafted Crafting") == []
+    assert extract_item_grants("Craft a completed item. Gain 1 completed item.", "X") == ["CompletedItem"]
+
+
 def test_confidence_reflects_signals_found_not_self_belief() -> None:
     """Confidence = bao nhieu tin hieu tim duoc, khong phai do tin cua ta."""
     rich = extract_deterministic(
@@ -326,9 +333,13 @@ def test_committed_table_is_reproducible(table) -> None:
             # offer_rounds la du lieu cua snapshot: LLM khong duoc cham (audit tay thi duoc).
             assert row["offer_rounds"] == generated[api]["offer_rounds"], api
         # Dong sua tay ("manual-audit:<truong> (from <nguon cu>)") chiu cung
-        # ranh gioi voi LLM: chi duoc sua truong phan doan.
+        # ranh gioi voi LLM: chi duoc sua truong phan doan - va `item_grants`
+        # khi label khai no (nguoi duyet thang regex, 2026-11-21).
+        audited = set((parse_manual_audit(method) or ((), ""))[0])
         if method.startswith(("llm:", "manual-audit:")):
             for f in immutable:
+                if f == "item_grants" and f in audited:
+                    continue
                 assert row[f] == generated[api][f], f"{api}.{f} bi tang 2 sua"
         # Dong audit goc tang 1: moi truong KHONG ghi trong label phai sinh
         # lai giong het - sua truong nao thi phai khai truong do.
@@ -699,7 +710,11 @@ def test_unknown_keys_from_the_model_are_ignored() -> None:
 
 
 def test_apply_manual_review_writes_only_auditable_fields() -> None:
-    """Nhan tay vao bang: khai truong doi trong label, bo qua unsure va truong dinh danh."""
+    """Nhan tay vao bang: khai truong doi trong label, bo qua unsure va truong dinh danh.
+
+    `item_grants` ap duoc tu 2026-11-21 (truoc do 44 sua cua nguoi duyet bi bo qua am
+    tham); `trait_affinity` van khong ap va phai hien o bao cao.
+    """
     from scripts.apply_manual_review import apply_review
 
     def row(api: str, **kw: object) -> dict:
@@ -710,20 +725,28 @@ def test_apply_manual_review_writes_only_auditable_fields() -> None:
                     extraction_method="manual-audit:tempo (from llm:m)"),
         "DA_B": row("DA_B", category="combat"),
         "DA_C": row("DA_C", category="combat"),
+        "DA_D": row("DA_D", category="combat"),
     }}
     reviews = {
-        # Bo `item` va xoa item_grants: bang van con item_grants nen `item` phai o lai.
+        # Bo `item` va xoa item_grants: ca hai cung ap, khong con ep `item`.
         "DA_A": {"verdict": "wrong", "original": {},
                  "fix": {"categories": ["econ"], "econ_value": 2, "item_grants": []}},
         "DA_B": {"verdict": "unsure", "original": {}, "fix": {"tempo": "scaling"}},
         "DA_C": {"verdict": "ok", "original": {"tempo": "immediate"}, "fix": None},
+        # Them de do le (key chi nguoi duyet gan): ap, va ep nhan `item`.
+        "DA_D": {"verdict": "wrong", "original": {},
+                 "fix": {"item_grants": ["ComponentAnvil"], "trait_affinity": ["T"]}},
     }
     out, report = apply_review(payload, reviews)
     a = out["augments"]["DA_A"]
-    assert a["categories"] == ["econ", "item"] and a["category"] == "econ"
-    assert a["econ_value"] == 2 and a["item_grants"] == ["CompletedItem"]
-    assert a["extraction_method"] == "manual-audit:categories,category,econ_value,tempo (from llm:m)"
-    assert report["forced"] == {"DA_A": ["item"]} and report["identity"] == {"DA_A": {"item_grants": []}}
+    assert a["categories"] == ["econ"] and a["category"] == "econ"
+    assert a["econ_value"] == 2 and a["item_grants"] == []
+    assert a["extraction_method"] == ("manual-audit:categories,category,econ_value,item_grants,tempo"
+                                      " (from llm:m)")
+    d = out["augments"]["DA_D"]
+    assert d["item_grants"] == ["ComponentAnvil"] and d["categories"] == ["combat", "item"]
+    assert report["forced"] == {"DA_D": ["item"]}
+    assert report["identity"] == {"DA_D": {"trait_affinity": ["T"]}}
     assert out["augments"]["DA_B"] == payload["augments"]["DA_B"]
     assert out["augments"]["DA_C"] == payload["augments"]["DA_C"]
     assert report["skipped_unsure"] == ["DA_B"] and not report["invalid"]

@@ -512,3 +512,24 @@ def test_hiding_the_screen_for_long_does_not_end_it_while_no_pick_is_seen():
     assert not any(isinstance(e, Cleared) for e in events)
     held.closed = True                                 # dai 10 gio co icon moi -> da chon
     assert isinstance(s.step(frame(121.0)), Cleared)
+
+
+def test_idle_outside_screen_carries_hud_state_for_the_status_bar():
+    """Thanh trạng thái phải chạy liên tục ngoài màn chọn lõi (diễn tập 2026-11-21)."""
+    held = FakeHeldTracker()
+    s, reroll, _, _ = session(held_tracker=held, hud_every_s=3.0)
+    reroll.present = False
+    first = s.step(frame(0.0))                         # vừa đọc HUD
+    assert isinstance(first, Idle) and first.state is not None
+    assert (first.state.gold, first.state.level, first.state.stage) == (32, 6, "3-2")
+    assert first.state.augments == ["DA_Held"]
+    assert first.never_seen == ("streak",) and first.stale_fields == ()   # fake HUD khong co streak
+    between = s.step(frame(1.0))                       # chưa tới lượt đọc HUD
+    assert isinstance(between, Idle) and between.state is None
+
+
+def test_idle_inside_screen_never_carries_state():
+    s, _, _, _ = session()
+    feed(s, 0.0, 5)
+    idle = s.step(frame(1.2))
+    assert isinstance(idle, Idle) and idle.state is None

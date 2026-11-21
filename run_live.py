@@ -127,7 +127,8 @@ def main(argv: list[str] | None = None) -> int:
                 record["reroll"] = {"action": bundle.reroll.action,
                                     "slot": bundle.reroll.target_slot}
             if bundle.plans:
-                record["plans"] = {line.label: line.entry.api_name for line in bundle.plans.lines}
+                record["plans"] = {line.label + (" (dự phòng)" if line.secondary else ""):
+                                   line.entry.api_name for line in bundle.plans.lines}
             # Do doc duoc luc khuyen (CoreFit): de cham sau tran doc dung chua.
             record["items"] = {"completed": list(event.state.completed_items),
                                "components": list(event.state.item_components)}

@@ -164,3 +164,40 @@ def test_a_near_free_reroll_says_so_instead_of_plus_zero():
     )
     _, verdict, _ = build_view(event)
     assert verdict.delta_text == "không mất gì · lợi kỳ vọng +0.004"
+
+
+def _hud_state(**kw):
+    from types import SimpleNamespace as NS
+
+    base = dict(stage="4-2", level=7, xp=6, xp_needed=56, gold=53, hp=72, streak=2, augments=["A1"])
+    return NS(**{**base, **kw})
+
+
+def test_stale_hud_fields_show_the_number_the_engine_uses():
+    """Màn chọn lõi che HUD: vàng/cấp vẫn hiện số trước màn, chỉ chưa-từng-đọc mới là '?'."""
+    from src.replay.viewmodel import build_view
+
+    event = _advice_event([("X", ["A"], 1.0)], [("A", "A", 0.5)])
+    event.state = _hud_state()
+    event.stale_fields = ("gold", "level", "xp", "hp")
+    event.never_seen = ("streak",)
+    strip, _, _ = build_view(event)
+    assert (strip.gold, strip.level, strip.xp, strip.hp) == ("53", "7", "6/56", "72")
+    assert strip.streak == "?"
+    assert strip.unknown == ["streak"]
+    assert strip.stale == ["gold", "hp", "level", "xp"]
+    assert strip.hud_warnings == ["số chưa đọc được: streak", "số trước màn chọn lõi: gold, hp, level, xp"]
+
+
+def test_idle_hud_updates_numbers_but_keeps_the_advice_text():
+    from types import SimpleNamespace as NS
+
+    from src.replay.viewmodel import StripVM, hud_only, with_hud
+
+    advice = StripVM(stage="3-2", gold="40", econ="giữ lãi", warnings=["chưa đọc được ô 2"])
+    idle = NS(state=_hud_state(gold=61, stage="3-5"), stale_fields=(), never_seen=())
+    strip = with_hud(advice, idle)
+    assert (strip.stage, strip.gold, strip.held) == ("3-5", "61", ["A1"])
+    assert strip.econ == "giữ lãi" and strip.warnings == ["chưa đọc được ô 2"]
+    left = hud_only(strip)
+    assert (left.stage, left.gold, left.econ, left.warnings) == ("3-5", "61", "", [])

@@ -57,7 +57,7 @@ def test_video_pills_split_merged_lines_per_plan():
     pills = plan_pills(lines)
     assert sum(len(v) for v in pills.values()) == sum(len(line.plans) for line in lines)
     for slot, items in pills.items():
-        assert all(isinstance(label, str) and key for label, key in items)
+        assert all(isinstance(label, str) and key for label, key, _ in items)
 
 
 def test_low_hp_warning_reaches_every_surface():
@@ -72,3 +72,21 @@ def test_panel_without_plans_renders_as_before():
     bundle = advise()
     rows = build_rows(bundle.ranking)
     assert render_text(rows, bundle.reroll) == render_text(rows, bundle.reroll, [])
+
+
+def test_secondary_line_is_marked_on_every_surface():
+    from src.decision.augment_advisor import PlanLine
+    from src.decision.scoring import PlanProfile
+
+    bundle = advise()
+    first = bundle.plans.lines[0]
+    other = next(a for a in OFFER if a not in {line.entry.api_name for line in bundle.plans.lines})
+    entry = next(e for e in bundle.plans.rankings[first.plans[0].key].entries if e.api_name == other)
+    bundle.plans.lines.append(PlanLine([PlanProfile("fast8", "Mạnh ngay")], entry, first.plan_fit,
+                                       secondary=True))
+    vms = build_plans(event_for(bundle))
+    assert [vm.secondary for vm in vms][-1] is True
+    slot = vms[-1].slot
+    assert plan_pills(vms)[slot][-1] == ("Mạnh ngay", "fast8", True)
+    text = render_text(build_rows(bundle.ranking), bundle.reroll, build_plan_rows(bundle.plans))
+    assert "[Mạnh ngay] (dự phòng) →" in text

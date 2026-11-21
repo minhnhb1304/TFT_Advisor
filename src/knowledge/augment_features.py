@@ -36,12 +36,15 @@ from typing import Any, Iterable
 EXTRACTOR_VERSION = "deterministic-v2"
 
 # --- Dong audit tay ----------------------------------------------------------
-# extraction_method = "manual-audit:<truong,...> (from <method goc>)". Chi cac
-# truong PHAN DOAN duoc sua tay; truong dinh danh (trait_affinity, item_grants,
-# trait_count_reward) luon sinh lai tu tang 1. Script build ap lai cac dong nay
-# khi sinh lai bang, nen quyet dinh audit khong bi xoa am tham.
+# extraction_method = "manual-audit:<truong,...> (from <method goc>)". Truong PHAN
+# DOAN va `item_grants` duoc sua tay; trait_affinity, trait_count_reward luon sinh
+# lai tu tang 1 (lay tu du lieu co cau truc). `item_grants` thi tang 1 doc bang regex
+# tren van ban va sai that (Crafted Crafting; de do le ra AnyComponent+Anvil), nen
+# nhan nguoi duyet thang (2026-11-21). Script build ap lai cac dong nay khi sinh lai
+# bang, nen quyet dinh audit khong bi xoa am tham.
 MANUAL_AUDIT_PREFIX = "manual-audit:"
 MANUAL_AUDITABLE = ("category", "categories", "carry_type", "frontline", "tempo", "econ_value",
+                    "item_grants",
                     "board_condition", "offer_rounds")
 RE_MANUAL_AUDIT = re.compile(r"^manual-audit:([a-z_,]+) \(from ([^()]+)\)$")
 
@@ -109,6 +112,23 @@ GENERIC_ITEM_PATTERNS: dict[str, str] = {
     "Emblem": r"\bemblem\b",
     "CompletedItem": r"\bcompleted item|\bfull item\b",
 }
+# "Whenever you craft a completed item" la DIEU KIEN kich hoat, khong phai mon duoc
+# tang (Crafted Crafting, nguoi choi duyet 2026-11-21). Bo cum nay truoc khi khop.
+RE_CRAFT_TRIGGER = re.compile(r"\bcraft(?:s|ed)?\s+(?:a|an)\s+(?:completed|full)\s+items?\b", re.I)
+# Key chi nguoi duyet gan (tang 1 chua sinh): tach `Anvil` theo loai de, them qua
+# tang thang Artifact/Radiant. Engine doc moi key chung qua GRANT_KIND.
+AUDIT_ONLY_GRANTS = ("ComponentAnvil", "CompletedAnvil", "ArtifactAnvil", "Artifact", "RadiantItem")
+# Loai mon cua moi key chung: "component" (mot manh, tu chon hoac ngau nhien),
+# "completed" (mot mon da ghep, gom ca Artifact/Radiant), "emblem". Key manh cu the
+# (COMPONENT_PATTERNS) khong nam o day: chung chinh la manh do.
+GRANT_KIND: dict[str, str] = {
+    "AnyComponent": "component", "Anvil": "component", "ComponentAnvil": "component",
+    "CompletedItem": "completed", "CompletedAnvil": "completed", "ArtifactAnvil": "completed",
+    "Artifact": "completed", "RadiantItem": "completed",
+    "Emblem": "emblem",
+}
+# De manh: nguoi choi TU CHON manh (khac AnyComponent ngau nhien) - CoreFit cong them.
+CHOSEN_COMPONENT_GRANTS = ("Anvil", "ComponentAnvil")
 
 # --- Tu vung econ ----------------------------------------------------------
 RE_GOLD_AMOUNT = re.compile(r"(\d+)\s*(?:@\w+@\s*)?gold", re.I)
@@ -268,6 +288,9 @@ def check_feature(f: AugmentFeature) -> list[str]:
         errs.append("item_grants khac rong nhung thieu nhan item")
     if (f.trait_affinity or f.trait_count_reward) and "trait" not in cats:
         errs.append("co trait_affinity/trait_count_reward nhung thieu nhan trait")
+    unknown = [g for g in f.item_grants if g not in COMPONENT_PATTERNS and g not in GRANT_KIND]
+    if unknown:
+        errs.append(f"item_grants la: {unknown}")
     if "Emblem" in f.item_grants and "trait" not in cats:
         errs.append("lose cho Emblem nhung thieu nhan trait")
     if [t for t in ECON_TYPES if t in f.econ_type] != f.econ_type:
@@ -311,8 +334,9 @@ def extract_item_grants(desc: str, name: str) -> list[str]:
     """Component/item ma augment tang. Ten cu the truoc, chung chung sau."""
     text = f"{name} {desc}"
     grants = [k for k, p in COMPONENT_PATTERNS.items() if re.search(p, text, re.I)]
+    generic = RE_CRAFT_TRIGGER.sub(" ", text)
     for key, pat in GENERIC_ITEM_PATTERNS.items():
-        if re.search(pat, text, re.I):
+        if re.search(pat, generic, re.I):
             grants.append(key)
     return grants
 

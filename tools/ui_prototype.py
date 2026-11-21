@@ -83,8 +83,7 @@ def scenarios() -> list[tuple[str, StripVM, VerdictVM, list[SlotVM]]]:
         "4-2 · HUD bị che (Team Planner)",
         StripVM(stage="4-2", level="?", xp="?/?", gold="?", hp="73", streak="?",
                 rerolls_left=None, unknown=["gold", "level", "xp", "streak"],
-                warnings=["số chưa đọc được: gold, level, xp, streak",
-                          "dữ liệu cũ hơn patch hiện tại (2 bảng)"]),
+                warnings=["dữ liệu cũ hơn patch hiện tại (2 bảng)"]),
         VerdictVM("CHỌN", 0, "Tiếp Tế Trang Bị I", 0.02),
         [
             SlotVM(0, "Tiếp Tế Trang Bị I", tier="B", rarity=1, score=0.47, rank=1,

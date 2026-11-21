@@ -15,14 +15,14 @@ from __future__ import annotations
 from collections import Counter
 
 from ...game_state.models import GameState
-from ...knowledge.augment_features import AugmentFeature
+from ...knowledge.augment_features import GRANT_KIND, AugmentFeature
 from .board_fit import component_key
 from .types import ComponentScore, ScoringConfig, clamp01, neutral
 
 NAME = "item_fit"
 
-GENERIC_GRANTS = {"AnyComponent", "Anvil", "Emblem"}
-COMPLETED_GRANTS = {"CompletedItem"}
+GENERIC_GRANTS = {k for k, kind in GRANT_KIND.items() if kind in ("component", "emblem")}
+COMPLETED_GRANTS = {k for k, kind in GRANT_KIND.items() if kind == "completed"}
 
 # Bao nhieu component roi thi coi la "du do" - dung de chuan hoa muc doi kem.
 RICH_THRESHOLD = 6.0

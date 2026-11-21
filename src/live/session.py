@@ -265,8 +265,18 @@ class LiveSession:
                 return Status(t, f"không đọc được HUD: {exc}")
             latency["hud"] = (time.perf_counter() - t0) * 1000.0
             self.last_hud_ms = latency["hud"]
+            if not left_screen:
+                return Idle(t, state=self._hud_state(), stale_fields=self.game_tracker.stale,
+                            never_seen=self.game_tracker.never_seen)
 
         return Cleared(t) if left_screen else Idle(t)
+
+    def _hud_state(self) -> Any:
+        """GameState cho thanh trang thai ngoai man: HUD vua doc + loi da cam."""
+        state = self.game_tracker.state()
+        if self.held_tracker is not None:
+            state.augments = self.held_tracker.known
+        return state
 
     def _screen_done(self, frame: Frame, stage: str) -> bool:
         """Man chon loi nay DA XONG chua - theo dau hieu, khong theo thoi gian an man.

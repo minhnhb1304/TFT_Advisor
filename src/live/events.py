@@ -29,6 +29,12 @@ class Idle:
     # vo phai thoi ve loi khuyen len ban co, du `LiveSession` con giu man them
     # `grace_s` giay de khong mat luot doi khi nguoi choi chi an man.
     screen_visible: bool = False
+    # Ngoai man chon loi, khung nao vua doc HUD thi mang kem state da phan giai
+    # de vo cap nhat thanh trang thai lien tuc. None = khung nay khong doc HUD
+    # moi: vo giu so cu.
+    state: GameState | None = None
+    stale_fields: tuple[str, ...] = ()
+    never_seen: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

@@ -80,14 +80,15 @@ def badge_text(slot: SlotVM) -> str:
     return f"{rank}{slot.score_text}{mark}"
 
 
-def plan_pills(plans: Sequence[PlanLineVM]) -> dict[int, list[tuple[str, str]]]:
-    """O -> [(ten huong, khoa huong)] cua cac huong chon o do. Thuan, test duoc."""
-    out: dict[int, list[tuple[str, str]]] = {}
+def plan_pills(plans: Sequence[PlanLineVM]) -> dict[int, list[tuple[str, str, bool]]]:
+    """O -> [(ten huong, khoa huong, dong phu?)] cua cac huong chon o do. Thuan, test duoc."""
+    out: dict[int, list[tuple[str, str, bool]]] = {}
     for line in plans:
         if line.slot is None:
             continue
         labels = [part.strip() for part in line.label.split("/")]
-        out.setdefault(line.slot, []).extend(zip(labels, line.plans))
+        out.setdefault(line.slot, []).extend((label, key, line.secondary)
+                                             for label, key in zip(labels, line.plans))
     return out
 
 
@@ -162,15 +163,15 @@ def paint(painter, lay: Layout, slots: Sequence[SlotVM], verdict: VerdictVM,
         ph = max(10, int(bh * 0.8))
         painter.setFont(font(int(ph * 0.58), QtGui.QFont.Weight.Bold))
         metrics = painter.fontMetrics()
-        widths = [metrics.horizontalAdvance(label) + ph for label, _ in pills]
+        widths = [metrics.horizontalAdvance(label) + ph for label, _, _ in pills]
         gap = 4
         total = sum(widths) + gap * (len(widths) - 1)
         x = (left + right) / 2 - total / 2
         y = bottom + 3                               # ngay duoi o chu, khong de len mo ta
-        for (label, key), w in zip(pills, widths):
+        for (label, key, secondary), w in zip(pills, widths):
             color = QtGui.QColor(theme.plan_color(key))
             fill = QtGui.QColor(color)
-            fill.setAlpha(235)
+            fill.setAlpha(110 if secondary else 235)     # dong phu: vien mo hon
             painter.setPen(QtCore.Qt.PenStyle.NoPen)
             painter.setBrush(fill)
             rect = QtCore.QRectF(x, y, w, ph)

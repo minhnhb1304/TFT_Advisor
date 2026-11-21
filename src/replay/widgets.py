@@ -115,7 +115,7 @@ class StateStrip(QtWidgets.QFrame):
         layout.addWidget(self.warn)
 
     def set_data(self, strip: StripVM, status: str = "") -> None:
-        unknown = set(strip.unknown)
+        unknown = set(strip.unknown) | set(strip.stale)   # ca hai to mau canh bao
         self.chips["stage"].set_data("vòng", strip.stage, theme.ACCENT, "stage" in unknown)
         self.chips["level"].set_data("cấp", f"{strip.level} · {strip.xp}", "",
                                      bool({"level", "xp"} & unknown))
@@ -137,7 +137,7 @@ class StateStrip(QtWidgets.QFrame):
         self.econ.setText(" · ".join(x for x in lines if x))
         self.econ.setVisible(bool(self.econ.text()))
         # Canh bao gon MOT dong: cai dau tien + so con lai; du ca o tooltip.
-        warnings = list(strip.warnings) + list(strip.sources) + ([status] if status else [])
+        warnings = strip.hud_warnings + list(strip.warnings) + list(strip.sources) + ([status] if status else [])
         if warnings:
             more = f"  (+{len(warnings) - 1})" if len(warnings) > 1 else ""
             self.warn.setText(f"▲ {warnings[0]}{more}")
@@ -559,9 +559,10 @@ class PlanRow(QtWidgets.QFrame):
         self.name.setText(f"{where}{vm.name}")
         pill = {"eco": ("KINH TẾ", theme.PLAN_COLORS["fast9"]),
                 "combat": ("COMBAT", theme.PLAN_COLORS["fast8"])}.get(vm.kind)
+        backup = "dự phòng · " if vm.secondary else ""
         self.cost.setText(
-            f"<span style='color:{pill[1]}; font-weight:600; letter-spacing:0.6px'>{pill[0]}</span>"
-            f"&nbsp; {vm.cost}" if pill else ""
+            f"{backup}<span style='color:{pill[1]}; font-weight:600; letter-spacing:0.6px'>{pill[0]}</span>"
+            f"&nbsp; {vm.cost}" if pill else backup.rstrip(" ·")
         )
         self.warn.setText("▲ " + "; ".join(vm.warnings) if vm.warnings else "")
         self.warn.setVisible(bool(vm.warnings))
@@ -571,6 +572,13 @@ class PlanRow(QtWidgets.QFrame):
             f" stop:0 {theme._alpha(lead, 0.10)}, stop:0.5 {theme.SURFACE_2}, stop:1 {theme.SURFACE_2});"
             f" border: 1px solid {theme.BORDER}; border-radius: 8px; }}"
         )
+        # Dong phu mo hon dong chinh: van doc duoc nhung khong tranh voi hang 1.
+        if vm.secondary:
+            effect = QtWidgets.QGraphicsOpacityEffect(self)
+            effect.setOpacity(0.55)
+            self.setGraphicsEffect(effect)
+        else:
+            self.setGraphicsEffect(None)
 
 
 class PlanPanel(QtWidgets.QFrame):

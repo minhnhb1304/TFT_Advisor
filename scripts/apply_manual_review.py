@@ -7,10 +7,10 @@ MANUAL_AUDITABLE duoc ghi, va truong nao doi thi khai trong label
 "manual-audit:<truong,...> (from <method goc>)" de build_augment_features.py
 --write giu lai (keep_manual_audits).
 
-KHONG ap `item_grants` / `trait_affinity`: day la truong dinh danh, luon sinh lai
-tu tang 1 (test_committed_table_is_reproducible), va nhan tay dung ca key chi co
-o trang duyet (ComponentAnvil, Artifact, RadiantItem...). Script chi dem va in
-cac loi nay. Tach `Anvil` + them key moi la viec rieng, xem docs/next-steps.md.
+`item_grants` duoc ap tu 2026-11-21 (truoc do bi bo qua am tham: 44 loi nguoi
+duyet sua ma bang khong doi). `trait_affinity` van KHONG ap: no sinh lai tu du
+lieu co cau truc. Con sua nao chua ap duoc thi script BAO LOI va khong ghi -
+nhan tay khong bao gio duoc mat ma khong ai biet.
 
     python scripts/apply_manual_review.py            # chi in bao cao
     python scripts/apply_manual_review.py --write    # ghi de bang feature
@@ -42,7 +42,7 @@ DEFAULT_FEATURES = ROOT / "data" / "augment_features.json"
 DEFAULT_REVIEW = ROOT / "data" / "eval" / "augment_feature_review.json"
 APPLIED_VERDICTS = ("ok", "wrong")
 # Truong nguoi duyet sua duoc tren trang nhung bang khong nhan sua tay.
-IDENTITY_FIELDS = ("item_grants", "trait_affinity")
+IDENTITY_FIELDS = ("trait_affinity",)
 
 
 def manual_labels(entry: dict[str, Any], row: dict[str, Any]) -> dict[str, Any]:
@@ -94,10 +94,9 @@ def apply_review(
         ident = {f: labels[f] for f in IDENTITY_FIELDS if f in labels and labels[f] != row[f]}
         if ident:
             report["identity"][api] = ident
-        # Truong dinh danh khong ap, nen nhan bat buoc cua no phai o lai: nguoi duyet
-        # bo `item` cung luc xoa item_grants thi bang van con item_grants.
+        # Nhan bat buoc theo gia tri SAU khi ap (item_grants nay ap duoc).
         missing = [c for c in mandatory_categories(
-            labels.get("econ_value", row["econ_value"]), row["item_grants"],
+            labels.get("econ_value", row["econ_value"]), labels.get("item_grants", row["item_grants"]),
             row["trait_affinity"], row["trait_count_reward"],
         ) if c not in labels.get("categories", row["categories"])]
         if missing:
@@ -105,6 +104,8 @@ def apply_review(
             report["forced"][api] = missing
             if labels["categories"] == row["categories"] and "categories" in changed:
                 changed.remove("categories")
+            elif labels["categories"] != row["categories"] and "categories" not in changed:
+                changed.append("categories")
         if not changed:
             continue
         audit = parse_manual_audit(method)
@@ -175,6 +176,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if report["invalid"]:
         print("\ncon vi pham bat bien: khong ghi", file=sys.stderr)
+        return 1
+    if report["identity"]:
+        print(f"\ncon {len(report['identity'])} loi sua {', '.join(IDENTITY_FIELDS)} chua ap duoc:"
+              " khong ghi (sua bang hoac file duyet truoc)", file=sys.stderr)
         return 1
     if not args.write:
         print("\nchua ghi file. Them --write de ghi de.")

@@ -33,7 +33,7 @@ from ..vision.hud_reader import HudReader
 from ..vision.reroll_buttons import RerollButtonReader
 from . import icons, overlay, theme, widgets
 from .scan import ScreenMarker
-from .viewmodel import build_plans, build_view
+from .viewmodel import build_plans, build_view, hud_only, with_hud
 from .worker import AnalysisWorker, ScanWorker
 
 def build_session(
@@ -414,6 +414,10 @@ class ReplayWindow(QtWidgets.QMainWindow):
 
     def _on_event(self, event: Any) -> None:
         if isinstance(event, Idle):
+            if event.state is not None:
+                # HUD vua doc ngoai man: cap nhat thanh trang thai, panel loi khuyen giu nguyen.
+                self._last_strip = with_hud(self._last_strip, event)
+                self.strip.set_data(self._last_strip)
             # Man dong / an: thoi ve len video ngay, giu panel ben phai de doc lai.
             if event.screen_visible != self._screen_visible:
                 self._screen_visible = event.screen_visible
@@ -421,7 +425,7 @@ class ReplayWindow(QtWidgets.QMainWindow):
                     self._paint(self._frame, self.frame_index / self.fps)
             return
         if isinstance(event, Cleared):
-            self._clear_panel("Đã rời màn chọn lõi.")
+            self._clear_panel("Đã rời màn chọn lõi.", keep_hud=True)
             return
         if isinstance(event, Status):
             self.strip.set_data(self._last_strip, " · ".join([event.message, *event.degraded]))
@@ -429,10 +433,11 @@ class ReplayWindow(QtWidgets.QMainWindow):
         if isinstance(event, AdviceReady):
             self._show_advice(event)
 
-    def _clear_panel(self, status: str) -> None:
+    def _clear_panel(self, status: str, keep_hud: bool = False) -> None:
+        """Xoa loi khuyen. `keep_hud`: roi man chon loi thi so HUD tren thanh van con."""
         from .viewmodel import SlotVM, StripVM, VerdictVM
 
-        self._last_strip = StripVM()
+        self._last_strip = hud_only(self._last_strip) if keep_hud else StripVM()
         self._set_overlay(None)
         self.strip.set_data(self._last_strip, status)
         self.verdict.set_data(VerdictVM())

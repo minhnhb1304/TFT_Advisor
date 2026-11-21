@@ -6275,7 +6275,7 @@
     },
     "DA_Warpath": {
       "verdict": "wrong",
-      "note": "- khi gây 80 sát thương lên linh thú, nhận 1 phần thưởng lớn => không nên chọn trong phần lớn trường hợp vì điều kiện nhận thưởng rất khó\n- khi gây 80 sát thương lên linh thú, nhận 1 phần thưởng lớn => chỉ chọn nếu bài đấu vượt trội cả lobby xuyên suốt giai đoạn 2, 3 đến đầu giai đoạn 4",
+      "note": "- khi gây 80 sát thương lên linh thú, nhận 1 phần thưởng lớn => không nên chọn trong phần lớn trường hợp vì điều kiện nhận thưởng rất khó\n- khi gây 80 sát thương lên linh thú, nhận 1 phần thưởng lớn => chỉ chọn nếu bài đấu vượt trội cả lobby xuyên suốt giai đoạn 2, 3 đến đầu giai đoạn 4\n- 2026-11-18: item + tiền chỉ trả khi gây 80 sát thương lên người chơi (~10-11 trận thắng) => econ_value 3 -> 1 (đồng bộ vào file duyệt 2026-11-21)",
       "original": {
         "category": "econ",
         "categories": [
@@ -6300,7 +6300,9 @@
           "econ",
           "item"
         ],
-        "category": "utility"
+        "category": "utility",
+        "econ_value": 1,
+        "board_condition": "phải thắng: gây 80 sát thương lên người chơi khác (~10-11 trận thắng) mới nhận item + tiền"
       }
     },
     "DA_WeStickTogether": {

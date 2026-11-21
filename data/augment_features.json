@@ -3,7 +3,7 @@
     "set": "TFTSet18",
     "source_locale": "en_us",
     "source_file": "cdragon:en_us",
-    "generated_at": "2026-11-13T07:30:10+00:00",
+    "generated_at": "2026-11-21T12:01:11+00:00",
     "extractor_version": "deterministic-v2",
     "llm_refined": true,
     "n": 258,
@@ -503,14 +503,16 @@
       "econ_value": 0,
       "econ_type": [],
       "tempo": "immediate",
-      "item_grants": [],
+      "item_grants": [
+        "CompletedAnvil"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
         "4-2"
       ],
       "live": true,
-      "extraction_method": "manual-audit:board_condition,categories,category (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:board_condition,categories,category,item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.4
     },
     "DA_18_OneTwoFive": {
@@ -1131,7 +1133,9 @@
       "econ_value": 0,
       "econ_type": [],
       "tempo": "immediate",
-      "item_grants": [],
+      "item_grants": [
+        "CompletedItem"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
@@ -1140,7 +1144,7 @@
         "4-2"
       ],
       "live": true,
-      "extraction_method": "llm:gemini-3.5-flash-lite",
+      "extraction_method": "manual-audit:item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.2
     },
     "DA_BandOfThievesII": {
@@ -1157,14 +1161,16 @@
       "econ_value": 0,
       "econ_type": [],
       "tempo": "immediate",
-      "item_grants": [],
+      "item_grants": [
+        "CompletedItem"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
         "2-1"
       ],
       "live": true,
-      "extraction_method": "manual-audit:category,econ_value,tempo (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:categories,category,econ_value,item_grants,tempo (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.2
     },
     "DA_BandOfThievesIIPlus": {
@@ -1181,14 +1187,16 @@
       "econ_value": 0,
       "econ_type": [],
       "tempo": "immediate",
-      "item_grants": [],
+      "item_grants": [
+        "CompletedItem"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
         "3-2"
       ],
       "live": true,
-      "extraction_method": "manual-audit:category,econ_value,tempo (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:categories,category,econ_value,item_grants,tempo (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.2
     },
     "DA_BandOfThievesIIPlusPlus": {
@@ -1205,14 +1213,16 @@
       "econ_value": 0,
       "econ_type": [],
       "tempo": "immediate",
-      "item_grants": [],
+      "item_grants": [
+        "CompletedItem"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
         "4-2"
       ],
       "live": true,
-      "extraction_method": "manual-audit:tempo (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:item_grants,tempo (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.2
     },
     "DA_BaronsLair": {
@@ -1230,7 +1240,9 @@
       "econ_value": 0,
       "econ_type": [],
       "tempo": "immediate",
-      "item_grants": [],
+      "item_grants": [
+        "CompletedItem"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
@@ -1238,7 +1250,7 @@
         "4-2"
       ],
       "live": true,
-      "extraction_method": "manual-audit:carry_type,categories,category,tempo (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:carry_type,categories,category,item_grants,tempo (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.4
     },
     "DA_BeltOverflow": {
@@ -1778,8 +1790,7 @@
       "econ_type": [],
       "tempo": "scaling",
       "item_grants": [
-        "AnyComponent",
-        "Anvil"
+        "ComponentAnvil"
       ],
       "board_condition": null,
       "trait_count_reward": null,
@@ -1787,7 +1798,7 @@
         "2-1"
       ],
       "live": true,
-      "extraction_method": "manual-audit:category,econ_value (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:categories,category,econ_value,item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.4
     },
     "DA_CarveAPath": {
@@ -2298,7 +2309,6 @@
       "econ_type": [],
       "tempo": "scaling",
       "item_grants": [
-        "Spatula",
         "FryingPan"
       ],
       "board_condition": "Allies holding a Frying Pan or Spatula item",
@@ -2307,7 +2317,7 @@
         "2-1"
       ],
       "live": true,
-      "extraction_method": "manual-audit:categories,category,econ_value (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:categories,category,econ_value,item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.4
     },
     "DA_Coronation": {
@@ -2325,7 +2335,9 @@
       "econ_value": 0,
       "econ_type": [],
       "tempo": "immediate",
-      "item_grants": [],
+      "item_grants": [
+        "CompletedItem"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
@@ -2333,7 +2345,7 @@
         "4-2"
       ],
       "live": true,
-      "extraction_method": "manual-audit:carry_type,categories,category (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:carry_type,categories,category,item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.4
     },
     "DA_Corrosion": {
@@ -2368,8 +2380,7 @@
       "category": "reroll",
       "categories": [
         "reroll",
-        "econ",
-        "item"
+        "econ"
       ],
       "carry_type": "none",
       "frontline": false,
@@ -2379,9 +2390,7 @@
         "reroll"
       ],
       "tempo": "scaling",
-      "item_grants": [
-        "CompletedItem"
-      ],
+      "item_grants": [],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
@@ -2389,7 +2398,7 @@
       ],
       "live": true,
       "extraction_method": "manual-audit:categories,category,econ_value,tempo (from llm:gemini-3.5-flash-lite)",
-      "confidence": 0.6
+      "confidence": 0.4
     },
     "DA_CryMeARiver": {
       "api_name": "DA_CryMeARiver",
@@ -2516,14 +2525,16 @@
       "econ_value": 0,
       "econ_type": [],
       "tempo": "scaling",
-      "item_grants": [],
+      "item_grants": [
+        "CompletedItem"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
         "2-1"
       ],
       "live": true,
-      "extraction_method": "manual-audit:categories,category (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:categories,category,item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.4
     },
     "DA_DeadlierCaps": {
@@ -2541,14 +2552,16 @@
       "econ_value": 0,
       "econ_type": [],
       "tempo": "scaling",
-      "item_grants": [],
+      "item_grants": [
+        "CompletedItem"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
         "2-1"
       ],
       "live": true,
-      "extraction_method": "llm:gemini-3.5-flash-lite",
+      "extraction_method": "manual-audit:item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.4
     },
     "DA_DoubleTrouble": {
@@ -2778,7 +2791,9 @@
         "gold"
       ],
       "tempo": "immediate",
-      "item_grants": [],
+      "item_grants": [
+        "CompletedAnvil"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
@@ -2786,7 +2801,7 @@
         "4-2"
       ],
       "live": true,
-      "extraction_method": "manual-audit:categories,category,econ_value (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:categories,category,econ_value,item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.4
     },
     "DA_ExpectedUnexpectedness": {
@@ -2832,14 +2847,17 @@
         "gold"
       ],
       "tempo": "scaling",
-      "item_grants": [],
+      "item_grants": [
+        "ComponentAnvil",
+        "RadiantItem"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
         "2-1"
       ],
       "live": true,
-      "extraction_method": "manual-audit:categories,category (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:categories,category,item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.4
     },
     "DA_ExplosiveGrowth": {
@@ -3094,7 +3112,9 @@
       "tempo": "scaling",
       "item_grants": [
         "AnyComponent",
-        "CompletedItem"
+        "CompletedItem",
+        "ArtifactAnvil",
+        "Artifact"
       ],
       "board_condition": "drop below @Health@ Health",
       "trait_count_reward": null,
@@ -3102,7 +3122,7 @@
         "2-1"
       ],
       "live": true,
-      "extraction_method": "manual-audit:frontline,tempo (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:frontline,item_grants,tempo (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.4
     },
     "DA_FrontlineFoundation": {
@@ -3408,7 +3428,8 @@
       ],
       "tempo": "immediate",
       "item_grants": [
-        "CompletedItem"
+        "CompletedItem",
+        "RadiantItem"
       ],
       "board_condition": null,
       "trait_count_reward": null,
@@ -3416,7 +3437,7 @@
         "2-1"
       ],
       "live": true,
-      "extraction_method": "manual-audit:categories,category,econ_value (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:categories,category,econ_value,item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.6
     },
     "DA_GoldenGamblePlus": {
@@ -3437,7 +3458,8 @@
       ],
       "tempo": "immediate",
       "item_grants": [
-        "CompletedItem"
+        "CompletedItem",
+        "RadiantItem"
       ],
       "board_condition": null,
       "trait_count_reward": null,
@@ -3445,7 +3467,7 @@
         "3-2"
       ],
       "live": true,
-      "extraction_method": "manual-audit:categories,category,econ_value (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:categories,category,econ_value,item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.6
     },
     "DA_GoldenGamblePlusPlus": {
@@ -3466,7 +3488,8 @@
       ],
       "tempo": "immediate",
       "item_grants": [
-        "CompletedItem"
+        "CompletedItem",
+        "RadiantItem"
       ],
       "board_condition": null,
       "trait_count_reward": null,
@@ -3474,7 +3497,7 @@
         "4-2"
       ],
       "live": true,
-      "extraction_method": "manual-audit:categories,category,econ_value (from deterministic-v2)",
+      "extraction_method": "manual-audit:categories,category,econ_value,item_grants (from deterministic-v2)",
       "confidence": 0.6
     },
     "DA_GroupHugI": {
@@ -3648,14 +3671,16 @@
       "econ_value": 0,
       "econ_type": [],
       "tempo": "scaling",
-      "item_grants": [],
+      "item_grants": [
+        "CompletedItem"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
         "2-1"
       ],
       "live": false,
-      "extraction_method": "manual-audit:categories,category,tempo (from deterministic-v2)",
+      "extraction_method": "manual-audit:categories,category,item_grants,tempo (from deterministic-v2)",
       "confidence": 0.2
     },
     "DA_HedgeFund": {
@@ -3831,14 +3856,16 @@
         "gold"
       ],
       "tempo": "scaling",
-      "item_grants": [],
+      "item_grants": [
+        "Artifact"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
         "2-1"
       ],
       "live": true,
-      "extraction_method": "manual-audit:categories,category,econ_value (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:categories,category,econ_value,item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.4
     },
     "DA_InvestedPlus": {
@@ -3969,8 +3996,7 @@
       ],
       "tempo": "immediate",
       "item_grants": [
-        "AnyComponent",
-        "Anvil"
+        "ComponentAnvil"
       ],
       "board_condition": null,
       "trait_count_reward": null,
@@ -3978,7 +4004,7 @@
         "2-1"
       ],
       "live": true,
-      "extraction_method": "manual-audit:categories,category,econ_value (from deterministic-v2)",
+      "extraction_method": "manual-audit:categories,category,econ_value,item_grants (from deterministic-v2)",
       "confidence": 0.6
     },
     "DA_ItemGrabBag": {
@@ -4230,7 +4256,7 @@
       "econ_type": [],
       "tempo": "scaling",
       "item_grants": [
-        "Anvil"
+        "ArtifactAnvil"
       ],
       "board_condition": null,
       "trait_count_reward": null,
@@ -4238,7 +4264,7 @@
         "2-1"
       ],
       "live": true,
-      "extraction_method": "llm:gemini-3.5-flash-lite",
+      "extraction_method": "manual-audit:item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.4
     },
     "DA_LegionOfThrees": {
@@ -4709,8 +4735,8 @@
       ],
       "tempo": "immediate",
       "item_grants": [
-        "AnyComponent",
-        "Anvil"
+        "ComponentAnvil",
+        "ArtifactAnvil"
       ],
       "board_condition": null,
       "trait_count_reward": null,
@@ -4718,7 +4744,7 @@
         "3-2"
       ],
       "live": true,
-      "extraction_method": "llm:gemini-3.5-flash-lite",
+      "extraction_method": "manual-audit:item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.6
     },
     "DA_NestingAnvilsPlus": {
@@ -4739,8 +4765,8 @@
       ],
       "tempo": "immediate",
       "item_grants": [
-        "AnyComponent",
-        "Anvil"
+        "ComponentAnvil",
+        "ArtifactAnvil"
       ],
       "board_condition": null,
       "trait_count_reward": null,
@@ -4748,7 +4774,7 @@
         "4-2"
       ],
       "live": true,
-      "extraction_method": "llm:gemini-3.5-flash-lite",
+      "extraction_method": "manual-audit:item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.6
     },
     "DA_NestingDollsPlus": {
@@ -5124,14 +5150,16 @@
         "gold"
       ],
       "tempo": "scaling",
-      "item_grants": [],
+      "item_grants": [
+        "CompletedItem"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
         "3-2"
       ],
       "live": true,
-      "extraction_method": "manual-audit:categories,category (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:categories,category,item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.4
     },
     "DA_PlotArmor": {
@@ -5173,7 +5201,9 @@
       "econ_value": 0,
       "econ_type": [],
       "tempo": "immediate",
-      "item_grants": [],
+      "item_grants": [
+        "ArtifactAnvil"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
@@ -5182,7 +5212,7 @@
         "4-2"
       ],
       "live": true,
-      "extraction_method": "llm:gemini-3.5-flash-lite",
+      "extraction_method": "manual-audit:item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.2
     },
     "DA_PrismaticDestiny": {
@@ -5280,7 +5310,9 @@
       "econ_value": 0,
       "econ_type": [],
       "tempo": "immediate",
-      "item_grants": [],
+      "item_grants": [
+        "CompletedItem"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
@@ -5288,7 +5320,7 @@
         "3-2"
       ],
       "live": true,
-      "extraction_method": "manual-audit:categories,category (from deterministic-v2)",
+      "extraction_method": "manual-audit:categories,category,item_grants (from deterministic-v2)",
       "confidence": 0.2
     },
     "DA_QuickStreaks": {
@@ -5331,7 +5363,9 @@
       "econ_value": 0,
       "econ_type": [],
       "tempo": "immediate",
-      "item_grants": [],
+      "item_grants": [
+        "RadiantItem"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
@@ -5339,7 +5373,7 @@
         "4-2"
       ],
       "live": true,
-      "extraction_method": "llm:gemini-3.5-flash-lite",
+      "extraction_method": "manual-audit:item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.2
     },
     "DA_RadiantRelic": {
@@ -5356,7 +5390,9 @@
       "econ_value": 0,
       "econ_type": [],
       "tempo": "immediate",
-      "item_grants": [],
+      "item_grants": [
+        "RadiantItem"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
@@ -5365,7 +5401,7 @@
         "4-2"
       ],
       "live": true,
-      "extraction_method": "llm:gemini-3.5-flash-lite",
+      "extraction_method": "manual-audit:item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.2
     },
     "DA_Recombobulator": {
@@ -5437,7 +5473,9 @@
       "econ_value": 0,
       "econ_type": [],
       "tempo": "immediate",
-      "item_grants": [],
+      "item_grants": [
+        "CompletedItem"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
@@ -5445,7 +5483,7 @@
         "4-2"
       ],
       "live": true,
-      "extraction_method": "manual-audit:carry_type (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:carry_type,item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.4
     },
     "DA_RollingForDays": {
@@ -5546,7 +5584,9 @@
       "econ_value": 0,
       "econ_type": [],
       "tempo": "immediate",
-      "item_grants": [],
+      "item_grants": [
+        "CompletedItem"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
@@ -5554,7 +5594,7 @@
         "3-2"
       ],
       "live": true,
-      "extraction_method": "llm:gemini-3.5-flash-lite",
+      "extraction_method": "manual-audit:item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.4
     },
     "DA_ShimmerscaleEssence": {
@@ -5572,14 +5612,16 @@
       "econ_value": 2,
       "econ_type": [],
       "tempo": "scaling",
-      "item_grants": [],
+      "item_grants": [
+        "Artifact"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
         "2-1"
       ],
       "live": true,
-      "extraction_method": "manual-audit:categories,category,econ_value (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:categories,category,econ_value,item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.2
     },
     "DA_ShoppingSpree": {
@@ -5888,7 +5930,9 @@
       "econ_value": 0,
       "econ_type": [],
       "tempo": "immediate",
-      "item_grants": [],
+      "item_grants": [
+        "CompletedItem"
+      ],
       "board_condition": "Allies holding Gargoyle Stoneplate start combat alone in their row",
       "trait_count_reward": null,
       "offer_rounds": [
@@ -5896,7 +5940,7 @@
         "3-2"
       ],
       "live": true,
-      "extraction_method": "llm:gemini-3.5-flash-lite",
+      "extraction_method": "manual-audit:item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.2
     },
     "DA_SoulAwakening": {
@@ -5941,14 +5985,16 @@
         "gold"
       ],
       "tempo": "scaling",
-      "item_grants": [],
+      "item_grants": [
+        "CompletedItem"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
         "2-1"
       ],
       "live": true,
-      "extraction_method": "manual-audit:categories,category,econ_value,tempo (from deterministic-v2)",
+      "extraction_method": "manual-audit:categories,category,econ_value,item_grants,tempo (from deterministic-v2)",
       "confidence": 0.4
     },
     "DA_SpiritOfRedemption": {
@@ -5966,7 +6012,9 @@
       "econ_value": 0,
       "econ_type": [],
       "tempo": "immediate",
-      "item_grants": [],
+      "item_grants": [
+        "CompletedItem"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
@@ -5974,7 +6022,7 @@
         "3-2"
       ],
       "live": true,
-      "extraction_method": "manual-audit:categories,category,tempo (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:categories,category,item_grants,tempo (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.2
     },
     "DA_SpreadingRoots": {
@@ -5992,14 +6040,16 @@
       "econ_value": 0,
       "econ_type": [],
       "tempo": "immediate",
-      "item_grants": [],
+      "item_grants": [
+        "Emblem"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
         "2-1"
       ],
       "live": true,
-      "extraction_method": "manual-audit:categories,category,econ_value (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:categories,category,econ_value,item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.2
     },
     "DA_SpreadingRootsPlus": {
@@ -6020,14 +6070,16 @@
         "gold"
       ],
       "tempo": "immediate",
-      "item_grants": [],
+      "item_grants": [
+        "Emblem"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
         "3-2"
       ],
       "live": true,
-      "extraction_method": "manual-audit:categories,category,econ_value (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:categories,category,econ_value,item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.4
     },
     "DA_Staffsmith": {
@@ -6045,7 +6097,6 @@
       "econ_type": [],
       "tempo": "immediate",
       "item_grants": [
-        "NeedlesslyLargeRod",
         "CompletedItem"
       ],
       "board_condition": null,
@@ -6054,7 +6105,7 @@
         "4-2"
       ],
       "live": true,
-      "extraction_method": "manual-audit:carry_type (from deterministic-v2)",
+      "extraction_method": "manual-audit:carry_type,item_grants (from deterministic-v2)",
       "confidence": 0.4
     },
     "DA_StandUnited": {
@@ -6099,7 +6150,7 @@
       "econ_type": [],
       "tempo": "immediate",
       "item_grants": [
-        "Anvil"
+        "ArtifactAnvil"
       ],
       "board_condition": null,
       "trait_count_reward": null,
@@ -6108,7 +6159,7 @@
         "4-2"
       ],
       "live": true,
-      "extraction_method": "manual-audit:categories,category (from deterministic-v2)",
+      "extraction_method": "manual-audit:categories,category,item_grants (from deterministic-v2)",
       "confidence": 0.4
     },
     "DA_SwordOverflow": {
@@ -6153,7 +6204,6 @@
       "econ_type": [],
       "tempo": "immediate",
       "item_grants": [
-        "BFSword",
         "CompletedItem"
       ],
       "board_condition": null,
@@ -6162,7 +6212,7 @@
         "4-2"
       ],
       "live": true,
-      "extraction_method": "manual-audit:carry_type (from deterministic-v2)",
+      "extraction_method": "manual-audit:carry_type,item_grants (from deterministic-v2)",
       "confidence": 0.4
     },
     "DA_TacticiansKitchen": {
@@ -6235,14 +6285,16 @@
         "gold"
       ],
       "tempo": "immediate",
-      "item_grants": [],
+      "item_grants": [
+        "Artifact"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
         "3-2"
       ],
       "live": true,
-      "extraction_method": "manual-audit:econ_value (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:econ_value,item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.4
     },
     "DA_TheTower": {
@@ -6289,14 +6341,16 @@
         "gold"
       ],
       "tempo": "immediate",
-      "item_grants": [],
+      "item_grants": [
+        "Emblem"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
         "2-1"
       ],
       "live": true,
-      "extraction_method": "manual-audit:categories,category,econ_value (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:categories,category,econ_value,item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.4
     },
     "DA_TheTraitTreePlus": {
@@ -6317,14 +6371,16 @@
         "gold"
       ],
       "tempo": "immediate",
-      "item_grants": [],
+      "item_grants": [
+        "Emblem"
+      ],
       "board_condition": null,
       "trait_count_reward": null,
       "offer_rounds": [
         "3-2"
       ],
       "live": true,
-      "extraction_method": "manual-audit:categories,category,econ_value (from deterministic-v2)",
+      "extraction_method": "manual-audit:categories,category,econ_value,item_grants (from deterministic-v2)",
       "confidence": 0.4
     },
     "DA_TimeSkip": {
@@ -6749,9 +6805,8 @@
       "econ_type": [],
       "tempo": "immediate",
       "item_grants": [
-        "Anvil",
         "Emblem",
-        "CompletedItem"
+        "CompletedAnvil"
       ],
       "board_condition": "Allies that share a trait with that Emblem",
       "trait_count_reward": "vertical",
@@ -6759,7 +6814,7 @@
         "2-1"
       ],
       "live": true,
-      "extraction_method": "manual-audit:carry_type (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:carry_type,item_grants (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.6
     },
     "DA_WorththeWait": {

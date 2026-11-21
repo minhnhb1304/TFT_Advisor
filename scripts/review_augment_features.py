@@ -46,7 +46,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from src.knowledge.augment_features import (  # noqa: E402
-    CARRY_TYPES, COMPONENT_PATTERNS, GENERIC_ITEM_PATTERNS, LEGACY_CARRY_TANK, OFFER_ROUNDS, TEMPOS,
+    AUDIT_ONLY_GRANTS, CARRY_TYPES, COMPONENT_PATTERNS, GENERIC_ITEM_PATTERNS, LEGACY_CARRY_TANK,
+    OFFER_ROUNDS, TEMPOS,
     AugmentFeature, FeatureTable, check_feature,
 )
 from src.knowledge.cdragon_client import apply_overrides, select_set_data  # noqa: E402
@@ -59,10 +60,8 @@ LABEL_FIELDS = ("category", "categories", "carry_type", "frontline", "tempo", "e
                 "trait_affinity", "item_grants", "board_condition", "offer_rounds")
 FEATURE_FIELDS = tuple(f.name for f in dataclasses.fields(AugmentFeature))
 VERDICTS = ("ok", "wrong", "unsure")
-# Key CHI dung de gan nhan tay (ground truth), extractor chua sinh va ItemFit chua
-# cham. Tach `Anvil` theo loai de va them qua tang thang Artifact/Radiant; doi
-# extractor + ItemFit la viec rieng, xem docs/next-steps.md.
-REVIEW_ONLY_GRANTS = ("ComponentAnvil", "CompletedAnvil", "ArtifactAnvil", "Artifact", "RadiantItem")
+# Key chi nguoi duyet gan (extractor chua sinh); engine doc qua GRANT_KIND.
+REVIEW_ONLY_GRANTS = AUDIT_ONLY_GRANTS
 RE_PLACEHOLDER = re.compile(r"@([\w.]+)(\*100)?@")
 RE_TAG = re.compile(r"<[^>]+>")
 

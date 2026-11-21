@@ -21,13 +21,13 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from ...game_state.models import GameState
-from ...knowledge.augment_features import AugmentFeature
+from ...knowledge.augment_features import CHOSEN_COMPONENT_GRANTS, GRANT_KIND, AugmentFeature
 from ...knowledge.core_items import Comp, CoreSet, CoreTable, short_name
 from .board_fit import component_key
 from .types import ComponentScore, ScoringConfig, clamp01, neutral
 
 NAME = "core_fit"
-ANY_GRANTS = {"AnyComponent", "Anvil"}
+ANY_GRANTS = {k for k, kind in GRANT_KIND.items() if kind == "component"}
 DAMAGE_TYPES = ("AD", "AP")
 
 
@@ -184,7 +184,7 @@ class CoreFit:
             if grant in ANY_GRANTS:
                 part = max(bonus_by_part, key=lambda p: (bonus_by_part[p][0], p), default=None)
                 value = bonus_by_part[part][0] if part else 0.0
-                if grant == "Anvil":
+                if grant in CHOSEN_COMPONENT_GRANTS:
                     value = min(1.0, value + self.settings.anvil_extra)
                 why = f"tự chọn {part}" if part else ""
             else:

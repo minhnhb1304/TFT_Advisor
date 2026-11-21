@@ -13,7 +13,7 @@ Hai quy tac trinh bay nam o day, khong nam trong widget:
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Sequence
 
 from ..decision import margin
@@ -88,12 +88,22 @@ class StripVM:
     hp: str = "?"
     streak: str = "?"
     rerolls_left: int | None = None
-    unknown: list[str] = field(default_factory=list)
+    unknown: list[str] = field(default_factory=list)   # chua doc lan nao -> hien "?"
+    stale: list[str] = field(default_factory=list)     # so truoc man chon loi (man che HUD)
     econ: str = ""
     shared: list[str] = field(default_factory=list)     # cau ly do chung cua ca ba the
     sources: list[str] = field(default_factory=list)    # xuat xu bang diem - noi MOT lan
     warnings: list[str] = field(default_factory=list)
     held: list[str] = field(default_factory=list)       # apiName loi da chon (dai icon)
+
+    @property
+    def hud_warnings(self) -> list[str]:
+        out = []
+        if self.unknown:
+            out.append("số chưa đọc được: " + ", ".join(self.unknown))
+        if self.stale:
+            out.append("số trước màn chọn lõi: " + ", ".join(self.stale))
+        return out
 
     @property
     def line(self) -> str:
@@ -112,6 +122,7 @@ class PlanLineVM:
     slot: int | None = None
     kind: str = ""                   # eco | combat | "" - cai gia: full bai hay full form
     warnings: list[str] = field(default_factory=list)
+    secondary: bool = False          # dong phu (khong phai hang 1 cua huong): ve mo hon
 
     @property
     def cost(self) -> str:
@@ -137,6 +148,7 @@ def build_plans(event: Any) -> list[PlanLineVM]:
             slot=card.slot if card else None,
             kind="eco" if eco and not power else ("combat" if power and not eco else ""),
             warnings=list(line.warnings),
+            secondary=bool(getattr(line, "secondary", False)),
         ))
     return out
 
@@ -277,14 +289,18 @@ def _verdict(bundle, slots: Sequence[SlotVM], ranking=None) -> VerdictVM:
                      str(getattr(advice, "reason", "") or ""), edge)
 
 
-def _strip(event, bundle, shared: list[str]) -> StripVM:
-    state = getattr(event, "state", None)
-    unknown = sorted(set(getattr(event, "never_seen", ())) | set(getattr(event, "stale_fields", ())))
+def _hud_fields(state, stale: Sequence[str], never_seen: Sequence[str]) -> dict[str, Any]:
+    """Phan HUD cua thanh trang thai.
+
+    Chi truong CHUA DOC LAN NAO moi hien "?". Truong stale (man chon loi che HUD)
+    van hien so truoc man - dung so engine dang dung - va duoc to mau canh bao.
+    """
+    unknown = sorted(set(never_seen))
 
     def show(field_name: str, value: Any) -> str:
         return "?" if field_name in unknown or value is None else str(value)
 
-    strip = StripVM(
+    return dict(
         stage=show("stage", getattr(state, "stage", None)),
         level=show("level", getattr(state, "level", None)),
         xp=f"{show('xp', getattr(state, 'xp', None))}/{show('xp_needed', getattr(state, 'xp_needed', None))}",
@@ -292,8 +308,27 @@ def _strip(event, bundle, shared: list[str]) -> StripVM:
         hp=show("hp", getattr(state, "hp", None)),
         streak=show("streak", getattr(state, "streak", None)),
         unknown=unknown,
-        shared=shared,
+        stale=sorted(set(stale) - set(unknown)),
         held=list(getattr(state, "augments", None) or []),
+    )
+
+
+def with_hud(strip: StripVM, event) -> StripVM:
+    """Thay phan HUD cua `strip` bang so tu mot `Idle` mang state; giu phan loi khuyen."""
+    return replace(strip, **_hud_fields(event.state, event.stale_fields, event.never_seen))
+
+
+def hud_only(strip: StripVM) -> StripVM:
+    """Chi giu phan HUD - khi roi man chon loi, so tren thanh van con."""
+    keep = ("stage", "level", "xp", "gold", "hp", "streak", "unknown", "stale", "held")
+    return StripVM(**{k: getattr(strip, k) for k in keep})
+
+
+def _strip(event, bundle, shared: list[str]) -> StripVM:
+    state = getattr(event, "state", None)
+    strip = StripVM(
+        **_hud_fields(state, getattr(event, "stale_fields", ()), getattr(event, "never_seen", ())),
+        shared=shared,
     )
     economy = list(getattr(bundle, "economy", None) or [])
     strip.econ = " · ".join(str(getattr(a, "message", a)) for a in economy[:2])
@@ -304,8 +339,6 @@ def _strip(event, bundle, shared: list[str]) -> StripVM:
     available = getattr(getattr(event, "rerolls", None), "available", ())
     if available:
         strip.rerolls_left = sum(1 for ok in available if ok is not False)
-    if unknown:
-        strip.warnings.append("số chưa đọc được: " + ", ".join(unknown))
     unread = [c.slot + 1 for c in getattr(event, "cards", []) if not c.api_names]
     if unread:
         strip.warnings.append("chưa đọc được ô " + ", ".join(map(str, unread)))
