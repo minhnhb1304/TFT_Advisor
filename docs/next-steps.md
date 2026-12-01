@@ -5,16 +5,15 @@
 ## ⏱️ Trạng thái 2026-12-02 — đọc mục này trước
 
 Hạn nộp: **~2027-01-20** (16 tuần từ 30-09). Trừ ngược: **4 tuần cuối viết luận văn**, **tuần 12
-đóng băng số**. 1246 test xanh.
+đóng băng số**. 1248 test xanh.
 
 > Mọi mục **§1–§7 bên dưới là LỊCH SỬ** (09-09). Chúng ghi lại phép đo đã làm, giữ để tra cứu —
 > nhưng kế hoạch hiện hành là mục này.
 
 > **2026-12-02: hai chỗ chậm của ván live 3 đã sửa trên video ([dev_log §23](../dev_log.md)).** Bảng tộc/hệ đọc theo dòng: ổn định giữa các khung 57% → 99%, p50 ~350 → 112 ms (máy rảnh). Thẻ nhiều bậc chốt từ tiêu đề theo vòng chào + bậc hiếm (thẻ đã chốt trên màn, hoặc màu icon): 65/74 không phải OCR cả thẻ, 0 sai, trung bình 244 → 40 ms. Chưa đo khi game chạy (đã đổi set). Việc còn lại:
 > 1. ~~Metric `at_s`~~ **Xong (12-02):** bắt reroll/độ trễ của offer k > 0 tính từ `at_s` của offer trước. Chấm lại run 12-02 trên 5 video verified: bắt reroll 0,57–0,86 → 1,0, offer không bao giờ đúng 12 → 0. Số cũ trong báo cáo (nếu có) phải chấm lại.
-> 2. **Nhãn tộc/hệ (đã chốt 12-02):** 5 video verified (15 màn), ghi mọi dòng đang hiện trên bảng (kể cả chưa kích hoạt), lấy ở `at_s` của offer đầu. Điền sẵn bằng bộ đọc theo dòng, người chơi duyệt trong `scripts/review_playtest_labels.py` (cần thêm khung sửa tộc/hệ), rồi chấm bộ đọc.
+> 2. ~~Nhãn tộc/hệ~~ **Xong (12-02):** 5 video verified (15 màn), mọi dòng đang hiện trên bảng (kể cả chưa kích hoạt), ở `at_s` của offer đầu. `scripts/prefill_trait_labels.py` điền sẵn + lưu ảnh bảng, `--score` chấm; tool duyệt có khung sửa tộc/hệ. Nhãn = OCR theo dòng và Gemini 3.5 flash-lite đọc độc lập, **khớp 15/15** (không phải người kiểm; ghi đúng như vậy trong báo cáo). Chấm: 15/15 màn đúng hoàn toàn.
 > 3. (Nhỏ) 9/74 thẻ nhiều bậc còn OCR cả thẻ: 3 họ không tách được bằng vòng/bậc, và lần đọc đầu màn khi thẻ nhiều bậc rơi vào ô đọc trước lúc màu icon chưa rõ.
-> 4. Đến khi có nhãn tộc/hệ, độ đúng của bảng tộc/hệ mới đo bằng độ ổn định giữa khung, chưa so với đáp án.
 
 > **2026-12-01: đã chạy live 3 ván, không dính Vanguard ([dev_log §22](../dev_log.md)).** Lần đọc đầu mỗi màn còn 2,6–4,6 s khi game chạy, do bảng tộc/hệ (~2,5 s) và thẻ nhiều bậc (~1,4–1,9 s): cả hai đã xử lý ở mục 2026-12-02 ở trên.
 

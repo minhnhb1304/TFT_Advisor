@@ -461,3 +461,34 @@ def test_save_payload_writes_when_valid(tmp_path):
     labels, errors = save_payload(label_dict(), path, KNOWN)
     assert errors == [] and labels is not None
     assert load(path, KNOWN).screens[0].verified
+
+
+# --- cham bang toc/he --------------------------------------------------------
+
+def test_trait_score_separates_missing_extra_and_wrong_count():
+    from src.eval.playtest_metrics import TraitReport, score_traits
+
+    report = TraitReport()
+    score_traits(report, "a", {"Slayer": 2, "Coven": 2, "Hunter": 1}, {"Slayer": 2, "Coven": 6, "Mage": 1})
+    score_traits(report, "b", {"Slayer": 4}, {"Slayer": 4})
+    d = report.to_dict()
+    assert (d["screens"], d["screens_exact"], d["rows_extra"]) == (2, 1, 1)
+    assert d["row_recall"] == 0.75          # 3/4 dong: thieu Hunter
+    assert d["count_acc"] == 0.667          # Coven doc 6, dung 2
+    assert "thiếu ['Hunter']" in d["failures"][0] and "Coven 6≠2" in d["failures"][0]
+
+
+def test_trait_label_fields_roundtrip_and_validate(tmp_path):
+    data = label_dict()
+    data["screens"][0].update(traits={"DA_18_Adaptor": 2}, traits_checked=True,
+                              traits_snapshot="data/eval/playtest/snapshots/x/traits.png")
+    labels = from_dict(data)
+    assert validate(labels, KNOWN, {"DA_18_Adaptor"}) == []
+    save(labels, tmp_path / "p.json")
+    back = load(tmp_path / "p.json", KNOWN)
+    assert back.screens[0].traits_checked and back.screens[0].traits == {"DA_18_Adaptor": 2}
+
+    data["screens"][0].update(traits={"DA_18_Adaptor": 0})
+    assert any("số lượng tộc/hệ" in e for e in validate(from_dict(data), KNOWN))
+    data["screens"][0].update(traits=None)
+    assert any("chưa có bảng tộc/hệ" in e for e in validate(from_dict(data), KNOWN))

@@ -205,3 +205,43 @@ def _score_screen(screen: ScreenLabel, events: list[ReadEvent], report: Playtest
 
 def _round(value: float | None) -> float | None:
     return None if value is None else round(value, 3)
+
+
+@dataclass
+class TraitReport:
+    """Cham bang toc/he doc duoc voi nhan da kiem (`traits_checked`), theo tung dong."""
+
+    screens: int = 0
+    screens_exact: int = 0          # dung het: du dong, khong thua, dung moi so luong
+    true_rows: int = 0
+    found: int = 0                  # dong co trong nhan va doc ra dung ten
+    extra: int = 0                  # doc ra toc/he khong co tren bang
+    count_ok: int = 0               # trong `found`, so luong cung dung
+    failures: list[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "screens": self.screens,
+            "screens_exact": self.screens_exact,
+            "row_recall": _round(self.found / self.true_rows) if self.true_rows else None,
+            "rows_extra": self.extra,
+            "count_acc": _round(self.count_ok / self.found) if self.found else None,
+            "failures": self.failures,
+        }
+
+
+def score_traits(report: TraitReport, tag: str, truth: dict[str, int], read: dict[str, int]) -> None:
+    """Cong mot man vao `report`. Ten sai va so sai dem rieng: so sai van la tim thay dong."""
+    report.screens += 1
+    report.true_rows += len(truth)
+    found = set(truth) & set(read)
+    report.found += len(found)
+    report.extra += len(set(read) - set(truth))
+    report.count_ok += sum(1 for name in found if truth[name] == read[name])
+    if read == truth:
+        report.screens_exact += 1
+    else:
+        missing = sorted(set(truth) - set(read))
+        extra = sorted(set(read) - set(truth))
+        wrong = sorted(f"{n} {read[n]}≠{truth[n]}" for n in found if truth[n] != read[n])
+        report.failures.append(f"{tag}: thiếu {missing}, thừa {extra}, sai số {wrong}")

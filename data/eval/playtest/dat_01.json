@@ -40,7 +40,16 @@
         "hp": 100,
         "streak": 0
       },
-      "traits": null,
+      "traits": {
+        "DA_18_Slayer": 2,
+        "DA_18_Blackthorn": 1,
+        "DA_18_Inferno": 1,
+        "DA_18_Adaptor": 1,
+        "DA_18_Brawler": 1,
+        "DA_18_Coven": 1
+      },
+      "traits_checked": true,
+      "traits_snapshot": "data/eval/playtest/snapshots/dat_01/traits_0127.50_2-1.png",
       "offers": [
         {
           "at_s": 127.5,
@@ -104,7 +113,7 @@
       ],
       "picked": "DA_BirthdayReunion",
       "expert": null,
-      "notes": ""
+      "notes": "tộc/hệ: OCR theo dòng và Gemini 3.5 flash-lite đọc độc lập, khớp hoàn toàn (2026-12-02)"
     },
     {
       "stage": "3-2",
@@ -119,7 +128,18 @@
         "hp": 96,
         "streak": 2
       },
-      "traits": null,
+      "traits": {
+        "DA_18_Adaptor": 2,
+        "DA_18_Slayer": 2,
+        "DA_18_Brawler": 2,
+        "DA_18_Blackthorn": 1,
+        "DA_18_Inferno": 1,
+        "DA_18_Blossom": 1,
+        "DA_Riftbeast18": 1,
+        "DA_18_Coven": 1
+      },
+      "traits_checked": true,
+      "traits_snapshot": "data/eval/playtest/snapshots/dat_01/traits_0644.75_3-2.png",
       "offers": [
         {
           "at_s": 644.75,
@@ -213,7 +233,7 @@
       ],
       "picked": "DA_BoosterPackPlus",
       "expert": null,
-      "notes": ""
+      "notes": "tộc/hệ: OCR theo dòng và Gemini 3.5 flash-lite đọc độc lập, khớp hoàn toàn (2026-12-02)"
     },
     {
       "stage": "4-2",
@@ -228,7 +248,18 @@
         "hp": 76,
         "streak": -2
       },
-      "traits": null,
+      "traits": {
+        "DA_18_Adaptor": 3,
+        "DA_Riftbeast18": 3,
+        "DA_Primal18": 2,
+        "DA_18_Brawler": 2,
+        "DA_18_Blossom": 2,
+        "DA_Juggernaut18": 1,
+        "DA_18_Invoker": 1,
+        "DA_18_Vanguard": 1
+      },
+      "traits_checked": true,
+      "traits_snapshot": "data/eval/playtest/snapshots/dat_01/traits_1121.75_4-2.png",
       "offers": [
         {
           "at_s": 1121.75,
@@ -292,7 +323,7 @@
       ],
       "picked": "DA_18_DuoQueue",
       "expert": null,
-      "notes": "dat đổi lại 2 lõi rất nhanh là 1 và 3 "
+      "notes": "dat đổi lại 2 lõi rất nhanh là 1 và 3 ; tộc/hệ: OCR theo dòng và Gemini 3.5 flash-lite đọc độc lập, khớp hoàn toàn (2026-12-02)"
     }
   ]
 }

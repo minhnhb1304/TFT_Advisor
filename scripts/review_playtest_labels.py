@@ -5,6 +5,8 @@
 
 Trang chay o 127.0.0.1, KHONG mo ra ngoai may. Moi offer hien anh chup kem ba o
 nhap ten loi (go tieng Viet, co goi y), o chon o vua reroll, va nut chen/xoa offer.
+Moi man co them khung toc/he (anh bang + tung dong ten/so luong) neu da chay
+scripts/prefill_trait_labels.py.
 `--video` la tuy chon, chi can khi muon chup them anh cho offer chen tay.
 
 Huong dan kiem tay tung buoc: docs/playtest-fixes/labeling-guide.md
@@ -28,13 +30,16 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from src.eval.playtest_labels import ENCOUNTERS, PLANS, from_dict  # noqa: E402
-from src.eval.playtest_review import augment_options, capture_snapshot, resolve_slot, save_payload  # noqa: E402
+from src.eval.playtest_review import (  # noqa: E402
+    augment_options, capture_snapshot, resolve_slot, save_payload, trait_options,
+)
 from src.knowledge.name_index import NameIndex  # noqa: E402
 
 PAGE = (Path(__file__).parent / "review_playtest_labels.html").read_text(encoding="utf-8")
 
 
-def make_handler(args, labels_path: Path, options: list[dict], known: set[str]):
+def make_handler(args, labels_path: Path, options: list[dict], known: set[str],
+                 traits: list[dict], known_traits: set[str]):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *_args) -> None:      # noqa: D102 - im lang, khong spam console
             pass
@@ -54,7 +59,7 @@ def make_handler(args, labels_path: Path, options: list[dict], known: set[str]):
                 return self._send(200, PAGE.encode("utf-8"), "text/html; charset=utf-8")
             if self.path == "/api/state":
                 data = json.loads(labels_path.read_text(encoding="utf-8"))
-                return self._json(200, {"labels": data, "options": options,
+                return self._json(200, {"labels": data, "options": options, "traits": traits,
                                         "encounters": ENCOUNTERS, "plans": PLANS,
                                         "path": str(labels_path), "has_video": bool(args.video)})
             if self.path.startswith("/file/"):
@@ -82,7 +87,7 @@ def make_handler(args, labels_path: Path, options: list[dict], known: set[str]):
                     return self._json(400, {"error": str(exc)})
 
             if self.path == "/api/save":
-                _, errors = save_payload(payload, labels_path, known)
+                _, errors = save_payload(payload, labels_path, known, known_traits)
                 if errors:
                     return self._json(200, {"ok": False, "errors": errors})
                 verified = sum(1 for s in from_dict(payload).screens if s.verified)
@@ -111,8 +116,10 @@ def main(argv: list[str] | None = None) -> int:
     index = NameIndex.load(args.name_index)
     options = augment_options(index)
     known = set(index.display.get("augments", {}))
+    traits = trait_options(index)
+    known_traits = {t["api"] for t in traits}
 
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(args, labels_path, options, known))
+    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(args, labels_path, options, known, traits, known_traits))
     url = f"http://127.0.0.1:{args.port}/"
     print(f"Mở {url} để xem lại {labels_path.name}. Ctrl+C để dừng.")
     if not args.no_browser:

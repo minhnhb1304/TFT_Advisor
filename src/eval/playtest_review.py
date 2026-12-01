@@ -27,6 +27,15 @@ def augment_options(index: NameIndex) -> list[dict[str, Any]]:
     return [{"vi": name, "api": sorted(apis)} for name, apis in sorted(by_name.items())]
 
 
+def trait_options(index: NameIndex) -> list[dict[str, str]]:
+    """Goi y cho o ten toc/he: [{'vi': ..., 'api': ...}], xep theo ten."""
+    rows = [
+        {"vi": langs.get("vi") or langs.get("en") or api, "api": api}
+        for api, langs in index.display.get("traits", {}).items()
+    ]
+    return sorted(rows, key=lambda r: r["vi"])
+
+
 def resolve_slot(text: str, options: Iterable[dict[str, Any]]) -> list[str]:
     """Chuoi nguoi dung go -> danh sach apiName.
 
@@ -48,11 +57,14 @@ def resolve_slot(text: str, options: Iterable[dict[str, Any]]) -> list[str]:
 
 
 def save_payload(
-    payload: dict[str, Any], path: str | Path, known_augments: Iterable[str] | None = None
+    payload: dict[str, Any],
+    path: str | Path,
+    known_augments: Iterable[str] | None = None,
+    known_traits: Iterable[str] | None = None,
 ) -> tuple[PlaytestLabels | None, list[str]]:
     """Kiem payload roi ghi. Con loi -> KHONG ghi, tra ve danh sach loi."""
     labels = from_dict(payload)
-    errors = validate(labels, known_augments)
+    errors = validate(labels, known_augments, known_traits)
     if errors:
         return None, errors
     save(labels, path)
