@@ -164,3 +164,41 @@ def test_tier_families_cover_numerals_and_plus() -> None:
     tiered = tiered_augments(NameIndex.load(INDEX))
     assert {"DA_CelestialBlessingII", "DA_CelestialBlessingIII", "DA_SalvageBinPlus"} <= tiered
     assert "DA_Pilfer" not in tiered
+
+
+# --- OcrCardReader: bang toc/he doc theo dong -------------------------------
+
+
+def _trait_reader(names: list[str], counts: list[str]) -> tuple[OcrCardReader, list[int]]:
+    batches: list[int] = []
+
+    def lines(imgs: list[np.ndarray]) -> list[str]:
+        batches.append(len(imgs))
+        return list(names if len(batches) == 1 else counts)[: len(imgs)]
+
+    regions = ScreenRegions(screens={"hud": {"traits": Region.from_pixels(0, 258, 238, 792, 1920, 1080)}},
+                            blockers={}, meta={})
+    return OcrCardReader(regions, NameIndex.load(INDEX), lines_ocr=lines), batches
+
+
+@needs_index
+def test_trait_count_comes_from_its_own_row_not_the_breakpoints() -> None:
+    """OCR cả khối từng đọc 'Tiên Hắc Ám 6' từ mốc '2 > 4 > 6' (chien_01 2-1)."""
+    reader, batches = _trait_reader(["Tàn Phá", "Tiên Hắc Ám", "Thợ Săn", "Quái Rừng"] + [""] * 6,
+                                    ["2", "2", "1", "1"])
+    traits = reader.read_traits(BIG)
+    assert traits == {"DA_18_Slayer": 2, "DA_18_Coven": 2, "DA_18_Hunter": 1, "DA_Riftbeast18": 1}
+    assert batches == [10, 4]                  # hai lần gọi model: mọi tên, rồi số của dòng khớp
+
+
+@needs_index
+def test_unreadable_row_is_skipped_not_the_rest_of_the_panel() -> None:
+    """Tooltip trang bị che một dòng giữa bảng: các dòng sau vẫn phải đọc được."""
+    reader, _ = _trait_reader(["Gai Đen", "☑+20", "Đấu Sĩ"] + [""] * 7, ["2", "2"])
+    assert reader.read_traits(BIG) == {"DA_18_Blackthorn": 2, "DA_18_Brawler": 2}
+
+
+@needs_index
+def test_trait_name_missing_accents_still_matches() -> None:
+    reader, _ = _trait_reader(["Mt Trài"] + [""] * 9, ["1"])
+    assert reader.read_traits(BIG) == {"DA_18_Solar": 1}

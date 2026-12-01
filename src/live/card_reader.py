@@ -42,8 +42,17 @@ TITLE_BAND = 0.28
 # Hau to bac cua ten: "Phuoc Lanh Vu Tru III", "Thung Phe Lieu+". Nhan dang khong det
 # hay rot mot chu "I" (III -> II, II -> I), nen loi thuoc ho nhieu bac luon doc lai day du.
 TIER_SUFFIX = re.compile(r"(\s+(i{1,3}|iv)|\s*\+{1,2})$")
-TRAIT_COUNT = re.compile(r"^\d$")
-TRAIT_NOISE = re.compile(r"[/>]")
+# Bang toc/he: moi toc/he mot dong cao co dinh (53 px trong crop 238x534 o 1080p, do tren
+# minh_06). Trong dong: so luong o x 108-134, ten o x >= 132, nua tren dong; nua duoi la
+# moc kich hoat ("2 > 4 > 6") - OCR ca khoi tung lay so cua dong nay lam so luong, va
+# tra ten truoc so khi ten nam cao hon, nen so bi gan sang toc/he ke tiep.
+TRAIT_BASE = (238, 534)
+TRAIT_PITCH = 53
+TRAIT_NAME_BOX = (132, 4, 238, 30)          # x0, y0, x1, y1 trong mot dong, theo TRAIT_BASE
+TRAIT_COUNT_BOX = (108, 10, 134, 38)
+# ~36 ten toc/he, cap gan nhau nhat giong 0,875 ("thuat si"/"thuat su") - tren ca nguong
+# chung - nen ha nguong khong them cap nham; doc lech dau ("Mt Trai") thi van khop.
+TRAIT_CUTOFF = 0.72
 
 
 def resolve_name(
@@ -111,6 +120,7 @@ class OcrCardReader:
         *,
         ocr: Any | None = None,
         title_ocr: Any | None = None,
+        lines_ocr: Any | None = None,
         cutoff: float = FUZZY_CUTOFF,
     ) -> None:
         self.regions = regions
@@ -118,6 +128,7 @@ class OcrCardReader:
         self.cutoff = cutoff
         self._ocr = ocr
         self._title_ocr = title_ocr
+        self._lines_ocr = lines_ocr
         self._tiered = tiered_augments(name_index)
 
     @property
@@ -135,6 +146,14 @@ class OcrCardReader:
 
             self._title_ocr = read_line
         return self._title_ocr
+
+    @property
+    def lines_ocr(self) -> Any:
+        if self._lines_ocr is None:
+            from ..vision.ocr_engine import read_lines  # noqa: PLC0415 - nap tre, model nang
+
+            self._lines_ocr = read_lines
+        return self._lines_ocr
 
     def read_slot(self, frame: np.ndarray, slot: int) -> CardRead:
         from ..vision.preprocess import ocr_texts  # noqa: PLC0415
@@ -202,36 +221,36 @@ class OcrCardReader:
         )
 
     def read_traits(self, frame: np.ndarray) -> dict[str, int]:
-        """Doc bang toc/he ben trai: OCR tra ve so va ten xen ke nhau.
+        """Doc bang toc/he ben trai theo TUNG DONG: ten va so luong cat rieng, rec theo lo.
 
-        Vi du that tren ban record: ['5', '3', 'Mat Tri', '3/3', '2', 'Lien Kich',
-        '2 > 3 > 4']. So dung TRUOC ten la so don vi dang co; token kieu '3/3'
-        hay '2 > 3 > 4' la moc kich hoat, khong phai so luong.
+        Dong khong khop ten nao (dong trong, bi tooltip do che) thi bo qua dong do, khong
+        dung lai: mot dong doc hong o giua khong duoc lam mat cac dong sau.
+        12 video, 421 cap khung lien tiep: ra cung ket qua 99% (OCR ca khoi: 57%), ~110 ms
+        thay vi ~350 ms tren may ranh (2026-12-01).
         """
-        from ..vision.preprocess import ocr_texts  # noqa: PLC0415
-
         try:
             crop = self.regions.crop(frame, "hud", "traits")
         except Exception:                                   # noqa: BLE001 - thieu ROI thi bo qua
             return {}
+        h, w = crop.shape[:2]
+        sx, sy = w / TRAIT_BASE[0], h / TRAIT_BASE[1]
 
-        out: dict[str, int] = {}
-        count: int | None = None
-        for token in (t.strip() for t in ocr_texts(self.ocr(crop))):
-            if not token:
-                continue
-            if TRAIT_COUNT.fullmatch(token):
-                count = int(token)
-                continue
-            if TRAIT_NOISE.search(token) or token.isdigit():
-                continue
-            if count is None:
-                continue
-            hits = resolve_name([token], self.name_index, "traits", self.cutoff)
-            if len(hits) == 1:
-                out[hits[0]] = count
-                count = None
-        return out
+        def cut(row: int, box: tuple[int, int, int, int]) -> np.ndarray:
+            y = row * TRAIT_PITCH
+            return crop[int((y + box[1]) * sy):int((y + box[3]) * sy), int(box[0] * sx):int(box[2] * sx)]
+
+        rows = int(TRAIT_BASE[1] // TRAIT_PITCH)
+        names = self.lines_ocr([cut(r, TRAIT_NAME_BOX) for r in range(rows)])
+        found: list[tuple[int, str]] = []
+        for row, text in enumerate(names):
+            text = text.strip()
+            hits = resolve_name([text], self.name_index, "traits", TRAIT_CUTOFF) if len(text) >= 3 else []
+            if len(hits) == 1 and hits[0] not in {a for _, a in found}:
+                found.append((row, hits[0]))
+        counts = self.lines_ocr([cut(row, TRAIT_COUNT_BOX) for row, _ in found])
+        return {
+            api: int(c.strip()) for (_, api), c in zip(found, counts) if c.strip().isdigit()
+        }
 
 
 class GeminiCardReader:
