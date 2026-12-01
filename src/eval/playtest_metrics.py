@@ -21,6 +21,12 @@ BA KET CUC CUA MOT O, KHONG GOP:
 
 Chi man `verified` duoc cham; man `draft` bi bo qua va DEM ra de bao cao.
 
+Bat reroll / do tre cua offer k > 0 tinh tu `at_s` cua offer TRUOC, khong phai cua
+chinh no: doc ra dung the moi thi chac chan da sau luc bam doi (khong ai doc duoc the
+chua hien), con the cu cua o doi thi khac the moi nen khong the tinh nham. Nguoi gan
+nhan dat `at_s` theo luc THAY the - lech 0,1-0,5 s, va lech 1,45 s khi nguoi choi an
+man chon lui ngay sau khi bam (`minh_03` 2-1). Doc som thi do tre ghi 0.
+
 `lead_s`: lan doc som hon `open_s` mot chut van thuoc man do. Nhan va run lay mau
 o hai nhip khac nhau, nen "man mo luc nao" lech nhau vai tram ms; loai lan doc
 do di se lam mot he thong doc dung trong nhu khong doc gi.
@@ -152,7 +158,8 @@ def _score_screen(screen: ScreenLabel, events: list[ReadEvent], report: Playtest
 
         last = k == len(screen.offers) - 1
         # Offer cuoi hien toi luc man dong, nen tinh ca lan doc dung vao close_s.
-        start = float("-inf") if k == 0 else offer.at_s   # offer dau: tinh ca lan doc som (da loc theo lead_s)
+        # Offer dau: tinh ca lan doc som (da loc theo lead_s); offer sau: tu luc offer truoc hien.
+        start = float("-inf") if k == 0 else screen.offers[k - 1].at_s
         in_window = [e for e in events if start <= e.t < end or (last and e.t == end)]
         before_end = [e for e in events if e.t < end or (last and e.t <= end)]
         shown = before_end[-1] if before_end else None

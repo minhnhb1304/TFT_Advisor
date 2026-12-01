@@ -2,18 +2,21 @@
 
 > Đọc mục này trước khi bắt đầu phiên mới. Lịch sử dự án: [`dev_log.md`](../dev_log.md).
 
-## ⏱️ Trạng thái 2026-12-01 — đọc mục này trước
+## ⏱️ Trạng thái 2026-12-02 — đọc mục này trước
 
 Hạn nộp: **~2027-01-20** (16 tuần từ 30-09). Trừ ngược: **4 tuần cuối viết luận văn**, **tuần 12
-đóng băng số**. 1233 test xanh.
+đóng băng số**. 1246 test xanh.
 
 > Mọi mục **§1–§7 bên dưới là LỊCH SỬ** (09-09). Chúng ghi lại phép đo đã làm, giữ để tra cứu —
 > nhưng kế hoạch hiện hành là mục này.
 
-> **2026-12-01: đã chạy live 3 ván, không dính Vanguard ([dev_log §22](../dev_log.md)). Từ 12-02 đổi set, nên mọi việc tiếp theo làm trên video 18.6.** Sau khi tối ưu (`dfde1d2`), một ô lõi một bậc đọc mất 17–35 ms khi game chạy. Còn chậm ở lần đọc đầu mỗi màn (2,6–4,6 s), việc tiếp theo theo thứ tự:
-> 1. Bảng tộc/hệ ~2,5 s khi game chạy (máy rảnh ~450 ms). OCR tộc/hệ còn đọc lệch giữa các khung (cùng màn ra Coven 2 rồi 6); chưa có nhãn để biết lần nào đúng.
-> 2. Thẻ lõi nhiều bậc (I/II/III, +/++) vẫn OCR cả thẻ, ~1,4–1,9 s khi game chạy, vì rec không det hay rơi chữ "I".
-> 3. Metric `reroll_recall`/`offers_never_correct` chưa có dung sai cho lần đọc sớm hơn `at_s` của nhãn: hỏi người dùng trước khi sửa, vì đây là số liệu cho báo cáo.
+> **2026-12-02: hai chỗ chậm của ván live 3 đã sửa trên video ([dev_log §23](../dev_log.md)).** Bảng tộc/hệ đọc theo dòng: ổn định giữa các khung 57% → 99%, p50 ~350 → 112 ms (máy rảnh). Thẻ nhiều bậc chốt từ tiêu đề theo vòng chào + bậc hiếm (thẻ đã chốt trên màn, hoặc màu icon): 65/74 không phải OCR cả thẻ, 0 sai, trung bình 244 → 40 ms. Chưa đo khi game chạy (đã đổi set). Việc còn lại:
+> 1. ~~Metric `at_s`~~ **Xong (12-02):** bắt reroll/độ trễ của offer k > 0 tính từ `at_s` của offer trước. Chấm lại run 12-02 trên 5 video verified: bắt reroll 0,57–0,86 → 1,0, offer không bao giờ đúng 12 → 0. Số cũ trong báo cáo (nếu có) phải chấm lại.
+> 2. **Nhãn tộc/hệ (đã chốt 12-02):** 5 video verified (15 màn), ghi mọi dòng đang hiện trên bảng (kể cả chưa kích hoạt), lấy ở `at_s` của offer đầu. Điền sẵn bằng bộ đọc theo dòng, người chơi duyệt trong `scripts/review_playtest_labels.py` (cần thêm khung sửa tộc/hệ), rồi chấm bộ đọc.
+> 3. (Nhỏ) 9/74 thẻ nhiều bậc còn OCR cả thẻ: 3 họ không tách được bằng vòng/bậc, và lần đọc đầu màn khi thẻ nhiều bậc rơi vào ô đọc trước lúc màu icon chưa rõ.
+> 4. Đến khi có nhãn tộc/hệ, độ đúng của bảng tộc/hệ mới đo bằng độ ổn định giữa khung, chưa so với đáp án.
+
+> **2026-12-01: đã chạy live 3 ván, không dính Vanguard ([dev_log §22](../dev_log.md)).** Lần đọc đầu mỗi màn còn 2,6–4,6 s khi game chạy, do bảng tộc/hệ (~2,5 s) và thẻ nhiều bậc (~1,4–1,9 s): cả hai đã xử lý ở mục 2026-12-02 ở trên.
 
 > **2026-11-14: có vỏ live `run_live.py`** ([dev_log §19](../dev_log.md)). Việc của bạn trên máy chơi: `git pull`, mở TFT ở chế độ Borderless, chạy `.venv\Scripts\python run_live.py` (mặc định `hybrid`; có khoá Gemini thì đọc bù thẻ OCR sót), chơi qua ít nhất một màn chọn lõi, Ctrl+C để thoát, rồi gửi lại file `data/live_logs/*.jsonl` và ảnh chụp màn hình.
 

@@ -248,6 +248,19 @@ def test_reading_next_offer_early_is_not_wrong():
     assert report.correct == 6
 
 
+def test_reroll_read_before_its_label_is_caught():
+    """Bat reroll va do tre cung tinh lan doc som (truoc day tinh la sot)."""
+    report = evaluate(from_dict(label_dict()), [ev(102.0, "A", "B", "C"), ev(109.6, "A", "D", "C")])
+    assert report.reroll_recall == 1.0 and report.offers_never_correct == 0
+    assert report.latencies_s == [pytest.approx(1.0), 0.0]
+
+
+def test_old_card_read_before_the_reroll_is_not_a_catch():
+    """Cua so offer 2 mo tu luc offer 1 hien, nhung the cu cua o doi khong phai the moi."""
+    report = evaluate(from_dict(label_dict()), [ev(102.0, "A", "B", "C"), ev(109.0, "A", "B", "C")])
+    assert report.reroll_recall == 0.0 and report.offers_never_correct == 1
+
+
 def test_missing_read_and_hud():
     report = evaluate(from_dict(label_dict()), [ev(102.0, "A", "", "C", gold=0)])
     assert report.missing == 2          # o 2 trong ca hai offer
