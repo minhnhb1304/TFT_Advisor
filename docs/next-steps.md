@@ -2,13 +2,18 @@
 
 > Đọc mục này trước khi bắt đầu phiên mới. Lịch sử dự án: [`dev_log.md`](../dev_log.md).
 
-## ⏱️ Trạng thái 2026-11-16 — đọc mục này trước
+## ⏱️ Trạng thái 2026-12-01 — đọc mục này trước
 
 Hạn nộp: **~2027-01-20** (16 tuần từ 30-09). Trừ ngược: **4 tuần cuối viết luận văn**, **tuần 12
-đóng băng số**. 1139 test xanh.
+đóng băng số**. 1233 test xanh.
 
 > Mọi mục **§1–§7 bên dưới là LỊCH SỬ** (09-09). Chúng ghi lại phép đo đã làm, giữ để tra cứu —
 > nhưng kế hoạch hiện hành là mục này.
+
+> **2026-12-01: đã chạy live 3 ván, không dính Vanguard ([dev_log §22](../dev_log.md)). Từ 12-02 đổi set, nên mọi việc tiếp theo làm trên video 18.6.** Sau khi tối ưu (`dfde1d2`), một ô lõi một bậc đọc mất 17–35 ms khi game chạy. Còn chậm ở lần đọc đầu mỗi màn (2,6–4,6 s), việc tiếp theo theo thứ tự:
+> 1. Bảng tộc/hệ ~2,5 s khi game chạy (máy rảnh ~450 ms). OCR tộc/hệ còn đọc lệch giữa các khung (cùng màn ra Coven 2 rồi 6); chưa có nhãn để biết lần nào đúng.
+> 2. Thẻ lõi nhiều bậc (I/II/III, +/++) vẫn OCR cả thẻ, ~1,4–1,9 s khi game chạy, vì rec không det hay rơi chữ "I".
+> 3. Metric `reroll_recall`/`offers_never_correct` chưa có dung sai cho lần đọc sớm hơn `at_s` của nhãn: hỏi người dùng trước khi sửa, vì đây là số liệu cho báo cáo.
 
 > **2026-11-14: có vỏ live `run_live.py`** ([dev_log §19](../dev_log.md)). Việc của bạn trên máy chơi: `git pull`, mở TFT ở chế độ Borderless, chạy `.venv\Scripts\python run_live.py` (mặc định `hybrid`; có khoá Gemini thì đọc bù thẻ OCR sót), chơi qua ít nhất một màn chọn lõi, Ctrl+C để thoát, rồi gửi lại file `data/live_logs/*.jsonl` và ảnh chụp màn hình.
 
