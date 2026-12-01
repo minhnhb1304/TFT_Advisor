@@ -36,6 +36,12 @@ SLOTS = 3
 # theo goc van con mot buoc khop gan dung. Nguong CHAT: mot goi y sai ma trong
 # co ve dung con te hon la khong doc duoc, vi nguoi choi khong co cach nao biet.
 FUZZY_CUTOFF = 0.82
+# Ten loi luon nam o dong tren cung cua o chu (y ~14-42 / 185 px). Chi nhan dang dai
+# nay, khong det, ton ~8 ms thay vi ~230 ms cho OCR ca the (12 video, 2026-12-01).
+TITLE_BAND = 0.28
+# Hau to bac cua ten: "Phuoc Lanh Vu Tru III", "Thung Phe Lieu+". Nhan dang khong det
+# hay rot mot chu "I" (III -> II, II -> I), nen loi thuoc ho nhieu bac luon doc lai day du.
+TIER_SUFFIX = re.compile(r"(\s+(i{1,3}|iv)|\s*\+{1,2})$")
 TRAIT_COUNT = re.compile(r"^\d$")
 TRAIT_NOISE = re.compile(r"[/>]")
 
@@ -75,6 +81,14 @@ def resolve_name(
     return list(table[best]) if best else []
 
 
+def tiered_augments(index: NameIndex) -> frozenset[str]:
+    """apiName cua cac loi co ban khac bac trung ten goc (I/II/III, +/++)."""
+    families: dict[str, set[str]] = {}
+    for norm, apis in index.by_norm.get("augments", {}).get("vi", {}).items():
+        families.setdefault(TIER_SUFFIX.sub("", norm), set()).update(apis)
+    return frozenset(a for apis in families.values() if len(apis) > 1 for a in apis)
+
+
 class CardReader(Protocol):
     """Giao dien ma LiveSession phu thuoc vao."""
 
@@ -96,12 +110,15 @@ class OcrCardReader:
         name_index: NameIndex,
         *,
         ocr: Any | None = None,
+        title_ocr: Any | None = None,
         cutoff: float = FUZZY_CUTOFF,
     ) -> None:
         self.regions = regions
         self.name_index = name_index
         self.cutoff = cutoff
         self._ocr = ocr
+        self._title_ocr = title_ocr
+        self._tiered = tiered_augments(name_index)
 
     @property
     def ocr(self) -> Any:
@@ -111,10 +128,21 @@ class OcrCardReader:
             self._ocr = read_full
         return self._ocr
 
+    @property
+    def title_ocr(self) -> Any:
+        if self._title_ocr is None:
+            from ..vision.ocr_engine import read_line  # noqa: PLC0415 - nap tre, model nang
+
+            self._title_ocr = read_line
+        return self._title_ocr
+
     def read_slot(self, frame: np.ndarray, slot: int) -> CardRead:
         from ..vision.preprocess import ocr_texts  # noqa: PLC0415
 
         crop = self.regions.crop(frame, SCREEN, f"card_text_{slot}")
+        fast = self._read_title(crop, slot)
+        if fast is not None:
+            return fast
         texts = [t for t in ocr_texts(self.ocr(crop)) if t.strip()]
         raw_title = texts[0] if texts else ""
         body = " ".join(texts[1:])
@@ -141,6 +169,36 @@ class OcrCardReader:
             confidence=0.6 if ambiguous else 1.0,
             reason=(f"OCR {raw_title!r} khớp {display}"
                     + (" — cặp trùng tên, giữ cả hai" if ambiguous else "")),
+        )
+
+    def peek_title(self, frame: np.ndarray, slot: int) -> tuple[str, ...]:
+        """Ten doc nhanh tu dai tieu de (~10 ms), de biet the da dung yen chua.
+
+        Co the sai bac (III -> II): chi dung de so hai khung voi nhau, KHONG phai ket qua.
+        """
+        crop = self.regions.crop(frame, SCREEN, f"card_text_{slot}")
+        return tuple(self._title_names(crop)[1])
+
+    def _title_names(self, crop: np.ndarray) -> tuple[list[str], list[str]]:
+        from ..vision.preprocess import ocr_texts  # noqa: PLC0415
+
+        band = crop[: max(1, int(crop.shape[0] * TITLE_BAND))]
+        texts = [t for t in ocr_texts(self.title_ocr(band)) if t.strip()]
+        return texts, resolve_name(texts, self.name_index, "augments", self.cutoff)
+
+    def _read_title(self, crop: np.ndarray, slot: int) -> CardRead | None:
+        """Duong nhanh: chi dai tieu de. None = khong chac, doc lai ca the.
+
+        Chi nhan khi ra dung MOT loi va loi do khong thuoc ho nhieu bac. Mo ta
+        (`body`) bo trong - no chi di vao log, khong vao cham diem.
+        """
+        texts, api_names = self._title_names(crop)
+        if len(api_names) != 1 or api_names[0] in self._tiered:
+            return None
+        display = self.name_index.display_name(api_names[0], "augments", "vi") or texts[0]
+        return CardRead(
+            slot=slot, title=display, body="", api_names=tuple(api_names),
+            confidence=1.0, reason=f"OCR tiêu đề {texts[0]!r} khớp {display}",
         )
 
     def read_traits(self, frame: np.ndarray) -> dict[str, int]:
@@ -248,6 +306,9 @@ class HybridCardReader:
         if fallback.api_names:
             return fallback
         return replace(card, reason=f"{card.reason}; Gemini: {fallback.reason}")
+
+    def peek_title(self, frame: np.ndarray, slot: int) -> tuple[str, ...]:
+        return self.ocr.peek_title(frame, slot)
 
     def read_traits(self, frame: np.ndarray) -> dict[str, int]:
         traits = self.gemini.cached_traits(frame)

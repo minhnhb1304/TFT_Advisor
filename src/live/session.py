@@ -72,6 +72,15 @@ class LiveSession:
         self.screen_tracker = AugmentScreenTracker(self.regions, stable_frames=self.stable_frames)
         self._cards: list[CardRead | None] = [None] * SLOTS
         self._traits: dict[str, int] = {}
+        # Toc/he da doc duoc o man chon loi hien tai chua. Trong luc chon loi ban co
+        # khong doi, ma OCR bang toc/he ton hon doc mot o the (minh_06: ~450 ms so voi
+        # ~250 ms) - doc lai sau moi lan reroll la phi.
+        self._screen_traits_read = False
+        # Chot the som theo TEN: hai khung lien tiep doc tieu de ra cung ten thi hien
+        # luon, khong doi anh dung yen - con tro chuot luot qua the lam lech anh (~7 >
+        # nguong 2) nen cac o tung bi doc lan luot, tre toi 1,5 s (minh_06 4-2).
+        self._peeks: list[tuple[str, ...]] = [()] * SLOTS
+        self._shown: list[tuple[str, ...]] = [()] * SLOTS
         self._rerolls = RerollState()
         self._in_screen = False
         self._last_present_t = float("-inf")
@@ -123,6 +132,9 @@ class LiveSession:
         """Nguoi dung bam doc lai (F3 / nut Quet lai)."""
         self.screen_tracker.force_refresh()
         self._last_emit = None
+        self._screen_traits_read = False
+        self._peeks = [()] * SLOTS
+        self._shown = [()] * SLOTS
 
     def seek(self, t: float) -> None:
         """Replay tua. Lui ve qua khu thi coi nhu van moi; tua toi gan thi giu HUD da doc.
@@ -164,6 +176,9 @@ class LiveSession:
             self.screen_tracker.reset()
             self._cards = [None] * SLOTS
             self._last_emit = None
+            self._screen_traits_read = False
+            self._peeks = [()] * SLOTS
+            self._shown = [()] * SLOTS
             self._read_stage_in_screen(frame, latency)
             self._screen_stage = self.game_tracker.state().stage
             if self.held_tracker is not None:
@@ -172,17 +187,32 @@ class LiveSession:
             self._rerolls = reading.to_reroll_state(self._rerolls)
 
         ready = self.screen_tracker.update(frame.image, [r.state for r in reading.reads])
-        if not ready:
+        t0 = time.perf_counter()
+        early = self._agreed_titles(frame, ready)
+        if early:
+            latency["peek"] = (time.perf_counter() - t0) * 1000.0
+        if not ready and not early:
             return Idle(t, screen_visible=True)
 
         t0 = time.perf_counter()
-        for slot in ready:
+        for slot in sorted((*ready, *early)):
+            t_slot = time.perf_counter()
             try:
                 self._cards[slot] = self.card_reader.read_slot(frame.image, slot)
             except Exception as exc:                  # noqa: BLE001
                 self._cards[slot] = CardRead(slot, "", "", (), 0.0, f"lỗi đọc thẻ: {exc}")
+            # Tung o rieng: log live cho biet o nao duoc doc lai va ton bao nhieu.
+            latency[f"card_{slot}"] = (time.perf_counter() - t_slot) * 1000.0
+            self._shown[slot] = self._peeks[slot] if slot in early else tuple(self._cards[slot].api_names)
+        # Chi o DA DUNG YEN moi xong: o chot som van cho doc lai mot lan khi anh yen,
+        # de icon the (mau cho dai loi da chon) cat tu khung khong con truot.
         self.screen_tracker.mark_read(ready)
-        traits = self._read_traits(frame)
+        if self._screen_traits_read:
+            traits = dict(self._traits)
+        else:
+            t_traits = time.perf_counter()
+            traits = self._read_traits(frame)
+            latency["traits"] = (time.perf_counter() - t_traits) * 1000.0
         latency["cards"] = (time.perf_counter() - t0) * 1000.0
 
         cards = tuple(self._cards[i] or CardRead(i, "", "", (), 0.0, "chưa đọc") for i in range(SLOTS))
@@ -367,6 +397,27 @@ class LiveSession:
             return None
         return derive_game_id(self.source_id, self._game_index)
 
+    def _agreed_titles(self, frame: Frame, ready: Sequence[int]) -> tuple[int, ...]:
+        """O chua du khung yen nhung hai khung lien tiep doc tieu de ra cung mot ten moi."""
+        peek = getattr(self.card_reader, "peek_title", None)
+        if peek is None:
+            return ()
+        candidates = self.screen_tracker.peekable(exclude=ready)
+        agreed = []
+        for slot in range(SLOTS):
+            if slot not in candidates:
+                self._peeks[slot] = ()            # phai LIEN TIEP: khung lat/da doc thi dem lai
+                continue
+            try:
+                key = tuple(peek(frame.image, slot))
+            except Exception:                     # noqa: BLE001 - doc thu hong thi cho anh yen nhu cu
+                key = ()
+            # Vua bam doi ma tieu de van la the cu (`_shown`) thi chua chot.
+            if key and key == self._peeks[slot] and key != self._shown[slot]:
+                agreed.append(slot)
+            self._peeks[slot] = key
+        return tuple(agreed)
+
     def _read_traits(self, frame: Frame) -> dict[str, int]:
         try:
             traits = self.card_reader.read_traits(frame.image)
@@ -374,6 +425,8 @@ class LiveSession:
             traits = {}
         if traits:
             self._traits = traits
+            # Doc rong (OCR hong) thi lan doc sau o man nay thu lai.
+            self._screen_traits_read = True
         return dict(self._traits)
 
     # -- noi bo ------------------------------------------------------------

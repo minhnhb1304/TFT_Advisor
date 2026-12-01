@@ -89,6 +89,7 @@ class FakeCardReader:
 
     name: str = "fake"
     calls: list[tuple[int, int]] = field(default_factory=list)
+    trait_calls: int = 0
 
     def read_slot(self, image, slot: int) -> CardRead:
         x0 = (410, 820, 1230)[slot]
@@ -97,6 +98,7 @@ class FakeCardReader:
         return CardRead(slot, f"card{value}", "", (f"DA_{value}",), 1.0, "ok")
 
     def read_traits(self, image) -> dict[str, int]:
+        self.trait_calls += 1
         return {"Vanguard": 2}
 
 
@@ -194,6 +196,50 @@ def test_reroll_triggers_reread_of_that_slot_only():
     assert {slot for slot, _ in cards.calls} == {1}           # chỉ đọc lại ô vừa đổi
     assert [tuple(c.api_names)[0] for c in ev.cards] == ["DA_60", "DA_150", "DA_60"]
     assert ev.rerolls.available == (True, False, True)
+
+
+def test_traits_are_read_once_per_screen_not_per_reroll():
+    s, reroll, cards, hud = session()
+    first = feed(s, 0.0, 5)
+    reroll.states = ("active", "pressed", "active")
+    s.step(frame(1.0, (60, 60, 60)))
+    reroll.states = ("active", "disabled", "active")
+    ev = feed(s, 1.2, 4, cards=(60, 150, 60))
+
+    assert cards.trait_calls == 1
+    assert "traits" in first.latency_ms and "traits" not in ev.latency_ms
+    assert s.advisor.states[-1].active_traits == {"Vanguard": 2}
+
+
+def test_force_refresh_rereads_traits():
+    s, reroll, cards, hud = session()
+    feed(s, 0.0, 5)
+    s.force_refresh()
+    feed(s, 2.0, 4)
+    assert cards.trait_calls == 2
+
+
+def test_empty_trait_read_is_retried_on_the_next_read():
+    class LateTraits(FakeCardReader):
+        def read_traits(self, image) -> dict[str, int]:
+            self.trait_calls += 1
+            return {} if self.trait_calls == 1 else {"Vanguard": 2}
+
+    cards = LateTraits()
+    s = LiveSession(card_reader=cards, hud_reader=FakeHudReader(), reroll_reader=FakeButtonReader(),
+                    advisor=FakeAdvisor(), regions=regions())
+    feed(s, 0.0, 5)
+    feed(s, 1.0, 5, cards=(60, 60, 210))
+    feed(s, 2.0, 5, cards=(60, 60, 30))
+    assert cards.trait_calls == 2
+
+
+def test_latency_names_each_slot_read():
+    s, reroll, cards, hud = session()
+    first = feed(s, 0.0, 5)
+    ev = feed(s, 1.0, 5, cards=(60, 60, 210))
+    assert {"card_0", "card_1", "card_2"} <= set(first.latency_ms)
+    assert {k for k in ev.latency_ms if k.startswith("card_")} == {"card_2"}
 
 
 def test_two_quick_rerolls_are_both_caught():
@@ -533,3 +579,72 @@ def test_idle_inside_screen_never_carries_state():
     feed(s, 0.0, 5)
     idle = s.step(frame(1.2))
     assert isinstance(idle, Idle) and idle.state is None
+
+
+# --- chot the som theo ten doc tu tieu de ------------------------------------
+
+
+@dataclass
+class PeekCardReader(FakeCardReader):
+    """Tên theo độ sáng LÀM TRÒN 50: lệch nhỏ (con trỏ chuột) không đổi tên, như thẻ thật."""
+
+    peeks: int = 0
+
+    @staticmethod
+    def _value(image, slot: int) -> int:
+        return round(int(image[600, (410, 820, 1230)[slot] + 10, 0]) / 50) * 50
+
+    def read_slot(self, image, slot: int) -> CardRead:
+        value = self._value(image, slot)
+        self.calls.append((slot, value))
+        return CardRead(slot, f"card{value}", "", (f"DA_{value}",), 1.0, "ok")
+
+    def peek_title(self, image, slot: int) -> tuple[str, ...]:
+        self.peeks += 1
+        return (f"DA_{self._value(image, slot)}",)
+
+
+def peek_session() -> tuple[LiveSession, FakeButtonReader, PeekCardReader]:
+    reroll, cards = FakeButtonReader(), PeekCardReader()
+    s = LiveSession(card_reader=cards, hud_reader=FakeHudReader(), reroll_reader=reroll,
+                    advisor=FakeAdvisor(), regions=regions())
+    return s, reroll, cards
+
+
+def test_cursor_flicker_does_not_hold_back_a_card_whose_title_is_stable():
+    """Con trỏ lướt qua ô 1 làm ảnh lệch ~8 mỗi khung: ảnh không bao giờ 'yên', tên thì yên."""
+    s, reroll, cards = peek_session()
+    events = [s.step(frame(i * 0.2, (60 + 8 * (i % 2), 100, 100))) for i in range(4)]
+    shown = [e for e in events if isinstance(e, AdviceReady)]
+    assert shown and [c.api_names for c in shown[-1].cards] == [("DA_50",), ("DA_100",), ("DA_100",)]
+
+
+def test_a_flipping_card_is_never_peeked():
+    s, reroll, cards = peek_session()
+    for i in range(4):
+        s.step(frame(i * 0.2, (60 if i % 2 else 160, 100, 100)))
+    assert not any(slot == 0 for slot, _ in cards.calls)
+
+
+def test_old_title_right_after_a_reroll_press_is_not_shown_again():
+    s, reroll, cards = peek_session()
+    feed(s, 0.0, 5, cards=(100, 100, 100))
+    cards.calls.clear()
+    reroll.states = ("pressed", "active", "active")
+    s.step(frame(1.0, (100, 100, 100)))
+    reroll.states = ("disabled", "active", "active")
+    for i in range(2):                                        # thẻ cũ còn trên màn
+        s.step(frame(1.2 + i * 0.2, (100, 100, 100)))
+    assert cards.calls == []
+    ev = feed(s, 1.6, 3, cards=(200, 100, 100))
+    assert isinstance(ev, AdviceReady) and ev.cards[0].api_names == ("DA_200",)
+
+
+def test_early_card_is_read_once_more_when_the_image_settles():
+    """Icon thẻ cho dải lõi đã chọn phải cắt từ khung yên, không phải khung còn trượt."""
+    s, reroll, cards = peek_session()
+    for i in range(2):
+        s.step(frame(i * 0.2, (60 + 8 * (i % 2), 100, 100)))
+    feed(s, 0.4, 4, cards=(60, 100, 100))
+    assert [slot for slot, _ in cards.calls].count(0) == 2
+    assert not s.screen_tracker.slots[0].pending

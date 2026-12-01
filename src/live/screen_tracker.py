@@ -31,6 +31,9 @@ from ..capture.regions import ScreenRegions
 SCREEN = "augment_select"
 SLOTS = 3
 THUMB_SIZE = (48, 12)          # (w, h) - du thay chu doi, du nho de khong nhay theo nhieu
+# Lech >= nguong nay giua hai khung = the dang lat (20-90, xem tren). Duoi nguong co the
+# chi la con tro chuot di qua chu (~7, minh_06 4-2): doc thu tieu de duoc.
+FLIP_THR = 20.0
 
 
 def make_thumb(image: np.ndarray, regions: ScreenRegions, slot: int) -> np.ndarray:
@@ -57,8 +60,10 @@ class SlotTracker:
     steady: int = 0
     pending: bool = True                      # dang cho doc lai
     pressed: bool = False                     # da thay bam nut ke tu lan doc cuoi
+    last_diff: float = float("inf")           # lech so voi khung truoc
 
     def observe(self, thumb: np.ndarray, pressed: bool, settle_thr: float, change_thr: float) -> None:
+        self.last_diff = thumb_diff(self.last_thumb, thumb)
         if pressed:
             self.pressed = True
             self.pending = True
@@ -126,6 +131,13 @@ class AugmentScreenTracker:
         return tuple(
             i for i, t in enumerate(self.slots)
             if t.ready(self.stable_frames, self.press_stable_frames)
+        )
+
+    def peekable(self, exclude: Sequence[int] = ()) -> tuple[int, ...]:
+        """O dang cho doc, chua du khung yen, nhung khong con lat: doc thu tieu de duoc."""
+        return tuple(
+            i for i, t in enumerate(self.slots)
+            if i not in exclude and t.pending and t.last_diff < FLIP_THR
         )
 
     def mark_read(self, slots: Sequence[int]) -> None:

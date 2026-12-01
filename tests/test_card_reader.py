@@ -100,3 +100,67 @@ def test_gemini_calls_count_network_reads_only() -> None:
     gemini.read_slot(FRAME, 0)              # cung khung: khong goi lai reader
     gemini.read_slot(FRAME + 1, 0)          # khung moi nhung trung cache aHash
     assert gemini.calls == 1
+
+
+# --- OcrCardReader: duong nhanh dai tieu de --------------------------------
+
+from pathlib import Path  # noqa: E402
+
+import pytest  # noqa: E402
+
+from src.capture.regions import Region, ScreenRegions  # noqa: E402
+from src.knowledge.name_index import NameIndex  # noqa: E402
+from src.live.card_reader import OcrCardReader, tiered_augments  # noqa: E402
+
+INDEX = Path("data/name_index.json")
+needs_index = pytest.mark.skipif(not INDEX.exists(), reason="chua chay scripts/build_name_index.py")
+BIG = np.zeros((1080, 1920, 3), dtype=np.uint8)
+
+
+def _regions() -> ScreenRegions:
+    return ScreenRegions(
+        screens={"augment_select": {"card_text_0": Region.from_pixels(410, 515, 690, 700, 1920, 1080)}},
+        blockers={}, meta={},
+    )
+
+
+def _ocr_reader(title: list[str], full: list[str]) -> tuple[OcrCardReader, list[int]]:
+    full_calls: list[int] = []
+
+    def full_ocr(img: np.ndarray) -> list[str]:
+        full_calls.append(img.shape[0])
+        return full
+
+    reader = OcrCardReader(_regions(), NameIndex.load(INDEX), ocr=full_ocr, title_ocr=lambda img: title)
+    return reader, full_calls
+
+
+@needs_index
+def test_single_tier_title_skips_the_full_read() -> None:
+    reader, full_calls = _ocr_reader(["Ăn Trộm"], ["sai"])
+    card = reader.read_slot(BIG, 0)
+    assert card.api_names == ("DA_Pilfer",)
+    assert full_calls == []
+
+
+@needs_index
+def test_tiered_title_is_read_again_in_full() -> None:
+    """Nhan dang khong det hay doc 'III' thanh 'II' - ten nhieu bac khong tin duong nhanh."""
+    reader, full_calls = _ocr_reader(["Phước Lành Vũ Trụ II"], ["Phước Lành Vũ Trụ III", "mô tả"])
+    card = reader.read_slot(BIG, 0)
+    assert card.api_names == ("DA_CelestialBlessingIII",)
+    assert len(full_calls) == 1
+
+
+@needs_index
+def test_unreadable_title_falls_back_to_full_read() -> None:
+    reader, full_calls = _ocr_reader([], ["Ăn Trộm"])
+    assert reader.read_slot(BIG, 0).api_names == ("DA_Pilfer",)
+    assert len(full_calls) == 1
+
+
+@needs_index
+def test_tier_families_cover_numerals_and_plus() -> None:
+    tiered = tiered_augments(NameIndex.load(INDEX))
+    assert {"DA_CelestialBlessingII", "DA_CelestialBlessingIII", "DA_SalvageBinPlus"} <= tiered
+    assert "DA_Pilfer" not in tiered

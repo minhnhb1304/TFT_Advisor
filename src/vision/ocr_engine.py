@@ -57,6 +57,14 @@ def read_full(img: np.ndarray) -> Any:
     return engine()(img, use_det=True, use_cls=True)
 
 
+def read_line(img: np.ndarray) -> Any:
+    """Chi nhan dang (khong det/cls) mot dai chu mot dong da cat san, vd tieu de the loi.
+
+    Khong phu thuoc RECOGNIZE_ONLY: noi goi da chon cat san mot dong, chay det la thua.
+    """
+    return engine()(img, use_det=False, use_cls=False)
+
+
 def recognize(img: np.ndarray) -> Any:
     """OCR cho crop da cat san: chi chay buoc nhan dang khi RECOGNIZE_ONLY."""
     if RECOGNIZE_ONLY:
