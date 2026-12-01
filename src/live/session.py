@@ -198,7 +198,9 @@ class LiveSession:
         for slot in sorted((*ready, *early)):
             t_slot = time.perf_counter()
             try:
-                self._cards[slot] = self.card_reader.read_slot(frame.image, slot)
+                self._cards[slot] = self.card_reader.read_slot(
+                    frame.image, slot, self._screen_stage, self._peers(slot)
+                )
             except Exception as exc:                  # noqa: BLE001
                 self._cards[slot] = CardRead(slot, "", "", (), 0.0, f"lỗi đọc thẻ: {exc}")
             # Tung o rieng: log live cho biet o nao duoc doc lai va ton bao nhieu.
@@ -396,6 +398,13 @@ class LiveSession:
         if not self.source_id:
             return None
         return derive_game_id(self.source_id, self._game_index)
+
+    def _peers(self, slot: int) -> tuple[str, ...]:
+        """Loi da chot (mot ten) o cac o khac cua man nay - cung bac voi o `slot`."""
+        return tuple(
+            c.api_names[0] for i, c in enumerate(self._cards)
+            if i != slot and c is not None and len(c.api_names) == 1
+        )
 
     def _agreed_titles(self, frame: Frame, ready: Sequence[int]) -> tuple[int, ...]:
         """O chua du khung yen nhung hai khung lien tiep doc tieu de ra cung mot ten moi."""

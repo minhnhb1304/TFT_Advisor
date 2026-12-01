@@ -96,12 +96,19 @@ def run_session(src, regions, index, fps: float, start: float, end: float | None
     CHAN DOAN cho tang doc, khong phai hanh vi san pham: no dung moc thoi gian
     tu nhan de biet quet o dau. Khong bao cao no nhu ket qua dau-cuoi.
     """
+    from src.knowledge.augment_features import FeatureTable
     from src.live.card_reader import OcrCardReader
     from src.live.events import AdviceReady
     from src.live.session import LiveSession
 
+    # Giong build_session cua vo live: luot chao + bac de chot loi ho nhieu bac.
+    features = FeatureTable.load(ROOT / "data" / "augment_features.json").features
     session = LiveSession(
-        card_reader=OcrCardReader(regions, index),
+        card_reader=OcrCardReader(
+            regions, index,
+            offer_rounds={a: f.offer_rounds for a, f in features.items()},
+            rarity={a: f.tier for a, f in features.items()},
+        ),
         hud_reader=HudReader.load(regions),
         reroll_reader=RerollButtonReader.load(regions),
         advisor=_NullAdvisor(),

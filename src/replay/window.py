@@ -49,9 +49,9 @@ def build_session(
 
         reader: Any = GeminiCardReader(AugmentReader.load(regions))
         if card_reader == "hybrid":
-            reader = HybridCardReader(OcrCardReader(regions, name_index), reader)
+            reader = HybridCardReader(_ocr_reader(regions, settings, name_index), reader)
     else:
-        reader = OcrCardReader(regions, name_index)
+        reader = _ocr_reader(regions, settings, name_index)
     return LiveSession(
         card_reader=reader,
         hud_reader=HudReader.load(regions),
@@ -61,6 +61,17 @@ def build_session(
         source_id=source_id,
         held_tracker=_held_tracker(settings),
         item_tracker=default_item_tracker(settings.root),
+    )
+
+
+def _ocr_reader(regions: ScreenRegions, settings: Any, name_index: NameIndex) -> OcrCardReader:
+    """Bo doc OCR, kem luot chao + bac de chot loi ho nhieu bac tu tieu de."""
+    path = settings.path("augment_features")
+    features = FeatureTable.load(path) if path.exists() else FeatureTable.empty()
+    return OcrCardReader(
+        regions, name_index,
+        offer_rounds={a: f.offer_rounds for a, f in features.features.items()},
+        rarity={a: f.tier for a, f in features.features.items()},
     )
 
 

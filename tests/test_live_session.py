@@ -91,7 +91,7 @@ class FakeCardReader:
     calls: list[tuple[int, int]] = field(default_factory=list)
     trait_calls: int = 0
 
-    def read_slot(self, image, slot: int) -> CardRead:
+    def read_slot(self, image, slot: int, stage: str = "", peers=()) -> CardRead:
         x0 = (410, 820, 1230)[slot]
         value = int(image[600, x0 + 10, 0])
         self.calls.append((slot, value))
@@ -242,6 +242,24 @@ def test_latency_names_each_slot_read():
     assert {k for k in ev.latency_ms if k.startswith("card_")} == {"card_2"}
 
 
+def test_reroll_read_gets_the_other_confirmed_cards_and_stage():
+    """Ba the mot luot chao cung bac: the vua doi duoc biet bac qua hai the con lai."""
+    class Recording(FakeCardReader):
+        seen: list = []
+
+        def read_slot(self, image, slot, stage="", peers=()):
+            self.seen.append((slot, stage, tuple(peers)))
+            return super().read_slot(image, slot, stage, peers)
+
+    cards = Recording()
+    s = LiveSession(card_reader=cards, hud_reader=FakeHudReader(), reroll_reader=FakeButtonReader(),
+                    advisor=FakeAdvisor(), regions=regions())
+    feed(s, 0.0, 5)
+    cards.seen.clear()
+    feed(s, 1.0, 5, cards=(60, 60, 210))
+    assert cards.seen == [(2, s._screen_stage, ("DA_60", "DA_60"))]
+
+
 def test_two_quick_rerolls_are_both_caught():
     """Roll hai ô liền tay, mỗi lần chỉ kịp yên 2 khung (record 2026-09-16, game 2)."""
     s, reroll, cards, hud = session()
@@ -289,7 +307,7 @@ def test_force_refresh_rereads_everything():
 
 def test_unread_slot_is_reported_not_hidden():
     class BlindReader(FakeCardReader):
-        def read_slot(self, image, slot):
+        def read_slot(self, image, slot, stage="", peers=()):
             if slot == 1:
                 return CardRead(1, "", "", (), 0.0, "OCR không đọc được")
             return super().read_slot(image, slot)
@@ -303,7 +321,7 @@ def test_unread_slot_is_reported_not_hidden():
 
 def test_no_readable_card_gives_status_not_silence():
     class DeadReader(FakeCardReader):
-        def read_slot(self, image, slot):
+        def read_slot(self, image, slot, stage="", peers=()):
             return CardRead(slot, "", "", (), 0.0, "OCR trắng")
 
     s, reroll, cards, hud = session()
@@ -447,7 +465,7 @@ def test_live_core_never_imports_qt():
 
 def test_choices_keep_their_screen_slot_when_an_earlier_slot_is_unread():
     class BlindFirst(FakeCardReader):
-        def read_slot(self, image, slot):
+        def read_slot(self, image, slot, stage="", peers=()):
             if slot == 0:
                 return CardRead(0, "U.R.F", "", (), 0.0, "không khớp tên")
             return super().read_slot(image, slot)
@@ -594,7 +612,7 @@ class PeekCardReader(FakeCardReader):
     def _value(image, slot: int) -> int:
         return round(int(image[600, (410, 820, 1230)[slot] + 10, 0]) / 50) * 50
 
-    def read_slot(self, image, slot: int) -> CardRead:
+    def read_slot(self, image, slot: int, stage: str = "", peers=()) -> CardRead:
         value = self._value(image, slot)
         self.calls.append((slot, value))
         return CardRead(slot, f"card{value}", "", (f"DA_{value}",), 1.0, "ok")

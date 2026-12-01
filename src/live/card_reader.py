@@ -20,12 +20,13 @@ import difflib
 import re
 import time
 from dataclasses import replace
-from typing import Any, Protocol, Sequence
+from typing import Any, Mapping, Protocol, Sequence
 
 import numpy as np
 
 from ..capture.regions import ScreenRegions
 from ..knowledge.augment_catalog import normalize
+from ..knowledge.augment_features import OFFER_ROUNDS
 from ..knowledge.name_index import NameIndex
 from ..vision.augment_reader import AugmentReader, CardRead
 
@@ -40,7 +41,9 @@ FUZZY_CUTOFF = 0.82
 # nay, khong det, ton ~8 ms thay vi ~230 ms cho OCR ca the (12 video, 2026-12-01).
 TITLE_BAND = 0.28
 # Hau to bac cua ten: "Phuoc Lanh Vu Tru III", "Thung Phe Lieu+". Nhan dang khong det
-# hay rot mot chu "I" (III -> II, II -> I), nen loi thuoc ho nhieu bac luon doc lai day du.
+# hay rot mot chu "I" (III -> II, II -> I), nen ten tieu de chi cho biet HO. Trong ho, luot
+# chao (Plus o 3-2, PlusPlus o 4-2) va bac hiem (mau icon) tach duoc 43/46 ho; con lai
+# thi doc lai day du.
 TIER_SUFFIX = re.compile(r"(\s+(i{1,3}|iv)|\s*\+{1,2})$")
 # Bang toc/he: moi toc/he mot dong cao co dinh (53 px trong crop 238x534 o 1080p, do tren
 # minh_06). Trong dong: so luong o x 108-134, ten o x >= 132, nua tren dong; nua duoi la
@@ -90,12 +93,17 @@ def resolve_name(
     return list(table[best]) if best else []
 
 
-def tiered_augments(index: NameIndex) -> frozenset[str]:
-    """apiName cua cac loi co ban khac bac trung ten goc (I/II/III, +/++)."""
+def augment_families(index: NameIndex) -> dict[str, frozenset[str]]:
+    """apiName -> ca ho trung ten goc (I/II/III, +/++), chi cho loi co ban khac bac."""
     families: dict[str, set[str]] = {}
     for norm, apis in index.by_norm.get("augments", {}).get("vi", {}).items():
         families.setdefault(TIER_SUFFIX.sub("", norm), set()).update(apis)
-    return frozenset(a for apis in families.values() if len(apis) > 1 for a in apis)
+    return {a: frozenset(apis) for apis in families.values() if len(apis) > 1 for a in apis}
+
+
+def tiered_augments(index: NameIndex) -> frozenset[str]:
+    """apiName cua cac loi co ban khac bac trung ten goc (I/II/III, +/++)."""
+    return frozenset(augment_families(index))
 
 
 class CardReader(Protocol):
@@ -103,7 +111,9 @@ class CardReader(Protocol):
 
     name: str
 
-    def read_slot(self, frame: np.ndarray, slot: int) -> CardRead: ...
+    def read_slot(
+        self, frame: np.ndarray, slot: int, stage: str = "", peers: Sequence[str] = ()
+    ) -> CardRead: ...
 
     def read_traits(self, frame: np.ndarray) -> dict[str, int]: ...
 
@@ -122,6 +132,8 @@ class OcrCardReader:
         title_ocr: Any | None = None,
         lines_ocr: Any | None = None,
         cutoff: float = FUZZY_CUTOFF,
+        offer_rounds: Mapping[str, Sequence[str]] | None = None,
+        rarity: Mapping[str, int | None] | None = None,
     ) -> None:
         self.regions = regions
         self.name_index = name_index
@@ -129,7 +141,10 @@ class OcrCardReader:
         self._ocr = ocr
         self._title_ocr = title_ocr
         self._lines_ocr = lines_ocr
-        self._tiered = tiered_augments(name_index)
+        self._families = augment_families(name_index)
+        # Thieu (rong) = khong loc theo nguon do; ca hai rong thi loi nhieu bac luon doc lai day du.
+        self.offer_rounds = offer_rounds or {}
+        self.rarity = rarity or {}
 
     @property
     def ocr(self) -> Any:
@@ -155,11 +170,13 @@ class OcrCardReader:
             self._lines_ocr = read_lines
         return self._lines_ocr
 
-    def read_slot(self, frame: np.ndarray, slot: int) -> CardRead:
+    def read_slot(
+        self, frame: np.ndarray, slot: int, stage: str = "", peers: Sequence[str] = ()
+    ) -> CardRead:
         from ..vision.preprocess import ocr_texts  # noqa: PLC0415
 
         crop = self.regions.crop(frame, SCREEN, f"card_text_{slot}")
-        fast = self._read_title(crop, slot)
+        fast = self._read_title(crop, slot, frame, stage, peers)
         if fast is not None:
             return fast
         texts = [t for t in ocr_texts(self.ocr(crop)) if t.strip()]
@@ -205,20 +222,61 @@ class OcrCardReader:
         texts = [t for t in ocr_texts(self.title_ocr(band)) if t.strip()]
         return texts, resolve_name(texts, self.name_index, "augments", self.cutoff)
 
-    def _read_title(self, crop: np.ndarray, slot: int) -> CardRead | None:
+    def _read_title(
+        self, crop: np.ndarray, slot: int, frame: np.ndarray, stage: str, peers: Sequence[str]
+    ) -> CardRead | None:
         """Duong nhanh: chi dai tieu de. None = khong chac, doc lai ca the.
 
-        Chi nhan khi ra dung MOT loi va loi do khong thuoc ho nhieu bac. Mo ta
-        (`body`) bo trong - no chi di vao log, khong vao cham diem.
+        Chi nhan khi ra dung MOT loi; loi thuoc ho nhieu bac thi phai chot duoc
+        dung mot thanh vien (`_pick_member`). Mo ta (`body`) bo trong - no chi
+        di vao log, khong vao cham diem.
         """
         texts, api_names = self._title_names(crop)
-        if len(api_names) != 1 or api_names[0] in self._tiered:
+        if len(api_names) != 1:
             return None
-        display = self.name_index.display_name(api_names[0], "augments", "vi") or texts[0]
+        api, note = api_names[0], ""
+        if api in self._families:
+            picked = self._pick_member(self._families[api], frame, stage, peers)
+            if picked is None:
+                return None
+            api, note = picked
+        display = self.name_index.display_name(api, "augments", "vi") or texts[0]
         return CardRead(
-            slot=slot, title=display, body="", api_names=tuple(api_names),
-            confidence=1.0, reason=f"OCR tiêu đề {texts[0]!r} khớp {display}",
+            slot=slot, title=display, body="", api_names=(api,),
+            confidence=1.0, reason=f"OCR tiêu đề {texts[0]!r} khớp {display}{note}",
         )
+
+    def _pick_member(
+        self, family: frozenset[str], frame: np.ndarray, stage: str, peers: Sequence[str]
+    ) -> tuple[str, str] | None:
+        """Mot thanh vien cua ho theo luot chao VA bac hiem, None neu con != 1.
+
+        Loc CA HAI khi co du lieu, khong dung o bo loc dau tien: stage doc sai
+        hay bac doc nham thi hai bo loc mau thuan, ho rong va the duoc doc lai.
+        Thanh vien thieu du lieu (khong co luot/bac) khong bi loai.
+        """
+        members = sorted(family)
+        if stage in OFFER_ROUNDS:
+            members = [m for m in members if not self.offer_rounds.get(m) or stage in self.offer_rounds[m]]
+        rarity = self._rarity(frame, peers) if self.rarity else None
+        if rarity is not None:
+            members = [m for m in members if self.rarity.get(m) in (None, rarity)]
+        if len(members) != 1:
+            return None
+        return members[0], f" (họ nhiều bậc: vòng {stage or '?'}, bậc {rarity or '?'})"
+
+    def _rarity(self, frame: np.ndarray, peers: Sequence[str]) -> int | None:
+        """Bac cua man. Ba the mot luot chao luon cung bac, nen bac cua the khac DA
+        CHOT (tu du lieu, khong can pixel - dung ca luc the dang mo hay bi chuot de)
+        duoc uu tien; khong co thi doc mau icon. Hai nguon khac nhau -> None."""
+        from ..vision.card_rarity import screen_rarity  # noqa: PLC0415 - can cv2
+
+        known = {self.rarity.get(a) for a in peers} - {None}
+        from_peers = known.pop() if len(known) == 1 else None
+        seen = screen_rarity(frame)
+        if from_peers is not None and seen is not None and from_peers != seen:
+            return None
+        return from_peers if from_peers is not None else seen
 
     def read_traits(self, frame: np.ndarray) -> dict[str, int]:
         """Doc bang toc/he ben trai theo TUNG DONG: ten va so luong cat rieng, rec theo lo.
@@ -282,7 +340,9 @@ class GeminiCardReader:
                 self.calls += 1
         return self._last
 
-    def read_slot(self, frame: np.ndarray, slot: int) -> CardRead:
+    def read_slot(
+        self, frame: np.ndarray, slot: int, stage: str = "", peers: Sequence[str] = ()
+    ) -> CardRead:
         reading = self._reading(frame)
         for card in reading.cards:
             if card.slot == slot:
@@ -314,8 +374,10 @@ class HybridCardReader:
         self.ocr = ocr
         self.gemini = gemini
 
-    def read_slot(self, frame: np.ndarray, slot: int) -> CardRead:
-        card = self.ocr.read_slot(frame, slot)
+    def read_slot(
+        self, frame: np.ndarray, slot: int, stage: str = "", peers: Sequence[str] = ()
+    ) -> CardRead:
+        card = self.ocr.read_slot(frame, slot, stage, peers)
         if len(card.api_names) == 1:
             return card
         try:
