@@ -492,3 +492,16 @@ def test_trait_label_fields_roundtrip_and_validate(tmp_path):
     assert any("số lượng tộc/hệ" in e for e in validate(from_dict(data), KNOWN))
     data["screens"][0].update(traits=None)
     assert any("chưa có bảng tộc/hệ" in e for e in validate(from_dict(data), KNOWN))
+
+
+def test_save_payload_refuses_labels_of_another_video(tmp_path):
+    """Tab minh_12 còn mở, server mở lại cùng cổng cho minh_11: không được ghi đè."""
+    path = tmp_path / "minh_11.json"
+    first = label_dict()
+    first["video"] = "minh_11.mp4"
+    save_payload(first, path, KNOWN)
+    other = label_dict()
+    other["video"] = "minh_12.mp4"
+    labels, errors = save_payload(other, path, KNOWN)
+    assert labels is None and "minh_12.mp4" in errors[-1]
+    assert load(path, KNOWN).video == "minh_11.mp4"

@@ -10,6 +10,7 @@ sua 20 phut ma mot o sai lam hong ca file thi lan sau ho se khong dung nua.
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -65,6 +66,14 @@ def save_payload(
     """Kiem payload roi ghi. Con loi -> KHONG ghi, tra ve danh sach loi."""
     labels = from_dict(payload)
     errors = validate(labels, known_augments, known_traits)
+    # Tab cu cua video khac (server mo lai tren cung cong) tung ghi de nhan minh_11
+    # bang nhan minh_12 (2026-12-02): file da co thi video phai trung.
+    path = Path(path)
+    if path.exists():
+        current = json.loads(path.read_text(encoding="utf-8")).get("video")
+        if current and current != labels.video:
+            errors.append(f"trang này là nhãn của {labels.video}, file {path.name} là của {current} "
+                          "— tải lại trang (F5) rồi sửa lại")
     if errors:
         return None, errors
     save(labels, path)
