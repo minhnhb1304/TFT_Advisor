@@ -169,6 +169,16 @@ def test_committed_config_maps_every_label_route():
     assert settings.plan_for_route("standard").key == "fast8"
 
 
+def test_committed_config_follows_econ_resource_rule():
+    """Luat nguoi choi (plan-labels.md): vang Fast > Reroll; luot roll Fast cong nhe, duoi vang/XP."""
+    settings = PlanSettings.from_config(ScoringConfig.load(ROOT / "config/scoring_weights.yaml"))
+    by_key = {p.key: p.econ_type for p in settings.plans}
+    for fast in ("fast9", "fast8"):
+        econ = by_key[fast]
+        assert econ.get("gold", 0) > by_key["reroll"].get("gold", 0), fast
+        assert 0 < econ.get("reroll", 0) < min(econ.get("gold", 0), econ.get("xp", 0)), fast
+
+
 # --- dong phu: goi y phu it nhat 2 loi (next-steps muc 11, 2026-11-21) -------
 
 

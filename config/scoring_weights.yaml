@@ -107,14 +107,14 @@ tuning:
         routes: [fast9]
         eco: 0.20
         power: 0.0
-        econ_type: {gold: 0.10, xp: 0.10, reroll: -0.10}
+        econ_type: {gold: 0.10, xp: 0.10, reroll: 0.02}
         min_hp: 40
       fast8:
         label: "Mạnh ngay, chơi ở 8"
         routes: [fast8, standard]
         eco: -0.10
         power: 0.20
-        econ_type: {xp: 0.05, reroll: -0.10}
+        econ_type: {gold: 0.07, xp: 0.05, reroll: 0.02}
       reroll:
         label: "Reroll"
         routes: [reroll1, reroll2, reroll3]

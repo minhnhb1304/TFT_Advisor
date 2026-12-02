@@ -53,8 +53,10 @@ Phân loại lõi loại "lượt roll" (người chơi duyệt 2026-11-21):
 Đề xuất: một trường gán tay fast / reroll / trung tính cho lõi loại lượt roll, duyệt trên trang
 review; lõi vàng/XP dùng luật chung ở bảng trên.
 
-Config lệch luật (`config/scoring_weights.yaml` `plan_fit.plans`): Fast 8 `gold` 0 < Reroll 0,05
-(phải ngược lại); cả hai Fast có `reroll` −0,10 (phải cộng nhẹ, dưới vàng/XP).
+Config theo luật (**sửa 2026-12-02**, khoá bằng test `test_committed_config_follows_econ_resource_rule`):
+Fast 8 `gold` 0 → 0,07 (> Reroll 0,05); cả hai Fast `reroll` −0,10 → +0,02 (dưới vàng/XP). Dev
+bật 11/15 → 12/15 (trong mẫu: `minh_06` 4-2 Fast 8 nay gợi ý Booster Pack++ như Fast 9). Phụ:
+Fast 8 trùng Fast 9 thường hơn (`dat_01` 3-2), làm vướng mắc #1 rõ hơn.
 
 **Combo Crafted Crafting → lõi trả mảnh (2026-11-21): xong**, luật `crafted_crafting_components` trong [augment-combos.md](augment-combos.md).
 
