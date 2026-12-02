@@ -125,7 +125,7 @@ tuning:
         by_stage:
           4: {eco: -0.10, power: 0.20, econ_type: {}}
       cash:
-        label: "Thiếu tiền lên cấp"
+        label: "Thiếu kinh tế"
         eco: 0.20
         power: 0.0
         econ_type: {gold: 0.10, xp: 0.10}

@@ -18,7 +18,7 @@ Cách tính điểm theo hướng giữ nguyên (`rank_by_plan()`); chỉ đổi
 | # | Vướng mắc | Trạng thái |
 |---|---|---|
 | 1 | 4 nhãn chỉ tách được 2 nhóm (dev, 45 thẻ: Lên 9 + Thiếu tiền bằng điểm 16, Fast 8 riêng 13, Fast 8 + Reroll bằng điểm 10; Reroll chưa lần nào đứng riêng) | Đang bàn, xem dưới |
-| 2 | "Thiếu tiền lên cấp" là trạng thái, không phải hướng | Chưa bàn |
+| 2 | "Thiếu tiền lên cấp" là trạng thái, không phải hướng | **Chốt 2026-11-21:** chỉ là ghi chú, không phải nhãn hướng; tên hiển thị **"Thiếu kinh tế"** (đã đổi `label` trong config). Khi làm lại luật hiện thẻ: không tham gia luật "thẻ thuộc hướng", không có viền nhãn riêng |
 | 3 | Hướng thắng chỉ hơn ~0,03 (tối đa 0,10): có cần ngưỡng mới gắn nhãn | Chưa bàn |
 | 4 | Một thẻ mang quá nhiều tín hiệu (viền CHỌN + nhãn của nó + nhãn mượn) | Chưa bàn |
 | 5 | Tên nhãn không cùng kiểu, dài | Chưa bàn |
