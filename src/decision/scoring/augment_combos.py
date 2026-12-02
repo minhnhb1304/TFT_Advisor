@@ -68,7 +68,9 @@ class ComboTable:
         if "category" in g:
             return g["category"] in feature.categories
         if "grant" in g:
-            return g["grant"] in feature.item_grants
+            # Mot key hoac danh sach key (tang BAT KY mon nao trong do).
+            grants = g["grant"] if isinstance(g["grant"], list) else [g["grant"]]
+            return bool(set(grants) & set(feature.item_grants))
         if "frontline" in g:
             return feature.frontline == g["frontline"]
         return False

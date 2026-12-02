@@ -56,11 +56,7 @@ review; lõi vàng/XP dùng luật chung ở bảng trên.
 Config lệch luật (`config/scoring_weights.yaml` `plan_fit.plans`): Fast 8 `gold` 0 < Reroll 0,05
 (phải ngược lại); cả hai Fast có `reroll` −0,10 (phải cộng nhẹ, dưới vàng/XP).
 
-**Combo mới (người chơi, 2026-11-21), chưa vào `data/augment_combos.json`:** Crafted Crafting cầm
-trước, các lõi sau chọn lõi trả mảnh đồ lẻ / đe đồ lẻ để có thêm lượt roll (một chiều, như Bonus
-Gifts → orb). Ghép ấn (Spatula, Frying Pan) cũng tính. Nhóm = `AnyComponent` + mảnh cụ thể +
-**`ComponentAnvil`**: đã áp vào bảng 2026-11-21 (next-steps mục 6), nên combo làm được. Nhãn sai
-của Crafted Crafting (`CompletedItem`) đã sửa cùng ngày.
+**Combo Crafted Crafting → lõi trả mảnh (2026-11-21): xong**, luật `crafted_crafting_components` trong [augment-combos.md](augment-combos.md).
 
 **Để sau (người chơi, 2026-11-21):** chọn lõi ở 2-1/3-2 là chuyện riêng, kể cả tách Reroll theo giá
 tướng (reroll 3 vàng có thể cần XP lên 7).

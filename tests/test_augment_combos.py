@@ -146,3 +146,45 @@ def test_combo_lifts_booster_pack_for_minh_06():
             return
         held.append(screen.picked)
     pytest.fail("không thấy màn 4-2")
+
+
+# --- Crafted Crafting -> loi tra manh (nguoi choi, 2026-11-21) -----------------
+
+
+@pytest.mark.parametrize("cand", ["DA_CaretakersFavor", "DA_CookingPot", "DA_ComponentBuffet"])
+def test_component_givers_combo_after_crafted_crafting(table, features, cand):
+    """De do le, manh ghep an (Frying Pan) va manh bat ky deu tinh."""
+    assert effect(table, features, cand, ["DA_CraftedCrafting"]).delta == STRENGTH["medium"]
+
+
+@pytest.mark.parametrize("cand", ["DA_GoldenGamble", "DA_LivingForge"])
+def test_completed_items_and_artifact_anvil_get_no_crafting_combo(table, features, cand):
+    """Do hoan chinh khong can ghep; Living Forge la de Artifact (nhan `Anvil` chung)."""
+    assert effect(table, features, cand, ["DA_CraftedCrafting"]).delta == 0
+
+
+def test_crafted_crafting_after_component_giver_gains_nothing(table, features):
+    assert effect(table, features, "DA_CraftedCrafting", ["DA_CaretakersFavor"]).delta == 0
+
+
+def test_two_components_beat_one_completed_item_only_with_crafted_crafting():
+    """Vi du cua nguoi choi: cam Crafted Crafting thi 2 manh > 1 do hoan chinh, ke ca trang tay."""
+    from src.decision.augment_advisor import AugmentAdvisor
+    from src.decision.scoring import ScoringConfig
+    from src.game_state.models import GameState
+
+    real = FeatureTable.load(ROOT / "data/augment_features.json")
+
+    def item(api: str, grant: str) -> AugmentFeature:
+        return AugmentFeature(api_name=api, name=api, tier=2, category="item", categories=["item"],
+                              item_grants=[grant])
+
+    table = FeatureTable({"DA_CraftedCrafting": real.get("DA_CraftedCrafting"),
+                          "COMP": item("COMP", "AnyComponent"), "FULL": item("FULL", "CompletedItem")})
+    engine = AugmentAdvisor(table, config=ScoringConfig.load(ROOT / "config/scoring_weights.yaml"),
+                            combos=ComboTable.load(COMBOS))
+    for held in ([], ["DA_CraftedCrafting"]):
+        for comps in ([], ["BFSword", "ChainVest", "Spatula"]):
+            state = GameState(stage="3-2", gold=30, hp=80, augments=held, item_components=comps)
+            top = engine.rank_by_plan(["COMP", "FULL"], state).top_for("fast8")
+            assert top == ("COMP" if held else "FULL"), (held, comps)
