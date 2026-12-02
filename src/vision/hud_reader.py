@@ -10,13 +10,13 @@ from __future__ import annotations
 
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Callable, Literal
 
 import numpy as np
 
-from ..capture.regions import ScreenRegions, anchor_x
+from ..capture.regions import ScreenRegions, anchor_x, crop as crop_region
 from ..game_state.models import RE_STAGE
 from .ocr_engine import DigitRead, read_digits, recognize
 from .preprocess import binarize_for_ocr, brighten_dimmed, hud_bar_present, ocr_texts
@@ -55,6 +55,12 @@ DEFAULT_REGIONS = "config/screen_regions.yaml"
 # "12/56". OCR hay doc nham dau "/" thanh "|", "\", "l" hoac "I".
 RE_XP = re.compile(r"(\d{1,2})\s*[/|\\lI]\s*(\d{1,3})")
 XP_NEEDED_RANGE = (2, 99)
+
+# Thanh duoi (vang, cap, XP, chuoi) tren client 18.6 lech TRAI 105 px (khung 1920)
+# so voi luc hieu chinh: o chuoi chuyen sang canh o vang. Do 2026-12-02 tren
+# minh_11 (18.6) va minh_06 (18.3). Moi client chi mot bo cuc -> do mot lan roi chot.
+BAR_LAYOUTS: tuple[float, ...] = (0.0, -105 / 1920)
+BAR_FIELDS: tuple[HudField, ...] = ("gold", "level", "xp")
 
 
 class HudReadError(RuntimeError):
@@ -127,6 +133,7 @@ class HudReader:
         self.regions = regions
         self.call = call
         self._cache: dict[str, tuple[Any, FieldRead]] = {}
+        self._bar_dx: float | None = None      # bo cuc thanh duoi, chot o lan dau doc duoc XP
 
     @classmethod
     def load(
@@ -145,8 +152,9 @@ class HudReader:
         if frame is None or frame.size == 0 or frame.ndim != 3:
             raise HudReadError("khung hinh rong hoac khong hop le")
 
+        dx = self._locate_bar(frame)
         # Kiem tra xem thanh HUD phia duoi (gold, level, xp) co hien thi khong
-        gold_crop = self.regions.crop(frame, "hud", "gold")
+        gold_crop = self._bar_crop(frame, "gold", dx)
         bar_vis = hud_bar_present(gold_crop)
         # Panel trong game (Team Planner) phu mot lop toi len thanh HUD: chu con
         # nguyen, chi mo. Keo sang roi kiem lai truoc khi ket luan "khong co gi".
@@ -173,13 +181,18 @@ class HudReader:
                 )
                 continue
 
-            crop = None if field == "streak" else self.regions.crop(frame, "hud", field)
+            if field == "streak":
+                crop = None
+            elif field in BAR_FIELDS:
+                crop = self._bar_crop(frame, field, dx)
+            else:
+                crop = self.regions.crop(frame, "hud", field)
             if dimmed and crop is not None:
                 crop = brighten_dimmed(crop)
 
             if field == "streak":
-                reads.append(self._cached(field, self._streak_crop(frame),
-                                          lambda: self._read_streak(frame, t0)))
+                reads.append(self._cached(field, self._streak_crop(frame, dx),
+                                          lambda: self._read_streak(frame, t0, dx)))
                 continue
             if field == "hp":
                 reads.append(self._read_hp_row(frame, crop, t0))
@@ -342,10 +355,41 @@ class HudReader:
         self._cache[field] = (self._thumb(crop), read)
         return read
 
-    def _streak_crop(self, frame: np.ndarray) -> np.ndarray:
+    # -- bo cuc thanh duoi ---------------------------------------------------
+
+    def _bar_crop(self, frame: np.ndarray, field: str, dx: float) -> np.ndarray:
+        region = self.regions.region("hud", field)
+        return crop_region(frame, replace(region, x=region.x + dx))
+
+    def _locate_bar(self, frame: np.ndarray) -> float:
+        """Chot vi tri thanh duoi: o XP doc ra dang "x/y" o vi tri nao thi la vi tri do.
+
+        Sai vi tri thi o XP roi vao dong ty le shop ("45%") hoac chu "Cấp 5", khong
+        bao gio ra "x/y". Chua chot duoc (thanh an, cap toi da) -> dung bo cuc goc.
+        """
+        if self._bar_dx is not None:
+            return self._bar_dx
+        for dx in BAR_LAYOUTS:
+            gold = self._bar_crop(frame, "gold", dx)
+            if hud_bar_present(gold):
+                xp = self._bar_crop(frame, "xp", dx)
+            elif hud_bar_present(brighten_dimmed(gold)):
+                xp = brighten_dimmed(self._bar_crop(frame, "xp", dx))
+            else:
+                continue
+            try:
+                text = read_digits(xp, call=self.call).text
+            except Exception:                                       # noqa: BLE001
+                continue
+            if RE_XP.search(text or ""):
+                self._bar_dx = dx
+                return dx
+        return BAR_LAYOUTS[0]
+
+    def _streak_crop(self, frame: np.ndarray, dx: float = 0.0) -> np.ndarray:
         h, w = frame.shape[:2]
         nx0, nx1, ny0, ny1 = STREAK_NUMBER
-        return frame[int(ny0 * h):int(ny1 * h), _cx(nx0, w, h):_cx(nx1, w, h)]
+        return frame[int(ny0 * h):int(ny1 * h), _cx(nx0 + dx, w, h):_cx(nx1 + dx, w, h)]
 
     def _read_hp_row(self, frame: np.ndarray, _static_crop: np.ndarray, t0: float) -> FieldRead:
         """Doc mau cua NGUOI CHOI, tim dong bang vong tron vang quanh avatar.
@@ -369,14 +413,14 @@ class HudReader:
             return cached
         return self._remember("hp", box, self._read_hp(box, t0))
 
-    def _read_streak(self, frame: np.ndarray, t0: float) -> FieldRead:
+    def _read_streak(self, frame: np.ndarray, t0: float, dx: float = 0.0) -> FieldRead:
         """So chuoi + dau lay tu mau bieu tuong lua."""
         import cv2  # noqa: PLC0415
 
         h, w = frame.shape[:2]
         nx0, nx1, ny0, ny1 = STREAK_NUMBER
         ix0, ix1, iy0, iy1 = STREAK_ICON
-        icon = frame[int(iy0 * h):int(iy1 * h), _cx(ix0, w, h):_cx(ix1, w, h)]
+        icon = frame[int(iy0 * h):int(iy1 * h), _cx(ix0 + dx, w, h):_cx(ix1 + dx, w, h)]
         hsv = cv2.cvtColor(icon, cv2.COLOR_BGR2HSV)
         lit = (hsv[..., 1] > 110) & (hsv[..., 2] > 90)
 
@@ -387,7 +431,7 @@ class HudReader:
         hue = float(np.median(hsv[..., 0][lit]))
         win = hue < STREAK_WIN_HUE or hue > 160
         try:
-            d = read_digits(frame[int(ny0 * h):int(ny1 * h), int(nx0 * w):int(nx1 * w)],
+            d = read_digits(frame[int(ny0 * h):int(ny1 * h), int((nx0 + dx) * w):int((nx1 + dx) * w)],
                             call=self.call)
         except Exception as exc:                                    # noqa: BLE001
             return FieldRead("streak", None, "", False, f"lỗi OCR: {exc}",

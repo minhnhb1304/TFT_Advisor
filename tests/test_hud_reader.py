@@ -139,6 +139,7 @@ def test_validation_bounds_accepted_values() -> None:
         return canned[field]
 
     reader = HudReader(_make_test_regions(), call=fake_call)
+    reader._bar_dx = 0.0    # chot san bo cuc: buoc do bo cuc goi OCR them, lech thu tu o tren
     reading = reader.read(frame)
 
     assert reading.bar_visible is True
@@ -311,3 +312,42 @@ def test_hp_without_player_ring_is_reported_missing() -> None:
     assert read.value is None
     assert read.present is False
     assert "vòng vàng" in read.reason
+
+
+# --- bo cuc thanh duoi: 18.6 lech trai 105 px (BAR_LAYOUTS) ------------------
+
+
+def _shifted_bar_frame(dx_px: int) -> np.ndarray:
+    """Khung co thanh duoi lech dx_px; o XP that to mau 77 de nhan ra crop."""
+    frame = _make_frame(bar_visible=False)
+    frame[882:910, 1022 + dx_px:1058 + dx_px] = 0
+    frame[890:905, 1030 + dx_px:1045 + dx_px] = 255
+    frame[882:914, 455 + dx_px:520 + dx_px] = 77
+    return frame
+
+
+@pytest.mark.parametrize("dx_px", [0, -105])
+def test_bar_layout_is_found_where_xp_reads_as_a_fraction(monkeypatch, dx_px: int) -> None:
+    from src.vision import hud_reader as mod
+    from src.vision.ocr_engine import DigitRead
+
+    seen: list[bool] = []
+
+    def fake_digits(crop: np.ndarray, **_: Any) -> DigitRead:
+        is_xp = bool((crop == 77).mean() > 0.9)
+        seen.append(is_xp)
+        return DigitRead(text="2/20" if is_xp else "45%", value=2 if is_xp else 45, reason="")
+
+    monkeypatch.setattr(mod, "read_digits", fake_digits)
+    reader = HudReader(_make_test_regions(), call=lambda img: ["3-2"])
+    reading = reader.read(_shifted_bar_frame(dx_px))
+
+    assert reading.bar_visible is True
+    assert reader._bar_dx == pytest.approx(dx_px / 1920)
+    assert (reading.get("xp").value, reading.get("xp_needed").value) == (2, 20)
+
+
+def test_bar_layout_stays_unlocked_while_xp_never_reads_as_a_fraction() -> None:
+    reader = HudReader(_make_test_regions(), call=lambda img: ["45%"])
+    reader.read(_make_frame(bar_visible=True))
+    assert reader._bar_dx is None
