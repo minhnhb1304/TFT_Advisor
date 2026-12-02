@@ -15,6 +15,8 @@ Hạn nộp: **~2027-01-20** (16 tuần từ 30-09). Trừ ngược: **4 tuần 
 > 2. ~~Nhãn tộc/hệ~~ **Xong (12-02):** 5 video verified (15 màn), mọi dòng đang hiện trên bảng (kể cả chưa kích hoạt), ở `at_s` của offer đầu. `scripts/prefill_trait_labels.py` điền sẵn + lưu ảnh bảng, `--score` chấm; tool duyệt có khung sửa tộc/hệ. Nhãn = OCR theo dòng và Gemini 3.5 flash-lite đọc độc lập, **khớp 15/15** (không phải người kiểm; ghi đúng như vậy trong báo cáo). Chấm: 15/15 màn đúng hoàn toàn.
 > 3. (Nhỏ) 9/74 thẻ nhiều bậc còn OCR cả thẻ: 3 họ không tách được bằng vòng/bậc, và lần đọc đầu màn khi thẻ nhiều bậc rơi vào ô đọc trước lúc màu icon chưa rõ.
 
+> **2026-12-02: nhãn 5 ván held-out 18.6 xong (`267c819`).** `minh_11`–`14`, `chien_01`: 15/15 màn verified, tộc/hệ kiểm 15/15, có `plan`, encounter, hạng (8, 4, 8, 1, 4). Nhãn tộc/hệ **chỉ lấy trang 1** khi bảng ≥ 10 tộc/hệ chia trang; bộ đọc nhớ trang 1 lúc chờ (`b1a0ace`). Trang duyệt nay có ô hạng, và điền sẵn tộc/hệ ngay trên nháp (duyệt một lượt). Còn: nhãn held-out đọc đồ, `maris_*`.
+
 > **2026-12-02: HUD đọc sai trên mọi video 18.6, đã sửa (`628836a`).** Thanh dưới (cấp, XP, vàng, chuỗi) của client 18.6 lệch trái 105 px so với ô hiệu chỉnh, nên vàng/cấp/XP/chuỗi của nháp 18.6 là rác. Bộ đọc nay tự dò bố cục. Đã đọc lại HUD nháp `minh_12`–`14`, `chien_01` (`minh_11` bạn đã duyệt tay, khớp bộ đọc mới 17/18 ô). 3 ván live 12-01 cũng chạy trên 18.6 nên gợi ý lúc đó dùng HUD sai (log không lưu HUD để kiểm).
 
 > **2026-12-01: đã chạy live 3 ván, không dính Vanguard ([dev_log §22](../dev_log.md)).** Lần đọc đầu mỗi màn còn 2,6–4,6 s khi game chạy, do bảng tộc/hệ (~2,5 s) và thẻ nhiều bậc (~1,4–1,9 s): cả hai đã xử lý ở mục 2026-12-02 ở trên.
