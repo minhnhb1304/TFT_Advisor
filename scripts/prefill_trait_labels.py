@@ -6,7 +6,7 @@
 Moc thoi gian: `at_s` cua offer DAU - luc bo doc lay toc/he dua vao goi y. Trong luc
 chon loi nguoi choi van xep lai ban co duoc, nen nhan phai gan voi mot moc cu the.
 
-Dien san: man verified chua co `traits` -> doc bang bo doc that (OcrCardReader), luu
+Dien san: moi man (ca man nhap) chua co `traits` -> doc bang bo doc that (OcrCardReader), luu
 anh bang phong to x2 de kiem, `traits_checked` = false. Nguoi choi sua va danh dau
 "da kiem" trong scripts/review_playtest_labels.py. Man da co `traits` khong bi ghi de.
 
@@ -71,7 +71,8 @@ def prefill(labels_path: Path, reader: OcrCardReader, regions: ScreenRegions) ->
     out_dir.mkdir(parents=True, exist_ok=True)
     filled = 0
     for screen in labels.screens:
-        if not screen.verified or screen.traits is not None or not screen.offers:
+        # Ca man nhap: duyet the va toc/he trong MOT luot (nguoi choi, 2026-12-02).
+        if screen.traits is not None or not screen.offers:
             continue
         frame, at_s = _page1_frame(src, reader, screen.offers[0].at_s)
         if frame is None:
