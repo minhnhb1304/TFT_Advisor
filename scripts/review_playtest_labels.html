@@ -222,12 +222,13 @@ function screenNode(screen, si) {
 }
 
 function gameNode() {
-  // Truong cap van: encounter + huong bai thuc te (nguoi choi tu khai).
+  // Truong cap van: encounter + huong bai thuc te + hang cuoi van (nguoi choi tu khai).
   const L = STATE.labels;
   const plan = L.plan || {};
   const opts = (pairs, cur) => pairs.map(([v, t]) =>
     `<option value="${v}"${v === (cur ?? "") ? " selected" : ""}>${t}</option>`).join("");
   const node = el(`<span class="row" style="margin:0">
+    <span><label>Hạng</label><input class="place num" type="number" min="1" max="8" style="width:48px" value="${L.final_placement ?? ""}"></span>
     <span><label>Kỳ Ngộ</label><select class="enc">${opts([["", "— chưa gán —"],
       ...Object.entries(STATE.encounters)], L.encounter)}</select></span>
     <span><label>Hướng bài</label><select class="route">${opts([["", "— chưa gán —"],
@@ -238,6 +239,8 @@ function gameNode() {
   </span>`);
   node.addEventListener("change", () => {
     L.encounter = $(".enc", node).value || null;
+    const place = parseInt($(".place", node).value, 10);
+    L.final_placement = Number.isNaN(place) ? null : place;
     const route = $(".route", node).value;
     L.plan = route ? { route, carry: $(".carry", node).value.trim() || null,
       since: $(".since", node).value.trim() || null, notes: $(".pnotes", node).value } : null;
