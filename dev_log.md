@@ -820,6 +820,22 @@ Trên 12 video (máy dev rảnh): hai khung liền nhau ra cùng kết quả **4
 
 **Chưa đo khi game chạy** (đã đổi set). Theo tỉ lệ ở §22 (rec không det chậm ~2–3 lần khi game chạy), tộc/hệ ước ~0,3 s, thẻ nhiều bậc đi đường nhanh vài chục ms.
 
+### 24. HUD 18.6 lệch 105 px; bảng tộc/hệ chia trang; nhãn held-out 18.6
+
+2026-12-02. Game đã sang set mới: **dừng test live**, số độ trễ live chốt ở 3 ván §22, demo kiểm tra tiến độ chạy trên video record 18.6.
+
+**HUD (`628836a`).** Trên client 18.6 cả thanh dưới (cấp, XP, vàng, chuỗi) lệch trái 105 px (khung 1920) so với ô hiệu chỉnh 18.2: ô XP rơi vào dòng tỉ lệ shop ("45%"), ô cấp vào chữ XP, ô vàng vào số chuỗi thua. Mọi nháp 18.6 cùng ra rác (XP 75/45/16 ở 2-1/3-2/4-2), và 3 ván live 12-01 (cũng 18.6) đã dùng HUD sai (log không lưu HUD để kiểm). Bộ đọc nay thử từng bố cục cho tới khi ô XP đọc ra "x/y", chốt bố cục đó cho cả phiên; không cần biết patch, nên replay demo và VOD `maris_*` cũng được sửa. `minh_11`: khớp nhãn người chơi sửa tay 17/18 ô (ô còn lại máu 4-2: bộ đọc để trống). Thanh đồ chưa lắp (mép trái) và đồ trên tướng (neo thanh máu) không lệch.
+
+**Bảng tộc/hệ chia trang (`b1a0ace`, `88e4c87`).** Từ 10 tộc/hệ bảng chia trang 9 dòng, nút ở dòng cuối: "N+" ở trang 1, "+N" ở trang 2. Trang 1 là 9 tộc/hệ mạnh nhất; trang 2 chỉ còn tộc/hệ 1 tướng chưa kích hoạt. Trên 36 màn có nhãn: 11 màn chia trang ở trang 1, **2 màn mở ở trang 2** (`minh_11` 4-2, `minh_12` 4-2) - bộ đọc cũ chỉ thấy trang 2. Người chơi chốt: **nhãn chỉ lấy trang 1**. Bộ đọc đọc nút bằng một lần rec nhỏ; ngoài màn, cứ `hud_every_s` thì đọc và nhớ trang 1; màn mở ở trang 2 dùng trang 1 đã nhớ. Điền sẵn/chấm lùi về khung đọc rõ "1+" gần nhất (ngay sau khi bấm, con trỏ che nút).
+
+**Config econ (`c823daa`).** Fast 8 `gold` 0 → 0,07 (> Reroll 0,05), cả hai Fast `reroll` −0,10 → +0,02, theo luật tài nguyên của người chơi; test khoá luật. Dev bật 11/15 → 12/15 (trong mẫu).
+
+**Nhãn held-out 18.6 (`267c819`).** `minh_11`–`14`, `chien_01`: 15/15 màn verified, tộc/hệ kiểm 15/15, `plan`, encounter, hạng 8, 4, 8, 1, 4. Trang duyệt có ô hạng (`def4136`) và điền sẵn tộc/hệ ngay trên nháp (`60aebac`), nên duyệt một lượt.
+
+**Sự cố.** Server duyệt mở lại trên cùng cổng cho `minh_11` nhận lần lưu từ tab `minh_12` còn mở, ghi đè `minh_11.json` (file chưa commit). Dựng lại từ nháp + những gì còn ghi trong phiên (plan, encounter, lõi đã chọn, HUD); người chơi duyệt lại tên thẻ. Server nay từ chối lưu nhãn của video khác (`bd73ac4`); nhãn duyệt xong được commit ngay.
+
+**Đồ held-out (`fee89e4`).** Nhãn ở file riêng `unit_items_heldout.json` (33 khung, 11 video tự quay × 3, máy điền sẵn, chưa kiểm). `templates` từ chối file có video held-out (rò mẫu); `eval_item_reading.py --heldout` chấm một lần ở ngưỡng đã chốt, mẫu = mọi ô dev.
+
 ## Dự kiến triển khai
 
 ### Chặn mọi thứ — Track B, Phase 0 (§7)
