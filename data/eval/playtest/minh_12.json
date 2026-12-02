@@ -1,0 +1,305 @@
+{
+  "schema": 2,
+  "video": "minh_12.mp4",
+  "video_sha256": "cf85442d466a700e32273d9a750f18624a2af9124c4cf6a42ecc04e241a6e620",
+  "size": [
+    1920,
+    1080
+  ],
+  "game_id": null,
+  "player_id": null,
+  "final_placement": 4,
+  "capture_profile": null,
+  "plan": {
+    "route": "fast8",
+    "carry": "ezreal + soraka",
+    "since": "3-1",
+    "notes": "có xẻng từ vòng đi chợ, 3-1 lắp ấn thần rừng và chốt hướng fast 8 ezreal thần rừng"
+  },
+  "encounter": "leona",
+  "screens": [
+    {
+      "stage": "2-1",
+      "status": "verified",
+      "open_s": 124.0,
+      "close_s": 137.5,
+      "hud": {
+        "gold": 0,
+        "level": 3,
+        "xp": 0,
+        "xp_needed": 6,
+        "hp": 100,
+        "streak": 0
+      },
+      "traits": {
+        "DA_18_Blackthorn": 1,
+        "DA_18_Slayer": 1,
+        "DA_18_Brawler": 1,
+        "DA_18_Coven": 1
+      },
+      "traits_checked": true,
+      "traits_snapshot": "data/eval/playtest/snapshots/minh_12/traits_0130.00_2-1.png",
+      "offers": [
+        {
+          "at_s": 130.0,
+          "cards": [
+            [
+              "DA_MoneyHungry_NotBroken"
+            ],
+            [
+              "DA_NoScoutNoPivot"
+            ],
+            [
+              "DA_CalculatedLoss"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "CHƯA ỔN ĐỊNH — thẻ chưa kịp đứng yên, kiểm kỹ ảnh",
+            "ô 1: Cơn Khát Vàng / Nhn 7 vàng ngay lp tc, / sau đó nhn thêm 7 vàng vào / khi đu mi giai đon. Nht / vàng s khin Linh Thú ca / bn to hơn.",
+            "ô 2: NHÅM MT CHI BA / Các tưóng tham gia giao / tranh ngưi chơi không th / đưc đưa v hàng d b hoc / bán. Đi ca bn nhn 1% / Máu, 1% Sc Mnh Công Kích / và Cúe Manb Dhén Thuât cau",
+            "ô 3: Thua Có Tính Toán / Sau khi thua giao tranh, nhn / 2 vàng và 1 lưt đi Ca / Hàng min phí."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_12/00124_2-1_offer1.jpg"
+        },
+        {
+          "at_s": 131.0,
+          "cards": [
+            [
+              "DA_MoneyHungry_NotBroken"
+            ],
+            [
+              "DA_Slammin"
+            ],
+            [
+              "DA_CalculatedLoss"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Cơn Khát Vàng / Nhn 7 vàng ngay lp tc, / sau đó nhn thêm 7 vàng vào / khi đu mi giai đon. Nht / vàng s khin Linh Thú ca / bn to hơn.",
+            "ô 2: Ha Đo Ván / Nhn 3 vàng. Sau mõi giao / tranh ngưi chơi, nu không / có trang b nào ca bn nm /  hàng chò (ngoài các trang / b tiêu th), nhn 2 XP.",
+            "ô 3: Thua Có Tính Toán / Sau khi thua giao tranh, nhn / 2 vàng và i lưt đi Ca / Hàng min phí."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_12/00124_2-1_offer2.jpg"
+        },
+        {
+          "at_s": 132.25,
+          "cards": [
+            [
+              "DA_BlackthornTraitAugment"
+            ],
+            [
+              "DA_Slammin"
+            ],
+            [
+              "DA_CalculatedLoss"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Chit Xut Trang B / Trong 3 ln đu tiên bn hin / t tưng trên ô Gai Đen, nhn / 1 bàn sao ca mt trang b / thành phn ngu nhiên mà / tưng đó đang mang. Nhn 1 / Aziruà 1 DekCai",
+            "ô 2: H Đo Ván / Nhn 3 vàng. Sau mi giao / tranh ngưi chơi, nu không có / trang b nào ca bn nm  / hàng ch (ngoài các trang b / tiêu th), nhn 2 XP.",
+            "ô 3: Thua Có Tính Toán / Sau khi thua giao tranh, nhn / 2 vàng và 1 lưt đi Ca / Hàng min phí."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_12/00124_2-1_offer3.jpg"
+        }
+      ],
+      "picked": "DA_CalculatedLoss",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    },
+    {
+      "stage": "3-2",
+      "status": "verified",
+      "open_s": 636.25,
+      "close_s": 650.75,
+      "hud": {
+        "gold": 50,
+        "level": 5,
+        "xp": 18,
+        "xp_needed": 20,
+        "hp": 62,
+        "streak": -6
+      },
+      "traits": {
+        "DA_18_Inferno": 3,
+        "DA_18_Rapidfire": 2,
+        "DA_18_Slayer": 2,
+        "DA_18_Lunar": 1,
+        "DA_18_Adaptor": 1,
+        "DA_18_Vanguard": 1,
+        "DA_18_Summoner": 1,
+        "DA_18_Defender": 1,
+        "DA_Riftbeast18": 1
+      },
+      "traits_checked": true,
+      "traits_snapshot": "data/eval/playtest/snapshots/minh_12/traits_0641.50_3-2.png",
+      "offers": [
+        {
+          "at_s": 641.5,
+          "cards": [
+            [
+              "DA_HealingOrbsII"
+            ],
+            [
+              "DA_SpiritOfRedemption"
+            ],
+            [
+              "DA_CyberneticUplink_Gold"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Cu Hồi Phc II / Khi 1 k đch b h gc, 1 / đng minh gn đó s đưc / hi 575 Máu.",
+            "ô 2: Linh Hồn Chuc Ti / Nhn 1 Giáp Tâm Linh. Mi 5 / giây, Giáp Tâm Linh hồi li / cho các đồng minh trong / phm vi 1 ô 9% Máu đã mt / ca ho.",
+            "ô 3: Trí Tu Siêu Công Ngh / Tưng có s hu trang b / nhn 100 Máu và 2 Hi Phc / Năng Lưng. Nhn 1 Nưc / Mt N Thn."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_12/00636_3-2_offer1.jpg"
+        },
+        {
+          "at_s": 643.0,
+          "cards": [
+            [
+              "DA_HealingOrbsII"
+            ],
+            [
+              "DA_SpiritOfRedemption"
+            ],
+            [
+              "DA_SeraphimsStaff"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Cu Hồi Phc II / Khi 1 k đch b h gc, 1 / đng minh gn đó s đưc / hi 575 Máu.",
+            "ô 2: Linh Hồn Chuc Ti / Nhn 1 Giáp Tâm Linh. Mi 5 / giây, Giáp Tâm Linh hồi li / cho các đồng minh trong / phm vi 1 ô 9% Máu đã mt / ca ho.",
+            "ô 3: Trưng Đi Thiên S / Nhn 1 Quyn Trưng Thiên / Thn. Quyn Trưng Thiên / Thn tăng thêm 2 Hi Phc / Năng Lưng nu ch s hu / có 110% Súc Mnh Phép / Thuât tr lôn"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_12/00636_3-2_offer2.jpg"
+        },
+        {
+          "at_s": 644.5,
+          "cards": [
+            [
+              "DA_BonusGiftPlus"
+            ],
+            [
+              "DA_SpiritOfRedemption"
+            ],
+            [
+              "DA_SeraphimsStaff"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Quà Tng Thêm+ / Bt c khi nào bn m hp / vt phm, bn có 25% cơ / hi nhn đưc 1 hp vt / phm xám. Nhn 2 hp vt / phm xám.",
+            "ô 2: Linh Hồn Chuc Ti / Nhn 1 Giáp Tâm Linh. Mi 5 / giây, Giáp Tâm Linh hồi li / cho các đồng minh trong / phm vi 1 ô 9% Máu đã mt / ca ho.",
+            "ô 3: Trưng Đi Thiên S / Nhn 1 Quyn Trưng Thiên / Thn. Quyn Trưng Thiên / Thn tăng thêm 2 Hi Phc / Năng Lưng nu ch s hu / có 110% Sc Mnh Phép / Thuât tr lôn"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_12/00636_3-2_offer3.jpg"
+        }
+      ],
+      "picked": "DA_SpiritOfRedemption",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    },
+    {
+      "stage": "4-2",
+      "status": "verified",
+      "open_s": 1087.5,
+      "close_s": 1095.75,
+      "hud": {
+        "gold": 54,
+        "level": 7,
+        "xp": 46,
+        "xp_needed": 56,
+        "hp": 53,
+        "streak": 4
+      },
+      "traits": {
+        "DA_18_Slayer": 4,
+        "DA_18_Inferno": 3,
+        "DA_Riftbeast18": 3,
+        "DA_18_Vanguard": 2,
+        "DA_18_Rapidfire": 1,
+        "DA_18_Lunar": 1,
+        "DA_18_Invoker": 1,
+        "DA_18_Adaptor": 1,
+        "DA_18_Defender": 1
+      },
+      "traits_checked": true,
+      "traits_snapshot": "data/eval/playtest/snapshots/minh_12/traits_1083.25_4-2.png",
+      "offers": [
+        {
+          "at_s": 1090.25,
+          "cards": [
+            [
+              "DA_ItsMeBaby"
+            ],
+            [
+              "DA_MaxBuild"
+            ],
+            [
+              "DA_MaliciousMonetization"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Là Ta Đây / Nhn 1 ô vô đch  góc dưi / bên phi. Tưng bên trong / nhn 15% Khuch Đi Sát / Thương và 15% Tc Đ Đánh, / đồng thi rơi ra 1 vàng mi 5 / ln tham gia ha quc.",
+            "ô 2: Đi Hinh Ti Uu / Nhn 10 lưt đi Ca Hàng / min phí. Khi bn đt cp 9, / nhn 3 lưt làm mi Ca / Hàng min phí và 1 Máy Sao / Chép Tưng.",
+            "ô 3: Dòng Tin M Ám / Nhn 6 vàng. Trong 2 vòng / tip theo, tưóng đch s rt ra / 2 vàng khi b tiêu dit."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_12/01087_4-2_offer1.jpg"
+        },
+        {
+          "at_s": 1091.75,
+          "cards": [
+            [
+              "DA_ItsMeBaby"
+            ],
+            [
+              "DA_TonsOfStatsI",
+              "DA_TonsOfStatsII"
+            ],
+            [
+              "DA_MaliciousMonetization"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Là Ta Đây / Nhn 1 ô vô đch  góc dưi / bên phi. Tưng bên trong / nhn 15% Khuch Đi Sát / Thương và 15% Tc Đ Đánh, / đồng thi rơi ra 1 vàng mi 5 / ln tham gia ha quc.",
+            "ô 2: Cng Mt Nghi! / Đi ca bn nhn thêm 44 / Máu, 4% Sc Mnh Công / Kích, 4% Sc Mnh Phép / Thut, 4 Giáp, 4 Kháng Phép, / 4% Tc Đ Đánh và 4 Năng / Ludaln ar",
+            "ô 3: Dòng Tin M Ám / Nhn 6 vàng. Trong 2 vòng / tip theo, tưóng đch s rt ra / 2 vàng khi b tiêu dit."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_12/01087_4-2_offer2.jpg"
+        },
+        {
+          "at_s": 1092.75,
+          "cards": [
+            [
+              "DA_ItsMeBaby"
+            ],
+            [
+              "DA_TonsOfStatsI",
+              "DA_TonsOfStatsII"
+            ],
+            [
+              "DA_BronzeForLifeI"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Là Ta Đây / Nhn 1 ô vô đch  góc dưi / bên phi. Tưng bên trong / nhn 15% Khuch Đi Sát / Thương và 15% Tc Đ Đánh, / đồng thi rơi ra 1 vàng mi 5 / ln tham gia ha quc.",
+            "ô 2: Cng Mt Nghi! / Đi ca bn nhn thêm 44 / Máu, 4% Sc Mnh Công / Kích, 4% Sc Mnh Phép / Thut, 4 Giáp, 4 Kháng Phép, / 4% Tc Đ Đánh và 4 Năng / Ludaln ar",
+            "ô 3: Tt Tay Bc Đồng I / Đi ca bn nhn 2,5% / Khuch Đi Sát Thương cho / mồi tc/h bc Đồng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_12/01087_4-2_offer3.jpg"
+        }
+      ],
+      "picked": "DA_ItsMeBaby",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; bảng tộc/hệ ở trang 2 lúc chọn lõi; trang 1 lấy ở 1083.25s"
+    }
+  ]
+}

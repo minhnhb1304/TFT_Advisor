@@ -1,0 +1,342 @@
+{
+  "schema": 2,
+  "video": "chien_01.mp4",
+  "video_sha256": "cdcb72aa36ed2de863243a9b6b3c5081af471fac1c4d5381203f60e8b2020efb",
+  "size": [
+    1920,
+    1080
+  ],
+  "game_id": null,
+  "player_id": null,
+  "final_placement": 4,
+  "capture_profile": null,
+  "plan": {
+    "route": "reroll3",
+    "carry": "cassiopia",
+    "since": "2-1",
+    "notes": "lõi 1 cho ấn vệ quân => chốt cassiopia vệ quân reroll"
+  },
+  "encounter": "azir",
+  "screens": [
+    {
+      "stage": "2-1",
+      "status": "verified",
+      "open_s": 126.75,
+      "close_s": 155.5,
+      "hud": {
+        "gold": 11,
+        "level": 3,
+        "xp": 0,
+        "xp_needed": 6,
+        "hp": 100,
+        "streak": 0
+      },
+      "traits": {
+        "DA_18_Slayer": 2,
+        "DA_18_Coven": 2,
+        "DA_18_Hunter": 1,
+        "DA_Riftbeast18": 1
+      },
+      "traits_checked": true,
+      "traits_snapshot": "data/eval/playtest/snapshots/chien_01/traits_0127.50_2-1.png",
+      "offers": [
+        {
+          "at_s": 127.5,
+          "cards": [
+            [
+              "DA_PromisedProtection"
+            ],
+            [
+              "DA_18_CovenTraitAugment_LootToAP"
+            ],
+            [
+              "DA_BodyguardTraining"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Th Uc Bo H / Nhn 1 Li Th H V. Li Th / H V cho ch s hũu thêm / 20% Năng Lưng t mi / ngun và 175 Máu ti đa.",
+            "ô 2: Tà Thut / Chuyn đi Tinh Hoa Tiên Hc / Ám thành phn thưng s cho / các tưng Tiên Hc Ám Sc / Mnh Phép Thut thay vì báu / vt. Nhn 1 Camille, 1 Elise và / 1 Caitlyn.",
+            "ô 3: Hun Luyn Cn V / Các đồng minh nhn 15 Giáp / và Kháng Phép, tăng thêm 2 / vi mi cp ngưi chơi. / Chung Kt Th Gii Thi Đi / Công Nabô.2022"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/chien_01/00126_2-1_offer1.jpg"
+        },
+        {
+          "at_s": 138.5,
+          "cards": [
+            [
+              "DA_Warpath"
+            ],
+            [
+              "DA_18_CovenTraitAugment_LootToAP"
+            ],
+            [
+              "DA_BodyguardTraining"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Đưng Ra Trn / Nhn 1 tưng 2 vàng 2 sao. / Sau khi gây 80 sát thương lên / ngưi chơi, nhn 1 rương / cha các trang b và tưng / bc cao.",
+            "ô 2: Tà Thut / Chuyn đi Tinh Hoa Tiên Hc / Ám thành phn thưng s cho / các tưng Tiên Hc Ám Sc / Mnh Phép Thut thay vì báu / vt. Nhn 1 Camille, 1 Elise và / 1 Caitlyn.",
+            "ô 3: Hun Luyn Cn V / Các đồng minh nhn 15 Giáp / và Kháng Phép, tăng thêm 2 / vi mi cp ngưi chơi. / Chung Kt Th Gii Thi Đi / Công Nabô.2022"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/chien_01/00126_2-1_offer2.jpg"
+        },
+        {
+          "at_s": 140.75,
+          "cards": [
+            [
+              "DA_Warpath"
+            ],
+            [
+              "DA_18_CovenTraitAugment_LootToAP"
+            ],
+            [
+              "DA_URF"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Đưng Ra Trn / Nhn 1 tưng 2 vàng 2 sao. / Sau khi gây 80 sát thương lên / ngưi chơi, nhn 1 rương / cha các trang b và tưng / bc cao.",
+            "ô 2: Tà Thut / Chuyn đi Tinh Hoa Tiên Hc / Ám thành phn thưng s cho / các tưng Tiên Hc Ám Sc / Mnh Phép Thut thay vì báu / vt. Nhn 1 Camille, 1 Elise và / 1 Caitlyn.",
+            "ô 3: U.R.F / Nhn 1 Xng Vàng. Các / tưng mang Xng Vàng hoc / Cho Vàng nhn thêm 20% / Tc Đ Đánh và 3 Hi Năng / Lưng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/chien_01/00126_2-1_offer3.jpg"
+        },
+        {
+          "at_s": 141.75,
+          "cards": [
+            [
+              "DA_Warpath"
+            ],
+            [
+              "DA_FrontlineFoundation"
+            ],
+            [
+              "DA_URF"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Đưng Ra Trn / Nhn 1 tưng 2 vàng 2 sao. / Sau khi gây 80 sát thương lên / ngưi chơi, nhn 1 rương / cha các trang b và tưng / bc cao.",
+            "ô 2: Cng C Tuyn Trưc / Nhn 1 tưng Đ Đòn 1 vàng 2 / sao và 1 n phù hp vi h ca / tưng đó.",
+            "ô 3: U.R.F / Nhn 1 Xng Vàng. Các / tưng mang Xng Vàng hoc / Chào Vàng nhn thêm 20% / Tc Đ Đánh và 3 Hi Năng / Lưng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/chien_01/00126_2-1_offer4.jpg"
+        }
+      ],
+      "picked": "DA_FrontlineFoundation",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    },
+    {
+      "stage": "3-2",
+      "status": "verified",
+      "open_s": 683.25,
+      "close_s": 691.0,
+      "hud": {
+        "gold": 52,
+        "level": 5,
+        "xp": 14,
+        "xp_needed": 20,
+        "hp": 71,
+        "streak": 1
+      },
+      "traits": {
+        "DA_18_Blossom": 3,
+        "DA_18_Spellweaver": 2,
+        "DA_18_Defender": 2,
+        "DA_18_Adaptor": 1,
+        "DA_18_Executioner": 1,
+        "DA_18_Solar": 1,
+        "DA_18_Coven": 1
+      },
+      "traits_checked": true,
+      "traits_snapshot": "data/eval/playtest/snapshots/chien_01/traits_0684.00_3-2.png",
+      "offers": [
+        {
+          "at_s": 684.0,
+          "cards": [
+            [
+              "DA_SlamminPlus"
+            ],
+            [
+              "DA_MakeshiftArmorII"
+            ],
+            [
+              "DA_PortableForge"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: H Đo Ván+ / Nhn ngay 4 vàng và 10 XP. / Sau mi giao tranh ngưi / chơi, nu không có trang b / nào ca bn nm  hàng chò / (ngoài các trang b tiêu th), / nbân 2 γD",
+            "ô 2: Giáp T Ch II / Các tưng không mang trang / b nhn 50 Giáp và Kháng / Phép.",
+            "ô 3: Lò Rèn Thn Thoi / Chn 1 trong 4 To Tác. To / Tác là nhng trang b mnh / m hơn vi hiu ng đc bit."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/chien_01/00683_3-2_offer1.jpg"
+        },
+        {
+          "at_s": 688.0,
+          "cards": [
+            [
+              "DA_GoldDestinyPlus"
+            ],
+            [
+              "DA_MakeshiftArmorII"
+            ],
+            [
+              "DA_PortableForge"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Vn Mnh Vàng+ / Nhn 1 Nâng Cp Vàng ngu / nhiên và 5 vàng.",
+            "ô 2: Giáp T Ch II / Các tưng không mang trang / b nhn 50 Giáp và Kháng / Phép.",
+            "ô 3: Lò Rèn Thn Thoi / Chn 1 trong 4 To Tác. To / Tác là nhng trang b mnh / m hơn vi hiu ng đc bit."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/chien_01/00683_3-2_offer2.jpg"
+        },
+        {
+          "at_s": 689.25,
+          "cards": [
+            [
+              "DA_GoldDestinyPlus"
+            ],
+            [
+              "DA_CyberneticUplink_Gold"
+            ],
+            [
+              "DA_PortableForge"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Vn Mnh Vàng+ / Nhn 1 Nâng Cp Vàng ngu / nhiên và 5 vàng.",
+            "ô 2: Trí Tu Siêu Công Ngh / Tưng có s hu trang b / nhn 100 Máu và 2 Hi Phc / Năng Lưng. Nhn 1 Nưc / Mt N Thn.",
+            "ô 3: Lò Rèn Thn Thoi / Chn 1 trong 4 To Tác. To / Tác là nhng trang b mnh / m hơn vi hiu ng đc bit."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/chien_01/00683_3-2_offer3.jpg"
+        }
+      ],
+      "picked": "DA_PortableForge",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    },
+    {
+      "stage": "4-2",
+      "status": "verified",
+      "open_s": 1172.75,
+      "close_s": 1201.0,
+      "hud": {
+        "gold": 59,
+        "level": 7,
+        "xp": 16,
+        "xp_needed": 56,
+        "hp": 40,
+        "streak": 1
+      },
+      "traits": {
+        "DA_18_Defender": 6,
+        "DA_18_Spellweaver": 2,
+        "DA_FloraFatalis18": 1,
+        "DA_18_Inferno": 1,
+        "DA_18_Solar": 1,
+        "DA_18_Elderwood": 1,
+        "DA_18_Sprykin": 1,
+        "DA_18_Coven": 1
+      },
+      "traits_checked": true,
+      "traits_snapshot": "data/eval/playtest/snapshots/chien_01/traits_1173.50_4-2.png",
+      "offers": [
+        {
+          "at_s": 1173.5,
+          "cards": [
+            [
+              "DA_JeweledLotus_I"
+            ],
+            [
+              "DA_PlotArmor"
+            ],
+            [
+              "DA_ArcaneViktory"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Khm Bo Thach I / Đi ca bn nhn 15% Ti L / Chí Mng và Chun Xác. / Chun Xác: Sát thương k / năng có th chí mng. Chi s / Chuân Yás sôna thêm tăns",
+            "ô 2: Hào Quang Nhân Vt Chính / Đi ca bn nhn 10 Giáp và / Kháng Phép. Sau khi còn dưi / 50% Máu, tăng hiu ng này / lên thành 40 cho đn ht giao / tranh.",
+            "ô 3: Arcane Viktor-y / Sau 8 giây giao tranh, làm / choáng đi đch trong 1,5 / giây. Lp li hiu ng này sau / 18 giây giao tranh. / DTCL Macaa Qnan.2024"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/chien_01/01172_4-2_offer1.jpg"
+        },
+        {
+          "at_s": 1177.0,
+          "cards": [
+            [
+              "DA_JeweledLotus_I"
+            ],
+            [
+              "DA_Staffsmith"
+            ],
+            [
+              "DA_ArcaneViktory"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Khm Bo Thach I / Đi ca bn nhn 15% Ti L / Chí Mng và Chun Xác. / Chun Xác: Sát thương k / năng có th chí mng. Chi s / Chuân Yás sôna thêm tžns",
+            "ô 2: Th Rèn Gy / Nhn 2 trang b hoàn chinh / ngu nhiên đưc ghép t Gy / Quá Kh.",
+            "ô 3: Arcane Viktor-y / Sau 8 giây giao tranh, làm / choáng đi đch trong 1,5 / giây. Lp li hiu ng này sau / 18 giây giao tranh. / DTCL Masaa Qnan2024"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/chien_01/01172_4-2_offer2.jpg"
+        },
+        {
+          "at_s": 1184.5,
+          "cards": [
+            [
+              "DA_SalvageBinPlus"
+            ],
+            [
+              "DA_Staffsmith"
+            ],
+            [
+              "DA_ArcaneViktory"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Nhà Máy Tái Ch+ / Nhn 1 trang b hoàn chinh / ngu nhiên ngay lp tc, và / 1 trang b thành phn sau 4 / vòng giao tranh ngưi chơi. / Bán tưng s tách trang b / heàn sbinb sua turéna dé ra",
+            "ô 2: Th Rèn Gy / Nhn 2 trang b hoàn chinh / ngu nhiên đưc ghép t Gy / Quá Kh.",
+            "ô 3: Arcane Viktor-y / Sau 8 giây giao tranh, làm / choáng đi đch trong 1,5 / giây. Lp li hiu ng này sau / 18 giây giao tranh. / DTCL Masaa Qnan.2024"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/chien_01/01172_4-2_offer3.jpg"
+        },
+        {
+          "at_s": 1198.75,
+          "cards": [
+            [
+              "DA_SalvageBinPlus"
+            ],
+            [
+              "DA_Staffsmith"
+            ],
+            [
+              "DA_TonsOfStatsI",
+              "DA_TonsOfStatsII"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Nhà Máy Tái Ch+ / Nhn 1 trang b hoàn chînh / ngu nhiên ngay lp tc, và 1 / trang b thành phn sau 4 / vòng giao tranh ngưi chơi. / Bán tưng s tách trang b / hoàn chinh ca tưng đó ra",
+            "ô 2: Th Rèn Gy / Nhn 2 trang b hoàn chinh / ngu nhiên đưc ghép t Gy / Quá Kh.",
+            "ô 3: Cng Mt Nghi! / Đi ca bn nhn thêm 44 / Máu, 4% Sc Mnh Công / Kích, 4% Sc Mnh Phép / Thut, 4 Giáp, 4 Kháng Phép, / 4% Tc Đ Đánh và 4 Năng / Ludaln a"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/chien_01/01172_4-2_offer4.jpg"
+        }
+      ],
+      "picked": "DA_SalvageBinPlus",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    }
+  ]
+}
