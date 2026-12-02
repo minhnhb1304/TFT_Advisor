@@ -52,7 +52,8 @@ def _page1_frame(src, reader: OcrCardReader, at_s: float):
         return frame, at_s
     for back in range(1, PAGE1_LOOKBACK_S + 1):
         earlier = src.grab(at_s - back)
-        if earlier is not None and reader.trait_page(earlier.image) != 2:
+        # Chi nhan khung doc ro '1+': luc bam sang trang con tro che nut, doc ra None.
+        if earlier is not None and reader.trait_page(earlier.image) == 1:
             return earlier, at_s - back
     return frame, at_s
 
