@@ -4,6 +4,8 @@
     .venv\\Scripts\\python scripts\\eval_item_reading.py --errors         # in tung o doc sai
 
 --heldout <file>: kiem cuoi mot lan, mau = moi o dev, chi o nguong da chot.
+  Kem thanh do chua lap (kho do du bi) neu khung co `bench`: chay bo doc that
+  (read_bench + UnitItemReader mac dinh, mau = icon + mau cat tu dev) tren 10 o.
 
 Cham PHAN LOAI tren cac o da gan nhan (vi tri o khong phu thuoc mau). Moi video V:
 mau = icon CDragon + o da kiem cua cac video KHAC (giong `templates --exclude V`),
@@ -32,10 +34,39 @@ for _stream in (sys.stdout, sys.stderr):
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from src.vision.bench_items import read_bench  # noqa: E402
 from src.vision.unit_items import MIN_MARGIN, MIN_SCORE, UnitItemReader, _features  # noqa: E402
 
 LABELS = ROOT / "data/eval/items/unit_items.json"
-SPECIAL = ("__not_item__", "__other__")
+SPECIAL = ("__not_item__", "__other__", "__remover__", "__reforger__")
+EMPTY = "__empty__"
+
+
+def score_bench(frames: list[dict]) -> Counter:
+    """Thanh do chua lap, tung o: nhan mon / trong / vat dac biet vs bo doc that."""
+    reader = UnitItemReader()
+    t = Counter()
+    for f in frames:
+        if not f.get("verified") or not f.get("bench"):
+            continue
+        image = cv2.imread(str(ROOT / f["image"]))
+        if image is None:
+            print(f"thiếu ảnh {f['image']}, bỏ qua")
+            continue
+        for cell, slot in zip(f["bench"], read_bench(image, reader)):
+            label = cell["label"]
+            kind = "empty" if label == EMPTY else ("special" if label in SPECIAL else "item")
+            read = "empty" if slot.empty else ("named" if slot.api_name else "unsure")
+            t[f"{kind}:{read}"] += 1
+            if kind == "item":
+                t["items"] += 1
+            if read == "named":
+                t["named"] += 1
+                t["correct"] += slot.api_name == label
+                if slot.api_name != label:
+                    t.setdefault("errors", [])
+                    t["errors"].append(f"{f['id']} ô {f['bench'].index(cell) + 1}: nhãn {label} đọc {slot.api_name}")
+    return t
 
 
 def labelled_cells(frames: list[dict]) -> list[dict]:
@@ -127,6 +158,15 @@ def main(argv: list[str] | None = None) -> int:
             for cell, name, sc, mg in preds:
                 if sc >= MIN_SCORE and mg >= MIN_MARGIN and name != cell["label"]:
                     print(f"  {cell['frame']:22s} nhãn {cell['label']:34s} đọc {name:34s} {sc:.3f}/{mg:.3f}")
+        bench = score_bench(json.loads(Path(args.heldout).read_text(encoding="utf-8"))["frames"])
+        if bench:
+            print("Kho đồ dự bị (bộ đọc thật):")
+            print("  " + line("thanh đồ chưa lắp", bench))
+            for kind in ("item", "special", "empty"):
+                row = " · ".join(f"{r} {bench[f'{kind}:{r}']}" for r in ("named", "unsure", "empty"))
+                print(f"    nhãn {kind:8s} → {row}")
+            for err in bench.get("errors", []):
+                print("    " + err)
         return 0
     cells = labelled_cells(frames)
     kinds = Counter("món" if c["label"] not in SPECIAL else c["label"] for c in cells)

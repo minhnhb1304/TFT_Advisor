@@ -4,6 +4,8 @@
     .venv\\Scripts\\python scripts\\review_item_labels.py build --per-video 7
     # 2. Mo trang review (127.0.0.1) de sua va danh dau da kiem
     .venv\\Scripts\\python scripts\\review_item_labels.py serve
+    # 2b. Them / dien san thanh do chua lap (kho do du bi) cho file nhan da co
+    .venv\\Scripts\\python scripts\\review_item_labels.py --labels ... bench
     # 3. Cat o da kiem lam mau trong game cho bo doc
     .venv\\Scripts\\python scripts\\review_item_labels.py templates
 
@@ -35,6 +37,7 @@ for _stream in (sys.stdout, sys.stderr):
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from src.vision.bench_items import read_bench  # noqa: E402
 from src.vision.unit_items import UnitItemReader, find_health_bars  # noqa: E402
 
 LABELS = ROOT / "data/eval/items/unit_items.json"
@@ -46,6 +49,13 @@ PAGE = Path(__file__).with_suffix(".html")
 # Nhan dac biet ngoai apiName: o bat nham (khong phai icon) / do dac biet ngoai pham vi
 # (do anh sang, do tao tac... - chi doc do thuong, bo doc phai tra "chua ro").
 NOT_ITEM, OTHER = "__not_item__", "__other__"
+# O trong tren thanh do chua lap (kho do du bi).
+EMPTY = "__empty__"
+# Vat pham dung mot lan, gan nhu luc nao cung nam o kho do (co so luot): nam cham thao do,
+# bua ren thao + doi do cung bac. Khong phai do de goi y - bo doc phai tra "chua ro".
+REMOVER, REFORGER = "__remover__", "__reforger__"
+CONSUMABLE_ICONS = {REMOVER: "data/consumable_icons/remover.png",
+                    REFORGER: "data/consumable_icons/reforger.png"}
 
 
 def item_options() -> list[dict]:
@@ -79,6 +89,20 @@ def unit_rows(units) -> list[dict]:
                         "candidates": [list(x) for x in c.candidates], "label": c.api_name}
                        for c in u.cells]}
             for u in units]
+
+
+def bench_rows(frame, reader: UnitItemReader) -> list[dict]:
+    """10 o thanh do chua lap: o trong -> EMPTY, o khong chac -> nhan None."""
+    rows = []
+    for slot in read_bench(frame, reader):
+        x, y, s = slot.box
+        if slot.empty:
+            rows.append({"box": [x, y, s], "pred": EMPTY, "score": 0.0, "candidates": [], "label": EMPTY})
+            continue
+        top3 = reader.classify(frame[y:y + s, x:x + s])[3]
+        rows.append({"box": [x, y, s], "pred": slot.api_name, "score": slot.score,
+                     "candidates": [list(c) for c in top3], "label": slot.api_name})
+    return rows
 
 
 def build(args) -> int:
@@ -124,13 +148,32 @@ def build(args) -> int:
                            "image": image.relative_to(ROOT).as_posix(),
                            "size": [frame.shape[1], frame.shape[0]],
                            "verified": False, "missed": 0, "note": "",
-                           "units": unit_rows(units)})
+                           "units": unit_rows(units), "bench": bench_rows(frame, reader)})
         print(f"{vid}: {len(hits)} khung có đồ, lấy {len(pick)}")
     frames.sort(key=lambda f: (f["video"], f["t"]))
     LABELS.parent.mkdir(parents=True, exist_ok=True)
     LABELS.write_text(json.dumps({"version": 1, "frames": frames}, ensure_ascii=False, indent=1),
                       encoding="utf-8")
     print(f"ghi {LABELS.relative_to(ROOT)}: {len(frames)} khung ({len(kept)} đã kiểm giữ nguyên)")
+    return 0
+
+
+def bench(args) -> int:
+    """Dien san thanh do chua lap cho khung chua co `bench` (khong dung toi nhan do tren tuong)."""
+    reader = UnitItemReader()
+    data = json.loads(LABELS.read_text(encoding="utf-8"))
+    filled = 0
+    for f in data["frames"]:
+        if "bench" in f:
+            continue
+        image = cv2.imread(str(ROOT / f["image"]))
+        if image is None:
+            print(f"thiếu ảnh {f['image']}, bỏ qua")
+            continue
+        f["bench"] = bench_rows(image, reader)
+        filled += 1
+    LABELS.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"điền sẵn thanh đồ cho {filled}/{len(data['frames'])} khung")
     return 0
 
 
@@ -151,7 +194,7 @@ def templates(args) -> int:
         for u, unit in enumerate(f["units"]):
             for k, cell in enumerate(unit["cells"]):
                 label = cell.get("label")
-                if not label or label in (NOT_ITEM, OTHER):
+                if not label or label in (NOT_ITEM, OTHER, REMOVER, REFORGER):
                     continue
                 x, y, s = cell["box"]
                 out = TEMPLATES / label / f"{f['id'].replace('@', '_')}_{u}_{k}.png"
@@ -184,7 +227,9 @@ def make_handler(options: list[dict]):
             if self.path == "/api/state":
                 data = json.loads(LABELS.read_text(encoding="utf-8"))
                 return self._json(200, {"labels": data, "options": options,
-                                        "special": {"not_item": NOT_ITEM, "other": OTHER},
+                                        "special": {"not_item": NOT_ITEM, "other": OTHER, "empty": EMPTY,
+                                                    "remover": REMOVER, "reforger": REFORGER},
+                                        "special_icons": CONSUMABLE_ICONS,
                                         "path": LABELS.relative_to(ROOT).as_posix()})
             if self.path.startswith("/file/"):
                 target = (ROOT / self.path[len("/file/"):]).resolve()
@@ -198,11 +243,15 @@ def make_handler(options: list[dict]):
             if self.path != "/api/save":
                 return self._json(404, {"error": "không có endpoint này"})
             payload = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
-            known = {o["api"] for o in options} | {NOT_ITEM, OTHER}
+            known = {o["api"] for o in options} | {NOT_ITEM, OTHER, REMOVER, REFORGER}
             errors = [f"{f['id']}: ô {u}.{k} chưa có nhãn hợp lệ"
                       for f in payload.get("frames", []) if f.get("verified")
                       for u, unit in enumerate(f["units"])
                       for k, cell in enumerate(unit["cells"]) if cell.get("label") not in known]
+            errors += [f"{f['id']}: thanh đồ ô {k + 1} chưa có nhãn hợp lệ"
+                       for f in payload.get("frames", []) if f.get("verified")
+                       for k, cell in enumerate(f.get("bench") or [])
+                       if cell.get("label") not in known | {EMPTY}]
             if errors:
                 return self._json(200, {"ok": False, "errors": errors[:20]})
             LABELS.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -245,11 +294,12 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("serve")
     s.add_argument("--port", type=int, default=8766)
     s.add_argument("--no-browser", action="store_true")
+    sub.add_parser("bench")
     t = sub.add_parser("templates")
     t.add_argument("--exclude", nargs="*", help="video không lấy mẫu (để đo chéo)")
     args = ap.parse_args(argv)
     LABELS = Path(args.labels).resolve()
-    return {"build": build, "serve": serve, "templates": templates}[args.cmd](args)
+    return {"build": build, "serve": serve, "bench": bench, "templates": templates}[args.cmd](args)
 
 
 if __name__ == "__main__":
