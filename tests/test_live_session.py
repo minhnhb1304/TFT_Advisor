@@ -666,3 +666,56 @@ def test_early_card_is_read_once_more_when_the_image_settles():
     feed(s, 0.4, 4, cards=(60, 100, 100))
     assert [slot for slot, _ in cards.calls].count(0) == 2
     assert not s.screen_tracker.slots[0].pending
+
+
+# --- bang toc/he chia trang: nhan chi lay trang 1 ----------------------------
+
+
+class PagedTraits(FakeCardReader):
+    """Bang toc/he co nut phan trang; `page` la trang dang hien tren khung."""
+
+    page: int | None = 1
+    page1 = {"DA_18_Blackthorn": 4, "DA_18_Brawler": 2}
+
+    def trait_page(self, image) -> int | None:
+        return self.page
+
+    def read_traits(self, image) -> dict[str, int]:
+        self.trait_calls += 1
+        return dict(self.page1) if self.page == 1 else {"DA_18_Elderwood": 1}
+
+
+def paged_session(cards: PagedTraits) -> tuple[LiveSession, FakeButtonReader]:
+    reroll = FakeButtonReader()
+    s = LiveSession(card_reader=cards, hud_reader=FakeHudReader(), reroll_reader=reroll,
+                    advisor=FakeAdvisor(), regions=regions())
+    return s, reroll
+
+
+def test_screen_on_page_two_uses_page_one_seen_while_waiting():
+    """minh_12 4-2: trang 1 hiện tới 1070 s, người chơi bấm sang trang 2 trước khi mở màn."""
+    cards = PagedTraits()
+    s, reroll = paged_session(cards)
+    reroll.present = False
+    feed(s, 0.0, 3, step=4.0)                  # ngoài màn, trang 1: đọc và nhớ
+    cards.page = 2
+    reroll.present = True
+    feed(s, 20.0, 5)
+    assert s._traits == cards.page1
+
+
+def test_screen_on_page_two_without_memory_reads_nothing_from_page_two():
+    cards = PagedTraits()
+    cards.page = 2
+    s, _ = paged_session(cards)
+    feed(s, 0.0, 5)
+    assert s._traits == {} and cards.trait_calls == 0
+
+
+def test_unpaged_panel_is_not_read_while_waiting():
+    cards = PagedTraits()
+    cards.page = None
+    s, reroll = paged_session(cards)
+    reroll.present = False
+    feed(s, 0.0, 3, step=4.0)
+    assert cards.trait_calls == 0

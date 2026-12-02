@@ -303,3 +303,14 @@ def test_unreadable_row_is_skipped_not_the_rest_of_the_panel() -> None:
 def test_trait_name_missing_accents_still_matches() -> None:
     reader, _ = _trait_reader(["Mt Trài"] + [""] * 9, ["1"])
     assert reader.read_traits(BIG) == {"DA_18_Solar": 1}
+
+
+@needs_index
+@pytest.mark.parametrize(("text", "page"), [("1+", 1), ("3+", 1), ("+9", 2), ("+ 9", 2),
+                                            ("i", None), ("1", None), ("", None), ("à", None)])
+def test_trait_pager_tells_page_one_from_page_two(text: str, page: int | None) -> None:
+    """minh_12: trang 1 hiện '1+' (còn 1 dòng ở trang 2), trang 2 hiện '+9'; ô trống ra 'i'/'1'."""
+    regions = ScreenRegions(screens={"hud": {"traits": Region.from_pixels(0, 258, 238, 792, 1920, 1080)}},
+                            blockers={}, meta={})
+    reader = OcrCardReader(regions, NameIndex.load(INDEX), lines_ocr=lambda imgs: [text] * len(imgs))
+    assert reader.trait_page(BIG) == page

@@ -56,6 +56,11 @@ TRAIT_COUNT_BOX = (108, 10, 134, 38)
 # ~36 ten toc/he, cap gan nhau nhat giong 0,875 ("thuat si"/"thuat su") - tren ca nguong
 # chung - nen ha nguong khong them cap nham; doc lech dau ("Mt Trai") thi van khop.
 TRAIT_CUTOFF = 0.72
+# Tu 10 toc/he bang chia 2 trang (9 dong/trang), nut phan trang o dong cuoi: "N+" = dang
+# o trang 1, con N dong o trang 2; "+N" = dang o trang 2, N dong o trang 1. Trang 1 la
+# 9 toc/he manh nhat - nhan tu 2026-12-02 chi lay trang 1. Do tren minh_12 (900-1085 s).
+TRAIT_PAGER_BOX = (50, 479, 115, 527)
+RE_TRAIT_PAGER = re.compile(r"^(\+?)\s*(\d{1,2})\s*(\+?)$")
 
 
 def resolve_name(
@@ -310,6 +315,21 @@ class OcrCardReader:
             api: int(c.strip()) for (_, api), c in zip(found, counts) if c.strip().isdigit()
         }
 
+    def trait_page(self, frame: np.ndarray) -> int | None:
+        """Trang bang toc/he dang hien (1 hoac 2), None neu bang khong phan trang."""
+        try:
+            crop = self.regions.crop(frame, "hud", "traits")
+        except Exception:                                   # noqa: BLE001 - thieu ROI thi bo qua
+            return None
+        h, w = crop.shape[:2]
+        sx, sy = w / TRAIT_BASE[0], h / TRAIT_BASE[1]
+        x0, y0, x1, y1 = TRAIT_PAGER_BOX
+        text = self.lines_ocr([crop[int(y0 * sy):int(y1 * sy), int(x0 * sx):int(x1 * sx)]])[0]
+        m = RE_TRAIT_PAGER.match(text.strip())
+        if not m or bool(m.group(1)) == bool(m.group(3)):
+            return None                                     # o trong / icon: khong co nut
+        return 2 if m.group(1) else 1
+
 
 class GeminiCardReader:
     """Boc AugmentReader: doc ca man mot lan, phuc vu tung o tu ket qua do.
@@ -394,3 +414,6 @@ class HybridCardReader:
     def read_traits(self, frame: np.ndarray) -> dict[str, int]:
         traits = self.gemini.cached_traits(frame)
         return traits if traits else self.ocr.read_traits(frame)
+
+    def trait_page(self, frame: np.ndarray) -> int | None:
+        return self.ocr.trait_page(frame)

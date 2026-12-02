@@ -76,6 +76,10 @@ class LiveSession:
         # khong doi, ma OCR bang toc/he ton hon doc mot o the (minh_06: ~450 ms so voi
         # ~250 ms) - doc lai sau moi lan reroll la phi.
         self._screen_traits_read = False
+        # Trang 1 cua bang toc/he (>= 10 toc/he thi chia trang) doc luc cho ngoai man.
+        # Man chon loi mo o trang 2 thi dung trang 1 nay: nhan toc/he chi lay trang 1.
+        self._page1_traits: dict[str, int] = {}
+        self._last_pager_t = float("-inf")
         # Chot the som theo TEN: hai khung lien tiep doc tieu de ra cung ten thi hien
         # luon, khong doi anh dung yen - con tro chuot luot qua the lam lech anh (~7 >
         # nguong 2) nen cac o tung bi doc lan luot, tre toi 1,5 s (minh_06 4-2).
@@ -110,6 +114,7 @@ class LiveSession:
         ma tua lui khong phai van moi. Chi `_detect_new_game` moi tang.
         """
         self.game_tracker.reset()
+        self._page1_traits = {}
         if self.held_tracker is not None:
             self.held_tracker.reset()
         if self.item_tracker is not None:
@@ -283,6 +288,11 @@ class LiveSession:
             self._reset_screen()
         if self.item_tracker is not None and self.item_tracker.observe(frame.image, t):
             latency["items"] = self.item_tracker.last_ms or 0.0
+        if t - self._last_pager_t >= self.hud_every_s:
+            self._last_pager_t = t
+            t0 = time.perf_counter()
+            if self._remember_page1(frame):
+                latency["traits"] = (time.perf_counter() - t0) * 1000.0
 
         if t - self._last_hud_t >= self.hud_every_s:
             self._last_hud_t = t
@@ -427,11 +437,36 @@ class LiveSession:
             self._peeks[slot] = key
         return tuple(agreed)
 
-    def _read_traits(self, frame: Frame) -> dict[str, int]:
+    def _trait_page(self, frame: Frame) -> int | None:
+        page_fn = getattr(self.card_reader, "trait_page", None)
+        if page_fn is None:
+            return None
+        try:
+            return page_fn(frame.image)
+        except Exception:                             # noqa: BLE001 - nhu khong phan trang
+            return None
+
+    def _remember_page1(self, frame: Frame) -> bool:
+        """Ngoai man: bang dang o trang 1 thi doc va nho lai. Chi mot lan rec nho neu khong."""
+        if self._trait_page(frame) != 1:
+            return False
         try:
             traits = self.card_reader.read_traits(frame.image)
+        except Exception:                             # noqa: BLE001
+            return False
+        if traits:
+            self._page1_traits = traits
+        return True
+
+    def _read_traits(self, frame: Frame) -> dict[str, int]:
+        page = self._trait_page(frame)
+        try:
+            # Trang 2 chi con toc/he 1 tuong chua kich hoat: lay trang 1 da nho.
+            traits = dict(self._page1_traits) if page == 2 else self.card_reader.read_traits(frame.image)
         except Exception:                             # noqa: BLE001 - toc/he la phu, khong duoc lam hong chu ky
             traits = {}
+        if traits and page == 1:
+            self._page1_traits = dict(traits)
         if traits:
             self._traits = traits
             # Doc rong (OCR hong) thi lan doc sau o man nay thu lai.

@@ -10,6 +10,9 @@ Dien san: man verified chua co `traits` -> doc bang bo doc that (OcrCardReader),
 anh bang phong to x2 de kiem, `traits_checked` = false. Nguoi choi sua va danh dau
 "da kiem" trong scripts/review_playtest_labels.py. Man da co `traits` khong bi ghi de.
 
+Bang >= 10 toc/he chia 2 trang; nhan chi lay TRANG 1 (9 toc/he manh nhat). Moc roi vao
+trang 2 thi lui tung giay toi khung trang 1 gan nhat - nhu LiveSession nho trang 1 luc cho.
+
 --score: doc lai o cung moc va cham voi cac man `traits_checked` (row recall, dong
 thua, dung so luong). Ban may dien san KHONG bao gio duoc tinh la dap an.
 """
@@ -39,6 +42,19 @@ from src.vision.hud_reader import DEFAULT_REGIONS  # noqa: E402
 
 VIDEO_DIR = Path("D:/workspace/tft_record")
 ZOOM = 2
+PAGE1_LOOKBACK_S = 60
+
+
+def _page1_frame(src, reader: OcrCardReader, at_s: float):
+    """(khung, moc) cua bang trang 1: chinh `at_s`, hoac khung trang 1 gan nhat truoc do."""
+    frame = src.grab(at_s)
+    if frame is None or reader.trait_page(frame.image) != 2:
+        return frame, at_s
+    for back in range(1, PAGE1_LOOKBACK_S + 1):
+        earlier = src.grab(at_s - back)
+        if earlier is not None and reader.trait_page(earlier.image) != 2:
+            return earlier, at_s - back
+    return frame, at_s
 
 
 def _video(video: str) -> Path:
@@ -56,8 +72,7 @@ def prefill(labels_path: Path, reader: OcrCardReader, regions: ScreenRegions) ->
     for screen in labels.screens:
         if not screen.verified or screen.traits is not None or not screen.offers:
             continue
-        at_s = screen.offers[0].at_s
-        frame = src.grab(at_s)
+        frame, at_s = _page1_frame(src, reader, screen.offers[0].at_s)
         if frame is None:
             print(f"  {screen.stage} @{at_s:.2f}s: không lấy được khung")
             continue
@@ -67,6 +82,9 @@ def prefill(labels_path: Path, reader: OcrCardReader, regions: ScreenRegions) ->
         screen.traits = reader.read_traits(frame.image)
         screen.traits_snapshot = target.resolve().relative_to(ROOT).as_posix()
         screen.traits_checked = False
+        if at_s != screen.offers[0].at_s:
+            note = f"bảng tộc/hệ ở trang 2 lúc chọn lõi; trang 1 lấy ở {at_s:.2f}s"
+            screen.notes = f"{screen.notes}; {note}" if screen.notes else note
         filled += 1
         print(f"  {screen.stage} @{at_s:.2f}s: {screen.traits}")
     if filled:
@@ -83,7 +101,7 @@ def score(paths: list[Path], reader: OcrCardReader) -> TraitReport:
             continue
         src = VideoFrameSource(_video(labels.video))
         for screen in checked:
-            frame = src.grab(screen.offers[0].at_s)
+            frame, _ = _page1_frame(src, reader, screen.offers[0].at_s)
             read = reader.read_traits(frame.image) if frame is not None else {}
             score_traits(report, f"{labels_path.stem} {screen.stage}", screen.traits or {}, read)
     return report
