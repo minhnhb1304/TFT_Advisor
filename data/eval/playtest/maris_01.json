@@ -1,0 +1,301 @@
+{
+  "schema": 2,
+  "video": "maris_01.mp4",
+  "video_sha256": "0c1538a8b8822cb4908e89164033c937939670e263e3ff8d91893440031ab0f0",
+  "size": [
+    1920,
+    1080
+  ],
+  "game_id": null,
+  "player_id": null,
+  "final_placement": null,
+  "capture_profile": null,
+  "plan": null,
+  "encounter": null,
+  "screens": [
+    {
+      "stage": "2-1",
+      "status": "draft",
+      "open_s": 179.0,
+      "close_s": 216.75,
+      "hud": {
+        "gold": 0,
+        "level": 3,
+        "xp": 0,
+        "xp_needed": 6,
+        "hp": 100,
+        "streak": 0
+      },
+      "traits": {
+        "DA_Juggernaut18": 2,
+        "DA_18_Fae": 1,
+        "DA_18_Vanguard": 1,
+        "DA_18_Summoner": 1,
+        "DA_18_Slayer": 1,
+        "DA_18_Blossom": 1,
+        "DA_18_Coven": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/maris_01/traits_0180.00_.png",
+      "offers": [
+        {
+          "at_s": 180.0,
+          "cards": [
+            [
+              "DA_TradeSector"
+            ],
+            [
+              "DA_ClearMind"
+            ],
+            [
+              "DA_WorththeWait"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Khu Giao Dch / Nhn 1 lưt đi Ca Hàng / mi vòng đu. Nhn 2 / vàng.",
+            "ô 2: Thông Thoáng / Nu không có tưng trong / hàng chò khi kt thúc giao / tranh ngưi chơi, nhn 3 XP.",
+            "ô 3: Ch Đi Xng Đáng / Nhn 1 tưng 1 vàng ngu / nhiên. Nhn 1 bn sao nũa / ca tưng đó khi bt đu mi / vòng đu cho đn ht trn."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_01/00179_x-x_offer1.jpg"
+        },
+        {
+          "at_s": 189.5,
+          "cards": [
+            [
+              "DA_TradeSector"
+            ],
+            [
+              "DA_CookingPot"
+            ],
+            [
+              "DA_SpeedyDoubleKill"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Khu Giao Dch / Nhn 1 lưt đi Ca Hàng / mi vòng đu. Nhn 2 / vàng.",
+            "ô 2: Nồi Nu Ån / Khi bt đu mi lưt, tt cå / các đồng minh đang mang / trang b Xng Vàng hoc / Cho Vàng s vĩnh vin tăng / cho tưng gn nht 70 Máu. / Nbân 1 Chうe Vna",
+            "ô 3: Song Sát Tc Hành / Nhn 1 Cuồng Đao Guinsoo. / Sau khi 2 ngưi chơi đã b / loi, nhn 40 vàng. / Giai Vô Đich Đinh Mnh, 2021"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_01/00179_x-x_offer2.jpg"
+        },
+        {
+          "at_s": 192.5,
+          "cards": [
+            [
+              "DA_BlackthornTraitAugment"
+            ],
+            [
+              "DA_CookingPot"
+            ],
+            [
+              "DA_SpeedyDoubleKill"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Chit Xut Trang B / Trong 3 ln đu tiên bn hin / t tưng trên ô Gai Đen, nhn / 1 bn sao ca mt trang b / thành phn ngu nhiên mà / tưng đó đang mang. Nhn 1 / Azirvà 1 RelISai",
+            "ô 2: Nồi Nu Ån / Khi bt đu mi lưt, tt c các / đồng minh đang mang trang b / Xng Vàng hoc Cho Vàng s / vĩnh vin tăng cho tưng gn / nht 70 Máu. Nhn 1 Cho / Vàng.",
+            "ô 3: Song Sát Tc Hành / Nhn 1 Cuồng Đao Guinsoo. / Sau khi 2 ngưi chơi đã b / loi, nhn 40 vàng. / Gii Vô Đich Đinh Mnh, 2021"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_01/00179_x-x_offer3.jpg"
+        }
+      ],
+      "picked": null,
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; stage 'rỗng' -> 2-1: ô stage bị overlay donate của stream che, nháp lấy vòng trước; sửa theo thứ tự màn"
+    },
+    {
+      "stage": "3-2",
+      "status": "draft",
+      "open_s": 688.25,
+      "close_s": 692.0,
+      "hud": {
+        "gold": 40,
+        "level": 5,
+        "xp": 6,
+        "xp_needed": 20,
+        "hp": 94,
+        "streak": 4
+      },
+      "traits": {
+        "DA_Riftbeast18": 3,
+        "DA_18_Rapidfire": 2,
+        "DA_18_Summoner": 2,
+        "DA_Juggernaut18": 2,
+        "DA_18_Fae": 1,
+        "DA_18_Slayer": 1,
+        "DA_18_Blossom": 1,
+        "DA_18_Elderwood": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/maris_01/traits_0689.00_3-1.png",
+      "offers": [
+        {
+          "at_s": 689.0,
+          "cards": [
+            [
+              "DA_AugmentedPower"
+            ],
+            [
+              "DA_HealingOrbsI"
+            ],
+            [
+              "DA_TheTower"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Nâng Tm Uy Lc / Nâng Cp tip theo ca bn / đưc tăng mt bc.",
+            "ô 2: Cu Hi Phc I / Khi 1 k đch b h gc, 1 / đng minh gn đó s đưc / hi 250 Máu.",
+            "ô 3: Tòa Tháp / Nhn 1 Hình Nhân khng lồ. / C mi 4 giây, nó phóng đin / vào 3 k đch gn nht, gây / sát thương chun tương / đương 5% Máu ti đa."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_01/00688_3-1_offer1.jpg"
+        },
+        {
+          "at_s": 691.0,
+          "cards": [
+            [
+              "DA_AugmentedPower"
+            ],
+            [
+              "DA_FindYourCenter"
+            ],
+            [
+              "DA_TheTower"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Nâng Tm Uy Lc / Nâng Cp tip theo ca bn / đưc tăng mt bc.",
+            "ô 2: Tin V Trung Tâm / Tưng bt đu giao tranh  / chính gia hàng trên s / đưc nhn 15% Khuch Đi / Sát Thương và 25% Máu ti / đa.",
+            "ô 3: Tòa Tháp / Nhn 1 Hình Nhân khng lồ. / C mi 4 giây, nó phóng đin / vào 3 k đch gn nht, gây / sát thương chun tương / đương 5% Máu ti đa."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_01/00688_3-1_offer2.jpg"
+        },
+        {
+          "at_s": 692.0,
+          "cards": [
+            [
+              "DA_AugmentedPower"
+            ],
+            [
+              "DA_FindYourCenter"
+            ],
+            [
+              "DA_RollingForDays"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "CHƯA ỔN ĐỊNH — thẻ chưa kịp đứng yên, kiểm kỹ ảnh",
+            "ô 1: Nâng Tàm Uy Lc / Nâng Cp tip theo ca bn / đưc tăng mt bc.",
+            "ô 2: Tin V Trung Tâm / Tưng bt đu giao tranh  / chính gia hàng trên s đưc / nhn 15% Khuch Đi Sát / Thương và 25% Máu ti đa.",
+            "ô 3: Xúc Xc Vô Tn / Nhn 10 lưt đi Ca Hàng / min phí."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_01/00688_3-1_offer3.jpg"
+        }
+      ],
+      "picked": null,
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; stage '3-1' -> 3-2: ô stage bị overlay donate của stream che, nháp lấy vòng trước; sửa theo thứ tự màn"
+    },
+    {
+      "stage": "4-2",
+      "status": "draft",
+      "open_s": 1147.75,
+      "close_s": 1154.5,
+      "hud": {
+        "gold": 30,
+        "level": 7,
+        "xp": 6,
+        "xp_needed": 56,
+        "hp": 74,
+        "streak": -1
+      },
+      "traits": {
+        "DA_18_ZyraUniqueTrait": 1,
+        "DA_Riftbeast18": 3,
+        "DA_18_Elderwood": 3,
+        "DA_18_Rapidfire": 2,
+        "DA_18_Summoner": 2,
+        "DA_18_Vanguard": 2,
+        "DA_18_Brawler": 2,
+        "DA_18_Invoker": 1,
+        "DA_18_Fae": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/maris_01/traits_1148.50_4-2.png",
+      "offers": [
+        {
+          "at_s": 1148.5,
+          "cards": [
+            [
+              "DA_BandOfThievesIIPlusPlus"
+            ],
+            [
+              "DA_18_LuxAugmentII"
+            ],
+            [
+              "DA_BaronsLair"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Băng Trm II++ / Nhn 2 Găng Đo Tc. Sau 3 / giao tranh ngưi chơi, nhn / thêm 1 Găng Đo Tc.",
+            "ô 2: Tinh Thông Mi Tc / M kho vũ khí và chn mt / trong 3 tc/h. Nhn 1 Lux / mang tc/h đó và 1 Ngn / Giáo Shojin. / Các tôc/hê trên sân ca ban",
+            "ô 3: Hang  Baron / Nhn 1 trang b Đõ Đòn ngu / nhiên. Sau 8 giây giao tranh, / đi ca bn nhn thêm 4% / Sc Mnh Công Kích và Sc / Mnh Phép Thut mǒi giây / she dn bêt giae tranb"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_01/01147_4-2_offer1.jpg"
+        },
+        {
+          "at_s": 1152.5,
+          "cards": [
+            [
+              "DA_GoldenGamblePlusPlus"
+            ],
+            [
+              "DA_18_LuxAugmentII"
+            ],
+            [
+              "DA_BaronsLair"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Ván Cưc Hoàng Kim++ / Nhn 6 vàng và tung đồng xu. / Nu ra mt nga, nhn 1 / Rương Trang B Ánh Sáng May / Mn. Nu ra mt sp, nhn 2 / Gói Trang B Hoàn Chinh.",
+            "ô 2: Tinh Thông Mi Tc / M kho vũ khí và chn mt / trong 3 tc/h. Nhn 1 Lux / mang tc/h đó và 1 Ngn / Giáo Shojin. / Các tôc/hê trên sân ca ban",
+            "ô 3: Hang  Baron / Nhn 1 trang b Đõ Đòn ngu / nhiên. Sau 8 giây giao tranh, / đi ca bn nhn thêm 4% / Sc Mnh Công Kích và Sc / Mnh Phép Thut mi giây / she dn hêt aiae tranh"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_01/01147_4-2_offer2.jpg"
+        },
+        {
+          "at_s": 1154.5,
+          "cards": [
+            [
+              "DA_GoldenGamblePlusPlus"
+            ],
+            [
+              "DA_BronzeForLifeII"
+            ],
+            [
+              "DA_BaronsLair"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "CHƯA ỔN ĐỊNH — thẻ chưa kịp đứng yên, kiểm kỹ ảnh",
+            "ô 1: Ván Cưc Hoàng Kim++ / Nhn 6 vàng và tung đồng xu. / Nu ra mt nga, nhn 1 / Rương Trang B Ánh Sáng May / Mn. Nu ra mt sp, nhn 2 / Gói Trang B Hoàn Chinh.",
+            "ô 2: Tt Tay Bc Đồng II / Đi ca bn nhn 2,5% / Khuch Đi Sát Thương và / 2,5 Giáp & Kháng Phép cho / mi tc/h bc Đồng.",
+            "ô 3: Hang  Baron / Nhn 1 trang b Đõ Đòn ngu / nhiên. Sau 8 giây giao tranh, / đi ca ban nhn thêm 4% / Súc Mnh / âng Kích và Sc / Mnh Phep Thut mi giây"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_01/01147_4-2_offer3.jpg"
+        }
+      ],
+      "picked": null,
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    }
+  ]
+}

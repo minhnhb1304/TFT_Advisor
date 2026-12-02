@@ -1,0 +1,316 @@
+{
+  "schema": 2,
+  "video": "maris_08.mp4",
+  "video_sha256": "bf2aa961eda82818ec16634bd8372d4465683435bc7d79272183f785c05ded94",
+  "size": [
+    1920,
+    1080
+  ],
+  "game_id": null,
+  "player_id": null,
+  "final_placement": null,
+  "capture_profile": null,
+  "plan": null,
+  "encounter": null,
+  "screens": [
+    {
+      "stage": "2-1",
+      "status": "draft",
+      "open_s": 187.25,
+      "close_s": 212.5,
+      "hud": {
+        "gold": 0,
+        "level": 3,
+        "xp": 0,
+        "xp_needed": 4,
+        "hp": 100,
+        "streak": 0
+      },
+      "traits": {
+        "DA_18_Rapidfire": 2,
+        "DA_18_Fae": 2,
+        "DA_Juggernaut18": 1,
+        "DA_18_Vanguard": 1,
+        "DA_18_Summoner": 1,
+        "DA_Riftbeast18": 1,
+        "DA_18_Elderwood": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/maris_08/traits_0188.00_2-1.png",
+      "offers": [
+        {
+          "at_s": 188.0,
+          "cards": [
+            [
+              "DA_Kingslayer"
+            ],
+            [
+              "DA_ElectrochargeI"
+            ],
+            [
+              "DA_CraftedCrafting"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Đồ Vương / Sau khi thng giao tranh / ngưi chơi, nhn 1 vàng. Nu / đi th có nhiu máu hơn / bn, thay vào đó nhn 6 / Vàng. Nhn 1 vàng.",
+            "ô 2: Tu Đin I / Mi khi đồng minh nhn 4 / đòn đánh, h s gây 25 - 80 / (dra trên Giai Đon hin ti) / sát thương phép lên kě đch / gn đó (1 giây hi chiêu).",
+            "ô 3: Khéo Tay Hay Làm / Mồi khi bn ch to 1 trang b / hoàn chinh, nhn 2 lưt đi."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_08/00187_2-1_offer1.jpg"
+        },
+        {
+          "at_s": 191.0,
+          "cards": [
+            [
+              "DA_Kingslayer"
+            ],
+            [
+              "DA_ElectrochargeI"
+            ],
+            [
+              "DA_SliceOfLife"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Đồ Vưong / Sau khi thng giao tranh / ngưi chơi, nhn 1 vàng. Nu / đi th có nhiu máu hơn / bn, thay vào đó nhn 6 / Vàng. Nhn 1 vàng.",
+            "ô 2: T Đin I / Mồi khi đồng minh nhn 4 / đòn đánh, h s gây 25 - 80 / (da trên Giai Đon hin ti) / sát thương phép lên kě đch / gn đó (1 giây hi chiêu).",
+            "ô 3: Chuyn Đi Thưng / Hai ln mði giai đon, nhn 1 / tưng ngu nhiên. Giá ca / tưng tăng theo Giai Đon. / Hiu ng này kt thúc sau khi / nhn đưc 1 tưng 5 vàng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_08/00187_2-1_offer2.jpg"
+        },
+        {
+          "at_s": 193.5,
+          "cards": [
+            [
+              "DA_Kingslayer"
+            ],
+            [
+              "DA_TeamBuilding"
+            ],
+            [
+              "DA_SliceOfLife"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Đồ Vưong / Sau khi thng giao tranh / ngưi chơi, nhn 1 vàng. Nu / đi th có nhiu máu hơn / bn, thay vào đó nhn 6 / Vàng. Nhn 1 vàng.",
+            "ô 2: Xy Dng Đi Hinh / Nhn 1 Máy Sao Chép Tưng / Cõ Nhồ. Nhn thêm 1 Máy / Sao Chép Tưng Cõ Nhồ nũa / sau 5 vòng giao tranh ngưi / choi.",
+            "ô 3: Chuyn Đi Thưng / Hai ln mði giai đon, nhn 1 / tưng ngu nhiên. Giá ca / tưng tăng theo Giai Đon. / Hiu ng này kt thúc sau khi / nhn đưc 1 tưng 5 vàng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_08/00187_2-1_offer3.jpg"
+        }
+      ],
+      "picked": null,
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    },
+    {
+      "stage": "3-2",
+      "status": "draft",
+      "open_s": 696.25,
+      "close_s": 707.75,
+      "hud": {
+        "gold": 53,
+        "level": 5,
+        "xp": 2,
+        "xp_needed": 18,
+        "hp": 59,
+        "streak": -6
+      },
+      "traits": {
+        "DA_18_Rival": 1,
+        "DA_18_Brawler": 2,
+        "DA_18_Coven": 2,
+        "DA_18_Blackthorn": 1,
+        "DA_18_Spellweaver": 1,
+        "DA_18_Slayer": 1,
+        "DA_18_Elderwood": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/maris_08/traits_0697.00_3-2.png",
+      "offers": [
+        {
+          "at_s": 697.0,
+          "cards": [
+            [
+              "DA_TradeSectorPlus"
+            ],
+            [
+              "DA_AdvancedLoanPlus"
+            ],
+            [
+              "DA_EpochPlus"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Khu Giao Dch+ / Nhn 1 lưt đi Ca Hàng / mi vòng đu. Nhn 8 / vàng.",
+            "ô 2: Vay Tm Úng+ / Nhn 33 Vàng. Nâng cp tip / theo ca bn b gim 1 bc.",
+            "ô 3: K Nguyên+ / Ngay lp tc, và khi bt đu / mi giai đon, nhn 8 XP và 2 / lut đi min phí."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_08/00696_3-2_offer1.jpg"
+        },
+        {
+          "at_s": 700.75,
+          "cards": [
+            [
+              "DA_TradeSectorPlus"
+            ],
+            [
+              "DA_AdvancedLoanPlus"
+            ],
+            [
+              "DA_HeroicGrabBagPlus"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Khu Giao Dch+ / Nhn 1 lưt đi Ca Hàng / mi vòng đu. Nhn 8 / vàng.",
+            "ô 2: Vay Tm Úng+ / Nhn 33 Vàng. Nâng cp tip / theo ca bn b gim 1 bc.",
+            "ô 3: Túi Đồ Siêu Hùng+ / Nhn 2 Máy Sao Chép Tưng / Cõ Nhồ. Nhn 8 vàng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_08/00696_3-2_offer2.jpg"
+        },
+        {
+          "at_s": 705.5,
+          "cards": [
+            [
+              "DA_TradeSectorPlus"
+            ],
+            [],
+            [
+              "DA_HeroicGrabBagPlus"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Khu Giao Dch+ / Nhn 1 lưt đi Ca Hàng / mi vòng đu. Nhn 8 / vàng.",
+            "ô 2: Th Uc Bo H / Nhn 1 Li Th H V. Li Th / H V cho ch s hu thêm / 20% Năng Lưng t mi / nguồn và 175 Máu ti đa.",
+            "ô 3: Túi Đồ Siu Hùng+ / Nhn 2 Máy Sao Chép Tưng / Cõ Nhồ. Nhn 8 vàng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_08/00696_3-2_offer3.jpg"
+        },
+        {
+          "at_s": 706.75,
+          "cards": [
+            [
+              "DA_SlamminPlus"
+            ],
+            [],
+            [
+              "DA_HeroicGrabBagPlus"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: H Đo Ván+ / Nhn ngay 4 vàng và 10 / XP. Sau mõi giao tranh / ngưi chơi, nu không có / trang b nào ca bn nm /  hàng chò (ngoài các / trang bi tiêu thu), nhân 2",
+            "ô 2: Th Uc Bo H / Nhn 1 Li Th H V. Li Th / H V cho ch s hu thêm / 20% Năng Lưng t mi / ngun và 175 Máu ti đa.",
+            "ô 3: Túi Đồ Siu Hùng+ / Nhn 2 Máy Sao Chép Tưng / Cõ Nhồ. Nhn 8 vàng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_08/00696_3-2_offer4.jpg"
+        }
+      ],
+      "picked": null,
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    },
+    {
+      "stage": "4-2",
+      "status": "draft",
+      "open_s": 1155.0,
+      "close_s": 1162.25,
+      "hud": {
+        "gold": 3,
+        "level": 8,
+        "xp": 0,
+        "xp_needed": 66,
+        "hp": null,
+        "streak": 1
+      },
+      "traits": {
+        "DA_Riftbeast18": 7,
+        "DA_Emerald18": 1,
+        "DA_18_Invoker": 2,
+        "DA_18_Vanguard": 2,
+        "DA_18_Slayer": 2,
+        "DA_18_Adaptor": 1,
+        "DA_18_Hunter": 1,
+        "DA_18_Brawler": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/maris_08/traits_1155.75_4-2.png",
+      "offers": [
+        {
+          "at_s": 1155.75,
+          "cards": [
+            [
+              "DA_CyberneticImplants_Gold"
+            ],
+            [
+              "DA_Staffsmith"
+            ],
+            [
+              "DA_18_DuoQueue"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Cy Ghép Siêu Công Ngh / Tưng có s hu trang b / nhn 100 Máu và 15% Sc / Mnh Công Kích. Nhn 1 / Kim B.F.",
+            "ô 2: Th Rèn Gy / Nhn 2 trang b hoàn chinh / ngu nhiên đưc ghép t Gy / Quá Kh.",
+            "ô 3: Hàng ChĐu Đôi / Nhn 2 tưng 5 vàng ngu / nhiên và 2 bn sao ca mt / trang b thành phn ngu / nhiên."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_08/01155_4-2_offer1.jpg"
+        },
+        {
+          "at_s": 1159.5,
+          "cards": [
+            [
+              "DA_CyberneticImplants_Gold"
+            ],
+            [
+              "DA_TonsOfStatsI",
+              "DA_TonsOfStatsII"
+            ],
+            [
+              "DA_18_DuoQueue"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Cy Ghép Siêu Công Ngh / Tưng có s hu trang b / nhn 100 Máu và 15% Sc / Mnh Công Kích. Nhn 1 / Kim B.F.",
+            "ô 2: Cng Mt Nghi! / Đi ca bn nhn thêm 44 / Máu, 4% Sc Mnh Công Kích, / 4% Sc Mnh Phép Thut, 4 / Giáp, 4 Kháng Phép, 4% Tc / Đ Đánh và 4 Năng Lưng.",
+            "ô 3: Hàng Ch Đu Đôi / Nhn 2 tưng 5 vàng ngu / nhiên và 2 bn sao ca mt / trang b thành phn ngu / nhiên."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_08/01155_4-2_offer2.jpg"
+        },
+        {
+          "at_s": 1161.25,
+          "cards": [
+            [
+              "DA_GroupHugII"
+            ],
+            [
+              "DA_TonsOfStatsI",
+              "DA_TonsOfStatsII"
+            ],
+            [
+              "DA_18_DuoQueue"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Ôm Tp Th II / Bt đu giao tranh: Các / tưng s tăng cho các tưng / lin k khác 10 Giáp và / Kháng Phép. Hiu ng này có / th cng dồn.",
+            "ô 2: Cng Mt Nghi! / Đi ca bn nhn thêm 44 / Máu, 4% Sc Mnh Công / Kích, 4% Súc Mnh Phép / Thut, 4 Giáp, 4 Kháng Phép, / 4% Tc Đ Đánh và 4 Năng / Lương.",
+            "ô 3: Hàng ChĐu Đôi / Nhn 2 tưng 5 vàng ngu / nhiên và 2 bn sao ca mt / trang b thành phn ngu / nhiên."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_08/01155_4-2_offer3.jpg"
+        }
+      ],
+      "picked": null,
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    }
+  ]
+}

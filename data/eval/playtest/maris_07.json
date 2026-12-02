@@ -1,0 +1,313 @@
+{
+  "schema": 2,
+  "video": "maris_07.mp4",
+  "video_sha256": "1b6aeaac747dc68b8a6c4fc47eea2c029bc664cb2bc735a621f1db1e253f49f5",
+  "size": [
+    1920,
+    1080
+  ],
+  "game_id": null,
+  "player_id": null,
+  "final_placement": null,
+  "capture_profile": null,
+  "plan": null,
+  "encounter": null,
+  "screens": [
+    {
+      "stage": "2-1",
+      "status": "draft",
+      "open_s": 191.25,
+      "close_s": 201.0,
+      "hud": {
+        "gold": 1,
+        "level": 3,
+        "xp": 0,
+        "xp_needed": 6,
+        "hp": 100,
+        "streak": 0
+      },
+      "traits": {
+        "DA_18_Inferno": 2,
+        "DA_18_Slayer": 2,
+        "DA_18_Rapidfire": 1,
+        "DA_18_Adaptor": 1,
+        "DA_18_Coven": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/maris_07/traits_0192.00_2-1.png",
+      "offers": [
+        {
+          "at_s": 192.0,
+          "cards": [
+            [
+              "DA_BuriedTreasuresIII"
+            ],
+            [
+              "DA_UpwardMobility"
+            ],
+            []
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Kho Báu Chôn Giu III / Nhn 1 trang b thành phn / ngu nhiên ngay bây gi và / khi bt đu 6 vòng tip theo.",
+            "ô 2: Đy Nhanh Tin Đ / Gim 1 vàng khi mua XP. / Nhn 2 Máu và 2 lưt đi Ca / Hàng mi khi bn thăng cp.",
+            "ô 3: Ch To Ti Ch / Nhn 1 Gói Trang B To Tác / ngay lp tc và sau mồi 10 / giao tranh ngưi chơi."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_07/00191_2-1_offer1.jpg"
+        },
+        {
+          "at_s": 197.5,
+          "cards": [
+            [
+              "DA_InvestmentStrategy"
+            ],
+            [
+              "DA_UpwardMobility"
+            ],
+            []
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Chin Thut Đu Tư II / Tưng ca bn nhn thêm / vĩnh vin 12 máu ti đa vi / mi vàng li tc bn kim / đưc. Li tc ti đa ca bn / đưc tăng thêm 2. Nhn / naau 6vina",
+            "ô 2: Đy Nhanh Tin Đ / Gim 1 vàng khi mua XP. / Nhn 2 Máu và 2 lưt đi Ca / Hàng mi khi bn thăng cp.",
+            "ô 3: Ch To Ti Ch / Nhn 1 Gói Trang B To Tác / ngay lp tc và sau mồi 10 / giao tranh ngưi chơi."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_07/00191_2-1_offer2.jpg"
+        },
+        {
+          "at_s": 200.25,
+          "cards": [
+            [
+              "DA_InvestmentStrategy"
+            ],
+            [
+              "DA_HedgeFund"
+            ],
+            [
+              "DA_ShoppingSpree"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "CHƯA ỔN ĐỊNH — thẻ chưa kịp đứng yên, kiểm kỹ ảnh",
+            "ô 1: Chin Thut Đu Tư II / Tưng ca bn nhn thêm / vĩnh vin 12 máu ti đa vi / mi vàng li tc bn kim / đưc. Li tc ti đa ca bn / đưc tăng thêm 2. Nhn ngay / 6vàna",
+            "ô 2: Qu Phòng H / Nhn 22 vàng. Li tc ti đa / ca bn tăng lên thành 10.",
+            "ô 3: Tín Đò Mua Sm / Khi bn thăng cp, nhn s / lưt đi Ca Hàng tương / đương vi cp ca bn +1. / Nhn 7 vàng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_07/00191_2-1_offer3.jpg"
+        }
+      ],
+      "picked": null,
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    },
+    {
+      "stage": "3-2",
+      "status": "draft",
+      "open_s": 710.0,
+      "close_s": 716.25,
+      "hud": {
+        "gold": 41,
+        "level": 4,
+        "xp": 8,
+        "xp_needed": 10,
+        "hp": 94,
+        "streak": 1
+      },
+      "traits": {
+        "DA_18_Slayer": 2,
+        "DA_18_Defender": 2,
+        "DA_18_Inferno": 1,
+        "DA_18_Adaptor": 1,
+        "DA_18_Solar": 1,
+        "DA_18_Elderwood": 1,
+        "DA_18_Coven": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/maris_07/traits_0710.75_3-2.png",
+      "offers": [
+        {
+          "at_s": 710.75,
+          "cards": [
+            [
+              "DA_HealingOrbsI"
+            ],
+            [
+              "DA_LateGameSpecialist"
+            ],
+            [
+              "DA_RollingForDays"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Cu Hồi Phc I / Khi 1 k đch b h gc, 1 / đng minh gn đó s đưc / hi 250 Máu.",
+            "ô 2: Hưng Đn Hồi Kt / Khi bn đt Cp 9, nhn 27 / vàng.",
+            "ô 3: Xúc Xc Vô Tn / Nhn 10 lưt đi Ca Hàng / min phí."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_07/00710_3-2_offer1.jpg"
+        },
+        {
+          "at_s": 711.75,
+          "cards": [
+            [
+              "DA_HealingOrbsI"
+            ],
+            [
+              "DA_Corrosion"
+            ],
+            [
+              "DA_RollingForDays"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Cu Hồi Phc I / Khi 1 k đch b h gc, 1 / đng minh gn đó s đưc / hi 250 Máu.",
+            "ô 2: Ån Mòn / Tưng đch đng  2 hàng / trên s b mt 4 Giáp và / Kháng Phép sau mői 2 giây.",
+            "ô 3: Xúc Xc Vô Tn / Nhn 10 lưt đi Ca Hàng / min phí."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_07/00710_3-2_offer2.jpg"
+        },
+        {
+          "at_s": 715.5,
+          "cards": [
+            [
+              "DA_PandorasBench"
+            ],
+            [
+              "DA_Corrosion"
+            ],
+            [
+              "DA_RollingForDays"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Hàng Ch Pandora /  đu mi vòng đu, các / tưng  3 ô ngoài cùng bên / phi hàng ch s đưc chuyn / đi thành tưng ngu nhiên / cùng giá tin. Nhn 1 vàng.",
+            "ô 2: Ån Mòn / Tưng đch đng  2 hàng / trên s b mt 4 Giáp và / Kháng Phép sau mői 2 giây.",
+            "ô 3: Xúc Xc Vô Tn / Nhn 10 lưt đi Ca Hàng / min phí."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_07/00710_3-2_offer3.jpg"
+        },
+        {
+          "at_s": 716.0,
+          "cards": [
+            [
+              "DA_PandorasBench"
+            ],
+            [
+              "DA_Corrosion"
+            ],
+            [
+              "DA_18_WispRebatePlus"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Hàng Chò Pandora /  đu mi vòng đu, các / tưng  3 ô ngoài cùng bên / phi hàng chà s đưc chuyn / đi thành tưng ngu nhiên / cùng giá tin. Nhn 1 vàng.",
+            "ô 2: Ån Mòn / Tưng đch đng  2 hàng / trên s b mt 4 Giáp và / Kháng Phép sau mői 2 giây.",
+            "ô 3: Tinh Linh Hoàn Tin / Mi ln bn mua mt Tinh / Linh, nhn đưc 2 vàng. / Nhn ngay 4 vàng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_07/00710_3-2_offer4.jpg"
+        }
+      ],
+      "picked": null,
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    },
+    {
+      "stage": "4-2",
+      "status": "draft",
+      "open_s": 1147.5,
+      "close_s": 1158.75,
+      "hud": {
+        "gold": 50,
+        "level": 5,
+        "xp": 10,
+        "xp_needed": 20,
+        "hp": 65,
+        "streak": -2
+      },
+      "traits": {
+        "DA_18_Inferno": 2,
+        "DA_18_Slayer": 2,
+        "DA_18_Defender": 2,
+        "DA_18_Rapidfire": 1,
+        "DA_18_Adaptor": 1,
+        "DA_18_Solar": 1,
+        "DA_18_Elderwood": 1,
+        "DA_18_Coven": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/maris_07/traits_1149.50_4-2.png",
+      "offers": [
+        {
+          "at_s": 1149.5,
+          "cards": [
+            [
+              "DA_PortableForge"
+            ],
+            [
+              "DA_BronzeForLifeI"
+            ],
+            [
+              "DA_MaxBuild"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Lò Rèn Thn Thoi / Chn 1 trong 4 To Tác. To / Tác là nhng trang b mnh / m hơn vi hiu ng đc bit.",
+            "ô 2: Tt Tay Bc Đồng I / Đi ca bn nhn 2,5% / Khuch Đi Sát Thương cho / mồi tc/h bc Đồng.",
+            "ô 3: Đi Hinh Ti U'u / Nhn 10 lưt đi Ca Hàng / min phí. Khi bn đt cp 9, / nhn 3 lưt làm mi Ca / Hàng min phí và 1 Máy Sao / Chép Tưng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_07/01147_4-2_offer1.jpg"
+        },
+        {
+          "at_s": 1150.75,
+          "cards": [
+            [
+              "DA_PortableForge"
+            ],
+            [
+              "DA_BronzeForLifeI"
+            ],
+            [
+              "DA_GlassCannon_Gold"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Lò Rèn Thn Thoi / Chn 1 trong 4 To Tác. To / Tác là nhng trang b mnh / m hơn vi hiu ng đc bit.",
+            "ô 2: Tt Tay Bc Đồng I / Đi ca bn nhn 2,5% / Khuch Đi Sát Thương cho / mồi tc/h bc Đồng.",
+            "ô 3: Ly Công Bù Th II / Đồng minh bt đu giao / tranh  hàng sau s khi đu / vi 80% Máu nhưng đưc / tăng 25% Khuch Đi Sát / Thưong."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_07/01147_4-2_offer2.jpg"
+        },
+        {
+          "at_s": 1152.5,
+          "cards": [
+            [
+              "DA_PortableForge"
+            ],
+            [
+              "DA_Staffsmith"
+            ],
+            [
+              "DA_GlassCannon_Gold"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Lò Rèn Thn Thoi / Chn 1 trong 4 To Tác. To / Tác là nhng trang b mnh / m hơn vi hiu ng đc bit.",
+            "ô 2: Th Rèn Gy / Nhn 2 trang b hoàn chinh / ngu nhiên đưc ghép t / Gy Quá Kh.",
+            "ô 3: Ly Công Bù Th II / Đồng minh bt đu giao / tranh  hàng sau s khi đu / vi 80% Máu nhưng đưc / tăng 25% Khuch Đi Sát / Thưong."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_07/01147_4-2_offer3.jpg"
+        }
+      ],
+      "picked": null,
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    }
+  ]
+}
