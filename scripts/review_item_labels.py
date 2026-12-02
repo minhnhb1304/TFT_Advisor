@@ -7,7 +7,10 @@
     # 3. Cat o da kiem lam mau trong game cho bo doc
     .venv\\Scripts\\python scripts\\review_item_labels.py templates
 
-Chi lay video role=development trong split.json. Khung chon theo nhip `--step` giay,
+Mac dinh chi lay video role=development trong split.json. Nhan held-out (kiem cuoi)
+nam o file RIENG va khong bao gio duoc cat lam mau:
+    ... review_item_labels.py --labels data/eval/items/unit_items_heldout.json build --videos minh_11 ...
+ Khung chon theo nhip `--step` giay,
 bo khung co thanh mau do (giao tranh / xem nha khac), giu khung co >= `--min-cells` o icon,
 roi lay deu theo thoi gian `--per-video` khung.
 Anh khung luu o data/eval/items/frames/ (khong commit); file nhan thi commit.
@@ -35,6 +38,7 @@ sys.path.insert(0, str(ROOT))
 from src.vision.unit_items import UnitItemReader, find_health_bars  # noqa: E402
 
 LABELS = ROOT / "data/eval/items/unit_items.json"
+SPLIT = ROOT / "data/eval/split.json"
 FRAMES = ROOT / "data/eval/items/frames"
 TEMPLATES = ROOT / "data/item_templates"
 VIDEO_DIR = Path(r"D:\workspace\tft_record")
@@ -57,6 +61,11 @@ def item_options() -> list[dict]:
         out.append({"api": icon.stem, "vi": n.get("vi_vn", ""), "en": n.get("en_us", ""),
                     "icon": icon.relative_to(ROOT).as_posix()})
     return out
+
+
+def heldout_videos(split: Path) -> set[str]:
+    data = json.loads(split.read_text(encoding="utf-8"))
+    return {v["video_id"] for v in data["videos"] if v["role"] == "heldout"}
 
 
 def dev_videos(split: Path) -> list[str]:
@@ -127,6 +136,10 @@ def build(args) -> int:
 
 def templates(args) -> int:
     data = json.loads(LABELS.read_text(encoding="utf-8"))
+    leaked = sorted({f["video"] for f in data["frames"]} & heldout_videos(SPLIT))
+    if leaked:
+        print(f"{LABELS.name} có khung của video held-out {leaked}: không cắt mẫu (rò dữ liệu)")
+        return 1
     count = 0
     for f in data["frames"]:
         if not f.get("verified") or (args.exclude and f["video"] in args.exclude):
@@ -219,7 +232,9 @@ def serve(args) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    global LABELS
     ap = argparse.ArgumentParser(description="Nhãn đồ trên tướng: chọn khung, review, cắt mẫu")
+    ap.add_argument("--labels", default=str(LABELS), help="file nhãn (held-out: unit_items_heldout.json)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build")
     b.add_argument("--videos", nargs="*", help="mặc định: mọi video development")
@@ -233,6 +248,7 @@ def main(argv: list[str] | None = None) -> int:
     t = sub.add_parser("templates")
     t.add_argument("--exclude", nargs="*", help="video không lấy mẫu (để đo chéo)")
     args = ap.parse_args(argv)
+    LABELS = Path(args.labels).resolve()
     return {"build": build, "serve": serve, "templates": templates}[args.cmd](args)
 
 

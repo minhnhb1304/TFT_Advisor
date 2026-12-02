@@ -3,6 +3,8 @@
     .venv\\Scripts\\python scripts\\eval_item_reading.py                  # nguong hien tai + quet nguong
     .venv\\Scripts\\python scripts\\eval_item_reading.py --errors         # in tung o doc sai
 
+--heldout <file>: kiem cuoi mot lan, mau = moi o dev, chi o nguong da chot.
+
 Cham PHAN LOAI tren cac o da gan nhan (vi tri o khong phu thuoc mau). Moi video V:
 mau = icon CDragon + o da kiem cua cac video KHAC (giong `templates --exclude V`),
 roi doc cac o cua V. So voi "chi icon CDragon" de thay mau tu game giup bao nhieu.
@@ -75,6 +77,15 @@ def predictions(cells: list[dict], game_templates: bool) -> list[tuple[dict, str
     return out
 
 
+def heldout_predictions(dev: list[dict], test: list[dict]) -> list[tuple[dict, str, float, float]]:
+    """Kiem cuoi: mau = icon CDragon + MOI o dev; doc cac o held-out. Khong quet nguong."""
+    reader = UnitItemReader(ROOT / "data/item_icons", ROOT / "data/__none__", min_score=0, min_margin=0)
+    for c in dev:
+        if c["label"] not in SPECIAL:
+            reader.templates.setdefault(c["label"], []).append(_features(c["crop"][1:-1, 1:-1]))
+    return [(c, *ranked(reader, c["crop"])) for c in test]
+
+
 def score(preds, min_score: float, min_margin: float) -> Counter:
     t = Counter()
     for cell, name, sc, mg in preds:
@@ -98,9 +109,25 @@ def line(tag: str, t: Counter) -> str:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--errors", action="store_true", help="in từng ô đọc sai ở ngưỡng hiện tại")
+    ap.add_argument("--heldout", help="file nhãn held-out: chấm một lần ở ngưỡng đã chốt, mẫu = mọi ô dev")
     args = ap.parse_args(argv)
 
     frames = json.loads(LABELS.read_text(encoding="utf-8"))["frames"]
+    if args.heldout:
+        test = labelled_cells(json.loads(Path(args.heldout).read_text(encoding="utf-8"))["frames"])
+        kinds = Counter("món" if c["label"] not in SPECIAL else c["label"] for c in test)
+        print(f"held-out: {len(test)} ô đã kiểm, {len({c['video'] for c in test})} video: {dict(kinds)}")
+        preds = heldout_predictions(labelled_cells(frames), test)
+        print(f"Ngưỡng đã chốt MIN_SCORE={MIN_SCORE} MIN_MARGIN={MIN_MARGIN}:")
+        print("  " + line("CDragon + mẫu game dev", score(preds, MIN_SCORE, MIN_MARGIN)))
+        for video in sorted({c["video"] for c in test}):
+            print("  " + line(f"  {video}", score([p for p in preds if p[0]["video"] == video],
+                                                     MIN_SCORE, MIN_MARGIN)))
+        if args.errors:
+            for cell, name, sc, mg in preds:
+                if sc >= MIN_SCORE and mg >= MIN_MARGIN and name != cell["label"]:
+                    print(f"  {cell['frame']:22s} nhãn {cell['label']:34s} đọc {name:34s} {sc:.3f}/{mg:.3f}")
+        return 0
     cells = labelled_cells(frames)
     kinds = Counter("món" if c["label"] not in SPECIAL else c["label"] for c in cells)
     print(f"{len(cells)} ô đã kiểm, {len({c['video'] for c in cells})} video: {dict(kinds)}\n")
