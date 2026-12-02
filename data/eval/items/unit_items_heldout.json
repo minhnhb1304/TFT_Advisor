@@ -4,13 +4,13 @@
   {
    "id": "chien_01@810",
    "video": "chien_01",
-   "t": 810.0,
+   "t": 810,
    "image": "data/eval/items/frames/chien_01_810.jpg",
    "size": [
     1920,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -71,7 +71,7 @@
          0.446
         ]
        ],
-       "label": null
+       "label": "DA_Component_SparringGloves"
       },
       {
        "box": [
@@ -138,24 +138,227 @@
          0.539
         ]
        ],
-       "label": null
+       "label": "__other__"
       }
      ]
+    }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.518,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.518
+      ],
+      [
+       "DA_SunfireCape",
+       0.483
+      ],
+      [
+       "DA_HandOfJustice",
+       0.42
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": "DA_Component_GiantsBelt",
+     "score": 0.91,
+     "candidates": [
+      [
+       "DA_Component_GiantsBelt",
+       0.91
+      ],
+      [
+       "DA_Component_NegatronCloak",
+       0.539
+      ],
+      [
+       "DA_RedBuff",
+       0.487
+      ]
+     ],
+     "label": "DA_Component_GiantsBelt"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "DA_Component_NeedlesslyLargeRod",
+     "score": 0.876,
+     "candidates": [
+      [
+       "DA_Component_NeedlesslyLargeRod",
+       0.876
+      ],
+      [
+       "DA_EdgeOfNight",
+       0.608
+      ],
+      [
+       "DA_18_EmblemInferno",
+       0.599
+      ]
+     ],
+     "label": "DA_Component_NeedlesslyLargeRod"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": null,
+     "score": 0.587,
+     "candidates": [
+      [
+       "DA_Component_BFSword",
+       0.587
+      ],
+      [
+       "DA_Deathblade",
+       0.584
+      ],
+      [
+       "DA_BrambleVest",
+       0.548
+      ]
+     ],
+     "label": "__reforger__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": null,
+     "score": 0.611,
+     "candidates": [
+      [
+       "DA_Component_NegatronCloak",
+       0.611
+      ],
+      [
+       "DA_HandOfJustice",
+       0.609
+      ],
+      [
+       "DA_18_EmblemElderwood",
+       0.573
+      ]
+     ],
+     "label": "__other__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "DA_Component_NeedlesslyLargeRod",
+     "score": 0.876,
+     "candidates": [
+      [
+       "DA_Component_NeedlesslyLargeRod",
+       0.876
+      ],
+      [
+       "DA_EdgeOfNight",
+       0.606
+      ],
+      [
+       "DA_18_EmblemInferno",
+       0.598
+      ]
+     ],
+     "label": "DA_Component_NeedlesslyLargeRod"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "DA_Component_SparringGloves",
+     "score": 0.889,
+     "candidates": [
+      [
+       "DA_Component_SparringGloves",
+       0.889
+      ],
+      [
+       "DA_18_EmblemBrawler",
+       0.547
+      ],
+      [
+       "DA_18_EmblemSpellweaver",
+       0.53
+      ]
+     ],
+     "label": "DA_Component_SparringGloves"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
     }
    ]
   },
   {
    "id": "chien_01@1485",
    "video": "chien_01",
-   "t": 1485.0,
+   "t": 1485,
    "image": "data/eval/items/frames/chien_01_1485.jpg",
    "size": [
     1920,
     1080
    ],
-   "verified": false,
-   "missed": 0,
-   "note": "",
+   "verified": true,
+   "missed": 3,
+   "note": "thiếu 1 giáp lửa, trượng hư vô, kiếm súng hextech",
    "units": [
     {
      "bar": [
@@ -323,7 +526,7 @@
          0.218
         ]
        ],
-       "label": null
+       "label": "__other__"
       }
      ]
     },
@@ -357,7 +560,7 @@
          0.548
         ]
        ],
-       "label": null
+       "label": "__other__"
       }
      ]
     },
@@ -424,20 +627,158 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.517,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.517
+      ],
+      [
+       "DA_SunfireCape",
+       0.487
+      ],
+      [
+       "DA_HandOfJustice",
+       0.415
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": "DA_Component_SparringGloves",
+     "score": 0.889,
+     "candidates": [
+      [
+       "DA_Component_SparringGloves",
+       0.889
+      ],
+      [
+       "DA_18_EmblemBrawler",
+       0.547
+      ],
+      [
+       "DA_18_EmblemSpellweaver",
+       0.53
+      ]
+     ],
+     "label": "DA_Component_SparringGloves"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "chien_01@2025",
    "video": "chien_01",
-   "t": 2025.0,
+   "t": 2025,
    "image": "data/eval/items/frames/chien_01_2025.jpg",
    "size": [
     1920,
     1080
    ],
-   "verified": false,
-   "missed": 0,
-   "note": "",
+   "verified": true,
+   "missed": 3,
+   "note": "thiếu 2 kiếm súng hextech, 1 mũ phù thủy",
    "units": [
     {
      "bar": [
@@ -469,7 +810,7 @@
          0.431
         ]
        ],
-       "label": null
+       "label": "DA_Crownguard"
       },
       {
        "box": [
@@ -493,7 +834,7 @@
          0.425
         ]
        ],
-       "label": null
+       "label": "DA_Evenshroud"
       },
       {
        "box": [
@@ -551,7 +892,7 @@
          0.425
         ]
        ],
-       "label": null
+       "label": "DA_Evenshroud"
       },
       {
        "box": [
@@ -609,7 +950,7 @@
          0.424
         ]
        ],
-       "label": null
+       "label": "DA_ThiefsGloves"
       }
      ]
     },
@@ -713,7 +1054,7 @@
          0.542
         ]
        ],
-       "label": null
+       "label": "DA_VoidStaff"
       },
       {
        "box": [
@@ -737,7 +1078,7 @@
          0.538
         ]
        ],
-       "label": null
+       "label": "DA_18_EmblemFae"
       }
      ]
     },
@@ -780,7 +1121,7 @@
          0.341
         ]
        ],
-       "label": null
+       "label": "DA_ArchangelsStaff"
       },
       {
        "box": [
@@ -804,7 +1145,7 @@
          0.539
         ]
        ],
-       "label": null
+       "label": "__other__"
       }
      ]
     },
@@ -826,18 +1167,143 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.411,
+     "candidates": [
+      [
+       "DA_HandOfJustice",
+       0.411
+      ],
+      [
+       "DA_SteadfastHeart",
+       0.385
+      ],
+      [
+       "DA_Deathblade",
+       0.364
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "dat_02@135",
    "video": "dat_02",
-   "t": 135.0,
+   "t": 135,
    "image": "data/eval/items/frames/dat_02_135.jpg",
    "size": [
     1728,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -916,7 +1382,7 @@
          0.45
         ]
        ],
-       "label": null
+       "label": "__not_item__"
       },
       {
        "box": [
@@ -940,7 +1406,7 @@
          0.32
         ]
        ],
-       "label": null
+       "label": "__not_item__"
       }
      ]
     },
@@ -971,18 +1437,182 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.521,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.521
+      ],
+      [
+       "DA_SunfireCape",
+       0.455
+      ],
+      [
+       "DA_TacticiansCape",
+       0.424
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": "DA_Component_NegatronCloak",
+     "score": 0.955,
+     "candidates": [
+      [
+       "DA_Component_NegatronCloak",
+       0.955
+      ],
+      [
+       "DA_18_EmblemSpellweaver",
+       0.67
+      ],
+      [
+       "DA_18_EmblemVanguard",
+       0.641
+      ]
+     ],
+     "label": "DA_Component_NegatronCloak"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "DA_Component_RecurveBow",
+     "score": 0.945,
+     "candidates": [
+      [
+       "DA_Component_RecurveBow",
+       0.945
+      ],
+      [
+       "DA_GuinsoosRageblade",
+       0.463
+      ],
+      [
+       "DA_Component_GiantsBelt",
+       0.41
+      ]
+     ],
+     "label": "DA_Component_RecurveBow"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "DA_Component_BFSword",
+     "score": 0.93,
+     "candidates": [
+      [
+       "DA_Component_BFSword",
+       0.93
+      ],
+      [
+       "DA_GargoyleStoneplate",
+       0.488
+      ],
+      [
+       "DA_Component_NeedlesslyLargeRod",
+       0.481
+      ]
+     ],
+     "label": "DA_Component_BFSword"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "dat_02@885",
    "video": "dat_02",
-   "t": 885.0,
+   "t": 885,
    "image": "data/eval/items/frames/dat_02_885.jpg",
    "size": [
     1728,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -1016,7 +1646,7 @@
          0.381
         ]
        ],
-       "label": null
+       "label": "DA_DragonsClaw"
       },
       {
        "box": [
@@ -1213,7 +1843,7 @@
          0.396
         ]
        ],
-       "label": null
+       "label": "DA_Quicksilver"
       }
      ]
     },
@@ -1289,18 +1919,156 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.528,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.528
+      ],
+      [
+       "DA_SunfireCape",
+       0.465
+      ],
+      [
+       "DA_TacticiansCape",
+       0.428
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": null,
+     "score": 0.655,
+     "candidates": [
+      [
+       "DA_ThiefsGloves",
+       0.655
+      ],
+      [
+       "DA_18_EmblemBlossom",
+       0.632
+      ],
+      [
+       "DA_NashorsTooth",
+       0.624
+      ]
+     ],
+     "label": "__reforger__"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "dat_02@1995",
    "video": "dat_02",
-   "t": 1995.0,
+   "t": 1995,
    "image": "data/eval/items/frames/dat_02_1995.jpg",
    "size": [
     1728,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -1334,7 +2102,7 @@
          0.362
         ]
        ],
-       "label": null
+       "label": "DA_DragonsClaw"
       },
       {
        "box": [
@@ -1416,7 +2184,7 @@
          0.547
         ]
        ],
-       "label": null
+       "label": "DA_AdaptiveHelm"
       },
       {
        "box": [
@@ -1498,7 +2266,7 @@
          0.581
         ]
        ],
-       "label": null
+       "label": "DA_SteadfastHeart"
       },
       {
        "box": [
@@ -1750,18 +2518,169 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.503,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.503
+      ],
+      [
+       "DA_SunfireCape",
+       0.435
+      ],
+      [
+       "DA_TacticiansCape",
+       0.411
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": null,
+     "score": 0.625,
+     "candidates": [
+      [
+       "DA_SteraksGage",
+       0.625
+      ],
+      [
+       "DA_18_EmblemBlossom",
+       0.47
+      ],
+      [
+       "DA_BrambleVest",
+       0.451
+      ]
+     ],
+     "label": "__reforger__"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": null,
+     "score": 0.62,
+     "candidates": [
+      [
+       "DA_Component_ChainVest",
+       0.62
+      ],
+      [
+       "DA_Component_BFSword",
+       0.4
+      ],
+      [
+       "DA_BlueBuff",
+       0.393
+      ]
+     ],
+     "label": "DA_Component_ChainVest"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "dat_03@165",
    "video": "dat_03",
-   "t": 165.0,
+   "t": 165,
    "image": "data/eval/items/frames/dat_03_165.jpg",
    "size": [
     1728,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -1795,7 +2714,7 @@
          0.512
         ]
        ],
-       "label": null
+       "label": "DA_Evenshroud"
       }
      ]
     },
@@ -1847,7 +2766,7 @@
          0.439
         ]
        ],
-       "label": null
+       "label": "DA_Component_RecurveBow"
       }
      ]
     },
@@ -1887,18 +2806,143 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.521,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.521
+      ],
+      [
+       "DA_SunfireCape",
+       0.455
+      ],
+      [
+       "DA_TacticiansCape",
+       0.425
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "dat_03@480",
    "video": "dat_03",
-   "t": 480.0,
+   "t": 480,
    "image": "data/eval/items/frames/dat_03_480.jpg",
    "size": [
     1728,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -1932,7 +2976,7 @@
          0.512
         ]
        ],
-       "label": null
+       "label": "DA_Evenshroud"
       }
      ]
     },
@@ -2039,18 +3083,156 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.521,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.521
+      ],
+      [
+       "DA_SunfireCape",
+       0.455
+      ],
+      [
+       "DA_TacticiansCape",
+       0.425
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": null,
+     "score": 0.61,
+     "candidates": [
+      [
+       "DA_Component_NegatronCloak",
+       0.61
+      ],
+      [
+       "DA_HandOfJustice",
+       0.594
+      ],
+      [
+       "DA_18_EmblemElderwood",
+       0.565
+      ]
+     ],
+     "label": "__other__"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "dat_03@1230",
    "video": "dat_03",
-   "t": 1230.0,
+   "t": 1230,
    "image": "data/eval/items/frames/dat_03_1230.jpg",
    "size": [
     1728,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -2084,7 +3266,7 @@
          0.497
         ]
        ],
-       "label": null
+       "label": "DA_Evenshroud"
       },
       {
        "box": [
@@ -2330,18 +3512,156 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.521,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.521
+      ],
+      [
+       "DA_SunfireCape",
+       0.455
+      ],
+      [
+       "DA_TacticiansCape",
+       0.424
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": null,
+     "score": 0.609,
+     "candidates": [
+      [
+       "DA_Component_NegatronCloak",
+       0.609
+      ],
+      [
+       "DA_HandOfJustice",
+       0.595
+      ],
+      [
+       "DA_18_EmblemElderwood",
+       0.565
+      ]
+     ],
+     "label": "__other__"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "dat_04@705",
    "video": "dat_04",
-   "t": 705.0,
+   "t": 705,
    "image": "data/eval/items/frames/dat_04_705.jpg",
    "size": [
     1728,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -2483,18 +3803,156 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.365,
+     "candidates": [
+      [
+       "DA_18_EmblemExecutioner",
+       0.365
+      ],
+      [
+       "DA_SteadfastHeart",
+       0.359
+      ],
+      [
+       "DA_18_EmblemSpellweaver",
+       0.318
+      ]
+     ],
+     "label": "__other__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": null,
+     "score": 0.529,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.529
+      ],
+      [
+       "DA_SunfireCape",
+       0.467
+      ],
+      [
+       "DA_TacticiansCape",
+       0.428
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "dat_04@1470",
    "video": "dat_04",
-   "t": 1470.0,
+   "t": 1470,
    "image": "data/eval/items/frames/dat_04_1470.jpg",
    "size": [
     1728,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -2528,7 +3986,7 @@
          0.541
         ]
        ],
-       "label": null
+       "label": "DA_AdaptiveHelm"
       },
       {
        "box": [
@@ -2552,7 +4010,7 @@
          0.426
         ]
        ],
-       "label": null
+       "label": "DA_Bloodthirster"
       },
       {
        "box": [
@@ -2628,7 +4086,7 @@
          0.44
         ]
        ],
-       "label": null
+       "label": "__not_item__"
       }
      ]
     },
@@ -2753,7 +4211,7 @@
          0.345
         ]
        ],
-       "label": null
+       "label": "DA_KrakensFury"
       },
       {
        "box": [
@@ -2857,18 +4315,156 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.366,
+     "candidates": [
+      [
+       "DA_18_EmblemExecutioner",
+       0.366
+      ],
+      [
+       "DA_SteadfastHeart",
+       0.359
+      ],
+      [
+       "DA_18_EmblemSpellweaver",
+       0.318
+      ]
+     ],
+     "label": "__other__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": null,
+     "score": 0.529,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.529
+      ],
+      [
+       "DA_SunfireCape",
+       0.467
+      ],
+      [
+       "DA_TacticiansCape",
+       0.428
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "dat_04@1980",
    "video": "dat_04",
-   "t": 1980.0,
+   "t": 1980,
    "image": "data/eval/items/frames/dat_04_1980.jpg",
    "size": [
     1728,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -2902,7 +4498,7 @@
          0.544
         ]
        ],
-       "label": null
+       "label": "DA_AdaptiveHelm"
       },
       {
        "box": [
@@ -2926,7 +4522,7 @@
          0.548
         ]
        ],
-       "label": null
+       "label": "DA_AdaptiveHelm"
       },
       {
        "box": [
@@ -3075,7 +4671,7 @@
          0.428
         ]
        ],
-       "label": null
+       "label": "__not_item__"
       }
      ]
     },
@@ -3273,7 +4869,7 @@
          0.374
         ]
        ],
-       "label": null
+       "label": "DA_StrikersFlail"
       },
       {
        "box": [
@@ -3321,7 +4917,7 @@
          0.469
         ]
        ],
-       "label": null
+       "label": "DA_BlueBuff"
       }
      ]
     },
@@ -3334,18 +4930,156 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.513,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.513
+      ],
+      [
+       "DA_SunfireCape",
+       0.448
+      ],
+      [
+       "DA_TacticiansCape",
+       0.404
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": null,
+     "score": 0.552,
+     "candidates": [
+      [
+       "DA_Bloodthirster",
+       0.552
+      ],
+      [
+       "DA_18_EmblemInferno",
+       0.486
+      ],
+      [
+       "DA_SteraksGage",
+       0.479
+      ]
+     ],
+     "label": "DA_Bloodthirster"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "dat_05@150",
    "video": "dat_05",
-   "t": 150.0,
+   "t": 150,
    "image": "data/eval/items/frames/dat_05_150.jpg",
    "size": [
     1728,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -3452,18 +5186,156 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": "DA_18_EmblemBlossom",
+     "score": 0.964,
+     "candidates": [
+      [
+       "DA_18_EmblemBlossom",
+       0.964
+      ],
+      [
+       "DA_18_EmblemSpellweaver",
+       0.743
+      ],
+      [
+       "DA_18_EmblemInferno",
+       0.7
+      ]
+     ],
+     "label": "DA_18_EmblemBlossom"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": null,
+     "score": 0.52,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.52
+      ],
+      [
+       "DA_SunfireCape",
+       0.453
+      ],
+      [
+       "DA_TacticiansCape",
+       0.423
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "dat_05@885",
    "video": "dat_05",
-   "t": 885.0,
+   "t": 885,
    "image": "data/eval/items/frames/dat_05_885.jpg",
    "size": [
     1728,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -3619,18 +5491,182 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.528,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.528
+      ],
+      [
+       "DA_SunfireCape",
+       0.466
+      ],
+      [
+       "DA_TacticiansCape",
+       0.426
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": null,
+     "score": 0.472,
+     "candidates": [
+      [
+       "DA_Component_BFSword",
+       0.472
+      ],
+      [
+       "DA_StrikersFlail",
+       0.441
+      ],
+      [
+       "DA_Component_ChainVest",
+       0.338
+      ]
+     ],
+     "label": "__other__"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": null,
+     "score": 0.645,
+     "candidates": [
+      [
+       "DA_EdgeOfNight",
+       0.645
+      ],
+      [
+       "DA_BlueBuff",
+       0.635
+      ],
+      [
+       "DA_AdaptiveHelm",
+       0.613
+      ]
+     ],
+     "label": "__other__"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "DA_Component_SparringGloves",
+     "score": 0.924,
+     "candidates": [
+      [
+       "DA_Component_SparringGloves",
+       0.924
+      ],
+      [
+       "DA_18_EmblemBrawler",
+       0.559
+      ],
+      [
+       "DA_18_EmblemSpellweaver",
+       0.545
+      ]
+     ],
+     "label": "DA_Component_SparringGloves"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "dat_05@1875",
    "video": "dat_05",
-   "t": 1875.0,
+   "t": 1875,
    "image": "data/eval/items/frames/dat_05_1875.jpg",
    "size": [
     1728,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -4008,18 +6044,143 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.419,
+     "candidates": [
+      [
+       "DA_HandOfJustice",
+       0.419
+      ],
+      [
+       "DA_SteadfastHeart",
+       0.41
+      ],
+      [
+       "DA_Deathblade",
+       0.371
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "minh_09@165",
    "video": "minh_09",
-   "t": 165.0,
+   "t": 165,
    "image": "data/eval/items/frames/minh_09_165.jpg",
    "size": [
     1920,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -4120,7 +6281,7 @@
          0.365
         ]
        ],
-       "label": null
+       "label": "__not_item__"
       }
      ]
     },
@@ -4212,22 +6373,173 @@
          0.362
         ]
        ],
-       "label": null
+       "label": "__not_item__"
       }
      ]
+    }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.514,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.514
+      ],
+      [
+       "DA_SunfireCape",
+       0.472
+      ],
+      [
+       "DA_HandOfJustice",
+       0.415
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": null,
+     "score": 0.397,
+     "candidates": [
+      [
+       "DA_SteadfastHeart",
+       0.397
+      ],
+      [
+       "DA_18_EmblemExecutioner",
+       0.336
+      ],
+      [
+       "DA_18_EmblemSpellweaver",
+       0.327
+      ]
+     ],
+     "label": "__other__"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": null,
+     "score": 0.622,
+     "candidates": [
+      [
+       "DA_18_EmblemBrawler",
+       0.622
+      ],
+      [
+       "DA_Crownguard",
+       0.59
+      ],
+      [
+       "DA_HandOfJustice",
+       0.571
+      ]
+     ],
+     "label": "__other__"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
     }
    ]
   },
   {
    "id": "minh_09@1035",
    "video": "minh_09",
-   "t": 1035.0,
+   "t": 1035,
    "image": "data/eval/items/frames/minh_09_1035.jpg",
    "size": [
     1920,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -4365,7 +6677,7 @@
          0.316
         ]
        ],
-       "label": null
+       "label": "DA_LastWhisper"
       },
       {
        "box": [
@@ -4553,22 +6865,238 @@
          0.524
         ]
        ],
-       "label": null
+       "label": "__not_item__"
       }
      ]
+    }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.398,
+     "candidates": [
+      [
+       "DA_SteadfastHeart",
+       0.398
+      ],
+      [
+       "DA_18_EmblemExecutioner",
+       0.336
+      ],
+      [
+       "DA_18_EmblemSpellweaver",
+       0.325
+      ]
+     ],
+     "label": "__other__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": null,
+     "score": 0.515,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.515
+      ],
+      [
+       "DA_SunfireCape",
+       0.498
+      ],
+      [
+       "DA_HandOfJustice",
+       0.418
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "DA_Component_ChainVest",
+     "score": 0.907,
+     "candidates": [
+      [
+       "DA_Component_ChainVest",
+       0.907
+      ],
+      [
+       "DA_18_EmblemSprykin",
+       0.585
+      ],
+      [
+       "DA_LastWhisper",
+       0.519
+      ]
+     ],
+     "label": "DA_Component_ChainVest"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": null,
+     "score": 0.624,
+     "candidates": [
+      [
+       "DA_18_EmblemBrawler",
+       0.624
+      ],
+      [
+       "DA_Crownguard",
+       0.592
+      ],
+      [
+       "DA_HandOfJustice",
+       0.572
+      ]
+     ],
+     "label": "__other__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "DA_Component_NeedlesslyLargeRod",
+     "score": 0.876,
+     "candidates": [
+      [
+       "DA_Component_NeedlesslyLargeRod",
+       0.876
+      ],
+      [
+       "DA_EdgeOfNight",
+       0.608
+      ],
+      [
+       "DA_18_EmblemInferno",
+       0.599
+      ]
+     ],
+     "label": "DA_Component_NeedlesslyLargeRod"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "DA_Component_GiantsBelt",
+     "score": 0.911,
+     "candidates": [
+      [
+       "DA_Component_GiantsBelt",
+       0.911
+      ],
+      [
+       "DA_Component_NegatronCloak",
+       0.539
+      ],
+      [
+       "DA_RedBuff",
+       0.486
+      ]
+     ],
+     "label": "DA_Component_GiantsBelt"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "DA_Component_SparringGloves",
+     "score": 0.889,
+     "candidates": [
+      [
+       "DA_Component_SparringGloves",
+       0.889
+      ],
+      [
+       "DA_18_EmblemBrawler",
+       0.545
+      ],
+      [
+       "DA_18_EmblemSpellweaver",
+       0.531
+      ]
+     ],
+     "label": "DA_Component_SparringGloves"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": null,
+     "score": 0.648,
+     "candidates": [
+      [
+       "DA_ThiefsGloves",
+       0.648
+      ],
+      [
+       "DA_NashorsTooth",
+       0.623
+      ],
+      [
+       "DA_18_EmblemBlossom",
+       0.622
+      ]
+     ],
+     "label": "__reforger__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
     }
    ]
   },
   {
    "id": "minh_09@1875",
    "video": "minh_09",
-   "t": 1875.0,
+   "t": 1875,
    "image": "data/eval/items/frames/minh_09_1875.jpg",
    "size": [
     1920,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -4742,7 +7270,7 @@
          0.336
         ]
        ],
-       "label": null
+       "label": "DA_ProtectorsVow"
       }
      ]
     },
@@ -4828,7 +7356,7 @@
          0.51
         ]
        ],
-       "label": null
+       "label": "DA_18_EmblemInvoker"
       },
       {
        "box": [
@@ -4973,7 +7501,7 @@
          0.347
         ]
        ],
-       "label": null
+       "label": "DA_StrikersFlail"
       },
       {
        "box": [
@@ -5040,7 +7568,7 @@
          0.318
         ]
        ],
-       "label": null
+       "label": "DA_LastWhisper"
       },
       {
        "box": [
@@ -5088,7 +7616,7 @@
          0.443
         ]
        ],
-       "label": null
+       "label": "__other__"
       }
      ]
     },
@@ -5122,22 +7650,147 @@
          0.443
         ]
        ],
-       "label": null
+       "label": "__other__"
       }
      ]
+    }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.623,
+     "candidates": [
+      [
+       "DA_18_EmblemBrawler",
+       0.623
+      ],
+      [
+       "DA_Crownguard",
+       0.59
+      ],
+      [
+       "DA_HandOfJustice",
+       0.572
+      ]
+     ],
+     "label": "__other__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
     }
    ]
   },
   {
    "id": "minh_10@195",
    "video": "minh_10",
-   "t": 195.0,
+   "t": 195,
    "image": "data/eval/items/frames/minh_10_195.jpg",
    "size": [
     1920,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -5171,7 +7824,7 @@
          0.321
         ]
        ],
-       "label": null
+       "label": "__not_item__"
       },
       {
        "box": [
@@ -5195,7 +7848,7 @@
          0.31
         ]
        ],
-       "label": null
+       "label": "__not_item__"
       }
      ]
     },
@@ -5217,18 +7870,182 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.515,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.515
+      ],
+      [
+       "DA_SunfireCape",
+       0.473
+      ],
+      [
+       "DA_HandOfJustice",
+       0.416
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": "DA_Component_GiantsBelt",
+     "score": 0.911,
+     "candidates": [
+      [
+       "DA_Component_GiantsBelt",
+       0.911
+      ],
+      [
+       "DA_Component_NegatronCloak",
+       0.54
+      ],
+      [
+       "DA_RedBuff",
+       0.486
+      ]
+     ],
+     "label": "DA_Component_GiantsBelt"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "DA_Component_SparringGloves",
+     "score": 0.89,
+     "candidates": [
+      [
+       "DA_Component_SparringGloves",
+       0.89
+      ],
+      [
+       "DA_18_EmblemBrawler",
+       0.545
+      ],
+      [
+       "DA_18_EmblemSpellweaver",
+       0.531
+      ]
+     ],
+     "label": "DA_Component_SparringGloves"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "DA_Component_RecurveBow",
+     "score": 0.935,
+     "candidates": [
+      [
+       "DA_Component_RecurveBow",
+       0.935
+      ],
+      [
+       "DA_GuinsoosRageblade",
+       0.445
+      ],
+      [
+       "DA_Component_GiantsBelt",
+       0.395
+      ]
+     ],
+     "label": "DA_Component_RecurveBow"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "minh_10@1035",
    "video": "minh_10",
-   "t": 1035.0,
+   "t": 1035,
    "image": "data/eval/items/frames/minh_10_1035.jpg",
    "size": [
     1920,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -5368,18 +8185,208 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.511,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.511
+      ],
+      [
+       "DA_SunfireCape",
+       0.47
+      ],
+      [
+       "DA_HandOfJustice",
+       0.417
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": "DA_Component_TearOfTheGoddess",
+     "score": 0.931,
+     "candidates": [
+      [
+       "DA_Component_TearOfTheGoddess",
+       0.931
+      ],
+      [
+       "DA_BlueBuff",
+       0.712
+      ],
+      [
+       "DA_EdgeOfNight",
+       0.657
+      ]
+     ],
+     "label": "DA_Component_TearOfTheGoddess"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "DA_Component_NegatronCloak",
+     "score": 0.932,
+     "candidates": [
+      [
+       "DA_Component_NegatronCloak",
+       0.932
+      ],
+      [
+       "DA_18_EmblemSpellweaver",
+       0.682
+      ],
+      [
+       "DA_18_EmblemVanguard",
+       0.642
+      ]
+     ],
+     "label": "DA_Component_NegatronCloak"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "DA_Component_NeedlesslyLargeRod",
+     "score": 0.876,
+     "candidates": [
+      [
+       "DA_Component_NeedlesslyLargeRod",
+       0.876
+      ],
+      [
+       "DA_EdgeOfNight",
+       0.608
+      ],
+      [
+       "DA_18_EmblemInferno",
+       0.598
+      ]
+     ],
+     "label": "DA_Component_NeedlesslyLargeRod"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "DA_Component_GiantsBelt",
+     "score": 0.911,
+     "candidates": [
+      [
+       "DA_Component_GiantsBelt",
+       0.911
+      ],
+      [
+       "DA_Component_NegatronCloak",
+       0.54
+      ],
+      [
+       "DA_RedBuff",
+       0.485
+      ]
+     ],
+     "label": "DA_Component_GiantsBelt"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "DA_Component_TearOfTheGoddess",
+     "score": 0.931,
+     "candidates": [
+      [
+       "DA_Component_TearOfTheGoddess",
+       0.931
+      ],
+      [
+       "DA_BlueBuff",
+       0.712
+      ],
+      [
+       "DA_EdgeOfNight",
+       0.657
+      ]
+     ],
+     "label": "DA_Component_TearOfTheGoddess"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "minh_10@1845",
    "video": "minh_10",
-   "t": 1845.0,
+   "t": 1845,
    "image": "data/eval/items/frames/minh_10_1845.jpg",
    "size": [
     1920,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -5495,7 +8502,7 @@
          0.336
         ]
        ],
-       "label": null
+       "label": "DA_ProtectorsVow"
       },
       {
        "box": [
@@ -5519,7 +8526,7 @@
          0.337
         ]
        ],
-       "label": null
+       "label": "DA_ProtectorsVow"
       }
      ]
     },
@@ -5553,7 +8560,7 @@
          0.407
         ]
        ],
-       "label": null
+       "label": "DA_ProtectorsVow"
       }
      ]
     },
@@ -6081,18 +9088,169 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.517,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.517
+      ],
+      [
+       "DA_SunfireCape",
+       0.487
+      ],
+      [
+       "DA_HandOfJustice",
+       0.416
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": null,
+     "score": 0.624,
+     "candidates": [
+      [
+       "DA_18_EmblemBrawler",
+       0.624
+      ],
+      [
+       "DA_Crownguard",
+       0.592
+      ],
+      [
+       "DA_HandOfJustice",
+       0.571
+      ]
+     ],
+     "label": "__other__"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "DA_Component_BFSword",
+     "score": 0.903,
+     "candidates": [
+      [
+       "DA_Component_BFSword",
+       0.903
+      ],
+      [
+       "DA_18_EmblemElderwood",
+       0.482
+      ],
+      [
+       "DA_GargoyleStoneplate",
+       0.479
+      ]
+     ],
+     "label": "DA_Component_BFSword"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "minh_11@435",
    "video": "minh_11",
-   "t": 435.0,
+   "t": 435,
    "image": "data/eval/items/frames/minh_11_435.jpg",
    "size": [
     1920,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -6178,7 +9336,7 @@
          0.485
         ]
        ],
-       "label": null
+       "label": "DA_Component_NeedlesslyLargeRod"
       }
      ]
     },
@@ -6209,18 +9367,156 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.512,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.512
+      ],
+      [
+       "DA_SunfireCape",
+       0.47
+      ],
+      [
+       "DA_HandOfJustice",
+       0.414
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": "DA_Component_RecurveBow",
+     "score": 0.935,
+     "candidates": [
+      [
+       "DA_Component_RecurveBow",
+       0.935
+      ],
+      [
+       "DA_GuinsoosRageblade",
+       0.445
+      ],
+      [
+       "DA_Component_GiantsBelt",
+       0.395
+      ]
+     ],
+     "label": "DA_Component_RecurveBow"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "minh_11@1050",
    "video": "minh_11",
-   "t": 1050.0,
+   "t": 1050,
    "image": "data/eval/items/frames/minh_11_1050.jpg",
    "size": [
     1920,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -6281,7 +9577,7 @@
          0.439
         ]
        ],
-       "label": null
+       "label": "DA_Component_NeedlesslyLargeRod"
       },
       {
        "box": [
@@ -6327,18 +9623,208 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.514,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.514
+      ],
+      [
+       "DA_SunfireCape",
+       0.472
+      ],
+      [
+       "DA_HandOfJustice",
+       0.418
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": "DA_Component_RecurveBow",
+     "score": 0.935,
+     "candidates": [
+      [
+       "DA_Component_RecurveBow",
+       0.935
+      ],
+      [
+       "DA_GuinsoosRageblade",
+       0.445
+      ],
+      [
+       "DA_Component_GiantsBelt",
+       0.397
+      ]
+     ],
+     "label": "DA_Component_RecurveBow"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": null,
+     "score": 0.586,
+     "candidates": [
+      [
+       "DA_Component_BFSword",
+       0.586
+      ],
+      [
+       "DA_Deathblade",
+       0.582
+      ],
+      [
+       "DA_BrambleVest",
+       0.548
+      ]
+     ],
+     "label": "__reforger__"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "DA_Component_BFSword",
+     "score": 0.902,
+     "candidates": [
+      [
+       "DA_Component_BFSword",
+       0.902
+      ],
+      [
+       "DA_18_EmblemElderwood",
+       0.488
+      ],
+      [
+       "DA_GargoyleStoneplate",
+       0.48
+      ]
+     ],
+     "label": "DA_Component_BFSword"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "DA_Component_TearOfTheGoddess",
+     "score": 0.93,
+     "candidates": [
+      [
+       "DA_Component_TearOfTheGoddess",
+       0.93
+      ],
+      [
+       "DA_BlueBuff",
+       0.712
+      ],
+      [
+       "DA_EdgeOfNight",
+       0.659
+      ]
+     ],
+     "label": "DA_Component_TearOfTheGoddess"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "DA_Component_TearOfTheGoddess",
+     "score": 0.93,
+     "candidates": [
+      [
+       "DA_Component_TearOfTheGoddess",
+       0.93
+      ],
+      [
+       "DA_BlueBuff",
+       0.712
+      ],
+      [
+       "DA_EdgeOfNight",
+       0.658
+      ]
+     ],
+     "label": "DA_Component_TearOfTheGoddess"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "minh_11@1425",
    "video": "minh_11",
-   "t": 1425.0,
+   "t": 1425,
    "image": "data/eval/items/frames/minh_11_1425.jpg",
    "size": [
     1920,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -6372,7 +9858,7 @@
          0.444
         ]
        ],
-       "label": null
+       "label": "DA_GargoyleStoneplate"
       },
       {
        "box": [
@@ -6420,7 +9906,7 @@
          0.477
         ]
        ],
-       "label": null
+       "label": "DA_Crownguard"
       }
      ]
     },
@@ -6454,7 +9940,7 @@
          0.428
         ]
        ],
-       "label": null
+       "label": "DA_WarmogsArmor"
       },
       {
        "box": [
@@ -6478,7 +9964,7 @@
          0.311
         ]
        ],
-       "label": null
+       "label": "DA_ProtectorsVow"
       }
      ]
     },
@@ -6512,7 +9998,7 @@
          0.401
         ]
        ],
-       "label": null
+       "label": "DA_ProtectorsVow"
       }
      ]
     },
@@ -6555,7 +10041,7 @@
          0.304
         ]
        ],
-       "label": null
+       "label": "__not_item__"
       }
      ]
     },
@@ -6707,7 +10193,7 @@
          0.172
         ]
        ],
-       "label": null
+       "label": "__not_item__"
       }
      ]
     },
@@ -6741,7 +10227,7 @@
          0.158
         ]
        ],
-       "label": null
+       "label": "__not_item__"
       }
      ]
     },
@@ -6808,18 +10294,169 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.519,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.519
+      ],
+      [
+       "DA_SunfireCape",
+       0.482
+      ],
+      [
+       "DA_HandOfJustice",
+       0.42
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": null,
+     "score": 0.648,
+     "candidates": [
+      [
+       "DA_ThiefsGloves",
+       0.648
+      ],
+      [
+       "DA_18_EmblemBlossom",
+       0.622
+      ],
+      [
+       "DA_NashorsTooth",
+       0.622
+      ]
+     ],
+     "label": "__reforger__"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "DA_Component_NegatronCloak",
+     "score": 0.932,
+     "candidates": [
+      [
+       "DA_Component_NegatronCloak",
+       0.932
+      ],
+      [
+       "DA_18_EmblemSpellweaver",
+       0.682
+      ],
+      [
+       "DA_18_EmblemVanguard",
+       0.642
+      ]
+     ],
+     "label": "DA_Component_NegatronCloak"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "minh_12@75",
    "video": "minh_12",
-   "t": 75.0,
+   "t": 75,
    "image": "data/eval/items/frames/minh_12_75.jpg",
    "size": [
     1920,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -6862,7 +10499,7 @@
          0.392
         ]
        ],
-       "label": null
+       "label": "__not_item__"
       },
       {
        "box": [
@@ -6886,22 +10523,173 @@
          0.357
         ]
        ],
-       "label": null
+       "label": "__not_item__"
       }
      ]
+    }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.51,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.51
+      ],
+      [
+       "DA_SunfireCape",
+       0.47
+      ],
+      [
+       "DA_HandOfJustice",
+       0.411
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": "DA_Component_ChainVest",
+     "score": 0.907,
+     "candidates": [
+      [
+       "DA_Component_ChainVest",
+       0.907
+      ],
+      [
+       "DA_18_EmblemSprykin",
+       0.585
+      ],
+      [
+       "DA_LastWhisper",
+       0.521
+      ]
+     ],
+     "label": "DA_Component_ChainVest"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "DA_Component_RecurveBow",
+     "score": 0.931,
+     "candidates": [
+      [
+       "DA_Component_RecurveBow",
+       0.931
+      ],
+      [
+       "DA_GuinsoosRageblade",
+       0.454
+      ],
+      [
+       "DA_Component_GiantsBelt",
+       0.399
+      ]
+     ],
+     "label": "DA_Component_RecurveBow"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
     }
    ]
   },
   {
    "id": "minh_12@840",
    "video": "minh_12",
-   "t": 840.0,
+   "t": 840,
    "image": "data/eval/items/frames/minh_12_840.jpg",
    "size": [
     1920,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -6935,7 +10723,7 @@
          0.348
         ]
        ],
-       "label": null
+       "label": "DA_SpiritVisage"
       }
      ]
     },
@@ -7005,7 +10793,7 @@
          0.509
         ]
        ],
-       "label": null
+       "label": "DA_Deathblade"
       },
       {
        "box": [
@@ -7029,7 +10817,7 @@
          0.412
         ]
        ],
-       "label": null
+       "label": "DA_LastWhisper"
       },
       {
        "box": [
@@ -7120,18 +10908,182 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.519,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.519
+      ],
+      [
+       "DA_SunfireCape",
+       0.482
+      ],
+      [
+       "DA_HandOfJustice",
+       0.42
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": null,
+     "score": 0.649,
+     "candidates": [
+      [
+       "DA_ThiefsGloves",
+       0.649
+      ],
+      [
+       "DA_NashorsTooth",
+       0.624
+      ],
+      [
+       "DA_18_EmblemBlossom",
+       0.622
+      ]
+     ],
+     "label": "__reforger__"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": null,
+     "score": 0.623,
+     "candidates": [
+      [
+       "DA_18_EmblemBrawler",
+       0.623
+      ],
+      [
+       "DA_Crownguard",
+       0.591
+      ],
+      [
+       "DA_HandOfJustice",
+       0.572
+      ]
+     ],
+     "label": "__other__"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "DA_Component_BFSword",
+     "score": 0.904,
+     "candidates": [
+      [
+       "DA_Component_BFSword",
+       0.904
+      ],
+      [
+       "DA_18_EmblemElderwood",
+       0.484
+      ],
+      [
+       "DA_GargoyleStoneplate",
+       0.478
+      ]
+     ],
+     "label": "DA_Component_BFSword"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "minh_12@1380",
    "video": "minh_12",
-   "t": 1380.0,
+   "t": 1380,
    "image": "data/eval/items/frames/minh_12_1380.jpg",
    "size": [
     1920,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -7189,7 +11141,7 @@
          0.355
         ]
        ],
-       "label": null
+       "label": "DA_SpiritVisage"
       }
      ]
     },
@@ -7304,7 +11256,7 @@
          0.459
         ]
        ],
-       "label": null
+       "label": "DA_NashorsTooth"
       },
       {
        "box": [
@@ -7420,7 +11372,7 @@
          0.508
         ]
        ],
-       "label": null
+       "label": "DA_Deathblade"
       },
       {
        "box": [
@@ -7444,7 +11396,7 @@
          0.412
         ]
        ],
-       "label": null
+       "label": "DA_LastWhisper"
       }
      ]
     },
@@ -7475,18 +11427,143 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.511,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.511
+      ],
+      [
+       "DA_SunfireCape",
+       0.469
+      ],
+      [
+       "DA_HandOfJustice",
+       0.416
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "minh_13@570",
    "video": "minh_13",
-   "t": 570.0,
+   "t": 570,
    "image": "data/eval/items/frames/minh_13_570.jpg",
    "size": [
     1920,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -7520,7 +11597,7 @@
          0.358
         ]
        ],
-       "label": null
+       "label": "DA_SpiritVisage"
       }
      ]
     },
@@ -7603,18 +11680,182 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.519,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.519
+      ],
+      [
+       "DA_SunfireCape",
+       0.481
+      ],
+      [
+       "DA_HandOfJustice",
+       0.42
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": "DA_Component_BFSword",
+     "score": 0.903,
+     "candidates": [
+      [
+       "DA_Component_BFSword",
+       0.903
+      ],
+      [
+       "DA_18_EmblemElderwood",
+       0.483
+      ],
+      [
+       "DA_GargoyleStoneplate",
+       0.48
+      ]
+     ],
+     "label": "DA_Component_BFSword"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "DA_Component_RecurveBow",
+     "score": 0.935,
+     "candidates": [
+      [
+       "DA_Component_RecurveBow",
+       0.935
+      ],
+      [
+       "DA_GuinsoosRageblade",
+       0.445
+      ],
+      [
+       "DA_Component_GiantsBelt",
+       0.393
+      ]
+     ],
+     "label": "DA_Component_RecurveBow"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": null,
+     "score": 0.539,
+     "candidates": [
+      [
+       "DA_18_EmblemSprykin",
+       0.539
+      ],
+      [
+       "DA_18_EmblemBrawler",
+       0.488
+      ],
+      [
+       "DA_18_EmblemFae",
+       0.488
+      ]
+     ],
+     "label": "__other__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "minh_13@660",
    "video": "minh_13",
-   "t": 660.0,
+   "t": 660,
    "image": "data/eval/items/frames/minh_13_660.jpg",
    "size": [
     1920,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -7648,7 +11889,7 @@
          0.358
         ]
        ],
-       "label": null
+       "label": "DA_SpiritVisage"
       }
      ]
     },
@@ -7709,7 +11950,7 @@
          0.44
         ]
        ],
-       "label": null
+       "label": "DA_Component_RecurveBow"
       },
       {
        "box": [
@@ -7800,18 +12041,169 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.519,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.519
+      ],
+      [
+       "DA_SunfireCape",
+       0.481
+      ],
+      [
+       "DA_HandOfJustice",
+       0.42
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": "DA_Component_BFSword",
+     "score": 0.903,
+     "candidates": [
+      [
+       "DA_Component_BFSword",
+       0.903
+      ],
+      [
+       "DA_18_EmblemElderwood",
+       0.483
+      ],
+      [
+       "DA_GargoyleStoneplate",
+       0.48
+      ]
+     ],
+     "label": "DA_Component_BFSword"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": null,
+     "score": 0.538,
+     "candidates": [
+      [
+       "DA_18_EmblemSprykin",
+       0.538
+      ],
+      [
+       "DA_18_EmblemBrawler",
+       0.488
+      ],
+      [
+       "DA_18_EmblemFae",
+       0.487
+      ]
+     ],
+     "label": "__other__"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "minh_13@1170",
    "video": "minh_13",
-   "t": 1170.0,
+   "t": 1170,
    "image": "data/eval/items/frames/minh_13_1170.jpg",
    "size": [
     1920,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -7869,7 +12261,7 @@
          0.354
         ]
        ],
-       "label": null
+       "label": "DA_SpiritVisage"
       }
      ]
     },
@@ -7957,7 +12349,7 @@
          0.537
         ]
        ],
-       "label": null
+       "label": "DA_18_EmblemFae"
       }
      ]
     },
@@ -8027,7 +12419,7 @@
          0.473
         ]
        ],
-       "label": null
+       "label": "__not_item__"
       }
      ]
     },
@@ -8079,7 +12471,7 @@
          0.483
         ]
        ],
-       "label": null
+       "label": "__not_item__"
       }
      ]
     },
@@ -8110,18 +12502,169 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.512,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.512
+      ],
+      [
+       "DA_SunfireCape",
+       0.47
+      ],
+      [
+       "DA_HandOfJustice",
+       0.417
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": null,
+     "score": 0.538,
+     "candidates": [
+      [
+       "DA_18_EmblemSprykin",
+       0.538
+      ],
+      [
+       "DA_18_EmblemBrawler",
+       0.488
+      ],
+      [
+       "DA_18_EmblemFae",
+       0.487
+      ]
+     ],
+     "label": "__other__"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "DA_Component_TearOfTheGoddess",
+     "score": 0.931,
+     "candidates": [
+      [
+       "DA_Component_TearOfTheGoddess",
+       0.931
+      ],
+      [
+       "DA_BlueBuff",
+       0.713
+      ],
+      [
+       "DA_EdgeOfNight",
+       0.657
+      ]
+     ],
+     "label": "DA_Component_TearOfTheGoddess"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "minh_14@345",
    "video": "minh_14",
-   "t": 345.0,
+   "t": 345,
    "image": "data/eval/items/frames/minh_14_345.jpg",
    "size": [
     1920,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -8164,7 +12707,7 @@
          0.428
         ]
        ],
-       "label": null
+       "label": "DA_Component_SparringGloves"
       },
       {
        "box": [
@@ -8188,22 +12731,173 @@
          0.462
         ]
        ],
-       "label": null
+       "label": "DA_VoidStaff"
       }
      ]
+    }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.513,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.513
+      ],
+      [
+       "DA_SunfireCape",
+       0.472
+      ],
+      [
+       "DA_HandOfJustice",
+       0.414
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": null,
+     "score": 0.538,
+     "candidates": [
+      [
+       "DA_18_EmblemSprykin",
+       0.538
+      ],
+      [
+       "DA_18_EmblemBrawler",
+       0.488
+      ],
+      [
+       "DA_18_EmblemFae",
+       0.487
+      ]
+     ],
+     "label": "__other__"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": null,
+     "score": 0.54,
+     "candidates": [
+      [
+       "DA_18_EmblemSprykin",
+       0.54
+      ],
+      [
+       "DA_18_EmblemFae",
+       0.49
+      ],
+      [
+       "DA_18_EmblemBrawler",
+       0.49
+      ]
+     ],
+     "label": "__other__"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
     }
    ]
   },
   {
    "id": "minh_14@840",
    "video": "minh_14",
-   "t": 840.0,
+   "t": 840,
    "image": "data/eval/items/frames/minh_14_840.jpg",
    "size": [
     1920,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -8264,7 +12958,7 @@
          0.292
         ]
        ],
-       "label": null
+       "label": "DA_RabadonsDeathcap"
       },
       {
        "box": [
@@ -8312,7 +13006,7 @@
          0.519
         ]
        ],
-       "label": null
+       "label": "DA_VoidStaff"
       }
      ]
     },
@@ -8415,18 +13109,234 @@
      ],
      "cells": []
     }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.519,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.519
+      ],
+      [
+       "DA_SunfireCape",
+       0.482
+      ],
+      [
+       "DA_HandOfJustice",
+       0.42
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": null,
+     "score": 0.538,
+     "candidates": [
+      [
+       "DA_18_EmblemSprykin",
+       0.538
+      ],
+      [
+       "DA_18_EmblemFae",
+       0.488
+      ],
+      [
+       "DA_18_EmblemBrawler",
+       0.488
+      ]
+     ],
+     "label": "__other__"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": null,
+     "score": 0.539,
+     "candidates": [
+      [
+       "DA_18_EmblemSprykin",
+       0.539
+      ],
+      [
+       "DA_18_EmblemBrawler",
+       0.488
+      ],
+      [
+       "DA_18_EmblemFae",
+       0.488
+      ]
+     ],
+     "label": "__other__"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "DA_Component_SparringGloves",
+     "score": 0.89,
+     "candidates": [
+      [
+       "DA_Component_SparringGloves",
+       0.89
+      ],
+      [
+       "DA_18_EmblemBrawler",
+       0.547
+      ],
+      [
+       "DA_18_EmblemSpellweaver",
+       0.531
+      ]
+     ],
+     "label": "DA_Component_SparringGloves"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "DA_Component_GiantsBelt",
+     "score": 0.91,
+     "candidates": [
+      [
+       "DA_Component_GiantsBelt",
+       0.91
+      ],
+      [
+       "DA_Component_NegatronCloak",
+       0.539
+      ],
+      [
+       "DA_RedBuff",
+       0.486
+      ]
+     ],
+     "label": "DA_Component_GiantsBelt"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "DA_Component_BFSword",
+     "score": 0.902,
+     "candidates": [
+      [
+       "DA_Component_BFSword",
+       0.902
+      ],
+      [
+       "DA_18_EmblemElderwood",
+       0.484
+      ],
+      [
+       "DA_GargoyleStoneplate",
+       0.479
+      ]
+     ],
+     "label": "DA_Component_BFSword"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "DA_Component_NeedlesslyLargeRod",
+     "score": 0.875,
+     "candidates": [
+      [
+       "DA_Component_NeedlesslyLargeRod",
+       0.875
+      ],
+      [
+       "DA_EdgeOfNight",
+       0.607
+      ],
+      [
+       "DA_18_EmblemInferno",
+       0.599
+      ]
+     ],
+     "label": "DA_Component_NeedlesslyLargeRod"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "DA_Component_TearOfTheGoddess",
+     "score": 0.931,
+     "candidates": [
+      [
+       "DA_Component_TearOfTheGoddess",
+       0.931
+      ],
+      [
+       "DA_BlueBuff",
+       0.712
+      ],
+      [
+       "DA_EdgeOfNight",
+       0.657
+      ]
+     ],
+     "label": "DA_Component_TearOfTheGoddess"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    }
    ]
   },
   {
    "id": "minh_14@1800",
    "video": "minh_14",
-   "t": 1800.0,
+   "t": 1800,
    "image": "data/eval/items/frames/minh_14_1800.jpg",
    "size": [
     1920,
     1080
    ],
-   "verified": false,
+   "verified": true,
    "missed": 0,
    "note": "",
    "units": [
@@ -8484,7 +13394,7 @@
          0.447
         ]
        ],
-       "label": null
+       "label": "DA_RabadonsDeathcap"
       },
       {
        "box": [
@@ -8511,6 +13421,131 @@
        "label": "DA_JeweledGauntlet"
       }
      ]
+    }
+   ],
+   "bench": [
+    {
+     "box": [
+      11,
+      263,
+      42
+     ],
+     "pred": null,
+     "score": 0.513,
+     "candidates": [
+      [
+       "DA_Deathblade",
+       0.513
+      ],
+      [
+       "DA_SunfireCape",
+       0.497
+      ],
+      [
+       "DA_HandOfJustice",
+       0.416
+      ]
+     ],
+     "label": "__remover__"
+    },
+    {
+     "box": [
+      11,
+      317,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      371,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      425,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      479,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      533,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      587,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      641,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      695,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
+    },
+    {
+     "box": [
+      11,
+      749,
+      42
+     ],
+     "pred": "__empty__",
+     "score": 0,
+     "candidates": [],
+     "label": "__empty__"
     }
    ]
   }
