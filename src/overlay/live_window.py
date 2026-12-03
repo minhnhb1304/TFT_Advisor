@@ -18,16 +18,19 @@ from typing import Any
 from PyQt6 import QtCore, QtGui, QtWidgets
 
 from ..replay import overlay, theme
+from ..replay.overlay import OverlayMode
 from ..replay.viewmodel import build_plans, build_view
 
 
 class LiveOverlay(QtWidgets.QWidget):
     """Lop ve loi khuyen. Nhan su kien LiveSession qua `on_event` (luong Qt)."""
 
-    def __init__(self, regions: Any, preview: bool = False) -> None:
+    def __init__(self, regions: Any, preview: bool = False,
+                 mode: OverlayMode = OverlayMode.COMPACT) -> None:
         super().__init__()
         self.regions = regions
         self.preview = preview
+        self.mode = mode
         self._advice: tuple[list, Any, list] | None = None
         # Chi ve loi khuyen khi man chon loi DANG HIEN; man an tam thi giu du
         # lieu (de hien lai ngay khi mo lai) nhung khong ve len ban co.
@@ -77,6 +80,14 @@ class LiveOverlay(QtWidgets.QWidget):
         self._frame = QtGui.QImage(rgb.data, w, h, w * 3, QtGui.QImage.Format.Format_RGB888).copy()
         self.update()
 
+    def keyPressEvent(self, event) -> None:  # noqa: N802
+        """Chi cua so preview (--video) nhan phim; `M` xoay vong gon -> day du -> tat."""
+        if event.key() == QtCore.Qt.Key.Key_M:
+            self.mode = self.mode.next()
+            self.update()
+        else:
+            super().keyPressEvent(event)
+
     # -- ve ----------------------------------------------------------------
 
     def paintEvent(self, _event) -> None:  # noqa: N802
@@ -86,15 +97,15 @@ class LiveOverlay(QtWidgets.QWidget):
         if self.preview and self._frame is not None:
             painter.drawImage(QtCore.QRect(0, 0, w, h), self._frame)
 
-        if self._advice is not None and self.visible:
+        if self._advice is not None and self.visible and self.mode is not OverlayMode.OFF:
             lay = overlay.layout(self.regions, w, h)
             slots, verdict, plans = self._advice
-            if verdict.action:
+            if verdict.action and self.mode is OverlayMode.FULL:     # che do gon tu ve nen dac
                 left, top, right, bottom = lay.verdict
                 painter.setPen(QtCore.Qt.PenStyle.NoPen)
                 painter.setBrush(QtGui.QColor(10, 13, 19, 215))
                 painter.drawRoundedRect(QtCore.QRectF(left, top, right - left, bottom - top), 8, 8)
-            overlay.paint(painter, lay, slots, verdict, plans)
+            overlay.paint(painter, lay, slots, verdict, plans, self.mode)
         self._paint_status(painter, h)
         painter.end()
 

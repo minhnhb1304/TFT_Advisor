@@ -19,13 +19,31 @@ Cách tính điểm theo hướng giữ nguyên (`rank_by_plan()`); chỉ đổi
 |---|---|---|
 | 1 | 4 nhãn chỉ tách được 2 nhóm (dev, 45 thẻ: Lên 9 + Thiếu tiền bằng điểm 16, Fast 8 riêng 13, Fast 8 + Reroll bằng điểm 10; Reroll chưa lần nào đứng riêng) | Đang bàn, xem dưới |
 | 2 | "Thiếu tiền lên cấp" là trạng thái, không phải hướng | **Chốt 2026-11-21:** chỉ là ghi chú, không phải nhãn hướng; tên hiển thị **"Thiếu kinh tế"** (đã đổi `label` trong config). Khi làm lại luật hiện thẻ: không tham gia luật "thẻ thuộc hướng", không có viền nhãn riêng |
-| 3 | Hướng thắng chỉ hơn ~0,03 (tối đa 0,10): có cần ngưỡng mới gắn nhãn | Chưa bàn |
+| 3 | Hướng thắng chỉ hơn ~0,03 (tối đa 0,10): có cần ngưỡng mới gắn nhãn | **Chốt 2026-12-03:** `close` 0,02, `far` 0,10 ở `config/ui_bands.yaml`, xem "Ngưỡng dải" dưới |
 | 4 | Một thẻ mang quá nhiều tín hiệu (viền CHỌN + nhãn của nó + nhãn mượn) | Chưa bàn |
 | 5 | Tên nhãn không cùng kiểu, dài | Chưa bàn |
 
 Nguyên nhân câu 1: ở stage 4 Reroll dùng đúng hồ sơ Fast 8 (`by_stage: 4`, luật của người chơi,
 cố ý). Ở 2-1/3-2 hồ sơ Reroll nằm giữa (eco +0,05, combat +0,05), nên không bao giờ là hướng
 cao nhất của thẻ nào.
+
+## Ngưỡng dải (vướng mắc #3, chốt 2026-12-03)
+
+Lệnh: `.venv\Scripts\python scripts\calibrate_bands.py` (chỉ 15 màn dev của 7 video; **không** chạy trên
+held-out; **không** chỉnh lại sau 2026-12-21). Xem [shared-semantics](../ui-overhaul/shared-semantics.md).
+
+| Phân bố (n) | min | p25 | med | p75 | max |
+|---|---|---|---|---|---|
+| top1 − top2, xếp hạng chung (15) | 0,000 | 0,030 | 0,060 | 0,075 | 0,108 |
+| top1 − top2, từng hướng (15 mỗi hướng) | 0,000–0,005 | 0,021–0,026 | 0,040–0,053 | 0,067–0,079 | 0,109–0,120 |
+| top1 − picked, ≠ 0 (23 / 75 cặp màn×xếp hạng) | 0,013 | 0,030 | 0,054 | 0,107 | 0,130 |
+
+| Ngưỡng | Giá trị | Căn cứ |
+|---|---|---|
+| `close` | 0,02 | Khe tự nhiên: p25 top1 − top2 của từng hướng 0,021–0,026; 5 khe nhỏ nhất 0,005–0,010 |
+| `far` | 0,10 | p75 của top1 − picked (≠ 0) = 0,107, làm tròn xuống |
+
+Cả 15 `picked` đều nằm trong offer cuối.
 
 ## Luật người chơi: tài nguyên lõi kinh tế theo hướng
 

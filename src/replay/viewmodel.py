@@ -17,6 +17,7 @@ from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Sequence
 
 from ..decision import margin
+from .bands import CLOSE, Band, is_clear_lead
 
 MAX_REASONS = 3
 LOW_CONFIDENCE = 0.75
@@ -56,6 +57,11 @@ class VerdictVM:
     delta: float | None = None       # CHON: hon lua chon ke; DOI: loi ky vong khi doi
     note: str = ""
     edge: str = ""                   # chenh lech do tach ve thanh phan (A2)
+    # CLOSE khi the dau khong vuot ro the ke (top1 - top2 < close); None = vuot ro / khong co so.
+    # Live chi noi bat the khi band la None (docs/ui-overhaul/shared-semantics.md).
+    band: Band | None = None
+    # Hai o dung dau khi CLOSE (tang dan theo o) - de cau "Sat nut: o X ≈ o Y" khong phai doan.
+    close_slots: tuple[int, int] | None = None
 
     @property
     def headline(self) -> str:
@@ -75,6 +81,16 @@ class VerdictVM:
                 return f"không mất gì · lợi kỳ vọng {self.delta:+.3f}"
             return f"lợi kỳ vọng {self.delta:+.2f}"
         return f"hơn lựa chọn kế +{self.delta:.2f}" if self.delta >= 0 else f"kém {abs(self.delta):.2f}"
+
+
+def compact_verdict(verdict: VerdictVM) -> str:
+    """Mot dong ket luan cho che do gon: khong so chenh lech; sat nut thi noi hai o."""
+    if not verdict.action:
+        return ""
+    if verdict.action == "CHỌN" and verdict.band is not None and verdict.close_slots:
+        a, b = verdict.close_slots
+        return f"{verdict.band.label}: ô {a + 1} {verdict.band.mark} ô {b + 1}"
+    return verdict.headline
 
 
 @dataclass
@@ -119,6 +135,8 @@ class PlanLineVM:
     plans: list[str]
     api_name: str
     name: str
+    token: str = ""                  # chip ngan cua huong dau (F9/F8/R/$), tu config huong
+    tokens: list[str] = field(default_factory=list)   # moi huong mot token, cung thu tu `plans`
     slot: int | None = None
     kind: str = ""                   # eco | combat | "" - cai gia: full bai hay full form
     warnings: list[str] = field(default_factory=list)
@@ -127,6 +145,41 @@ class PlanLineVM:
     @property
     def cost(self) -> str:
         return {"eco": "cần full bài", "combat": "full form là đủ"}.get(self.kind, "")
+
+
+CASH_PLAN = "cash"                   # `$` la ghi chu tien, khong phai huong - khong len chip live
+
+
+@dataclass(frozen=True)
+class ChipVM:
+    """Chip co dinh duoi mot the: chu bac + token huong. Khong bao gio bia bac."""
+
+    slot: int
+    tier: str = ""
+    plans: tuple[str, ...] = ()      # khoa huong - de to mau
+    tokens: tuple[str, ...] = ()     # F9/F8/R, cung thu tu `plans`
+
+    @property
+    def text(self) -> str:
+        return " · ".join(part for part in (self.tier, " ".join(self.tokens)) if part)
+
+
+def compact_chips(slots: Sequence[SlotVM], plans: Sequence[PlanLineVM]) -> list[ChipVM]:
+    """<= 1 chip moi the. Dong phu (`secondary`) va huong `cash` khong vao chip."""
+    by_slot: dict[int, dict[str, str]] = {}
+    for line in plans:
+        if line.slot is None or line.secondary:
+            continue
+        for key, token in zip(line.plans, line.tokens):
+            if key != CASH_PLAN and token:
+                by_slot.setdefault(line.slot, {}).setdefault(key, token)
+    chips: list[ChipVM] = []
+    for slot in slots:
+        found = by_slot.get(slot.slot, {})
+        tier = (slot.tier or "").strip().upper()
+        if tier or found:
+            chips.append(ChipVM(slot.slot, tier, tuple(found), tuple(found.values())))
+    return chips
 
 
 def build_plans(event: Any) -> list[PlanLineVM]:
@@ -145,6 +198,8 @@ def build_plans(event: Any) -> list[PlanLineVM]:
             plans=[p.key for p in line.plans],
             api_name=api,
             name=(card.title if card and card.title else line.entry.name),
+            token=line.plans[0].token if line.plans else "",
+            tokens=[p.token for p in line.plans],
             slot=card.slot if card else None,
             kind="eco" if eco and not power else ("combat" if power and not eco else ""),
             warnings=list(line.warnings),
@@ -269,6 +324,8 @@ def _verdict(bundle, slots: Sequence[SlotVM], ranking=None) -> VerdictVM:
     advice = getattr(bundle, "reroll", None)
     ranked = sorted((s for s in slots if s.score is not None), key=lambda s: -s.score)
     delta = (ranked[0].score - ranked[1].score) if len(ranked) >= 2 else None
+    band = CLOSE if delta is not None and not is_clear_lead(delta) else None
+    close_slots = tuple(sorted((ranked[0].slot, ranked[1].slot))) if band is not None else None
     # Cau nay noi ve XEP HANG, khong noi ve hanh dong - nen no dung ca khi
     # khuyen nghi la DOI.
     edge = margin.explain(margin.compare(ranking), ranking) if ranking is not None else ""
@@ -277,7 +334,8 @@ def _verdict(bundle, slots: Sequence[SlotVM], ranking=None) -> VerdictVM:
         if not ranked:
             return VerdictVM()
         best = ranked[0]
-        return VerdictVM("CHỌN", best.slot, best.name, delta, edge=edge)
+        return VerdictVM("CHỌN", best.slot, best.name, delta, edge=edge, band=band,
+                         close_slots=close_slots)
 
     slot = int(getattr(advice, "target_slot", 0))
     target = next((s for s in slots if s.slot == slot), None)
@@ -286,7 +344,7 @@ def _verdict(bundle, slots: Sequence[SlotVM], ranking=None) -> VerdictVM:
         gain = getattr(advice, "expected_gain", None)
         delta = float(gain) if gain is not None else None
     return VerdictVM(action, slot, target.name if target else "", delta,
-                     str(getattr(advice, "reason", "") or ""), edge)
+                     str(getattr(advice, "reason", "") or ""), edge, band, close_slots)
 
 
 def _hud_fields(state, stale: Sequence[str], never_seen: Sequence[str]) -> dict[str, Any]:

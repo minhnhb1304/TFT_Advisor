@@ -371,6 +371,17 @@ def test_seek_backwards_starts_a_new_game():
     assert isinstance(ev, AdviceReady) and ev.state.gold == 99
 
 
+def test_seek_backwards_lets_the_hud_be_read_again():
+    """Tua lui khong duoc de moc doc HUD cu (o tuong lai) chan viec doc HUD cua doan vua tua toi."""
+    s, reroll, cards, hud = session(hud_every_s=3.0)
+    reroll.present = False
+    feed(s, 100.0, 2)
+    s.seek(10.0)
+    hud.values["gold"] = 77
+    s.step(frame(10.0))
+    assert s.game_tracker.state().gold == 77
+
+
 # --- game_id: khoá khối cấp ván (SPEC 12.2) ---------------------------------
 
 

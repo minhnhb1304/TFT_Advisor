@@ -34,7 +34,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--patch", default="auto",
                     help="patch dữ liệu: auto = theo data/eval/split.json (video ngoài split dùng dữ liệu hiện tại)")
     ap.add_argument("--palette", default="arena",
-                    help="bảng màu: arena (mặc định), neon, ember, citrus, magenta, hextech, geist, linear, semi, teal, violet")
+                    help="bảng màu của theme tối (theme sáng có token riêng): arena (mặc định), neon, ember, citrus, magenta, hextech, geist, linear, semi, teal, violet")
+    ap.add_argument("--theme", choices=("system", "light", "dark"), default=None,
+                    help="giao diện: system (theo hệ thống) | light | dark; bỏ trống = lựa chọn đã lưu (phím T đổi lúc chạy)")
     args = ap.parse_args(argv)
 
     from PyQt6 import QtWidgets  # noqa: PLC0415 - nap tre de --help khong can Qt
@@ -58,6 +60,7 @@ def main(argv: list[str] | None = None) -> int:
         analysis_fps=args.analysis_fps,
         palette=args.palette,
         patch=args.patch,
+        theme_mode=args.theme,
     )
     window.show()
     window.raise_()

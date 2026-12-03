@@ -121,6 +121,9 @@ class LiveSession:
             self.item_tracker.reset()
         self._reset_screen()
         self._last_t = float("-inf")
+        # Tua lui: moc doc HUD/trang trang tuong lai khong duoc chan viec doc o doan vua tua toi.
+        self._last_hud_t = float("-inf")
+        self._last_pager_t = float("-inf")
 
     def set_source(self, source_id: str) -> None:
         """Doi nguon khung hinh: video khac, hoac phien live moi.

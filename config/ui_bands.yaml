@@ -1,0 +1,5 @@
+# Nguong dai chenh diem cua UI (docs/ui-overhaul/shared-semantics.md, P0.1).
+# Gia tri CHOT bang scripts/calibrate_bands.py tren dev (xem plan-labels.md, vuong mac #3).
+# Khong chay tren held-out, khong chinh lai sau 2026-12-21.
+close: 0.02   # gap < close  -> "Sat nut" (live: khong noi bat)
+far: 0.10     # gap >= far   -> "Lech xa" (p75 top1-picked = 0.107, lam tron xuong)

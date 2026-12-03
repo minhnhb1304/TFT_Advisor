@@ -34,7 +34,9 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 
-def main(argv: list[str] | None = None) -> int:
+def build_parser() -> argparse.ArgumentParser:
+    from src.replay.overlay import OverlayMode  # noqa: PLC0415
+
     ap = argparse.ArgumentParser(description="Tư vấn chọn lõi ngay trong trận (overlay)")
     ap.add_argument("--regions", default="config/screen_regions.yaml")
     # hybrid: OCR truoc, Gemini chi doc bu o OCR khong chac. Khong co khoa Gemini thi
@@ -44,9 +46,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--title", help="ép tiêu đề cửa sổ game nếu client đổi tên")
     ap.add_argument("--video", help="mô phỏng: phát video này thay cho game")
     ap.add_argument("--start", type=float, default=0.0, help="mô phỏng: giây bắt đầu")
+    ap.add_argument("--mode", choices=[m.value for m in OverlayMode], default=OverlayMode.COMPACT.value,
+                    help="chế độ overlay: compact (mặc định) | full (có số, #rank) | off; phím M đổi khi --video")
     ap.add_argument("--shot", help="chụp overlay ra file PNG sau --after giây rồi thoát (kiểm tra)")
     ap.add_argument("--after", type=float, default=20.0)
-    args = ap.parse_args(argv)
+    return ap
+
+
+def main(argv: list[str] | None = None) -> int:
+    from src.replay.overlay import OverlayMode  # noqa: PLC0415
+
+    args = build_parser().parse_args(argv)
 
     from PyQt6 import QtCore, QtWidgets  # noqa: PLC0415
 
@@ -68,7 +78,7 @@ def main(argv: list[str] | None = None) -> int:
                             args.card_reader, source_id=f"live-{time.strftime('%Y%m%d-%H%M%S')}")
 
     preview = bool(args.video)
-    view = LiveOverlay(regions, preview=preview)
+    view = LiveOverlay(regions, preview=preview, mode=OverlayMode(args.mode))
 
     if preview:
         source = VideoClockSource(args.video, start_s=args.start)

@@ -16,20 +16,42 @@ Tach hai phan:
 from __future__ import annotations
 
 from dataclasses import dataclass
+from enum import Enum
 from typing import Sequence
 
 import cv2
 import numpy as np
 
 from ..capture.regions import ScreenRegions
-from .viewmodel import PlanLineVM, SlotVM, VerdictVM
+from .bands import Band
+from .viewmodel import PlanLineVM, SlotVM, VerdictVM, compact_chips, compact_verdict
 
 Rect = tuple[int, int, int, int]                 # left, top, right, bottom
+
+# Che do gon: nen DAC (khong trong suot) de chu doc duoc tren bat ky nen game nao.
+COMPACT_BG = (12, 12, 16, 255)
+COMPACT_TEXT = (240, 240, 240)
+COMPACT_DIM = "#b4b8c2"
+
+
+class OverlayMode(Enum):
+    """Gon (mac dinh) | Day du (nhu truoc khi gon, de so khi demo) | Tat (chi con vien trang thai)."""
+
+    COMPACT = "compact"
+    FULL = "full"
+    OFF = "off"
+
+    def next(self) -> "OverlayMode":
+        modes = list(OverlayMode)
+        return modes[(modes.index(self) + 1) % len(modes)]
+
 
 BADGE_H = 0.034                                   # theo chieu cao khung - UI game co theo chieu cao
 VERDICT_TOP = 0.055
 VERDICT_H = 0.078
 VERDICT_W = 0.66
+CHIP_FONT = 1 / 60                                # 18 px o khung 1080 - san chu cua che do gon
+CHIP_GAP = 0.008                                  # khe giua chip va nut doi
 
 
 @dataclass(frozen=True)
@@ -40,6 +62,8 @@ class Layout:
     rerolls: tuple[Rect, ...]
     verdict: Rect
     badge_h: int
+    chips: tuple[Rect, ...] = ()      # o toi da cua chip moi the: day o chu -> tren nut doi
+    chip_font: int = 18
 
 
 def layout(regions: ScreenRegions, width: int, height: int) -> Layout:
@@ -55,8 +79,13 @@ def layout(regions: ScreenRegions, width: int, height: int) -> Layout:
     w = min(int(VERDICT_W * height), width - 16)
     left = (width - w) // 2
     top = int(VERDICT_TOP * height)
+    font = max(12, round(CHIP_FONT * height))
+    chip_h = int(font * 1.75)
+    gap = max(4, int(CHIP_GAP * height))
+    # Chip nam trong khe giua o chu (mo ta) va nut doi: khong de len chu mo ta cua game.
+    chips = tuple((c[0], r[1] - gap - chip_h, c[2], r[1] - gap) for c, r in zip(cards, rerolls))
     return Layout(cards, rerolls, (left, top, left + w, top + int(VERDICT_H * height)),
-                  max(12, int(BADGE_H * height)))
+                  max(12, int(BADGE_H * height)), chips, font)
 
 
 def frost(rgb: np.ndarray, rect: Rect, darken: float = 0.45) -> None:
@@ -92,8 +121,214 @@ def plan_pills(plans: Sequence[PlanLineVM]) -> dict[int, list[tuple[str, str, bo
     return out
 
 
+def compact_labels(slots: Sequence[SlotVM], verdict: VerdictVM,
+                   plans: Sequence[PlanLineVM] = ()) -> list[str]:
+    """Moi chuoi che do gon se ve - thuan, test duoc khong can Qt."""
+    labels = [chip.text for chip in compact_chips(slots, plans)]
+    if verdict.action:
+        labels.append(compact_verdict(verdict))
+        if verdict.action == "ĐỔI" and verdict.slot is not None:
+            labels.append("ĐỔI")
+    return labels
+
+
+def tier_text_color(tier: str) -> str:
+    """Mau chu bac tren nen chip: mau theme neu du tuong phan (>= 4.5), khong thi xam sang (bac D...)."""
+    from . import theme
+
+    color = theme.TIER_COLORS.get(tier, "")
+    return color if color and theme.contrast(color, COMPACT_BG) >= 4.5 else COMPACT_DIM
+
+
+def border_slots(verdict: VerdictVM, slots: Sequence[SlotVM]) -> list[int]:
+    """O duoc vien trong che do gon: chi khi CHON va vuot ro (band None); doi/sat nut thi khong."""
+    if verdict.action != "CHỌN" or verdict.band is not None:
+        return []
+    return [s.slot for s in slots if s.recommended]
+
+
+@dataclass(frozen=True)
+class PickBorder:
+    """Vien tren video chi o replay (P3, luat 7): the goi y, the da chon, hoac trung nhau."""
+
+    slot: int
+    kind: str                 # "suggested" | "picked" | "both"
+    band: Band | None = None
+
+
+def pick_borders(choice) -> list[PickBorder]:
+    """`ChoiceVM` -> cac vien can ve. Thuan, test duoc khong can Qt.
+
+    Goi y: vien lien mau ACCENT. Da chon: vien net dut mau dai. Trung the: MOT vien kem dau ✓.
+    """
+    if choice is None:
+        return []
+    s, p = choice.suggested_slot, choice.picked_slot
+    if s is not None and s == p:
+        return [PickBorder(s, "both", choice.band)]
+    out = []
+    if s is not None:
+        out.append(PickBorder(s, "suggested"))
+    if p is not None:
+        out.append(PickBorder(p, "picked", choice.band))
+    return out
+
+
 def paint(painter, lay: Layout, slots: Sequence[SlotVM], verdict: VerdictVM,
-          plans: Sequence[PlanLineVM] = ()) -> None:
+          plans: Sequence[PlanLineVM] = (), mode: OverlayMode = OverlayMode.COMPACT,
+          card_borders: bool = True) -> None:
+    """Ve overlay theo `mode`: OFF khong ve gi, FULL nhu cu, COMPACT la chip + mot dong.
+
+    `card_borders=False` khi replay da tu ve vien goi y/da chon (`paint_borders`): tranh hai vien chong nhau.
+    """
+    if mode is OverlayMode.FULL:
+        _paint_full(painter, lay, slots, verdict, plans, card_borders)
+    elif mode is OverlayMode.COMPACT:
+        _paint_compact(painter, lay, slots, verdict, plans, card_borders)
+
+
+def paint_borders(painter, lay: Layout, borders: Sequence[PickBorder]) -> None:
+    """Ve vien goi y / da chon len khung (moi che do, ke ca tat overlay)."""
+    from PyQt6 import QtCore, QtGui
+
+    from . import theme
+
+    painter.setRenderHint(QtGui.QPainter.RenderHint.Antialiasing)
+    bh, px = lay.badge_h, lay.chip_font
+    families = [name.strip(" '") for name in theme.FONT.split(",")]
+
+    def color(css: str) -> QtGui.QColor:
+        r, g, b, a = theme._rgb(css)
+        return QtGui.QColor(int(r), int(g), int(b), int(a * 255))
+
+    for border in borders:
+        if border.slot >= len(lay.cards):
+            continue
+        left, top, right, bottom = lay.cards[border.slot]
+        band = border.band
+        band_css = theme.BAND_COLORS.get(band.key, theme.ACCENT) if band else theme.ACCENT
+        solid = border.kind != "picked"
+        paint_color = color(theme.ACCENT if solid else band_css)
+        pen = QtGui.QPen(paint_color, max(2, bh // 10))
+        if not solid:
+            pen.setStyle(QtCore.Qt.PenStyle.DashLine)
+        pad = bh // 5
+        painter.setPen(pen)
+        painter.setBrush(QtCore.Qt.BrushStyle.NoBrush)
+        painter.drawRoundedRect(QtCore.QRectF(left - pad, top - pad, right - left + 2 * pad,
+                                              bottom - top + 2 * pad), bh / 4, bh / 4)
+
+        # Nhan chu + dau di kem (mau khong dung mot minh), ngay tren canh tren cua vien.
+        text = {"suggested": "Gợi ý", "picked": "Bạn chọn", "both": "Bạn chọn = gợi ý"}[border.kind]
+        if band is not None and border.kind != "suggested":
+            text = f"{band.mark} {text}"
+        font = QtGui.QFont()
+        font.setFamilies(families)
+        font.setPixelSize(px)
+        font.setWeight(QtGui.QFont.Weight.Bold)
+        painter.setFont(font)
+        width = painter.fontMetrics().horizontalAdvance(text) + px
+        box = QtCore.QRectF(left - pad, top - pad - px * 1.7, width, px * 1.5)
+        painter.setPen(QtGui.QPen(paint_color, 1.5))
+        painter.setBrush(QtGui.QColor(*COMPACT_BG))
+        painter.drawRoundedRect(box, box.height() / 2, box.height() / 2)
+        painter.setPen(paint_color)
+        painter.drawText(box, QtCore.Qt.AlignmentFlag.AlignCenter, text)
+
+
+def _paint_compact(painter, lay: Layout, slots: Sequence[SlotVM], verdict: VerdictVM,
+                   plans: Sequence[PlanLineVM], card_borders: bool = True) -> None:
+    """Chip bac + huong duoi moi the, vien chi khi vuot ro, mot dong ket luan. Nen dac, chu >= 18 px."""
+    from PyQt6 import QtCore, QtGui
+
+    from . import theme
+
+    painter.setRenderHint(QtGui.QPainter.RenderHint.Antialiasing)
+    px, bh = lay.chip_font, lay.badge_h
+    reroll = verdict.action == "ĐỔI"
+    accent = QtGui.QColor(theme.WARN if reroll else theme.ACCENT)
+    solid = QtGui.QColor(*COMPACT_BG)
+    families = [name.strip(" '") for name in theme.FONT.split(",")]
+
+    def font() -> QtGui.QFont:
+        f = QtGui.QFont()
+        f.setFamilies(families)
+        f.setPixelSize(px)
+        f.setWeight(QtGui.QFont.Weight.Bold)
+        return f
+
+    def pill(rect: QtCore.QRectF, border: QtGui.QColor | None = None) -> None:
+        painter.setPen(QtGui.QPen(border, 1.5) if border else QtCore.Qt.PenStyle.NoPen)
+        painter.setBrush(solid)
+        painter.drawRoundedRect(rect, rect.height() / 2, rect.height() / 2)
+
+    # Vien o duoc khuyen: chi khi vuot ro (band None). Sat nut / doi thi khong vien - tranh ra lenh.
+    for index in border_slots(verdict, slots) if card_borders else ():
+        if index < len(lay.cards):
+            left, top, right, bottom = lay.cards[index]
+            painter.setPen(QtGui.QPen(accent, max(2, bh // 10)))
+            painter.setBrush(QtCore.Qt.BrushStyle.NoBrush)
+            pad = bh // 5
+            painter.drawRoundedRect(QtCore.QRectF(left - pad, top - pad, right - left + 2 * pad,
+                                                  bottom - top + 2 * pad), bh / 4, bh / 4)
+
+    painter.setFont(font())
+    metrics = painter.fontMetrics()
+    for chip in compact_chips(slots, plans):
+        if chip.slot >= len(lay.chips):
+            continue
+        left, top, right, bottom = lay.chips[chip.slot]
+        parts: list[tuple[str, str]] = []                 # (chu, mau)
+        if chip.tier:
+            parts.append((chip.tier, tier_text_color(chip.tier)))
+        for i, (key, token) in enumerate(zip(chip.plans, chip.tokens)):
+            if i == 0 and chip.tier:
+                parts.append((" · ", COMPACT_DIM))
+            elif i:
+                parts.append((" ", COMPACT_DIM))
+            parts.append((token, theme.plan_color(key)))
+        pad = (bottom - top) // 2
+        text_w = sum(metrics.horizontalAdvance(t) for t, _ in parts)
+        width = min(text_w + 2 * pad, right - left)
+        box = QtCore.QRectF((left + right - width) / 2, top, width, bottom - top)
+        pill(box)
+        x = box.left() + (width - text_w) / 2
+        for text, color in parts:
+            painter.setPen(QtGui.QColor(color))
+            w = metrics.horizontalAdvance(text)
+            painter.drawText(QtCore.QRectF(x, box.top(), w + 2, box.height()),
+                             QtCore.Qt.AlignmentFlag.AlignVCenter | QtCore.Qt.AlignmentFlag.AlignLeft, text)
+            x += w
+
+    if reroll and verdict.slot is not None and verdict.slot < len(lay.rerolls):
+        left, top, right, bottom = lay.rerolls[verdict.slot]
+        painter.setPen(QtGui.QPen(accent, max(2, bh // 8)))
+        painter.setBrush(QtCore.Qt.BrushStyle.NoBrush)
+        pad = bh // 6
+        painter.drawRoundedRect(QtCore.QRectF(left - pad, top - pad, right - left + 2 * pad,
+                                              bottom - top + 2 * pad), bh / 4, bh / 4)
+        painter.setFont(font())
+        w = painter.fontMetrics().horizontalAdvance("ĐỔI") + px
+        tag = QtCore.QRectF(right + pad * 2, (top + bottom) / 2 - px, w, px * 2)
+        pill(tag, accent)
+        painter.setPen(accent)
+        painter.drawText(tag, QtCore.Qt.AlignmentFlag.AlignCenter, "ĐỔI")
+
+    text = compact_verdict(verdict)
+    if not text:
+        return
+    left, top, right, bottom = lay.verdict
+    painter.setFont(font())
+    width = min(painter.fontMetrics().horizontalAdvance(text) + px * 2, right - left)
+    box = QtCore.QRectF((left + right - width) / 2, top, width, int(px * 2.2))
+    close = verdict.action == "CHỌN" and verdict.band is not None
+    pill(box, None if close else accent)
+    painter.setPen(QtGui.QColor(*COMPACT_TEXT) if close else accent)
+    painter.drawText(box, QtCore.Qt.AlignmentFlag.AlignCenter, text)
+
+
+def _paint_full(painter, lay: Layout, slots: Sequence[SlotVM], verdict: VerdictVM,
+                plans: Sequence[PlanLineVM] = (), card_borders: bool = True) -> None:
     """Ve huy hieu, vien o duoc khuyen, vong nut doi, nhan huong va widget ket luan."""
     from PyQt6 import QtCore, QtGui
 
@@ -116,7 +351,7 @@ def paint(painter, lay: Layout, slots: Sequence[SlotVM], verdict: VerdictVM,
         left, top, right, bottom = lay.cards[slot.slot]
         chosen = slot.recommended
 
-        if chosen:                                   # vien o duoc khuyen
+        if chosen and card_borders:                  # vien o duoc khuyen
             pen = QtGui.QPen(accent, max(2, bh // 10))
             if reroll:
                 pen.setStyle(QtCore.Qt.PenStyle.DashLine)

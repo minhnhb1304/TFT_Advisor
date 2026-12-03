@@ -836,6 +836,23 @@ Trên 12 video (máy dev rảnh): hai khung liền nhau ra cùng kết quả **4
 
 **Đồ held-out (`fee89e4`).** Nhãn ở file riêng `unit_items_heldout.json` (33 khung, 11 video tự quay × 3, máy điền sẵn, chưa kiểm). `templates` từ chối file có video held-out (rò mẫu); `eval_item_reading.py --heldout` chấm một lần ở ngưỡng đã chốt, mẫu = mọi ô dev.
 
+### 25. UI overhaul P0–P5: dải mức, overlay gọn, replay Game Review, đoán trước
+
+2026-12-03, nhánh `feat/ui-overhaul`. Kế hoạch và ảnh: [`docs/ui-overhaul/`](docs/ui-overhaul/overview.md). Không đổi chấm điểm: `eval_plan_advice.py` trên dev vẫn top-1 tắt 9/15 · bật 12/15, lõi đã chọn nằm trong dòng chính 13/15 · kể cả phụ 14/15.
+
+| Pha | Kết quả |
+|---|---|
+| P0 | Dải mức từ gap điểm: **sát nút < 0,02**, **lệch xa ≥ 0,10** (khe tự nhiên trên dev, `config/ui_bands.yaml`); 4 tên Khớp / Sát nút / Lệch / Lệch xa, luôn kèm dấu ✓ ≈ ! !!; bảng màu Wong (không còn cặp đỏ–xanh lá); token hướng `F9`/`F8`/`R`, `$` là ghi chú |
+| P1 | Overlay live gọn: một chip mỗi thẻ, không số thô, viền chỉ khi thẻ dẫn rõ (≥ 0,02); chế độ gọn / đầy đủ / tắt (phím O) |
+| P2 | "Bạn chọn" từ nhãn (rồi dải icon), `ChoiceVM`: "Bạn chọn ô 2 · gợi ý ô 1 · −0,04 · Lệch (F8)", cùng Ranking với gợi ý |
+| P3 | Replay kiểu chess.com Game Review: bong bóng, 3 tab (Kết luận / Chi tiết điểm `gốc + Δ hướng = tổng` / Toàn ván), timeline chấm màu theo dải, phím N / Shift+N / Home / End / A / ? |
+| Nhất quán | Nhảy giữa ván mất lõi đã cầm nên cùng một màn ra dải khác nhau (`minh_11` 3-2: −0,05 Lệch qua N, −0,01 Sát nút khi phát liên tục). Nay mở video xong tự chạy "phân tích cả ván" (~60 s trên `minh_11` gồm quét) và **cache theo màn**; mọi số trên màn hình lấy từ cache khi có. Kiểm: N và phát liên tục đều ra −0,01 Sát nút |
+| P4 | Phím G "đoán trước": dừng ở màn chọn lõi, ẩn gợi ý/viền/dải, bấm 1/2/3 rồi hiện dải của lựa chọn đó + lõi người chơi thật chọn |
+
+**Lỗi tìm được khi chụp màn.** Vạch vị trí timeline chỉ cập nhật theo lần khuyên và vẽ màu đen (`QColor("rgba(...)")` không hợp lệ) nên không thấy; nay cập nhật mỗi khung, vẽ dưới các chấm. Chữ Δ: Be Vietnam Pro không có glyph, Chakra Petch có, nên nhãn đó dùng Chakra Petch.
+
+**Test:** 1393 xanh (riêng `tests/test_replay_window.py`: 29). Dải, token, `ChoiceVM`, phím nhảy màn, cache, đoán trước, tương phản đều có test.
+
 ## Dự kiến triển khai
 
 ### Chặn mọi thứ — Track B, Phase 0 (§7)
