@@ -324,7 +324,7 @@ class AugmentFeaturesFeature(Feature):
         return {"ok": True, "entry": data["reviews"].get(api)}
 
 
-def main(argv: list[str] | None = None) -> int:
+def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description="Duyệt tay nhãn phân loại lõi trong trình duyệt")
     ap.add_argument("--features", default="data/augment_features.json")
     ap.add_argument("--locale", default="data/cdragon_cache/en_us.json")
@@ -336,8 +336,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default="data/eval/augment_feature_review.json")
     ap.add_argument("--port", type=int, default=8766)
     ap.add_argument("--no-browser", action="store_true")
-    args = ap.parse_args(argv)
+    return ap
 
+
+def make_feature(args: argparse.Namespace | None = None) -> AugmentFeaturesFeature:
+    """Dung Feature tu file du lieu; admin hub goi khong tham so (mac dinh cua CLI)."""
+    args = args or parser().parse_args([])
     features_path = (ROOT / args.features).resolve()
     review_path = (ROOT / args.out).resolve()
     # Qua FeatureTable/AugmentFeature de bang shape cu (chua co categories, carry
@@ -350,10 +354,15 @@ def main(argv: list[str] | None = None) -> int:
                       load_datatft((ROOT / args.rounds).resolve()), flags)
     options = build_options(locale)
 
-    feature = AugmentFeaturesFeature(rows, options, review_path, features_path, flags_since)
+    return AugmentFeaturesFeature(rows, options, review_path, features_path, flags_since)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parser().parse_args(argv)
+    feature = make_feature(args)
     return serve_feature(
         feature, args.port,
-        f"Mở {{url}} để duyệt {len(rows)} lõi. Kết quả ghi vào {review_path.relative_to(ROOT)}. Ctrl+C để dừng.",
+        f"Mở {{url}} để duyệt {len(feature.rows)} lõi. Kết quả ghi vào {feature.review_path.relative_to(ROOT)}. Ctrl+C để dừng.",
         no_browser=args.no_browser)
 
 

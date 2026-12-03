@@ -108,3 +108,12 @@ def test_atomic_write_leaves_no_tmp(tmp_path):
     atomic_write_json(target, {"a": 2})
     assert json.loads(target.read_text(encoding="utf-8")) == {"a": 2}
     assert [p.name for p in target.parent.iterdir()] == ["out.json"]
+
+
+def test_mount_same_prefix_replaces(tmp_path):
+    router, old = make(tmp_path)
+    new = Dummy(old.page)
+    new.state = lambda: {"n": 2}
+    router.mount("/review/dummy/", new)
+    assert len(router.mounts) == 1
+    assert body(router.dispatch("GET", "/review/dummy/api/state")) == {"n": 2}

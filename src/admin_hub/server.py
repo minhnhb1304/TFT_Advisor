@@ -128,6 +128,8 @@ class Router:
     def mount(self, prefix: str, feature: Feature) -> None:
         if not prefix.endswith("/"):
             prefix += "/"
+        # Gan lai cung tien to thi thay feature cu (hub nap lai trang sau khi ap ban duyet)
+        self.mounts = [m for m in self.mounts if m[0] != prefix]
         self.mounts.append((prefix, feature))
         self.mounts.sort(key=lambda m: -len(m[0]))
 
@@ -161,6 +163,8 @@ class Router:
             return self.routes[(method, path)](path, query, payload)
         if method == "GET" and path == "/_hub/tokens.css":
             return Reply(200, TOKENS_CSS.read_bytes(), CONTENT_TYPES[".css"])
+        if method == "GET" and path == "/favicon.ico":       # trang duyet khong co icon: khoi 404 o console
+            return Reply(204, b"", "image/x-icon")
         hit = self.find(path)
         if not hit:
             return NOT_FOUND
