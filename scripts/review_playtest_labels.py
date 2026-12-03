@@ -18,9 +18,7 @@ import argparse
 import json
 from pathlib import Path
 import sys
-import threading
-import webbrowser
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import re
 
 for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
@@ -29,74 +27,122 @@ for _stream in (sys.stdout, sys.stderr):
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from src.admin_hub.server import Feature, Reply, atomic_write_json, json_reply, serve_feature  # noqa: E402
 from src.eval.playtest_labels import ENCOUNTERS, PLANS, from_dict  # noqa: E402
 from src.eval.playtest_review import (  # noqa: E402
     augment_options, capture_snapshot, resolve_slot, save_payload, trait_options,
 )
 from src.knowledge.name_index import NameIndex  # noqa: E402
 
-PAGE = (Path(__file__).parent / "review_playtest_labels.html").read_text(encoding="utf-8")
+PAGE = Path(__file__).parent / "review_playtest_labels.html"
+PLAYTEST_DIR = ROOT / "data" / "eval" / "playtest"
+HUB_PREFIX = "/review/playtest/"
+RE_STEM = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.\-]*$")
 
 
-def make_handler(args, labels_path: Path, options: list[dict], known: set[str],
-                 traits: list[dict], known_traits: set[str]):
-    class Handler(BaseHTTPRequestHandler):
-        def log_message(self, *_args) -> None:      # noqa: D102 - im lang, khong spam console
-            pass
+_OPTIONS: dict = {}
 
-        def _send(self, code: int, body: bytes, ctype: str) -> None:
-            self.send_response(code)
-            self.send_header("Content-Type", ctype)
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
 
-        def _json(self, code: int, data: dict) -> None:
-            self._send(code, json.dumps(data, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
+def _name_options(name_index: str = "data/name_index.json") -> dict:
+    """Goi y ten loi/toc (tai tu NameIndex mot lan, dung chung cho moi file nhan)."""
+    if name_index not in _OPTIONS:
+        index = NameIndex.load(name_index)
+        traits = trait_options(index)
+        _OPTIONS[name_index] = {"options": augment_options(index),
+                                "known": set(index.display.get("augments", {})),
+                                "traits": traits, "known_traits": {t["api"] for t in traits}}
+    return _OPTIONS[name_index]
 
-        def do_GET(self) -> None:                   # noqa: N802
-            if self.path in ("/", "/index.html"):
-                return self._send(200, PAGE.encode("utf-8"), "text/html; charset=utf-8")
-            if self.path == "/api/state":
-                data = json.loads(labels_path.read_text(encoding="utf-8"))
-                return self._json(200, {"labels": data, "options": options, "traits": traits,
-                                        "encounters": ENCOUNTERS, "plans": PLANS,
-                                        "path": str(labels_path), "has_video": bool(args.video)})
-            if self.path.startswith("/file/"):
-                target = (ROOT / self.path[len("/file/"):]).resolve()
-                if not target.is_file() or ROOT not in target.parents:
-                    return self._send(404, b"not found", "text/plain")
-                return self._send(200, target.read_bytes(), "image/jpeg")
-            self._send(404, b"not found", "text/plain")
 
-        def do_POST(self) -> None:                  # noqa: N802
-            length = int(self.headers.get("Content-Length") or 0)
-            payload = json.loads(self.rfile.read(length) or b"{}")
+def _write_labels(labels, path: Path) -> None:
+    atomic_write_json(path, labels.to_dict(), indent=2)
 
-            if self.path == "/api/resolve":
-                return self._json(200, {"api": resolve_slot(payload.get("text", ""), options)})
 
-            if self.path == "/api/snapshot":
-                if not args.video:
-                    return self._json(400, {"error": "chưa truyền --video nên không chụp được ảnh"})
-                try:
-                    rel = capture_snapshot(args.video, float(payload["at_s"]),
-                                           labels_path.parent / "snapshots" / labels_path.stem, "manual")
-                    return self._json(200, {"snapshot": Path(rel).resolve().relative_to(ROOT).as_posix()})
-                except Exception as exc:            # noqa: BLE001 - loi nao cung phai hien ra trang
-                    return self._json(400, {"error": str(exc)})
+class PlaytestFeature(Feature):
+    name = "playtest"
+    title = "Duyệt nhãn playtest"
+    page = PAGE
+    file_suffixes = (".jpg", ".jpeg", ".png")
 
-            if self.path == "/api/save":
-                _, errors = save_payload(payload, labels_path, known, known_traits)
-                if errors:
-                    return self._json(200, {"ok": False, "errors": errors})
-                verified = sum(1 for s in from_dict(payload).screens if s.verified)
-                print(f"đã lưu {labels_path.name} — {verified} màn verified", flush=True)
-                return self._json(200, {"ok": True, "verified": verified})
+    def __init__(self, labels_path: Path, video: str | None = None, name_index: str = "data/name_index.json") -> None:
+        super().__init__()
+        self.labels_path = labels_path
+        self.video = video
+        self.name_index = name_index
 
-            self._json(404, {"error": "không có endpoint này"})
+    def state(self) -> dict:
+        opts = _name_options(self.name_index)
+        data = json.loads(self.labels_path.read_text(encoding="utf-8"))
+        return {"labels": data, "options": opts["options"], "traits": opts["traits"],
+                "encounters": ENCOUNTERS, "plans": PLANS,
+                "path": str(self.labels_path), "has_video": bool(self.video)}
 
-    return Handler
+    def save(self, payload) -> dict:
+        opts = _name_options(self.name_index)
+        _, errors = save_payload(payload or {}, self.labels_path, opts["known"], opts["known_traits"],
+                                 write=_write_labels)
+        if errors:
+            return {"ok": False, "errors": errors}
+        verified = sum(1 for s in from_dict(payload).screens if s.verified)
+        print(f"đã lưu {self.labels_path.name} — {verified} màn verified", flush=True)
+        return {"ok": True, "verified": verified}
+
+    def post(self, sub: str, payload) -> Reply | None:
+        payload = payload or {}
+        if sub == "api/resolve":
+            return json_reply(200, {"api": resolve_slot(payload.get("text", ""),
+                                                        _name_options(self.name_index)["options"])})
+        if sub == "api/snapshot":
+            if not self.video:
+                return json_reply(400, {"error": "chưa truyền --video nên không chụp được ảnh"})
+            try:
+                rel = capture_snapshot(self.video, float(payload["at_s"]),
+                                       self.labels_path.parent / "snapshots" / self.labels_path.stem, "manual")
+                return json_reply(200, {"snapshot": Path(rel).resolve().relative_to(ROOT).as_posix()})
+            except Exception as exc:            # noqa: BLE001 - loi nao cung phai hien ra trang
+                return json_reply(400, {"error": str(exc)})
+        return None
+
+    def summary(self) -> dict:
+        data = json.loads(self.labels_path.read_text(encoding="utf-8"))
+        screens = data.get("screens") or []
+        return {"done": sum(1 for x in screens if x.get("status") == "verified"), "total": len(screens),
+                "unit": "màn đã xác nhận"}
+
+
+_FEATURES: dict[str, PlaytestFeature] = {}
+
+
+def feature_for(labels_path: Path, video: str | None = None) -> PlaytestFeature:
+    """Mot Feature cho moi file nhan (cache theo duong dan de khoa ghi dung chung)."""
+    key = str(Path(labels_path).resolve())
+    if key not in _FEATURES:
+        _FEATURES[key] = PlaytestFeature(Path(key), video)
+    return _FEATURES[key]
+
+
+def playtest_resolver(path: str) -> tuple[str, Feature] | None:
+    """`/review/playtest/<stem>/...` -> (tien to, Feature). Chi nhan file data/eval/playtest/<stem>.json co that."""
+    if not path.startswith(HUB_PREFIX):
+        return None
+    stem = path[len(HUB_PREFIX):].split("/", 1)[0]
+    if not RE_STEM.match(stem) or ".." in stem:
+        return None
+    target = PLAYTEST_DIR / f"{stem}.json"
+    if not target.is_file() or target.resolve().parent != PLAYTEST_DIR.resolve():
+        return None
+    return f"{HUB_PREFIX}{stem}/", feature_for(target)
+
+
+def playtest_files() -> list[dict]:
+    """Moi file nhan trong data/eval/playtest/ kem tien do (man verified / tong man), cho bo chon cua hub."""
+    rows = []
+    for f in sorted(PLAYTEST_DIR.glob("*.json")):
+        try:
+            rows.append({"stem": f.stem, **feature_for(f).summary()})
+        except (OSError, ValueError):
+            rows.append({"stem": f.stem, "done": 0, "total": 0, "unit": "màn đã xác nhận"})
+    return rows
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -113,24 +159,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"không thấy file nhãn: {labels_path}")
         return 1
 
-    index = NameIndex.load(args.name_index)
-    options = augment_options(index)
-    known = set(index.display.get("augments", {}))
-    traits = trait_options(index)
-    known_traits = {t["api"] for t in traits}
-
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(args, labels_path, options, known, traits, known_traits))
-    url = f"http://127.0.0.1:{args.port}/"
-    print(f"Mở {url} để xem lại {labels_path.name}. Ctrl+C để dừng.")
-    if not args.no_browser:
-        threading.Timer(0.5, lambda: webbrowser.open(url)).start()
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        print("\nđã dừng.")
-    finally:
-        server.server_close()
-    return 0
+    feature = feature_for(labels_path, args.video)
+    feature.name_index = args.name_index
+    return serve_feature(feature, args.port, f"Mở {{url}} để xem lại {labels_path.name}. Ctrl+C để dừng.",
+                         no_browser=args.no_browser)
 
 
 if __name__ == "__main__":

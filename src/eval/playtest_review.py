@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Callable, Iterable
 
 from ..knowledge.augment_catalog import normalize
 from ..knowledge.name_index import NameIndex
@@ -62,8 +62,9 @@ def save_payload(
     path: str | Path,
     known_augments: Iterable[str] | None = None,
     known_traits: Iterable[str] | None = None,
+    write: Callable[[PlaytestLabels, Path], None] = save,
 ) -> tuple[PlaytestLabels | None, list[str]]:
-    """Kiem payload roi ghi. Con loi -> KHONG ghi, tra ve danh sach loi."""
+    """Kiem payload roi ghi (qua `write`, mac dinh `save`). Con loi -> KHONG ghi, tra ve danh sach loi."""
     labels = from_dict(payload)
     errors = validate(labels, known_augments, known_traits)
     # Tab cu cua video khac (server mo lai tren cung cong) tung ghi de nhan minh_11
@@ -76,7 +77,7 @@ def save_payload(
                           "— tải lại trang (F5) rồi sửa lại")
     if errors:
         return None, errors
-    save(labels, path)
+    write(labels, path)
     return labels, []
 
 

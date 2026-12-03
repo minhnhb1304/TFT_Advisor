@@ -6,23 +6,17 @@
 <title>Duyệt phân loại lõi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/_hub/tokens.css">
+<script>if (location.pathname.startsWith("/review/")) document.documentElement.classList.add("in-hub");</script>
 <style>
 /* Layout: sticky progress + filter rail, one card per augment; verdict buttons on the right, edit form unfolds under a "Sai" */
 :root{
-  --bg:#f3f5f2;--surface:#ffffff;--fg:#1c2420;--muted:#5b6862;--line:#dce2dd;
-  --accent:#2f6f5e;--accent-soft:#e1efe8;
-  --ok:#2c7a3f;--ok-soft:#e2f2e5;--bad:#a8382a;--bad-soft:#f8e3df;--unsure:#8a6a12;--unsure-soft:#f6eed6;
-  --s:#b4532a;--a:#8a6a12;--b:#3d5f8f;--c:#6b6f72;
-  --sans:"Be Vietnam Pro",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --surface:var(--c-surface);--fg:var(--c-fg);--muted:var(--c-fg-dim);
+  --accent-soft:#21332c;
+  --ok:#7fd093;--ok-soft:#1d3323;--bad:#f08a7a;--bad-soft:#3a2420;
+  --unsure:#e0c060;--unsure-soft:#352d17;--s:#f0936b;--a:#e0c060;--b:#8fb2e8;--c:#a3a7aa;
+  --sans:"Be Vietnam Pro",var(--font);--mono:"JetBrains Mono",var(--font-mono);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#131816;--surface:#1a201d;--fg:#e3e9e5;--muted:#99a59f;--line:#2c3430;
-  --accent:#7cc4ad;--accent-soft:#21332c;--ok:#7fd093;--ok-soft:#1d3323;--bad:#f08a7a;--bad-soft:#3a2420;
-  --unsure:#e0c060;--unsure-soft:#352d17;--s:#f0936b;--a:#e0c060;--b:#8fb2e8;--c:#a3a7aa;color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#131816;--surface:#1a201d;--fg:#e3e9e5;--muted:#99a59f;--line:#2c3430;
-  --accent:#7cc4ad;--accent-soft:#21332c;--ok:#7fd093;--ok-soft:#1d3323;--bad:#f08a7a;--bad-soft:#3a2420;
-  --unsure:#e0c060;--unsure-soft:#352d17;--s:#f0936b;--a:#e0c060;--b:#8fb2e8;--c:#a3a7aa;color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.45}
 .wrap{padding-inline:16px;padding-block:20px 60px;max-width:1100px;margin:0 auto;display:grid;gap:14px}
 h1{font-size:22px;margin:0;text-wrap:balance}
@@ -98,6 +92,7 @@ h1{font-size:22px;margin:0;text-wrap:balance}
 </style>
 </head>
 <body>
+<nav class="hub-back" aria-label="Admin hub"><a href="/#review">← Về Admin Hub</a></nav>
 <div class="wrap">
   <header>
     <h1>Duyệt phân loại lõi</h1>
@@ -319,7 +314,7 @@ async function persist(api, savedAt){
     for (const k in known) if (Array.isArray(r.fix[k])) r.fix[k] = r.fix[k].filter(v => known[k].has(v));
   }
   try {
-    const res = await fetch("/api/save", {method:"POST", headers:{"Content-Type":"application/json"},
+    const res = await fetch("api/save", {method:"POST", headers:{"Content-Type":"application/json"},
       body: JSON.stringify({api_name: api, review: {verdict: r.verdict, fix: r.fix, note: r.note}})});
     const out = await res.json();
     if (!res.ok || !out.ok) throw new Error(out.error || res.status);
@@ -413,7 +408,7 @@ function showBanner(t){ const b = $("#banner"); b.textContent = t; b.hidden = fa
 
 (async () => {
   try {
-    const s = await (await fetch("/api/state")).json();
+    const s = await (await fetch("api/state")).json();
     DATA = s.rows; OPTIONS = s.options; Object.assign(reviews, s.reviews);
     FLAGS_SINCE = s.flags_since || null;
     if (DATA.some(a => (a.flags || []).length && !round2Done(a))) $("#fStatus").value = "round2todo";
