@@ -33,8 +33,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="số lần đọc mỗi giây video khi đang phát")
     ap.add_argument("--patch", default="auto",
                     help="patch dữ liệu: auto = theo data/eval/split.json (video ngoài split dùng dữ liệu hiện tại)")
-    ap.add_argument("--palette", default="arena",
-                    help="bảng màu của theme tối (theme sáng có token riêng): arena (mặc định), neon, ember, citrus, magenta, hextech, geist, linear, semi, teal, violet")
+    ap.add_argument("--palette", default="uupm-devtool",
+                    help="bảng màu của theme tối (theme sáng có token riêng): uupm-devtool (mặc định), arena, neon, ember, citrus, magenta, hextech, geist, linear, semi, teal, violet, uupm-gaming")
     ap.add_argument("--theme", choices=("system", "light", "dark"), default=None,
                     help="giao diện: system (theo hệ thống) | light | dark; bỏ trống = lựa chọn đã lưu (phím T đổi lúc chạy)")
     args = ap.parse_args(argv)

@@ -121,6 +121,34 @@ PALETTES: dict[str, dict[str, object]] = {
         "TIER_COLORS": {"S": "#9f7aea", "A": "#54a9ff", "B": "#f7c034", "C": "#77777e",
                         "D": "#56565c", "": "#77777e"},
     },
+    # --- Tu dot thu ui-ux-pro-max (2026-12-03): uupm-devtool = MAC DINH theme toi, uupm-gaming = tuy chon ----------
+    # Gaming: nen #0F0F23, the #1E1C35, tim #7C3AED. #7C3AED chi 2,6:1 tren thanh tua (#27273B) -> nang
+    # thanh #884DEF (>= 3:1, chu trang van 4,8:1); chu/vien accent dung tim nhat #A78BFA; vien chinh
+    # #4C1D95 chi ~1,5:1 -> vien nut dung #8B5CF6; do #EF4444 4,4:1 tren the -> #F04B4B.
+    "uupm-gaming": {
+        "BG": "#0F0F23", "SURFACE_1": "#17172C", "SURFACE_2": "#1E1C35", "SURFACE_3": "#27273B",
+        "BORDER": "#4C1D95", "BORDER_STRONG": "#8B5CF6",
+        "ACCENT": "#884DEF", "WARN": "#f5b544", "DANGER": "#F04B4B", "OK": "#009E73",
+        "TIER_COLORS": {"S": "#F43F5E", "A": "#A78BFA", "B": "#7aa2ff", "C": "#94A3B8",
+                        "D": "#94A3B8", "": "#94A3B8"},
+        "OVERRIDES": {
+            "TEXT": "#E2E8F0", "TEXT_2": "rgba(226,232,240,0.72)", "TEXT_MUTED": "#94A3B8",
+            "TEXT_FAINT": "rgba(148,163,184,0.5)", "ON_ACCENT": "#FFFFFF", "ACCENT_INK": "#A78BFA",
+        },
+    },
+    # DevTool: nen slate #0F172A, xanh la #22C55E (chu tren nut: #0F172A). Vien #475569 chi ~2,1:1 ->
+    # vien nut dung #64748B; do #EF4444 4,2:1 tren the -> #F05252.
+    "uupm-devtool": {
+        "BG": "#0F172A", "SURFACE_1": "#151D30", "SURFACE_2": "#1B2336", "SURFACE_3": "#272F42",
+        "BORDER": "#475569", "BORDER_STRONG": "#64748B",
+        "ACCENT": "#22C55E", "WARN": "#f5b544", "DANGER": "#F05252", "OK": "#009E73",
+        "TIER_COLORS": {"S": "#f5b544", "A": "#22C55E", "B": "#7aa2ff", "C": "#94A3B8",
+                        "D": "#94A3B8", "": "#94A3B8"},
+        "OVERRIDES": {
+            "TEXT": "#F8FAFC", "TEXT_2": "rgba(248,250,252,0.72)", "TEXT_MUTED": "#94A3B8",
+            "TEXT_FAINT": "rgba(148,163,184,0.5)", "ON_ACCENT": "#0F172A",
+        },
+    },
     # DOI CHUNG: bang mau cu, do tu blitz.gg. Giu lai de so sanh chu khong de dung:
     # nen bao hoa 22% (chuan hien dai <= 8%) va vang nam dung o cho cua mau CANH BAO.
     "blitz": {
@@ -151,7 +179,7 @@ TEXT_FAINT = "rgba(255,255,255,0.28)"
 # mau theo che do qua `C.<TEN>` (xem `tokens`).
 MEDIA_BG = "#07090d"            # nen vung video: toi o moi theme
 CHIP_TEXT = "#000000"           # chu tren chip Wong (nen Wong, chu den) - dung o ca hai theme
-DOT_UNKNOWN = "#6b7080"         # man chua biet dai (chua phat qua / chua co nhan)
+DOT_UNKNOWN = "#737a8c"         # man chua biet dai (chua phat qua / chua co nhan); #6b7080 -> #737a8c de >= 3:1 tren muted #272F42 cua uupm
 
 # Ban CHU cua mau Wong cho theme sang (nen Wong tren trang chi ~2:1). Vang $ chi la nen chip.
 LIGHT_INK = {
@@ -162,16 +190,18 @@ LIGHT_INK = {
 # Theme toi: #D55E00 chi 4,46:1 tren be mat the -> ban sang hon mot chut cho CHU / vien (chip van dung #D55E00).
 DARK_INK = {"#D55E00": "#E8681A"}
 
+# Theme sang (chot 2026-12-03, docs/ui-overhaul/layout-rework.md): bang "uupm-analytics" - nen #F8FAFC, chu navy,
+# nhan #1E40AF. Dieu chinh de dat tuong phan: vien #DBEAFE chi 1,2:1 (giu cho BORDER trang tri) -> BORDER_STRONG
+# #3B82F6 (3,7:1); cam #D97706 chi 3,2:1 lam chu -> WARN_INK #B45309; xanh #3B82F6 lam tier B -> #2563EB.
 LIGHT: dict[str, object] = {
-    "BG": "#F6F7F9", "SURFACE_1": "#FFFFFF", "SURFACE_2": "#FFFFFF", "SURFACE_3": "#EDEFF3",
-    "BORDER": "#DCE0E7", "BORDER_STRONG": "#7C8596",
-    "TEXT": "rgba(0,0,0,0.88)", "TEXT_2": "rgba(0,0,0,0.65)",
-    "TEXT_MUTED": "rgba(0,0,0,0.58)", "TEXT_FAINT": "rgba(0,0,0,0.38)",
-    "ACCENT": "#0F766E", "ON_ACCENT": "#FFFFFF", "ACCENT_INK": "#0F766E",
-    "WARN": "#E69F00", "ON_WARN": "#000000", "WARN_INK": "#976800",
-    "OK_INK": "#007F5D", "DANGER_INK": "#BB5300",
-    "TIER_COLORS": {"S": "#976800", "A": "#0F766E", "B": "#1777AE", "C": "#5B6472",
-                    "D": "#5B6472", "": "#5B6472"},
+    "BG": "#F8FAFC", "SURFACE_1": "#FFFFFF", "SURFACE_2": "#FFFFFF", "SURFACE_3": "#E9EEF6",
+    "BORDER": "#DBEAFE", "BORDER_STRONG": "#3B82F6",
+    "TEXT": "#1E3A8A", "TEXT_2": "#475569", "TEXT_MUTED": "#5B6B82", "TEXT_FAINT": "rgba(71,85,105,0.55)",
+    "ACCENT": "#1E40AF", "ON_ACCENT": "#FFFFFF", "ACCENT_INK": "#1E40AF",
+    "WARN": "#D97706", "ON_WARN": "#000000", "WARN_INK": "#B45309",
+    "OK_INK": "#007F5D", "DANGER_INK": "#DC2626",
+    "TIER_COLORS": {"S": "#B45309", "A": "#1E40AF", "B": "#2563EB", "C": "#475569",
+                    "D": "#475569", "": "#475569"},
 }
 
 TOKENS: dict[str, dict[str, object]] = {"dark": {}, "light": LIGHT}
@@ -180,7 +210,7 @@ MODE = "dark"
 
 def _dark_tokens() -> dict[str, object]:
     pal = PALETTES[ACTIVE]
-    return {
+    tokens_ = {
         **{k: pal[k] for k in ("BG", "SURFACE_1", "SURFACE_2", "SURFACE_3", "BORDER")},
         # vien nut/o chon la thanh phan giao dien: can >= 3:1 (palette goc chi ~1,5:1)
         "BORDER_STRONG": (pal["BORDER_STRONG"] if contrast(str(pal["BORDER_STRONG"]), str(pal["SURFACE_2"])) >= 3
@@ -192,6 +222,8 @@ def _dark_tokens() -> dict[str, object]:
         "TIER_COLORS": {k: (v if contrast(v, str(pal["SURFACE_2"])) >= 4.5 else "#8b95a7")     # bac D xam nham: nang len de doc duoc
                         for k, v in dict(pal["TIER_COLORS"]).items()},
     }
+    tokens_.update(pal.get("OVERRIDES", {}))               # chu / chu-tren-accent rieng cua bang (uupm-*)
+    return tokens_
 
 
 class _Colors:
@@ -266,6 +298,8 @@ def apply(name: str) -> str:
     palette = PALETTES[name]
     ACTIVE = name
     for key, value in palette.items():
+        if key == "OVERRIDES":                              # chi cho token cua so, khong dong den bien overlay
+            continue
         globals()[key] = dict(value) if isinstance(value, dict) else value
     ACCENT_FILL = _alpha(str(palette["ACCENT"]), 0.12)
     TOKENS["dark"] = _dark_tokens()
@@ -418,11 +452,21 @@ QPushButton:pressed { background: ${ACCENT_SOFT}; }
 QPushButton:disabled { color: ${TEXT_FAINT}; border-color: ${BORDER}; }
 QPushButton[role="primary"] { background: ${ACCENT}; color: ${ON_ACCENT}; border: 1px solid ${ACCENT}; }
 QPushButton[role="primary"]:hover { background: ${ACCENT_HOVER}; color: ${ON_ACCENT}; }
+QPushButton[role="icon"] { padding: 0; }
+QPushButton#play { padding: 0; min-width: 36px; max-width: 36px; min-height: 36px; max-height: 36px;
+    border-radius: 19px; }
+QPushButton[role="section"] { border: none; background: transparent; color: ${TEXT_2}; text-align: left;
+    padding: 0 4px; font-size: ${caption}px; letter-spacing: 1px; }
+QPushButton[role="section"]:hover { background: transparent; color: ${TEXT}; border: none; }
 QPushButton[role="tab"] {
     border: 1px solid transparent; border-radius: 16px; padding: 0 16px; color: ${TEXT_2};
 }
 QPushButton[role="tab"]:hover { background: ${SURFACE_3}; color: ${TEXT}; border-color: transparent; }
 QPushButton[role="tab"]:checked { background: ${ACCENT_SOFT}; color: ${ACCENT_INK}; border-color: ${ACCENT_INK}; }
+QMenu { background: ${SURFACE_2}; color: ${TEXT}; border: 1px solid ${BORDER_STRONG}; border-radius: 8px;
+    padding: 4px; }
+QMenu::item { padding: 6px 16px 6px 12px; border-radius: 4px; }
+QMenu::item:selected { background: ${SURFACE_3}; color: ${TEXT}; }
 QComboBox QAbstractItemView { background: ${SURFACE_2}; color: ${TEXT}; selection-background-color: ${SURFACE_3};
     selection-color: ${TEXT}; border: 1px solid ${BORDER_STRONG}; }
 QListWidget#reviewlist { background: ${SURFACE_1}; border: 1px solid ${BORDER}; border-radius: ${RADIUS}px;

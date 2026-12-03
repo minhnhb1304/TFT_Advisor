@@ -20,6 +20,8 @@ from src.replay.bands import FAR, OFF
 from src.replay.scan import ScreenMarker
 
 MODES = ("dark", "light")
+# (che do, bang mau): theme sang chi co mot bang (uupm-analytics); theme toi: devtool (mac dinh cua cua so), arena, gaming.
+VARIANTS = [("dark", "uupm-devtool"), ("light", "uupm-analytics"), ("dark", "arena"), ("dark", "uupm-gaming")]
 
 
 @pytest.fixture(scope="module")
@@ -39,24 +41,39 @@ def mode_of(app):
     QtGui.QGuiApplication.styleHints().setColorScheme(QtCore.Qt.ColorScheme.Unknown)
 
 
+@pytest.fixture
+def variant_of(mode_of):
+    """`variant_of(("dark", "uupm-gaming"))` ap bang mau + che do; tra ve mac dinh khi test xong."""
+    def switch(variant) -> None:
+        mode, name = variant
+        if mode == "dark":
+            theme.apply(name)
+        mode_of(mode)
+
+    yield switch
+    theme.apply("arena")
+
+
 def _ratio(fg, bgs):
     return min(theme.contrast(fg, bg) for bg in bgs)
 
 
 # -- tuong phan: chu >= 4,5:1, vien / cham >= 3:1, trong CA HAI theme ---------------------------------
 
-@pytest.mark.parametrize("mode", MODES)
-def test_text_tokens_are_readable_on_every_surface(mode, mode_of):
-    mode_of(mode)
+@pytest.mark.parametrize("variant", VARIANTS)
+def test_text_tokens_are_readable_on_every_surface(variant, variant_of):
+    variant_of(variant)
+    mode = variant[0]
     c = theme.C
     surfaces = [c.BG, c.SURFACE_1, c.SURFACE_2]
     for name in ("TEXT", "TEXT_2", "TEXT_MUTED"):
         assert _ratio(getattr(c, name), surfaces) >= 4.5, (mode, name)
 
 
-@pytest.mark.parametrize("mode", MODES)
-def test_ink_colors_are_readable_on_cards(mode, mode_of):
-    mode_of(mode)
+@pytest.mark.parametrize("variant", VARIANTS)
+def test_ink_colors_are_readable_on_cards(variant, variant_of):
+    variant_of(variant)
+    mode = variant[0]
     c = theme.C
     cards = [c.SURFACE_1, c.SURFACE_2]
     inks = {name: getattr(c, name) for name in ("ACCENT_INK", "WARN_INK", "OK_INK", "DANGER_INK")}
@@ -67,9 +84,10 @@ def test_ink_colors_are_readable_on_cards(mode, mode_of):
         assert _ratio(color, cards) >= 4.5, (mode, name, color)
 
 
-@pytest.mark.parametrize("mode", MODES)
-def test_filled_buttons_and_wong_chips_have_readable_text(mode, mode_of):
-    mode_of(mode)
+@pytest.mark.parametrize("variant", VARIANTS)
+def test_filled_buttons_and_wong_chips_have_readable_text(variant, variant_of):
+    variant_of(variant)
+    mode = variant[0]
     c = theme.C
     assert theme.contrast(c.ON_ACCENT, c.ACCENT) >= 4.5
     assert theme.contrast(c.ON_WARN, c.WARN) >= 4.5
@@ -77,9 +95,10 @@ def test_filled_buttons_and_wong_chips_have_readable_text(mode, mode_of):
         assert theme.contrast(theme.CHIP_TEXT, fill) >= 4.5, key
 
 
-@pytest.mark.parametrize("mode", MODES)
-def test_borders_dots_and_playhead_meet_non_text_contrast(mode, mode_of):
-    mode_of(mode)
+@pytest.mark.parametrize("variant", VARIANTS)
+def test_borders_dots_and_playhead_meet_non_text_contrast(variant, variant_of):
+    variant_of(variant)
+    mode = variant[0]
     c = theme.C
     assert _ratio(c.BORDER_STRONG, [c.BG, c.SURFACE_1, c.SURFACE_2]) >= 3        # vien nut / o chon
     dots = [theme.band_ink(k) for k in theme.BAND_COLORS] + [theme.DOT_UNKNOWN]
@@ -210,25 +229,27 @@ def win(app, video, mode_of):
     window.close()
 
 
-def test_t_key_cycles_theme_and_updates_button_and_qss(win):
-    assert win.theme.mode == "dark" and win.btn_theme.text() == "Tối" and not win.btn_theme.icon().isNull()
+def test_t_key_cycles_theme_and_updates_icon_button_and_qss(win):
+    assert win.theme.mode == "dark" and win.btn_theme.text() == "" and not win.btn_theme.icon().isNull()
+    assert win.btn_theme.toolTip() == "Theme [T]"                               # K3: nut chi co icon
     seen = []
     for expected, label in (("system", "Tự động"), ("light", "Sáng"), ("dark", "Tối")):
         QtTest.QTest.keyClick(win, QtCore.Qt.Key.Key_T)
         QtTest.QTest.qWait(30)
-        seen.append((win.theme.mode, win.btn_theme.text()))
-        assert (win.theme.mode, win.btn_theme.text()) == (expected, label)
-    assert [m for m, _ in seen] == ["system", "light", "dark"]
+        seen.append(win.theme.mode)
+        assert win.theme.mode == expected and label in win.btn_theme.accessibleName()
+        assert win.btn_theme.text() == "" and not win.btn_theme.icon().isNull()
+    assert seen == ["system", "light", "dark"]
 
 
 def test_light_theme_restyles_window_qss_and_data_driven_widgets(win):
     win.theme.set_mode("light", save=False)
     assert theme.TOKENS["light"]["BG"] in win.styleSheet()
-    assert "#F6F7F9" in win.styleSheet() and theme.TOKENS["dark"]["BG"] not in win.styleSheet()
-    assert theme.TOKENS["light"]["SURFACE_1"] in win.verdict.styleSheet()                    # mau theo du lieu ap lai
-    assert "rgba(0,0,0,0.88)" in win.bubble.styleSheet()
+    assert "#F8FAFC" in win.styleSheet() and theme.TOKENS["dark"]["BG"] not in win.styleSheet()
+    assert theme.TOKENS["light"]["SURFACE_1"] in win.columns[0].styleSheet()                 # mau theo du lieu ap lai
+    assert "#1E3A8A" in win.bubble.styleSheet()
     win.theme.set_mode("dark", save=False)
-    assert "rgba(0,0,0,0.88)" not in win.bubble.styleSheet()
+    assert "#1E3A8A" not in win.bubble.styleSheet()
 
 
 def test_theme_choice_persists_through_the_window(win, tmp_path):
@@ -278,9 +299,13 @@ def test_typography_spacing_and_control_sizes(win):
     assert theme.TYPE == {"caption": 12, "body": 14, "title": 16, "display": 22}
     assert f"font-size: {theme.TYPE['title']}px" in win.bubble.styleSheet() and "font-weight: 600" in win.bubble.styleSheet()
     assert all(b.height() == 32 for b in win.tabs._buttons)
-    for button in (win.btn_next, win.btn_explain, win.btn_open, win.btn_play, win.btn_theme):
+    for button in (win.btn_next, win.btn_explain, win.btn_back, win.btn_fwd, win.btn_prev_screen, win.btn_next_screen,
+                   win.btn_more, win.btn_theme):
         assert 28 <= button.height() <= 32
-    assert win.btn_next.property("role") != "primary" and win.btn_play.property("role") == "primary"   # Tiep [N] = nut vien
+    assert 36 <= win.btn_play.height() <= 40 and 36 <= win.btn_play.width() <= 40         # K2: Phat = icon dac 36-40 px
+    assert win.btn_next.property("role") == "primary" and win.btn_play.property("role") == "primary"   # moi vung mot nut chinh
+    assert win.btn_explain.property("role") != "primary"
+    assert "N" not in win.btn_next.text() and "[" not in win.btn_next.text()            # K7: phim o chip / tooltip, khong o nhan
 
 
 def test_conclusion_bubble_never_splits_slot_number(win):
@@ -300,10 +325,10 @@ def test_reason_text_is_bulleted_with_short_lines():
 
 
 def test_tab_pages_fit_their_content_not_a_tall_box(win):
-    win.tabs.setCurrentIndex(2)
+    win.tabs.setCurrentIndex(1)
     review = win.review_panel
     assert not review.rows.isVisible()                                      # khong co man lech -> khong co o danh sach trong
-    win.tabs.setCurrentIndex(1)
+    win.tabs.setCurrentIndex(0)
     assert win.tabs.stack.sizeHint().height() == win.tabs.stack.currentWidget().sizeHint().height()
 
 

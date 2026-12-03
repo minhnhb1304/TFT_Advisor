@@ -48,11 +48,11 @@ Trạng thái 2026-12-03: xong (đã commit `9e587ac`). Code: `window.py`, `widg
 | 2 | Cột phải theo thứ tự | Bong bóng → **Giải thích** / **Tiếp** → tab → điều khiển (P6: timeline nhỏ đã gộp vào thanh tua dưới video) | xong |
 | 3 | Dải có tên | Bong bóng + thẻ dùng `BAND_COLORS` + dấu ✓ ≈ ! !! | xong |
 | 4 | Timeline màu, phím | Chấm theo dải; `N`/`Shift+N` (tới `open_s − 2 s`), `Home`/`End`, `A`, `?` | xong; reroll chưa có dữ liệu rẻ nên `rerolls=[]` giữ nguyên |
-| 5 | Tab mức chi tiết | **Kết luận** / **Chi tiết điểm** `gốc + Δ hướng = tổng` + dòng hướng khác (Q4) / **Toàn ván** | xong (`detail.py`; chữ Δ dùng Chakra Petch vì Be Vietnam Pro thiếu glyph) |
+| 5 | Tab mức chi tiết | **Kết luận** / **Chi tiết điểm** (P7: nay là tab Màn này + mục thu gọn) `gốc + Δ hướng = tổng` + dòng hướng khác (Q4) / **Toàn ván** | xong (`detail.py`; chữ Δ dùng Chakra Petch vì Be Vietnam Pro thiếu glyph) |
 | 6 | Tóm tắt ván | "Khớp 2/3", mỗi lần lệch là một dòng nhảy màn | xong; nút "Phân tích cả ván" chạy qua `AnalysisWorker` (không phát video) |
 | 7 | Viền trên video | Gợi ý: liền ACCENT; đã chọn: nét đứt màu dải; trùng → một viền ✓ | xong (`overlay.pick_borders` + `paint_borders`, phím `A`) |
 
-- "Giải thích" mở tab Chi tiết; "Tiếp" = `N`.
+- "Giải thích" mở mục Chi tiết điểm; "Tiếp" = `N`. (P7 đổi: xem cuối mục này.)
 - Tóm tắt ván: R3 tích luỹ khi phát qua, hoặc "Phân tích cả ván" (`worker.analyze_markers`: mỗi màn chạy từ 10 s trước tới 8 s sau).
 - Sửa kèm: `_overlay` đã annotate đúng kiểu. `LiveSession.new_game()` nay reset mốc đọc HUD
   (`_last_hud_t`), nếu không thì tua lui xong HUD không được đọc lại tới khi phát quá mốc cũ.
@@ -60,13 +60,18 @@ Trạng thái 2026-12-03: xong (đã commit `9e587ac`). Code: `window.py`, `widg
 - **Nhất quán (đã sửa):** nhảy vào giữa ván mất lõi đã cầm nên điểm hướng lệch (minh_11 3-2: −0,05 so với −0,01).
   Nay mở video xong tự chạy "phân tích cả ván" ngầm (ghi chú "Đang phân tích cả ván…" dưới bong bóng) và cache
   theo màn; bong bóng, tab, viền, chấm timeline, tab Toàn ván lấy từ cache khi playhead trong màn đó. `N` chỉ tua.
-  "Đọc lại thẻ [F3]" và "Quét lại video" bỏ cache và chạy lại.
+  "Đọc lại thẻ" (F3) và "Quét lại video" bỏ cache và chạy lại.
 
 | Kiểm | Đạt khi | Kết quả |
 |---|---|---|
 | Test phím (`QTest`) trên `ReplayWindow` | `N` đổi màn hiện tại; `?` mở bảng | `tests/test_replay_window.py` |
 | Test tab Chi tiết | `gốc + Σ Δ = tổng` khớp `ScoredAugment.total` | đạt (xếp hạng thật của `AugmentAdvisor`) |
 | Chụp `minh_11` | 1 ảnh mỗi tab + 1 ảnh timeline | `img/replay-ketluan.png`, `-chitiet.png`, `-toanvan.png`, `-timeline.png` |
+
+**P7 (2026-12-03) đổi bố cục trên:** còn 2 tab "Màn này" / "Toàn ván"; thẻ kết luận lớn bỏ, hàng ô được gợi ý mở rộng
+(lý do 2 dòng + "+0,04 so với kế"); "Chi tiết điểm" thành mục thu gọn cuối tab Màn này; thanh phát 2 hàng
+(timeline trên, `⏮ −5s ▶ +5s ⏭` dưới); header chỉ còn nút theme và menu "⋯" (Đọc lại thẻ = F3). Chi tiết ở
+[layout-rework.md](layout-rework.md); ảnh mới `img/replay-{light,dark}-{manhnay,toanvan}.png`.
 
 ## P4: đoán trước (xong)
 

@@ -1,4 +1,4 @@
-"""Widget cua vo replay: dai trang thai, dai ket luan, cot the, dai thoi gian.
+"""Widget cua vo replay: dai trang thai, hang the, dai thoi gian, nut icon.
 
 Widget chi VE du lieu da dung san trong `viewmodel.py`. Khong widget nao tu tinh
 diem hay tu doc man hinh - de con doi giao dien ma khong dong den phan quyet dinh.
@@ -118,6 +118,191 @@ class ElidedLabel(QtWidgets.QLabel):
         super().setText(shown)
 
 
+class TwoLineLabel(QtWidgets.QLabel):
+    """Toi da hai dong, dong hai cat bang "…" (ban day du o tooltip); khong keo rong cot cha."""
+
+    LINES = 2
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self._full = ""
+        self.setSizePolicy(QtWidgets.QSizePolicy.Policy.Ignored, QtWidgets.QSizePolicy.Policy.Fixed)
+        self.setMinimumWidth(0)
+
+    def set_full(self, text: str) -> None:
+        self._full = text
+        self.setToolTip(text)
+        self._fit()
+
+    def resizeEvent(self, event) -> None:                      # noqa: N802
+        super().resizeEvent(event)
+        self._fit()
+
+    def _fit(self) -> None:
+        metrics, width = self.fontMetrics(), max(40, self.width())
+        lines: list[str] = []
+        current = ""
+        for word in self._full.split(" "):
+            trial = f"{current} {word}" if current else word
+            if current and metrics.horizontalAdvance(trial) > width:
+                lines.append(current)
+                current = word
+            else:
+                current = trial
+        if current:
+            lines.append(current)
+        if len(lines) > self.LINES:
+            rest = " ".join(lines[self.LINES - 1:])
+            lines = [*lines[:self.LINES - 1], metrics.elidedText(rest, QtCore.Qt.TextElideMode.ElideRight, width)]
+        super().setText("\n".join(lines))
+        height = max(1, len(lines)) * metrics.lineSpacing() + 2
+        if self.height() != height:
+            self.setFixedHeight(height)
+
+
+def glyph_icon(kind: str, color: str, size: int = 16) -> QtGui.QIcon:
+    """Icon ve tay (Segoe UI thieu glyph ⏮ ⏭ ⋯): play | pause | prev | next | more | chev_right | chev_down."""
+    scale = 2
+    pix = QtGui.QPixmap(size * scale, size * scale)
+    pix.setDevicePixelRatio(scale)
+    pix.fill(QtCore.Qt.GlobalColor.transparent)
+    painter = QtGui.QPainter(pix)
+    painter.setRenderHint(QtGui.QPainter.RenderHint.Antialiasing)
+    col, s = _qcolor(color), float(size)
+    soft = QtGui.QPen(col, s * 0.08)
+    soft.setJoinStyle(QtCore.Qt.PenJoinStyle.RoundJoin)
+    painter.setPen(soft)
+    painter.setBrush(col)
+
+    def poly(*pts: tuple[float, float]) -> None:
+        painter.drawPolygon(QtGui.QPolygonF([QtCore.QPointF(x * s, y * s) for x, y in pts]))
+
+    def bar(x: float, w: float) -> None:
+        painter.drawRoundedRect(QtCore.QRectF(x * s, 0.18 * s, w * s, 0.64 * s), s * 0.05, s * 0.05)
+
+    if kind == "play":
+        poly((0.30, 0.16), (0.30, 0.84), (0.84, 0.5))
+    elif kind == "pause":
+        bar(0.24, 0.18)
+        bar(0.58, 0.18)
+    elif kind == "prev":
+        bar(0.16, 0.12)
+        poly((0.84, 0.18), (0.84, 0.82), (0.34, 0.5))
+    elif kind == "next":
+        bar(0.72, 0.12)
+        poly((0.16, 0.18), (0.16, 0.82), (0.66, 0.5))
+    elif kind == "more":
+        painter.setPen(QtCore.Qt.PenStyle.NoPen)
+        for x in (0.2, 0.5, 0.8):
+            painter.drawEllipse(QtCore.QPointF(x * s, 0.5 * s), s * 0.085, s * 0.085)
+    else:                                                            # chev_right | chev_down
+        line = QtGui.QPen(col, s * 0.12)
+        line.setCapStyle(QtCore.Qt.PenCapStyle.RoundCap)
+        line.setJoinStyle(QtCore.Qt.PenJoinStyle.RoundJoin)
+        painter.setPen(line)
+        painter.setBrush(QtCore.Qt.BrushStyle.NoBrush)
+        pts = ((0.36, 0.2), (0.66, 0.5), (0.36, 0.8)) if kind == "chev_right" else ((0.2, 0.36), (0.5, 0.66), (0.8, 0.36))
+        path = QtGui.QPainterPath(QtCore.QPointF(pts[0][0] * s, pts[0][1] * s))
+        for x, y in pts[1:]:
+            path.lineTo(x * s, y * s)
+        painter.drawPath(path)
+    painter.end()
+    return QtGui.QIcon(pix)
+
+
+class IconButton(QtWidgets.QPushButton):
+    """Nut chi co icon ve tay, mau lay theo token (`ink` = ten token) nen doi theo theme qua `restyle()`."""
+
+    def __init__(self, kind: str, tip: str, *, ink: str = "TEXT", size: int = 16, width: int = 40, parent=None) -> None:
+        super().__init__(parent)
+        self._kind, self._ink = kind, ink
+        self.setProperty("role", "icon")
+        self.setFocusPolicy(QtCore.Qt.FocusPolicy.NoFocus)
+        self.setFixedWidth(width)
+        self.setIconSize(QtCore.QSize(size, size))
+        self.setToolTip(tip)
+        self.setAccessibleName(tip)
+        self.restyle()
+
+    def set_kind(self, kind: str) -> None:
+        self._kind = kind
+        self.restyle()
+
+    def restyle(self) -> None:
+        self.setIcon(glyph_icon(self._kind, str(getattr(C, self._ink)), self.iconSize().width()))
+
+
+class KeyButton(QtWidgets.QPushButton):
+    """Nut chinh co mot chip phim nho ben phai chu ("Tiếp" + N); chip ve luc paint nen theo theme."""
+
+    CHIP_W, CHIP_H, PAD = 20, 18, 12
+
+    def __init__(self, text: str, key: str, parent=None) -> None:
+        super().__init__(text, parent)
+        self._key = key
+        self.setStyleSheet(f"padding: 0 {self.PAD + self.CHIP_W + 8}px 0 {self.PAD}px;")
+
+    def paintEvent(self, event) -> None:                    # noqa: N802
+        super().paintEvent(event)
+        painter = QtGui.QPainter(self)
+        painter.setRenderHint(QtGui.QPainter.RenderHint.Antialiasing)
+        text_w = self.fontMetrics().horizontalAdvance(self.text())
+        centre = self.PAD + (self.width() - 2 * self.PAD - self.CHIP_W - 8) / 2
+        rect = QtCore.QRectF(centre + text_w / 2 + 8, (self.height() - self.CHIP_H) / 2, self.CHIP_W, self.CHIP_H)
+        ink = _qcolor(C.ON_ACCENT if self.property("role") == "primary" else C.TEXT_2)
+        edge = QtGui.QColor(ink)
+        edge.setAlphaF(0.7)
+        painter.setPen(QtGui.QPen(edge, 1))
+        painter.setBrush(QtCore.Qt.BrushStyle.NoBrush)
+        painter.drawRoundedRect(rect, 5, 5)
+        font = painter.font()
+        font.setPixelSize(theme.TYPE["caption"])
+        font.setWeight(QtGui.QFont.Weight.DemiBold)
+        painter.setFont(font)
+        painter.setPen(ink)
+        painter.drawText(rect, QtCore.Qt.AlignmentFlag.AlignCenter, self._key)
+
+
+class CollapsibleSection(QtWidgets.QWidget):
+    """Tieu de bam duoc (chevron + ten) va phan than co the thu gon; mac dinh dong."""
+
+    toggled = QtCore.pyqtSignal(bool)
+
+    def __init__(self, title: str, body: QtWidgets.QWidget, parent=None) -> None:
+        super().__init__(parent)
+        self.setObjectName("plain")
+        layout = QtWidgets.QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(8)
+        self.header = QtWidgets.QPushButton(title)
+        self.header.setProperty("role", "section")
+        self.header.setCheckable(True)
+        self.header.setFocusPolicy(QtCore.Qt.FocusPolicy.NoFocus)
+        self.header.setCursor(QtCore.Qt.CursorShape.PointingHandCursor)
+        self.header.setIconSize(QtCore.QSize(14, 14))
+        self.header.toggled.connect(self._on_toggled)
+        layout.addWidget(self.header)
+        self.body = body
+        layout.addWidget(body)
+        body.setVisible(False)
+        self.restyle()
+
+    @property
+    def is_open(self) -> bool:
+        return self.header.isChecked()
+
+    def set_open(self, value: bool) -> None:
+        self.header.setChecked(value)
+
+    def _on_toggled(self, value: bool) -> None:
+        self.body.setVisible(value)
+        self.restyle()
+        self.toggled.emit(value)
+
+    def restyle(self) -> None:
+        self.header.setIcon(glyph_icon("chev_down" if self.is_open else "chev_right", C.TEXT_2, 14))
+
+
 class Chip(QtWidgets.QLabel):
     """Nhan nho: nhan viet hoa nhat + gia tri dam. `tone`: '' | 'accent' | 'gold'; mau doc theo theme."""
 
@@ -226,94 +411,21 @@ class StateStrip(QtWidgets.QFrame):
 
 
 def brief(text: str, limit: int = 140) -> str:
-    """Cau dau cua ly do, bo phan chu thich nguon trong [...] - cho the ket luan."""
+    """Cau dau cua ly do, bo phan chu thich nguon trong [...] - cho dong goi y."""
     text = re.sub(r"\s*\[[^\]]*\]", "", text or "").strip()
     first = re.split(r"(?<=[.;])\s", text, maxsplit=1)[0]
     return first if len(first) <= limit else first[:limit - 1].rstrip() + "…"
 
 
-class VerdictBar(QtWidgets.QFrame):
-    """The ket luan: icon + nhan HANH DONG + ten loi + chenh lech; ly do o duoi (toi da 2 dong).
-
-    Mau theo hanh dong: ngoc = CHON, vang = DOI; nen la gradient rat nhe cua mau do tren be mat.
-    """
-
-    def __init__(self, parent=None) -> None:
-        super().__init__(parent)
-        self.setObjectName("verdict")
-        self._last: tuple[VerdictVM, str] | None = None
-        outer = QtWidgets.QHBoxLayout(self)
-        outer.setContentsMargins(12, 8, 12, 8)
-        outer.setSpacing(12)
-        self.icon = IconTile(self, size=44)
-        outer.addWidget(self.icon, alignment=QtCore.Qt.AlignmentFlag.AlignTop)
-
-        body = QtWidgets.QVBoxLayout()
-        body.setSpacing(4)
-        top = QtWidgets.QHBoxLayout()
-        top.setSpacing(8)
-        self.action = QtWidgets.QLabel()
-        top.addWidget(self.action)
-        self.slot = _overline("")
-        top.addWidget(self.slot)
-        top.addStretch()
-        self.delta = _label("", "strong", wrap=False)
-        top.addWidget(self.delta)
-        body.addLayout(top)
-        self.headline = ElidedLabel()
-        self.headline.setProperty("role", "title")
-        body.addWidget(self.headline)
-        self.edge = _label("", "caption")
-        body.addWidget(self.edge)
-        outer.addLayout(body, stretch=1)
-        self.restyle(False)
-
-    def _tone(self, reroll: bool) -> tuple[str, str]:
-        """(mau vien/nen nhat, mau nen nhan hanh dong) theo hanh dong."""
-        return (C.WARN_INK, C.WARN) if reroll else (C.ACCENT_INK, C.ACCENT)
-
-    def restyle(self, reroll: bool | None = None) -> None:
-        if reroll is None:
-            reroll = self._last is not None and self._last[0].action == "ĐỔI"
-        line, _fill = self._tone(reroll)
-        self.setStyleSheet(
-            f"QFrame#verdict {{ background: qlineargradient(x1:0, y1:0, x2:1, y2:0,"
-            f" stop:0 {theme._alpha(line, 0.16)}, stop:0.6 {C.SURFACE_1}, stop:1 {C.SURFACE_1});"
-            f" border: 1px solid {theme._alpha(line, 0.55)}; border-radius: {theme.RADIUS}px; }}"
-        )
-        self.delta.setStyleSheet(
-            f"color: {C.TEXT}; background: {theme._alpha(line, 0.14)}; border-radius: 8px; padding: 2px 8px;")
-        if self._last is not None:
-            self._apply_action(self._last[0], reroll)
-
-    def _apply_action(self, verdict: VerdictVM, reroll: bool) -> None:
-        _line, fill = self._tone(reroll)
-        on = C.ON_WARN if reroll else C.ON_ACCENT
-        bg, fg = (fill, on) if verdict.action else (C.SURFACE_3, C.TEXT_2)
-        self.action.setText(verdict.action or "CHỜ")
-        self.action.setStyleSheet(
-            f"color: {fg}; background: {bg}; border-radius: 6px; padding: 2px 8px;"
-            f" font-family: {theme.DISPLAY}; font-weight: 600; font-size: {theme.TYPE['caption']}px;"
-            f" letter-spacing: 1px;")
-
-    def set_data(self, verdict: VerdictVM, api_name: str = "") -> None:
-        self._last = (verdict, api_name)
-        reroll = verdict.action == "ĐỔI"
-        self.restyle(reroll)
-        self.icon.setVisible(bool(api_name))
-        if api_name:
-            self.icon.set_data(verdict.name, None, api_name=api_name)
-        self.slot.setText(nb(f"Ô {verdict.slot + 1}") if verdict.slot is not None else "")
-        self.headline.setText(verdict.name or "chưa có khuyến nghị")
-        self.delta.setText(verdict.delta_text)
-        self.delta.setVisible(bool(verdict.delta_text))
-        detail = (verdict.note or verdict.edge) if reroll else (verdict.edge or verdict.note)
-        short = nb(brief(detail, 110))
-        self.edge.setText(short)
-        self.edge.setVisible(bool(short))
-        self.edge.setToolTip(short)
-        # Ban day du (ca chu thich nguon) o tooltip: gon tren man, khong giau.
-        self.setToolTip("\n\n".join(x for x in (verdict.note, verdict.edge) if x))
+def suggestion_extra(verdict: VerdictVM) -> tuple[str, str]:
+    """(ly do, chenh lech) cho hang goi y: "+0,04 so với kế" khi CHON, "ĐỔI · lợi kỳ vọng +0,01" khi DOI."""
+    reroll = verdict.action == "ĐỔI"
+    reason = nb(brief((verdict.note or verdict.edge) if reroll else (verdict.edge or verdict.note), 110))
+    if verdict.delta is None:
+        return reason, ""
+    if reroll:
+        return reason, "ĐỔI · " + verdict.delta_text.replace(".", ",")
+    return reason, f"{'+' if verdict.delta >= 0 else '−'}{_plain(abs(verdict.delta))} so với kế"
 
 
 class ScoreBar(QtWidgets.QWidget):
@@ -677,7 +789,28 @@ class SlotRow(SlotColumn):
         self.reasons.setVisible(False)
         self.footer = _label("", "caption", wrap=False)
         self.footer.setVisible(False)                      # trang thai nut doi da co tren video va o dong ket luan
+        self.extra_reason = TwoLineLabel()                 # chi hang goi y: ly do 2 dong + chenh lech so voi the ke
+        self.extra_reason.setProperty("role", "caption")
+        self.extra_reason.setVisible(False)
+        col.addWidget(self.extra_reason)
+        self.extra_delta = _label("", "strong", wrap=False)
+        self.extra_delta.setVisible(False)
+        col.addWidget(self.extra_delta)
+        self._extra = ("", "")
         outer.addLayout(col, stretch=1)
+
+    def set_extra(self, reason: str, delta: str) -> None:
+        """Hang the duoc goi y mo rong: ly do toi da 2 dong va "+0,04 so với kế". Rong = thu lai."""
+        self._extra = (reason, delta)
+        self.extra_reason.set_full(reason)
+        self.extra_reason.setVisible(bool(reason))
+        self.extra_delta.setText(delta)
+        self.extra_delta.setVisible(bool(delta))
+        self.extra_delta.setStyleSheet(f"color: {C.ACCENT_INK};")
+
+    def restyle(self) -> None:
+        super().restyle()
+        self.set_extra(*self._extra)
 
     def _reasons_markup(self, shown: list[str]) -> str:
         # `reasons` cua dong la ElidedLabel (an): chi nhan chu thuong - HTML bi cat giua the lam Qt sap.
@@ -817,11 +950,14 @@ class Timeline(QtWidgets.QWidget):
         self.rounds: list[float] = []
         self.rerolls: list[float] = []
         self.bands: list[Band | None] = []
+        self.labels: list[str] = []
         self._dragging = False
 
-    def set_data(self, duration: float, rounds: Sequence[float], rerolls: Sequence[float]) -> None:
+    def set_data(self, duration: float, rounds: Sequence[float], rerolls: Sequence[float],
+                 labels: Sequence[str] = ()) -> None:
         self.duration = max(1.0, duration)
         self.rounds, self.rerolls = list(rounds), list(rerolls)
+        self.labels = list(labels)
         self.bands = [None] * len(self.rounds)
         self.update()
 
@@ -841,6 +977,25 @@ class Timeline(QtWidgets.QWidget):
     def _near_dot(self, x: float) -> int | None:
         near = [(abs(self._x(t) - x), i) for i, t in enumerate(self.rounds)]
         return min(near)[1] if near and min(near)[0] <= DOT_HIT_PX else None
+
+    def tip_at(self, x: float) -> str:
+        """Ten man (+ dai neu da biet) o cham gan `x`; rong neu khong trung cham nao."""
+        i = self._near_dot(x)
+        if i is None:
+            return ""
+        name = f"Màn {self.labels[i]}" if i < len(self.labels) else f"Màn {i + 1}"
+        band = self.bands[i] if i < len(self.bands) else None
+        return f"{name} · {band.label}" if band is not None else name
+
+    def event(self, event: QtCore.QEvent) -> bool:
+        if event.type() == QtCore.QEvent.Type.ToolTip:
+            text = self.tip_at(event.pos().x())
+            if text:
+                QtWidgets.QToolTip.showText(event.globalPos(), text, self)
+            else:
+                QtWidgets.QToolTip.hideText()
+            return True
+        return super().event(event)
 
     def _seek_at(self, x: float) -> None:
         self.seek.emit(max(0.0, min(1.0, x / max(1, self.width()))) * self.duration)
@@ -948,7 +1103,7 @@ class ChoiceBubble(QtWidgets.QLabel):
 
 
 class DetailPanel(QtWidgets.QFrame):
-    """Tab Chi tiết điểm: mỗi thẻ `gốc + Δ hướng = tổng`, câu giải thích, dòng dự phòng hướng khác."""
+    """Mục Chi tiết điểm (thu gọn trong tab Màn này): mỗi thẻ `gốc + Δ hướng = tổng`, câu giải thích, dòng dự phòng hướng khác."""
 
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
@@ -1093,17 +1248,17 @@ class PillTabs(QtWidgets.QWidget):
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(8)
         self._bar = QtWidgets.QHBoxLayout()
-        self._bar.setSpacing(4)
+        self._bar.setSpacing(8)
         self._buttons: list[QtWidgets.QPushButton] = []
         self._bar.addStretch(1)
         layout.addLayout(self._bar)
         self.stack = FitStack()
-        scroll = QtWidgets.QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        scroll.setFrameShape(QtWidgets.QFrame.Shape.NoFrame)
-        scroll.setWidget(self.stack)
-        layout.addWidget(scroll, stretch=1)
+        self.scroll = QtWidgets.QScrollArea()
+        self.scroll.setWidgetResizable(True)
+        self.scroll.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.scroll.setFrameShape(QtWidgets.QFrame.Shape.NoFrame)
+        self.scroll.setWidget(self.stack)
+        layout.addWidget(self.scroll, stretch=1)
 
     def addTab(self, page: QtWidgets.QWidget, text: str) -> int:         # noqa: N802
         index = self.stack.addWidget(page)

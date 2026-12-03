@@ -184,11 +184,98 @@ def test_a_toggles_the_on_video_borders(win):
     assert win.show_borders
 
 
-def test_explain_opens_detail_tab_and_next_button_is_n(win):
+def test_explain_opens_detail_section_and_next_button_is_n(win):
+    win.tabs.setCurrentIndex(1)
     win.btn_explain.click()
-    assert win.tabs.currentIndex() == 1
+    assert win.tabs.currentIndex() == 0 and win.detail_section.is_open       # Giai thich = mo Chi tiet diem ngay trong trang
     win.btn_next.click()
     assert win.screen_index == 0
+
+
+def test_only_two_tabs_man_nay_and_toan_van(win):
+    assert [b.text() for b in win.tabs._buttons] == ["Màn này", "Toàn ván"]
+    assert win.tabs.stack.count() == 2 and not hasattr(win, "verdict")        # K5/K6: bo the lon + tab Chi tiet
+
+
+def test_more_menu_has_three_actions_and_f3_still_works(win):
+    texts = [a.text() for a in win.menu_more.actions()]
+    assert texts == ["Mở video khác", "Quét lại video", "Đọc lại thẻ"]
+    assert win.act_refresh.shortcut().toString() == "F3"                      # hien can phai trong menu
+    calls = []
+    win.worker.force_refresh = lambda: calls.append("f3")
+    _press(win, QtCore.Qt.Key.Key_F3)
+    assert calls == ["f3"]
+    assert not any(b.text() for b in (win.btn_more, win.btn_theme))           # chi icon, khong chu
+
+
+def test_prev_next_screen_buttons_jump_like_n_and_shift_n(win):
+    assert win.screen_index == -1
+    win.btn_next_screen.click()
+    assert win.screen_index == 0
+    win.btn_next_screen.click()
+    assert win.screen_index == 1
+    win.btn_prev_screen.click()
+    assert win.screen_index == 0
+
+
+def test_comma_and_period_step_one_frame_only_when_paused(win):
+    K = QtCore.Qt.Key
+    win.seek_to_frame(100)
+    assert win.frame_index == 100
+    _press(win, K.Key_Period)
+    assert win.frame_index == 101
+    _press(win, K.Key_Comma)
+    _press(win, K.Key_Comma)
+    assert win.frame_index == 99
+    win.toggle_play()
+    _press(win, K.Key_Period)                                                 # dang phat: khong buoc khung
+    assert win.frame_index == 99
+    win.toggle_play()
+
+
+def test_play_button_icon_follows_state(win):
+    before = win.btn_play.icon().cacheKey()
+    win.toggle_play()
+    assert win.btn_play._kind == "pause" and win.btn_play.icon().cacheKey() != before
+    win.toggle_play()
+    assert win.btn_play._kind == "play"
+
+
+def test_score_detail_section_is_collapsed_by_default_and_toggles(win):
+    assert not win.detail_section.is_open and not win.detail_panel.isVisibleTo(win.detail_section)
+    win.detail_section.header.click()
+    assert win.detail_section.is_open and win.detail_panel.isVisibleTo(win.detail_section)
+    win.detail_section.header.click()
+    assert not win.detail_section.is_open
+
+
+def test_only_the_suggested_row_expands_with_reason_and_delta(win):
+    from src.replay.viewmodel import VerdictVM
+    from src.replay.widgets import suggestion_extra
+
+    assert suggestion_extra(VerdictVM("CHỌN", 1, "A", 0.04, edge="phần thưởng vòng 3-2 [nguồn]")) == (
+        "phần thưởng vòng 3-2", "+0,04 so với kế")
+    assert suggestion_extra(VerdictVM("ĐỔI", 0, "A", 0.01, note="đổi để tìm lõi tốt hơn"))[1] == "ĐỔI · lợi kỳ vọng +0,01"
+    _feed(win, picked="XP")
+    shown = [c.extra_delta.isVisibleTo(win) for c in win.columns]
+    assert shown.count(True) == 1 and win.columns[shown.index(True)]._vm.recommended
+    assert "so với kế" in win.columns[shown.index(True)].extra_delta.text()
+    assert win.columns[shown.index(True)].extra_reason.height() <= 2 * win.columns[0].fontMetrics().lineSpacing() + 6
+
+
+def test_timeline_hover_names_the_screen(win):
+    tl = win.timeline
+    tl.resize(400, 32)
+    tl.set_data(win.duration_s, [10.0, 40.0], [], ["3-2", "4-2"])
+    assert tl.tip_at(tl._x(40.0)) == "Màn 4-2"
+    assert tl.tip_at(tl._x(25.0)) == ""
+    assert tl.height() >= 16 and 2 * 9 >= 16                                   # vung bam cham >= 16 px
+
+
+def test_key_help_lists_frame_step():
+    from src.replay.window import KEY_HELP
+
+    assert any("," in k and "." in k for k, _ in KEY_HELP)
 
 
 def _feed(win, picked="XP"):
@@ -221,7 +308,7 @@ def test_timeline_dot_color_comes_from_the_band_of_that_screen(win):
     _feed(win, picked="XP")
     band = win.review.choices["3-2"].band
     colors = win.timeline.dot_colors()
-    assert colors[0] == theme.BAND_COLORS[band.key]
+    assert colors[0] == theme.band_ink(band.key)
     assert colors[1:] == [DOT_UNKNOWN, DOT_UNKNOWN]
     assert win.review_panel.summary.text().startswith(("Khớp", "Chưa"))
 
@@ -281,7 +368,7 @@ def test_jump_into_a_cached_screen_shows_the_full_game_result_not_the_live_one(w
     assert win._choice == full_choice and win.review.choices["3-2"] == full_choice
     assert full_choice.line in _txt(win.bubble)
     assert win.detail_panel.detail == build_detail(full, full_choice.plan_key)
-    assert win.timeline.dot_colors()[0] == theme.BAND_COLORS[full_choice.band.key]
+    assert win.timeline.dot_colors()[0] == theme.band_ink(full_choice.band.key)
 
 
 def test_events_outside_cached_screens_and_before_the_analysis_stay_live(win, stub_advice):
@@ -356,7 +443,7 @@ def test_guess_mode_hides_the_answer_pauses_and_reveals_after_1_2_3(win):
     assert guess.picked_slot == 0 and win._choice == guess and win._guess_pending is None
     assert "Bạn đoán ô 1" in _txt(win.bubble) and f"Người chơi chọn ô {real.picked_slot + 1}" in _txt(win.bubble)
     assert win._overlay is not None
-    assert win.timeline.dot_colors()[0] == theme.BAND_COLORS[guess.band.key]
+    assert win.timeline.dot_colors()[0] == theme.band_ink(guess.band.key)
     _press(win, K.Key_2)                                           # da doan roi: phim so khong doi ket qua
     assert win._guesses["3-2"] is guess
 
