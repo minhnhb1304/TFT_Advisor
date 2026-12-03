@@ -277,6 +277,23 @@ def _slots(event, entries, rarity_of) -> list[SlotVM]:
     return sorted(out, key=lambda s: s.slot)
 
 
+def with_plan_totals(slots: Sequence[SlotVM], event: Any, plan_key: str | None) -> list[SlotVM]:
+    """Diem + hang cua cot theo CUNG Ranking voi bong bong (huong `plan_key`, khong co thi xep hang chung).
+
+    `build_view` chi biet xep hang chung (diem goc); bong bong so sanh tren tong da cong delta huong.
+    Cot phai hien dung so do, neu khong nguoi xem thay chenh 0,05 o cot ma bong bong noi -0,01.
+    Khong dong den engine hay o duoc goi y; chi doi so hien cua replay (live khong goi ham nay).
+    """
+    from .review import _ranking          # tranh vong import luc nap module
+    ranking, _ = _ranking(getattr(event, "bundle", None), plan_key)
+    totals = {e.api_name: e.total for e in getattr(ranking, "entries", None) or []}
+    out = [replace(s, score=totals[s.api_name]) if s.api_name in totals else s for s in slots]
+    for vm in out:
+        if vm.score is not None:
+            vm.rank = 1 + sum(1 for o in out if o.score is not None and o.score > vm.score)
+    return out
+
+
 def _reroll_state(event, slot: int) -> str:
     available = getattr(getattr(event, "rerolls", None), "available", ())
     if slot >= len(available) or available[slot] is None:

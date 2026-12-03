@@ -104,6 +104,26 @@ def test_detail_core_part_and_off_damage_keep_the_sum():
     assert rows[1].core < 0
 
 
+@pytest.mark.parametrize("plan_key", ["fast9", "fast8", None])
+def test_slot_rows_show_the_total_the_bubble_compares(plan_key):
+    from src.replay.viewmodel import build_view, with_plan_totals
+    event = _scored_event()
+    choice = build_choice(event, "XP", plan_key)
+    _, _, base_slots = build_view(event)
+    slots = with_plan_totals(base_slots, event, plan_key)
+    by_slot = {s.slot: s for s in slots}
+    detail = build_detail(event, plan_key)
+    for row in detail.rows:                               # so tren cot == tong tab Chi tiet == tong bong bong so
+        assert by_slot[row.slot].score == pytest.approx(row.total)
+    assert choice.gap == pytest.approx(
+        max(s.score for s in slots) - by_slot[choice.picked_slot].score)
+    best = max(slots, key=lambda s: (s.score, -s.slot))   # hang cung thu tu voi o duoc goi y
+    assert best.slot == choice.suggested_slot and best.rank == 1
+    if plan_key:
+        assert any(abs(by_slot[s.slot].score - s.score) > 1e-6 for s in base_slots)   # that su doi so
+    assert by_slot[0].score_text.count(".") == 1 and "," not in by_slot[0].score_text
+
+
 def test_detail_borrowed_line_lists_other_plans_with_their_slot():
     event = _scored_event()
     text = build_detail(event, "fast8").borrowed

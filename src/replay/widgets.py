@@ -693,7 +693,7 @@ class SlotColumn(QtWidgets.QFrame):
         self.tier.setText(f"BẬC {vm.tier}" if vm.tier else "CHƯA XẾP")
         tier_color = theme.tier_ink(vm.tier)
         self.tier.setStyleSheet(f"color: {tier_color};")
-        self.score.setText(vm.score_text)
+        self.score.setText(vm.score_text.replace(".", ","))
         self.bar.set_data(vm.score, C.ACCENT_INK if vm.recommended else tier_color)
 
         notes = list(vm.reasons)

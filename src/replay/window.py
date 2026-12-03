@@ -37,7 +37,7 @@ from .choice_source import ChoiceSource
 from .detail import build_detail
 from .review import ChoiceVM, GameReviewVM, build_choice, build_guess
 from .scan import ScreenMarker
-from .viewmodel import PlanLineVM, SlotVM, VerdictVM, build_plans, build_view, hud_only, with_hud
+from .viewmodel import PlanLineVM, SlotVM, VerdictVM, build_plans, build_view, hud_only, with_hud, with_plan_totals
 from .worker import AnalysisWorker, ScanWorker
 
 def build_session(
@@ -857,6 +857,12 @@ class ReplayWindow(QtWidgets.QMainWindow):
         self._guess_pending = None
         self._choice = self._guesses[event.stage] if self.guess_mode else self.review.choices.get(event.stage)
         suggested = self._choice.suggested_slot if self._choice else None
+        if self._choice is not None:       # so tren cot = tong cua cung Ranking voi bong bong
+            slots = with_plan_totals(slots, event, self._choice.plan_key)
+            if verdict.action == "CHỌN" and verdict.slot == suggested:
+                top = sorted((s.score for s in slots if s.score is not None), reverse=True)
+                if len(top) >= 2:                 # "+x so voi ke" cung so voi cot (khong doi o duoc goi y)
+                    verdict = replace(verdict, delta=top[0] - top[1])
         for column, slot in zip(self.columns, slots):
             # Cot noi bat theo the GOI Y dung de so sanh voi ban chon (cung Ranking voi bong bong).
             if suggested is not None:
