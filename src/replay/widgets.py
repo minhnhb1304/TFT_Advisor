@@ -24,7 +24,10 @@ from typing import Sequence
 from PyQt6 import QtCore, QtGui, QtWidgets
 
 from . import theme
+from .bands import MATCH, Band
+from .detail import DetailVM
 from .icons import augment_pixmap
+from .review import ChoiceVM, GameReviewVM
 from .viewmodel import PlanLineVM, SlotVM, StripVM, VerdictVM
 
 # Dung cham tron thay cho dau tick: Segoe UI khong co glyph ✓/✗, se ra o vuong.
@@ -34,6 +37,18 @@ REROLL_LABELS = {
     "unknown": ("● chưa rõ", theme.WARN),
 }
 DOTS = 6
+DOT_HIT_PX = 9                       # bam gan cham man trong ban kinh nay = chon man do
+DOT_UNKNOWN = "#6b7080"              # man chua biet dai (chua phat qua / chua co nhan)
+
+
+def band_color(band: Band | None) -> str:
+    """Mau cham/vien cua mot dai; chua biet thi xam."""
+    return theme.BAND_COLORS[band.key] if band is not None else DOT_UNKNOWN
+
+
+def _qcolor(css: str) -> QtGui.QColor:
+    r, g, b, a = theme._rgb(css)
+    return QtGui.QColor(int(r), int(g), int(b), int(a * 255))
 
 
 def _label(text: str, *, size: int, color: str, weight: int = 400, mono: bool = False,
@@ -54,6 +69,29 @@ def _overline(text: str) -> QtWidgets.QLabel:
                  weight=600, wrap=False, spacing=1.2)
     lbl.setStyleSheet(lbl.styleSheet() + f" font-family: {theme.DISPLAY};")
     return lbl
+
+
+class ElidedLabel(QtWidgets.QLabel):
+    """Mot dong, cat bang "…" khi het cho - khong bao gio keo rong cot cha (de cot phai khong phai cuon ngang)."""
+
+    def __init__(self, text: str = "", parent=None) -> None:
+        super().__init__(parent)
+        self._full = ""
+        self.setSizePolicy(QtWidgets.QSizePolicy.Policy.Ignored, QtWidgets.QSizePolicy.Policy.Preferred)
+        self.setMinimumWidth(0)
+        self.setText(text)
+
+    def setText(self, text: str) -> None:                      # noqa: N802
+        self._full = text
+        self._fit()
+
+    def resizeEvent(self, event) -> None:                      # noqa: N802
+        super().resizeEvent(event)
+        self._fit()
+
+    def _fit(self) -> None:
+        shown = self.fontMetrics().elidedText(self._full, QtCore.Qt.TextElideMode.ElideRight, max(8, self.width()))
+        super().setText(shown)
 
 
 class Chip(QtWidgets.QLabel):
@@ -163,13 +201,13 @@ class VerdictBar(QtWidgets.QFrame):
         super().__init__(parent)
         self.setObjectName("verdict")
         outer = QtWidgets.QHBoxLayout(self)
-        outer.setContentsMargins(16, 14, 18, 14)
-        outer.setSpacing(16)
-        self.icon = IconTile(self, size=64)
+        outer.setContentsMargins(12, 7, 14, 7)
+        outer.setSpacing(12)
+        self.icon = IconTile(self, size=44)
         outer.addWidget(self.icon, alignment=QtCore.Qt.AlignmentFlag.AlignTop)
 
         body = QtWidgets.QVBoxLayout()
-        body.setSpacing(4)
+        body.setSpacing(3)
         top = QtWidgets.QHBoxLayout()
         top.setSpacing(10)
         self.action = QtWidgets.QLabel()
@@ -180,9 +218,10 @@ class VerdictBar(QtWidgets.QFrame):
         self.delta = _label("", size=theme.SIZES["md"], color=theme.TEXT_2, wrap=False)
         top.addWidget(self.delta)
         body.addLayout(top)
-        self.headline = _label("", size=theme.SIZES["xxl"], color=theme.TEXT, weight=700, wrap=False)
+        self.headline = ElidedLabel()
         body.addWidget(self.headline)
-        self.edge = _label("", size=theme.SIZES["md"], color=theme.TEXT_2)
+        self.edge = ElidedLabel()
+        self.edge.setStyleSheet(f"color: {theme.TEXT_2}; font-size: {theme.SIZES['sm']}px; background: transparent;")
         body.addWidget(self.edge)
         outer.addLayout(body, stretch=1)
         self.restyle()
@@ -195,7 +234,7 @@ class VerdictBar(QtWidgets.QFrame):
             f" border: 1px solid {theme._alpha(c, 0.45)}; border-radius: {theme.RADIUS}px; }}"
         )
         self.headline.setStyleSheet(
-            f"color: {theme.TEXT}; font-size: {theme.SIZES['xxl']}px; font-weight: 700;"
+            f"color: {theme.TEXT}; font-size: {theme.SIZES['xl']}px; font-weight: 700;"
             f" font-family: {theme.DISPLAY}; background: transparent;"
         )
         self.delta.setStyleSheet(
@@ -225,6 +264,7 @@ class VerdictBar(QtWidgets.QFrame):
         short = brief(detail)
         self.edge.setText(short)
         self.edge.setVisible(bool(short))
+        self.edge.setToolTip(short)
         # Ban day du (ca chu thich nguon) o tooltip: gon tren man, khong giau.
         self.setToolTip("\n\n".join(x for x in (verdict.note, verdict.edge) if x))
 
@@ -403,6 +443,12 @@ class SlotColumn(QtWidgets.QFrame):
         super().__init__(parent)
         self.setObjectName("card")
         self.setMinimumWidth(200)
+        self._vm: SlotVM | None = None
+        self._tier: theme.TierStyle | None = None
+        self._picked_css = ""                 # mau dai cua the da chon; "" = khong phai the da chon
+        self._build()
+
+    def _build(self) -> None:
         body = QtWidgets.QVBoxLayout(self)
         body.setContentsMargins(14, 14, 14, 12)
         body.setSpacing(8)
@@ -417,6 +463,11 @@ class SlotColumn(QtWidgets.QFrame):
         side.addWidget(self.slot_label)
         self.rank = QtWidgets.QLabel()
         side.addWidget(self.rank, alignment=QtCore.Qt.AlignmentFlag.AlignLeft)
+        # Nhan "Bạn chọn" / "Gợi ý" (P3): chu + dau, mau khong dung mot minh.
+        self.tags = [QtWidgets.QLabel(self) for _ in range(2)]
+        for tag in self.tags:
+            tag.setVisible(False)
+            side.addWidget(tag, alignment=QtCore.Qt.AlignmentFlag.AlignLeft)
         side.addStretch()
         head.addLayout(side, stretch=1)
         body.addLayout(head)
@@ -439,8 +490,31 @@ class SlotColumn(QtWidgets.QFrame):
         self.footer = _label("", size=theme.SIZES["sm"], color=theme.TEXT_MUTED, weight=500, wrap=False)
         body.addWidget(self.footer)
 
+    def set_marks(self, suggested: bool, picked: ChoiceVM | None) -> None:
+        """Gan nhan Gợi ý / Bạn chọn. `picked` la ChoiceVM neu the nay la the nguoi choi chon."""
+        marks: list[tuple[str, str]] = []
+        self._picked_css = ""
+        if picked is not None:
+            band = picked.band
+            css = theme.BAND_COLORS.get(band.key, theme.TEXT_2) if band else theme.TEXT_2
+            marks.append((f"{band.mark} Bạn chọn" if band else "Bạn chọn", css))
+            self._picked_css = css
+        if suggested:
+            marks.append(("Gợi ý", theme.ACCENT))
+        for tag, (text, css) in zip(self.tags, marks + [("", "")] * (len(self.tags) - len(marks))):
+            tag.setVisible(bool(text))
+            tag.setText(text)
+            tag.setStyleSheet(
+                f"color: {css}; background: {theme._alpha(css, 0.12) if css.startswith('#') else 'transparent'};"
+                f" border: 1px solid {css}; border-radius: 9px; padding: 1px 8px;"
+                f" font-size: {theme.SIZES['xs']}px; font-weight: 700; font-family: {theme.DISPLAY};"
+            )
+        if self._vm is not None and self._tier is not None:
+            self._paint_frame(self._vm, self._tier)
+
     def set_data(self, vm: SlotVM) -> None:
         tier = theme.tier_style(vm.tier)
+        self._vm, self._tier = vm, tier
         self.slot_label.setText(f"Ô {vm.slot + 1}")
         rank_color = theme.ACCENT if vm.recommended else theme.TEXT_2
         self.rank.setText(f"#{vm.rank}" if vm.rank else "—")
@@ -499,6 +573,8 @@ class SlotColumn(QtWidgets.QFrame):
             border, width = theme.ACCENT, 2
         elif vm.unread:
             border, style = theme.WARN, "dashed"
+        if self._picked_css and not vm.recommended:       # the nguoi choi chon: net dut mau dai
+            border, width, style = self._picked_css, 2, "dashed"
         self.setStyleSheet(
             f"QFrame#card {{ background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 {top},"
             f" stop:0.45 {theme.SURFACE_1}, stop:1 {theme.SURFACE_1});"
@@ -506,37 +582,79 @@ class SlotColumn(QtWidgets.QFrame):
         )
 
 
+class SlotRow(SlotColumn):
+    """Cung du lieu va nhan voi `SlotColumn`, xep NGANG: ba the chong doc vua cot phai 1300 px, khong phai cuon."""
+
+    MAX_REASONS = 1
+
+    def _build(self) -> None:
+        self.setMinimumWidth(0)
+        outer = QtWidgets.QHBoxLayout(self)
+        outer.setContentsMargins(10, 5, 12, 5)
+        outer.setSpacing(10)
+        self.icon = IconTile(self, size=44)
+        outer.addWidget(self.icon, alignment=QtCore.Qt.AlignmentFlag.AlignTop)
+
+        col = QtWidgets.QVBoxLayout()
+        col.setSpacing(3)
+        top = QtWidgets.QHBoxLayout()
+        top.setSpacing(6)
+        self.slot_label = _overline("ô 1")
+        top.addWidget(self.slot_label)
+        self.tags = [QtWidgets.QLabel(self) for _ in range(2)]
+        for tag in self.tags:
+            tag.setVisible(False)
+            top.addWidget(tag)
+        top.addStretch()
+        self.rank = QtWidgets.QLabel()
+        top.addWidget(self.rank)
+        self.tier = _label("", size=theme.SIZES["xs"], color=theme.TEXT_MUTED, weight=700, wrap=False)
+        top.addWidget(self.tier)
+        col.addLayout(top)
+
+        self.name = _label("", size=theme.SIZES["lg"], color=theme.TEXT, weight=700, wrap=False)
+        metric = QtWidgets.QHBoxLayout()
+        metric.setSpacing(8)
+        metric.addWidget(self.name, stretch=1)
+        self.score = _label("", size=theme.SIZES["md"], color=theme.TEXT, weight=700, wrap=False)
+        metric.addWidget(self.score)
+        self.bar = ScoreBar(self)
+        self.bar.setFixedWidth(60)
+        metric.addWidget(self.bar, alignment=QtCore.Qt.AlignmentFlag.AlignVCenter)
+        col.addLayout(metric)
+
+        self.reasons = ElidedLabel()                       # ly do: o tooltip cua ca dong (de du cho, khong cuon)
+        self.reasons.setVisible(False)
+        self.footer = _label("", size=theme.SIZES["sm"], color=theme.TEXT_MUTED, weight=500, wrap=False)
+        self.footer.setVisible(False)                      # trang thai nut doi da co tren video va o dong ket luan
+        outer.addLayout(col, stretch=1)
+
+    def set_data(self, vm: SlotVM) -> None:
+        super().set_data(vm)
+        self.setToolTip(chr(10).join(f"• {r}" for r in vm.reasons))
+
+
 class PlanRow(QtWidgets.QFrame):
-    """Mot dong: chip huong (mau co dinh) -> icon + ten loi, o, cai gia, canh bao."""
+    """Mot dong gon: chip token huong (mau co dinh) · icon · "Ô n · ten loi" · cai gia. Chi tiet o tooltip."""
 
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
         self.setObjectName("planrow")
         row = QtWidgets.QHBoxLayout(self)
-        row.setContentsMargins(10, 8, 10, 8)
-        row.setSpacing(10)
-        # Moi huong mot vien rieng, xep doc: dong da gop nhieu huong van doc ro tung cai.
-        chips = QtWidgets.QWidget(self)
-        chips.setFixedWidth(170)
-        chips.setStyleSheet("background: transparent;")
-        self.chip_box = QtWidgets.QVBoxLayout(chips)
-        self.chip_box.setContentsMargins(0, 0, 0, 0)
-        self.chip_box.setSpacing(4)
-        self.chips = [QtWidgets.QLabel(chips) for _ in range(4)]
+        row.setContentsMargins(8, 5, 8, 5)
+        row.setSpacing(8)
+        # Moi huong mot vien rieng: dong da gop nhieu huong van doc ro tung cai.
+        self.chips = [QtWidgets.QLabel(self) for _ in range(4)]
         for chip in self.chips:
-            self.chip_box.addWidget(chip, alignment=QtCore.Qt.AlignmentFlag.AlignLeft)
-        row.addWidget(chips)
-        self.icon = IconTile(self, size=32)
+            row.addWidget(chip)
+        self.icon = IconTile(self, size=26)
         row.addWidget(self.icon)
-        text = QtWidgets.QVBoxLayout()
-        text.setSpacing(2)
-        self.name = _label("", size=theme.SIZES["base"], color=theme.TEXT, weight=700, wrap=False)
-        self.name.setStyleSheet(self.name.styleSheet() + f" font-family: {theme.DISPLAY};")
-        text.addWidget(self.name)
-        self.cost = _label("", size=theme.SIZES["sm"], color=theme.TEXT_2, wrap=False)
-        text.addWidget(self.cost)
-        row.addLayout(text, stretch=1)
-        self.warn = _label("", size=theme.SIZES["sm"], color=theme.WARN, wrap=False)
+        self.name = ElidedLabel()
+        row.addWidget(self.name, stretch=1)
+        self.cost = _label("", size=theme.SIZES["xs"], color=theme.TEXT_2, weight=600, wrap=False)
+        self.cost.setTextFormat(QtCore.Qt.TextFormat.RichText)
+        row.addWidget(self.cost)
+        self.warn = _label("▲", size=theme.SIZES["sm"], color=theme.WARN, wrap=False)
         row.addWidget(self.warn)
 
     def set_data(self, vm: PlanLineVM) -> None:
@@ -546,25 +664,33 @@ class PlanRow(QtWidgets.QFrame):
             chip.setVisible(visible)
             if not visible:
                 continue
-            color = theme.plan_color(vm.plans[i] if i < len(vm.plans) else "")
-            chip.setText(labels[i])
+            key = vm.plans[i] if i < len(vm.plans) else ""
+            color = theme.plan_color(key)
+            chip.setText(vm.tokens[i] if i < len(vm.tokens) and vm.tokens[i] else labels[i])
+            chip.setToolTip(labels[i])
             chip.setStyleSheet(
                 f"color: {color}; background: {theme._alpha(color, 0.12)};"
-                f" border: 1px solid {theme._alpha(color, 0.45)}; border-radius: 10px;"
-                f" padding: 2px 10px; font-size: {theme.SIZES['sm']}px; font-weight: 700;"
+                f" border: 1px solid {theme._alpha(color, 0.45)}; border-radius: 9px;"
+                f" padding: 1px 8px; font-size: {theme.SIZES['sm']}px; font-weight: 700;"
                 f" font-family: {theme.DISPLAY};"
             )
         self.icon.set_data(vm.name, None, api_name=vm.api_name)
         where = f"Ô {vm.slot + 1} · " if vm.slot is not None else ""
         self.name.setText(f"{where}{vm.name}")
+        self.name.setStyleSheet(
+            f"color: {theme.TEXT}; font-size: {theme.SIZES['base']}px; font-weight: 700;"
+            f" font-family: {theme.DISPLAY}; background: transparent;"
+        )
         pill = {"eco": ("KINH TẾ", theme.PLAN_COLORS["fast9"]),
                 "combat": ("COMBAT", theme.PLAN_COLORS["fast8"])}.get(vm.kind)
-        backup = "dự phòng · " if vm.secondary else ""
+        backup = "dự phòng" if vm.secondary else ""
         self.cost.setText(
-            f"{backup}<span style='color:{pill[1]}; font-weight:600; letter-spacing:0.6px'>{pill[0]}</span>"
-            f"&nbsp; {vm.cost}" if pill else backup.rstrip(" ·")
-        )
-        self.warn.setText("▲ " + "; ".join(vm.warnings) if vm.warnings else "")
+            f"<span style='color:{pill[1]}; letter-spacing:0.6px'>{pill[0]}</span>" if pill else backup)
+        tip = [", ".join(labels)]
+        if vm.cost:
+            tip.append(vm.cost)
+        tip.extend(f"▲ {w}" for w in vm.warnings)
+        self.setToolTip("\n".join(tip))
         self.warn.setVisible(bool(vm.warnings))
         lead = theme.plan_color(vm.plans[0] if vm.plans else "")
         self.setStyleSheet(
@@ -590,8 +716,8 @@ class PlanPanel(QtWidgets.QFrame):
         super().__init__(parent)
         self.setObjectName("bar")
         layout = QtWidgets.QVBoxLayout(self)
-        layout.setContentsMargins(14, 12, 14, 12)
-        layout.setSpacing(8)
+        layout.setContentsMargins(10, 8, 10, 8)
+        layout.setSpacing(5)
         head = QtWidgets.QHBoxLayout()
         head.addWidget(_overline("theo hướng đi"))
         head.addStretch()
@@ -615,6 +741,7 @@ class Timeline(QtWidgets.QWidget):
     """Dải thời gian: ● vòng chọn lõi, ▲ lần reroll, ▍vị trí đang xem."""
 
     seek = QtCore.pyqtSignal(float)
+    round_clicked = QtCore.pyqtSignal(int)
 
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
@@ -624,18 +751,34 @@ class Timeline(QtWidgets.QWidget):
         self.position = 0.0
         self.rounds: list[float] = []
         self.rerolls: list[float] = []
+        self.bands: list[Band | None] = []
 
     def set_data(self, duration: float, rounds: Sequence[float], rerolls: Sequence[float]) -> None:
         self.duration = max(1.0, duration)
         self.rounds, self.rerolls = list(rounds), list(rerolls)
+        self.bands = [None] * len(self.rounds)
         self.update()
+
+    def set_bands(self, bands: Sequence[Band | None]) -> None:
+        """Dai cua tung man (cung thu tu `rounds`); None = chua biet -> cham xam."""
+        self.bands = list(bands)[:len(self.rounds)]
+        self.bands += [None] * (len(self.rounds) - len(self.bands))
+        self.update()
+
+    def dot_colors(self) -> list[str]:
+        return [band_color(b) for b in self.bands]
 
     def set_position(self, t: float) -> None:
         self.position = t
         self.update()
 
     def mousePressEvent(self, event: QtGui.QMouseEvent) -> None:   # noqa: N802
-        self.seek.emit(max(0.0, event.position().x() / max(1, self.width()) * self.duration))
+        x = event.position().x()
+        near = [(abs(self._x(t) - x), i) for i, t in enumerate(self.rounds)]
+        if near and min(near)[0] <= DOT_HIT_PX:             # bam trung cham man: nhay toi man do
+            self.round_clicked.emit(min(near)[1])
+            return
+        self.seek.emit(max(0.0, x / max(1, self.width()) * self.duration))
 
     def paintEvent(self, _event) -> None:                    # noqa: N802
         if self.width() <= 0 or self.height() <= 0:
@@ -650,8 +793,8 @@ class Timeline(QtWidgets.QWidget):
 
         for t in self.rerolls:
             self._marker(painter, t, QtGui.QColor(theme.TEXT_MUTED), triangle=True)
-        for t in self.rounds:
-            self._marker(painter, t, QtGui.QColor(theme.ACCENT), triangle=False)
+        for t, css in zip(self.rounds, self.dot_colors()):
+            self._marker(painter, t, _qcolor(css), triangle=False)
 
         x = self._x(self.position)
         painter.setBrush(QtGui.QColor(theme.TEXT))
@@ -672,3 +815,148 @@ class Timeline(QtWidgets.QWidget):
             painter.drawPath(path)
         else:
             painter.drawEllipse(QtCore.QPointF(x, mid), 4.5, 4.5)
+
+
+def _plain(value: float) -> str:
+    return f"{value:.2f}".replace(".", ",")
+
+
+class ChoiceBubble(QtWidgets.QLabel):
+    """Mot dong "Bạn chọn ô 2 · gợi ý ô 1 · −0,04 · Lệch (F8)" - to mau theo dai, kem dau."""
+
+    IDLE = "Chưa tới màn chọn lõi — bấm N để nhảy tới màn kế"
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self.setWordWrap(True)
+        self.setMinimumHeight(44)
+        self.set_choice(None)
+
+    def set_choice(self, choice: ChoiceVM | None, idle: str = IDLE) -> None:
+        band = choice.band if choice is not None else None
+        css = theme.BAND_COLORS[band.key] if band is not None else theme.BORDER_STRONG
+        text = idle if choice is None else choice.line
+        if band is not None and band is not MATCH:         # dong "Khop" da tu co dau ✓
+            text = f"{band.mark} {text}"
+        self.setText(text)
+        tint = theme._alpha(css, 0.14) if css.startswith("#") else theme.SURFACE_2
+        self.setStyleSheet(
+            f"color: {theme.TEXT}; font-family: {theme.DISPLAY}; font-weight: 600;"
+            f" font-size: {theme.SIZES['base']}px; padding: 8px 12px;"
+            f" background: {tint};"
+            f" border: 1px solid {theme.BORDER}; border-left: 5px solid {css};"
+            f" border-radius: {theme.RADIUS}px;"
+        )
+
+
+class DetailPanel(QtWidgets.QScrollArea):
+    """Tab Chi tiết điểm: mỗi thẻ `gốc + Δ hướng = tổng`, câu giải thích, dòng dự phòng hướng khác."""
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self.setWidgetResizable(True)
+        self.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.label = QtWidgets.QLabel()
+        self.label.setTextFormat(QtCore.Qt.TextFormat.RichText)
+        self.label.setWordWrap(True)
+        self.label.setAlignment(QtCore.Qt.AlignmentFlag.AlignTop | QtCore.Qt.AlignmentFlag.AlignLeft)
+        self.label.setContentsMargins(4, 4, 8, 4)
+        self.setWidget(self.label)
+        self.set_detail(None, None)
+
+    def set_detail(self, detail: DetailVM | None, choice: ChoiceVM | None) -> None:
+        self.detail = detail
+        if detail is None or not detail.rows:
+            self.label.setText(f"<span style='color:{theme.TEXT_MUTED}'>Chưa có màn chọn lõi nào để giải thích.</span>")
+            return
+        planned = detail.plan_key is not None
+        head = f"Xếp hạng theo hướng {detail.plan_tag}" if planned else "Xếp hạng chung (chưa khai báo hướng)"
+        out = [f"<div style='color:{theme.TEXT_2}; font-size:{theme.SIZES['sm']}px'>{head}</div>"]
+        for row in detail.rows:
+            tags = []
+            if choice is not None and row.slot == choice.suggested_slot:
+                tags.append(f"<span style='color:{theme.ACCENT}'>Gợi ý</span>")
+            if choice is not None and row.slot == choice.picked_slot:
+                band = choice.band
+                css = theme.BAND_COLORS[band.key] if band else theme.TEXT_2
+                tags.append(f"<span style='color:{css}'>{band.mark + ' ' if band else ''}Bạn chọn</span>")
+            cells = [("gốc", row.base)]
+            if planned:
+                cells.append((f"hướng {detail.plan_tag}", row.plan))
+                if row.off_damage or abs(row.core) >= 0.005:
+                    cells.append(("chấp lõi" if row.off_damage else "lõi", row.core))
+            if abs(row.other) >= 0.005:
+                cells.append(("khác", row.other))
+            muted = f"color:{theme.TEXT_MUTED}"
+            head = lambda text: f"<td style='{muted}; font-size:{theme.SIZES['xs']}px'>{text}</td>"   # noqa: E731
+            op = lambda text: f"<td style='{muted}; padding:0 6px'>{text}</td>"                        # noqa: E731
+            heads = "".join(("<td></td>" if i else "") + head(h) for i, (h, _) in enumerate(cells))
+            vals = "".join(
+                (op("−" if v < 0 and round(v, 2) != 0 else "+") if i else "")
+                + f"<td style='font-size:{theme.SIZES['lg']}px; font-weight:600'>{_plain(abs(v) if i else v)}</td>"
+                for i, (_, v) in enumerate(cells))
+            out.append(
+                f"<div style='margin-top:10px; font-weight:700'>Ô {row.slot + 1} · {row.name}"
+                f" &nbsp;{' '.join(tags)}</div>"
+                f"<table cellspacing='0'><tr>{heads}<td></td>{head('tổng')}</tr>"
+                f"<tr>{vals}{op('=')}<td style='font-size:{theme.SIZES['xl']}px; font-weight:700'>"
+                f"{_plain(row.total)}</td></tr></table>"
+            )
+        if detail.sentence:
+            out.append(f"<div style='margin-top:12px; color:{theme.TEXT_2}'>{detail.sentence}</div>")
+        if detail.borrowed:
+            out.append(f"<div style='margin-top:8px; color:{theme.TEXT_MUTED}'>{detail.borrowed}</div>")
+        self.label.setText("".join(out))
+
+
+class ReviewPanel(QtWidgets.QWidget):
+    """Tab Toàn ván: tóm tắt "Khớp 2/3", mỗi màn lệch là một dòng bấm được, nút phân tích cả ván."""
+
+    jump = QtCore.pyqtSignal(float)          # giay trong video cua man duoc bam
+    analyze = QtCore.pyqtSignal()
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        layout = QtWidgets.QVBoxLayout(self)
+        layout.setContentsMargins(0, 4, 0, 0)
+        layout.setSpacing(8)
+        self.summary = _label("", size=theme.SIZES["xl"], color=theme.TEXT, weight=700, wrap=False)
+        layout.addWidget(self.summary)
+        self.note = _label("", size=theme.SIZES["sm"], color=theme.TEXT_MUTED)
+        layout.addWidget(self.note)
+        self.rows = QtWidgets.QListWidget()
+        self.rows.setFocusPolicy(QtCore.Qt.FocusPolicy.NoFocus)
+        self.rows.setStyleSheet(
+            f"QListWidget {{ background: {theme.SURFACE_1}; border: 1px solid {theme.BORDER};"
+            f" border-radius: {theme.RADIUS}px; }}"
+            f"QListWidget::item {{ padding: 7px 10px; }}"
+            f"QListWidget::item:hover {{ background: {theme.SURFACE_3}; }}"
+        )
+        self.rows.itemClicked.connect(
+            lambda item: self.jump.emit(float(item.data(QtCore.Qt.ItemDataRole.UserRole))))
+        layout.addWidget(self.rows, stretch=1)
+        bar = QtWidgets.QHBoxLayout()
+        self.btn_analyze = QtWidgets.QPushButton("Phân tích cả ván")
+        self.btn_analyze.setFocusPolicy(QtCore.Qt.FocusPolicy.NoFocus)
+        self.btn_analyze.clicked.connect(self.analyze.emit)
+        bar.addWidget(self.btn_analyze)
+        self.progress = _label("", size=theme.SIZES["sm"], color=theme.TEXT_2, wrap=False)
+        bar.addWidget(self.progress, stretch=1)
+        layout.addLayout(bar)
+        self.set_review(GameReviewVM())
+
+    def set_review(self, review: GameReviewVM) -> None:
+        self.summary.setText(review.summary)
+        mismatches = review.mismatches
+        self.rows.clear()
+        for stage, t, choice in mismatches:
+            item = QtWidgets.QListWidgetItem(f"{choice.band.mark} {stage} · {choice.line}")
+            item.setData(QtCore.Qt.ItemDataRole.UserRole, t)
+            item.setToolTip("Bấm để nhảy tới màn này")
+            self.rows.addItem(item)
+        if review.judged and not mismatches:
+            self.note.setText("Không có màn nào lệch.")
+        elif mismatches:
+            self.note.setText("Các màn lệch (bấm một dòng để nhảy tới màn đó):")
+        else:
+            self.note.setText("Phát qua các màn chọn lõi hoặc bấm “Phân tích cả ván” để có kết quả.")

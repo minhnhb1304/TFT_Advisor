@@ -11,6 +11,7 @@ de tinh ra xep hang do, khong phai mot ban do lai cua rieng giao dien.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -32,8 +33,11 @@ from ..vision.held_augments import HeldAugmentTracker, IconBank
 from ..vision.hud_reader import HudReader
 from ..vision.reroll_buttons import RerollButtonReader
 from . import icons, overlay, theme, widgets
+from .choice_source import ChoiceSource
+from .detail import build_detail
+from .review import ChoiceVM, GameReviewVM, build_choice
 from .scan import ScreenMarker
-from .viewmodel import build_plans, build_view, hud_only, with_hud
+from .viewmodel import PlanLineVM, SlotVM, VerdictVM, build_plans, build_view, hud_only, with_hud
 from .worker import AnalysisWorker, ScanWorker
 
 def build_session(
@@ -92,6 +96,21 @@ def _held_tracker(settings: Any) -> HeldAugmentTracker:
 # nen can it nhat mot lan doc HUD ben ngoai (`LiveSession.hud_every_s` = 3 s).
 # 5 s roi dung hieu ung chuyen vong (HUD an ~6 s truoc man) - minh_07 4-2.
 MARKER_LEAD_S = 10.0
+# Phim N / Shift+N / Home / End: toi truoc man mo chung nay giay - kip thay luc man hien ra.
+NAV_LEAD_S = 2.0
+TAB_CONCLUSION, TAB_DETAIL, TAB_REVIEW = 0, 1, 2
+
+KEY_HELP = (
+    ("N / Shift+N", "màn chọn lõi kế / trước"),
+    ("Home / End", "màn đầu / màn cuối"),
+    ("Space", "phát / dừng"),
+    ("← / →", "lùi / tới 5 giây"),
+    ("A", "bật / tắt viền “bạn chọn” và “gợi ý” trên video"),
+    ("O", "chế độ overlay: gọn → đầy đủ → tắt"),
+    ("F3", "đọc lại thẻ"),
+    ("?", "bảng phím này"),
+    ("Esc / Q", "đóng bảng phím, hoặc thoát"),
+)
 
 
 class ReplayWindow(QtWidgets.QMainWindow):
@@ -126,9 +145,21 @@ class ReplayWindow(QtWidgets.QMainWindow):
         self._last_submit_t = float("-inf")
         # Overlay ve len video: (cot the, ket luan) cua lan khuyen gan nhat.
         self.overlay_mode = overlay.OverlayMode.COMPACT
-        self._overlay: tuple[list, Any] | None = None
+        self._overlay: tuple[list[SlotVM], VerdictVM, list[PlanLineVM]] | None = None
         self._screen_visible = False
         self._frame = None
+        # P3: "Ban chon" / tong ket van. `review` giu ket qua tung man; `_screen_events` giu lan khuyen
+        # cuoi cua moi man de cham lai khi dai icon bao loi vua chon (den tre sau man).
+        self.choices = ChoiceSource()
+        self.review = GameReviewVM()
+        self._screen_events: dict[str, AdviceReady] = {}
+        self._held_seen: set[str] = set()
+        self._choice: ChoiceVM | None = None
+        self._shown_stage = ""
+        self.show_borders = True
+        self.analyzing = False
+        self.help_dialog: QtWidgets.QDialog | None = None
+        self.frame_index = 0
 
         self._init_ui()
         self._clear_panel("Đang quét video…")
@@ -145,6 +176,8 @@ class ReplayWindow(QtWidgets.QMainWindow):
         self.features = getattr(getattr(session.advisor, "augment_advisor", None), "features", None)
         self.worker = AnalysisWorker(session)
         self.worker.event.connect(self._on_event)
+        self.worker.batch_event.connect(self._on_batch_event)
+        self.worker.batch_done.connect(self._on_batch_done)
         self.worker.start()
 
         self.load_video(video_path)
@@ -194,28 +227,83 @@ class ReplayWindow(QtWidgets.QMainWindow):
         content = QtWidgets.QHBoxLayout()
         content.setSpacing(12)
 
+        # Trai: video ~65% (13:7) + dai trang thai tran; phai: ket luan (bong bong -> nut -> tab -> timeline -> dieu khien).
         left = QtWidgets.QVBoxLayout()
+        left.setSpacing(10)
         self.video_label = QtWidgets.QLabel()
         self.video_label.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         self.video_label.setStyleSheet(
             f"background: {theme.SURFACE_1}; border-radius: {theme.RADIUS}px;"
             f" border: 1px solid {theme.BORDER};"
         )
-        self.video_label.setMinimumSize(720, 405)
+        self.video_label.setMinimumSize(640, 360)
         self.video_label.setSizePolicy(QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Expanding)
         left.addWidget(self.video_label, stretch=1)
+        self.strip = widgets.StateStrip()
+        left.addWidget(self.strip)
+        content.addLayout(left, stretch=13)
+
+        right = QtWidgets.QVBoxLayout()
+        right.setSpacing(8)
+        self.bubble = widgets.ChoiceBubble()
+        right.addWidget(self.bubble)
+
+        actions = QtWidgets.QHBoxLayout()
+        self.btn_explain = QtWidgets.QPushButton("Giải thích")
+        self.btn_explain.clicked.connect(lambda: self.tabs.setCurrentIndex(TAB_DETAIL))
+        self.btn_next = QtWidgets.QPushButton("Tiếp [N]")
+        self.btn_next.setProperty("role", "primary")
+        self.btn_next.clicked.connect(lambda: self.step_screen(+1))
+        for button in (self.btn_explain, self.btn_next):
+            button.setFocusPolicy(QtCore.Qt.FocusPolicy.NoFocus)
+            actions.addWidget(button, stretch=1)
+        right.addLayout(actions)
+
+        self.tabs = QtWidgets.QTabWidget()
+        self.tabs.setFocusPolicy(QtCore.Qt.FocusPolicy.NoFocus)
+        self.tabs.tabBar().setFocusPolicy(QtCore.Qt.FocusPolicy.NoFocus)
+        self.tabs.setDocumentMode(True)
+        conclusion = QtWidgets.QWidget()
+        cl = QtWidgets.QVBoxLayout(conclusion)
+        cl.setContentsMargins(0, 6, 0, 0)
+        cl.setSpacing(6)
+        self.verdict = widgets.VerdictBar()
+        cl.addWidget(self.verdict)
+        self.columns = [widgets.SlotRow() for _ in range(3)]
+        for column in self.columns:
+            cl.addWidget(column)
+        self.plans = widgets.PlanPanel()
+        cl.addWidget(self.plans)
+        cl.addStretch(1)
+        scroll = QtWidgets.QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        scroll.setWidget(conclusion)
+        self.detail_panel = widgets.DetailPanel()
+        self.review_panel = widgets.ReviewPanel()
+        self.review_panel.jump.connect(self._jump_to_time)
+        self.review_panel.analyze.connect(self.analyze_all)
+        self.tabs.addTab(scroll, "Kết luận")
+        self.tabs.addTab(self.detail_panel, "Chi tiết điểm")
+        self.tabs.addTab(self.review_panel, "Toàn ván")
+        right.addWidget(self.tabs, stretch=1)
+
+        self.timeline = widgets.Timeline()
+        self.timeline.seek.connect(self.seek_to_seconds)
+        self.timeline.round_clicked.connect(self.go_to_screen)
+        right.addWidget(self.timeline)
 
         controls = QtWidgets.QFrame()
         controls.setObjectName("bar")
         ctrl = QtWidgets.QVBoxLayout(controls)
         ctrl.setContentsMargins(10, 6, 10, 8)
-
         row = QtWidgets.QHBoxLayout()
         self.time_label = QtWidgets.QLabel("00:00 / 00:00")
         self.time_label.setStyleSheet(f"font-family: {theme.MONO}; color: {theme.TEXT_2};")
         self.time_label.setFixedWidth(110)
         row.addWidget(self.time_label)
         self.slider = QtWidgets.QSlider(QtCore.Qt.Orientation.Horizontal)
+        self.slider.setFocusPolicy(QtCore.Qt.FocusPolicy.NoFocus)
         self.slider.sliderMoved.connect(lambda pos: self.seek_to_frame(pos))
         row.addWidget(self.slider)
         ctrl.addLayout(row)
@@ -223,53 +311,31 @@ class ReplayWindow(QtWidgets.QMainWindow):
         row2 = QtWidgets.QHBoxLayout()
         self.btn_play = QtWidgets.QPushButton("Phát")
         self.btn_play.setProperty("role", "primary")
-        self.btn_play.setFixedWidth(100)
+        self.btn_play.setFixedWidth(84)
+        self.btn_play.setFocusPolicy(QtCore.Qt.FocusPolicy.NoFocus)
         self.btn_play.clicked.connect(self.toggle_play)
         row2.addWidget(self.btn_play)
         for label, delta in (("−5s", -5), ("+5s", 5)):
             b = QtWidgets.QPushButton(label)
-            b.setFixedWidth(70)
+            b.setFixedWidth(60)
+            b.setFocusPolicy(QtCore.Qt.FocusPolicy.NoFocus)
             b.clicked.connect(lambda _, d=delta: self.seek_relative(d))
             row2.addWidget(b)
         row2.addStretch()
         row2.addWidget(QtWidgets.QLabel("Tốc độ:"))
         self.speed = QtWidgets.QComboBox()
+        self.speed.setFocusPolicy(QtCore.Qt.FocusPolicy.NoFocus)
         self.speed.addItems(["1.0x", "2.0x", "4.0x", "8.0x"])
         self.speed.currentTextChanged.connect(self._on_speed)
         row2.addWidget(self.speed)
         ctrl.addLayout(row2)
-        left.addWidget(controls)
-        content.addLayout(left, stretch=6)
+        right.addWidget(controls)
 
-        # Panel phai CUON duoc: them khoi theo huong + 3 the thi man 1080p van du.
         right_host = QtWidgets.QWidget()
-        right = QtWidgets.QVBoxLayout(right_host)
-        right.setContentsMargins(0, 0, 4, 0)
-        right.setSpacing(10)
-        self.strip = widgets.StateStrip()
-        right.addWidget(self.strip)
-        self.verdict = widgets.VerdictBar()
-        right.addWidget(self.verdict)
-        self.plans = widgets.PlanPanel()
-        right.addWidget(self.plans)
-
-        columns = QtWidgets.QHBoxLayout()
-        columns.setSpacing(10)
-        self.columns = [widgets.SlotColumn() for _ in range(3)]
-        for column in self.columns:
-            columns.addWidget(column, stretch=1)
-        right.addLayout(columns)
-        right.addStretch(1)
-        scroll = QtWidgets.QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        scroll.setWidget(right_host)
-        content.addWidget(scroll, stretch=5)
-        layout.addLayout(content)
-
-        self.timeline = widgets.Timeline()
-        self.timeline.seek.connect(self.seek_to_seconds)
-        layout.addWidget(self.timeline)
+        right_host.setLayout(right)
+        right_host.setMinimumWidth(430)
+        content.addWidget(right_host, stretch=7)
+        layout.addLayout(content, stretch=1)
 
     # -- video -------------------------------------------------------------
 
@@ -291,6 +357,8 @@ class ReplayWindow(QtWidgets.QMainWindow):
         # reset state. Chi goi `new_game()` thi video thu hai se mang khoa khoi
         # cua video thu nhat.
         self.worker.set_source(Path(path).stem)
+        self.worker.cancel_batch()
+        self._reset_review(path)
         self.seek_to_frame(0)
         self.start_scan()
 
@@ -321,22 +389,182 @@ class ReplayWindow(QtWidgets.QMainWindow):
 
     def _on_scan_done(self, markers: list) -> None:
         self.btn_rescan.setEnabled(True)
-        self.markers = list(markers)
-        self._clear_markers()
+        self._set_markers(markers)
         if not self.markers:
             self._clear_panel("Không thấy vòng chọn lõi nào — vẫn tua tay được.")
             return
+        self._clear_panel(f"Thấy {len(self.markers)} vòng chọn lõi. Bấm một mốc, hoặc N để nhảy màn kế.")
+        self.seek_to_seconds(max(0.0, self.markers[0].open_s - MARKER_LEAD_S))
+
+    def _set_markers(self, markers: list) -> None:
+        self.markers = list(markers)
+        self._clear_markers()
         for marker in self.markers:
             btn = QtWidgets.QPushButton(marker.label)
             btn.clicked.connect(lambda _, m=marker: self.seek_to_seconds(max(0.0, m.open_s - MARKER_LEAD_S)))
             self.markers_box.addWidget(btn)
+        # Rerolls: chua co du lieu re (scan chi doc man, khong doc tung lan doi) -> de trong.
         self.timeline.set_data(self.duration_s, [m.open_s for m in self.markers], [])
-        self._clear_panel(f"Thấy {len(self.markers)} vòng chọn lõi. Bấm một mốc để xem.")
-        self.seek_to_seconds(max(0.0, self.markers[0].open_s - MARKER_LEAD_S))
+        self._refresh_review()
+
+    # -- dieu huong man chon loi (N / Shift+N / Home / End) ------------------
+
+    def _screen_index_at(self, t: float) -> int:
+        """Man hien tai theo thoi gian: man cuoi cung ma diem 'toi truoc man' da qua. -1 = chua toi man nao."""
+        found = -1
+        for i, marker in enumerate(self.markers):
+            if marker.open_s - NAV_LEAD_S <= t + 0.05:
+                found = i
+        return found
+
+    @property
+    def screen_index(self) -> int:
+        return self._screen_index_at(self.frame_index / self.fps) if self.markers else -1
+
+    def step_screen(self, direction: int) -> None:
+        """+1 = man ke, -1 = man truoc. Het man thi dung yen (khong vong lai)."""
+        if not self.markers:
+            return
+        t = self.frame_index / self.fps
+        if direction > 0:
+            ahead = [i for i, m in enumerate(self.markers) if m.open_s - NAV_LEAD_S > t + 0.25]
+            target = ahead[0] if ahead else None
+        else:
+            behind = [i for i, m in enumerate(self.markers) if m.open_s - NAV_LEAD_S < t - 1.0]
+            target = behind[-1] if behind else None
+        if target is not None:
+            self.go_to_screen(target)
+
+    def go_to_screen(self, index: int) -> None:
+        """Nhay toi `open_s - 2 s` cua man `index`; da co ket qua man do thi hien ngay (video chua phat toi)."""
+        if not self.markers:
+            return
+        index = max(0, min(index, len(self.markers) - 1))
+        marker = self.markers[index]
+        self.worker.warm_up(self.video_path, max(0.0, marker.open_s - MARKER_LEAD_S), self.ref_prefix)
+        self.seek_to_seconds(max(0.0, marker.open_s - NAV_LEAD_S))
+        event = self._event_of_marker(index)
+        if event is not None:
+            self._present(event)
+        else:
+            self.bubble.set_choice(None, f"Màn {marker.label}: phát video tới đây để phân tích")
+
+    def _jump_to_time(self, t: float) -> None:
+        index = self._marker_index_for(t + 0.01)
+        if index is not None:
+            self.go_to_screen(index)
+        else:
+            self.seek_to_seconds(max(0.0, t - NAV_LEAD_S))
+
+    def _marker_index_for(self, t: float) -> int | None:
+        """Man chua thoi diem `t` (du cho 2 s truoc va sau: quet chi lay mau 1 khung/giay, man dong tre ~1 s)."""
+        for i, marker in enumerate(self.markers):
+            if marker.open_s - 2.0 <= t <= marker.close_s + 2.0:
+                return i
+        return None
+
+    def _event_of_marker(self, index: int) -> AdviceReady | None:
+        found = [e for e in self._screen_events.values() if self._marker_index_for(e.t) == index]
+        return max(found, key=lambda e: e.t) if found else None
+
+    # -- ban chon / tong ket van ----------------------------------------------
+
+    def _reset_review(self, video_path: str) -> None:
+        """Doi video: xoa ket qua van cu va doc lai nhan cua video moi."""
+        self.choices = ChoiceSource.for_video(video_path)
+        self.review.reset()
+        self._screen_events.clear()
+        self._held_seen.clear()
+        self._choice = None
+        self.markers = []
+        self.analyzing = False
+        self.review_panel.btn_analyze.setText("Phân tích cả ván")
+        self.review_panel.progress.setText("")
+        self.bubble.set_choice(None)
+        self.detail_panel.set_detail(None, None)
+        self._refresh_review()
+
+    def _judge(self, event: AdviceReady) -> ChoiceVM:
+        pick = self.choices.pick_for(event.t, event.stage)
+        return build_choice(event, pick.api_name if pick else None,
+                            pick.plan_key if pick else None, pick.source if pick else "none")
+
+    def _record_advice(self, event: AdviceReady) -> ChoiceVM:
+        """Moi lan khuyen: bao man cho nguon chon, so voi lua chon, ghi vao tong ket van."""
+        self.choices.note_screen(event.stage)
+        self._screen_events[event.stage] = event
+        return self._record_choice(event)
+
+    def _record_choice(self, event: AdviceReady) -> ChoiceVM:
+        choice = self._judge(event)
+        index = self._marker_index_for(event.t)
+        self.review.record(choice, self.markers[index].open_s if index is not None else event.t)
+        self._refresh_review()
+        return choice
+
+    def _feed_held(self, state: Any) -> None:
+        """Loi dang cam moi (dai icon) -> man gan nhat chua co lua chon; cham lai man do."""
+        for api in getattr(state, "augments", None) or []:
+            if api in self._held_seen:
+                continue
+            self._held_seen.add(api)
+            stage = self.choices.note_held(api)
+            event = self._screen_events.get(stage) if stage else None
+            if event is not None:
+                choice = self._record_choice(event)
+                if stage == self._shown_stage:
+                    self._choice = choice
+                    self._show_choice(event, choice)
+                    self._repaint()
+
+    def _refresh_review(self) -> None:
+        self.review_panel.set_review(self.review)
+        bands = []
+        for i in range(len(self.markers)):
+            event = self._event_of_marker(i)
+            choice = self.review.choices.get(event.stage) if event is not None else None
+            bands.append(choice.band if choice is not None else None)
+        self.timeline.set_bands(bands)
+
+    def analyze_all(self) -> None:
+        """Nut "Phân tích cả ván": chay tung man qua worker, khong phat video. Bam lan nua de dung."""
+        if self.analyzing:
+            self.worker.cancel_batch()
+            return
+        if not self.markers:
+            self.review_panel.progress.setText("Chưa quét thấy màn nào")
+            return
+        if self.is_playing:
+            self.toggle_play()
+        self.analyzing = True
+        self.review_panel.btn_analyze.setText("Dừng phân tích")
+        self.review_panel.progress.setText(f"Đang phân tích 0/{len(self.markers)} màn…")
+        self.worker.analyze_markers(self.video_path, self.markers, self.ref_prefix, self.analysis_fps)
+
+    def _on_batch_event(self, index: int, event: Any) -> None:
+        if isinstance(event, AdviceReady):
+            self._record_advice(event)
+            self.review_panel.progress.setText(f"Đang phân tích {index + 1}/{len(self.markers)} màn…")
+        else:
+            self._feed_held(event.state)
+
+    def _on_batch_done(self, completed: bool) -> None:
+        self.analyzing = False
+        self.review_panel.btn_analyze.setText("Phân tích cả ván")
+        self.review_panel.progress.setText(
+            f"Xong: {self.review.summary}" if completed else "Đã dừng phân tích")
+        self.seek_to_frame(self.frame_index)        # dua worker ve lai vi tri dang xem
+
+    def _reset_picks(self) -> None:
+        """Tua lui: session reset bo dem loi cam, nen nguon icon va bo nho 'loi da thay' cung reset."""
+        self.choices.reset()
+        self._held_seen.clear()
 
     # -- phat / tua --------------------------------------------------------
 
     def toggle_play(self) -> None:
+        if self.analyzing:
+            return
         self.is_playing = not self.is_playing
         self.btn_play.setText("Dừng" if self.is_playing else "Phát")
         self.timer.start() if self.is_playing else self.timer.stop()
@@ -357,6 +585,8 @@ class ReplayWindow(QtWidgets.QMainWindow):
     def seek_to_frame(self, index: int) -> None:
         """Nhay toi mot khung. `cap.set` cham, nen CHI goi khi that su nhay."""
         target = max(0, min(index, max(0, self.total_frames - 1)))
+        if target < self.frame_index:
+            self._reset_picks()
         self.cap.set(cv2.CAP_PROP_POS_FRAMES, target)
         self.worker.seek(target / self.fps)
         self._overlay = None                 # loi khuyen cu khong thuoc khung moi
@@ -377,6 +607,7 @@ class ReplayWindow(QtWidgets.QMainWindow):
         if self.frame_index + step >= self.total_frames:
             self.cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
             self.worker.new_game()
+            self._reset_picks()
         elif step > 1:                      # tua nhanh: nhay, con 1x thi doc tuan tu
             self.cap.set(cv2.CAP_PROP_POS_FRAMES, self.frame_index + step)
         self._show_frame()
@@ -388,7 +619,7 @@ class ReplayWindow(QtWidgets.QMainWindow):
         self.frame_index = max(0, int(self.cap.get(cv2.CAP_PROP_POS_FRAMES)) - 1)
         t = self.frame_index / self.fps
 
-        if t - self._last_submit_t >= 1.0 / self.analysis_fps:
+        if not self.analyzing and t - self._last_submit_t >= 1.0 / self.analysis_fps:
             self._last_submit_t = t
             self.worker.submit(Frame(image=image.copy(), t=t, ref=format_ref(self.ref_prefix, t)))
 
@@ -410,7 +641,9 @@ class ReplayWindow(QtWidgets.QMainWindow):
         rgb = cv2.cvtColor(resized, cv2.COLOR_BGR2RGB)
         lay = None
         mode = self.overlay_mode
-        if mode is not overlay.OverlayMode.OFF and self._overlay is not None and self._screen_visible:
+        shown = self._overlay is not None and self._screen_visible
+        borders = overlay.pick_borders(self._choice) if shown and self.show_borders else []
+        if shown and (mode is not overlay.OverlayMode.OFF or borders):
             lay = overlay.layout(self.regions, rgb.shape[1], rgb.shape[0])
             if self._overlay[1].action and mode is overlay.OverlayMode.FULL:
                 overlay.frost(rgb, lay.verdict)
@@ -418,9 +651,15 @@ class ReplayWindow(QtWidgets.QMainWindow):
                             QtGui.QImage.Format.Format_RGB888)
         if lay is not None:
             painter = QtGui.QPainter(qimg)
-            overlay.paint(painter, lay, *self._overlay, mode=mode)
+            # Co vien goi y/da chon thi bo vien khuyen cu cua overlay: hai vien chong nhau se roi mat.
+            overlay.paint(painter, lay, *self._overlay, mode=mode, card_borders=not borders)
+            overlay.paint_borders(painter, lay, borders)
             painter.end()
         self.video_label.setPixmap(QtGui.QPixmap.fromImage(qimg))
+
+    def _repaint(self) -> None:
+        if self._frame is not None:
+            self._paint(self._frame, self.frame_index / self.fps)
 
     # -- nhan su kien tu lõi ----------------------------------------------
 
@@ -430,6 +669,7 @@ class ReplayWindow(QtWidgets.QMainWindow):
                 # HUD vua doc ngoai man: cap nhat thanh trang thai, panel loi khuyen giu nguyen.
                 self._last_strip = with_hud(self._last_strip, event)
                 self.strip.set_data(self._last_strip)
+                self._feed_held(event.state)
             # Man dong / an: thoi ve len video ngay, giu panel ben phai de doc lai.
             if event.screen_visible != self._screen_visible:
                 self._screen_visible = event.screen_visible
@@ -437,7 +677,9 @@ class ReplayWindow(QtWidgets.QMainWindow):
                     self._paint(self._frame, self.frame_index / self.fps)
             return
         if isinstance(event, Cleared):
-            self._clear_panel("Đã rời màn chọn lõi.", keep_hud=True)
+            # Giu ket qua man vua roi de doc lai (bong bong "ban chon" den sau man); chi bo overlay tren video.
+            self._set_overlay(None)
+            self.strip.set_data(self._last_strip, "Đã rời màn chọn lõi — kết quả màn vừa rồi vẫn hiển thị")
             return
         if isinstance(event, Status):
             self.strip.set_data(self._last_strip, " · ".join([event.message, *event.degraded]))
@@ -451,33 +693,57 @@ class ReplayWindow(QtWidgets.QMainWindow):
 
         self._last_strip = hud_only(self._last_strip) if keep_hud else StripVM()
         self._set_overlay(None)
+        self._choice, self._shown_stage = None, ""
+        self.bubble.set_choice(None)
+        self.detail_panel.set_detail(None, None)
         self.strip.set_data(self._last_strip, status)
         self.verdict.set_data(VerdictVM())
         self.plans.set_data([])
         for i, column in enumerate(self.columns):
             column.set_data(SlotVM(i, "—"))
+            column.set_marks(False, None)
 
     def _show_advice(self, event: AdviceReady) -> None:
         self._screen_visible = True
         for api, image in event.card_icons.items():
             icons.remember(api, image)
+        self._record_advice(event)
+        view = self._present(event, status=self._status_line(event))
+        self._set_overlay(view)
+        self.timeline.set_position(event.t)
+
+    def _present(self, event: AdviceReady, status: str = "") -> tuple[list[SlotVM], VerdictVM, list[PlanLineVM]]:
+        """Do ket qua mot man vao cac panel (khong dong den overlay tren video). Tra ve (cot, ket luan, huong)."""
         strip, verdict, slots = build_view(event, rarity_of=self._rarity_of)
         plans = build_plans(event)
         self._last_strip = strip
-        self.strip.set_data(strip, self._status_line(event))
+        self.strip.set_data(strip, status)
         target = next((s.api_name for s in slots if s.slot == verdict.slot), "")
         self.verdict.set_data(verdict, target)
         self.plans.set_data(plans)
+        self._choice = self.review.choices.get(event.stage)
+        suggested = self._choice.suggested_slot if self._choice else None
         for column, slot in zip(self.columns, slots):
+            # Cot noi bat theo the GOI Y dung de so sanh voi ban chon (cung Ranking voi bong bong).
+            if suggested is not None:
+                slot = replace(slot, recommended=slot.slot == suggested)
             column.set_data(slot)
-        self._set_overlay((slots, verdict, plans))
-        self.timeline.set_position(event.t)
+        self._show_choice(event, self._choice)
+        return slots, verdict, plans
 
-    def _set_overlay(self, value: tuple[list, Any] | None) -> None:
+    def _show_choice(self, event: AdviceReady, choice: ChoiceVM | None) -> None:
+        """Bong bong, nhan tren cot the va tab Chi tiet cho `choice` cua man `event`."""
+        self._shown_stage = event.stage
+        self.bubble.set_choice(choice)
+        for i, column in enumerate(self.columns):
+            column.set_marks(choice is not None and i == choice.suggested_slot,
+                             choice if choice is not None and i == choice.picked_slot else None)
+        self.detail_panel.set_detail(build_detail(event, choice.plan_key if choice else None), choice)
+
+    def _set_overlay(self, value: tuple[list[SlotVM], VerdictVM, list[PlanLineVM]] | None) -> None:
         """Doi noi dung overlay roi ve lai khung dang dung - video co the dang dung."""
         self._overlay = value
-        if self._frame is not None:
-            self._paint(self._frame, self.frame_index / self.fps)
+        self._repaint()
 
     def _status_line(self, event: AdviceReady) -> str:
         notes = []
@@ -493,22 +759,58 @@ class ReplayWindow(QtWidgets.QMainWindow):
 
     def keyPressEvent(self, event: QtGui.QKeyEvent) -> None:  # noqa: N802
         key = event.key()
-        if key == QtCore.Qt.Key.Key_Space:
+        keys = QtCore.Qt.Key
+        shift = bool(event.modifiers() & QtCore.Qt.KeyboardModifier.ShiftModifier)
+        if key == keys.Key_Space:
             self.toggle_play()
-        elif key == QtCore.Qt.Key.Key_Left:
+        elif key == keys.Key_Left:
             self.seek_relative(-5)
-        elif key == QtCore.Qt.Key.Key_Right:
+        elif key == keys.Key_Right:
             self.seek_relative(5)
-        elif key == QtCore.Qt.Key.Key_F3:
+        elif key == keys.Key_N:
+            self.step_screen(-1 if shift else +1)
+        elif key == keys.Key_Home:
+            self.go_to_screen(0)
+        elif key == keys.Key_End:
+            self.go_to_screen(len(self.markers) - 1)
+        elif key == keys.Key_A:
+            self.show_borders = not self.show_borders
+            self._repaint()
+        elif key == keys.Key_F3:
             self.force_refresh()
-        elif key == QtCore.Qt.Key.Key_O:
+        elif key == keys.Key_O:
             self.overlay_mode = self.overlay_mode.next()      # gon -> day du -> tat
             self._set_overlay(self._overlay)
-        elif key in (QtCore.Qt.Key.Key_Escape, QtCore.Qt.Key.Key_Q):
-            self.close()
+        elif key in (keys.Key_Question, keys.Key_F1):
+            self.toggle_help()
+        elif key in (keys.Key_Escape, keys.Key_Q):
+            if self.help_dialog is not None and self.help_dialog.isVisible():
+                self.help_dialog.close()
+            else:
+                self.close()
+
+    def toggle_help(self) -> None:
+        """Bang phim tat (khong chan: video va phim van dung duoc)."""
+        if self.help_dialog is not None and self.help_dialog.isVisible():
+            self.help_dialog.close()
+            return
+        dialog = QtWidgets.QDialog(self)
+        dialog.setWindowTitle("Phím tắt")
+        layout = QtWidgets.QGridLayout(dialog)
+        layout.setContentsMargins(20, 16, 20, 16)
+        layout.setHorizontalSpacing(24)
+        layout.setVerticalSpacing(8)
+        for row, (key, text) in enumerate(KEY_HELP):
+            name = QtWidgets.QLabel(key)
+            name.setStyleSheet(f"font-family: {theme.MONO}; font-weight: 700; color: {theme.ACCENT};")
+            layout.addWidget(name, row, 0)
+            layout.addWidget(QtWidgets.QLabel(text), row, 1)
+        self.help_dialog = dialog
+        dialog.show()
 
     def closeEvent(self, event: QtGui.QCloseEvent) -> None:   # noqa: N802
         self.timer.stop()
+        self.worker.cancel_batch()
         if self.scan_worker is not None and self.scan_worker.isRunning():
             self.scan_worker.cancel()
             self.scan_worker.wait(3000)
