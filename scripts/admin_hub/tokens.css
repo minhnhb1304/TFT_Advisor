@@ -1,0 +1,53 @@
+/* Token giao dien admin hub (docs/admin-hub/design.md). Hub va 4 trang duyet dung chung. */
+:root {
+  color-scheme: dark;
+  --c-bg: #0F172A;
+  --c-header: #0B1222;
+  --c-surface: #1B2336;
+  --c-muted: #272F42;
+  --c-border: #475569;
+  --c-fg: #F8FAFC;
+  --c-fg-dim: #94A3B8;
+  --c-primary: #3B82F6;
+  --c-primary-strong: #2563EB;
+  --c-ok: #22C55E;
+  --c-warn: #F59E0B;
+  --c-bad: #EF4444;
+  --c-ring: #FFFFFF;
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-6: 24px; --s-8: 32px;
+  --radius: 6px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --t-fast: 150ms;
+
+  /* Ten bien cu cua 4 trang duyet, tro sang token moi */
+  --bg: var(--c-bg);
+  --card: var(--c-surface);
+  --line: var(--c-border);
+  --text: var(--c-fg);
+  --dim: var(--c-fg-dim);
+  --ok: var(--c-ok);
+  --warn: var(--c-warn);
+  --bad: var(--c-bad);
+  --accent: var(--c-primary);
+}
+
+:focus-visible { outline: 2px solid var(--c-ring); outline-offset: 2px; }
+a, button, select, summary, [role="tab"], [data-click] { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .45; }
+.num { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--font-mono); }
+
+/* Thanh "← Hub" khi trang duyet chay trong hub (hub them ?hub=1 hoac tien to /review/) */
+.hub-back { display: none; }
+html.in-hub .hub-back {
+  display: flex; align-items: center; gap: var(--s-2); padding: var(--s-1) var(--s-4);
+  background: var(--c-header); border-bottom: 1px solid var(--c-border); font: 13px/1.4 var(--font);
+}
+html.in-hub .hub-back a { color: var(--c-primary); text-decoration: none; }
+html.in-hub .hub-back a:hover { text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
