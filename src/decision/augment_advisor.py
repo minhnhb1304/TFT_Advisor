@@ -1,4 +1,4 @@
-"""Augment Advisor - lo thuat toan cua do an (SPEC 3.5.4).
+"""Augment Advisor - loi thuat toan cua do an (SPEC 3.5.4).
 
     Score(a | S) = w1*Base + w2*BoardFit + w3*EconFit + w4*ItemFit + w5*TempoFit
 
@@ -167,6 +167,10 @@ class Ranking:
         }
 
 
+# So loi toi thieu cac dong theo huong phai phu (dong chinh + dong phu).
+MIN_PLAN_AUGMENTS = 2
+
+
 @dataclass
 class PlanLine:
     """Mot dong goi y theo huong: "<huong> -> lay <augment>".
@@ -181,6 +185,9 @@ class PlanLine:
     warnings: list[str] = field(default_factory=list)
     # Thuong manh core / chap loi cua huong dau tien (None = CoreFit tat).
     core_fit: ComponentScore | None = None
+    # Dong phu: KHONG phai hang 1 cua huong, chi them de goi y phu >= 2 loi
+    # (`MIN_PLAN_AUGMENTS`). Overlay ve mo hon dong chinh.
+    secondary: bool = False
 
     @property
     def label(self) -> str:
@@ -195,6 +202,7 @@ class PlanLine:
             "total": round(self.entry.total, 4),
             "plan_fit": {"score": round(self.plan_fit.score, 4), "reason": self.plan_fit.reason},
             "warnings": self.warnings,
+            **({"secondary": True} if self.secondary else {}),
             **({"core_fit": {"score": round(self.core_fit.score, 4), "reason": self.core_fit.reason,
                              "detail": self.core_fit.detail}} if self.core_fit else {}),
         }
@@ -233,7 +241,7 @@ class AugmentAdvisor:
         # Bang do core (docs/item-reading/plan-item-fit.md). None = CoreFit tat,
         # rank_by_plan() nhu truoc.
         self.core_table = core_table
-        # Bang combo lo (docs/directional-augment/augment-combos.md). None = tat.
+        # Bang combo loi (docs/directional-augment/augment-combos.md). None = tat.
         self.combos = combos
 
         self.scorers = {
@@ -302,10 +310,10 @@ class AugmentAdvisor:
         Diem theo huong = tong cua `rank()` + w * (plan_fit - 0.5). Cong lech
         khoi trung tinh thay vi them mot trong so moi: huong khong co y kien
         (0.5) thi thu tu dung bang `rank()`, va `rank()` khong doi mot byte.
-        Lo da cam (`state.augments`) di vao plan_fit qua luat "no suc manh".
+        Loi da cam (`state.augments`) di vao plan_fit qua luat "no suc manh".
 
-        Co bang do core thi cong them w_core * thuong manh core cua huong; lose
-        "chap loi" (lech AD/AP voi moi comp ung vien) thi diem huong nhan
+        Co bang do core thi cong them w_core * thuong manh core cua huong; loi bi
+        "chap loi" (lech AD/AP voi moi comp ung vien) thi diem huong bi nhan voi
         `off_damage_factor`.
         """
         settings = PlanSettings.from_config(self.config)
@@ -366,11 +374,48 @@ class AugmentAdvisor:
                 advice.lines.append(line)
             else:
                 line.plans.append(plan)
-            # Cung mot lo o nhieu huong -> canh bao giong nhau chi hien mot lan.
+            # Cung mot loi o nhieu huong -> canh bao giong nhau chi hien mot lan.
             for warning in fit.detail.get("warnings") or ():
                 if warning not in line.warnings:
                     line.warnings.append(warning)
+        self._add_secondary_lines(advice, plans)
         return advice
+
+    @staticmethod
+    def _add_secondary_lines(advice: PlanAdvice, plans: Sequence[PlanProfile]) -> None:
+        """Moi huong deu ra cung mot loi thi goi y chi gan huong cho MOT the.
+
+        Muc tieu cua nguoi choi (2026-11-21): goi y phu it nhat `MIN_PLAN_AUGMENTS`
+        loi. Them dong phu: trong cac huong chua co dong phu, lay loi tot nhat
+        CHUA duoc goi y cua moi huong, chon huong co loi do sat diem hang 1 nhat.
+        Dong chinh khong doi, nen `top_for()` va phep cham top-1 cung khong doi.
+        """
+        def card(e: ScoredAugment) -> int:
+            # The mo ho co nhieu apiName cung mot o: phu tinh theo THE, khong theo ten.
+            return e.choice_index
+
+        covered = {card(line.entry) for line in advice.lines}
+        used: set[str] = set()
+        while len(covered) < MIN_PLAN_AUGMENTS:
+            best: tuple[float, int, PlanProfile, ScoredAugment] | None = None
+            for order, plan in enumerate(plans):
+                ranking = advice.rankings.get(plan.key)
+                if plan.key in used or ranking is None or ranking.top is None:
+                    continue
+                entry = next((e for e in ranking.entries if card(e) not in covered), None)
+                if entry is None:
+                    continue
+                gap = ranking.top.total - entry.total
+                if best is None or (gap, order) < best[:2]:
+                    best = (gap, order, plan, entry)
+            if best is None:
+                return
+            _, _, plan, entry = best
+            fit = advice.plan_fits[plan.key][entry.api_name]
+            advice.lines.append(PlanLine([plan], entry, fit, list(fit.detail.get("warnings") or ()),
+                                         core_fit=entry.components.get(CORE_FIT), secondary=True))
+            covered.add(card(entry))
+            used.add(plan.key)
 
     # -- reroll (SPEC 3.5.5) -----------------------------------------------
 

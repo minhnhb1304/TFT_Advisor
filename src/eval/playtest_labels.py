@@ -105,6 +105,10 @@ class ScreenLabel:
     status: LabelStatus = "draft"
     hud: dict[str, int | None] = field(default_factory=dict)
     traits: dict[str, int] | None = None
+    # Bang toc/he luc offer dau hien: MOI dong dang hien (ke ca chua kich hoat), apiName -> so
+    # luong. `traits` co the la ban may dien san; chi `traits_checked` moi duoc dem la dap an.
+    traits_checked: bool = False
+    traits_snapshot: str | None = None
     picked: str | None = None
     expert: dict[str, Any] | None = None
     notes: str = ""
@@ -199,6 +203,8 @@ def from_dict(data: dict[str, Any]) -> PlaytestLabels:
                 status=s.get("status", "draft"),
                 hud=dict(s.get("hud") or {}),
                 traits=s.get("traits"),
+                traits_checked=bool(s.get("traits_checked", False)),
+                traits_snapshot=s.get("traits_snapshot"),
                 picked=s.get("picked"),
                 expert=s.get("expert"),
                 notes=str(s.get("notes", "")),
@@ -359,6 +365,11 @@ def _validate_screen(
         for name in s.traits:
             if name not in traits:
                 errors.append(f"{where}: tộc/hệ '{name}' không có trong name index")
+    for name, count in (s.traits or {}).items():
+        if not isinstance(count, int) or isinstance(count, bool) or count < 1:
+            errors.append(f"{where}: số lượng tộc/hệ '{name}' phải là số nguyên >= 1")
+    if s.traits_checked and s.traits is None:
+        errors.append(f"{where}: đánh dấu đã kiểm tộc/hệ nhưng chưa có bảng tộc/hệ")
 
     prev_at = s.open_s - 1e-9
     for k, o in enumerate(s.offers):
@@ -425,6 +436,8 @@ def _screen_to_dict(s: ScreenLabel) -> dict[str, Any]:
         "close_s": round(s.close_s, 3),
         "hud": s.hud,
         "traits": s.traits,
+        "traits_checked": s.traits_checked,
+        "traits_snapshot": s.traits_snapshot,
         "offers": [
             {
                 "at_s": round(o.at_s, 3),

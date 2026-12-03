@@ -36,12 +36,15 @@ from typing import Any, Iterable
 EXTRACTOR_VERSION = "deterministic-v2"
 
 # --- Dong audit tay ----------------------------------------------------------
-# extraction_method = "manual-audit:<truong,...> (from <method goc>)". Chi cac
-# truong PHAN DOAN duoc sua tay; truong dinh danh (trait_affinity, item_grants,
-# trait_count_reward) luon sinh lai tu tang 1. Script build ap lai cac dong nay
-# khi sinh lai bang, nen quyet dinh audit khong bi xoa am tham.
+# extraction_method = "manual-audit:<truong,...> (from <method goc>)". Truong PHAN
+# DOAN va `item_grants` duoc sua tay; trait_affinity, trait_count_reward luon sinh
+# lai tu tang 1 (lay tu du lieu co cau truc). `item_grants` thi tang 1 doc bang regex
+# tren van ban va sai that (Crafted Crafting; de do le ra AnyComponent+Anvil), nen
+# nhan nguoi duyet thang (2026-11-21). Script build ap lai cac dong nay khi sinh lai
+# bang, nen quyet dinh audit khong bi xoa am tham.
 MANUAL_AUDIT_PREFIX = "manual-audit:"
 MANUAL_AUDITABLE = ("category", "categories", "carry_type", "frontline", "tempo", "econ_value",
+                    "item_grants",
                     "board_condition", "offer_rounds")
 RE_MANUAL_AUDIT = re.compile(r"^manual-audit:([a-z_,]+) \(from ([^()]+)\)$")
 
@@ -65,9 +68,9 @@ def parse_manual_audit(method: str) -> tuple[tuple[str, ...], str] | None:
 
 
 CATEGORIES = ("econ", "combat", "trait", "item", "utility", "reroll")
-# Toi da 3 nhan/lose (khop MetaTFT 1-3 tag). categories[0] la nhan chinh = `category`.
+# Toi da 3 nhan/loi (khop MetaTFT 1-3 tag). categories[0] la nhan chinh = `category`.
 MAX_CATEGORIES = 3
-# carry_type = huong carry SAT THUONG ma lose phuc vu. "tank" KHONG phai huong carry
+# carry_type = huong carry SAT THUONG ma loi phuc vu. "tank" KHONG phai huong carry
 # (doi nao cung can tank) - chi so chong chiu nam o `frontline`. "both" = phuc vu
 # ca carry AD lan AP. Dinh nghia: docs/category-multilabel/definition.md
 CARRY_TYPES = ("AD", "AP", "both", "none")
@@ -77,7 +80,7 @@ CARRY_TYPES = ("AD", "AP", "both", "none")
 OFFER_ROUNDS = ("2-1", "3-2", "4-2")
 LEGACY_CARRY_TANK = "tank"     # gia tri cu, chi con trong du lieu truoc 2026-10-05
 TEMPOS = ("immediate", "scaling")
-# Hinh thai kinh te (multi-label): lose cho vang, XP hay reroll. Trich TAT DINH tu
+# Hinh thai kinh te (multi-label): loi cho vang, XP hay reroll. Trich TAT DINH tu
 # desc, khong LLM, khong sua tay - docs/directional-augment/architecture.md.
 ECON_TYPES = ("gold", "xp", "reroll")
 # Huong thuong theo SO LUONG trait (khong gan trait cu the nao):
@@ -109,6 +112,23 @@ GENERIC_ITEM_PATTERNS: dict[str, str] = {
     "Emblem": r"\bemblem\b",
     "CompletedItem": r"\bcompleted item|\bfull item\b",
 }
+# "Whenever you craft a completed item" la DIEU KIEN kich hoat, khong phai mon duoc
+# tang (Crafted Crafting, nguoi choi duyet 2026-11-21). Bo cum nay truoc khi khop.
+RE_CRAFT_TRIGGER = re.compile(r"\bcraft(?:s|ed)?\s+(?:a|an)\s+(?:completed|full)\s+items?\b", re.I)
+# Key chi nguoi duyet gan (tang 1 chua sinh): tach `Anvil` theo loai de, them qua
+# tang thang Artifact/Radiant. Engine doc moi key chung qua GRANT_KIND.
+AUDIT_ONLY_GRANTS = ("ComponentAnvil", "CompletedAnvil", "ArtifactAnvil", "Artifact", "RadiantItem")
+# Loai mon cua moi key chung: "component" (mot manh, tu chon hoac ngau nhien),
+# "completed" (mot mon da ghep, gom ca Artifact/Radiant), "emblem". Key manh cu the
+# (COMPONENT_PATTERNS) khong nam o day: chung chinh la manh do.
+GRANT_KIND: dict[str, str] = {
+    "AnyComponent": "component", "Anvil": "component", "ComponentAnvil": "component",
+    "CompletedItem": "completed", "CompletedAnvil": "completed", "ArtifactAnvil": "completed",
+    "Artifact": "completed", "RadiantItem": "completed",
+    "Emblem": "emblem",
+}
+# De manh: nguoi choi TU CHON manh (khac AnyComponent ngau nhien) - CoreFit cong them.
+CHOSEN_COMPONENT_GRANTS = ("Anvil", "ComponentAnvil")
 
 # --- Tu vung econ ----------------------------------------------------------
 RE_GOLD_AMOUNT = re.compile(r"(\d+)\s*(?:@\w+@\s*)?gold", re.I)
@@ -187,7 +207,7 @@ class AugmentFeature:
     category: str = "utility"     # = categories[0], giu cho cac cho doc cu
     categories: list[str] = field(default_factory=list)
     carry_type: str = "none"
-    frontline: bool = False       # lose chu yeu cho chi so/hieu ung chong chiu
+    frontline: bool = False       # loi chu yeu cho chi so/hieu ung chong chiu
     trait_affinity: list[str] = field(default_factory=list)
     econ_value: int = 0           # 0-3, CHI vang/XP/reroll - item nam o item_grants
     econ_type: list[str] = field(default_factory=list)      # con cua ECON_TYPES
@@ -216,7 +236,7 @@ class AugmentFeature:
             self.category = self.categories[0]
 
     def offered_at(self, stage: str) -> bool:
-        """Lose co the duoc chao o `stage` khong. Thieu du lieu -> True: khong
+        """Loi co the duoc chao o `stage` khong. Thieu du lieu -> True: khong
         biet thi KHONG loc, de mot nguon thieu khong lam rong pool."""
         if not self.offer_rounds or stage not in OFFER_ROUNDS:
             return True
@@ -229,7 +249,7 @@ class AugmentFeature:
 def load_offer_rounds(path: str | Path) -> dict[str, list[str]]:
     """api_name -> luot chao, doc tu snapshot data/augment_rounds.datatft.json.
 
-    Thieu file -> {} (moi lose thanh "chua biet", khong phai loi). Luot xep
+    Thieu file -> {} (moi augment thanh "chua biet", khong phai loi). Luot xep
     theo thu tu OFFER_ROUNDS de bang sinh ra khong phu thuoc thu tu cua nguon.
     Gia tri la khong bi loc o day: check_feature se bao dong.
     """
@@ -268,6 +288,9 @@ def check_feature(f: AugmentFeature) -> list[str]:
         errs.append("item_grants khac rong nhung thieu nhan item")
     if (f.trait_affinity or f.trait_count_reward) and "trait" not in cats:
         errs.append("co trait_affinity/trait_count_reward nhung thieu nhan trait")
+    unknown = [g for g in f.item_grants if g not in COMPONENT_PATTERNS and g not in GRANT_KIND]
+    if unknown:
+        errs.append(f"item_grants la: {unknown}")
     if "Emblem" in f.item_grants and "trait" not in cats:
         errs.append("lose cho Emblem nhung thieu nhan trait")
     if [t for t in ECON_TYPES if t in f.econ_type] != f.econ_type:
@@ -311,8 +334,9 @@ def extract_item_grants(desc: str, name: str) -> list[str]:
     """Component/item ma augment tang. Ten cu the truoc, chung chung sau."""
     text = f"{name} {desc}"
     grants = [k for k, p in COMPONENT_PATTERNS.items() if re.search(p, text, re.I)]
+    generic = RE_CRAFT_TRIGGER.sub(" ", text)
     for key, pat in GENERIC_ITEM_PATTERNS.items():
-        if re.search(pat, text, re.I):
+        if re.search(pat, generic, re.I):
             grants.append(key)
     return grants
 
@@ -363,7 +387,7 @@ def extract_econ_type(desc: str, name: str) -> list[str]:
 
     Doc lap voi econ_value (truong do LLM/audit tay sua duoc): day la nhan dinh
     danh, nen LLM ghi de mat nhan reroll nhu blind-spots.md §2 la khong the.
-    Interest tinh la vang. Rong = khong noi ro hinh thai (vd lose cho tuong).
+    Interest tinh la vang. Rong = khong noi ro hinh thai (vd loi cho tuong).
     """
     text = f"{name} {desc}"
     patterns = {

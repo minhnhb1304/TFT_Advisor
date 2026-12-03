@@ -15,11 +15,17 @@ BA KET CUC CUA MOT O, KHONG GOP:
     correct       - doan dung (voi cap map mo: tra ve du ca cap cung tinh dung).
                     Tinh ca khi doc ra the cua offer KE TIEP: `at_s` trong nhan la
                     uoc luong cua nguoi gan nhan, doc nhanh hon nhan khong phai loi.
-    wrong_silent  - tra ve MOT apiName khac su that, khong bao gi. Loi nang nhat:
+    wrong_silent  - tra ve MOT apiName khac su that, khong canh bao gi. Loi nang nhat:
                     nguoi choi khong co cach nao biet.
     missing       - khong doc duoc / chua doc. It nguy hiem hon vi thay duoc.
 
 Chi man `verified` duoc cham; man `draft` bi bo qua va DEM ra de bao cao.
+
+Bat reroll / do tre cua offer k > 0 tinh tu `at_s` cua offer TRUOC, khong phai cua
+chinh no: doc ra dung the moi thi chac chan da sau luc bam doi (khong ai doc duoc the
+chua hien), con the cu cua o doi thi khac the moi nen khong the tinh nham. Nguoi gan
+nhan dat `at_s` theo luc THAY the - lech 0,1-0,5 s, va lech 1,45 s khi nguoi choi an
+man chon lui ngay sau khi bam (`minh_03` 2-1). Doc som thi do tre ghi 0.
 
 `lead_s`: lan doc som hon `open_s` mot chut van thuoc man do. Nhan va run lay mau
 o hai nhip khac nhau, nen "man mo luc nao" lech nhau vai tram ms; loai lan doc
@@ -152,7 +158,8 @@ def _score_screen(screen: ScreenLabel, events: list[ReadEvent], report: Playtest
 
         last = k == len(screen.offers) - 1
         # Offer cuoi hien toi luc man dong, nen tinh ca lan doc dung vao close_s.
-        start = float("-inf") if k == 0 else offer.at_s   # offer dau: tinh ca lan doc som (da loc theo lead_s)
+        # Offer dau: tinh ca lan doc som (da loc theo lead_s); offer sau: tu luc offer truoc hien.
+        start = float("-inf") if k == 0 else screen.offers[k - 1].at_s
         in_window = [e for e in events if start <= e.t < end or (last and e.t == end)]
         before_end = [e for e in events if e.t < end or (last and e.t <= end)]
         shown = before_end[-1] if before_end else None
@@ -198,3 +205,43 @@ def _score_screen(screen: ScreenLabel, events: list[ReadEvent], report: Playtest
 
 def _round(value: float | None) -> float | None:
     return None if value is None else round(value, 3)
+
+
+@dataclass
+class TraitReport:
+    """Cham bang toc/he doc duoc voi nhan da kiem (`traits_checked`), theo tung dong."""
+
+    screens: int = 0
+    screens_exact: int = 0          # dung het: du dong, khong thua, dung moi so luong
+    true_rows: int = 0
+    found: int = 0                  # dong co trong nhan va doc ra dung ten
+    extra: int = 0                  # doc ra toc/he khong co tren bang
+    count_ok: int = 0               # trong `found`, so luong cung dung
+    failures: list[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "screens": self.screens,
+            "screens_exact": self.screens_exact,
+            "row_recall": _round(self.found / self.true_rows) if self.true_rows else None,
+            "rows_extra": self.extra,
+            "count_acc": _round(self.count_ok / self.found) if self.found else None,
+            "failures": self.failures,
+        }
+
+
+def score_traits(report: TraitReport, tag: str, truth: dict[str, int], read: dict[str, int]) -> None:
+    """Cong mot man vao `report`. Ten sai va so sai dem rieng: so sai van la tim thay dong."""
+    report.screens += 1
+    report.true_rows += len(truth)
+    found = set(truth) & set(read)
+    report.found += len(found)
+    report.extra += len(set(read) - set(truth))
+    report.count_ok += sum(1 for name in found if truth[name] == read[name])
+    if read == truth:
+        report.screens_exact += 1
+    else:
+        missing = sorted(set(truth) - set(read))
+        extra = sorted(set(read) - set(truth))
+        wrong = sorted(f"{n} {read[n]}≠{truth[n]}" for n in found if truth[n] != read[n])
+        report.failures.append(f"{tag}: thiếu {missing}, thừa {extra}, sai số {wrong}")

@@ -118,7 +118,7 @@ def test_four_file_fields_roundtrip(tmp_path):
     "field, value, needle",
     [
         ("game_id", "nam_01", "dạng"),          # thieu '#<so van>'
-        ("game_id", "nam 01#1", "dạng"),        # khoang trang khong hop
+        ("game_id", "nam 01#1", "dạng"),        # khoang trang khong hop le
         ("final_placement", 0, "ngoài khoảng"),
         ("final_placement", 9, "ngoài khoảng"),
         ("player_id", "  ", "rỗng"),
@@ -246,6 +246,19 @@ def test_reading_next_offer_early_is_not_wrong():
     report = evaluate(from_dict(label_dict()), [ev(105.0, "A", "D", "C")])
     assert report.wrong_silent == 0 and report.early == 1
     assert report.correct == 6
+
+
+def test_reroll_read_before_its_label_is_caught():
+    """Bat reroll va do tre cung tinh lan doc som (truoc day tinh la sot)."""
+    report = evaluate(from_dict(label_dict()), [ev(102.0, "A", "B", "C"), ev(109.6, "A", "D", "C")])
+    assert report.reroll_recall == 1.0 and report.offers_never_correct == 0
+    assert report.latencies_s == [pytest.approx(1.0), 0.0]
+
+
+def test_old_card_read_before_the_reroll_is_not_a_catch():
+    """Cua so offer 2 mo tu luc offer 1 hien, nhung the cu cua o doi khong phai the moi."""
+    report = evaluate(from_dict(label_dict()), [ev(102.0, "A", "B", "C"), ev(109.0, "A", "B", "C")])
+    assert report.reroll_recall == 0.0 and report.offers_never_correct == 1
 
 
 def test_missing_read_and_hud():
@@ -448,3 +461,47 @@ def test_save_payload_writes_when_valid(tmp_path):
     labels, errors = save_payload(label_dict(), path, KNOWN)
     assert errors == [] and labels is not None
     assert load(path, KNOWN).screens[0].verified
+
+
+# --- cham bang toc/he --------------------------------------------------------
+
+def test_trait_score_separates_missing_extra_and_wrong_count():
+    from src.eval.playtest_metrics import TraitReport, score_traits
+
+    report = TraitReport()
+    score_traits(report, "a", {"Slayer": 2, "Coven": 2, "Hunter": 1}, {"Slayer": 2, "Coven": 6, "Mage": 1})
+    score_traits(report, "b", {"Slayer": 4}, {"Slayer": 4})
+    d = report.to_dict()
+    assert (d["screens"], d["screens_exact"], d["rows_extra"]) == (2, 1, 1)
+    assert d["row_recall"] == 0.75          # 3/4 dong: thieu Hunter
+    assert d["count_acc"] == 0.667          # Coven doc 6, dung 2
+    assert "thiếu ['Hunter']" in d["failures"][0] and "Coven 6≠2" in d["failures"][0]
+
+
+def test_trait_label_fields_roundtrip_and_validate(tmp_path):
+    data = label_dict()
+    data["screens"][0].update(traits={"DA_18_Adaptor": 2}, traits_checked=True,
+                              traits_snapshot="data/eval/playtest/snapshots/x/traits.png")
+    labels = from_dict(data)
+    assert validate(labels, KNOWN, {"DA_18_Adaptor"}) == []
+    save(labels, tmp_path / "p.json")
+    back = load(tmp_path / "p.json", KNOWN)
+    assert back.screens[0].traits_checked and back.screens[0].traits == {"DA_18_Adaptor": 2}
+
+    data["screens"][0].update(traits={"DA_18_Adaptor": 0})
+    assert any("số lượng tộc/hệ" in e for e in validate(from_dict(data), KNOWN))
+    data["screens"][0].update(traits=None)
+    assert any("chưa có bảng tộc/hệ" in e for e in validate(from_dict(data), KNOWN))
+
+
+def test_save_payload_refuses_labels_of_another_video(tmp_path):
+    """Tab minh_12 còn mở, server mở lại cùng cổng cho minh_11: không được ghi đè."""
+    path = tmp_path / "minh_11.json"
+    first = label_dict()
+    first["video"] = "minh_11.mp4"
+    save_payload(first, path, KNOWN)
+    other = label_dict()
+    other["video"] = "minh_12.mp4"
+    labels, errors = save_payload(other, path, KNOWN)
+    assert labels is None and "minh_12.mp4" in errors[-1]
+    assert load(path, KNOWN).video == "minh_11.mp4"

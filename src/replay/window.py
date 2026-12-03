@@ -33,7 +33,7 @@ from ..vision.hud_reader import HudReader
 from ..vision.reroll_buttons import RerollButtonReader
 from . import icons, overlay, theme, widgets
 from .scan import ScreenMarker
-from .viewmodel import build_plans, build_view
+from .viewmodel import build_plans, build_view, hud_only, with_hud
 from .worker import AnalysisWorker, ScanWorker
 
 def build_session(
@@ -49,9 +49,9 @@ def build_session(
 
         reader: Any = GeminiCardReader(AugmentReader.load(regions))
         if card_reader == "hybrid":
-            reader = HybridCardReader(OcrCardReader(regions, name_index), reader)
+            reader = HybridCardReader(_ocr_reader(regions, settings, name_index), reader)
     else:
-        reader = OcrCardReader(regions, name_index)
+        reader = _ocr_reader(regions, settings, name_index)
     return LiveSession(
         card_reader=reader,
         hud_reader=HudReader.load(regions),
@@ -64,8 +64,19 @@ def build_session(
     )
 
 
+def _ocr_reader(regions: ScreenRegions, settings: Any, name_index: NameIndex) -> OcrCardReader:
+    """Bo doc OCR, kem luot chao + bac de chot loi ho nhieu bac tu tieu de."""
+    path = settings.path("augment_features")
+    features = FeatureTable.load(path) if path.exists() else FeatureTable.empty()
+    return OcrCardReader(
+        regions, name_index,
+        offer_rounds={a: f.offer_rounds for a, f in features.features.items()},
+        rarity={a: f.tier for a, f in features.features.items()},
+    )
+
+
 def _held_tracker(settings: Any) -> HeldAugmentTracker:
-    """Bo doc lo da chon. Mau chinh cat tu the lo; icon CDragon chi la du phong,
+    """Bo doc loi da chon. Mau chinh cat tu the loi; icon CDragon chi la du phong,
     nen thieu `data/augment_icons` (chua chay fetch_augment_icons) van chay."""
     icons = Path(settings.root) / "data" / "augment_icons"
     path = settings.path("augment_features")
@@ -414,6 +425,10 @@ class ReplayWindow(QtWidgets.QMainWindow):
 
     def _on_event(self, event: Any) -> None:
         if isinstance(event, Idle):
+            if event.state is not None:
+                # HUD vua doc ngoai man: cap nhat thanh trang thai, panel loi khuyen giu nguyen.
+                self._last_strip = with_hud(self._last_strip, event)
+                self.strip.set_data(self._last_strip)
             # Man dong / an: thoi ve len video ngay, giu panel ben phai de doc lai.
             if event.screen_visible != self._screen_visible:
                 self._screen_visible = event.screen_visible
@@ -421,7 +436,7 @@ class ReplayWindow(QtWidgets.QMainWindow):
                     self._paint(self._frame, self.frame_index / self.fps)
             return
         if isinstance(event, Cleared):
-            self._clear_panel("Đã rời màn chọn lõi.")
+            self._clear_panel("Đã rời màn chọn lõi.", keep_hud=True)
             return
         if isinstance(event, Status):
             self.strip.set_data(self._last_strip, " · ".join([event.message, *event.degraded]))
@@ -429,10 +444,11 @@ class ReplayWindow(QtWidgets.QMainWindow):
         if isinstance(event, AdviceReady):
             self._show_advice(event)
 
-    def _clear_panel(self, status: str) -> None:
+    def _clear_panel(self, status: str, keep_hud: bool = False) -> None:
+        """Xoa loi khuyen. `keep_hud`: roi man chon loi thi so HUD tren thanh van con."""
         from .viewmodel import SlotVM, StripVM, VerdictVM
 
-        self._last_strip = StripVM()
+        self._last_strip = hud_only(self._last_strip) if keep_hud else StripVM()
         self._set_overlay(None)
         self.strip.set_data(self._last_strip, status)
         self.verdict.set_data(VerdictVM())

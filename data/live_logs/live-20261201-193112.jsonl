@@ -1,0 +1,594 @@
+{"type": "Session", "source": "game", "card_reader": "hybrid", "fps": 4.0}
+{"type": "Idle", "t": 0.619, "step_ms": 3893.1, "visible": false, "hud_ms": 3399.8, "item_ms": 132.4, "items_read": 0}
+{"type": "Idle", "t": 4.5, "step_ms": 77.3, "visible": false, "hud_ms": 33.7}
+{"type": "Idle", "t": 5.804, "step_ms": 96.6, "visible": false, "item_ms": 94.4, "items_read": 0}
+{"type": "Idle", "t": 7.609, "step_ms": 35.6, "visible": false, "hud_ms": 32.8}
+{"type": "Idle", "t": 10.73, "step_ms": 34.3, "visible": false, "hud_ms": 32.2}
+{"type": "Idle", "t": 10.991, "step_ms": 118.8, "visible": false, "item_ms": 116.6, "items_read": 0}
+{"type": "Idle", "t": 13.861, "step_ms": 33.1, "visible": false, "hud_ms": 30.1}
+{"type": "Idle", "t": 16.209, "step_ms": 41.1, "visible": false, "item_ms": 38.6, "items_read": 0}
+{"type": "Idle", "t": 16.991, "step_ms": 18.1, "visible": false, "hud_ms": 16.0}
+{"type": "Idle", "t": 20.152, "step_ms": 22.0, "visible": false, "hud_ms": 19.2}
+{"type": "Idle", "t": 21.456, "step_ms": 74.2, "visible": false, "item_ms": 71.8, "items_read": 0}
+{"type": "Idle", "t": 26.411, "step_ms": 31.4, "visible": false, "hud_ms": 27.8}
+{"type": "Idle", "t": 26.672, "step_ms": 45.1, "visible": false, "item_ms": 41.2, "items_read": 0}
+{"type": "Idle", "t": 29.533, "step_ms": 4.6, "visible": false, "hud_ms": 0.9}
+{"type": "Idle", "t": 32.231, "step_ms": 51.9, "visible": false, "item_ms": 49.3, "items_read": 0}
+{"type": "Idle", "t": 32.873, "step_ms": 15.3, "visible": false, "hud_ms": 12.9}
+{"type": "Idle", "t": 36.565, "step_ms": 28.3, "visible": false, "hud_ms": 26.1}
+{"type": "Idle", "t": 37.277, "step_ms": 42.1, "visible": false, "item_ms": 40.3, "items_read": 0}
+{"type": "Idle", "t": 42.485, "step_ms": 39.7, "visible": false, "item_ms": 37.9, "items_read": 0}
+{"type": "Idle", "t": 42.726, "step_ms": 35.8, "visible": false, "hud_ms": 33.1}
+{"type": "Idle", "t": 45.856, "step_ms": 3.7, "visible": false, "hud_ms": 1.1}
+{"type": "Idle", "t": 47.652, "step_ms": 105.7, "visible": false, "item_ms": 103.5, "items_read": 0}
+{"type": "Idle", "t": 48.947, "step_ms": 54.6, "visible": false, "hud_ms": 52.3}
+{"type": "Idle", "t": 52.098, "step_ms": 36.4, "visible": false, "hud_ms": 34.5}
+{"type": "Idle", "t": 52.839, "step_ms": 93.8, "visible": false, "item_ms": 91.8, "items_read": 0}
+{"type": "Idle", "t": 55.177, "step_ms": 18.4, "visible": false, "hud_ms": 16.6}
+{"type": "Idle", "t": 58.047, "step_ms": 39.0, "visible": false, "item_ms": 36.7, "items_read": 0}
+{"type": "Idle", "t": 63.253, "step_ms": 81.8, "visible": false, "item_ms": 79.2, "items_read": 0}
+{"type": "Idle", "t": 65.701, "step_ms": 32.9, "visible": false, "hud_ms": 30.3}
+{"type": "Idle", "t": 68.47, "step_ms": 77.4, "visible": false, "item_ms": 74.9, "items_read": 0}
+{"type": "Idle", "t": 73.708, "step_ms": 117.0, "visible": false, "item_ms": 114.5, "items_read": 0}
+{"type": "Idle", "t": 78.89, "step_ms": 124.3, "visible": false, "item_ms": 121.7, "items_read": 0}
+{"type": "Idle", "t": 84.112, "step_ms": 103.0, "visible": false, "item_ms": 101.2, "items_read": 0}
+{"type": "Idle", "t": 89.328, "step_ms": 109.5, "visible": false, "item_ms": 106.4, "items_read": 0}
+{"type": "Idle", "t": 94.546, "step_ms": 187.3, "visible": false, "item_ms": 185.2, "items_read": 0}
+{"type": "Idle", "t": 96.894, "step_ms": 25.5, "visible": false, "hud_ms": 22.6}
+{"type": "Idle", "t": 99.763, "step_ms": 115.2, "visible": false, "item_ms": 112.8, "items_read": 0}
+{"type": "Idle", "t": 100.024, "step_ms": 3.7, "visible": false, "hud_ms": 1.2}
+{"type": "Idle", "t": 103.185, "step_ms": 22.4, "visible": false, "hud_ms": 18.9}
+{"type": "Idle", "t": 105.021, "step_ms": 112.6, "visible": false, "item_ms": 110.6, "items_read": 0}
+{"type": "Idle", "t": 110.248, "step_ms": 118.0, "visible": false, "item_ms": 116.3, "items_read": 0}
+{"type": "Idle", "t": 115.456, "step_ms": 108.9, "visible": false, "item_ms": 104.8, "items_read": 0}
+{"type": "Idle", "t": 118.848, "step_ms": 81.5, "visible": false, "hud_ms": 78.5}
+{"type": "Idle", "t": 120.683, "step_ms": 246.3, "visible": false, "item_ms": 241.6, "items_read": 0}
+{"type": "Idle", "t": 121.988, "step_ms": 31.4, "visible": false, "hud_ms": 24.9}
+{"type": "Idle", "t": 125.117, "step_ms": 49.4, "visible": false, "hud_ms": 46.1}
+{"type": "Idle", "t": 125.88, "step_ms": 81.3, "visible": false, "item_ms": 75.6, "items_read": 0}
+{"type": "Idle", "t": 131.077, "step_ms": 82.9, "visible": false, "item_ms": 79.2, "items_read": 0}
+{"type": "Idle", "t": 131.319, "step_ms": 6.7, "visible": false, "hud_ms": 1.5}
+{"type": "Idle", "t": 134.467, "step_ms": 29.9, "visible": false, "hud_ms": 27.9}
+{"type": "Idle", "t": 136.303, "step_ms": 95.9, "visible": false, "item_ms": 92.9, "items_read": 0}
+{"type": "Idle", "t": 137.627, "step_ms": 36.3, "visible": false, "hud_ms": 34.4}
+{"type": "Idle", "t": 140.748, "step_ms": 19.9, "visible": false, "hud_ms": 18.0}
+{"type": "Idle", "t": 141.551, "step_ms": 55.0, "visible": false, "item_ms": 50.4, "items_read": 0}
+{"type": "Idle", "t": 143.889, "step_ms": 3.8, "visible": false, "hud_ms": 0.9}
+{"type": "Idle", "t": 146.748, "step_ms": 59.5, "visible": false, "item_ms": 56.5, "items_read": 0}
+{"type": "Idle", "t": 147.009, "step_ms": 36.9, "visible": false, "hud_ms": 35.0}
+{"type": "Idle", "t": 150.109, "step_ms": 38.1, "visible": false, "hud_ms": 35.2}
+{"type": "Idle", "t": 151.935, "step_ms": 105.5, "visible": false, "item_ms": 103.7, "items_read": 1}
+{"type": "Idle", "t": 153.25, "step_ms": 19.5, "visible": false, "hud_ms": 17.5}
+{"type": "Idle", "t": 156.4, "step_ms": 37.9, "visible": false, "hud_ms": 35.2}
+{"type": "Idle", "t": 156.941, "step_ms": 114.2, "visible": false, "item_ms": 108.2, "items_read": 1}
+{"type": "Idle", "t": 159.509, "step_ms": 59.6, "visible": false, "hud_ms": 57.2}
+{"type": "Idle", "t": 162.119, "step_ms": 115.6, "visible": false, "item_ms": 113.0, "items_read": 2}
+{"type": "Idle", "t": 162.642, "step_ms": 62.3, "visible": false, "hud_ms": 58.0}
+{"type": "Idle", "t": 165.762, "step_ms": 43.7, "visible": false, "hud_ms": 40.6}
+{"type": "Idle", "t": 167.322, "step_ms": 63.7, "visible": false, "item_ms": 58.6, "items_read": 2}
+{"type": "Idle", "t": 172.031, "step_ms": 41.8, "visible": false, "hud_ms": 40.0}
+{"type": "Idle", "t": 172.533, "step_ms": 58.3, "visible": false, "item_ms": 56.3, "items_read": 2}
+{"type": "Idle", "t": 175.115, "step_ms": 54.9, "visible": false, "hud_ms": 52.2}
+{"type": "Idle", "t": 177.772, "step_ms": 72.0, "visible": false, "item_ms": 69.3, "items_read": 2}
+{"type": "Idle", "t": 181.403, "step_ms": 48.7, "visible": false, "hud_ms": 46.8}
+{"type": "Idle", "t": 182.961, "step_ms": 70.2, "visible": false, "item_ms": 67.5, "items_read": 2}
+{"type": "Idle", "t": 187.623, "step_ms": 45.6, "visible": false, "hud_ms": 43.0}
+{"type": "Idle", "t": 188.144, "step_ms": 77.0, "visible": false, "item_ms": 73.3, "items_read": 2}
+{"type": "Idle", "t": 190.733, "step_ms": 135.7, "visible": false, "hud_ms": 133.7}
+{"type": "Idle", "t": 193.372, "step_ms": 188.4, "visible": false, "item_ms": 182.3, "items_read": 5}
+{"type": "Idle", "t": 197.033, "step_ms": 98.3, "visible": false, "hud_ms": 95.5}
+{"type": "Idle", "t": 198.638, "step_ms": 48.0, "visible": false, "item_ms": 45.1, "items_read": 5}
+{"type": "Idle", "t": 203.857, "step_ms": 58.4, "visible": false, "item_ms": 53.8, "items_read": 5}
+{"type": "Idle", "t": 209.094, "step_ms": 56.6, "visible": false, "item_ms": 54.1, "items_read": 5}
+{"type": "Idle", "t": 209.618, "step_ms": 43.1, "visible": false, "hud_ms": 37.8}
+{"type": "Idle", "t": 212.765, "step_ms": 39.9, "visible": false, "hud_ms": 37.7}
+{"type": "Idle", "t": 214.331, "step_ms": 45.8, "visible": false, "item_ms": 43.7, "items_read": 5}
+{"type": "Idle", "t": 219.046, "step_ms": 52.5, "visible": false, "hud_ms": 50.7}
+{"type": "Idle", "t": 219.57, "step_ms": 79.3, "visible": false, "item_ms": 76.7, "items_read": 5}
+{"type": "Idle", "t": 222.218, "step_ms": 46.6, "visible": false, "hud_ms": 39.8}
+{"type": "Idle", "t": 224.816, "step_ms": 127.1, "visible": false, "item_ms": 125.1, "items_read": 5}
+{"type": "Idle", "t": 225.347, "step_ms": 45.6, "visible": false, "hud_ms": 43.0}
+{"type": "Idle", "t": 228.507, "step_ms": 66.9, "visible": false, "hud_ms": 63.9}
+{"type": "Idle", "t": 230.072, "step_ms": 114.0, "visible": false, "item_ms": 112.2, "items_read": 5}
+{"type": "Idle", "t": 231.607, "step_ms": 43.3, "visible": false, "hud_ms": 40.4}
+{"type": "AdviceReady", "t": 233.172, "step_ms": 4139.5, "visible": true, "latency_ms": {"gate": 1.5, "cards": 3990.8, "advise": 138.6}, "stage": "2-1", "cards": [[], [], ["DA_Hustler"]], "top": "DA_Hustler", "reroll": {"action": "PICK", "slot": 2}, "plans": {"Muốn lên 9 / Mạnh ngay, chơi ở 8 / Reroll / Thiếu tiền lên cấp": "DA_Hustler"}, "items": {"completed": ["DA_IonicSpark", "DA_HandOfJustice"], "components": ["DA_Component_ChainVest", "DA_Component_RecurveBow", "DA_Component_TearOfTheGoddess"]}}
+{"type": "AdviceReady", "t": 237.317, "step_ms": 6499.7, "visible": true, "latency_ms": {"gate": 1607.8, "cards": 4772.3, "advise": 74.1}, "stage": "2-1", "cards": [["DA_CookingPot"], ["DA_BirthdayReunion"], ["DA_Hustler"]], "top": "DA_BirthdayReunion", "reroll": {"action": "PICK", "slot": 1}, "plans": {"Muốn lên 9 / Mạnh ngay, chơi ở 8 / Reroll / Thiếu tiền lên cấp": "DA_BirthdayReunion"}, "items": {"completed": ["DA_IonicSpark", "DA_HandOfJustice"], "components": ["DA_Component_ChainVest", "DA_Component_RecurveBow", "DA_Component_TearOfTheGoddess"]}}
+{"type": "AdviceReady", "t": 244.079, "step_ms": 3376.2, "visible": true, "latency_ms": {"gate": 2.9, "cards": 3342.8, "advise": 28.1}, "stage": "2-1", "cards": [["DA_CookingPot"], ["DA_BirthdayReunion"], ["DA_CapitalGainsII"]], "top": "DA_BirthdayReunion", "reroll": {"action": "PICK", "slot": 1}, "plans": {"Muốn lên 9 / Mạnh ngay, chơi ở 8 / Reroll": "DA_BirthdayReunion", "Thiếu tiền lên cấp": "DA_CapitalGainsII"}, "items": {"completed": ["DA_IonicSpark", "DA_HandOfJustice"], "components": ["DA_Component_ChainVest", "DA_Component_RecurveBow", "DA_Component_TearOfTheGoddess"]}}
+{"type": "AdviceReady", "t": 249.036, "step_ms": 2829.6, "visible": true, "latency_ms": {"gate": 1.7, "cards": 2783.9, "advise": 42.6}, "stage": "2-1", "cards": [["DA_18_SprykinAugment"], ["DA_BirthdayReunion"], ["DA_CapitalGainsII"]], "top": "DA_BirthdayReunion", "reroll": {"action": "PICK", "slot": 1}, "plans": {"Muốn lên 9 / Mạnh ngay, chơi ở 8 / Reroll": "DA_BirthdayReunion", "Thiếu tiền lên cấp": "DA_CapitalGainsII"}, "items": {"completed": ["DA_IonicSpark", "DA_HandOfJustice"], "components": ["DA_Component_ChainVest", "DA_Component_RecurveBow", "DA_Component_TearOfTheGoddess"]}}
+{"type": "Cleared", "t": 255.768, "step_ms": 364.1, "visible": false, "hud_ms": 89.7, "item_ms": 112.5, "items_read": 5}
+{"type": "Idle", "t": 258.807, "step_ms": 97.2, "visible": false, "hud_ms": 91.5}
+{"type": "Idle", "t": 260.874, "step_ms": 112.4, "visible": false, "item_ms": 109.6, "items_read": 6}
+{"type": "Idle", "t": 266.071, "step_ms": 138.5, "visible": false, "item_ms": 136.7, "items_read": 6}
+{"type": "Idle", "t": 268.147, "step_ms": 22.5, "visible": false, "hud_ms": 20.3}
+{"type": "Idle", "t": 271.281, "step_ms": 187.3, "visible": false, "hud_ms": 24.7, "item_ms": 156.9, "items_read": 6}
+{"type": "Idle", "t": 276.518, "step_ms": 159.7, "visible": false, "item_ms": 157.2, "items_read": 6}
+{"type": "Idle", "t": 281.724, "step_ms": 143.6, "visible": false, "item_ms": 141.8, "items_read": 6}
+{"type": "Idle", "t": 283.86, "step_ms": 60.0, "visible": false, "hud_ms": 57.4}
+{"type": "Idle", "t": 286.994, "step_ms": 164.8, "visible": false, "hud_ms": 81.9, "item_ms": 79.2, "items_read": 6}
+{"type": "Idle", "t": 290.121, "step_ms": 22.2, "visible": false, "hud_ms": 19.7}
+{"type": "Idle", "t": 292.207, "step_ms": 54.3, "visible": false, "item_ms": 49.6, "items_read": 6}
+{"type": "Idle", "t": 293.26, "step_ms": 22.9, "visible": false, "hud_ms": 20.2}
+{"type": "Idle", "t": 296.381, "step_ms": 42.7, "visible": false, "hud_ms": 38.7}
+{"type": "Idle", "t": 297.444, "step_ms": 56.1, "visible": false, "item_ms": 53.5, "items_read": 6}
+{"type": "Idle", "t": 299.522, "step_ms": 23.1, "visible": false, "hud_ms": 20.9}
+{"type": "Idle", "t": 302.661, "step_ms": 73.4, "visible": false, "hud_ms": 21.3, "item_ms": 49.8, "items_read": 6}
+{"type": "Idle", "t": 305.793, "step_ms": 18.9, "visible": false, "hud_ms": 17.0}
+{"type": "Idle", "t": 307.889, "step_ms": 50.0, "visible": false, "item_ms": 47.7, "items_read": 6}
+{"type": "Idle", "t": 308.932, "step_ms": 81.6, "visible": false, "hud_ms": 79.5}
+{"type": "Idle", "t": 313.095, "step_ms": 110.6, "visible": false, "item_ms": 107.7, "items_read": 6}
+{"type": "Idle", "t": 315.173, "step_ms": 79.1, "visible": false, "hud_ms": 76.1}
+{"type": "Idle", "t": 318.343, "step_ms": 129.2, "visible": false, "item_ms": 126.9, "items_read": 6}
+{"type": "Idle", "t": 323.583, "step_ms": 121.5, "visible": false, "item_ms": 118.4, "items_read": 6}
+{"type": "Idle", "t": 324.644, "step_ms": 79.3, "visible": false, "hud_ms": 77.5}
+{"type": "Idle", "t": 327.774, "step_ms": 22.1, "visible": false, "hud_ms": 19.5}
+{"type": "Idle", "t": 328.839, "step_ms": 133.6, "visible": false, "item_ms": 130.9, "items_read": 6}
+{"type": "Idle", "t": 330.895, "step_ms": 44.6, "visible": false, "hud_ms": 42.0}
+{"type": "Idle", "t": 334.054, "step_ms": 127.5, "visible": false, "item_ms": 122.3, "items_read": 6}
+{"type": "Idle", "t": 339.262, "step_ms": 113.6, "visible": false, "item_ms": 110.3, "items_read": 6}
+{"type": "Idle", "t": 344.459, "step_ms": 125.3, "visible": false, "item_ms": 120.5, "items_read": 6}
+{"type": "Idle", "t": 349.717, "step_ms": 117.4, "visible": false, "item_ms": 114.8, "items_read": 4}
+{"type": "Idle", "t": 354.933, "step_ms": 130.0, "visible": false, "item_ms": 125.7, "items_read": 4}
+{"type": "Idle", "t": 359.117, "step_ms": 23.9, "visible": false, "hud_ms": 22.1}
+{"type": "Idle", "t": 360.162, "step_ms": 55.0, "visible": false, "item_ms": 52.5, "items_read": 4}
+{"type": "Idle", "t": 362.258, "step_ms": 23.2, "visible": false, "hud_ms": 19.4}
+{"type": "Idle", "t": 365.388, "step_ms": 77.1, "visible": false, "hud_ms": 22.2, "item_ms": 51.6, "items_read": 4}
+{"type": "Idle", "t": 368.467, "step_ms": 29.0, "visible": false, "hud_ms": 25.7}
+{"type": "Idle", "t": 370.565, "step_ms": 52.0, "visible": false, "item_ms": 50.1, "items_read": 4}
+{"type": "Idle", "t": 371.609, "step_ms": 23.0, "visible": false, "hud_ms": 19.3}
+{"type": "Idle", "t": 374.769, "step_ms": 20.1, "visible": false, "hud_ms": 18.2}
+{"type": "Idle", "t": 375.802, "step_ms": 48.6, "visible": false, "item_ms": 46.8, "items_read": 4}
+{"type": "Idle", "t": 377.911, "step_ms": 24.6, "visible": false, "hud_ms": 20.9}
+{"type": "Idle", "t": 381.05, "step_ms": 82.8, "visible": false, "hud_ms": 19.0, "item_ms": 59.0, "items_read": 4}
+{"type": "Idle", "t": 384.202, "step_ms": 24.3, "visible": false, "hud_ms": 19.9}
+{"type": "Idle", "t": 386.257, "step_ms": 58.8, "visible": false, "item_ms": 53.0, "items_read": 4}
+{"type": "Idle", "t": 387.321, "step_ms": 19.7, "visible": false, "hud_ms": 17.8}
+{"type": "Idle", "t": 390.41, "step_ms": 55.8, "visible": false, "hud_ms": 53.9}
+{"type": "Idle", "t": 391.476, "step_ms": 72.1, "visible": false, "item_ms": 69.6, "items_read": 4}
+{"type": "Idle", "t": 393.552, "step_ms": 137.1, "visible": false, "hud_ms": 134.5}
+{"type": "Idle", "t": 396.681, "step_ms": 55.7, "visible": false, "item_ms": 51.9, "items_read": 4}
+{"type": "Idle", "t": 401.868, "step_ms": 131.7, "visible": false, "item_ms": 129.3, "items_read": 2}
+{"type": "Idle", "t": 402.915, "step_ms": 75.6, "visible": false, "hud_ms": 70.2}
+{"type": "Idle", "t": 407.086, "step_ms": 152.6, "visible": false, "item_ms": 150.2, "items_read": 2}
+{"type": "Idle", "t": 412.333, "step_ms": 125.9, "visible": false, "item_ms": 123.5, "items_read": 2}
+{"type": "Idle", "t": 417.59, "step_ms": 128.8, "visible": false, "item_ms": 126.9, "items_read": 2}
+{"type": "Idle", "t": 421.774, "step_ms": 52.6, "visible": false, "hud_ms": 45.3}
+{"type": "Idle", "t": 422.827, "step_ms": 125.5, "visible": false, "item_ms": 121.8, "items_read": 2}
+{"type": "Idle", "t": 424.935, "step_ms": 57.6, "visible": false, "hud_ms": 54.0}
+{"type": "Idle", "t": 428.076, "step_ms": 123.4, "visible": false, "item_ms": 121.0, "items_read": 2}
+{"type": "Idle", "t": 433.285, "step_ms": 57.2, "visible": false, "item_ms": 53.4, "items_read": 2}
+{"type": "Idle", "t": 434.355, "step_ms": 83.4, "visible": false, "hud_ms": 80.5}
+{"type": "Idle", "t": 437.496, "step_ms": 29.7, "visible": false, "hud_ms": 25.1}
+{"type": "Idle", "t": 438.519, "step_ms": 70.6, "visible": false, "item_ms": 64.7, "items_read": 2}
+{"type": "Idle", "t": 440.626, "step_ms": 43.2, "visible": false, "hud_ms": 38.9}
+{"type": "Idle", "t": 443.755, "step_ms": 94.6, "visible": false, "hud_ms": 23.7, "item_ms": 66.5, "items_read": 2}
+{"type": "Idle", "t": 446.916, "step_ms": 41.1, "visible": false, "hud_ms": 38.0}
+{"type": "Idle", "t": 449.026, "step_ms": 116.2, "visible": false, "item_ms": 113.5, "items_read": 2}
+{"type": "Idle", "t": 450.087, "step_ms": 30.5, "visible": false, "hud_ms": 26.5}
+{"type": "Idle", "t": 453.247, "step_ms": 28.0, "visible": false, "hud_ms": 22.5}
+{"type": "Idle", "t": 454.044, "step_ms": 76.6, "visible": false, "item_ms": 74.2, "items_read": 2}
+{"type": "Idle", "t": 456.407, "step_ms": 33.0, "visible": false, "hud_ms": 31.2}
+{"type": "Idle", "t": 459.277, "step_ms": 81.4, "visible": false, "item_ms": 76.9, "items_read": 2}
+{"type": "Idle", "t": 459.559, "step_ms": 201.6, "visible": false, "hud_ms": 197.5}
+{"type": "Idle", "t": 464.294, "step_ms": 64.8, "visible": false, "item_ms": 62.6, "items_read": 2}
+{"type": "Idle", "t": 465.87, "step_ms": 117.3, "visible": false, "hud_ms": 115.4}
+{"type": "Idle", "t": 468.968, "step_ms": 46.2, "visible": false, "hud_ms": 43.9}
+{"type": "Idle", "t": 469.513, "step_ms": 66.0, "visible": false, "item_ms": 61.3, "items_read": 2}
+{"type": "Idle", "t": 472.11, "step_ms": 40.9, "visible": false, "hud_ms": 36.4}
+{"type": "Idle", "t": 474.72, "step_ms": 96.0, "visible": false, "item_ms": 91.7, "items_read": 2}
+{"type": "Idle", "t": 475.231, "step_ms": 229.1, "visible": false, "hud_ms": 223.2}
+{"type": "Idle", "t": 478.38, "step_ms": 25.7, "visible": false, "hud_ms": 20.2}
+{"type": "Idle", "t": 479.964, "step_ms": 111.4, "visible": false, "item_ms": 109.0, "items_read": 2}
+{"type": "Idle", "t": 481.54, "step_ms": 3.3, "visible": false, "hud_ms": 0.8}
+{"type": "Idle", "t": 484.711, "step_ms": 10.3, "visible": false, "hud_ms": 2.9}
+{"type": "Idle", "t": 485.213, "step_ms": 65.5, "visible": false, "item_ms": 61.0, "items_read": 2}
+{"type": "Idle", "t": 487.831, "step_ms": 5.9, "visible": false, "hud_ms": 3.1}
+{"type": "Idle", "t": 490.4, "step_ms": 132.9, "visible": false, "item_ms": 130.5, "items_read": 1}
+{"type": "Idle", "t": 490.921, "step_ms": 5.0, "visible": false, "hud_ms": 1.4}
+{"type": "Idle", "t": 494.083, "step_ms": 6.5, "visible": false, "hud_ms": 2.7}
+{"type": "Idle", "t": 495.648, "step_ms": 143.5, "visible": false, "item_ms": 139.9, "items_read": 1}
+{"type": "Idle", "t": 497.202, "step_ms": 4.0, "visible": false, "hud_ms": 2.1}
+{"type": "Idle", "t": 500.373, "step_ms": 4.4, "visible": false, "hud_ms": 1.2}
+{"type": "Idle", "t": 500.894, "step_ms": 127.1, "visible": false, "item_ms": 123.5, "items_read": 1}
+{"type": "Idle", "t": 503.503, "step_ms": 5.1, "visible": false, "hud_ms": 1.1}
+{"type": "Idle", "t": 506.111, "step_ms": 123.9, "visible": false, "item_ms": 119.4, "items_read": 1}
+{"type": "Idle", "t": 506.635, "step_ms": 5.7, "visible": false, "hud_ms": 2.3}
+{"type": "Idle", "t": 509.794, "step_ms": 3.6, "visible": false, "hud_ms": 1.1}
+{"type": "Idle", "t": 511.129, "step_ms": 139.8, "visible": false, "item_ms": 135.0, "items_read": 3}
+{"type": "Idle", "t": 512.933, "step_ms": 124.9, "visible": false, "hud_ms": 122.1}
+{"type": "Idle", "t": 516.315, "step_ms": 50.2, "visible": false, "item_ms": 47.6, "items_read": 3}
+{"type": "Idle", "t": 521.522, "step_ms": 54.5, "visible": false, "item_ms": 51.8, "items_read": 3}
+{"type": "Idle", "t": 525.445, "step_ms": 78.2, "visible": false, "hud_ms": 72.8}
+{"type": "Idle", "t": 526.749, "step_ms": 64.8, "visible": false, "item_ms": 62.8, "items_read": 3}
+{"type": "Idle", "t": 531.957, "step_ms": 54.7, "visible": false, "item_ms": 50.8, "items_read": 3}
+{"type": "Idle", "t": 537.174, "step_ms": 51.2, "visible": false, "item_ms": 47.8, "items_read": 3}
+{"type": "Idle", "t": 541.066, "step_ms": 31.7, "visible": false, "hud_ms": 29.1}
+{"type": "Idle", "t": 542.372, "step_ms": 51.6, "visible": false, "item_ms": 46.5, "items_read": 3}
+{"type": "Idle", "t": 544.157, "step_ms": 20.3, "visible": false, "hud_ms": 17.5}
+{"type": "Idle", "t": 547.577, "step_ms": 53.7, "visible": false, "item_ms": 48.5, "items_read": 3}
+{"type": "Idle", "t": 552.584, "step_ms": 57.1, "visible": false, "item_ms": 54.8, "items_read": 3}
+{"type": "Idle", "t": 553.629, "step_ms": 87.0, "visible": false, "hud_ms": 81.9}
+{"type": "Idle", "t": 556.798, "step_ms": 52.5, "visible": false, "hud_ms": 50.1}
+{"type": "Idle", "t": 557.585, "step_ms": 61.7, "visible": false, "item_ms": 56.2, "items_read": 3}
+{"type": "Idle", "t": 562.787, "step_ms": 56.6, "visible": false, "item_ms": 54.3, "items_read": 3}
+{"type": "Idle", "t": 568.02, "step_ms": 58.2, "visible": false, "item_ms": 54.5, "items_read": 3}
+{"type": "Idle", "t": 573.212, "step_ms": 60.8, "visible": false, "item_ms": 56.6, "items_read": 3}
+{"type": "Idle", "t": 578.481, "step_ms": 52.9, "visible": false, "item_ms": 49.7, "items_read": 3}
+{"type": "Idle", "t": 583.696, "step_ms": 55.3, "visible": false, "item_ms": 52.3, "items_read": 3}
+{"type": "Idle", "t": 588.868, "step_ms": 63.7, "visible": false, "item_ms": 61.6, "items_read": 3}
+{"type": "Idle", "t": 594.101, "step_ms": 52.7, "visible": false, "item_ms": 49.2, "items_read": 3}
+{"type": "Idle", "t": 594.352, "step_ms": 99.9, "visible": false, "hud_ms": 94.9}
+{"type": "Idle", "t": 599.342, "step_ms": 51.4, "visible": false, "item_ms": 45.7, "items_read": 3}
+{"type": "Idle", "t": 600.662, "step_ms": 39.9, "visible": false, "hud_ms": 38.0}
+{"type": "Idle", "t": 603.772, "step_ms": 135.0, "visible": false, "hud_ms": 131.4}
+{"type": "Idle", "t": 604.556, "step_ms": 63.8, "visible": false, "item_ms": 61.3, "items_read": 3}
+{"type": "Idle", "t": 606.884, "step_ms": 82.6, "visible": false, "hud_ms": 80.2}
+{"type": "Idle", "t": 609.724, "step_ms": 61.4, "visible": false, "item_ms": 59.6, "items_read": 3}
+{"type": "Idle", "t": 609.974, "step_ms": 105.5, "visible": false, "hud_ms": 102.7}
+{"type": "Idle", "t": 613.112, "step_ms": 37.9, "visible": false, "hud_ms": 35.9}
+{"type": "Idle", "t": 614.929, "step_ms": 59.7, "visible": false, "item_ms": 57.3, "items_read": 3}
+{"type": "Idle", "t": 616.234, "step_ms": 41.2, "visible": false, "hud_ms": 39.0}
+{"type": "Idle", "t": 620.167, "step_ms": 57.1, "visible": false, "item_ms": 54.5, "items_read": 3}
+{"type": "Idle", "t": 625.195, "step_ms": 52.4, "visible": false, "item_ms": 48.2, "items_read": 3}
+{"type": "Idle", "t": 625.685, "step_ms": 56.6, "visible": false, "hud_ms": 52.8}
+{"type": "Idle", "t": 630.361, "step_ms": 53.5, "visible": false, "item_ms": 51.0, "items_read": 3}
+{"type": "Idle", "t": 635.056, "step_ms": 140.6, "visible": false, "hud_ms": 137.0}
+{"type": "Idle", "t": 635.587, "step_ms": 70.3, "visible": false, "item_ms": 68.5, "items_read": 3}
+{"type": "Idle", "t": 638.177, "step_ms": 77.2, "visible": false, "hud_ms": 73.2}
+{"type": "Idle", "t": 640.746, "step_ms": 55.6, "visible": false, "item_ms": 51.0, "items_read": 3}
+{"type": "Idle", "t": 641.285, "step_ms": 26.8, "visible": false, "hud_ms": 24.2}
+{"type": "Idle", "t": 644.397, "step_ms": 25.0, "visible": false, "hud_ms": 21.4}
+{"type": "Idle", "t": 645.972, "step_ms": 69.5, "visible": false, "item_ms": 66.6, "items_read": 3}
+{"type": "Idle", "t": 647.537, "step_ms": 33.8, "visible": false, "hud_ms": 28.7}
+{"type": "Idle", "t": 650.676, "step_ms": 23.2, "visible": false, "hud_ms": 21.0}
+{"type": "Idle", "t": 651.179, "step_ms": 68.7, "visible": false, "item_ms": 64.0, "items_read": 3}
+{"type": "Idle", "t": 653.777, "step_ms": 24.4, "visible": false, "hud_ms": 21.7}
+{"type": "Idle", "t": 656.376, "step_ms": 53.1, "visible": false, "item_ms": 51.4, "items_read": 3}
+{"type": "Idle", "t": 656.897, "step_ms": 24.0, "visible": false, "hud_ms": 21.3}
+{"type": "Idle", "t": 660.079, "step_ms": 41.5, "visible": false, "hud_ms": 37.4}
+{"type": "Idle", "t": 661.614, "step_ms": 66.2, "visible": false, "item_ms": 63.7, "items_read": 3}
+{"type": "Idle", "t": 663.178, "step_ms": 41.5, "visible": false, "hud_ms": 38.4}
+{"type": "Idle", "t": 666.289, "step_ms": 20.0, "visible": false, "hud_ms": 17.9}
+{"type": "Idle", "t": 666.81, "step_ms": 50.8, "visible": false, "item_ms": 46.4, "items_read": 3}
+{"type": "Idle", "t": 669.44, "step_ms": 102.4, "visible": false, "hud_ms": 99.9}
+{"type": "Idle", "t": 672.048, "step_ms": 126.6, "visible": false, "item_ms": 122.9, "items_read": 2}
+{"type": "Idle", "t": 672.57, "step_ms": 60.6, "visible": false, "hud_ms": 55.3}
+{"type": "Idle", "t": 675.699, "step_ms": 38.9, "visible": false, "hud_ms": 36.4}
+{"type": "Idle", "t": 677.286, "step_ms": 149.6, "visible": false, "item_ms": 147.1, "items_read": 2}
+{"type": "Idle", "t": 678.831, "step_ms": 26.3, "visible": false, "hud_ms": 21.3}
+{"type": "Idle", "t": 681.951, "step_ms": 233.1, "visible": false, "hud_ms": 230.5}
+{"type": "Idle", "t": 682.491, "step_ms": 64.4, "visible": false, "item_ms": 62.5, "items_read": 2}
+{"type": "Idle", "t": 685.121, "step_ms": 48.1, "visible": false, "hud_ms": 44.7}
+{"type": "Idle", "t": 687.507, "step_ms": 56.6, "visible": false, "item_ms": 52.7, "items_read": 2}
+{"type": "Idle", "t": 688.281, "step_ms": 38.7, "visible": false, "hud_ms": 36.1}
+{"type": "Idle", "t": 692.706, "step_ms": 49.5, "visible": false, "item_ms": 45.7, "items_read": 2}
+{"type": "Idle", "t": 694.552, "step_ms": 47.8, "visible": false, "hud_ms": 44.0}
+{"type": "Idle", "t": 697.682, "step_ms": 21.6, "visible": false, "hud_ms": 19.8}
+{"type": "Idle", "t": 697.942, "step_ms": 56.6, "visible": false, "item_ms": 54.4, "items_read": 2}
+{"type": "Idle", "t": 700.812, "step_ms": 21.7, "visible": false, "hud_ms": 19.7}
+{"type": "Idle", "t": 703.13, "step_ms": 63.8, "visible": false, "item_ms": 59.8, "items_read": 2}
+{"type": "Idle", "t": 703.903, "step_ms": 26.5, "visible": false, "hud_ms": 20.5}
+{"type": "Idle", "t": 707.063, "step_ms": 76.6, "visible": false, "hud_ms": 70.0}
+{"type": "Idle", "t": 708.367, "step_ms": 52.1, "visible": false, "item_ms": 49.2, "items_read": 2}
+{"type": "Idle", "t": 713.304, "step_ms": 52.9, "visible": false, "hud_ms": 47.9}
+{"type": "Idle", "t": 713.585, "step_ms": 149.0, "visible": false, "item_ms": 145.0, "items_read": 5}
+{"type": "Idle", "t": 718.792, "step_ms": 130.6, "visible": false, "item_ms": 125.8, "items_read": 3}
+{"type": "Idle", "t": 719.584, "step_ms": 86.6, "visible": false, "hud_ms": 84.1}
+{"type": "Idle", "t": 722.734, "step_ms": 44.4, "visible": false, "hud_ms": 40.0}
+{"type": "Idle", "t": 724.049, "step_ms": 143.5, "visible": false, "item_ms": 139.0, "items_read": 4}
+{"type": "Idle", "t": 725.895, "step_ms": 61.1, "visible": false, "hud_ms": 56.6}
+{"type": "Idle", "t": 729.035, "step_ms": 49.2, "visible": false, "hud_ms": 47.2}
+{"type": "Idle", "t": 729.295, "step_ms": 143.6, "visible": false, "item_ms": 137.4, "items_read": 3}
+{"type": "Idle", "t": 732.165, "step_ms": 46.2, "visible": false, "hud_ms": 44.0}
+{"type": "Idle", "t": 734.474, "step_ms": 127.3, "visible": false, "item_ms": 122.6, "items_read": 2}
+{"type": "Idle", "t": 735.255, "step_ms": 65.2, "visible": false, "hud_ms": 60.9}
+{"type": "Idle", "t": 738.406, "step_ms": 53.6, "visible": false, "hud_ms": 51.7}
+{"type": "Idle", "t": 739.71, "step_ms": 143.5, "visible": false, "item_ms": 139.7, "items_read": 6}
+{"type": "Idle", "t": 744.88, "step_ms": 147.0, "visible": false, "item_ms": 143.8, "items_read": 8}
+{"type": "Idle", "t": 747.747, "step_ms": 74.3, "visible": false, "hud_ms": 70.2}
+{"type": "Idle", "t": 750.136, "step_ms": 94.5, "visible": false, "item_ms": 86.6, "items_read": 8}
+{"type": "Idle", "t": 750.918, "step_ms": 105.2, "visible": false, "hud_ms": 102.1}
+{"type": "Idle", "t": 754.068, "step_ms": 29.8, "visible": false, "hud_ms": 27.1}
+{"type": "Idle", "t": 755.362, "step_ms": 59.2, "visible": false, "item_ms": 57.0, "items_read": 8}
+{"type": "Idle", "t": 757.171, "step_ms": 65.5, "visible": false, "hud_ms": 60.3}
+{"type": "Idle", "t": 760.349, "step_ms": 55.3, "visible": false, "hud_ms": 52.3}
+{"type": "Idle", "t": 760.599, "step_ms": 79.5, "visible": false, "item_ms": 74.1, "items_read": 8}
+{"type": "Idle", "t": 763.528, "step_ms": 26.2, "visible": false, "hud_ms": 23.2}
+{"type": "Idle", "t": 765.846, "step_ms": 71.4, "visible": false, "item_ms": 69.1, "items_read": 8}
+{"type": "Idle", "t": 766.645, "step_ms": 24.9, "visible": false, "hud_ms": 21.5}
+{"type": "Idle", "t": 769.77, "step_ms": 138.3, "visible": false, "hud_ms": 134.2}
+{"type": "Idle", "t": 771.065, "step_ms": 64.8, "visible": false, "item_ms": 60.5, "items_read": 8}
+{"type": "Idle", "t": 772.922, "step_ms": 48.0, "visible": false, "hud_ms": 44.5}
+{"type": "Idle", "t": 776.071, "step_ms": 81.8, "visible": false, "item_ms": 77.6, "items_read": 8}
+{"type": "Idle", "t": 781.266, "step_ms": 63.5, "visible": false, "item_ms": 59.7, "items_read": 8}
+{"type": "Idle", "t": 786.503, "step_ms": 54.1, "visible": false, "item_ms": 52.2, "items_read": 8}
+{"type": "Idle", "t": 791.732, "step_ms": 54.5, "visible": false, "item_ms": 50.9, "items_read": 8}
+{"type": "Idle", "t": 796.949, "step_ms": 93.2, "visible": false, "item_ms": 91.3, "items_read": 8}
+{"type": "AdviceReady", "t": 799.819, "step_ms": 6146.4, "visible": true, "latency_ms": {"gate": 1.8, "cards": 6109.4, "advise": 33.8}, "stage": "3-2", "cards": [["DA_SmallGrabBag"], ["DA_HealingOrbsI"], ["DA_RollingForDays"]], "top": "DA_SmallGrabBag", "reroll": {"action": "REROLL", "slot": 1}, "plans": {"Muốn lên 9 / Mạnh ngay, chơi ở 8 / Reroll / Thiếu tiền lên cấp": "DA_SmallGrabBag"}, "items": {"completed": ["DA_HandOfJustice", "DA_StrikersFlail", "DA_IonicSpark", "DA_AdaptiveHelm", "DA_TitansResolve", "DA_RabadonsDeathcap", "DA_SpiritVisage"], "components": ["DA_Component_NegatronCloak"]}}
+{"type": "AdviceReady", "t": 813.633, "step_ms": 3759.7, "visible": true, "latency_ms": {"gate": 3.7, "cards": 3739.5, "advise": 15.1}, "stage": "3-2", "cards": [["DA_SmallGrabBag"], ["DA_StandUnited"], ["DA_RollingForDays"]], "top": "DA_SmallGrabBag", "reroll": {"action": "REROLL", "slot": 2}, "plans": {"Muốn lên 9 / Mạnh ngay, chơi ở 8 / Reroll / Thiếu tiền lên cấp": "DA_SmallGrabBag"}, "items": {"completed": ["DA_HandOfJustice", "DA_StrikersFlail", "DA_IonicSpark", "DA_AdaptiveHelm", "DA_TitansResolve", "DA_RabadonsDeathcap", "DA_SpiritVisage"], "components": ["DA_Component_NegatronCloak"]}}
+{"type": "AdviceReady", "t": 820.998, "step_ms": 3368.3, "visible": true, "latency_ms": {"gate": 1.4, "cards": 3347.2, "advise": 17.3}, "stage": "3-2", "cards": [["DA_SmallGrabBag"], ["DA_StandUnited"], ["DA_PandorasItemsI"]], "top": "DA_SmallGrabBag", "reroll": {"action": "PICK", "slot": 0}, "plans": {"Muốn lên 9 / Mạnh ngay, chơi ở 8 / Reroll / Thiếu tiền lên cấp": "DA_SmallGrabBag"}, "items": {"completed": ["DA_HandOfJustice", "DA_StrikersFlail", "DA_IonicSpark", "DA_AdaptiveHelm", "DA_TitansResolve", "DA_RabadonsDeathcap", "DA_SpiritVisage"], "components": ["DA_Component_NegatronCloak"]}}
+{"type": "Cleared", "t": 834.054, "step_ms": 365.6, "visible": false, "hud_ms": 101.9, "item_ms": 160.5, "items_read": 5}
+{"type": "Idle", "t": 839.128, "step_ms": 134.7, "visible": false, "item_ms": 132.8, "items_read": 7}
+{"type": "Idle", "t": 844.345, "step_ms": 149.6, "visible": false, "item_ms": 147.2, "items_read": 7}
+{"type": "Idle", "t": 846.455, "step_ms": 47.2, "visible": false, "hud_ms": 41.7}
+{"type": "Idle", "t": 849.572, "step_ms": 116.3, "visible": false, "item_ms": 113.8, "items_read": 7}
+{"type": "Idle", "t": 854.82, "step_ms": 59.8, "visible": false, "item_ms": 57.9, "items_read": 7}
+{"type": "Idle", "t": 855.844, "step_ms": 72.0, "visible": false, "hud_ms": 68.9}
+{"type": "Idle", "t": 860.016, "step_ms": 75.5, "visible": false, "item_ms": 73.5, "items_read": 7}
+{"type": "Idle", "t": 865.264, "step_ms": 56.6, "visible": false, "item_ms": 51.9, "items_read": 7}
+{"type": "Idle", "t": 870.5, "step_ms": 59.2, "visible": false, "item_ms": 56.9, "items_read": 7}
+{"type": "Idle", "t": 874.746, "step_ms": 161.0, "visible": false, "hud_ms": 155.5}
+{"type": "Idle", "t": 875.529, "step_ms": 114.9, "visible": false, "item_ms": 113.0, "items_read": 7}
+{"type": "Idle", "t": 880.738, "step_ms": 220.4, "visible": false, "item_ms": 216.0, "items_read": 4}
+{"type": "Idle", "t": 881.018, "step_ms": 146.2, "visible": false, "hud_ms": 132.4}
+{"type": "Idle", "t": 885.827, "step_ms": 223.9, "visible": false, "item_ms": 221.9, "items_read": 4}
+{"type": "Idle", "t": 890.839, "step_ms": 246.8, "visible": false, "item_ms": 242.7, "items_read": 4}
+{"type": "Idle", "t": 895.845, "step_ms": 269.1, "visible": false, "item_ms": 260.9, "items_read": 4}
+{"type": "Idle", "t": 900.129, "step_ms": 276.7, "visible": false, "hud_ms": 265.9}
+{"type": "Idle", "t": 900.954, "step_ms": 320.0, "visible": false, "item_ms": 316.7, "items_read": 5}
+{"type": "Idle", "t": 903.36, "step_ms": 76.9, "visible": false, "hud_ms": 73.9}
+{"type": "Idle", "t": 906.207, "step_ms": 115.1, "visible": false, "item_ms": 107.6, "items_read": 5}
+{"type": "Idle", "t": 911.445, "step_ms": 148.4, "visible": false, "item_ms": 146.4, "items_read": 5}
+{"type": "Idle", "t": 915.88, "step_ms": 55.5, "visible": false, "hud_ms": 52.7}
+{"type": "Idle", "t": 916.683, "step_ms": 60.9, "visible": false, "item_ms": 58.3, "items_read": 5}
+{"type": "Idle", "t": 919.034, "step_ms": 45.7, "visible": false, "hud_ms": 43.5}
+{"type": "Idle", "t": 921.882, "step_ms": 187.0, "visible": false, "item_ms": 184.6, "items_read": 5}
+{"type": "Idle", "t": 922.173, "step_ms": 40.1, "visible": false, "hud_ms": 37.9}
+{"type": "Idle", "t": 927.133, "step_ms": 202.9, "visible": false, "item_ms": 196.8, "items_read": 5}
+{"type": "Idle", "t": 931.644, "step_ms": 101.4, "visible": false, "hud_ms": 97.6}
+{"type": "Idle", "t": 932.165, "step_ms": 93.6, "visible": false, "item_ms": 89.4, "items_read": 5}
+{"type": "Idle", "t": 934.772, "step_ms": 26.4, "visible": false, "hud_ms": 22.3}
+{"type": "Idle", "t": 937.383, "step_ms": 63.4, "visible": false, "item_ms": 58.8, "items_read": 5}
+{"type": "Idle", "t": 937.912, "step_ms": 65.0, "visible": false, "hud_ms": 62.3}
+{"type": "Idle", "t": 942.399, "step_ms": 58.9, "visible": false, "item_ms": 57.2, "items_read": 5}
+{"type": "Idle", "t": 944.203, "step_ms": 32.0, "visible": false, "hud_ms": 29.6}
+{"type": "Idle", "t": 947.635, "step_ms": 73.3, "visible": false, "item_ms": 70.1, "items_read": 5}
+{"type": "Idle", "t": 952.646, "step_ms": 62.7, "visible": false, "item_ms": 57.3, "items_read": 5}
+{"type": "Idle", "t": 953.666, "step_ms": 45.3, "visible": false, "hud_ms": 40.6}
+{"type": "Idle", "t": 956.785, "step_ms": 58.3, "visible": false, "hud_ms": 55.6}
+{"type": "Idle", "t": 957.81, "step_ms": 57.5, "visible": false, "item_ms": 54.3, "items_read": 5}
+{"type": "Idle", "t": 959.885, "step_ms": 46.2, "visible": false, "hud_ms": 43.9}
+{"type": "Idle", "t": 963.026, "step_ms": 86.0, "visible": false, "hud_ms": 35.3, "item_ms": 48.5, "items_read": 5}
+{"type": "Idle", "t": 968.197, "step_ms": 124.8, "visible": false, "item_ms": 110.4, "items_read": 5}
+{"type": "Idle", "t": 973.254, "step_ms": 78.2, "visible": false, "item_ms": 73.7, "items_read": 5}
+{"type": "Idle", "t": 978.467, "step_ms": 61.5, "visible": false, "item_ms": 59.8, "items_read": 5}
+{"type": "Idle", "t": 981.845, "step_ms": 449.1, "visible": false, "hud_ms": 431.4}
+{"type": "Idle", "t": 983.648, "step_ms": 146.4, "visible": false, "item_ms": 139.2, "items_read": 5}
+{"type": "Idle", "t": 984.979, "step_ms": 24.2, "visible": false, "hud_ms": 21.6}
+{"type": "Idle", "t": 988.089, "step_ms": 86.1, "visible": false, "hud_ms": 82.1}
+{"type": "Idle", "t": 988.884, "step_ms": 74.8, "visible": false, "item_ms": 70.3, "items_read": 5}
+{"type": "Idle", "t": 991.239, "step_ms": 22.8, "visible": false, "hud_ms": 19.4}
+{"type": "Idle", "t": 994.099, "step_ms": 133.1, "visible": false, "item_ms": 130.7, "items_read": 5}
+{"type": "Idle", "t": 994.36, "step_ms": 54.2, "visible": false, "hud_ms": 51.8}
+{"type": "Idle", "t": 997.523, "step_ms": 45.9, "visible": false, "hud_ms": 36.3}
+{"type": "Idle", "t": 999.115, "step_ms": 130.9, "visible": false, "item_ms": 126.6, "items_read": 5}
+{"type": "Idle", "t": 1000.681, "step_ms": 67.8, "visible": false, "hud_ms": 65.0}
+{"type": "Idle", "t": 1003.85, "step_ms": 66.4, "visible": false, "hud_ms": 61.3}
+{"type": "Idle", "t": 1004.372, "step_ms": 95.3, "visible": false, "item_ms": 90.6, "items_read": 5}
+{"type": "Idle", "t": 1006.994, "step_ms": 55.2, "visible": false, "hud_ms": 50.2}
+{"type": "Idle", "t": 1009.579, "step_ms": 83.7, "visible": false, "item_ms": 81.7, "items_read": 5}
+{"type": "Idle", "t": 1010.122, "step_ms": 44.1, "visible": false, "hud_ms": 40.8}
+{"type": "Idle", "t": 1013.222, "step_ms": 24.3, "visible": false, "hud_ms": 21.4}
+{"type": "Idle", "t": 1014.766, "step_ms": 147.9, "visible": false, "item_ms": 145.4, "items_read": 5}
+{"type": "Idle", "t": 1016.301, "step_ms": 3.0, "visible": false, "hud_ms": 0.9}
+{"type": "Idle", "t": 1019.446, "step_ms": 153.9, "visible": false, "hud_ms": 151.1}
+{"type": "Idle", "t": 1019.977, "step_ms": 191.4, "visible": false, "item_ms": 188.8, "items_read": 6}
+{"type": "Idle", "t": 1025.221, "step_ms": 178.9, "visible": false, "item_ms": 173.3, "items_read": 6}
+{"type": "Idle", "t": 1030.433, "step_ms": 164.2, "visible": false, "item_ms": 156.3, "items_read": 7}
+{"type": "Idle", "t": 1032.003, "step_ms": 65.5, "visible": false, "hud_ms": 59.3}
+{"type": "Idle", "t": 1035.156, "step_ms": 161.2, "visible": false, "hud_ms": 158.9}
+{"type": "Idle", "t": 1035.675, "step_ms": 77.7, "visible": false, "item_ms": 73.5, "items_read": 7}
+{"type": "Idle", "t": 1040.923, "step_ms": 174.9, "visible": false, "item_ms": 171.4, "items_read": 7}
+{"type": "Idle", "t": 1041.414, "step_ms": 72.3, "visible": false, "hud_ms": 68.4}
+{"type": "Idle", "t": 1044.555, "step_ms": 71.9, "visible": false, "hud_ms": 69.6}
+{"type": "Idle", "t": 1046.131, "step_ms": 215.8, "visible": false, "item_ms": 208.6, "items_read": 6}
+{"type": "Idle", "t": 1051.358, "step_ms": 62.9, "visible": false, "item_ms": 59.3, "items_read": 6}
+{"type": "Idle", "t": 1056.524, "step_ms": 69.6, "visible": false, "item_ms": 65.7, "items_read": 6}
+{"type": "Idle", "t": 1060.171, "step_ms": 96.8, "visible": false, "hud_ms": 93.1}
+{"type": "Idle", "t": 1061.753, "step_ms": 103.4, "visible": false, "item_ms": 100.5, "items_read": 6}
+{"type": "Idle", "t": 1063.298, "step_ms": 75.9, "visible": false, "hud_ms": 71.3}
+{"type": "Idle", "t": 1066.45, "step_ms": 70.5, "visible": false, "hud_ms": 67.7}
+{"type": "Idle", "t": 1066.961, "step_ms": 84.8, "visible": false, "item_ms": 77.6, "items_read": 6}
+{"type": "Idle", "t": 1072.21, "step_ms": 68.2, "visible": false, "item_ms": 65.9, "items_read": 6}
+{"type": "Idle", "t": 1077.373, "step_ms": 70.8, "visible": false, "item_ms": 65.2, "items_read": 6}
+{"type": "Idle", "t": 1082.621, "step_ms": 67.9, "visible": false, "item_ms": 63.3, "items_read": 6}
+{"type": "Idle", "t": 1085.233, "step_ms": 181.5, "visible": false, "hud_ms": 179.3}
+{"type": "Idle", "t": 1087.856, "step_ms": 68.4, "visible": false, "item_ms": 63.0, "items_read": 6}
+{"type": "Idle", "t": 1088.388, "step_ms": 86.4, "visible": false, "hud_ms": 84.5}
+{"type": "Idle", "t": 1093.094, "step_ms": 123.0, "visible": false, "item_ms": 120.2, "items_read": 2}
+{"type": "Idle", "t": 1098.274, "step_ms": 145.7, "visible": false, "item_ms": 140.2, "items_read": 2}
+{"type": "Idle", "t": 1103.528, "step_ms": 157.1, "visible": false, "item_ms": 155.2, "items_read": 2}
+{"type": "Idle", "t": 1108.726, "step_ms": 130.6, "visible": false, "item_ms": 128.7, "items_read": 2}
+{"type": "Idle", "t": 1110.293, "step_ms": 102.4, "visible": false, "hud_ms": 99.1}
+{"type": "Idle", "t": 1113.443, "step_ms": 136.4, "visible": false, "hud_ms": 132.7}
+{"type": "Idle", "t": 1113.964, "step_ms": 292.2, "visible": false, "item_ms": 287.8, "items_read": 4}
+{"type": "Idle", "t": 1119.232, "step_ms": 59.5, "visible": false, "item_ms": 56.1, "items_read": 4}
+{"type": "Idle", "t": 1119.753, "step_ms": 74.1, "visible": false, "hud_ms": 72.1}
+{"type": "Idle", "t": 1122.903, "step_ms": 74.1, "visible": false, "hud_ms": 71.2}
+{"type": "Idle", "t": 1124.477, "step_ms": 63.8, "visible": false, "item_ms": 62.0, "items_read": 4}
+{"type": "Idle", "t": 1126.043, "step_ms": 71.8, "visible": false, "hud_ms": 69.3}
+{"type": "Idle", "t": 1129.188, "step_ms": 140.7, "visible": false, "hud_ms": 138.1}
+{"type": "Idle", "t": 1129.735, "step_ms": 73.1, "visible": false, "item_ms": 70.2, "items_read": 4}
+{"type": "Idle", "t": 1134.966, "step_ms": 59.1, "visible": false, "item_ms": 56.2, "items_read": 4}
+{"type": "Idle", "t": 1140.189, "step_ms": 76.0, "visible": false, "item_ms": 72.8, "items_read": 4}
+{"type": "Idle", "t": 1145.441, "step_ms": 63.2, "visible": false, "item_ms": 58.9, "items_read": 4}
+{"type": "Idle", "t": 1150.685, "step_ms": 131.1, "visible": false, "item_ms": 124.3, "items_read": 4}
+{"type": "Idle", "t": 1154.315, "step_ms": 200.7, "visible": false, "hud_ms": 195.4}
+{"type": "Idle", "t": 1155.9, "step_ms": 65.0, "visible": false, "item_ms": 62.8, "items_read": 4}
+{"type": "Idle", "t": 1161.139, "step_ms": 63.9, "visible": false, "item_ms": 60.7, "items_read": 4}
+{"type": "Idle", "t": 1166.35, "step_ms": 79.5, "visible": false, "item_ms": 75.0, "items_read": 4}
+{"type": "Idle", "t": 1171.594, "step_ms": 97.3, "visible": false, "item_ms": 90.2, "items_read": 4}
+{"type": "Idle", "t": 1176.81, "step_ms": 74.3, "visible": false, "item_ms": 68.3, "items_read": 4}
+{"type": "Idle", "t": 1182.002, "step_ms": 109.9, "visible": false, "item_ms": 102.7, "items_read": 4}
+{"type": "Idle", "t": 1182.53, "step_ms": 137.5, "visible": false, "hud_ms": 135.2}
+{"type": "Idle", "t": 1185.71, "step_ms": 89.6, "visible": false, "hud_ms": 87.3}
+{"type": "Idle", "t": 1187.251, "step_ms": 84.8, "visible": false, "item_ms": 82.2, "items_read": 4}
+{"type": "Idle", "t": 1191.959, "step_ms": 135.9, "visible": false, "hud_ms": 128.4}
+{"type": "Idle", "t": 1192.474, "step_ms": 79.6, "visible": false, "item_ms": 75.7, "items_read": 4}
+{"type": "Idle", "t": 1195.079, "step_ms": 77.5, "visible": false, "hud_ms": 72.0}
+{"type": "Idle", "t": 1197.691, "step_ms": 70.0, "visible": false, "item_ms": 67.8, "items_read": 4}
+{"type": "Idle", "t": 1202.946, "step_ms": 59.0, "visible": false, "item_ms": 56.4, "items_read": 4}
+{"type": "Idle", "t": 1204.514, "step_ms": 78.8, "visible": false, "hud_ms": 75.9}
+{"type": "Idle", "t": 1208.194, "step_ms": 76.0, "visible": false, "item_ms": 66.3, "items_read": 4}
+{"type": "Idle", "t": 1210.813, "step_ms": 50.5, "visible": false, "hud_ms": 48.7}
+{"type": "Idle", "t": 1213.43, "step_ms": 80.8, "visible": false, "item_ms": 79.0, "items_read": 4}
+{"type": "Idle", "t": 1217.104, "step_ms": 141.7, "visible": false, "hud_ms": 139.5}
+{"type": "Idle", "t": 1218.668, "step_ms": 199.5, "visible": false, "item_ms": 195.7, "items_read": 6}
+{"type": "Idle", "t": 1223.384, "step_ms": 72.8, "visible": false, "hud_ms": 69.3}
+{"type": "Idle", "t": 1223.908, "step_ms": 182.5, "visible": false, "item_ms": 176.1, "items_read": 5}
+{"type": "Idle", "t": 1229.127, "step_ms": 84.7, "visible": false, "item_ms": 80.3, "items_read": 5}
+{"type": "Idle", "t": 1229.659, "step_ms": 123.5, "visible": false, "hud_ms": 118.4}
+{"type": "Idle", "t": 1232.779, "step_ms": 95.7, "visible": false, "hud_ms": 91.0}
+{"type": "Idle", "t": 1234.364, "step_ms": 65.6, "visible": false, "item_ms": 63.3, "items_read": 5}
+{"type": "Idle", "t": 1235.935, "step_ms": 86.3, "visible": false, "hud_ms": 82.6}
+{"type": "Idle", "t": 1239.607, "step_ms": 61.7, "visible": false, "item_ms": 57.8, "items_read": 5}
+{"type": "Idle", "t": 1244.607, "step_ms": 65.7, "visible": false, "item_ms": 63.6, "items_read": 5}
+{"type": "Idle", "t": 1245.396, "step_ms": 52.9, "visible": false, "hud_ms": 50.4}
+{"type": "Idle", "t": 1248.559, "step_ms": 74.2, "visible": false, "hud_ms": 70.3}
+{"type": "Idle", "t": 1249.881, "step_ms": 210.0, "visible": false, "item_ms": 208.1, "items_read": 6}
+{"type": "Idle", "t": 1255.088, "step_ms": 202.6, "visible": false, "item_ms": 198.3, "items_read": 6}
+{"type": "Idle", "t": 1257.978, "step_ms": 98.4, "visible": false, "hud_ms": 93.0}
+{"type": "Idle", "t": 1260.33, "step_ms": 72.6, "visible": false, "item_ms": 67.7, "items_read": 6}
+{"type": "Idle", "t": 1264.267, "step_ms": 85.6, "visible": false, "hud_ms": 83.5}
+{"type": "Idle", "t": 1265.581, "step_ms": 73.8, "visible": false, "item_ms": 69.4, "items_read": 6}
+{"type": "Idle", "t": 1270.849, "step_ms": 84.5, "visible": false, "item_ms": 81.7, "items_read": 6}
+{"type": "Idle", "t": 1273.709, "step_ms": 36.5, "visible": false, "hud_ms": 33.8}
+{"type": "Idle", "t": 1276.095, "step_ms": 68.8, "visible": false, "item_ms": 66.3, "items_read": 6}
+{"type": "Idle", "t": 1280.018, "step_ms": 26.5, "visible": false, "hud_ms": 21.8}
+{"type": "Idle", "t": 1281.345, "step_ms": 67.7, "visible": false, "item_ms": 62.0, "items_read": 6}
+{"type": "Idle", "t": 1286.551, "step_ms": 52.2, "visible": false, "item_ms": 48.3, "items_read": 6}
+{"type": "Idle", "t": 1289.42, "step_ms": 86.8, "visible": false, "hud_ms": 84.1}
+{"type": "Idle", "t": 1291.768, "step_ms": 53.6, "visible": false, "item_ms": 49.9, "items_read": 6}
+{"type": "Idle", "t": 1295.652, "step_ms": 45.9, "visible": false, "hud_ms": 42.0}
+{"type": "Idle", "t": 1296.985, "step_ms": 53.5, "visible": false, "item_ms": 51.6, "items_read": 6}
+{"type": "Idle", "t": 1298.841, "step_ms": 39.8, "visible": false, "hud_ms": 38.0}
+{"type": "Idle", "t": 1302.222, "step_ms": 87.6, "visible": false, "item_ms": 81.7, "items_read": 6}
+{"type": "Idle", "t": 1307.49, "step_ms": 116.0, "visible": false, "item_ms": 112.9, "items_read": 6}
+{"type": "AdviceReady", "t": 1309.587, "step_ms": 6561.0, "visible": true, "latency_ms": {"gate": 2.4, "cards": 6538.3, "advise": 18.3}, "stage": "4-2", "cards": [[], ["DA_PlotArmor"], ["DA_URF"]], "top": "DA_URF", "reroll": {"action": "REROLL", "slot": 1}, "plans": {"Muốn lên 9 / Mạnh ngay, chơi ở 8 / Reroll / Thiếu tiền lên cấp": "DA_URF"}, "items": {"completed": ["DA_IonicSpark", "DA_AdaptiveHelm", "DA_HandOfJustice"], "components": ["DA_Component_GiantsBelt", "DA_Component_NegatronCloak", "DA_Component_NegatronCloak"]}}
+{"type": "AdviceReady", "t": 1316.671, "step_ms": 7107.7, "visible": true, "latency_ms": {"gate": 1.9, "cards": 7086.4, "advise": 18.0}, "stage": "4-2", "cards": [["DA_18_DuoQueue"], ["DA_HealingOrbsII"], ["DA_CyberneticImplants_Gold"]], "top": "DA_CyberneticImplants_Gold", "reroll": {"action": "REROLL", "slot": 0}, "plans": {"Muốn lên 9": "DA_18_DuoQueue", "Mạnh ngay, chơi ở 8 / Reroll / Thiếu tiền lên cấp": "DA_CyberneticImplants_Gold"}, "items": {"completed": ["DA_IonicSpark", "DA_AdaptiveHelm", "DA_HandOfJustice"], "components": ["DA_Component_GiantsBelt", "DA_Component_NegatronCloak", "DA_Component_NegatronCloak"]}}
+{"type": "AdviceReady", "t": 1327.195, "step_ms": 4661.8, "visible": true, "latency_ms": {"gate": 1.6, "cards": 4614.9, "advise": 43.7}, "stage": "4-2", "cards": [["DA_GlassCannon_Gold"], ["DA_HealingOrbsII"], ["DA_CyberneticImplants_Gold"]], "top": "DA_CyberneticImplants_Gold", "reroll": {"action": "PICK", "slot": 2}, "plans": {"Muốn lên 9 / Mạnh ngay, chơi ở 8 / Reroll / Thiếu tiền lên cấp": "DA_CyberneticImplants_Gold"}, "items": {"completed": ["DA_IonicSpark", "DA_AdaptiveHelm", "DA_HandOfJustice"], "components": ["DA_Component_GiantsBelt", "DA_Component_NegatronCloak", "DA_Component_NegatronCloak"]}}
+{"type": "Cleared", "t": 1334.2, "step_ms": 317.5, "visible": false, "hud_ms": 162.3, "item_ms": 59.0, "items_read": 6}
+{"type": "Idle", "t": 1337.419, "step_ms": 153.7, "visible": false, "hud_ms": 151.0}
+{"type": "Idle", "t": 1339.262, "step_ms": 210.7, "visible": false, "item_ms": 208.2, "items_read": 7}
+{"type": "Idle", "t": 1343.702, "step_ms": 74.5, "visible": false, "hud_ms": 72.2}
+{"type": "Idle", "t": 1344.502, "step_ms": 62.5, "visible": false, "item_ms": 57.4, "items_read": 7}
+{"type": "Idle", "t": 1346.834, "step_ms": 64.1, "visible": false, "hud_ms": 61.7}
+{"type": "Idle", "t": 1349.68, "step_ms": 58.5, "visible": false, "item_ms": 55.3, "items_read": 7}
+{"type": "Idle", "t": 1354.909, "step_ms": 64.1, "visible": false, "item_ms": 61.5, "items_read": 7}
+{"type": "Idle", "t": 1356.224, "step_ms": 93.5, "visible": false, "hud_ms": 88.8}
+{"type": "Idle", "t": 1360.143, "step_ms": 64.0, "visible": false, "item_ms": 62.2, "items_read": 7}
+{"type": "Idle", "t": 1362.504, "step_ms": 222.6, "visible": false, "hud_ms": 213.6}
+{"type": "Idle", "t": 1365.372, "step_ms": 73.7, "visible": false, "item_ms": 70.5, "items_read": 7}
+{"type": "Idle", "t": 1370.608, "step_ms": 72.4, "visible": false, "item_ms": 70.3, "items_read": 7}
+{"type": "Idle", "t": 1375.044, "step_ms": 34.4, "visible": false, "hud_ms": 28.4}
+{"type": "Idle", "t": 1375.85, "step_ms": 73.8, "visible": false, "item_ms": 70.1, "items_read": 7}
+{"type": "Idle", "t": 1378.194, "step_ms": 32.1, "visible": false, "hud_ms": 26.5}
+{"type": "Idle", "t": 1381.093, "step_ms": 70.1, "visible": false, "item_ms": 67.9, "items_read": 7}
+{"type": "Idle", "t": 1386.33, "step_ms": 61.3, "visible": false, "item_ms": 56.4, "items_read": 7}
+{"type": "Idle", "t": 1387.654, "step_ms": 69.3, "visible": false, "hud_ms": 66.8}
+{"type": "Idle", "t": 1390.759, "step_ms": 84.3, "visible": false, "hud_ms": 79.2}
+{"type": "Idle", "t": 1391.557, "step_ms": 57.4, "visible": false, "item_ms": 54.3, "items_read": 7}
+{"type": "Idle", "t": 1393.905, "step_ms": 46.4, "visible": false, "hud_ms": 43.0}
+{"type": "Idle", "t": 1396.785, "step_ms": 63.8, "visible": false, "item_ms": 58.3, "items_read": 7}
+{"type": "Idle", "t": 1401.911, "step_ms": 51.5, "visible": false, "item_ms": 45.9, "items_read": 7}
+{"type": "Idle", "t": 1407.158, "step_ms": 60.2, "visible": false, "item_ms": 54.9, "items_read": 7}
+{"type": "Idle", "t": 1412.426, "step_ms": 81.2, "visible": false, "item_ms": 79.3, "items_read": 7}
+{"type": "Idle", "t": 1412.677, "step_ms": 109.5, "visible": false, "hud_ms": 106.5}
+{"type": "Idle", "t": 1417.644, "step_ms": 60.5, "visible": false, "item_ms": 55.7, "items_read": 7}
+{"type": "Idle", "t": 1418.951, "step_ms": 88.5, "visible": false, "hud_ms": 85.7}
+{"type": "Idle", "t": 1422.097, "step_ms": 84.7, "visible": false, "hud_ms": 82.4}
+{"type": "Idle", "t": 1422.88, "step_ms": 176.0, "visible": false, "item_ms": 173.8, "items_read": 5}
+{"type": "Idle", "t": 1428.095, "step_ms": 60.6, "visible": false, "item_ms": 55.9, "items_read": 5}
+{"type": "Idle", "t": 1433.334, "step_ms": 58.7, "visible": false, "item_ms": 55.7, "items_read": 5}
+{"type": "Idle", "t": 1438.572, "step_ms": 217.4, "visible": false, "item_ms": 213.6, "items_read": 5}
+{"type": "Idle", "t": 1443.81, "step_ms": 65.0, "visible": false, "item_ms": 62.0, "items_read": 5}
+{"type": "Idle", "t": 1444.054, "step_ms": 26.1, "visible": false, "hud_ms": 22.7}
+{"type": "Idle", "t": 1447.19, "step_ms": 68.2, "visible": false, "hud_ms": 66.3}
+{"type": "Idle", "t": 1449.046, "step_ms": 95.8, "visible": false, "item_ms": 89.0, "items_read": 5}
+{"type": "Idle", "t": 1454.304, "step_ms": 93.3, "visible": false, "item_ms": 87.0, "items_read": 5}
+{"type": "Idle", "t": 1459.55, "step_ms": 79.3, "visible": false, "item_ms": 75.2, "items_read": 5}
+{"type": "Idle", "t": 1464.553, "step_ms": 98.0, "visible": false, "item_ms": 94.6, "items_read": 5}
+{"type": "Idle", "t": 1469.768, "step_ms": 65.7, "visible": false, "item_ms": 59.7, "items_read": 5}
+{"type": "Idle", "t": 1472.393, "step_ms": 74.3, "visible": false, "hud_ms": 72.4}
+{"type": "Idle", "t": 1475.011, "step_ms": 81.6, "visible": false, "item_ms": 78.9, "items_read": 5}
+{"type": "Idle", "t": 1478.674, "step_ms": 112.6, "visible": false, "hud_ms": 110.2}
+{"type": "Idle", "t": 1480.263, "step_ms": 64.1, "visible": false, "item_ms": 61.4, "items_read": 5}
+{"type": "Idle", "t": 1481.845, "step_ms": 95.6, "visible": false, "hud_ms": 91.4}
+{"type": "Idle", "t": 1484.965, "step_ms": 53.0, "visible": false, "hud_ms": 48.1}
+{"type": "Idle", "t": 1485.268, "step_ms": 151.5, "visible": false, "item_ms": 149.1, "items_read": 5}
+{"type": "Idle", "t": 1488.156, "step_ms": 93.5, "visible": false, "hud_ms": 91.0}
+{"type": "Idle", "t": 1490.503, "step_ms": 130.6, "visible": false, "item_ms": 127.0, "items_read": 5}
+{"type": "Idle", "t": 1491.285, "step_ms": 58.3, "visible": false, "hud_ms": 54.3}
+{"type": "Idle", "t": 1494.425, "step_ms": 65.6, "visible": false, "hud_ms": 61.5}
+{"type": "Idle", "t": 1495.74, "step_ms": 146.1, "visible": false, "item_ms": 142.5, "items_read": 5}
+{"type": "Idle", "t": 1497.546, "step_ms": 26.6, "visible": false, "hud_ms": 23.6}
+{"type": "Idle", "t": 1500.68, "step_ms": 191.3, "visible": false, "hud_ms": 186.5}
+{"type": "Idle", "t": 1500.958, "step_ms": 70.9, "visible": false, "item_ms": 67.9, "items_read": 5}
+{"type": "Idle", "t": 1503.816, "step_ms": 70.1, "visible": false, "hud_ms": 67.5}
+{"type": "Idle", "t": 1506.138, "step_ms": 129.4, "visible": false, "item_ms": 125.7, "items_read": 5}
+{"type": "Idle", "t": 1506.928, "step_ms": 64.2, "visible": false, "hud_ms": 60.5}
+{"type": "Idle", "t": 1510.057, "step_ms": 57.8, "visible": false, "hud_ms": 54.9}
+{"type": "Idle", "t": 1511.342, "step_ms": 69.6, "visible": false, "item_ms": 65.7, "items_read": 5}
+{"type": "Idle", "t": 1513.157, "step_ms": 33.0, "visible": false, "hud_ms": 29.8}
+{"type": "Idle", "t": 1516.301, "step_ms": 25.2, "visible": false, "hud_ms": 19.3}
+{"type": "Idle", "t": 1516.559, "step_ms": 217.2, "visible": false, "item_ms": 213.0, "items_read": 6}
+{"type": "Idle", "t": 1519.412, "step_ms": 192.9, "visible": false, "hud_ms": 189.6}
+{"type": "Idle", "t": 1521.787, "step_ms": 81.6, "visible": false, "item_ms": 76.7, "items_read": 6}
+{"type": "Idle", "t": 1522.569, "step_ms": 110.4, "visible": false, "hud_ms": 104.0}
+{"type": "Idle", "t": 1527.023, "step_ms": 77.2, "visible": false, "item_ms": 69.6, "items_read": 6}
+{"type": "Idle", "t": 1528.842, "step_ms": 165.1, "visible": false, "hud_ms": 159.2}
+{"type": "Idle", "t": 1532.01, "step_ms": 72.7, "visible": false, "hud_ms": 70.1}
+{"type": "Idle", "t": 1532.271, "step_ms": 67.1, "visible": false, "item_ms": 64.7, "items_read": 6}
+{"type": "Idle", "t": 1537.511, "step_ms": 63.4, "visible": false, "item_ms": 61.2, "items_read": 6}
+{"type": "Idle", "t": 1542.699, "step_ms": 62.0, "visible": false, "item_ms": 57.9, "items_read": 6}
+{"type": "Idle", "t": 1544.517, "step_ms": 52.7, "visible": false, "hud_ms": 50.1}
+{"type": "Idle", "t": 1547.634, "step_ms": 95.2, "visible": false, "hud_ms": 90.5}
+{"type": "Idle", "t": 1547.868, "step_ms": 225.3, "visible": false, "item_ms": 220.8, "items_read": 7}
+{"type": "Idle", "t": 1553.084, "step_ms": 66.8, "visible": false, "item_ms": 64.2, "items_read": 7}
+{"type": "Idle", "t": 1557.003, "step_ms": 120.5, "visible": false, "hud_ms": 114.5}
+{"type": "Idle", "t": 1558.295, "step_ms": 126.2, "visible": false, "item_ms": 123.9, "items_read": 7}
+{"type": "Idle", "t": 1563.253, "step_ms": 145.7, "visible": false, "hud_ms": 139.5}
+{"type": "Idle", "t": 1563.523, "step_ms": 75.6, "visible": false, "item_ms": 71.0, "items_read": 7}
+{"type": "Idle", "t": 1566.412, "step_ms": 56.2, "visible": false, "hud_ms": 54.3}
+{"type": "Idle", "t": 1568.772, "step_ms": 127.1, "visible": false, "item_ms": 123.7, "items_read": 7}
+{"type": "Idle", "t": 1573.973, "step_ms": 101.7, "visible": false, "item_ms": 95.4, "items_read": 7}
+{"type": "Idle", "t": 1578.987, "step_ms": 77.6, "visible": false, "item_ms": 74.2, "items_read": 7}
+{"type": "Idle", "t": 1584.205, "step_ms": 73.2, "visible": false, "item_ms": 71.2, "items_read": 7}
+{"type": "Idle", "t": 1585.26, "step_ms": 76.9, "visible": false, "hud_ms": 69.2}
+{"type": "Idle", "t": 1588.409, "step_ms": 26.4, "visible": false, "hud_ms": 20.1}
+{"type": "Idle", "t": 1589.47, "step_ms": 59.5, "visible": false, "item_ms": 56.8, "items_read": 7}
+{"type": "Idle", "t": 1591.575, "step_ms": 35.0, "visible": false, "hud_ms": 32.5}
+{"type": "Idle", "t": 1594.695, "step_ms": 95.9, "visible": false, "hud_ms": 31.3, "item_ms": 58.2, "items_read": 7}
+{"type": "Idle", "t": 1599.877, "step_ms": 69.5, "visible": false, "item_ms": 66.4, "items_read": 7}
+{"type": "Idle", "t": 1600.915, "step_ms": 43.1, "visible": false, "hud_ms": 27.1}
+{"type": "Idle", "t": 1604.097, "step_ms": 92.9, "visible": false, "hud_ms": 87.9}
+{"type": "Idle", "t": 1604.878, "step_ms": 68.2, "visible": false, "item_ms": 65.7, "items_read": 7}
+{"type": "Idle", "t": 1607.22, "step_ms": 67.7, "visible": false, "hud_ms": 63.3}
+{"type": "Idle", "t": 1610.099, "step_ms": 142.2, "visible": false, "item_ms": 139.0, "items_read": 7}
+{"type": "Idle", "t": 1610.378, "step_ms": 100.3, "visible": false, "hud_ms": 97.6}
+{"type": "Idle", "t": 1613.516, "step_ms": 113.5, "visible": false, "hud_ms": 111.3}
+{"type": "Idle", "t": 1615.333, "step_ms": 179.9, "visible": false, "item_ms": 175.5, "items_read": 7}
+{"type": "Idle", "t": 1620.585, "step_ms": 57.5, "visible": false, "item_ms": 55.6, "items_read": 7}
+{"type": "Idle", "t": 1622.933, "step_ms": 178.0, "visible": false, "hud_ms": 175.9}
+{"type": "Idle", "t": 1625.818, "step_ms": 59.5, "visible": false, "item_ms": 55.7, "items_read": 7}
+{"type": "Idle", "t": 1626.079, "step_ms": 24.0, "visible": false, "hud_ms": 21.7}
+{"type": "Idle", "t": 1629.21, "step_ms": 134.6, "visible": false, "hud_ms": 132.6}
+{"type": "Idle", "t": 1631.045, "step_ms": 123.8, "visible": false, "item_ms": 121.5, "items_read": 7}
+{"type": "Idle", "t": 1632.359, "step_ms": 23.8, "visible": false, "hud_ms": 21.4}
+{"type": "Idle", "t": 1635.55, "step_ms": 71.8, "visible": false, "hud_ms": 67.0}
+{"type": "Idle", "t": 1636.083, "step_ms": 102.6, "visible": false, "item_ms": 97.5, "items_read": 7}
+{"type": "Idle", "t": 1638.701, "step_ms": 109.8, "visible": false, "hud_ms": 103.9}
+{"type": "Idle", "t": 1641.319, "step_ms": 89.2, "visible": false, "item_ms": 84.5, "items_read": 7}
+{"type": "Idle", "t": 1641.84, "step_ms": 30.8, "visible": false, "hud_ms": 28.0}
+{"type": "Idle", "t": 1644.967, "step_ms": 142.1, "visible": false, "hud_ms": 138.6}
+{"type": "Idle", "t": 1646.551, "step_ms": 90.8, "visible": false, "item_ms": 85.1, "items_read": 7}
+{"type": "Idle", "t": 1648.112, "step_ms": 52.5, "visible": false, "hud_ms": 48.0}
+{"type": "Idle", "t": 1651.264, "step_ms": 30.2, "visible": false, "hud_ms": 27.6}
+{"type": "Idle", "t": 1651.764, "step_ms": 88.4, "visible": false, "item_ms": 86.0, "items_read": 7}
+{"type": "Idle", "t": 1654.363, "step_ms": 45.5, "visible": false, "hud_ms": 42.9}
+{"type": "Idle", "t": 1656.983, "step_ms": 88.7, "visible": false, "item_ms": 81.4, "items_read": 7}
+{"type": "Idle", "t": 1657.506, "step_ms": 58.2, "visible": false, "hud_ms": 55.8}
+{"type": "Idle", "t": 1660.652, "step_ms": 29.8, "visible": false, "hud_ms": 26.7}
+{"type": "Idle", "t": 1662.198, "step_ms": 75.6, "visible": false, "item_ms": 71.0, "items_read": 7}
+{"type": "Idle", "t": 1663.773, "step_ms": 26.0, "visible": false, "hud_ms": 22.4}
+{"type": "Idle", "t": 1666.905, "step_ms": 29.7, "visible": false, "hud_ms": 25.5}
+{"type": "Idle", "t": 1667.387, "step_ms": 73.8, "visible": false, "item_ms": 71.4, "items_read": 7}

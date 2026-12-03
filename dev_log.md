@@ -4,7 +4,7 @@
 > Kế hoạch hiện hành và việc tồn đọng giữa các phiên:
 > [`docs/next-steps.md`](docs/next-steps.md).
 >
-> Cập nhật: **2026-11-14** · 1139 test xanh. Mục 1–13 và "Dự kiến triển khai"
+> Cập nhật: **2026-12-02** · 1248 test xanh. Mục 1–13 và "Dự kiến triển khai"
 > viết lúc 2026-09-07, giữ làm lịch sử.
 
 ---
@@ -15,7 +15,7 @@
 |---|---|
 | **Track A** — lõi offline, không cần game | ✅ **Xong** |
 | **Track B** — cần máy đang chạy TFT | ✅ Đường ống vision chạy trên VOD (09-09). Probe client standalone xong (10-13, 10-15), xem [mục 14](#14-probe-client-standalone-wgc-chạy-hud-chậm-khi-game-chạy). Tập tự quay đã có: 9 ván development có nhãn. Đọc HUD chỉ nhận dạng: 54 ms (máy rảnh). Vỏ live `run_live.py` đã có (mục 19–21) |
-| Nút thắt hiện tại | Chưa chạy `run_live.py` trên ván thật |
+| Nút thắt hiện tại | Đã chạy `run_live.py` 3 ván thật (12-01), không dính Vanguard. Hai chỗ chậm của ván 3 (tộc/hệ ~2,5 s, thẻ nhiều bậc ~1,5 s) đã sửa trên video (12-02, mục 23); chưa có ván live để đo lại vì đã đổi set |
 
 ---
 
@@ -48,6 +48,8 @@
 | 11-10 | `790828f`…`a5c5424` | Bộ đọc thẻ hybrid (OCR trước, Gemini cho ô chưa chắc), replay mặc định hybrid; chấm mỗi video theo patch của nó; dữ liệu 18.6 |
 | 11-13 → 11-14 | `fbb019c`…`a14b64a` | Duyệt lại 18.6, `econ_type`, nhãn hướng; gợi ý theo hướng (mục 16); đọc lõi đã chọn 15/15 (mục 17); hiện gợi ý theo hướng (mục 18); SPEC v4 |
 | 11-14 → 11-16 | `c58e68d`…`9edabfb` | Vỏ live `run_live.py` (mục 19); màn chọn lõi đóng theo dấu hiệu, lõi Vận Mệnh (mục 20); live mặc định hybrid, đo indra-ocr 222/2/1 → loại (mục 21); log gắn nguồn + `tools/live_latency_report.py` |
+| 12-01 | `2bfa3e2`…`35e4346` | 3 ván live trên máy test, không dính Vanguard; chỉ OCR dải tiêu đề thẻ, đọc tộc/hệ một lần mỗi màn, chốt thẻ khi tiêu đề đọc giống nhau hai khung (mục 22) |
+| 12-02 | `9af1b00`…HEAD | Đọc bảng tộc/hệ theo dòng (ổn định 57% → 99%); chốt thẻ nhiều bậc từ tiêu đề theo vòng chào + bậc hiếm (65/74 không phải OCR cả thẻ); metric bắt reroll tính cả lần đọc sớm hơn nhãn (mục 23) |
 
 ---
 
@@ -739,6 +741,100 @@ Máy đo có Ryzen 9 8945H, 28 GB RAM, không có GPU NVIDIA.
 - **Kết luận theo số đo:** giữ RapidOCR. indra nhanh hơn gần 2 lần, nhưng chỉ đáng cân nhắc nếu chặn được lỗi lẫn I/II/III.
 - **Giới hạn:** đây là tập development nơi RapidOCR đã được chỉnh, nên RapidOCR có lợi thế sân nhà; ảnh là JPG nén.
 - **Chandra:** đo tiếp trên Modal bằng `CHANDRA_URL`.
+
+### 22. Ván live đầu tiên: đọc thẻ chậm vì OCR cả thẻ; chỉ đọc tiêu đề, chốt thẻ theo tên
+
+2026-12-01, ngày cuối của patch 18.6 (hôm sau đổi set). Người chơi chạy `run_live.py` 3 ván trên máy test (không có khoá Gemini, cùng setting với các video `minh_*`). **Không dính Vanguard.** HUD khi game chạy: p50 48 ms, p90 99 ms (trước đây 15–26 s, §14). Log: `data/live_logs/live-20261201-{181022,193112,214311}.jsonl`.
+
+**Ván 1–2 (code cũ):** bước `cards` mất 2,8–7,1 s mỗi lần đọc, so với 0,6–0,9 s khi phát lại video trên máy dev. Máy không có khoá Gemini, nên Gemini báo lỗi ngay và toàn bộ thời gian là OCR. Đo lại trên `minh_06` (máy dev): mỗi ô ~250 ms (det ~125 ms, rec đọc cả 4–5 dòng mô tả), bảng tộc/hệ ~450 ms và **bị đọc lại sau mỗi lần reroll**.
+
+| Thay đổi (`dfde1d2`) | Lý do / số đo |
+|---|---|
+| Chỉ nhận dạng dải tiêu đề (28% trên của ô chữ), không det | Tên lõi luôn ở dòng đầu; `body` chỉ vào log. 2373 lượt đọc trên 12 video: ~8 ms so với ~230 ms |
+| Lõi thuộc họ nhiều bậc (I/II/III, +/++; 102/258 lõi) vẫn đọc cả thẻ | Rec không det rơi chữ "I" ở 71/2373 lượt (III → II, II → I), giống lỗi của indra-ocr ở §21. Phóng to hay cắt sát dải đều không sửa được (tốt nhất 48/73) |
+| Đọc tộc/hệ một lần mỗi màn | Bàn cờ không đổi khi đang chọn lõi. Thử đọc ngay lúc vào màn thì lệch 12/24 màn so với lúc đọc thẻ (bảng chưa hiện ổn) → bỏ, giữ ở lần đọc thẻ đầu |
+| Chốt thẻ khi tiêu đề đọc ra cùng một tên mới ở 2 khung liên tiếp | Trước đó ô chỉ được đọc khi ảnh yên 3 khung. **Con trỏ chuột** lướt qua chữ làm ảnh ô lệch ~7 (ngưỡng 2), nên các ô hiện lần lượt, trễ tới 1,5 s (`minh_06` 4-2). Đo bằng trung vị hay bỏ 15% pixel lệch nhất đều không tách được con trỏ khỏi đuôi animation. Ô chốt sớm vẫn được đọc lại một lần khi ảnh yên, để icon cho dải lõi đã chọn cắt từ khung không trượt |
+| Log thêm `card_0..2`, `traits`, `peek` | Biết ô nào được đọc và tốn bao nhiêu |
+
+**Kiểm tra trên 5 video verified** (`dat_01`, `minh_03`–`06`, chấm lại run đã lưu với dung sai 0,5 s trước mốc nhãn):
+
+| | Trước | Sau |
+|---|---|---|
+| Độ chính xác thẻ | 0,90–1,0 | 0,97–1,0 |
+| Bắt reroll | dat_01 0,57, minh_03 0,67 | 0,86, 0,83 (các video khác giữ 1,0) |
+| Độ trễ p95 tới lần đọc đúng | 0,79–4,18 s | 0,54–0,90 s |
+
+Không có `wrong_silent` mới. **Lưu ý metric:** `evaluate()` chỉ tính lần đọc từ `at_s` của offer (trừ offer đầu) cho `reroll_recall` và `offers_never_correct`; đọc nhanh hơn mốc nhãn bị tính là sót, dù docstring ghi "đọc nhanh hơn nhãn không phải lỗi". Chấm nguyên bản thì minh_04/minh_05 trông như tụt bắt reroll. Chưa sửa metric.
+
+**Ván 3 (code mới, `live-20261201-214311`):**
+
+| Lần đọc | Ván 1–2 | Ván 3 |
+|---|---|---|
+| Ô lõi một bậc | (cả bước 2,8–7,1 s) | **17–35 ms** |
+| Ô lõi nhiều bậc (đọc cả thẻ) | | 1,35–1,9 s |
+| Bảng tộc/hệ (lần đầu mỗi màn) | | 2,45–2,6 s |
+| Reroll | 2,8–7,1 s | 17 ms – 1,7 s |
+| Lần đọc đầu mỗi màn | 3,4–6,5 s | 2,6–4,6 s |
+
+Khi game chạy, OCR có det chậm ~6 lần so với máy dev rảnh (250 ms → 1,4–1,9 s), còn rec không det chỉ chậm ~2–3 lần (9 ms → 17–35 ms).
+
+**Còn lại (làm trên video, vì 18.6 hết hạn):** bảng tộc/hệ ~2,5 s là phần lớn nhất của lần đọc đầu; thẻ nhiều bậc ~1,5 s. OCR tộc/hệ còn **không ổn định giữa các khung** (cùng màn ra Coven 2 rồi 6); chưa có nhãn tộc/hệ để biết lần nào đúng.
+
+### 23. Bảng tộc/hệ đọc theo dòng; thẻ nhiều bậc chốt bằng vòng chào và bậc hiếm
+
+2026-12-02 (set mới đã ra, làm trên video 18.6). Hai chỗ chậm còn lại của ván live 3 (§22).
+
+**Bảng tộc/hệ (`9af1b00`).** OCR cả khối (det + rec) có hai lỗi làm số lượng nhảy giữa các khung: lấy số ở dòng mốc kích hoạt (`2 > 4 > 6`) làm số lượng, và gán số cho tộc/hệ kế tiếp khi OCR trả tên trước số. Ví dụ `chien_01` 2-1 ra Tiên Hắc Ám 6, thiếu Quái Rừng.
+
+| Thay đổi | Lý do / số đo |
+|---|---|
+| Cắt theo dòng cao cố định (53 px trong crop 238×534 ở 1080p): ô tên x ≥ 132, ô số x 108–134, nửa trên dòng | Bỏ hẳn dòng mốc kích hoạt; số luôn thuộc đúng dòng |
+| Rec không det, hai lô: 10 ô tên, rồi ô số của các dòng khớp tên | 2 lần gọi model thay vì OCR cả khối |
+| Dòng không khớp tên thì bỏ qua dòng đó, không dừng | Tooltip/hiệu ứng che một dòng không làm mất các dòng dưới |
+| Ngưỡng khớp tên tộc/hệ 0,72 (lõi vẫn 0,82) | "Mt Trài" vẫn ra Mặt Trời. Cặp tên tộc/hệ gần nhau nhất giống 0,875 ("thuật sĩ"/"thuật sư"), nên không thêm cặp nhầm |
+
+Trên 12 video (máy dev rảnh): hai khung liền nhau ra cùng kết quả **417/421** (trước 242/421), p50 **112 ms** (trước ~350 ms), 0 lần đọc rỗng trên 457. 4 lần lệch còn lại là tooltip trang bị che bảng (`minh_11`).
+
+**Thẻ nhiều bậc (`f674436`).** Rec không det rơi hậu tố bậc, nên tiêu đề chỉ cho biết **họ** lõi. Kiểm 46 họ trùng tên gốc: 27 họ tách được chỉ bằng **vòng chào** (thường 2-1, Plus 3-2, PlusPlus 4-2), 14 họ chỉ bằng **bậc hiếm** (Phước Lành Vũ Trụ I/II/III cùng chào 3-2/4-2), 2 họ cần cả hai, 3 họ không tách được (Hộp Pandora II Plus/PlusPlus, Quái Thú Bên Trong Nidalee/Sivir). Dữ liệu vòng chào (`augment_rounds.datatft.json`) dùng chung mọi server (người chơi xác nhận).
+
+| Thay đổi | Lý do / số đo |
+|---|---|
+| Bậc hiếm đọc từ **màu icon** thẻ (`src/vision/card_rarity.py`), không phải khung | Khung thẻ là skin (dây leo), giống nhau ở mọi bậc. Icon bạc/xám, vàng, tím-hồng |
+| Chỉ nhận bậc khi **cả ba** icon cùng ra một bậc, icon đủ sáng và không sáng chói | Ba thẻ một lượt chào luôn cùng bậc (124/124 lượt có nhãn). Lúc thẻ đang mở icon kim cương trông như bạc; chuột để lên thẻ làm icon sáng chói. Mỗi 0,1 s từ lúc mở màn trên 12 video: 1017 khung ra bậc, **sai 0**, còn lại "không rõ" |
+| Ưu tiên bậc của **thẻ khác đã chốt** trên cùng màn (ý của người chơi), không có thì dùng màu | Bậc lấy từ dữ liệu nên dùng được cả lúc thẻ đang mở. Hai nguồn khác nhau → đọc cả thẻ |
+| Lọc thành viên họ theo stage (session truyền xuống) **và** bậc; còn đúng một mới nhận | Stage đọc sai thì hai bộ lọc mâu thuẫn, họ rỗng, thẻ được đọc lại cả thẻ |
+
+74 lần đọc thẻ nhiều bậc trên 12 video (máy dev rảnh):
+
+| Nguồn | Không phải OCR cả thẻ | Trung bình |
+|---|---|---|
+| Không có (trước) | 0/74 | 244 ms |
+| Chỉ vòng chào | 34/74 | 132 ms |
+| Vòng + màu icon | 62/74 | 50 ms |
+| Vòng + thẻ đã chốt | 62/74 | 48 ms |
+| **Cả ba** | **65/74** | **40 ms** (p50 9 ms) |
+
+0 thẻ sai. Eval session trên 5 video verified: mọi chỉ số giống hệt trước. 9 thẻ còn đọc cả thẻ: 3 họ không tách được, và lần đọc đầu màn khi thẻ nhiều bậc rơi vào ô đọc trước (chưa có thẻ đã chốt) lúc màu chưa rõ.
+
+**Metric `at_s`.** `reroll_recall`/`offers_never_correct` chỉ tính lần đọc từ `at_s` của chính offer, nên đọc nhanh hơn mốc nhãn bị tính là sót. Nay cửa sổ của offer k > 0 mở từ `at_s` của offer trước: đọc ra đúng thẻ mới thì chắc chắn đã sau lúc bấm, còn thẻ cũ của ô đổi khác thẻ mới nên không tính nhầm. Không dùng dung sai cố định: nhãn lệch 0,1–0,5 s, nhưng `minh_03` 2-1 lệch 1,45 s (thẻ mới hiện lúc 106,5 s, người chơi ẩn màn, nhãn đặt lúc màn hiện lại 108,0 s). Cùng các run 12-02: bắt reroll dat_01 0,57 → 1,0, minh_03–06 0,75–0,86 → 1,0; offer không bao giờ đúng 12 → 0; độ đúng thẻ giữ 1,0.
+
+**Chưa đo khi game chạy** (đã đổi set). Theo tỉ lệ ở §22 (rec không det chậm ~2–3 lần khi game chạy), tộc/hệ ước ~0,3 s, thẻ nhiều bậc đi đường nhanh vài chục ms.
+
+### 24. HUD 18.6 lệch 105 px; bảng tộc/hệ chia trang; nhãn held-out 18.6
+
+2026-12-02. Game đã sang set mới: **dừng test live**, số độ trễ live chốt ở 3 ván §22, demo kiểm tra tiến độ chạy trên video record 18.6.
+
+**HUD (`628836a`).** Trên client 18.6 cả thanh dưới (cấp, XP, vàng, chuỗi) lệch trái 105 px (khung 1920) so với ô hiệu chỉnh 18.2: ô XP rơi vào dòng tỉ lệ shop ("45%"), ô cấp vào chữ XP, ô vàng vào số chuỗi thua. Mọi nháp 18.6 cùng ra rác (XP 75/45/16 ở 2-1/3-2/4-2), và 3 ván live 12-01 (cũng 18.6) đã dùng HUD sai (log không lưu HUD để kiểm). Bộ đọc nay thử từng bố cục cho tới khi ô XP đọc ra "x/y", chốt bố cục đó cho cả phiên; không cần biết patch, nên replay demo và VOD `maris_*` cũng được sửa. `minh_11`: khớp nhãn người chơi sửa tay 17/18 ô (ô còn lại máu 4-2: bộ đọc để trống). Thanh đồ chưa lắp (mép trái) và đồ trên tướng (neo thanh máu) không lệch.
+
+**Bảng tộc/hệ chia trang (`b1a0ace`, `88e4c87`).** Từ 10 tộc/hệ bảng chia trang 9 dòng, nút ở dòng cuối: "N+" ở trang 1, "+N" ở trang 2. Trang 1 là 9 tộc/hệ mạnh nhất; trang 2 chỉ còn tộc/hệ 1 tướng chưa kích hoạt. Trên 36 màn có nhãn: 11 màn chia trang ở trang 1, **2 màn mở ở trang 2** (`minh_11` 4-2, `minh_12` 4-2) - bộ đọc cũ chỉ thấy trang 2. Người chơi chốt: **nhãn chỉ lấy trang 1**. Bộ đọc đọc nút bằng một lần rec nhỏ; ngoài màn, cứ `hud_every_s` thì đọc và nhớ trang 1; màn mở ở trang 2 dùng trang 1 đã nhớ. Điền sẵn/chấm lùi về khung đọc rõ "1+" gần nhất (ngay sau khi bấm, con trỏ che nút).
+
+**Config econ (`c823daa`).** Fast 8 `gold` 0 → 0,07 (> Reroll 0,05), cả hai Fast `reroll` −0,10 → +0,02, theo luật tài nguyên của người chơi; test khoá luật. Dev bật 11/15 → 12/15 (trong mẫu).
+
+**Nhãn held-out 18.6 (`267c819`).** `minh_11`–`14`, `chien_01`: 15/15 màn verified, tộc/hệ kiểm 15/15, `plan`, encounter, hạng 8, 4, 8, 1, 4. Trang duyệt có ô hạng (`def4136`) và điền sẵn tộc/hệ ngay trên nháp (`60aebac`), nên duyệt một lượt.
+
+**Sự cố.** Server duyệt mở lại trên cùng cổng cho `minh_11` nhận lần lưu từ tab `minh_12` còn mở, ghi đè `minh_11.json` (file chưa commit). Dựng lại từ nháp + những gì còn ghi trong phiên (plan, encounter, lõi đã chọn, HUD); người chơi duyệt lại tên thẻ. Server nay từ chối lưu nhãn của video khác (`bd73ac4`); nhãn duyệt xong được commit ngay.
+
+**Đồ held-out (`fee89e4`).** Nhãn ở file riêng `unit_items_heldout.json` (33 khung, 11 video tự quay × 3, máy điền sẵn, chưa kiểm). `templates` từ chối file có video held-out (rò mẫu); `eval_item_reading.py --heldout` chấm một lần ở ngưỡng đã chốt, mẫu = mọi ô dev.
 
 ## Dự kiến triển khai
 

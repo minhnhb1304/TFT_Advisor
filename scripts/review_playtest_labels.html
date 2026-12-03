@@ -29,6 +29,12 @@
   #status { font-size: 13px; }
   #errors { color: #ff9c9c; font-size: 12px; white-space: pre-wrap; }
   .ok { color: #8ff0a4; }
+  .traits { border-top: 1px dashed #24405f; padding: 10px 0; display: flex; gap: 14px; }
+  .traits img { width: 238px; border-radius: 4px; border: 1px solid #24405f; }
+  .traits .trow { display: flex; gap: 6px; margin-bottom: 4px; }
+  .traits input.tname { width: 200px; }
+  .traits input.tcount { width: 56px; }
+  .checked { color: #8ff0a4; }
 </style>
 
 <header>
@@ -42,10 +48,11 @@
   <div id="screens"></div>
 </main>
 <datalist id="augments"></datalist>
+<datalist id="traits"></datalist>
 
 <script>
 const $ = (sel, root = document) => root.querySelector(sel);
-let STATE = null, API2VI = new Map(), VI2API = new Map();
+let STATE = null, API2VI = new Map(), VI2API = new Map(), T_API2VI = new Map(), T_VI2API = new Map();
 
 const norm = (s) => String(s).normalize("NFD").replace(/\p{Mn}/gu, "")
   .replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().trim();
@@ -128,6 +135,50 @@ function offerNode(screen, offer, index) {
   return node;
 }
 
+function traitsNode(screen) {
+  // Bang toc/he luc offer dau hien (scripts/prefill_trait_labels.py dien san).
+  if (screen.traits == null && !screen.traits_snapshot) return el("<div></div>");
+  const rows = Object.entries(screen.traits || {});
+  const node = el(`<div class="traits">
+    ${screen.traits_snapshot ? `<a href="/file/${screen.traits_snapshot}" target="_blank"><img src="/file/${screen.traits_snapshot}"></a>` : ""}
+    <div class="fields">
+      <label>Tộc/hệ đang hiện trên bảng (cả dòng chưa kích hoạt) — lúc offer đầu</label>
+      <div class="trows">${rows.map(([api, n]) => `<div class="trow">
+        <input class="tname" list="traits" value="${T_API2VI.get(api) || api}">
+        <input class="tcount" type="number" min="1" value="${n}">
+        <button class="ghost tdel">Xoá</button></div>`).join("")}</div>
+      <div class="row" style="margin-top:6px">
+        <button class="ghost tadd">Thêm dòng</button>
+        <label class="${screen.traits_checked ? "checked" : ""}" style="font-size:13px">
+          <input type="checkbox" class="tchecked" ${screen.traits_checked ? "checked" : ""}> Đã kiểm tộc/hệ</label>
+      </div>
+      <div class="warn tbad"></div>
+    </div>
+  </div>`);
+
+  const read = () => {
+    const out = {}, bad = [];
+    node.querySelectorAll(".trow").forEach((r) => {
+      const text = $(".tname", r).value.trim();
+      if (!text) return;
+      const api = T_API2VI.has(text) ? text : T_VI2API.get(norm(text));
+      if (!api) { bad.push(text); return; }
+      out[api] = Number($(".tcount", r).value);
+    });
+    screen.traits = out;
+    screen.traits_checked = $(".tchecked", node).checked;
+    $(".tbad", node).textContent = bad.length ? `Không nhận ra: ${bad.join(", ")}` : "";
+    return bad.length === 0;
+  };
+  node.addEventListener("change", () => { if (read()) render(); });
+  node.querySelectorAll(".tdel").forEach((b) => b.onclick = () => { b.parentElement.remove(); read(); render(); });
+  $(".tadd", node).onclick = () => {
+    $(".trows", node).appendChild(el(`<div class="trow"><input class="tname" list="traits">
+      <input class="tcount" type="number" min="1" value="1"><button class="ghost tdel">Xoá</button></div>`));
+  };
+  return node;
+}
+
 function screenNode(screen, si) {
   const hud = screen.hud || {};
   const node = el(`<section class="screen">
@@ -146,9 +197,11 @@ function screenNode(screen, si) {
         <div><label>Lõi đã chọn</label><input class="name picked" list="augments" value="${slotText(screen.picked ? [screen.picked] : [])}"></div>
         <div style="flex:1"><label>Ghi chú</label><input class="notes" style="width:100%" value="${(screen.notes || "").replace(/"/g, "&quot;")}"></div>
       </div>
+      <div class="tbox"></div>
       <div class="offers"></div>
     </div>
   </section>`);
+  $(".tbox", node).appendChild(traitsNode(screen));
 
   const read = () => {
     screen.stage = $(".stage", node).value.trim();
@@ -169,12 +222,13 @@ function screenNode(screen, si) {
 }
 
 function gameNode() {
-  // Truong cap van: encounter + huong bai thuc te (nguoi choi tu khai).
+  // Truong cap van: encounter + huong bai thuc te + hang cuoi van (nguoi choi tu khai).
   const L = STATE.labels;
   const plan = L.plan || {};
   const opts = (pairs, cur) => pairs.map(([v, t]) =>
     `<option value="${v}"${v === (cur ?? "") ? " selected" : ""}>${t}</option>`).join("");
   const node = el(`<span class="row" style="margin:0">
+    <span><label>Hạng</label><input class="place num" type="number" min="1" max="8" style="width:48px" value="${L.final_placement ?? ""}"></span>
     <span><label>Kỳ Ngộ</label><select class="enc">${opts([["", "— chưa gán —"],
       ...Object.entries(STATE.encounters)], L.encounter)}</select></span>
     <span><label>Hướng bài</label><select class="route">${opts([["", "— chưa gán —"],
@@ -185,6 +239,8 @@ function gameNode() {
   </span>`);
   node.addEventListener("change", () => {
     L.encounter = $(".enc", node).value || null;
+    const place = parseInt($(".place", node).value, 10);
+    L.final_placement = Number.isNaN(place) ? null : place;
     const route = $(".route", node).value;
     L.plan = route ? { route, carry: $(".carry", node).value.trim() || null,
       since: $(".since", node).value.trim() || null, notes: $(".pnotes", node).value } : null;
@@ -197,7 +253,8 @@ function render() {
   box.textContent = "";
   STATE.labels.screens.forEach((s, i) => box.appendChild(screenNode(s, i)));
   const done = STATE.labels.screens.filter((s) => s.status === "verified").length;
-  $("#title").textContent = `${STATE.labels.video} — ${done}/${STATE.labels.screens.length} màn đã kiểm`;
+  const tdone = STATE.labels.screens.filter((s) => s.traits_checked).length;
+  $("#title").textContent = `${STATE.labels.video} — ${done}/${STATE.labels.screens.length} màn đã kiểm · tộc/hệ ${tdone}`;
 }
 
 function setStatus(text, bad) {
@@ -230,6 +287,12 @@ $("#save").onclick = async () => {
     for (const api of opt.api) API2VI.set(api, opt.vi);
     VI2API.set(norm(opt.vi), opt.api);
     dl.appendChild(el(`<option value="${opt.vi.replace(/"/g, "&quot;")}"></option>`));
+  }
+  const tl = $("#traits");
+  for (const t of STATE.traits || []) {
+    T_API2VI.set(t.api, t.vi);
+    T_VI2API.set(norm(t.vi), t.api);
+    tl.appendChild(el(`<option value="${t.vi.replace(/"/g, "&quot;")}"></option>`));
   }
   $("#game").appendChild(gameNode());
   render();

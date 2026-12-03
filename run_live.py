@@ -95,7 +95,7 @@ def main(argv: list[str] | None = None) -> int:
     bridge.event.connect(view.on_event)
     latest_frame: list = [None]
 
-    # Log do tre de do NFR that trong tran (doc HUD khi game chay chua tung do).
+    # Log do tre de do NFR that trong tran (do tre doc HUD khi game chay that chua tung duoc do).
     log_dir = ROOT / "data" / "live_logs"
     log_dir.mkdir(parents=True, exist_ok=True)
     log_path = log_dir / f"{session.source_id}.jsonl"
@@ -127,7 +127,8 @@ def main(argv: list[str] | None = None) -> int:
                 record["reroll"] = {"action": bundle.reroll.action,
                                     "slot": bundle.reroll.target_slot}
             if bundle.plans:
-                record["plans"] = {line.label: line.entry.api_name for line in bundle.plans.lines}
+                record["plans"] = {line.label + (" (dự phòng)" if line.secondary else ""):
+                                   line.entry.api_name for line in bundle.plans.lines}
             # Do doc duoc luc khuyen (CoreFit): de cham sau tran doc dung chua.
             record["items"] = {"completed": list(event.state.completed_items),
                                "components": list(event.state.item_components)}

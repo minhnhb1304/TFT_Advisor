@@ -24,6 +24,9 @@
   .overview.big { max-width:none; cursor:zoom-out; }
   .units { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
   .unit { border:1px solid var(--line); border-radius:6px; padding:8px; }
+  .bench { display:flex; gap:12px; align-items:flex-start; margin-top:10px; border:1px solid var(--line); border-radius:6px; padding:8px; }
+  .bench h4 { margin:0 0 6px; font-size:14px; }
+  .cell.empty canvas { opacity:.6; }
   .unit canvas.zoom { display:block; image-rendering:pixelated; margin-bottom:6px; }
   .cell { display:flex; gap:8px; align-items:center; padding:4px 0; border-top:1px dashed var(--line); }
   .cell canvas { image-rendering:pixelated; border:1px solid var(--line); }
@@ -50,7 +53,9 @@
 <main>
   <p class="dim">Mỗi ô: bấm một gợi ý, hoặc gõ tên (Việt/Anh) vào ô tìm. Vàng = máy không chắc. <b>Không phải đồ</b> = máy bắt nhầm ô.
   <b>Đồ đặc biệt</b> = đồ ánh sáng, đồ tạo tác… (ngoài phạm vi, máy phải để "không chắc"). Ô có đồ mà máy <b>không bắt được</b>: ghi số vào "Bỏ sót".
-  Kiểm xong một khung thì tích <b>Đã kiểm</b>.</p>
+  <b>Kho đồ dự bị</b> (thanh 10 ô sát mép trái): ô không có gì chọn <b>Ô trống</b>; cờ lê vàng có số = <b>Nam châm</b>, búa đỏ có số = <b>Búa rèn</b>;
+  đồ có đồng hồ (chỉ sống 1 vòng) và vật khác chọn <b>Đồ đặc biệt</b>.
+  Kiểm xong cả đồ trên tướng lẫn kho đồ dự bị của một khung thì tích <b>Đã kiểm</b>.</p>
   <div id="list"></div>
 </main>
 <datalist id="items"></datalist>
@@ -63,10 +68,14 @@ function labelText(api) {
   if (!api) return "— chưa có nhãn —";
   if (api === SPECIAL.not_item) return "✗ Không phải đồ";
   if (api === SPECIAL.other) return "? Đồ đặc biệt";
+  if (api === SPECIAL.empty) return "□ Ô trống";
+  if (api === SPECIAL.remover) return "Nam châm (tháo đồ)";
+  if (api === SPECIAL.reforger) return "Búa rèn (đập đồ)";
   const o = byApi[api];
   return o ? `${o.vi || o.en}` : api;
 }
 function iconTag(api) {
+  if (state.special_icons[api]) return `<img src="/file/${state.special_icons[api]}" alt="">`;
   const o = byApi[api];
   return o ? `<img src="/file/${o.icon}" alt="">` : "";
 }
@@ -84,15 +93,17 @@ function cropCanvas(img, x, y, w, h, zoom, boxes = []) {
   return c;
 }
 
-function renderCell(frame, cell, img, row) {
+function renderCell(frame, cell, img, row, inBench = false) {
   const div = document.createElement("div");
   const unsure = !cell.pred;
-  div.className = "cell" + (unsure ? " unsure" : "") + (cell.label !== cell.pred ? " changed" : "");
+  div.className = "cell" + (unsure ? " unsure" : "") + (cell.label !== cell.pred ? " changed" : "")
+    + (cell.label === SPECIAL.empty ? " empty" : "");
   const [x, y, s] = cell.box;
   div.appendChild(cropCanvas(img, x, y, s, s, 3));
   const cur = document.createElement("div");
   cur.className = "cur";
-  cur.innerHTML = `${iconTag(cell.label)} ${labelText(cell.label)}<div class="dim">máy: ${cell.pred ? labelText(cell.pred) : "không chắc"} (${cell.score})</div>`;
+  const head = inBench ? `<b>ô ${row.children.length + 1}</b> ` : "";
+  cur.innerHTML = `${head}${iconTag(cell.label)} ${labelText(cell.label)}<div class="dim">máy: ${cell.pred ? labelText(cell.pred) : "không chắc"} (${cell.score})</div>`;
   div.appendChild(cur);
   const right = document.createElement("div");
   const cands = document.createElement("div");
@@ -104,9 +115,12 @@ function renderCell(frame, cell, img, row) {
     b.onclick = () => set(api);
     cands.appendChild(b);
   }
-  for (const [api, txt] of [[SPECIAL.not_item, "Không phải đồ"], [SPECIAL.other, "Đồ đặc biệt"]]) {
+  const specials = inBench ? [[SPECIAL.empty, "Ô trống"], [SPECIAL.remover, "Nam châm"],
+                              [SPECIAL.reforger, "Búa rèn"], [SPECIAL.other, "Đồ đặc biệt"]]
+                           : [[SPECIAL.not_item, "Không phải đồ"], [SPECIAL.other, "Đồ đặc biệt"]];
+  for (const [api, txt] of specials) {
     const b = document.createElement("button");
-    b.textContent = txt; b.onclick = () => set(api);
+    b.innerHTML = `${iconTag(api)}${txt}`; b.onclick = () => set(api);
     cands.appendChild(b);
   }
   right.appendChild(cands);
@@ -142,6 +156,8 @@ function renderFrame(frame) {
       boxes.push([...u.bar, "#3fb950"]);
       for (const c of u.cells) boxes.push([c.box[0], c.box[1], c.box[2], c.box[2], c.pred ? "#58a6ff" : "#d29922"]);
     }
+    for (const c of frame.bench || []) if (c.pred !== SPECIAL.empty)
+      boxes.push([c.box[0], c.box[1], c.box[2], c.box[2], c.pred ? "#58a6ff" : "#d29922"]);
     const ov = cropCanvas(img, 0, 0, img.width, img.height, 1, boxes);
     ov.className = "overview";
     ov.onclick = () => ov.classList.toggle("big");
@@ -161,6 +177,21 @@ function renderFrame(frame) {
     });
     if (!units.children.length) units.innerHTML = `<span class="dim">Máy không thấy ô đồ nào — nếu ảnh có đồ, ghi vào "Bỏ sót".</span>`;
     card.appendChild(units);
+    if (frame.bench) {
+      const bench = document.createElement("div");
+      bench.className = "bench";
+      const first = frame.bench[0].box, last = frame.bench[frame.bench.length - 1].box;
+      const col = cropCanvas(img, 0, Math.max(0, first[1] - 10), first[0] + first[2] + 20,
+                             last[1] + last[2] - first[1] + 20, 2);
+      bench.appendChild(col);
+      const cells = document.createElement("div");
+      cells.innerHTML = `<h4>Kho đồ dự bị</h4>`;
+      const rows = document.createElement("div");
+      frame.bench.forEach(c => renderCell(frame, c, img, rows, true));
+      cells.appendChild(rows);
+      bench.appendChild(cells);
+      card.appendChild(bench);
+    }
   };
   img.src = "/file/" + frame.image;
   return card;
@@ -183,7 +214,8 @@ function progress() {
   const fr = state.labels.frames;
   const v = fr.filter(f => f.verified).length;
   const cells = fr.reduce((n, f) => n + f.units.reduce((m, u) => m + u.cells.length, 0), 0);
-  $("#progress").textContent = `${v}/${fr.length} khung đã kiểm · ${cells} ô · ${state.path}`;
+  const bench = fr.reduce((n, f) => n + (f.bench || []).filter(c => c.label !== SPECIAL.empty).length, 0);
+  $("#progress").textContent = `${v}/${fr.length} khung đã kiểm · ${cells} ô trên tướng · ${bench} ô kho đồ · ${state.path}`;
 }
 
 let unsaved = false;

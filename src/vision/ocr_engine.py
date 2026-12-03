@@ -57,6 +57,25 @@ def read_full(img: np.ndarray) -> Any:
     return engine()(img, use_det=True, use_cls=True)
 
 
+def read_line(img: np.ndarray) -> Any:
+    """Chi nhan dang (khong det/cls) mot dai chu mot dong da cat san, vd tieu de the loi.
+
+    Khong phu thuoc RECOGNIZE_ONLY: noi goi da chon cat san mot dong, chay det la thua.
+    """
+    return engine()(img, use_det=False, use_cls=False)
+
+
+def read_lines(imgs: list[np.ndarray]) -> list[str]:
+    """Nhan dang MOT LO dai chu mot dong (khong det/cls) trong mot lan goi model.
+
+    Re hon goi `read_line` tung anh: rec chay theo batch. Tra ve dung thu tu dau vao.
+    """
+    if not imgs:
+        return []
+    out = engine().recognize_txt(list(imgs))
+    return [str(t) for t in (out.txts or ())]
+
+
 def recognize(img: np.ndarray) -> Any:
     """OCR cho crop da cat san: chi chay buoc nhan dang khi RECOGNIZE_ONLY."""
     if RECOGNIZE_ONLY:

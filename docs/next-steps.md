@@ -2,13 +2,33 @@
 
 > Đọc mục này trước khi bắt đầu phiên mới. Lịch sử dự án: [`dev_log.md`](../dev_log.md).
 
-## ⏱️ Trạng thái 2026-11-16 — đọc mục này trước
+## ⏱️ Trạng thái 2026-12-02 — đọc mục này trước
 
 Hạn nộp: **~2027-01-20** (16 tuần từ 30-09). Trừ ngược: **4 tuần cuối viết luận văn**, **tuần 12
-đóng băng số**. 1139 test xanh.
+đóng băng số**. 1264 test xanh.
+
+> **Làm tiếp từ đây (dừng 2026-12-02 tối):**
+>
+> 1. ~~Duyệt nhãn đồ held-out~~ **xong, đã chấm một lần 2026-12-02**: đồ trên tướng precision 1,000 (132/132), phủ 0,702 (18.6 chỉ 0,429); kho đồ dự bị precision 1,000 (41/41), phủ 0,953. Xem [item-reading/evaluation.md](item-reading/evaluation.md). Không chấm lại, không chỉnh theo số này.
+>    Thanh đồ chưa lắp (mép trái) **không lệch** trên 18.6 (kiểm 2026-12-02: `minh_11` ô 0 "chưa rõ", còn lại trống, đúng ảnh; `minh_06` vẫn đọc đủ 5 mảnh). Đồ trên tướng neo theo thanh máu nên không phụ thuộc bố cục.
+> 2. **Nhãn `maris_*`** (8 VOD giải 18.6, held-out): **nháp đã có** (2026-12-02, 24 màn, tộc/hệ điền sẵn) - chỉ còn duyệt một lượt (lõi + HUD + tộc/hệ + `plan` + encounter + hạng), mỗi video một **cổng mới**. Overlay donate của stream che ô stage ở `maris_01`–`05`: stage đã sửa theo thứ tự màn (ghi trong notes); logo #TFTCROWN che cột máu bên phải nên máu hay trống; `maris_06` 3-2 HUD trống. Màn 5-6 giả của `maris_02` đã xoá. `plan.route` suy từ diễn biến ván.
+> 3. **`plan-labels.md`:** vướng mắc #1 (4 nhãn chỉ tách 2 nhóm; sau sửa econ 12-02 Fast 8 trùng Fast 9 nhiều hơn), #3 (ngưỡng gắn nhãn), #4 (quá nhiều tín hiệu/thẻ), #5 (tên nhãn).
+> 4. **Chấm held-out cho gợi ý lõi** khi đóng băng (tuần 12, từ 2026-12-21): 5 ván 18.6 tự quay đã đủ nhãn.
+> 5. Chưa push: các commit từ `962529f` tới hiện tại nằm trên `main` local.
 
 > Mọi mục **§1–§7 bên dưới là LỊCH SỬ** (09-09). Chúng ghi lại phép đo đã làm, giữ để tra cứu —
 > nhưng kế hoạch hiện hành là mục này.
+
+> **2026-12-02: hai chỗ chậm của ván live 3 đã sửa trên video ([dev_log §23](../dev_log.md)).** Bảng tộc/hệ đọc theo dòng: ổn định giữa các khung 57% → 99%, p50 ~350 → 112 ms (máy rảnh). Thẻ nhiều bậc chốt từ tiêu đề theo vòng chào + bậc hiếm (thẻ đã chốt trên màn, hoặc màu icon): 65/74 không phải OCR cả thẻ, 0 sai, trung bình 244 → 40 ms. Không đo khi game chạy: game đã sang set mới, **dừng test live** (2026-12-02); số độ trễ live chốt ở 3 ván 12-01, cải thiện chỉ đo trên video. **Demo kiểm tra tiến độ chạy trên video record 18.6** (overlay/replay), không chơi ván thật. Việc còn lại:
+> 1. ~~Metric `at_s`~~ **Xong (12-02):** bắt reroll/độ trễ của offer k > 0 tính từ `at_s` của offer trước. Chấm lại run 12-02 trên 5 video verified: bắt reroll 0,57–0,86 → 1,0, offer không bao giờ đúng 12 → 0. Số cũ trong báo cáo (nếu có) phải chấm lại.
+> 2. ~~Nhãn tộc/hệ~~ **Xong (12-02):** 5 video verified (15 màn), mọi dòng đang hiện trên bảng (kể cả chưa kích hoạt), ở `at_s` của offer đầu. `scripts/prefill_trait_labels.py` điền sẵn + lưu ảnh bảng, `--score` chấm; tool duyệt có khung sửa tộc/hệ. Nhãn = OCR theo dòng và Gemini 3.5 flash-lite đọc độc lập, **khớp 15/15** (không phải người kiểm; ghi đúng như vậy trong báo cáo). Chấm: 15/15 màn đúng hoàn toàn.
+> 3. (Nhỏ) 9/74 thẻ nhiều bậc còn OCR cả thẻ: 3 họ không tách được bằng vòng/bậc, và lần đọc đầu màn khi thẻ nhiều bậc rơi vào ô đọc trước lúc màu icon chưa rõ.
+
+> **2026-12-02: nhãn 5 ván held-out 18.6 xong (`267c819`).** `minh_11`–`14`, `chien_01`: 15/15 màn verified, tộc/hệ kiểm 15/15, có `plan`, encounter, hạng (8, 4, 8, 1, 4). Nhãn tộc/hệ **chỉ lấy trang 1** khi bảng ≥ 10 tộc/hệ chia trang; bộ đọc nhớ trang 1 lúc chờ (`b1a0ace`). Trang duyệt nay có ô hạng, và điền sẵn tộc/hệ ngay trên nháp (duyệt một lượt). Còn: nhãn held-out đọc đồ, `maris_*`.
+
+> **2026-12-02: HUD đọc sai trên mọi video 18.6, đã sửa (`628836a`).** Thanh dưới (cấp, XP, vàng, chuỗi) của client 18.6 lệch trái 105 px so với ô hiệu chỉnh, nên vàng/cấp/XP/chuỗi của nháp 18.6 là rác. Bộ đọc nay tự dò bố cục. Đã đọc lại HUD nháp `minh_12`–`14`, `chien_01` (`minh_11` bạn đã duyệt tay, khớp bộ đọc mới 17/18 ô). 3 ván live 12-01 cũng chạy trên 18.6 nên gợi ý lúc đó dùng HUD sai (log không lưu HUD để kiểm).
+
+> **2026-12-01: đã chạy live 3 ván, không dính Vanguard ([dev_log §22](../dev_log.md)).** Lần đọc đầu mỗi màn còn 2,6–4,6 s khi game chạy, do bảng tộc/hệ (~2,5 s) và thẻ nhiều bậc (~1,4–1,9 s): cả hai đã xử lý ở mục 2026-12-02 ở trên.
 
 > **2026-11-14: có vỏ live `run_live.py`** ([dev_log §19](../dev_log.md)). Việc của bạn trên máy chơi: `git pull`, mở TFT ở chế độ Borderless, chạy `.venv\Scripts\python run_live.py` (mặc định `hybrid`; có khoá Gemini thì đọc bù thẻ OCR sót), chơi qua ít nhất một màn chọn lõi, Ctrl+C để thoát, rồi gửi lại file `data/live_logs/*.jsonl` và ảnh chụp màn hình.
 
@@ -155,10 +175,12 @@ Quy tắc HUD khi gắn nhãn: điền **giá trị cuối cùng nhìn thấy tr
 | 3 | Directional augment evaluation — **tính năng bắt buộc**, phải là trục ablation tắt được | [directional-augment/architecture.md](directional-augment/architecture.md) |
 | 4 | SPEC v4: viết lại §1.1 (4 đóng góp), §3.6 (bỏ widget không tồn tại), tick lại §7 | Chưa bắt đầu |
 | 5 | Re-baseline tài liệu: `README` bảng trạng thái | `dev_log.md` đã thành lịch sử (2026-10-15); README chưa |
-| 6 | Tách `item_grants` chi tiết hơn: `Anvil` → `ComponentAnvil` / `CompletedAnvil` / `ArtifactAnvil`, thêm `Artifact`, `RadiantItem`. Phải sửa `extract_item_grants` (lên `deterministic-v2`, sinh lại bảng) rồi mới quyết ItemFit có trọng số riêng (sau cờ) hay giữ điểm cũ | **Nghiên cứu sau.** Hiện mới có trong trang duyệt tay (`scripts/review_augment_features.py`) làm ground truth. **44 lõi người duyệt sửa `item_grants` chưa áp vào bảng**, chờ việc này (Crafted Crafting vì thế giữ nhãn `item`). Lỗi đã thấy: "component anvil" ra `AnyComponent`+`Anvil`; "Completed Item anvils" mất `Anvil` (regex `anvil` không khớp số nhiều); Portable Forge, Radiant Relic… có `item_grants` rỗng |
+| 6 | Tách `item_grants` chi tiết hơn: `Anvil` → `ComponentAnvil` / `CompletedAnvil` / `ArtifactAnvil`, thêm `Artifact`, `RadiantItem` | **Áp nhãn duyệt: xong 2026-11-21.** 44 sửa `item_grants` của người duyệt trước đó bị bỏ qua âm thầm; nay `item_grants` là trường audit tay được (`MANUAL_AUDITABLE`), engine đọc mọi key qua `GRANT_KIND` (đe đồ lẻ = mảnh, đe hoàn chỉnh/Artifact/Radiant = đồ hoàn chỉnh), `apply_manual_review.py` báo lỗi nếu còn sửa chưa áp được. Bộ trích bỏ cụm "craft a completed item" (Crafted Crafting). Warpath đã đồng bộ vào file duyệt. Dev: top-1 tắt 7 → 9/15, bật 9 → 11/15 (số trong mẫu). **Còn mở:** bộ trích (tầng 1) vẫn chưa tự sinh các key mới; ItemFit chưa có trọng số riêng cho Artifact/Radiant |
 | 7 | So `categories` với nhãn tay: Jaccard, P/R/F1 từng nhãn ([category-multilabel/phases.md](category-multilabel/phases.md) P5). Đưa phép so tay ↔ MetaTFT ↔ datatft và phép chấm lại 147 scenario vào repo (hiện là script tạm; chấm lại thì vào `directional_baseline.py` nếu cần dẫn số) | P1–P4 xong: nhãn tay đã áp vào bảng 2026-10-12 (`scripts/apply_manual_review.py`) |
 | 8 | Dùng datatft làm nguồn so thứ hai (offer-rounds P6) | Mã `type` đã xác nhận (xem dưới); [offer-rounds/overview.md](offer-rounds/overview.md) vẫn ghi "chưa xác nhận", chưa sửa. `offer_rounds` và pool theo lượt chào đã xong 2026-10-08 |
 | 9 | [augment-reroll/tailoring-beta-sweep.md](augment-reroll/tailoring-beta-sweep.md) vẫn dùng pool cũ N = 132 | Chạy lại nếu cần dẫn số. Monte-Carlo chính đã chạy lại 2026-10-07 ([ablation-results.md](augment-reroll/ablation-results.md)) |
+| 10 | **Thanh trạng thái replay/live hiện HUD liên tục** (người chơi thấy khi diễn tập 2026-11-21). (a) Ngoài màn chọn lõi thanh trống: `Idle` không mang state, `Cleared` xoá panel (`src/replay/window.py:415`). Sửa: `Idle` mang kèm `GameState` mỗi khi `_step_outside` vừa đọc HUD, cửa sổ chỉ hiện. Vẫn giữ quy tắc "vỏ không tự dựng GameState". (b) Trong màn, vàng/cấp/XP/máu hiện `?` dù engine dùng đúng số trước màn: `_strip` (`src/replay/viewmodel.py:283`) gộp `stale_fields` với `never_seen`. Sửa: trường stale vẫn hiện số kèm màu cảnh báo, chỉ `never_seen` mới hiện `?` | **Xong 2026-11-21.** (a) `Idle` ngoài màn mang `state` (kèm lõi đã cầm) mỗi lần vừa đọc HUD; `Cleared` chỉ xoá lời khuyên, giữ số HUD. (b) stale hiện số + màu cảnh báo, dòng cảnh báo "số trước màn chọn lõi". Test: `test_idle_outside_screen_carries_hud_state_*`, `test_stale_hud_fields_*`, `test_idle_hud_updates_*`. Overlay live (`live_window.py`) chưa đổi: dòng trạng thái vẫn chỉ cập nhật ở màn chọn lõi |
+| 11 | **Gợi ý theo hướng phủ ít nhất 2 lõi** (mục tiêu của người chơi, 2026-11-21). Hiện `rank_by_plan()` chỉ lấy hạng 1 mỗi hướng rồi gộp dòng trùng, nên overlay thường chỉ gắn hướng cho 1 thẻ. Mục tiêu: ít nhất 2 trong 3 lõi được đề xuất theo hướng, không chỉ lõi hạng 1. Cần chốt cách chọn lõi thứ hai (hạng 2 của hướng, hay hạng 1 của một hướng khác) và cách hiện trên overlay, rồi đo lại `scripts/eval_plan_advice.py` trên dev | **Đang làm lại** theo luật mới: [directional-augment/plan-labels.md](directional-augment/plan-labels.md) (bàn tiếp từ đó). Bản đã code 2026-11-21 (sẽ thay): lấy lõi hạng 1 khác cho một hướng, hiện dòng phụ mờ. Dòng chính giữ nguyên; nếu chúng chỉ phủ 1 thẻ thì thêm 1 dòng phụ (`PlanLine.secondary`): hướng nào có lõi tốt nhất ở thẻ khác sát điểm hạng 1 nhất thì nhận lõi đó (`_add_secondary_lines`, `MIN_PLAN_AUGMENTS = 2`). Dev: top-1 không đổi 7/15 · 9/15; lõi đã chọn nằm trong các dòng: dòng chính 12/15 → kể cả dòng phụ 15/15 (số trong mẫu; phủ 2/3 thẻ thì chọn ngẫu nhiên đã trúng khoảng 2/3) |
 
 Trang duyệt nhãn: `.venv\Scripts\python scripts\review_augment_features.py` → `http://127.0.0.1:8766/`.
 

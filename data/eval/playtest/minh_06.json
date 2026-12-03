@@ -31,7 +31,14 @@
         "hp": 100,
         "streak": 0
       },
-      "traits": null,
+      "traits": {
+        "DA_18_Blossom": 2,
+        "DA_Juggernaut18": 1,
+        "DA_18_Spellweaver": 1,
+        "DA_18_Summoner": 1
+      },
+      "traits_checked": true,
+      "traits_snapshot": "data/eval/playtest/snapshots/minh_06/traits_0126.50_2-1.png",
       "offers": [
         {
           "at_s": 126.5,
@@ -100,7 +107,7 @@
       ],
       "picked": "DA_SeraphimsStaff",
       "expert": null,
-      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; tộc/hệ: OCR theo dòng và Gemini 3.5 flash-lite đọc độc lập, khớp hoàn toàn (2026-12-02)"
     },
     {
       "stage": "3-2",
@@ -115,7 +122,19 @@
         "hp": 87,
         "streak": -2
       },
-      "traits": null,
+      "traits": {
+        "DA_18_Blossom": 3,
+        "DA_Juggernaut18": 2,
+        "DA_18_Fae": 2,
+        "DA_18_Rapidfire": 1,
+        "DA_18_Spellweaver": 1,
+        "DA_18_Adaptor": 1,
+        "DA_18_Vanguard": 1,
+        "DA_18_Summoner": 1,
+        "DA_18_Elderwood": 1
+      },
+      "traits_checked": true,
+      "traits_snapshot": "data/eval/playtest/snapshots/minh_06/traits_0649.50_3-2.png",
       "offers": [
         {
           "at_s": 649.5,
@@ -183,7 +202,7 @@
       ],
       "picked": "DA_BonusGiftPlus",
       "expert": null,
-      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; tộc/hệ: OCR theo dòng và Gemini 3.5 flash-lite đọc độc lập, khớp hoàn toàn (2026-12-02)"
     },
     {
       "stage": "4-2",
@@ -198,7 +217,19 @@
         "hp": null,
         "streak": 1
       },
-      "traits": null,
+      "traits": {
+        "DA_Juggernaut18": 4,
+        "DA_18_Summoner": 2,
+        "DA_Primal18": 2,
+        "DA_18_Fae": 2,
+        "DA_18_Blackthorn": 1,
+        "DA_18_Adaptor": 1,
+        "DA_18_Hunter": 1,
+        "DA_18_Vanguard": 1,
+        "DA_18_Executioner": 1
+      },
+      "traits_checked": true,
+      "traits_snapshot": "data/eval/playtest/snapshots/minh_06/traits_1099.50_4-2.png",
       "offers": [
         {
           "at_s": 1099.5,
@@ -266,7 +297,7 @@
       ],
       "picked": "DA_BoosterPackPlusPlus",
       "expert": null,
-      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; tộc/hệ: OCR theo dòng và Gemini 3.5 flash-lite đọc độc lập, khớp hoàn toàn (2026-12-02)"
     }
   ]
 }

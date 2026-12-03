@@ -56,6 +56,22 @@ Chấm phân loại trên 536 ô đã kiểm (447 món, 44 không phải đồ, 
 - Nhãn: 2 ô Trái Tim Kiên Định bị gắn nhầm thành Găng Công Lý (`minh_02@1875`, `@2235`), mình đã sửa. Đó là nguồn của 3 lỗi 0,996.
 - Mẫu game: `templates` cắt 447 ô vào `data/item_templates` (45 món, 1,9 MB).
 
+## Kiểm cuối held-out 2026-12-02 (chấm một lần, không chỉnh gì sau đó)
+
+33 khung, 11 video held-out (3 khung/video), bạn đã kiểm hết. Nhãn ở `data/eval/items/unit_items_heldout.json`. Lệnh: `eval_item_reading.py --heldout data/eval/items/unit_items_heldout.json`. Ngưỡng giữ nguyên 0,70 / 0,08, mẫu = icon CDragon + mọi ô dev.
+
+| Phần | Precision | Độ phủ |
+|---|---|---|
+| Đồ trên tướng, cả 11 video (188 món, 16 không phải đồ, 6 đồ đặc biệt) | **1,000 (132/132)** | 0,702 (132/188) |
+| · 6 video 18.2/18.3 (`minh_09–10`, `dat_02–05`) | 1,000 (108/108) | 0,818 (108/132) |
+| · 5 video 18.6 (`minh_11–14`, `chien_01`) | 1,000 (24/24) | 0,429 (24/56) |
+| Kho đồ dự bị (bộ đọc thật, 330 ô) | **1,000 (41/41)** | 0,953 (41/43) |
+
+- Không có ô nào bị đọc thành món sai: 0 lỗi ở cả hai phần.
+- **Kho đồ:** 227/227 ô trống được nhận là trống. 60/60 ô vật đặc biệt ra "chưa rõ": 32 nam châm, 7 búa rèn, 21 vật khác. Vì vậy chúng không bị cộng nhầm vào đồ đang cầm.
+- **Độ phủ 18.6 thấp:** cả 32 ô "chưa rõ" của 18.6 đều do điểm < 0,70, kể cả những món có nhiều mẫu dev (Áo Choàng Tinh Linh 13 mẫu vẫn trượt 5 ô). Nghi icon đồ trên 18.6 được vẽ khác, hoặc vị trí ô lệch như thanh HUD. Mọi video 18.6 đều là held-out, nên **không chỉnh theo số này**. Ghi vào phần hạn chế.
+- `chien_01`: bạn ghi 6 ô bỏ sót, tức máy không bắt được ô. Ví dụ `chien_01@1485` thiếu Giáp Lửa, Trượng Hư Vô và Kiếm Súng Hextech. Các video khác: 0 ô bỏ sót.
+
 ## Câu hỏi cần trả lời trong chương kết quả
 
 1. Đọc đồ trên tướng từ pixel đạt precision bao nhiêu trên client VN?

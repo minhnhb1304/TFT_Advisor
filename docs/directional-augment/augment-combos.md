@@ -22,7 +22,7 @@ Luật combo lõi của người chơi (Thách Đấu VN), viết 2026-11-18 (ng
 | medium | 0,04 | ≈ 1 khoảng cách |
 | strong | 0,08 | ≈ 2 khoảng cách |
 
-- Nhóm lõi khai báo theo một trong ba cách: `apis` (danh sách), `category` (nhãn) hoặc `grant` (món được tặng).
+- Nhóm lõi khai báo theo một trong ba cách: `apis` (danh sách), `category` (nhãn) hoặc `grant` (món được tặng; một key hoặc danh sách key).
 
 ## Luật đã chuyển
 
@@ -36,6 +36,7 @@ Luật combo lõi của người chơi (Thách Đấu VN), viết 2026-11-18 (ng
 | Jeweled Lotus + găng đạo tặc | `Lotus I/II × Band of Thieves II(+/++), Lucky Gloves(+)` | mạnh |
 | Makeshift Armor kị lõi item | `makeshift × category item` | trừ vừa |
 | Slammin' kị Pandora's Items | `slammin × pandoras_items` | trừ vừa |
+| Crafted Crafting → lõi trả mảnh (2026-11-21) | `crafted_crafting → component_givers`, một chiều: mảnh cụ thể (kể cả Spatula, Frying Pan: ghép ấn cũng tính), `AnyComponent`, `ComponentAnvil`; không tính `Anvil` chung (Living Forge là đe Artifact) | vừa: mức nhỏ nhất luôn để 2 mảnh > 1 đồ hoàn chỉnh (đồ hoàn chỉnh hơn mảnh 0,012–0,030 điểm tổng tuỳ đồ đang cầm; mức nhẹ 0,02 không lật được khi trắng tay) |
 | 2 lõi kinh tế (tiền - xp): đừng reroll | ở dòng Reroll: cảnh báo; lõi tiền/XP thứ hai bị trừ | vừa |
 | 1 eco – 1 item – 1 combat | lõi thứ 3 hoàn tất bộ | nhẹ |
 | Birthday Reunion phải fast 9 | cảnh báo; trừ ở mọi hướng khác fast9 | vừa |

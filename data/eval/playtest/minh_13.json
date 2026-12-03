@@ -1,0 +1,344 @@
+{
+  "schema": 2,
+  "video": "minh_13.mp4",
+  "video_sha256": "95d1692d8905510c21c7b020f925a670c0cf735052858f318571b35a5ab003b9",
+  "size": [
+    1920,
+    1080
+  ],
+  "game_id": null,
+  "player_id": null,
+  "final_placement": 8,
+  "capture_profile": null,
+  "plan": {
+    "route": "reroll3",
+    "carry": "tristana",
+    "since": "2-3",
+    "notes": "lấy lõi 1 được rakan => chốt tiên linh tristana reroll"
+  },
+  "encounter": "draven",
+  "screens": [
+    {
+      "stage": "2-1",
+      "status": "verified",
+      "open_s": 130.75,
+      "close_s": 144.75,
+      "hud": {
+        "gold": 3,
+        "level": 3,
+        "xp": 0,
+        "xp_needed": 6,
+        "hp": 100,
+        "streak": 0
+      },
+      "traits": {
+        "DA_18_Inferno": 2,
+        "DA_18_Slayer": 2,
+        "DA_18_Adaptor": 1,
+        "DA_18_Defender": 1,
+        "DA_Riftbeast18": 1
+      },
+      "traits_checked": true,
+      "traits_snapshot": "data/eval/playtest/snapshots/minh_13/traits_0131.50_2-1.png",
+      "offers": [
+        {
+          "at_s": 131.5,
+          "cards": [
+            [
+              "DA_ElectrochargeII"
+            ],
+            [
+              "DA_SoloPlate"
+            ],
+            [
+              "DA_PortableForge"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Tų Đin II / Mồi khi đồng minh nhn 4 / đòn đánh, h s gây 50 - 140 / (dra trên Giai Đon hin ti) / sát thương phép lên kė đch / gn đó (1 giây hi chiêu).",
+            "ô 2: Khiên Đơn Đu / Nhn 1 Thú Tưng Thch / Giáp. Các đồng minh mang / Thú Tưng Thch Giáp nhn / 17% Máu ti đa nu h đng / mt mình mt hàng khi bt / du aiae tranh",
+            "ô 3: Lò Rèn Thn Thoi / Chn 1 trong 4 To Tác. To / Tác là nhng trang b mnh / m hơn vi hiu ng đc bit."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_13/00130_2-1_offer1.jpg"
+        },
+        {
+          "at_s": 139.0,
+          "cards": [
+            [
+              "DA_Epoch"
+            ],
+            [
+              "DA_SoloPlate"
+            ],
+            [
+              "DA_PortableForge"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: K Nguyên / Ngay lp tc, và khi bt đu / mi giai đon, nhn 4 XP và 2 / lưt đi min phí.",
+            "ô 2: Khiên Đơn Đu / Nhn 1 Thú Tưng Thch / Giáp. Các đồng minh mang / Thú Tưng Thch Giáp nhn / 17% Máu ti đa nu h đng / mt mình mt hàng khi bt / du aiae tranb",
+            "ô 3: Lò Rèn Thn Thoi / Chn 1 trong 4 To Tác. To / Tác là nhng trang b mnh / m hơn vi hiu ng đc bit."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_13/manual_139.00.jpg"
+        },
+        {
+          "at_s": 140.0,
+          "cards": [
+            [
+              "DA_Epoch"
+            ],
+            [
+              "DA_WorththeWait"
+            ],
+            [
+              "DA_PortableForge"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "(chèn tay)"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_13/manual_140.00.jpg"
+        },
+        {
+          "at_s": 144.0,
+          "cards": [
+            [
+              "DA_Epoch"
+            ],
+            [
+              "DA_WorththeWait"
+            ],
+            [
+              "DA_ClearMind"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: K Nguyên / Ngay lp tc, và khi bt đu / mi giai đon, nhn 4 XP và 2 / lưt đi min phí.",
+            "ô 2: Ch Đi X'ng Đáng / Nhn 1 tưng 1 vàng ngu / nhiên. Nhn 1 bàn sao nũa / ca tưng đó khi bt đu mi / vòng đu cho đn ht trn.",
+            "ô 3: Thông Thoáng / Nu không có tưng trong / hàng chò khi kt thúc giao / tranh ngưi chơi, nhn 3 XP."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_13/00130_2-1_offer3.jpg"
+        }
+      ],
+      "picked": "DA_WorththeWait",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    },
+    {
+      "stage": "3-2",
+      "status": "verified",
+      "open_s": 615.75,
+      "close_s": 626.75,
+      "hud": {
+        "gold": 55,
+        "level": 5,
+        "xp": 2,
+        "xp_needed": 20,
+        "hp": 65,
+        "streak": 1
+      },
+      "traits": {
+        "DA_18_Rival": 1,
+        "DA_18_Rapidfire": 2,
+        "DA_18_Fae": 2,
+        "DA_Juggernaut18": 1,
+        "DA_18_Inferno": 1,
+        "DA_18_Vanguard": 1,
+        "DA_18_Elderwood": 1
+      },
+      "traits_checked": true,
+      "traits_snapshot": "data/eval/playtest/snapshots/minh_13/traits_0619.00_3-2.png",
+      "offers": [
+        {
+          "at_s": 619.0,
+          "cards": [
+            [
+              "DA_18_WispRebatePlus"
+            ],
+            [
+              "DA_PandorasItemsI"
+            ],
+            [
+              "DA_FindYourCenter"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Tinh Linh Hoàn Tin / Mi ln bn mua mt Tinh / Linh, nhn đưc 2 vàng. Nhn / ngay 4 vàng.",
+            "ô 2: Hp Pandora I / Bt đu vòng đu: Các trang / b trên hàng d b đưc đánh / tráo ngu nhiên. / Nhn 1 trang b thành phn / nažunbiôn",
+            "ô 3: Tin V Trung Tâm / Tưng bt đu giao tranh  / chính gia hàng trên s đưc / nhn 15% Khuch Đi Sát / Thương và 25% Máu ti đa."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_13/00615_3-2_offer1.jpg"
+        },
+        {
+          "at_s": 621.0,
+          "cards": [
+            [
+              "DA_18_WispRebatePlus"
+            ],
+            [
+              "DA_GroupHugI"
+            ],
+            [
+              "DA_FindYourCenter"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Tinh Linh Hoàn Tin / Mi ln bn mua mt Tinh / Linh, nhn đưc 2 vàng. Nhn / ngay 4 vàng.",
+            "ô 2: Ôm Tp ThI / Bt đu giao tranh: Các / tưng s tăng cho các tưng / lin k khác 7 Giáp và Kháng / Phép. Hiu ng này có th / cng dồn.",
+            "ô 3: Tin V Trung Tâm / Tưng bt đu giao tranh  / chính gia hàng trên s đưc / nhn 15% Khuch Đi Sát / Thương và 25% Máu ti đa."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_13/00615_3-2_offer2.jpg"
+        },
+        {
+          "at_s": 622.5,
+          "cards": [
+            [
+              "DA_18_WispRebatePlus"
+            ],
+            [
+              "DA_GroupHugI"
+            ],
+            [
+              "DA_SmallGrabBag"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Tinh Linh Hoàn Tin / Mi ln bn mua mt Tinh / Linh, nhn đưc 2 vàng. Nhn / ngay 4 vàng.",
+            "ô 2: Ôm Tp Th I / Bt đu giao tranh: Các / tưng s tăng cho các tưng / lin k khác 7 Giáp và Kháng / Phép. Hiu ng này có th / cng dồn.",
+            "ô 3: Túi Đ C Nh / Nhn 2 trang b thành phn / ngu nhiên."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_13/00615_3-2_offer3.jpg"
+        }
+      ],
+      "picked": "DA_18_WispRebatePlus",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    },
+    {
+      "stage": "4-2",
+      "status": "verified",
+      "open_s": 1065.5,
+      "close_s": 1077.0,
+      "hud": {
+        "gold": 52,
+        "level": 7,
+        "xp": 6,
+        "xp_needed": 56,
+        "hp": 20,
+        "streak": -1
+      },
+      "traits": {
+        "DA_Emerald18": 1,
+        "DA_18_Fae": 3,
+        "DA_18_Sprykin": 3,
+        "DA_Juggernaut18": 2,
+        "DA_Primal18": 2,
+        "DA_18_Vanguard": 2,
+        "DA_18_Adaptor": 1,
+        "DA_18_Hunter": 1,
+        "DA_18_Defender": 1
+      },
+      "traits_checked": true,
+      "traits_snapshot": "data/eval/playtest/snapshots/minh_13/traits_1068.75_4-2.png",
+      "offers": [
+        {
+          "at_s": 1068.75,
+          "cards": [
+            [
+              "DA_18_BigGrabBag"
+            ],
+            [
+              "DA_BoosterPackPlusPlus"
+            ],
+            [
+              "DA_CyberneticImplants_Gold"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Túi Đ Cõ Đi / Nhn 3 trang b thành phn / ngu nhiên, 2 vàng và 1 Búa / Rèn.",
+            "ô 2: Gói Tăng Cưng++ / Nhn các tưng ngu nhiên / có tng giá là 26 vàng. (Đm / bo có ít nht mt tưng 5 / vàng!)",
+            "ô 3: Cy Ghép Siêu Công Ngh / Tưng có s hũu trang b / nhn 100 Máu và 15% Sc / Mnh Công Kích. Nhn 1 / Kim B.F."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_13/01065_4-2_offer1.jpg"
+        },
+        {
+          "at_s": 1070.5,
+          "cards": [
+            [
+              "DA_18_BigGrabBag"
+            ],
+            [
+              "DA_18_PrimalAugmentPlus_Nidalee",
+              "DA_18_PrimalAugmentPlus_Sivir"
+            ],
+            [
+              "DA_CyberneticImplants_Gold"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Túi Đ Cõ Đi / Nhn 3 trang b thành phn / ngu nhiên, 2 vàng và 1 Búa / Rèn.",
+            "ô 2: Quái Thú Bên Trong+ / Tưng Nguyên Sinh cho / thêm mt Phưc Lành nũa. / Nhn 1 Vi và 1 Sivir.",
+            "ô 3: Cy Ghép Siêu Công Ngh / Tưng có s hũu trang b / nhn 100 Máu và 15% Sc / Mnh Công Kích. Nhn 1 / Kim B.F."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_13/01065_4-2_offer2.jpg"
+        },
+        {
+          "at_s": 1074.0,
+          "cards": [
+            [
+              "DA_18_BigGrabBag"
+            ],
+            [
+              "DA_18_PrimalAugmentPlus_Nidalee",
+              "DA_18_PrimalAugmentPlus_Sivir"
+            ],
+            [
+              "DA_18_FaeTraitAugment"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Túi Đ Cõ Đi / Nhn 3 trang b thành phn / ngu nhiên, 2 vàng và 1 Búa / Rèn.",
+            "ô 2: Quái Thú Bên Trong+ / Tưng Nguyên Sinh cho thêm / mt Phưc Lành nũa. Nhn 1 / Vi và 1 Sivir.",
+            "ô 3: Phình Đai / Các Pix Tiên Linh gi tr nên / ln hơn và trao thêm 35% / Sc Mnh Công Kích & Sc / Mnh Phép Thut. Tưng Tiên / Linh nhn ngay 18% Sc / Manh Công Kích và Súc Manh"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_13/01065_4-2_offer3.jpg"
+        },
+        {
+          "at_s": 1076.25,
+          "cards": [
+            [
+              "DA_MaxBuild"
+            ],
+            [
+              "DA_18_PrimalAugmentPlus_Nidalee",
+              "DA_18_PrimalAugmentPlus_Sivir"
+            ],
+            [
+              "DA_18_FaeTraitAugment"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Đi Hinh Ti U'u / Nhn 10 lưt đi Ca Hàng / min phí. Khi bn đt cp 9, / nhn 3 lưt làm mi Ca / Hàng min phí và 1 Máy Sao / Chép Tưng.",
+            "ô 2: Quái Thú Bên Trong+ / Tưng Nguyên Sinh cho thêm / mt Phưc Lành nũa. Nhn 1 / Vi và ] Sivir.",
+            "ô 3: Phình Đai / Các Pix Tiên Linh gi tr nên / ln hơn và trao thêm 35% / Sc Mnh Công Kích & Sc / Mnh Phép Thut. Tưng Tiên / Linh nhn ngay 18% Sc / Manh Công Kích và Súc Manh"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_13/01065_4-2_offer4.jpg"
+        }
+      ],
+      "picked": "DA_18_PrimalAugmentPlus_Nidalee",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    }
+  ]
+}

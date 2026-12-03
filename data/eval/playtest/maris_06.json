@@ -1,0 +1,321 @@
+{
+  "schema": 2,
+  "video": "maris_06.mp4",
+  "video_sha256": "ac875c8b21ccddfc0605a53e2665786a8a8c1170fe15a46a2dddaa3af513235e",
+  "size": [
+    1920,
+    1080
+  ],
+  "game_id": null,
+  "player_id": null,
+  "final_placement": null,
+  "capture_profile": null,
+  "plan": null,
+  "encounter": null,
+  "screens": [
+    {
+      "stage": "2-1",
+      "status": "draft",
+      "open_s": 250.0,
+      "close_s": 253.75,
+      "hud": {
+        "gold": 0,
+        "level": 3,
+        "xp": 0,
+        "xp_needed": 6,
+        "hp": 100,
+        "streak": 0
+      },
+      "traits": {
+        "DA_18_Spellweaver": 2,
+        "DA_FloraFatalis18": 1,
+        "DA_18_Blossom": 2,
+        "DA_18_Defender": 1,
+        "DA_18_Executioner": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/maris_06/traits_0251.50_2-1.png",
+      "offers": [
+        {
+          "at_s": 251.5,
+          "cards": [
+            [
+              "DA_CalculatedLoss"
+            ],
+            [
+              "DA_18_FaeTraitAugment"
+            ],
+            [
+              "DA_18_FloraFatalisAugment",
+              "DA_18_FloraFatalisAugmentPlus"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "CHƯA ỔN ĐỊNH — thẻ chưa kịp đứng yên, kiểm kỹ ảnh",
+            "ô 1: Thua Có Tính Toán / Sau khi thua giao tranh, nhn / 2 vàng và i lưt đi Ca / Hàng min phí.",
+            "ô 2: Phình Đai / Các Pix Tiên Linh gi tr nên / ln hơn và trao thêm 35% / Sc Mnh Công Kích & Sc / Mnh Phép Thut. Tưng Tiên / Linh nhn ngay 18% Súc / Manh Công Kích và Súc Manh",
+            "ô 3: Thc Vt Hp Th / Nhn 1 n Thc Vt. Tưng / mang n s đưc tăng 70% / hiu ng tù tc/h Thc Vt. / Nhn 3 vàng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_06/00250_2-1_offer1.jpg"
+        },
+        {
+          "at_s": 252.0,
+          "cards": [
+            [
+              "DA_CalculatedLoss"
+            ],
+            [
+              "DA_CookingPot"
+            ],
+            [
+              "DA_18_FloraFatalisAugment",
+              "DA_18_FloraFatalisAugmentPlus"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Thua Có Tính Toán / Sau khi thua giao tranh, nhn / 2 vàng và i lưt đi Ca / Hàng min phí.",
+            "ô 2: Nồi Nu Ån / Khi bt đu mi lưt, tt cå / các đồng minh đang mang / trang b Xng Vàng hoc / Cho Vàng s vînh vin tăng / cho tưng gn nht 70 Máu. / Nhân 1 Cho Vàng.",
+            "ô 3: Thc Vt Hp Th / Nhn 1 n Thc Vt. Tưng / mang n s đưc tăng 70% / hiu ng tù tc/h Thc Vt. / Nhn 3 vàng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_06/00250_2-1_offer2.jpg"
+        },
+        {
+          "at_s": 253.5,
+          "cards": [
+            [
+              "DA_CalculatedLoss"
+            ],
+            [
+              "DA_CookingPot"
+            ],
+            [
+              "DA_CryMeARiver"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Thua Có Tính Toán / Sau khi thua giao tranh, nhn / 2 vàng và 1 lưt đi Ca / Hàng min phí.",
+            "ô 2: Nồi Nu Ån / Khi bt đu mi lưt, tt c các / đồng minh đang mang trang b / Xng Vàng hoc Cho Vàng s / vīnh vin tăng cho tưng gn / nht 70 Máu. Nhn 1 Cho / Vàng.",
+            "ô 3: Git L Bi Ai / Nhn 1 Nưc Mt N Thn. / Đi ca bn nhn 1 Hi Năng / Lưng. Sau 12 giây giao / tranh, tăng hiu ng này lên / thành 3."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_06/00250_2-1_offer3.jpg"
+        }
+      ],
+      "picked": null,
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    },
+    {
+      "stage": "3-2",
+      "status": "draft",
+      "open_s": 768.25,
+      "close_s": 786.25,
+      "hud": {
+        "gold": null,
+        "level": null,
+        "xp": null,
+        "xp_needed": null,
+        "hp": 36,
+        "streak": -1
+      },
+      "traits": {
+        "DA_Juggernaut18": 2,
+        "DA_18_Slayer": 2,
+        "DA_Riftbeast18": 2,
+        "DA_18_Invoker": 1,
+        "DA_18_Fae": 1,
+        "DA_18_Vanguard": 1,
+        "DA_18_Summoner": 1,
+        "DA_18_Blossom": 1,
+        "DA_18_Coven": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/maris_06/traits_0769.50_3-2.png",
+      "offers": [
+        {
+          "at_s": 769.5,
+          "cards": [
+            [
+              "DA_SeraphimsStaff"
+            ],
+            [
+              "DA_HealingOrbsII"
+            ],
+            [
+              "DA_BonusGiftPlus"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Trưng Đi Thiên S / Nhn 1 Quyn Trưng Thiên / Thn. Quyn Trưng Thiên / Thn tăng thêm 2 Hi Phc / Năng Lưng nu ch s hu / có 110% Súc Mnh Phép / Thuât tr& lôn",
+            "ô 2: Cu Hồi Phc II / Khi 1 k đch b h gc, 1 / đng minh gn đó s đưc / hồi 575 Máu.",
+            "ô 3: Quà Tng Thêm+ / Bt c khi nào bn m hp / vt phm, bn có 25% cơ hi / nhn đưc 1 hp vt phm / xám. Nhn 2 hp vt phm / xám."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_06/00768_3-2_offer1.jpg"
+        },
+        {
+          "at_s": 773.75,
+          "cards": [
+            [
+              "DA_CyberneticUplink_Gold"
+            ],
+            [
+              "DA_HealingOrbsII"
+            ],
+            [
+              "DA_BonusGiftPlus"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Trí Tu Siêu Công Ngh / Tưng có s hu trang b / nhn 100 Máu và 2 Hi Phc / Năng Lưng. Nhn 1 Nưc / Mt N Thn.",
+            "ô 2: Cu Hồi Phc II / Khi 1 k đch b h gc, 1 / đng minh gn đó s đưc / hồi 575 Máu.",
+            "ô 3: Quà Tng Thêm+ / Bt c khi nào bn m hp / vt phm, bn có 25% cơ hi / nhn đưc 1 hp vt phm / xám. Nhn 2 hp vt phm / xám."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_06/00768_3-2_offer2.jpg"
+        },
+        {
+          "at_s": 777.0,
+          "cards": [
+            [
+              "DA_CyberneticUplink_Gold"
+            ],
+            [
+              "DA_HealingOrbsII"
+            ],
+            [
+              "DA_CyberneticImplants_Gold"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Trí Tu Siêu Công Ngh / Tưng có s hu trang b / nhn 100 Máu và 2 Hi Phc / Năng Lưng. Nhn 1 Nưc / Mt N Thn.",
+            "ô 2: Cu Hồi Phc II / Khi 1 k đch b h gc, 1 / đồng minh gn đó s đưc / hồi 575 Máu.",
+            "ô 3: Cy Ghép Siêu Công Ngh / Tưng có s hu trang b / nhn 100 Máu và 15% Sc / Mnh Công Kích. Nhn 1 / Kim B.F."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_06/00768_3-2_offer3.jpg"
+        },
+        {
+          "at_s": 778.25,
+          "cards": [
+            [
+              "DA_CyberneticUplink_Gold"
+            ],
+            [
+              "DA_ClockworkAccelerator"
+            ],
+            [
+              "DA_CyberneticImplants_Gold"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Trí Tu Siêu Công Ngh / Tưng có s hu trang b / nhn 100 Máu và 2 Hi Phc / Năng Lưng. Nhn 1 Nưc / Mt N Thn.",
+            "ô 2: Đng Cơ Tăng Tc / Đi ca bn đưc tăng / 12% Tc Đ Đánh sau mi / 3 giây giao tranh.",
+            "ô 3: Cy Ghép Siêu Công Ngh / Tưng có s hu trang b / nhn 100 Máu và 15% Sc / Mnh Công Kích. Nhn 1 / Kim B.F."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_06/00768_3-2_offer4.jpg"
+        }
+      ],
+      "picked": null,
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    },
+    {
+      "stage": "4-2",
+      "status": "draft",
+      "open_s": 1212.5,
+      "close_s": 1222.0,
+      "hud": {
+        "gold": 20,
+        "level": 8,
+        "xp": 2,
+        "xp_needed": 68,
+        "hp": 17,
+        "streak": 1
+      },
+      "traits": {
+        "DA_Riftbeast18": 7,
+        "DA_18_ApexPredator": 1,
+        "DA_18_Invoker": 2,
+        "DA_18_Vanguard": 2,
+        "DA_18_Slayer": 2,
+        "DA_Juggernaut18": 1,
+        "DA_18_Fae": 1,
+        "DA_18_Brawler": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/maris_06/traits_1214.50_4-2.png",
+      "offers": [
+        {
+          "at_s": 1214.5,
+          "cards": [
+            [
+              "DA_GlassCannon_Gold"
+            ],
+            [
+              "DA_URF"
+            ],
+            [
+              "DA_PlotArmor"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Ly Công Bù Th II / Đồng minh bt đu giao / tranh  hàng sau s khi đu / vi 80% Máu nhưng đưc / tăng 25% Khuch Đi Sát / Thuong.",
+            "ô 2: U.R.F / Nhn 1 Xng Vàng. Các tưng / mang Xng Vàng hoc Cho / Vàng nhn thêm 20% Tc Đ / Đánh và 3 Hi Năng Lưng.",
+            "ô 3: Hào Quang Nhân Vt Chinh / Đi ca bn nhn 10 Giáp và / Kháng Phép. Sau khi còn dưi / 50% Máu, tăng hiu úng này / lên thành 40 cho đn ht giao / tranh."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_06/01212_4-2_offer1.jpg"
+        },
+        {
+          "at_s": 1218.75,
+          "cards": [
+            [
+              "DA_GlassCannon_Gold"
+            ],
+            [
+              "DA_ChallengersGrace"
+            ],
+            [
+              "DA_PlotArmor"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Ly Công Bù Th II / Đồng minh bt đu giao / tranh  hàng sau s khi đu / vi 80% Máu nhưng đưc / tăng 25% Khuch Đi Sát / Thuong.",
+            "ô 2: Ân Hu Thách Đu /  đu giao tranh, đồng minh / tăng 30% Tc Đ Đánh trong / 4 giây. Khi tham gia h gc, / đồng minh lut ti mc tiêu / tip theo và nhn li hiu ng",
+            "ô 3: Hào Quang Nhân Vt Chính / Đi ca bn nhn 10 Giáp và / Kháng Phép. Sau khi còn dưi / 50% Máu, tăng hiu úng này / lên thành 40 cho đn ht giao / tranh."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_06/01212_4-2_offer2.jpg"
+        },
+        {
+          "at_s": 1220.25,
+          "cards": [
+            [
+              "DA_MaliciousMonetization"
+            ],
+            [
+              "DA_ChallengersGrace"
+            ],
+            [
+              "DA_PlotArmor"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Dòng Tin M Ám / Nhn 6 vàng. Trong 2 vòng / tip theo, tưng đch s rt / ra 2 vàng khi b tiêu dit.",
+            "ô 2: Ân Hu Thách Đu /  đu giao tranh, đồng minh / tăng 30% Tc Đ Đánh trong / 4 giây. Khi tham gia h gc, / đồng minh lut ti mc tiêu / tip theo và nhn li hiu ng",
+            "ô 3: Hào Quang Nhân Vt Chính / Đi ca bn nhn 10 Giáp và / Kháng Phép. Sau khi còn dưi / 50% Máu, tăng hiu ng này / lên thành 40 cho đn ht giao / tranh."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_06/01212_4-2_offer3.jpg"
+        }
+      ],
+      "picked": null,
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    }
+  ]
+}

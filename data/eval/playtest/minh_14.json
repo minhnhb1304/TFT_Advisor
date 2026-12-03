@@ -1,0 +1,323 @@
+{
+  "schema": 2,
+  "video": "minh_14.mp4",
+  "video_sha256": "41e8f7cb7fbae7ac88328686d5761242bc1f3505d6e4787f4add44ec1b97fe56",
+  "size": [
+    1920,
+    1080
+  ],
+  "game_id": null,
+  "player_id": null,
+  "final_placement": 1,
+  "capture_profile": null,
+  "plan": {
+    "route": "reroll1",
+    "carry": "karma",
+    "since": "2-1",
+    "notes": "nhiều karma + tướng mặt trời => chọn lõi cho máy sao chép tướng cỡ nhỏ để hỗ trợ reroll"
+  },
+  "encounter": "azir",
+  "screens": [
+    {
+      "stage": "2-1",
+      "status": "verified",
+      "open_s": 125.75,
+      "close_s": 152.5,
+      "hud": {
+        "gold": 0,
+        "level": 3,
+        "xp": 0,
+        "xp_needed": 6,
+        "hp": 100,
+        "streak": 0
+      },
+      "traits": {
+        "DA_18_Defender": 2,
+        "DA_18_Spellweaver": 1,
+        "DA_18_Blossom": 1,
+        "DA_18_Solar": 1,
+        "DA_18_Elderwood": 1
+      },
+      "traits_checked": true,
+      "traits_snapshot": "data/eval/playtest/snapshots/minh_14/traits_0128.75_2-1.png",
+      "offers": [
+        {
+          "at_s": 128.75,
+          "cards": [
+            [
+              "DA_PatientStudy"
+            ],
+            [
+              "DA_CapitalGainsII"
+            ],
+            [
+              "DA_WovenMagic"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "CHƯA ỔN ĐỊNH — thẻ chưa kịp đứng yên, kiểm kỹ ảnh",
+            "ô 1: Kiên Nhn Hc Tp / Sau giao tranh ngưi chơi, / nhn thêm 2 XP nu bn / thng hoc 3 XP nu bn / thua.",
+            "ô 2: Tăng Vőn II / Tích tr vàng bng vi lưng / li tc bn kim đưc.  / vòng 3-3, nhn lưng vàng / bng 125% s vàng đã tích / tr. Nhn ngay 3 vàng.",
+            "ô 3: Ma Thut Đan Kt / Nhn 1 trang b thành phn / ngu nhiên. Mi 2.200 Năng / Lưng tưng ca bn tiêu hao / s trao thêm 1 trang b thành / phn (ti đa: 0/3)."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_14/00125_2-1_offer1.jpg"
+        },
+        {
+          "at_s": 130.0,
+          "cards": [
+            [
+              "DA_PatientStudy"
+            ],
+            [
+              "DA_HeroicGrabBag"
+            ],
+            [
+              "DA_WovenMagic"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Kiên Nhn Hc Tp / Sau giao tranh ngưi chơi, / nhn thêm 2 XP nu bn / thng hoc 3 XP nu bn / thua.",
+            "ô 2: Túi Đồ Siêu Hùng / Nhn 2 Máy Sao Chép Tưng / Cõ Nhồ. Nhn 6 vàng.",
+            "ô 3: Ma Thut Đan Kt / Nhn 1 trang b thành phn / ngu nhiên. Mi 2.200 Năng / Lưng tưng ca bn tiêu hao / s trao thêm 1 trang b thành / phn (ti đa: 0/3)."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_14/00125_2-1_offer2.jpg"
+        },
+        {
+          "at_s": 134.0,
+          "cards": [
+            [
+              "DA_PatientStudy"
+            ],
+            [
+              "DA_HeroicGrabBag"
+            ],
+            [
+              "DA_URF"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Kiên Nhn Hc Tp / Sau giao tranh ngưi chơi, / nhn thêm 2 XP nu bn / thng hoc 3 XP nu bn / thua.",
+            "ô 2: Túi Đồ Siêu Hùng / Nhn 2 Máy Sao Chép Tưng / Cõ Nhồ. Nhn 6 vàng.",
+            "ô 3: U.R.F / Nhn 1 Xng Vàng. Các tưng / mang Xng Vàng hoc Cho / Vàng nhn thêm 20% Tc Đ / Đánh và 3 Hi Năng Lưng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_14/00125_2-1_offer3.jpg"
+        },
+        {
+          "at_s": 142.75,
+          "cards": [
+            [
+              "DA_BlackthornTraitAugment"
+            ],
+            [
+              "DA_HeroicGrabBag"
+            ],
+            [
+              "DA_URF"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Chit Xut Trang B / Trong 3 ln đu tiên bn / hin t tưng trên ô Gai / Đen, nhn 1 bn sao ca / mt trang b thành phn / ngu nhiên mà tưng đó / dana mana Mbân 1 Azir",
+            "ô 2: Túi Đồ Siêu Hùng / Nhn 2 Máy Sao Chép Tưng / Cõ Nhồ. Nhn 6 vàng.",
+            "ô 3: U.R.F / Nhn 1 Xng Vàng. Các tưng / mang Xng Vàng hoc Chào / Vàng nhn thêm 20% Tc Đ / Đánh và 3 Hi Năng Lưng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_14/00125_2-1_offer4.jpg"
+        }
+      ],
+      "picked": "DA_HeroicGrabBag",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    },
+    {
+      "stage": "3-2",
+      "status": "verified",
+      "open_s": 630.25,
+      "close_s": 641.0,
+      "hud": {
+        "gold": 52,
+        "level": 4,
+        "xp": 8,
+        "xp_needed": 10,
+        "hp": 79,
+        "streak": -1
+      },
+      "traits": {
+        "DA_18_Blossom": 3,
+        "DA_18_Spellweaver": 2,
+        "DA_Juggernaut18": 1,
+        "DA_18_Summoner": 1,
+        "DA_18_Executioner": 1,
+        "DA_18_Elderwood": 1
+      },
+      "traits_checked": true,
+      "traits_snapshot": "data/eval/playtest/snapshots/minh_14/traits_0632.00_3-2.png",
+      "offers": [
+        {
+          "at_s": 632.0,
+          "cards": [
+            [
+              "DA_Replication"
+            ],
+            [
+              "DA_18_FOURcing"
+            ],
+            [
+              "DA_TonsOfStatsI",
+              "DA_TonsOfStatsII"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "CHƯA ỔN ĐỊNH — thẻ chưa kịp đứng yên, kiểm kỹ ảnh",
+            "ô 1: Nhân Bn / Chn 1 trong 3 trang b thành / phn. Trong 2 vòng đu tip / theo, nhn 1 bàn sao ca / trang b thành phn đó.",
+            "ô 2: Ép Bn / Nhn 1 tưng 4 vàng ngu / nhiên. Vi mði trang b đưc / gn trên tưng đó, đi ca / bn nhn 100 máu.",
+            "ô 3: Cng Mt Nghi! / Đi ca bn nhn thêm 44 / Máu, 4% Sc Mnh Công / Kích, 4% Sc Mnh Phép / Thut, 4 Giáp, 4 Kháng Phép, / 4% Tc Đ Đánh và 4 Năng / Lương."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_14/00630_3-2_offer1.jpg"
+        },
+        {
+          "at_s": 632.75,
+          "cards": [
+            [
+              "DA_Replication"
+            ],
+            [
+              "DA_AdvancedLoanPlus"
+            ],
+            [
+              "DA_TonsOfStatsI",
+              "DA_TonsOfStatsII"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Nhân Bn / Chn 1 trong 3 trang b thành / phn. Trong 2 vòng đu tip / theo, nhn 1 bàn sao ca / trang b thành phn đó.",
+            "ô 2: Vay Tm Ú'ng+ / Nhn 33 Vàng. Nâng cp / tip theo ca bn b gim 1 / bc.",
+            "ô 3: Cng Mt Nghi! / Đi ca bn nhn thêm 44 / Máu, 4% Sc Mnh Công / Kích, 4% Sc Mnh Phép / Thut, 4 Giáp, 4 Kháng Phép, / 4% Tc Đ Đánh và 4 Năng / Lương."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_14/00630_3-2_offer2.jpg"
+        },
+        {
+          "at_s": 637.25,
+          "cards": [
+            [
+              "DA_Replication"
+            ],
+            [
+              "DA_AdvancedLoanPlus"
+            ],
+            [
+              "DA_ClockworkAccelerator"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Nhân Bn / Chn 1 trong 3 trang b thành / phn. Trong 2 vòng đu tip / theo, nhn 1 bàn sao ca / trang b thành phn đó.",
+            "ô 2: Vay Tm Úng+ / Nhn 33 Vàng. Nâng cp tip / theo ca bn b gim 1 bc.",
+            "ô 3: Đng Cơ Tăng Tc / Đi ca bn đưc tăng 12% / Tc Đ Đánh sau mi 3 giây / giao tranh."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_14/00630_3-2_offer3.jpg"
+        }
+      ],
+      "picked": "DA_Replication",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    },
+    {
+      "stage": "4-2",
+      "status": "verified",
+      "open_s": 1080.25,
+      "close_s": 1092.0,
+      "hud": {
+        "gold": 46,
+        "level": 5,
+        "xp": 10,
+        "xp_needed": 20,
+        "hp": 62,
+        "streak": 2
+      },
+      "traits": {
+        "DA_18_Blossom": 3,
+        "DA_Juggernaut18": 2,
+        "DA_18_Spellweaver": 2,
+        "DA_18_Summoner": 1,
+        "DA_18_Executioner": 1,
+        "DA_18_Solar": 1,
+        "DA_18_Elderwood": 1
+      },
+      "traits_checked": true,
+      "traits_snapshot": "data/eval/playtest/snapshots/minh_14/traits_1081.00_4-2.png",
+      "offers": [
+        {
+          "at_s": 1081.0,
+          "cards": [
+            [
+              "DA_CelestialBlessingII"
+            ],
+            [
+              "DA_PlotArmor"
+            ],
+            [
+              "DA_18_BigGrabBag"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Phưc Lành Vū Tr II / Đi ca bn nhn 18% Hút / Máu Toàn Phn. Lưng hi / máu ph tri s đưc chuyn / thành lá chn, ti đa 400 / Máu.",
+            "ô 2: Hào Quang Nhân Vt Chính / Đi ca bn nhn 10 Giáp và / Kháng Phép. Sau khi còn dưi / 50% Máu, tăng hiu ng này / lên thành 40 cho đn ht giao / tranh.",
+            "ô 3: Túi Đ Cõ Đi / Nhn 3 trang b thành phn / ngu nhiên, 2 vàng và 1 Búa / Rèn."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_14/01080_4-2_offer1.jpg"
+        },
+        {
+          "at_s": 1083.25,
+          "cards": [
+            [
+              "DA_CelestialBlessingII"
+            ],
+            [
+              "DA_18_BlossomTraitAugment"
+            ],
+            [
+              "DA_18_BigGrabBag"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Phưc Lành Vū Tr II / Đi ca bn nhn 18% Hút / Máu Toàn Phn. Lưng hi / máu ph tri s đưc chuyn / thành lá chn, ti đa 400 / Máu.",
+            "ô 2: Ting Gi Hoa N / Khi bn mua 1 Tinh Linh, / nhn 1 tưng Hoa Linh ngu / nhiên da trên giá ca Tinh / Linh. Nhn 1 Yunara, 1 Yorick / và 1 Karma.",
+            "ô 3: Túi Đ Cõ Đi / Nhn 3 trang b thành phn / ngu nhiên, 2 vàng và 1 Búa / Rèn."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_14/01080_4-2_offer2.jpg"
+        },
+        {
+          "at_s": 1090.25,
+          "cards": [
+            [
+              "DA_ExclusiveCustomization"
+            ],
+            [
+              "DA_18_BlossomTraitAugment"
+            ],
+            [
+              "DA_18_BigGrabBag"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: L'a Chn Đc Quyn / Nhn 1 Rương Trang B May / Mn, 1 Nam Châm Ma Thut / và 7 vàng.",
+            "ô 2: Ting Gi Hoa N / Khi bn mua 1 Tinh Linh, / nhn 1 tưng Hoa Linh ngu / nhiên da trên giá ca Tinh / Linh. Nhn 1 Yunara, 1 Yorick / và 1 Karma.",
+            "ô 3: Túi Đ Cõ Đi / Nhn 3 trang b thành phn / ngu nhiên, 2 vàng và 1 Búa / Rèn."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_14/01080_4-2_offer3.jpg"
+        }
+      ],
+      "picked": "DA_18_BigGrabBag",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    }
+  ]
+}

@@ -89,14 +89,16 @@ class FakeCardReader:
 
     name: str = "fake"
     calls: list[tuple[int, int]] = field(default_factory=list)
+    trait_calls: int = 0
 
-    def read_slot(self, image, slot: int) -> CardRead:
+    def read_slot(self, image, slot: int, stage: str = "", peers=()) -> CardRead:
         x0 = (410, 820, 1230)[slot]
         value = int(image[600, x0 + 10, 0])
         self.calls.append((slot, value))
         return CardRead(slot, f"card{value}", "", (f"DA_{value}",), 1.0, "ok")
 
     def read_traits(self, image) -> dict[str, int]:
+        self.trait_calls += 1
         return {"Vanguard": 2}
 
 
@@ -196,6 +198,68 @@ def test_reroll_triggers_reread_of_that_slot_only():
     assert ev.rerolls.available == (True, False, True)
 
 
+def test_traits_are_read_once_per_screen_not_per_reroll():
+    s, reroll, cards, hud = session()
+    first = feed(s, 0.0, 5)
+    reroll.states = ("active", "pressed", "active")
+    s.step(frame(1.0, (60, 60, 60)))
+    reroll.states = ("active", "disabled", "active")
+    ev = feed(s, 1.2, 4, cards=(60, 150, 60))
+
+    assert cards.trait_calls == 1
+    assert "traits" in first.latency_ms and "traits" not in ev.latency_ms
+    assert s.advisor.states[-1].active_traits == {"Vanguard": 2}
+
+
+def test_force_refresh_rereads_traits():
+    s, reroll, cards, hud = session()
+    feed(s, 0.0, 5)
+    s.force_refresh()
+    feed(s, 2.0, 4)
+    assert cards.trait_calls == 2
+
+
+def test_empty_trait_read_is_retried_on_the_next_read():
+    class LateTraits(FakeCardReader):
+        def read_traits(self, image) -> dict[str, int]:
+            self.trait_calls += 1
+            return {} if self.trait_calls == 1 else {"Vanguard": 2}
+
+    cards = LateTraits()
+    s = LiveSession(card_reader=cards, hud_reader=FakeHudReader(), reroll_reader=FakeButtonReader(),
+                    advisor=FakeAdvisor(), regions=regions())
+    feed(s, 0.0, 5)
+    feed(s, 1.0, 5, cards=(60, 60, 210))
+    feed(s, 2.0, 5, cards=(60, 60, 30))
+    assert cards.trait_calls == 2
+
+
+def test_latency_names_each_slot_read():
+    s, reroll, cards, hud = session()
+    first = feed(s, 0.0, 5)
+    ev = feed(s, 1.0, 5, cards=(60, 60, 210))
+    assert {"card_0", "card_1", "card_2"} <= set(first.latency_ms)
+    assert {k for k in ev.latency_ms if k.startswith("card_")} == {"card_2"}
+
+
+def test_reroll_read_gets_the_other_confirmed_cards_and_stage():
+    """Ba the mot luot chao cung bac: the vua doi duoc biet bac qua hai the con lai."""
+    class Recording(FakeCardReader):
+        seen: list = []
+
+        def read_slot(self, image, slot, stage="", peers=()):
+            self.seen.append((slot, stage, tuple(peers)))
+            return super().read_slot(image, slot, stage, peers)
+
+    cards = Recording()
+    s = LiveSession(card_reader=cards, hud_reader=FakeHudReader(), reroll_reader=FakeButtonReader(),
+                    advisor=FakeAdvisor(), regions=regions())
+    feed(s, 0.0, 5)
+    cards.seen.clear()
+    feed(s, 1.0, 5, cards=(60, 60, 210))
+    assert cards.seen == [(2, s._screen_stage, ("DA_60", "DA_60"))]
+
+
 def test_two_quick_rerolls_are_both_caught():
     """Roll hai ô liền tay, mỗi lần chỉ kịp yên 2 khung (record 2026-09-16, game 2)."""
     s, reroll, cards, hud = session()
@@ -243,7 +307,7 @@ def test_force_refresh_rereads_everything():
 
 def test_unread_slot_is_reported_not_hidden():
     class BlindReader(FakeCardReader):
-        def read_slot(self, image, slot):
+        def read_slot(self, image, slot, stage="", peers=()):
             if slot == 1:
                 return CardRead(1, "", "", (), 0.0, "OCR không đọc được")
             return super().read_slot(image, slot)
@@ -257,7 +321,7 @@ def test_unread_slot_is_reported_not_hidden():
 
 def test_no_readable_card_gives_status_not_silence():
     class DeadReader(FakeCardReader):
-        def read_slot(self, image, slot):
+        def read_slot(self, image, slot, stage="", peers=()):
             return CardRead(slot, "", "", (), 0.0, "OCR trắng")
 
     s, reroll, cards, hud = session()
@@ -401,7 +465,7 @@ def test_live_core_never_imports_qt():
 
 def test_choices_keep_their_screen_slot_when_an_earlier_slot_is_unread():
     class BlindFirst(FakeCardReader):
-        def read_slot(self, image, slot):
+        def read_slot(self, image, slot, stage="", peers=()):
             if slot == 0:
                 return CardRead(0, "U.R.F", "", (), 0.0, "không khớp tên")
             return super().read_slot(image, slot)
@@ -492,7 +556,7 @@ def test_no_held_tracker_keeps_augments_empty():
 
 
 def test_idle_says_whether_the_augment_screen_is_on_screen():
-    """Vo thoi ve len ban co ngay khi man dong, du phien con giu man `grace_s` giay."""
+    """Vo (UI) thoi ve len ban co ngay khi man dong, du phien van giu man them `grace_s` giay."""
     s, reroll, _, _ = session()
     feed(s, 0.0, 5)                                   # trong man, da khuyen
     idle_inside = s.step(frame(1.2))
@@ -512,3 +576,146 @@ def test_hiding_the_screen_for_long_does_not_end_it_while_no_pick_is_seen():
     assert not any(isinstance(e, Cleared) for e in events)
     held.closed = True                                 # dai 10 gio co icon moi -> da chon
     assert isinstance(s.step(frame(121.0)), Cleared)
+
+
+def test_idle_outside_screen_carries_hud_state_for_the_status_bar():
+    """Thanh trạng thái phải chạy liên tục ngoài màn chọn lõi (diễn tập 2026-11-21)."""
+    held = FakeHeldTracker()
+    s, reroll, _, _ = session(held_tracker=held, hud_every_s=3.0)
+    reroll.present = False
+    first = s.step(frame(0.0))                         # vừa đọc HUD
+    assert isinstance(first, Idle) and first.state is not None
+    assert (first.state.gold, first.state.level, first.state.stage) == (32, 6, "3-2")
+    assert first.state.augments == ["DA_Held"]
+    assert first.never_seen == ("streak",) and first.stale_fields == ()   # fake HUD khong co streak
+    between = s.step(frame(1.0))                       # chưa tới lượt đọc HUD
+    assert isinstance(between, Idle) and between.state is None
+
+
+def test_idle_inside_screen_never_carries_state():
+    s, _, _, _ = session()
+    feed(s, 0.0, 5)
+    idle = s.step(frame(1.2))
+    assert isinstance(idle, Idle) and idle.state is None
+
+
+# --- chot the som theo ten doc tu tieu de ------------------------------------
+
+
+@dataclass
+class PeekCardReader(FakeCardReader):
+    """Tên theo độ sáng LÀM TRÒN 50: lệch nhỏ (con trỏ chuột) không đổi tên, như thẻ thật."""
+
+    peeks: int = 0
+
+    @staticmethod
+    def _value(image, slot: int) -> int:
+        return round(int(image[600, (410, 820, 1230)[slot] + 10, 0]) / 50) * 50
+
+    def read_slot(self, image, slot: int, stage: str = "", peers=()) -> CardRead:
+        value = self._value(image, slot)
+        self.calls.append((slot, value))
+        return CardRead(slot, f"card{value}", "", (f"DA_{value}",), 1.0, "ok")
+
+    def peek_title(self, image, slot: int) -> tuple[str, ...]:
+        self.peeks += 1
+        return (f"DA_{self._value(image, slot)}",)
+
+
+def peek_session() -> tuple[LiveSession, FakeButtonReader, PeekCardReader]:
+    reroll, cards = FakeButtonReader(), PeekCardReader()
+    s = LiveSession(card_reader=cards, hud_reader=FakeHudReader(), reroll_reader=reroll,
+                    advisor=FakeAdvisor(), regions=regions())
+    return s, reroll, cards
+
+
+def test_cursor_flicker_does_not_hold_back_a_card_whose_title_is_stable():
+    """Con trỏ lướt qua ô 1 làm ảnh lệch ~8 mỗi khung: ảnh không bao giờ 'yên', tên thì yên."""
+    s, reroll, cards = peek_session()
+    events = [s.step(frame(i * 0.2, (60 + 8 * (i % 2), 100, 100))) for i in range(4)]
+    shown = [e for e in events if isinstance(e, AdviceReady)]
+    assert shown and [c.api_names for c in shown[-1].cards] == [("DA_50",), ("DA_100",), ("DA_100",)]
+
+
+def test_a_flipping_card_is_never_peeked():
+    s, reroll, cards = peek_session()
+    for i in range(4):
+        s.step(frame(i * 0.2, (60 if i % 2 else 160, 100, 100)))
+    assert not any(slot == 0 for slot, _ in cards.calls)
+
+
+def test_old_title_right_after_a_reroll_press_is_not_shown_again():
+    s, reroll, cards = peek_session()
+    feed(s, 0.0, 5, cards=(100, 100, 100))
+    cards.calls.clear()
+    reroll.states = ("pressed", "active", "active")
+    s.step(frame(1.0, (100, 100, 100)))
+    reroll.states = ("disabled", "active", "active")
+    for i in range(2):                                        # thẻ cũ còn trên màn
+        s.step(frame(1.2 + i * 0.2, (100, 100, 100)))
+    assert cards.calls == []
+    ev = feed(s, 1.6, 3, cards=(200, 100, 100))
+    assert isinstance(ev, AdviceReady) and ev.cards[0].api_names == ("DA_200",)
+
+
+def test_early_card_is_read_once_more_when_the_image_settles():
+    """Icon thẻ cho dải lõi đã chọn phải cắt từ khung yên, không phải khung còn trượt."""
+    s, reroll, cards = peek_session()
+    for i in range(2):
+        s.step(frame(i * 0.2, (60 + 8 * (i % 2), 100, 100)))
+    feed(s, 0.4, 4, cards=(60, 100, 100))
+    assert [slot for slot, _ in cards.calls].count(0) == 2
+    assert not s.screen_tracker.slots[0].pending
+
+
+# --- bang toc/he chia trang: nhan chi lay trang 1 ----------------------------
+
+
+class PagedTraits(FakeCardReader):
+    """Bang toc/he co nut phan trang; `page` la trang dang hien tren khung."""
+
+    page: int | None = 1
+    page1 = {"DA_18_Blackthorn": 4, "DA_18_Brawler": 2}
+
+    def trait_page(self, image) -> int | None:
+        return self.page
+
+    def read_traits(self, image) -> dict[str, int]:
+        self.trait_calls += 1
+        return dict(self.page1) if self.page == 1 else {"DA_18_Elderwood": 1}
+
+
+def paged_session(cards: PagedTraits) -> tuple[LiveSession, FakeButtonReader]:
+    reroll = FakeButtonReader()
+    s = LiveSession(card_reader=cards, hud_reader=FakeHudReader(), reroll_reader=reroll,
+                    advisor=FakeAdvisor(), regions=regions())
+    return s, reroll
+
+
+def test_screen_on_page_two_uses_page_one_seen_while_waiting():
+    """minh_12 4-2: trang 1 hiện tới 1070 s, người chơi bấm sang trang 2 trước khi mở màn."""
+    cards = PagedTraits()
+    s, reroll = paged_session(cards)
+    reroll.present = False
+    feed(s, 0.0, 3, step=4.0)                  # ngoài màn, trang 1: đọc và nhớ
+    cards.page = 2
+    reroll.present = True
+    feed(s, 20.0, 5)
+    assert s._traits == cards.page1
+
+
+def test_screen_on_page_two_without_memory_reads_nothing_from_page_two():
+    cards = PagedTraits()
+    cards.page = 2
+    s, _ = paged_session(cards)
+    feed(s, 0.0, 5)
+    assert s._traits == {} and cards.trait_calls == 0
+
+
+def test_unpaged_panel_is_not_read_while_waiting():
+    cards = PagedTraits()
+    cards.page = None
+    s, reroll = paged_session(cards)
+    reroll.present = False
+    feed(s, 0.0, 3, step=4.0)
+    assert cards.trait_calls == 0

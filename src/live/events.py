@@ -29,6 +29,12 @@ class Idle:
     # vo phai thoi ve loi khuyen len ban co, du `LiveSession` con giu man them
     # `grace_s` giay de khong mat luot doi khi nguoi choi chi an man.
     screen_visible: bool = False
+    # Ngoai man chon loi, khung nao vua doc HUD thi mang kem state da phan giai
+    # de vo cap nhat thanh trang thai lien tuc. None = khung nay khong doc HUD
+    # moi: vo giu so cu.
+    state: GameState | None = None
+    stale_fields: tuple[str, ...] = ()
+    never_seen: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -64,7 +70,7 @@ class AdviceReady:
     state_note: str = ""
     latency_ms: dict[str, float] = field(default_factory=dict)
     # apiName -> icon cat tu the (BGR) o khung vua doc the - icon dung nhu trong
-    # game, ke ca lo CDragon thieu icon. Chi de VE, khong vao `to_dict`.
+    # game, ke ca loi CDragon thieu icon. Chi de VE, khong vao `to_dict`.
     card_icons: dict[str, Any] = field(default_factory=dict, repr=False)
 
     @property

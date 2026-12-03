@@ -10,6 +10,7 @@ sua 20 phut ma mot o sai lam hong ca file thi lan sau ho se khong dung nua.
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -25,6 +26,15 @@ def augment_options(index: NameIndex) -> list[dict[str, Any]]:
         name = langs.get("vi") or langs.get("en") or api
         by_name.setdefault(name, []).append(api)
     return [{"vi": name, "api": sorted(apis)} for name, apis in sorted(by_name.items())]
+
+
+def trait_options(index: NameIndex) -> list[dict[str, str]]:
+    """Goi y cho o ten toc/he: [{'vi': ..., 'api': ...}], xep theo ten."""
+    rows = [
+        {"vi": langs.get("vi") or langs.get("en") or api, "api": api}
+        for api, langs in index.display.get("traits", {}).items()
+    ]
+    return sorted(rows, key=lambda r: r["vi"])
 
 
 def resolve_slot(text: str, options: Iterable[dict[str, Any]]) -> list[str]:
@@ -48,11 +58,22 @@ def resolve_slot(text: str, options: Iterable[dict[str, Any]]) -> list[str]:
 
 
 def save_payload(
-    payload: dict[str, Any], path: str | Path, known_augments: Iterable[str] | None = None
+    payload: dict[str, Any],
+    path: str | Path,
+    known_augments: Iterable[str] | None = None,
+    known_traits: Iterable[str] | None = None,
 ) -> tuple[PlaytestLabels | None, list[str]]:
     """Kiem payload roi ghi. Con loi -> KHONG ghi, tra ve danh sach loi."""
     labels = from_dict(payload)
-    errors = validate(labels, known_augments)
+    errors = validate(labels, known_augments, known_traits)
+    # Tab cu cua video khac (server mo lai tren cung cong) tung ghi de nhan minh_11
+    # bang nhan minh_12 (2026-12-02): file da co thi video phai trung.
+    path = Path(path)
+    if path.exists():
+        current = json.loads(path.read_text(encoding="utf-8")).get("video")
+        if current and current != labels.video:
+            errors.append(f"trang này là nhãn của {labels.video}, file {path.name} là của {current} "
+                          "— tải lại trang (F5) rồi sửa lại")
     if errors:
         return None, errors
     save(labels, path)
