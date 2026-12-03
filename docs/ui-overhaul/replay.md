@@ -26,11 +26,17 @@ class ChoiceVM:
     line: str                # "Bạn chọn ô 2 · gợi ý ô 1 · −0,04 · Lệch"
 ```
 
-| Việc | File | Kiểm bằng |
-|---|---|---|
-| R1 `choice_source.py`: đọc nhãn, ghép màn, fallback tracker | `src/replay/` | Test với file nhãn mẫu; video không nhãn → `source="icons"` |
-| R2 `build_choice(event, picked, plan_key)` | `viewmodel.py` | Test: khớp → "Khớp"; lõi đã chọn không có trong offer cuối (reroll) → ghi rõ, không dải |
-| R3 Ghi kết quả từng màn vào `GameReviewVM` (danh sách `ChoiceVM`) | `viewmodel.py` | Test tóm tắt "khớp 2/3" |
+| Việc | File | Kiểm bằng | Trạng thái |
+|---|---|---|---|
+| R1 đọc nhãn, ghép màn theo thời gian, fallback `IconChoices` | `src/replay/choice_source.py` | `tests/test_replay_review.py`; 15/15 màn trên nhãn thật minh_11–14, chien_01 | xong |
+| R2 `build_choice(event, picked, plan_key)` | `src/replay/review.py` | khớp → "Khớp"; lõi không có trong offer cuối → ghi rõ, không dải | xong |
+| R3 `GameReviewVM`: ChoiceVM theo màn, tóm tắt "Khớp 2/3", danh sách lệch | `src/replay/review.py` | tóm tắt, vào lại màn thì thay | xong |
+
+Đổi so với bản đầu: R2/R3 nằm ở `review.py` (không phải `viewmodel.py`) để tránh đụng P1.
+`plan.route` (vd `standard`) được ánh xạ sang khoá hướng của engine (`fast8`) qua `routes` trong
+`config/scoring_weights.yaml`; hướng chỉ áp dụng từ màn `plan.since`. `ChoiceVM.plan_key` là hướng
+**đã dùng** (None = xếp hạng chung, dòng ghi "(chung)"). Nối vào cửa sổ ở P3: `ChoiceSource.for_video`,
+`note_screen(stage)` mỗi `AdviceReady`, `note_held(api)` khi có lõi cầm mới, `pick_for(t, stage)`.
 
 ## P3: bố cục và điều hướng
 
