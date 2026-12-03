@@ -35,6 +35,7 @@ Ngoài phạm vi: logic chấm điểm (`rank_by_plan`, trọng số), luật hi
 | P3 | Replay: bố cục, timeline màu, phím, tab, tóm tắt | [replay.md](replay.md) | 12-12 → 12-16 |
 | P4 | (Tuỳ chọn) chế độ "đoán trước" cho buổi bảo vệ | [replay.md](replay.md) | 12-17 |
 | P5 | Kiểm: test, chụp màn trên `minh_11`, audit tương phản, cập nhật dev_log | dưới đây | 12-18 → 12-20 |
+| P6 | Chỉn chu giao diện replay + theme sáng/tối/theo hệ thống (research 261203) | [visual-polish.md](visual-polish.md) | xong 12-03 |
 
 Thứ tự: P0 chặn mọi pha sau (dải và token dùng ở cả hai mặt). P1 và P2 độc lập, làm song song được.
 Nếu trễ: cắt P4, rồi tab "Toàn ván" của P3; không cắt P0/P2.

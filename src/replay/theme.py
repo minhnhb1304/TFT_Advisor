@@ -15,6 +15,7 @@ Nen khong bao gio den thuan; chu dung do mo, khong dung hex dac.
 
 from __future__ import annotations
 
+import string
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -140,8 +141,98 @@ TIER_COLORS: dict[str, str] = {}
 
 TEXT = "rgba(255,255,255,0.92)"
 TEXT_2 = "rgba(255,255,255,0.62)"
-TEXT_MUTED = "rgba(255,255,255,0.42)"
+TEXT_MUTED = "rgba(255,255,255,0.55)"   # >= 4,5:1 tren moi be mat toi (truoc: 0,42 -> 3,9:1)
 TEXT_FAINT = "rgba(255,255,255,0.28)"
+
+
+# --- theme sang / toi (docs/ui-overhaul/visual-polish.md, V1) -----------------
+# Cac bien module o tren (BG, TEXT, ACCENT, TIER_COLORS, BAND_COLORS...) la bang mau TOI co dinh:
+# overlay tren video va overlay live doc chung, nen KHONG doi theo theme. Cua so replay doc
+# mau theo che do qua `C.<TEN>` (xem `tokens`).
+MEDIA_BG = "#07090d"            # nen vung video: toi o moi theme
+CHIP_TEXT = "#000000"           # chu tren chip Wong (nen Wong, chu den) - dung o ca hai theme
+DOT_UNKNOWN = "#6b7080"         # man chua biet dai (chua phat qua / chua co nhan)
+
+# Ban CHU cua mau Wong cho theme sang (nen Wong tren trang chi ~2:1). Vang $ chi la nen chip.
+LIGHT_INK = {
+    "#E69F00": "#976800", "#CC79A7": "#B94786", "#56B4E9": "#1777AE",
+    "#009E73": "#007F5D", "#D55E00": "#BB5300",
+}
+
+# Theme toi: #D55E00 chi 4,46:1 tren be mat the -> ban sang hon mot chut cho CHU / vien (chip van dung #D55E00).
+DARK_INK = {"#D55E00": "#E8681A"}
+
+LIGHT: dict[str, object] = {
+    "BG": "#F6F7F9", "SURFACE_1": "#FFFFFF", "SURFACE_2": "#FFFFFF", "SURFACE_3": "#EDEFF3",
+    "BORDER": "#DCE0E7", "BORDER_STRONG": "#7C8596",
+    "TEXT": "rgba(0,0,0,0.88)", "TEXT_2": "rgba(0,0,0,0.65)",
+    "TEXT_MUTED": "rgba(0,0,0,0.58)", "TEXT_FAINT": "rgba(0,0,0,0.38)",
+    "ACCENT": "#0F766E", "ON_ACCENT": "#FFFFFF", "ACCENT_INK": "#0F766E",
+    "WARN": "#E69F00", "ON_WARN": "#000000", "WARN_INK": "#976800",
+    "OK_INK": "#007F5D", "DANGER_INK": "#BB5300",
+    "TIER_COLORS": {"S": "#976800", "A": "#0F766E", "B": "#1777AE", "C": "#5B6472",
+                    "D": "#5B6472", "": "#5B6472"},
+}
+
+TOKENS: dict[str, dict[str, object]] = {"dark": {}, "light": LIGHT}
+MODE = "dark"
+
+
+def _dark_tokens() -> dict[str, object]:
+    pal = PALETTES[ACTIVE]
+    return {
+        **{k: pal[k] for k in ("BG", "SURFACE_1", "SURFACE_2", "SURFACE_3", "BORDER")},
+        # vien nut/o chon la thanh phan giao dien: can >= 3:1 (palette goc chi ~1,5:1)
+        "BORDER_STRONG": (pal["BORDER_STRONG"] if contrast(str(pal["BORDER_STRONG"]), str(pal["SURFACE_2"])) >= 3
+                          else "#66738a"),
+        "TEXT": TEXT, "TEXT_2": TEXT_2, "TEXT_MUTED": TEXT_MUTED, "TEXT_FAINT": TEXT_FAINT,
+        "ACCENT": pal["ACCENT"], "ON_ACCENT": "#06110f", "ACCENT_INK": pal["ACCENT"],
+        "WARN": pal["WARN"], "ON_WARN": "#0a0d13", "WARN_INK": pal["WARN"],
+        "OK_INK": pal["OK"], "DANGER_INK": DARK_INK.get(str(pal["DANGER"]).upper(), pal["DANGER"]),
+        "TIER_COLORS": {k: (v if contrast(v, str(pal["SURFACE_2"])) >= 4.5 else "#8b95a7")     # bac D xam nham: nang len de doc duoc
+                        for k, v in dict(pal["TIER_COLORS"]).items()},
+    }
+
+
+class _Colors:
+    """`C.SURFACE_1` = token cua che do dang dung. Doc LUC VE/LUC DUNG, khong luu lai luc import."""
+
+    def sync(self) -> None:
+        self.__dict__.update(TOKENS[MODE])
+
+
+C = _Colors()
+
+
+def tokens(mode: str) -> dict[str, object]:
+    return TOKENS[mode]
+
+
+def set_mode(mode: str) -> str:
+    """Chon che do mau hieu luc cho widget cua cua so ('dark' | 'light'). Khong dong den overlay."""
+    global MODE
+    if mode not in ("dark", "light"):
+        raise ValueError(f"che do mau khong hop le: {mode!r}")
+    MODE = mode
+    C.sync()
+    return mode
+
+
+def ink(color: str) -> str:
+    """Mau CHU/VIEN cua mot mau Wong: o theme toi la chinh no, o theme sang la ban dam hon (vang: khong co)."""
+    if MODE == "dark":
+        return DARK_INK.get(color.upper(), color)
+    return LIGHT_INK.get(color.upper(), C.TEXT_2)
+
+
+def band_ink(key: str) -> str:
+    """Mau chu/cham cua mot dai theo theme ('close' = chu phu)."""
+    return C.TEXT_2 if key == "close" else ink(BAND_COLORS[key])
+
+
+def tier_ink(tier: str) -> str:
+    tiers = C.TIER_COLORS
+    return tiers.get((tier or "").upper(), tiers[""])
 
 # Do hiem cua loi trong game. "Ngoc sac" khong co mau don nao dung -> dai chuyen mau.
 RARITY = {
@@ -177,6 +268,8 @@ def apply(name: str) -> str:
     for key, value in palette.items():
         globals()[key] = dict(value) if isinstance(value, dict) else value
     ACCENT_FILL = _alpha(str(palette["ACCENT"]), 0.12)
+    TOKENS["dark"] = _dark_tokens()
+    C.sync()
     return name
 
 
@@ -274,55 +367,86 @@ def _alpha(hex_color: str, alpha: float) -> str:
     return f"rgba({r},{g},{b},{alpha:.2f})"
 
 
-# --- stylesheet -------------------------------------------------------------
+# --- stylesheet ---------------------------------------------------------------
+
+# Thang chu 12/14/16/22, hai do dam 400/600 (docs/ui-overhaul/visual-polish.md L5).
+TYPE = {"caption": 12, "body": 14, "title": 16, "display": 22}
+CONTROL_H = 32                  # nut / tab: 28-32 px
 
 
-def qss() -> str:
-    """QSS goc cua cua so. Widget rieng tu bo sung style cuc bo."""
-    return f"""
-QWidget {{ background: {BG}; color: {TEXT}; font-family: {FONT}; font-size: {SIZES['base']}px; }}
-QScrollArea, QScrollArea > QWidget > QWidget {{ background: transparent; border: none; }}
-QFrame#card {{ background: {SURFACE_2}; border: 1px solid {BORDER}; border-radius: {RADIUS}px; }}
-QFrame#bar {{ background: {SURFACE_1}; border: 1px solid {BORDER}; border-radius: {RADIUS}px; }}
-QFrame#header {{ background: {SURFACE_1}; border: 1px solid {BORDER}; border-radius: {RADIUS}px; }}
-QLabel {{ background: transparent; }}
-QLabel[role="mono"] {{ font-family: {MONO}; }}
-QLabel[role="muted"] {{ color: {TEXT_MUTED}; font-size: {SIZES['sm']}px; }}
-QLabel[role="secondary"] {{ color: {TEXT_2}; font-size: {SIZES['md']}px; }}
-QLabel[role="warn"] {{ color: {WARN}; font-size: {SIZES['sm']}px; }}
-QPushButton {{
-    background: transparent; color: {TEXT_2}; border: 1px solid {BORDER_STRONG};
-    border-radius: 8px; padding: 7px 14px; font-family: {DISPLAY}; font-weight: 600;
-    font-size: {SIZES['md']}px; letter-spacing: 0.3px;
-}}
-QPushButton:hover {{ background: {SURFACE_3}; color: {TEXT}; border-color: {_alpha(ACCENT, 0.5)}; }}
-QPushButton:pressed {{ background: {_alpha(ACCENT, 0.12)}; }}
-QPushButton:disabled {{ color: {TEXT_FAINT}; border-color: {BORDER}; }}
-QPushButton[role="primary"] {{
-    background: {ACCENT}; color: #06110f; border: 1px solid {ACCENT};
-}}
-QPushButton[role="primary"]:hover {{ background: {_alpha(ACCENT, 0.85)}; color: #06110f; }}
-QPushButton[role="marker"] {{
-    font-family: {MONO}; padding: 5px 12px; border-radius: 14px; color: {TEXT_2};
-    background: {SURFACE_2}; border-color: {BORDER};
-}}
-QPushButton[role="marker"]:hover {{ color: {ACCENT}; border-color: {_alpha(ACCENT, 0.6)}; }}
-QComboBox {{
-    background: {SURFACE_2}; color: {TEXT_2}; border: 1px solid {BORDER_STRONG};
-    border-radius: 8px; padding: 5px 10px; font-family: {MONO};
-}}
-QComboBox QAbstractItemView {{ background: {SURFACE_2}; color: {TEXT}; selection-background-color: {SURFACE_3}; }}
-QSlider::groove:horizontal {{ height: 4px; background: {SURFACE_3}; border-radius: 2px; }}
-QSlider::sub-page:horizontal {{ background: {ACCENT}; border-radius: 2px; }}
-QSlider::handle:horizontal {{
-    width: 14px; background: {TEXT}; border: 3px solid {ACCENT}; border-radius: 7px; margin: -6px 0;
-}}
-QScrollBar:vertical {{ background: transparent; width: 8px; margin: 2px; }}
-QScrollBar::handle:vertical {{ background: {BORDER_STRONG}; border-radius: 4px; min-height: 30px; }}
-QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{ height: 0; }}
-QToolTip {{ background: {SURFACE_3}; color: {TEXT}; border: 1px solid {BORDER_STRONG};
-    padding: 6px 8px; border-radius: 6px; }}
-"""
+def qcolor(css: str):
+    """'#rrggbb' hoac 'rgba(r,g,b,a)' -> QColor (QColor(str) khong doc duoc rgba)."""
+    from PyQt6 import QtGui  # noqa: PLC0415
+
+    r, g, b, a = _rgb(css)
+    return QtGui.QColor(int(r), int(g), int(b), round(a * 255))
+
+
+QSS_TEMPLATE = string.Template("""
+QWidget { background: ${BG}; color: ${TEXT}; font-family: ${FONT}; font-size: ${body}px; }
+QMainWindow, QDialog { background: ${BG}; }
+QScrollArea, QScrollArea > QWidget > QWidget { background: transparent; border: none; }
+QFrame#card { background: ${SURFACE_2}; border: 1px solid ${BORDER}; border-radius: ${RADIUS}px; }
+QFrame#bar { background: ${SURFACE_1}; border: 1px solid ${BORDER}; border-radius: ${RADIUS}px; }
+QFrame#header { background: ${SURFACE_1}; border: 1px solid ${BORDER}; border-radius: ${RADIUS}px; }
+QFrame#plain, QWidget#plain { background: transparent; border: none; }
+QLabel { background: transparent; }
+QLabel[role="body"] { font-size: ${body}px; }
+QLabel[role="strong"] { font-size: ${body}px; font-weight: 600; }
+QLabel[role="secondary"] { color: ${TEXT_2}; font-size: ${body}px; }
+QLabel[role="caption"] { color: ${TEXT_2}; font-size: ${caption}px; }
+QLabel[role="hint"] { color: ${TEXT_MUTED}; font-size: ${caption}px; }
+QLabel[role="overline"] { color: ${TEXT_2}; font-size: ${caption}px; font-weight: 600;
+    letter-spacing: 1px; font-family: ${DISPLAY}; }
+QLabel[role="title"] { font-size: ${title}px; font-weight: 600; font-family: ${DISPLAY}; }
+QLabel[role="display"] { font-size: ${display}px; font-weight: 600; font-family: ${DISPLAY}; }
+QLabel[role="warn"] { color: ${WARN_INK}; font-size: ${caption}px; }
+QLabel[role="key"] { color: ${ACCENT_INK}; font-family: ${DISPLAY}; font-weight: 600; }
+QLabel[role="mono"] { color: ${TEXT_2}; font-family: ${DISPLAY}; }
+QLabel#chip { background: ${SURFACE_2}; border: 1px solid ${BORDER}; border-radius: 8px; padding: 4px 12px; }
+QLabel#logo { color: ${ACCENT_INK}; font-family: ${DISPLAY}; font-weight: 600; font-size: 18px;
+    letter-spacing: 2px; }
+QLabel#logosub { color: ${TEXT_2}; font-family: ${DISPLAY}; font-weight: 600; font-size: ${caption}px;
+    letter-spacing: 2px; }
+QPushButton {
+    background: transparent; color: ${TEXT_2}; border: 1px solid ${BORDER_STRONG};
+    border-radius: 8px; padding: 0 12px; font-family: ${DISPLAY}; font-weight: 600;
+    font-size: ${body}px; min-height: ${CONTROL_H_C}px; max-height: ${CONTROL_H_C}px;
+}
+QPushButton:hover { background: ${SURFACE_3}; color: ${TEXT}; border-color: ${ACCENT_INK}; }
+QPushButton:pressed { background: ${ACCENT_SOFT}; }
+QPushButton:disabled { color: ${TEXT_FAINT}; border-color: ${BORDER}; }
+QPushButton[role="primary"] { background: ${ACCENT}; color: ${ON_ACCENT}; border: 1px solid ${ACCENT}; }
+QPushButton[role="primary"]:hover { background: ${ACCENT_HOVER}; color: ${ON_ACCENT}; }
+QPushButton[role="tab"] {
+    border: 1px solid transparent; border-radius: 16px; padding: 0 16px; color: ${TEXT_2};
+}
+QPushButton[role="tab"]:hover { background: ${SURFACE_3}; color: ${TEXT}; border-color: transparent; }
+QPushButton[role="tab"]:checked { background: ${ACCENT_SOFT}; color: ${ACCENT_INK}; border-color: ${ACCENT_INK}; }
+QComboBox QAbstractItemView { background: ${SURFACE_2}; color: ${TEXT}; selection-background-color: ${SURFACE_3};
+    selection-color: ${TEXT}; border: 1px solid ${BORDER_STRONG}; }
+QListWidget#reviewlist { background: ${SURFACE_1}; border: 1px solid ${BORDER}; border-radius: ${RADIUS}px;
+    outline: none; }
+QListWidget#reviewlist::item { padding: 8px 12px; color: ${TEXT}; }
+QListWidget#reviewlist::item:hover { background: ${SURFACE_3}; }
+QScrollBar:vertical { background: transparent; width: 8px; margin: 2px; }
+QScrollBar::handle:vertical { background: ${BORDER_STRONG}; border-radius: 4px; min-height: 30px; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+QToolTip { background: ${SURFACE_3}; color: ${TEXT}; border: 1px solid ${BORDER_STRONG};
+    padding: 6px 8px; border-radius: 6px; }
+""")
+
+
+def qss(mode: str | None = None) -> str:
+    """QSS goc cua cua so, render tu token cua `mode` (mac dinh: che do dang dung). Widget tu ve doc `C`."""
+    tok = TOKENS[mode or MODE]
+    values = {k: v for k, v in tok.items() if isinstance(v, str)}
+    values.update(
+        FONT=FONT, DISPLAY=DISPLAY, RADIUS=RADIUS, CONTROL_H=CONTROL_H, CONTROL_H_C=CONTROL_H - 2,
+        ACCENT_SOFT=_alpha(str(tok["ACCENT"]), 0.14), ACCENT_HOVER=_alpha(str(tok["ACCENT"]), 0.85),
+        **TYPE,
+    )
+    return QSS_TEMPLATE.substitute(values)
 
 
 apply(ACTIVE)

@@ -131,7 +131,7 @@ def video(tmp_path_factory):
 def win(app, video):
     from src.replay.window import ReplayWindow
 
-    window = ReplayWindow(video, card_reader="ocr")
+    window = ReplayWindow(video, card_reader="ocr", theme_mode="dark")
     window.show()
     window.scan_worker.wait()
     app.processEvents()                                   # nhan finished_scan (khong thay man nao)
@@ -139,6 +139,11 @@ def win(app, video):
                          ScreenMarker(70.0, 80.0, "5-2")])
     yield window
     window.close()
+
+
+def _txt(label):
+    """Chu cua nhan, khong ngat ("ô 1" dung NBSP) -> khoang trang thuong de so voi dong goc."""
+    return label.text().replace(" ", " ")
 
 
 def _press(win, key, mod=QtCore.Qt.KeyboardModifier.NoModifier):
@@ -206,7 +211,7 @@ def test_bubble_and_card_marks_follow_the_choice(win):
     _feed(win, picked="XP")
     choice = win.review.choices["3-2"]
     assert choice.picked_slot == 1 and choice.band is not None
-    assert win.bubble.text().endswith(")") and choice.line in win.bubble.text()
+    assert _txt(win.bubble).endswith(")") and choice.line in _txt(win.bubble)
     tags = [[t.text() for t in c.tags if t.isVisible()] for c in win.columns]
     assert any("Bạn chọn" in x for x in tags[1])
     assert any("Gợi ý" == x for col in tags for x in col)
@@ -274,7 +279,7 @@ def test_jump_into_a_cached_screen_shows_the_full_game_result_not_the_live_one(w
     assert win.screen_index == 0 and win._choice == full_choice
     win._show_advice(live)                                         # phat truc tiep toi man do
     assert win._choice == full_choice and win.review.choices["3-2"] == full_choice
-    assert full_choice.line in win.bubble.text()
+    assert full_choice.line in _txt(win.bubble)
     assert win.detail_panel.detail == build_detail(full, full_choice.plan_key)
     assert win.timeline.dot_colors()[0] == theme.BAND_COLORS[full_choice.band.key]
 
@@ -334,8 +339,8 @@ def test_guess_mode_hides_the_answer_pauses_and_reveals_after_1_2_3(win):
     _press(win, K.Key_G)
     assert win.guess_mode and not win.is_playing                   # G o ngay man dang hien: an + dung
     assert win._guess_pending is event and win._choice is None and win._overlay is None
-    assert "Đoán trước" in win.bubble.text() and "Lệch" not in win.bubble.text()
-    assert not win.review.choices["3-2"].line in win.bubble.text()
+    assert "Đoán trước" in _txt(win.bubble) and "Lệch" not in _txt(win.bubble)
+    assert not win.review.choices["3-2"].line in _txt(win.bubble)
     assert win.timeline.dot_colors()[0] == DOT_UNKNOWN
     from src.replay.viewmodel import hud_only
 
@@ -349,7 +354,7 @@ def test_guess_mode_hides_the_answer_pauses_and_reveals_after_1_2_3(win):
     _press(win, K.Key_1)                                           # doan o 1
     guess = win._guesses["3-2"]
     assert guess.picked_slot == 0 and win._choice == guess and win._guess_pending is None
-    assert "Bạn đoán ô 1" in win.bubble.text() and f"Người chơi chọn ô {real.picked_slot + 1}" in win.bubble.text()
+    assert "Bạn đoán ô 1" in _txt(win.bubble) and f"Người chơi chọn ô {real.picked_slot + 1}" in _txt(win.bubble)
     assert win._overlay is not None
     assert win.timeline.dot_colors()[0] == theme.BAND_COLORS[guess.band.key]
     _press(win, K.Key_2)                                           # da doan roi: phim so khong doi ket qua

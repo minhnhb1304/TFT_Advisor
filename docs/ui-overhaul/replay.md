@@ -45,7 +45,7 @@ Trạng thái 2026-12-03: xong (đã commit `9e587ac`). Code: `window.py`, `widg
 | # | Luật (research) | Việc | Trạng thái |
 |---|---|---|---|
 | 1 | Video ~60–65% trái | Stretch 6:5 → 13:7; cột phải bỏ cuộn khi đủ chỗ ở 1300×780 | xong; dải trạng thái trận xuống dưới video, `SlotRow` xếp ngang (3 cột không vừa 430 px) |
-| 2 | Cột phải theo thứ tự | Bong bóng → **Giải thích** / **Tiếp** → tab → timeline nhỏ → điều khiển | xong |
+| 2 | Cột phải theo thứ tự | Bong bóng → **Giải thích** / **Tiếp** → tab → điều khiển (P6: timeline nhỏ đã gộp vào thanh tua dưới video) | xong |
 | 3 | Dải có tên | Bong bóng + thẻ dùng `BAND_COLORS` + dấu ✓ ≈ ! !! | xong |
 | 4 | Timeline màu, phím | Chấm theo dải; `N`/`Shift+N` (tới `open_s − 2 s`), `Home`/`End`, `A`, `?` | xong; reroll chưa có dữ liệu rẻ nên `rerolls=[]` giữ nguyên |
 | 5 | Tab mức chi tiết | **Kết luận** / **Chi tiết điểm** `gốc + Δ hướng = tổng` + dòng hướng khác (Q4) / **Toàn ván** | xong (`detail.py`; chữ Δ dùng Chakra Petch vì Be Vietnam Pro thiếu glyph) |
