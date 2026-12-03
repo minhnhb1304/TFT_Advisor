@@ -1,6 +1,10 @@
 # Admin Hub
 
-Trang quản trị cục bộ cho actor **Người quản trị tri thức** (UC-04…UC-09, Hình 2.1). Kế hoạch lập 2026-11-20, làm sau buổi kiểm tra 21/11.
+Trang quản trị cục bộ cho actor **Người quản trị tri thức** (UC-04…UC-09, Hình 2.1). Kế hoạch lập 2026-11-20; **làm xong 2026-12-03** trên nhánh `feat/admin-hub`.
+
+```
+.venv\Scripts\python scripts\admin_hub.py        # mở http://127.0.0.1:8770
+```
 
 ## Mục tiêu
 
@@ -36,7 +40,7 @@ admin_hub.py (8770) ──┬─ /api/overview            đọc meta các file 
 admin_hub.html ── 4 tab: Tổng quan · Duyệt & gắn nhãn · Bảng đặc trưng · Đánh giá
 ```
 
-- Tách lõi xử lý của mỗi trang thành một **feature** dùng chung giao diện `state()`, `save(payload)`, `extra_routes`, nằm trong `src/admin_hub/`. Script cũ (`scripts/review_*.py`) chỉ còn là vỏ mỏng gắn đúng một feature vào server dùng chung, nên **chạy riêng như cũ vẫn được**.
+- Mỗi trang là một lớp con `Feature` (`state()`, `save(payload)`, `get`/`post` cho route riêng, `summary()` cho thẻ ở hub). Server dùng chung ở `src/admin_hub/server.py`. **Đổi so với kế hoạch:** lớp `Feature` của từng trang nằm ngay trong `scripts/review_*.py` chứ không chuyển sang `src/admin_hub/features/`, vì chúng import `build_core_items`, `review_item_labels`… từ `scripts/`; `src` không phụ thuộc ngược vào `scripts`. Script cũ vẫn **chạy riêng như cũ** (`serve_feature`).
 - Trong 4 file HTML, đổi đường dẫn tuyệt đối (`/api/state`, `/api/save`, `/api/snapshot`, `/file/…`) sang **tương đối** (`api/state`…), để trang chạy được cả ở gốc `/` lẫn dưới tiền tố `/review/<tên>/`.
 - Bỏ được 4 bản sao của đoạn khởi tạo server (`_send`, `_json`, `log_message`, vòng `serve_forever`). Mỗi feature có khoá ghi riêng, vì giờ 4 trang chạy chung một tiến trình.
 - Ngoài phạm vi gộp: các lệnh `build`/`templates` của `review_item_labels.py` vẫn chạy bằng dòng lệnh như cũ.

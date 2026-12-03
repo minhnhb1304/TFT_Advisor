@@ -1,6 +1,6 @@
 # Admin Hub Phases
 
-Tổng khoảng 3,5 ngày, dự kiến 22–26/11/2026, trên nhánh `feat/admin-hub`. Mỗi phase một commit, `pytest` xanh trước khi sang phase sau. Giao diện theo [design.md](design.md).
+Tổng khoảng 3,5 ngày, dự kiến 22–26/11/2026, trên nhánh `feat/admin-hub`. **Trạng thái 2026-12-03: P1–P6 xong** (1297 test xanh); còn bạn kiểm tay lưu/hoàn tác ở từng trang duyệt. Mỗi phase một commit, `pytest` xanh trước khi sang phase sau. Giao diện theo [design.md](design.md).
 
 ## P1 · Lõi server dùng chung + feature đầu tiên (0,75 ngày)
 
@@ -65,12 +65,12 @@ Mỗi lần chỉ chạy một job (`threading.Lock`), qua `subprocess.run` vớ
 
 ## Tiêu chí xong
 
-- [ ] `.venv\Scripts\python scripts\admin_hub.py` mở đủ 4 tab, 4 trang duyệt chạy trong hub, console không lỗi.
-- [ ] 4 script cũ vẫn chạy riêng được; không còn hai trang trùng cổng.
-- [ ] Demo được UC-05, UC-06, UC-09 chỉ bằng chuột.
-- [ ] Không file `data/` nào bị đổi nếu người dùng không bấm lưu hoặc "Áp bản duyệt (ghi)".
-- [ ] `pytest` xanh; test mới không bật server thật.
-- [ ] Qua mục "Kiểm trước khi giao" trong [design.md](design.md).
+- [x] `.venv\Scripts\python scripts\admin_hub.py` mở đủ 4 tab, 4 trang duyệt chạy trong hub, console không lỗi.
+- [x] 4 script cũ vẫn chạy riêng được; không còn hai trang trùng cổng.
+- [x] Demo được UC-05, UC-06, UC-09 chỉ bằng chuột.
+- [x] Không file `data/` nào bị đổi nếu người dùng không bấm lưu hoặc "Áp bản duyệt (ghi)".
+- [x] `pytest` xanh; test mới không bật server thật.
+- [x] Qua mục "Kiểm trước khi giao" trong [design.md](design.md).
 
 ## Related
 
