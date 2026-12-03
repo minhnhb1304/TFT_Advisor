@@ -20,8 +20,8 @@ Hạn nộp: **~2027-01-20** (16 tuần từ 30-09). Trừ ngược: **4 tuần 
 >    - **Máy Sao Chép:** thêm loại tài nguyên `dupe_lesser` vào dữ liệu đặc trưng (hiện quy ra vàng) để luật tự gán `Reroll`; trọng số `econ_type` cao cho Reroll (giá trị bản cuối lên 3 sao). Kiểm `tempo_fit` có chấm cú 2-1 dồn 2 Lesser CD lên tướng 3 vàng không. Xứng Đáng Chờ Đợi (`DA_18_WeightTheWorth`, phải lên 3 sao) chưa gán.
 >    - Hướng phát triển: định giá lõi vàng theo σ (vị trí G, cách nhận) thay `econ_value / 3`, theo `research/economy_in_tft/`.
 > 4. **Chấm held-out cho gợi ý lõi** khi đóng băng (tuần 12, từ 2026-12-21): 5 ván 18.6 tự quay đã đủ nhãn.
-> 5. Chưa push: các commit từ `962529f` tới hiện tại nằm trên `main` local.
-> 6. **Admin hub xong trên nhánh `feat/admin-hub` (2026-12-03), chưa merge, chưa push:** `.venv\Scripts\python scripts\admin_hub.py` → `http://127.0.0.1:8770`. Gom 4 trang duyệt + tổng quan + bảng đặc trưng + cập nhật dữ liệu theo patch (**khoá** bằng `config/data_freeze.yaml`, [admin-hub/operations.md](admin-hub/operations.md)) + chạy đánh giá. Dò 2026-12-03: game đã ở **19.1**. Cổng `review_item_labels serve` đổi 8766 → 8768. Xem [admin-hub/overview.md](admin-hub/overview.md).
+> 5. Đã push `main` lên origin (2026-12-04, tới `b652884`).
+> 6. **Admin hub xong (2026-12-03), đã merge vào `main` (`723976a`) và push:** `.venv\Scripts\python scripts\admin_hub.py` → `http://127.0.0.1:8770`. Gom 4 trang duyệt + tổng quan + bảng đặc trưng + cập nhật dữ liệu theo patch (**khoá** bằng `config/data_freeze.yaml`, [admin-hub/operations.md](admin-hub/operations.md)) + chạy đánh giá. Dò 2026-12-03: game đã ở **19.1**. Cổng `review_item_labels serve` đổi 8766 → 8768. Xem [admin-hub/overview.md](admin-hub/overview.md).
 
 > Mọi mục **§1–§7 bên dưới là LỊCH SỬ** (09-09). Chúng ghi lại phép đo đã làm, giữ để tra cứu —
 > nhưng kế hoạch hiện hành là mục này.
