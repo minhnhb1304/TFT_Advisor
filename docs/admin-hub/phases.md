@@ -1,6 +1,6 @@
 # Admin Hub Phases
 
-Tổng khoảng 3,5 ngày, dự kiến 22–26/11/2026, trên nhánh `feat/admin-hub`. Mỗi phase một commit, `pytest` xanh trước khi sang phase sau.
+Tổng khoảng 3,5 ngày, dự kiến 22–26/11/2026, trên nhánh `feat/admin-hub`. Mỗi phase một commit, `pytest` xanh trước khi sang phase sau. Giao diện theo [design.md](design.md).
 
 ## P1 · Lõi server dùng chung + feature đầu tiên (0,75 ngày)
 
@@ -9,7 +9,8 @@ Tổng khoảng 3,5 ngày, dự kiến 22–26/11/2026, trên nhánh `feat/admin
 | Server dùng chung: bảng route theo tiền tố, `send`/`json`, phục vụ `file/<relpath>` có chặn thoát khỏi repo, `atomic_write_json`, mở trình duyệt, vòng `serve_forever` | `src/admin_hub/server.py` (mới) |
 | Giao diện feature: `name`, `html_path`, `state()`, `save(payload)`, `extra_routes` | `src/admin_hub/feature.py` (mới) |
 | Chuyển **review_core_items** (trang đơn giản nhất) sang feature; script cũ thành vỏ mỏng, giữ nguyên cổng 8767 và tham số | `src/admin_hub/features/core_items.py`, `scripts/review_core_items.py` |
-| HTML đổi `/api/…`, `/file/…` sang đường dẫn tương đối | `scripts/review_core_items.html` |
+| HTML đổi `/api/…`, `/file/…` sang đường dẫn tương đối; khối `:root` trỏ biến cũ sang token chung | `scripts/review_core_items.html` |
+| Token màu, khoảng cách, focus, reduced-motion dùng chung | `scripts/admin_hub/tokens.css` (mới) |
 
 **Test** `tests/test_admin_hub_server.py`: định tuyến theo tiền tố; `file/../..` bị chặn; ghi nguyên tử không để lại `.tmp`. Test có sẵn `tests/test_core_items.py` vẫn xanh.
 
@@ -21,7 +22,7 @@ Tổng khoảng 3,5 ngày, dự kiến 22–26/11/2026, trên nhánh `feat/admin
 | `review_item_labels serve` | Chỉ gộp phần `serve`; `build`/`templates` giữ nguyên; cổng mặc định khi chạy riêng đổi 8766 → **8768** để hết trùng |
 | `review_playtest_labels` | File nhãn chọn theo URL `/review/playtest/<stem>/`, chỉ nhận file trong `data/eval/playtest/`; giữ route `api/snapshot` |
 
-Ghi file của 3 trang này chuyển sang `atomic_write_json`.
+Ghi file của 3 trang này chuyển sang `atomic_write_json`. Khối `:root` của cả 3 trỏ sang `tokens.css` như P1.
 
 **Test:** `tests/test_review_augment_features.py`, `tests/test_playtest_eval.py` vẫn xanh; thêm test `stem` có `..` hoặc file ngoài thư mục bị từ chối. **Kiểm tay:** chạy riêng từng script cũ, lưu 1 thay đổi rồi hoàn tác, `git diff data/` sạch.
 
@@ -69,7 +70,9 @@ Mỗi lần chỉ chạy một job (`threading.Lock`), qua `subprocess.run` vớ
 - [ ] Demo được UC-05, UC-06, UC-09 chỉ bằng chuột.
 - [ ] Không file `data/` nào bị đổi nếu người dùng không bấm lưu hoặc "Áp bản duyệt (ghi)".
 - [ ] `pytest` xanh; test mới không bật server thật.
+- [ ] Qua mục "Kiểm trước khi giao" trong [design.md](design.md).
 
 ## Related
 
 - [overview.md](overview.md)
+- [design.md](design.md): giao diện, token, bố cục từng tab

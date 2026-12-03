@@ -66,4 +66,5 @@ admin_hub.html ── 4 tab: Tổng quan · Duyệt & gắn nhãn · Bảng đ�
 ## Related
 
 - [phases.md](phases.md): các bước, test, tiêu chí xong
+- [design.md](design.md): giao diện (theo skill `ui-ux-pro-max`)
 - [../next-steps.md](../next-steps.md): dòng 6 (`item_grants`)
