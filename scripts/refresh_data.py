@@ -2,6 +2,7 @@
 
     python scripts/refresh_data.py --check        # OFFLINE: bang nao da cu, khong goi mang
     python scripts/refresh_data.py --dry-run      # do patch, in ke hoach, khong chay gi
+    python scripts/refresh_data.py --preview      # nhu --dry-run nhung KHONG ghi patch_state.json (admin hub)
     python scripts/refresh_data.py                # do patch, chay cac buoc can thiet
     python scripts/refresh_data.py --force        # chay moi buoc tu dong du output con moi
     python scripts/refresh_data.py --only crawl_metatft_tiers crawl_metatft_comps
@@ -37,7 +38,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from src.knowledge.data_freshness import STALE, UNREADABLE, check_all  # noqa: E402
+from src.knowledge.data_freshness import STALE, UNREADABLE, PatchState, check_all  # noqa: E402
 from src.knowledge.data_refresh import (  # noqa: E402
     MANUAL,
     RUN,
@@ -72,14 +73,16 @@ def _read_json(path: Path) -> dict | None:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
-def detect(settings: Settings) -> dict:
+def detect(settings: Settings, save: bool = True) -> dict:
     votes = collect_votes(_probes())
     guide = _read_json(ROOT / "data" / "lolchess_guide.json") or {}
     state_path = settings.path("patch_state")
     state = build_patch_state(votes, _read_json(state_path), guide.get("patches") or [])
-    state_path.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if save:
+        state_path.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"patch hien tai: {state['current_patch']}  (phieu: {votes})")
-    print(f"  ra ngay: {state['released_at']} [{state['released_at_source']}] -> {state_path.name}")
+    print(f"  ra ngay: {state['released_at']} [{state['released_at_source']}]"
+          + (f" -> {state_path.name}" if save else " (chua ghi, --preview)"))
     return state
 
 
@@ -98,6 +101,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true", help="chi bao cao do tuoi, khong goi mang")
     parser.add_argument("--dry-run", action="store_true", help="do patch + in ke hoach, khong chay buoc nao")
+    parser.add_argument("--preview", action="store_true",
+                        help="nhu --dry-run nhung khong ghi patch_state.json: chi doc mang, khong doi file nao")
     parser.add_argument("--force", action="store_true", help="chay ca buoc co output con moi")
     parser.add_argument("--only", nargs="+", choices=[s.name for s in STEPS], help="chi xet cac buoc nay")
     args = parser.parse_args(argv)
@@ -108,20 +113,21 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if results and all(r.status not in (STALE, UNREADABLE) for r in results) else 1
 
     try:
-        state = detect(settings)
+        state = detect(settings, save=not args.preview)
     except ValueError as exc:
         print(f"LOI: {exc}", file=sys.stderr)
         return 1
     patch = state["current_patch"]
 
     sources = yaml.safe_load(SOURCES_YAML.read_text(encoding="utf-8")) or {}
-    _, before = check_all(settings)
+    # So voi patch vua do (khong doc lai file): --preview khong ghi patch_state.json
+    _, before = check_all(settings, state=PatchState(patch, state.get("released_at")))
     steps = plan(STEPS, before, patch, sources, force=args.force, only=set(args.only) if args.only else None)
 
     print("\nke hoach:")
     for p in steps:
         print(f"  {p.decision:7s} {p.step.name:24s} {p.reason}")
-    if args.dry_run:
+    if args.dry_run or args.preview:
         return 0
 
     failed, verified = [], []
