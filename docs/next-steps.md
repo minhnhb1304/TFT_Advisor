@@ -15,6 +15,7 @@ Hạn nộp: **~2027-01-20** (16 tuần từ 30-09). Trừ ngược: **4 tuần 
 > 3. **`plan-labels.md`:** vướng mắc #1 (4 nhãn chỉ tách 2 nhóm; sau sửa econ 12-02 Fast 8 trùng Fast 9 nhiều hơn), #3 (ngưỡng gắn nhãn), #4 (quá nhiều tín hiệu/thẻ), #5 (tên nhãn).
 > 4. **Chấm held-out cho gợi ý lõi** khi đóng băng (tuần 12, từ 2026-12-21): 5 ván 18.6 tự quay đã đủ nhãn.
 > 5. Chưa push: các commit từ `962529f` tới hiện tại nằm trên `main` local.
+> 6. **Admin hub xong trên nhánh `feat/admin-hub` (2026-12-03), chưa merge, chưa push:** `.venv\Scripts\python scripts\admin_hub.py` → `http://127.0.0.1:8770`. Gom 4 trang duyệt + tổng quan + bảng đặc trưng + cập nhật dữ liệu theo patch (**khoá** bằng `config/data_freeze.yaml`, [admin-hub/operations.md](admin-hub/operations.md)) + chạy đánh giá. Dò 2026-12-03: game đã ở **19.1**. Cổng `review_item_labels serve` đổi 8766 → 8768. Xem [admin-hub/overview.md](admin-hub/overview.md).
 
 > Mọi mục **§1–§7 bên dưới là LỊCH SỬ** (09-09). Chúng ghi lại phép đo đã làm, giữ để tra cứu —
 > nhưng kế hoạch hiện hành là mục này.

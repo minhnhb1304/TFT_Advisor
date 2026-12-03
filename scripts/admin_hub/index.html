@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFT Admin Hub</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/_hub/tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 130px; }
+  body { margin: 0; color: var(--c-fg); font: 15px/1.55 var(--font); -webkit-font-smoothing: antialiased;
+         background: radial-gradient(1100px 420px at 0% -10%, #E4ECFF 0%, transparent 60%),
+                     radial-gradient(900px 380px at 100% -5%, #EEE8FF 0%, transparent 55%), var(--c-bg);
+         background-attachment: fixed; min-height: 100vh; }
+  h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -.01em; }
+  h2 { font-size: 24px; }
+  h3 { font-size: 16px; display: flex; align-items: center; gap: var(--s-2); }
+  a { color: var(--c-primary); }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: var(--s-4); top: var(--s-2); z-index: 100; background: var(--c-surface); padding: var(--s-2) var(--s-3); min-height: 32px; }
+
+  /* Header + tab */
+  header.top { position: sticky; top: 0; z-index: 20; background: rgb(255 255 255 / .88); backdrop-filter: blur(10px);
+               border-bottom: 1px solid var(--c-border); }
+  .bar { max-width: 1440px; margin: 0 auto; padding: 0 var(--s-6); display: flex; align-items: center; gap: var(--s-3); height: 56px; }
+  .bar h1 { font-size: 16px; display: flex; align-items: center; gap: var(--s-3); }
+  .bar h1 small { display: block; font-size: 12px; font-weight: 500; color: var(--c-fg-dim); letter-spacing: 0; }
+  .logo { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; color: #fff;
+          background: linear-gradient(135deg, #3B82F6, #8B5CF6); box-shadow: 0 6px 16px -6px rgb(99 102 241 / .6); }
+  .logo svg { width: 18px; height: 18px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 0 10px; border-radius: 999px;
+           border: 1px solid var(--c-border); background: var(--c-surface); color: var(--c-fg-dim); line-height: 24px; white-space: nowrap; }
+  .spacer { flex: 1; }
+  .fresh .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c-ok); box-shadow: 0 0 0 3px rgb(34 197 94 / .18); }
+  .fresh.stale .dot { background: var(--c-warn); }
+  nav.tabs { max-width: 1440px; margin: 0 auto; padding: 0 var(--s-6) var(--s-2); display: flex; gap: var(--s-1); overflow-x: auto; }
+  [role="tab"] { background: none; border: 1px solid transparent; border-radius: 8px; color: var(--c-fg-dim); font: 500 15px/1 var(--font);
+                 padding: 9px 12px; display: inline-flex; align-items: center; gap: var(--s-2); white-space: nowrap;
+                 transition: color var(--t-fast), background var(--t-fast), border-color var(--t-fast); }
+  [role="tab"]:hover { color: var(--c-fg); background: var(--c-muted); }
+  [role="tab"][aria-selected="true"] { color: var(--c-primary-strong); background: #EAF1FF; border-color: #C7D7FE;
+                                       box-shadow: inset 0 -2px 0 var(--c-primary); }
+  .count { font-size: 11px; font-weight: 600; background: var(--c-muted); border-radius: 999px; padding: 0 6px; line-height: 18px; }
+  .count.warn { background: #F59E0B; color: #1F2937; }
+
+  main { max-width: 1440px; margin: 0 auto; padding: var(--s-8) var(--s-6) 48px; }
+  [role="tabpanel"] { display: grid; gap: 28px; }
+  [role="tabpanel"][hidden] { display: none; }
+  .head { display: flex; align-items: baseline; gap: var(--s-3); flex-wrap: wrap; }
+  .head p { margin: 0; color: var(--c-fg-dim); }
+  .head > .btn { margin-left: auto; }
+  .dim { color: var(--c-fg-dim); }
+  .small { font-size: 13px; }
+
+  /* The + luoi */
+  .grid { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+  .grid.wide { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  #ov-stats, #rv-cards, #ev-cards { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .card { background: var(--c-surface); border: 1px solid var(--c-border);
+          border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+          display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; transition: border-color var(--t-fast); }
+  .card:hover { border-color: #CBD5E1; }
+  .card .label { font-size: 12.5px; font-weight: 600; color: var(--c-fg-dim); text-transform: uppercase; letter-spacing: .06em; }
+  .card .value { font-size: 30px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .card .value small { font-size: 16px; font-weight: 500; color: var(--c-fg-dim); }
+  .card .sub { font-size: 13px; color: var(--c-fg-dim); }
+  .card .actions { margin-top: auto; display: flex; gap: var(--s-2); flex-wrap: wrap; align-items: center; padding-top: var(--s-2); }
+  .stat-top { display: flex; align-items: center; justify-content: space-between; }
+  .ico { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; flex: none; }
+  .ico svg { width: 18px; height: 18px; }
+  .ico.blue { background: #DBEAFE; color: #1D4ED8; }
+  .ico.violet { background: #EDE9FE; color: #6D28D9; }
+  .ico.green { background: #DCFCE7; color: #15803D; }
+  .ico.amber { background: #FEF3C7; color: #B45309; }
+  .ico.red { background: #FEE2E2; color: #B91C1C; }
+  section.block { display: grid; gap: var(--s-3); }
+  section.block > h3 { font-size: 13.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--c-fg-dim); }
+
+  /* Nut */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 36px; padding: 0 14px;
+         border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: var(--c-fg);
+         font: 500 14.5px/1 var(--font); text-decoration: none; transition: border-color var(--t-fast), background var(--t-fast), filter var(--t-fast); }
+  .btn:hover:not(:disabled) { border-color: var(--c-primary); background: #F1F5FF; }
+  .btn.primary { background: linear-gradient(180deg, #2563EB, #1D4ED8); border-color: #1D4ED8; color: #fff;
+                 box-shadow: 0 6px 14px -8px rgb(37 99 235 / .7); }
+  .btn.primary:hover:not(:disabled) { filter: brightness(1.08); background: linear-gradient(180deg, #2563EB, #1D4ED8); }
+  .btn.danger { background: #FEF2F2; border-color: #FCA5A5; color: #B91C1C; }
+  .btn.danger:hover:not(:disabled) { background: var(--c-bad); border-color: var(--c-bad); color: #fff; }
+  .btn.icon { padding: 0; width: 36px; }
+  .btn svg, [role="tab"] svg, .st svg, h3 svg { width: 16px; height: 16px; flex: none; }
+  select, input[type="search"] { min-height: 36px; background: #FFFFFF; color: var(--c-fg); border: 1px solid var(--c-border-strong);
+         border-radius: 8px; padding: 0 var(--s-3); font: 14.5px var(--font); }
+  select:hover, input[type="search"]:hover { border-color: var(--c-primary); }
+  input[type="search"] { min-width: 240px; }
+
+  /* Trang thai: luon co chu, khong chi mau */
+  .st { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; }
+  .st.ok { color: var(--c-ok); } .st.warn { color: var(--c-warn); } .st.bad { color: var(--c-bad); }
+  .progress { height: 6px; background: var(--c-muted); border-radius: 999px; overflow: hidden; }
+  .progress > span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #22C55E, #4ADE80); }
+
+  /* Bang */
+  .table-wrap { overflow: auto; border: 1px solid var(--c-border); border-radius: var(--radius); max-height: 70vh;
+                background: var(--c-surface); box-shadow: var(--shadow); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--c-border); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: 0; }
+  thead th { position: sticky; top: 0; background: #F8FAFC; font-size: 12px; font-weight: 600; color: var(--c-fg-dim);
+             text-transform: uppercase; letter-spacing: .05em; z-index: 1; white-space: nowrap; }
+  th .sort { background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; padding: 0; min-height: 24px;
+             display: inline-flex; gap: var(--s-1); align-items: center; }
+  th[aria-sort="ascending"] .sort::after { content: "▲"; font-size: 9px; }
+  th[aria-sort="descending"] .sort::after { content: "▼"; font-size: 9px; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody tr { transition: background var(--t-fast); }
+  tbody tr:hover { background: #F8FAFC; }
+  tbody tr[data-click]:hover, tbody tr[data-click]:focus-visible { background: #F1F5FF; }
+  tbody tr.selected { background: #EAF1FF; box-shadow: inset 3px 0 0 var(--c-primary); }
+  .tag { display: inline-block; font-size: 12px; font-weight: 500; padding: 1px 8px; border-radius: 999px; background: #F1F5F9;
+         color: #334155; margin: 1px 3px 1px 0; white-space: nowrap; }
+  .tag.manual { background: #DCFCE7; color: #166534; } .tag.llm { background: #EDE9FE; color: #5B21B6; }
+  .tag.rule { background: #F1F5F9; color: #334155; }
+  .mono { font-size: 12.5px; }
+  td.nowrap { white-space: nowrap; }
+
+  /* Bo loc */
+  .filters { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; padding: var(--s-3); border: 1px solid var(--c-border);
+             border-radius: var(--radius); background: var(--c-surface); }
+  .filters label { display: inline-flex; align-items: center; gap: var(--s-2); font-size: 13px; color: var(--c-fg-dim); }
+
+  /* Ngan chi tiet */
+  .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+  .split.open { grid-template-columns: minmax(0, 1fr) 390px; }
+  aside.drawer { background: var(--c-surface); border: 1px solid #CBD5E1;
+                 border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+                 display: grid; gap: var(--s-3); align-content: start; position: sticky; top: 124px; max-height: calc(100vh - 140px); overflow: auto; }
+  aside.drawer[hidden] { display: none; }
+  dl.kv { display: grid; grid-template-columns: auto 1fr; gap: 6px var(--s-3); margin: 0; font-size: 14px; }
+  dl.kv dt { color: var(--c-fg-dim); }
+  dl.kv dd { margin: 0; overflow-wrap: anywhere; }
+  .desc { background: #F8FAFC; border: 1px solid var(--c-border); border-radius: 8px; padding: var(--s-3); font-size: 14px; line-height: 1.65; }
+
+  /* Khoi ma, log */
+  pre { margin: 0; background: #F8FAFC; border: 1px solid var(--c-border); border-radius: 8px; padding: var(--s-3);
+        font: 12.5px/1.6 var(--font-mono); color: #1E293B; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px; overflow: auto; }
+  .cmd { display: flex; gap: var(--s-2); align-items: stretch; }
+  .cmd pre { flex: 1; max-height: none; }
+  ul.warns { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+  ul.warns li { display: flex; gap: var(--s-3); align-items: center; background: var(--c-surface); border: 1px solid var(--c-border);
+                border-left: 3px solid var(--c-warn); border-radius: 8px; padding: 10px 14px; }
+  ul.warns li.bad { border-left-color: var(--c-bad); }
+  ul.warns li span.t { flex: 1; }
+
+  /* Giu cho, rong, loi */
+  .skeleton { background: linear-gradient(90deg, var(--c-surface), var(--c-muted), var(--c-surface)); background-size: 200% 100%;
+              animation: shimmer 1.2s infinite; border-radius: var(--radius); min-height: 96px; }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  .empty { color: var(--c-fg-dim); padding: var(--s-6); text-align: center; border: 1px dashed var(--c-border-strong); border-radius: var(--radius); }
+  .error { border: 1px solid #FECACA; background: #FEF2F2; color: #991B1B; border-radius: var(--radius); padding: var(--s-3);
+           display: flex; gap: var(--s-3); align-items: center; }
+  .error span { flex: 1; }
+
+  /* Toast */
+  #toasts { position: fixed; right: var(--s-6); bottom: var(--s-6); display: grid; gap: var(--s-2); z-index: 50; }
+  .toast { background: #FFFFFF; border: 1px solid #CBD5E1; border-left: 3px solid var(--c-ok); border-radius: 8px;
+           padding: 10px 14px; max-width: 380px; box-shadow: 0 12px 30px -12px rgb(15 23 42 / .3); }
+  .toast.bad { border-left-color: var(--c-bad); }
+
+  .banner { display: flex; gap: var(--s-3); align-items: flex-start; border: 1px solid #FCD34D; color: #422006;
+            background: linear-gradient(90deg, #FFFBEB, #FFFFFF); border-radius: var(--radius); padding: 14px 18px; }
+  .banner.open { border-color: #FCA5A5; color: #450A0A; background: linear-gradient(90deg, #FEF2F2, #FFFFFF); }
+  .banner svg { width: 20px; height: 20px; flex: none; margin-top: 2px; color: #D97706; }
+  .banner.open svg { color: #DC2626; }
+  .banner .dim { color: #57534E; }
+  .banner p { margin: var(--s-1) 0 0; }
+  .badge.lock { border-color: #FCD34D; background: #FFFBEB; color: #92400E; }
+  a.badge { text-decoration: none; }
+  .badge.lock svg { width: 12px; height: 12px; }
+  .badge.unlocked { border-color: #FCA5A5; background: #FEF2F2; color: #B91C1C; }
+  ul.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .steps { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+  .step-no { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 12px; font-weight: 700;
+             background: #DBEAFE; color: #1D4ED8; }
+  details summary { cursor: pointer; }
+  dialog label { display: grid; gap: var(--s-1); margin-top: var(--s-3); font-size: 13px; color: var(--c-fg-dim); }
+  dialog input { min-height: 40px; background: #FFFFFF; color: var(--c-fg); border: 1px solid var(--c-border-strong);
+                 border-radius: 8px; padding: 0 var(--s-3); font: 15px var(--font-mono); }
+  dialog code { font: 600 14px var(--font-mono); background: #EEF2F7; padding: 1px 6px; border-radius: 4px; }
+  dialog { background: #FFFFFF; color: var(--c-fg); border: 1px solid #CBD5E1; border-radius: 14px;
+           padding: var(--s-6); max-width: 480px; box-shadow: 0 30px 80px -24px rgb(15 23 42 / .45); }
+  dialog::backdrop { background: rgb(15 23 42 / .4); backdrop-filter: blur(3px); }
+  dialog .actions { display: flex; justify-content: flex-end; gap: var(--s-2); margin-top: var(--s-4); }
+
+  @media (max-width: 1100px) { .split.open { grid-template-columns: minmax(0, 1fr); } aside.drawer { position: static; max-height: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua tới nội dung</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Icon theo Lucide (ISC), net 1.5 -->
+  <defs>
+    <g id="i-overview" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></g>
+    <g id="i-review" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></g>
+    <g id="i-table" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></g>
+    <g id="i-eval" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.5L4.5 19A2 2 0 0 0 6.2 22h11.6a2 2 0 0 0 1.7-3L14 9.5V2"/><path d="M8.5 2h7M7 16h10"/></g>
+    <g id="i-copy" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g>
+    <g id="i-play" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l14 9-14 9z"/></g>
+    <g id="i-open" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></g>
+    <g id="i-ok" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></g>
+    <g id="i-warn" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></g>
+    <g id="i-bad" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></g>
+    <g id="i-close" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></g>
+    <g id="i-lock" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g>
+    <g id="i-update" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></g>
+    <g id="i-logo" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="m12 7 4.5 2.5v5L12 17l-4.5-2.5v-5z"/></g>
+    <g id="i-tag" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1"/></g>
+    <g id="i-video" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></g>
+    <g id="i-layers" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></g>
+    <g id="i-refresh" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></g>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="bar">
+    <h1><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-logo"/></svg></span><span>TFT Admin Hub<small>Bàn điều khiển vận hành</small></span></h1>
+    <span class="badge" id="patch-badge">patch …</span>
+    <a class="badge lock" id="lock-badge" href="#update" hidden></a>
+    <span class="spacer"></span>
+    <span class="badge fresh" id="fresh" title="Thời điểm sinh bảng đặc trưng lõi"><span class="dot" aria-hidden="true"></span><span id="fresh-text">đang tải…</span></span>
+    <button class="btn icon" id="reload" aria-label="Tải lại dữ liệu" title="Tải lại dữ liệu"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Khu vực quản trị">
+    <button role="tab" id="tab-overview" aria-controls="overview" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-overview"/></svg>Tổng quan <span class="count warn" id="warn-count" hidden></span></button>
+    <button role="tab" id="tab-review" aria-controls="review" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-review"/></svg>Duyệt &amp; gắn nhãn</button>
+    <button role="tab" id="tab-features" aria-controls="features" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-table"/></svg>Bảng đặc trưng</button>
+    <button role="tab" id="tab-update" aria-controls="update" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-update"/></svg>Cập nhật dữ liệu</button>
+    <button role="tab" id="tab-eval" aria-controls="eval" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eval"/></svg>Đánh giá</button>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <!-- Tong quan -->
+  <section role="tabpanel" id="overview" aria-labelledby="tab-overview">
+    <div class="head"><h2>Tổng quan dữ liệu</h2><p>Phiên bản, nguồn nhãn và những việc còn treo.</p></div>
+    <div class="grid" id="ov-stats"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    <section class="block"><h3>Cảnh báo</h3><div id="ov-warns"><div class="skeleton" style="min-height:48px"></div></div></section>
+    <section class="block"><h3>File dữ liệu</h3><div id="ov-files"><div class="skeleton"></div></div></section>
+    <section class="block"><h3>Lệnh cập nhật</h3><p class="dim small" style="margin:0">Hub không tự chạy các lệnh này (dữ liệu đã chốt 18.6). Sao chép rồi chạy trong terminal nếu cần.</p><div id="ov-cmds" class="grid wide"></div></section>
+  </section>
+
+  <!-- Duyet -->
+  <section role="tabpanel" id="review" aria-labelledby="tab-review" hidden>
+    <div class="head"><h2>Duyệt &amp; gắn nhãn</h2><p>Mở trang duyệt ngay trong hub. Lưu ở trang nào thì ghi vào đúng file của trang đó.</p></div>
+    <div class="grid wide" id="rv-cards"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    <section class="block card" aria-labelledby="apply-title">
+      <h3 id="apply-title">Áp bản duyệt vào bảng đặc trưng</h3>
+      <p class="dim" style="margin:0">Chạy thử trước để xem lõi nào đổi. Nút <b>Ghi</b> chỉ mở khi dữ liệu không bị khoá và đã có một lần chạy thử thành công trong 10 phút; khi ghi phải gõ lại cụm từ xác nhận. Ghi đè <span class="mono">data/augment_features.json</span>.</p>
+      <div id="apply-lock"></div>
+      <div class="actions">
+        <button class="btn primary" id="apply-dry"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Chạy thử</button>
+        <button class="btn danger" id="apply-write" disabled>Ghi vào bảng…</button>
+        <span id="apply-status" class="small dim" aria-live="polite"></span>
+      </div>
+      <pre id="apply-out" hidden></pre>
+    </section>
+  </section>
+
+  <!-- Bang dac trung -->
+  <section role="tabpanel" id="features" aria-labelledby="tab-features" hidden>
+    <div class="head"><h2>Bảng đặc trưng lõi</h2><p id="ft-meta">Chỉ đọc. Bấm một dòng để xem chi tiết.</p></div>
+    <div class="filters" role="search">
+      <label>Tìm <input type="search" id="ft-q" placeholder="tên hoặc api_name" aria-label="Tìm lõi"></label>
+      <label>Loại <select id="ft-cat"><option value="">tất cả</option></select></label>
+      <label>Nguồn nhãn <select id="ft-src"><option value="">tất cả</option><option value="manual">duyệt tay</option><option value="llm">LLM</option><option value="rule">luật</option></select></label>
+      <label>Vòng <select id="ft-round"><option value="">tất cả</option></select></label>
+      <label>econ_type <select id="ft-econ"><option value="">tất cả</option></select></label>
+      <label>Duyệt <select id="ft-verdict"><option value="">tất cả</option><option value="ok">ok</option><option value="wrong">sửa</option><option value="unsure">chưa chắc</option><option value="none">chưa duyệt</option></select></label>
+      <span class="small dim num" id="ft-count" aria-live="polite"></span>
+    </div>
+    <div class="split" id="ft-split">
+      <div id="ft-table"><div class="skeleton" style="min-height:320px"></div></div>
+      <aside class="drawer" id="ft-drawer" hidden aria-labelledby="ft-d-title"></aside>
+    </div>
+  </section>
+
+  <!-- Cap nhat du lieu -->
+  <section role="tabpanel" id="update" aria-labelledby="tab-update" hidden>
+    <div class="head"><h2>Cập nhật dữ liệu theo patch</h2><p>Kiểm độ tươi, dò patch mới, lập kế hoạch và chạy cập nhật (UC-07).</p></div>
+    <div id="up-lock"><div class="skeleton" style="min-height:64px"></div></div>
+    <section class="block"><div class="head"><h3>Độ tươi dữ liệu</h3><p class="small" id="up-fresh-meta"></p>
+      <button class="btn" id="up-recheck"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"/></svg>Kiểm lại</button></div>
+      <div id="up-fresh"><div class="skeleton"></div></div></section>
+    <div class="steps">
+      <section class="card" aria-labelledby="up-s1">
+        <h3 id="up-s1"><span class="step-no">1</span>Dò patch + lập kế hoạch</h3>
+        <p class="dim small" style="margin:0">Hỏi MetaTFT, TFT Academy, lolchess xem patch hiện tại, rồi liệt kê bước nào sẽ chạy. Chỉ đọc mạng, <b>không ghi file nào</b>, kể cả khi đang khoá.</p>
+        <div class="actions"><button class="btn primary" id="up-preview"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Dò patch</button><span id="up-preview-st" class="small" aria-live="polite"></span></div>
+        <div id="up-plan"></div>
+      </section>
+      <section class="card" aria-labelledby="up-s2">
+        <h3 id="up-s2"><span class="step-no">2</span>Chạy cập nhật</h3>
+        <p class="dim small" style="margin:0">Chạy các bước <b>run</b> của kế hoạch, ghi <span class="mono">data/</span> và <span class="mono">config/data_sources.yaml</span>. Hub tự sao lưu vào <span class="mono">.cache/admin_hub/</span> trước khi ghi.</p>
+        <ul class="checks" id="up-checks"></ul>
+        <div class="actions"><button class="btn danger" id="up-run" disabled>Cập nhật dữ liệu…</button><span id="up-run-st" class="small" aria-live="polite"></span></div>
+        <pre id="up-run-out" hidden></pre>
+      </section>
+    </div>
+    <section class="block"><h3>Lệnh tương đương</h3><p class="dim small" style="margin:0">Để chạy tay khi cần (một bước riêng, hoặc hoàn tác).</p><div id="up-cmds" class="grid wide"></div></section>
+    <section class="block"><h3>Bản sao lưu</h3><div id="up-backups"></div></section>
+  </section>
+
+  <!-- Danh gia -->
+  <section role="tabpanel" id="eval" aria-labelledby="tab-eval" hidden>
+    <div class="head"><h2>Đánh giá</h2><p>Chấm lại trên tập development. Không chấm held-out ở đây.</p></div>
+    <div class="grid wide" id="ev-cards"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    <section class="block"><h3 id="ev-out-title">Kết quả</h3><div id="ev-out"><div class="empty">Chưa có lần chạy nào trong phiên này. Bấm <b>Chạy</b> ở một thẻ.</div></div></section>
+  </section>
+</main>
+
+<div id="toasts" aria-live="polite" aria-atomic="false"></div>
+<dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+  <h3 id="confirm-title"></h3>
+  <p id="confirm-text"></p>
+  <label>Gõ <code id="confirm-phrase"></code> để xác nhận<input id="confirm-input" autocomplete="off" spellcheck="false"></label>
+  <div class="actions"><button class="btn" id="confirm-no">Huỷ</button><button class="btn danger" id="confirm-yes" disabled>Ghi</button></div>
+</dialog>
+
+<script>
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const icon = (id, label) => `<svg viewBox="0 0 24 24" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}><use href="#i-${id}"/></svg>`;
+const status = (level, text) => `<span class="st ${level}">${icon(level === "ok" ? "ok" : level === "bad" ? "bad" : "warn")}${esc(text)}</span>`;
+const TIERS = { 1: "Bạc", 2: "Vàng", 3: "Kim cương" };
+const PAGE_DESC = {
+  "features": "Duyệt nhãn đặc trưng từng lõi (loại, econ, tempo, carry…). Ghi data/eval/augment_feature_review.json.",
+  "core-items": "Bộ đồ core của từng tướng, AD/AP, ghi chú. Ghi core_items.overrides.json rồi sinh lại bảng.",
+  "item-labels": "Nhãn đồ trên tướng và đồ dự bị theo khung hình. Ghi data/eval/items/unit_items.json.",
+};
+
+function toast(text, bad = false) {
+  const el = document.createElement("div");
+  el.className = "toast" + (bad ? " bad" : "");
+  el.textContent = text;
+  $("#toasts").append(el);
+  setTimeout(() => el.remove(), 4000);
+}
+
+async function api(url, opts) {
+  const res = await fetch(url, opts);
+  let data = null;
+  try { data = await res.json(); } catch { /* khong phai JSON */ }
+  if (!res.ok) throw new Error((data && (data.error || (data.errors || []).join("; "))) || `HTTP ${res.status}`);
+  return data;
+}
+
+function errorBox(el, err, retry) {
+  el.innerHTML = `<div class="error" role="alert">${icon("bad")}<span>Không tải được: ${esc(err.message)}</span><button class="btn">Thử lại</button></div>`;
+  $("button", el).onclick = retry;
+}
+
+/* ---------- Tab + hash ---------- */
+const TABS = ["overview", "review", "features", "update", "eval"];
+const loaded = {};
+function parseHash() {
+  const [tab, qs] = location.hash.slice(1).split("?");
+  return { tab: TABS.includes(tab) ? tab : "overview", params: new URLSearchParams(qs || "") };
+}
+function showTab(tab, focus = false) {
+  for (const t of TABS) {
+    const btn = $(`#tab-${t}`), on = t === tab;
+    btn.setAttribute("aria-selected", on);
+    btn.tabIndex = on ? 0 : -1;
+    $(`#${t}`).hidden = !on;
+    if (on && focus) btn.focus();
+  }
+  if (!loaded[tab]) { loaded[tab] = true; LOADERS[tab](); }
+}
+function setHash(tab, params) {
+  const qs = params && params.toString();
+  history.replaceState(null, "", `#${tab}${qs ? "?" + qs : ""}`);
+}
+$("nav.tabs").addEventListener("click", e => {
+  const btn = e.target.closest("[role=tab]");
+  if (!btn) return;
+  const tab = btn.id.slice(4);
+  setHash(tab, tab === "features" ? filterParams() : null);
+  showTab(tab);
+});
+$("nav.tabs").addEventListener("keydown", e => {
+  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+  const cur = TABS.indexOf(parseHash().tab);
+  const next = e.key === "Home" ? 0 : e.key === "End" ? TABS.length - 1 : (cur + (e.key === "ArrowRight" ? 1 : -1) + TABS.length) % TABS.length;
+  setHash(TABS[next]);
+  showTab(TABS[next], true);
+  e.preventDefault();
+});
+window.addEventListener("hashchange", () => {
+  const { tab } = parseHash();
+  showTab(tab);
+  if (tab === "features" && FT.length) applyFeatureParams();     // link sau (#features?src=llm) trong cung trang
+});
+$("#reload").onclick = () => { for (const k in loaded) delete loaded[k]; showTab(parseHash().tab); toast("Đã tải lại dữ liệu"); };
+
+/* ---------- Tong quan ---------- */
+function fmtDate(s) {
+  if (!s) return "";
+  const d = new Date(s);
+  return isNaN(d) ? s : d.toLocaleString("vi-VN", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+}
+async function loadOverview() {
+  const stats = $("#ov-stats");
+  let o;
+  try { o = await api("/api/overview"); } catch (err) { errorBox(stats, err, loadOverview); return; }
+  $("#patch-badge").textContent = `patch ${o.patch || "?"}`;
+  if (o.freeze) renderFreeze(o.freeze);
+  const gen = o.features_meta.generated_at;
+  $("#fresh-text").textContent = gen ? `bảng đặc trưng: ${fmtDate(gen)}` : "chưa rõ thời điểm sinh";
+  const src = o.features.by_source, total = o.features.total || 1;
+  const bad = o.warnings.filter(w => w.level === "bad").length;
+  stats.innerHTML = `
+    <div class="card"><div class="stat-top"><span class="label">Phiên bản</span><span class="ico blue">${icon("tag")}</span></div><span class="value">${esc(o.patch || "?")}</span>
+      <span class="sub">${esc(o.features_meta.set || "")} · ${esc(o.features_meta.extractor_version || "")}</span></div>
+    <div class="card"><div class="stat-top"><span class="label">Video</span><span class="ico violet">${icon("video")}</span></div><span class="value num">${o.videos.development} <small>/ ${o.videos.heldout}</small></span>
+      <span class="sub">development / held-out · ${Object.entries(o.videos.by_patch).map(([p, n]) => `${esc(p)}: ${n}`).join(", ")}</span></div>
+    <div class="card"><div class="stat-top"><span class="label">Lõi theo nguồn nhãn</span><span class="ico green">${icon("layers")}</span></div><span class="value num">${o.features.total}</span>
+      <div class="progress" role="img" aria-label="${src.manual} duyệt tay trên ${o.features.total}"><span style="width:${100 * src.manual / total}%"></span></div>
+      <span class="sub">duyệt tay ${src.manual} · LLM ${src.llm} · luật ${src.rule}${o.features.not_live ? ` · ${o.features.not_live} không có trong game` : ""}</span></div>
+    <div class="card"><div class="stat-top"><span class="label">Cảnh báo</span><span class="ico ${bad ? "red" : o.warnings.length ? "amber" : "green"}">${icon("warn")}</span></div><span class="value num">${o.warnings.length}</span>
+      <span class="sub">${bad ? status("bad", `${bad} phải xử lý trước khi áp`) : o.warnings.length ? status("warn", "không chặn việc áp") : status("ok", "không có gì treo")}</span></div>`;
+  const wc = $("#warn-count");
+  wc.hidden = !o.warnings.length;
+  wc.textContent = o.warnings.length;
+  wc.setAttribute("aria-label", `${o.warnings.length} cảnh báo`);
+
+  const warns = $("#ov-warns");
+  warns.innerHTML = o.warnings.length
+    ? `<ul class="warns">${o.warnings.map(w => `<li class="${w.level}">${status(w.level, w.level === "bad" ? "Lỗi" : "Chú ý")}<span class="t">${esc(w.text)}</span>
+        <a class="btn" href="#${w.tab}">Đi tới</a></li>`).join("")}</ul>`
+    : `<div class="empty">${status("ok", "Không có cảnh báo.")}</div>`;
+
+  $("#ov-files").innerHTML = `<div class="table-wrap"><table>
+    <thead><tr><th scope="col">File</th><th scope="col">Thời điểm</th><th scope="col">Patch</th><th scope="col">Nguồn</th><th scope="col" class="n">KB</th></tr></thead>
+    <tbody>${o.files.map(f => `<tr><td class="mono">${esc(f.file)}</td><td class="num">${f.error ? status("bad", "lỗi đọc") : esc(fmtDate(f.date)) || '<span class="dim">–</span>'}</td>
+      <td>${esc(f.patch || "–")}</td><td class="small" title="${esc(f.source || "")}">${esc((f.source || "–").slice(0, 70))}</td><td class="n">${f.size_kb}</td></tr>`).join("")}</tbody></table></div>`;
+
+  $("#ov-cmds").innerHTML = o.commands.map((c, i) => `<div class="card"><span class="label">${esc(c.label)}</span>
+    <div class="cmd"><pre id="cmd-${i}">${esc(c.cmd)}</pre><button class="btn icon" data-copy="${i}" aria-label="Sao chép lệnh: ${esc(c.label)}">${icon("copy")}</button></div></div>`).join("");
+}
+$("#ov-cmds").addEventListener("click", async e => {
+  const btn = e.target.closest("[data-copy]");
+  if (!btn) return;
+  try { await navigator.clipboard.writeText($(`#cmd-${btn.dataset.copy}`).textContent); toast("Đã sao chép lệnh"); }
+  catch { toast("Trình duyệt chặn sao chép, hãy bôi đen rồi Ctrl+C", true); }
+});
+
+/* ---------- Duyet ---------- */
+function progress(summary) {
+  if (!summary || summary.error) return summary && summary.error ? status("bad", summary.error) : "";
+  if (summary.total == null) return "";
+  const pct = summary.total ? Math.round(100 * summary.done / summary.total) : 0;
+  return `<div class="progress" role="img" aria-label="${summary.done} trên ${summary.total}"><span style="width:${pct}%"></span></div>
+    <span class="sub num">${summary.done}/${summary.total} ${esc(summary.unit || "")}</span>`;
+}
+async function loadReview() {
+  const el = $("#rv-cards");
+  let r;
+  try { r = await api("/api/review-pages"); } catch (err) { errorBox(el, err, loadReview); return; }
+  const cards = r.pages.map(p => `<div class="card"><h3>${esc(p.title)}</h3><p class="dim small" style="margin:0">${esc(PAGE_DESC[p.name] || "")}</p>
+      ${progress(p.summary)}<div class="actions"><a class="btn primary" href="${esc(p.url)}">${icon("open")}Mở</a></div></div>`);
+  const files = r.playtest || [];
+  const opts = files.map(f => {
+    const s = f.summary || f;
+    const done = s.done ?? s.verified, total = s.total ?? s.screens;
+    return `<option value="${esc(f.stem)}">${esc(f.stem)}${total != null ? ` · ${done}/${total} màn` : ""}${done < total ? " · còn nháp" : ""}</option>`;
+  }).join("");
+  cards.push(`<div class="card"><h3>Nhãn video (playtest)</h3><p class="dim small" style="margin:0">Màn chọn lõi, HUD, tộc/hệ, hướng chơi, hạng của từng video. Ghi đúng file nhãn đã chọn.</p>
+    ${files.length ? `<label class="small dim" for="pt-stem">File nhãn</label><select id="pt-stem">${opts}</select>
+      <div class="actions"><a class="btn primary" id="pt-open" href="#">${icon("open")}Mở</a></div>`
+      : `<div class="empty">Chưa có file nhãn trong data/eval/playtest/.</div>`}</div>`);
+  el.innerHTML = cards.join("");
+  const sel = $("#pt-stem");
+  if (sel) {
+    const sync = () => { $("#pt-open").href = `/review/playtest/${encodeURIComponent(sel.value)}/`; };
+    sel.onchange = sync;
+    sync();
+  }
+}
+
+/* ---------- Job chay nen + khoa ghi ---------- */
+let FREEZE = null, applyPlan = null;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function startJob(name, extra = {}) {
+  return api("/api/jobs/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ job: name, ...extra }) });
+}
+/* Bat dau job roi hoi /api/jobs toi khi xong. Loi 4xx (khoa, chua co ke hoach, go sai) nem ra ngay. */
+async function runAndWait(name, extra = {}, onTick = null) {
+  await startJob(name, extra);
+  const t0 = Date.now();
+  for (;;) {
+    await sleep(800);
+    const s = await api("/api/jobs");
+    if (onTick) onTick(Math.round((Date.now() - t0) / 1000));
+    if (!s.running) {
+      if (EV) EV = s;
+      return s.jobs.find(j => j.name === name).last;
+    }
+  }
+}
+function renderFreeze(freeze) {
+  FREEZE = freeze;
+  const b = $("#lock-badge");
+  b.hidden = false;
+  b.className = "badge " + (freeze.frozen ? "lock" : "unlocked");
+  b.innerHTML = `${icon("lock")}${freeze.frozen ? `Khoá dữ liệu ${esc(freeze.patch || "")}` : "Đang MỞ khoá ghi"}`;
+  b.title = freeze.frozen ? freeze.reason : `Đã mở khoá trong ${freeze.file}: nhớ khoá lại sau khi cập nhật`;
+  const note = $("#apply-lock");
+  if (note) note.innerHTML = freeze.frozen ? `<p class="small" style="margin:0">${status("warn", `Đang khoá dữ liệu ${freeze.patch || ""}: chạy thử được, ghi thì không.`)}</p>` : "";
+  syncApplyWrite();
+}
+function syncApplyWrite() {
+  const btn = $("#apply-write");
+  if (btn) btn.disabled = !(applyPlan && applyPlan.token && FREEZE && !FREEZE.frozen);
+}
+/* Hop thoai ghi: phai go dung cum tu server dua ra; nut Ghi chi mo khi khop. */
+function confirmTyped({ title, text, phrase }) {
+  const dlg = $("#confirm"), input = $("#confirm-input"), yes = $("#confirm-yes");
+  $("#confirm-title").textContent = title;
+  $("#confirm-text").textContent = text;
+  $("#confirm-phrase").textContent = phrase;
+  input.value = "";
+  yes.disabled = true;
+  input.oninput = () => { yes.disabled = input.value.trim() !== phrase; };
+  return new Promise(resolve => {
+    const done = ok => { dlg.close(); resolve(ok ? input.value.trim() : null); };
+    yes.onclick = () => done(true);
+    $("#confirm-no").onclick = () => done(false);
+    dlg.oncancel = () => resolve(null);
+    dlg.showModal();
+    input.focus();
+  });
+}
+const outText = r => r.stdout + (r.stderr ? "\n--- stderr ---\n" + r.stderr : "");
+
+$("#apply-dry").onclick = async () => {
+  const btn = $("#apply-dry"), out = $("#apply-out"), st = $("#apply-status");
+  btn.disabled = true; applyPlan = null; syncApplyWrite();
+  st.textContent = "Đang chạy thử…";
+  try {
+    const r = await runAndWait("apply_review_dry");
+    out.hidden = false;
+    out.textContent = outText(r);
+    applyPlan = r.plan;
+    st.innerHTML = !r.passed ? status("bad", "Chạy thử báo lỗi: script sẽ không ghi. Sửa file duyệt hoặc bảng trước.")
+      : r.plan && r.plan.token ? status("ok", `Chạy thử xong (${r.elapsed_s} s). Kế hoạch giữ 10 phút.`)
+      : status("ok", `Chạy thử xong: ${r.plan ? r.plan.reason : ""}.`);
+  } catch (err) { st.innerHTML = status("bad", err.message); }
+  finally { btn.disabled = false; syncApplyWrite(); }
+};
+$("#apply-write").onclick = async () => {
+  const typed = await confirmTyped({ title: "Ghi bản duyệt vào bảng đặc trưng?",
+    text: "data/augment_features.json sẽ bị ghi đè theo báo cáo chạy thử ở trên. Hub sao lưu trước khi ghi; hoàn tác được bằng git.",
+    phrase: applyPlan.phrase });
+  if (!typed) return;
+  const st = $("#apply-status"), plan = applyPlan;
+  applyPlan = null; syncApplyWrite();
+  st.textContent = "Đang ghi…";
+  try {
+    const r = await runAndWait("apply_review_write", { token: plan.token, confirm_text: typed });
+    $("#apply-out").textContent = outText(r);
+    st.innerHTML = r.passed ? status("ok", `Đã ghi bảng đặc trưng. Sao lưu: ${r.backup}`) : status("bad", "Script từ chối ghi, xem báo cáo.");
+    toast(r.passed ? "Đã áp bản duyệt" : "Không ghi được", !r.passed);
+    delete loaded.overview; delete loaded.features;
+  } catch (err) { st.innerHTML = status("bad", err.message); }
+};
+
+/* ---------- Bang dac trung ---------- */
+let FT = [], sortKey = "name", sortDir = 1, selected = null;
+const FT_COLS = [
+  { key: "name", label: "Tên" }, { key: "tier", label: "Bậc" }, { key: "categories", label: "Loại" },
+  { key: "econ_type", label: "econ_type" }, { key: "econ_value", label: "econ", num: true }, { key: "tempo", label: "tempo" },
+  { key: "carry_type", label: "carry" }, { key: "offer_rounds", label: "Vòng" }, { key: "source", label: "Nguồn nhãn" },
+  { key: "verdict", label: "Duyệt" },
+];
+const VERDICT = { ok: ["ok", "ok"], wrong: ["warn", "đã sửa"], unsure: ["warn", "chưa chắc"] };
+const tags = v => (v || []).map(x => `<span class="tag">${esc(x)}</span>`).join("");
+function filterParams() {
+  const p = new URLSearchParams();
+  for (const [k, id] of FILTERS) {
+    const v = $("#" + id).value;
+    if (v) p.set(k, v);
+  }
+  if (selected) p.set("row", selected);
+  return p;
+}
+function fillSelect(id, values) {
+  const sel = $("#" + id);
+  sel.innerHTML = `<option value="">tất cả</option>` + [...values].sort().map(v => `<option>${esc(v)}</option>`).join("");
+}
+async function loadFeatures() {
+  const box = $("#ft-table");
+  let r;
+  try { r = await api("/api/features"); } catch (err) { errorBox(box, err, loadFeatures); return; }
+  FT = r.rows;
+  $("#ft-meta").textContent = `${FT.length} lõi · ${r.meta.extractor_version || ""} · sinh ${fmtDate(r.meta.generated_at)}. Chỉ đọc, bấm một dòng để xem chi tiết.`;
+  fillSelect("ft-cat", new Set(FT.flatMap(x => x.categories || [])));
+  fillSelect("ft-round", new Set(FT.flatMap(x => x.offer_rounds || [])));
+  fillSelect("ft-econ", new Set(FT.flatMap(x => x.econ_type || [])));
+  applyFeatureParams();
+}
+const FILTERS = [["q", "ft-q"], ["cat", "ft-cat"], ["src", "ft-src"], ["round", "ft-round"], ["econ", "ft-econ"], ["v", "ft-verdict"]];
+function applyFeatureParams() {
+  const p = parseHash().params;
+  for (const [k, id] of FILTERS) $("#" + id).value = p.get(k) || "";
+  selected = p.get("row");
+  renderFeatures();
+  if (selected) openDrawer(selected, false); else closeDrawer(false);
+}
+function sortValue(r, key) {
+  const v = key === "source" ? r.source.label : r[key];
+  return Array.isArray(v) ? v.join(",") : v ?? "";
+}
+function renderFeatures() {
+  const q = $("#ft-q").value.trim().toLowerCase(), cat = $("#ft-cat").value, src = $("#ft-src").value,
+        round = $("#ft-round").value, econ = $("#ft-econ").value, verdict = $("#ft-verdict").value;
+  const rows = FT.filter(r =>
+    (!q || (r.name || "").toLowerCase().includes(q) || r.api_name.toLowerCase().includes(q)) &&
+    (!cat || (r.categories || []).includes(cat)) && (!src || r.source.kind === src) &&
+    (!round || (r.offer_rounds || []).includes(round)) && (!econ || (r.econ_type || []).includes(econ)) &&
+    (!verdict || (verdict === "none" ? !r.verdict : r.verdict === verdict)));
+  rows.sort((a, b) => {
+    const x = sortValue(a, sortKey), y = sortValue(b, sortKey);
+    return (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "vi")) * sortDir;
+  });
+  $("#ft-count").textContent = `${rows.length}/${FT.length} lõi`;
+  if (!rows.length) { $("#ft-table").innerHTML = `<div class="empty">Không lõi nào khớp bộ lọc. Bỏ bớt điều kiện lọc.</div>`; return; }
+  $("#ft-table").innerHTML = `<div class="table-wrap"><table>
+    <thead><tr>${FT_COLS.map(c => `<th scope="col" class="${c.num ? "n" : ""}" aria-sort="${c.key === sortKey ? (sortDir > 0 ? "ascending" : "descending") : "none"}">
+      <button class="sort" data-sort="${c.key}">${esc(c.label)}</button></th>`).join("")}</tr></thead>
+    <tbody>${rows.map(r => {
+      const v = VERDICT[r.verdict];
+      return `<tr data-click="${esc(r.api_name)}" tabindex="0" class="${r.api_name === selected ? "selected" : ""}" aria-label="${esc(r.name)}: xem chi tiết">
+        <td><b>${esc(r.name)}</b>${r.live === false ? ` ${status("warn", "không có trong game")}` : ""}<div class="dim mono">${esc(r.api_name)}</div></td>
+        <td class="nowrap">${esc(TIERS[r.tier] || r.tier)}</td><td>${tags(r.categories)}</td><td>${tags(r.econ_type)}</td>
+        <td class="n">${esc(r.econ_value)}</td><td>${esc(r.tempo)}</td><td>${esc(r.carry_type)}</td><td>${tags(r.offer_rounds)}</td>
+        <td><span class="tag ${r.source.kind}">${esc(r.source.label)}</span></td>
+        <td>${v ? status(v[0], v[1]) : '<span class="dim small">chưa duyệt</span>'}</td></tr>`;
+    }).join("")}</tbody></table></div>`;
+}
+function openDrawer(api, focus = true) {
+  const r = FT.find(x => x.api_name === api);
+  if (!r) return;
+  selected = api;
+  const d = $("#ft-drawer");
+  d.hidden = false;
+  $("#ft-split").classList.add("open");
+  const v = VERDICT[r.verdict];
+  d.innerHTML = `<div style="display:flex;gap:8px;align-items:start"><div style="flex:1"><h3 id="ft-d-title">${esc(r.name)}</h3><div class="dim mono">${esc(r.api_name)}</div></div>
+      <button class="btn icon" id="ft-close" aria-label="Đóng chi tiết">${icon("close")}</button></div>
+    <div class="desc">${esc(r.desc) || '<span class="dim">Không có mô tả trong cdragon en_us.</span>'}</div>
+    <dl class="kv">
+      <dt>Bậc</dt><dd>${esc(TIERS[r.tier] || r.tier)}</dd><dt>Loại</dt><dd>${tags(r.categories)}</dd>
+      <dt>econ</dt><dd>${tags(r.econ_type)} <span class="num">${esc(r.econ_value)}</span></dd><dt>tempo</dt><dd>${esc(r.tempo)}</dd>
+      <dt>carry</dt><dd>${esc(r.carry_type)}</dd><dt>Vòng</dt><dd>${tags(r.offer_rounds)}</dd>
+      <dt>Đồ tặng</dt><dd>${tags(r.item_grants) || "–"}</dd><dt>Tộc/hệ</dt><dd>${tags(r.trait_affinity) || "–"}</dd>
+      <dt>Nguồn</dt><dd><span class="tag ${r.source.kind}">${esc(r.source.label)}</span>${r.source.origin ? ` <span class="dim small">từ ${esc(r.source.origin)}</span>` : ""}</dd>
+      <dt>method</dt><dd class="mono">${esc(r.method)}</dd><dt>Độ tin</dt><dd class="num">${esc(r.confidence)}</dd>
+      <dt>Duyệt</dt><dd>${v ? status(v[0], v[1]) : "chưa duyệt"}</dd>${r.note ? `<dt>Ghi chú</dt><dd>${esc(r.note)}</dd>` : ""}
+    </dl>
+    <a class="btn" href="/review/features/">${icon("open")}Sửa ở trang duyệt đặc trưng</a>`;
+  $("#ft-close").onclick = closeDrawer;
+  for (const tr of document.querySelectorAll("#ft-table tbody tr")) tr.classList.toggle("selected", tr.dataset.click === api);
+  setHash("features", filterParams());
+  if (focus) $("#ft-close").focus();
+}
+function closeDrawer(updateHash = true) {
+  const prev = selected;
+  selected = null;
+  $("#ft-drawer").hidden = true;
+  $("#ft-split").classList.remove("open");
+  for (const tr of document.querySelectorAll("#ft-table tbody tr.selected")) tr.classList.remove("selected");
+  if (!updateHash) return;
+  setHash("features", filterParams());
+  const row = prev && document.querySelector(`#ft-table tr[data-click="${CSS.escape(prev)}"]`);
+  if (row) row.focus();
+}
+let qTimer;
+$("#features").addEventListener("input", e => {
+  if (!e.target.matches("#ft-q, select")) return;
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => { renderFeatures(); setHash("features", filterParams()); }, e.target.id === "ft-q" ? 150 : 0);
+});
+$("#ft-table").addEventListener("click", e => {
+  const s = e.target.closest("[data-sort]");
+  if (s) { sortDir = s.dataset.sort === sortKey ? -sortDir : 1; sortKey = s.dataset.sort; renderFeatures(); return; }
+  const tr = e.target.closest("tr[data-click]");
+  if (tr) openDrawer(tr.dataset.click);
+});
+$("#ft-table").addEventListener("keydown", e => {
+  const tr = e.target.closest("tr[data-click]");
+  if (tr && (e.key === "Enter" || e.key === " ")) { openDrawer(tr.dataset.click); e.preventDefault(); }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && selected && !$("#confirm").open) closeDrawer(); });
+
+/* ---------- Cap nhat du lieu ---------- */
+const FRESH = { fresh: ["ok", "mới"], stale: ["warn", "cũ"], missing: ["bad", "thiếu file"], unreadable: ["bad", "không đọc được"], unknown: ["warn", "chưa rõ"] };
+let OPS = null, refreshPlan = null;
+async function loadUpdate() {
+  const box = $("#up-lock");
+  try { OPS = await api("/api/ops"); } catch (err) { errorBox(box, err, loadUpdate); return; }
+  renderFreeze(OPS.freeze);
+  const f = OPS.freeze;
+  box.innerHTML = f.frozen
+    ? `<div class="banner" role="status">${icon("lock")}<div><b>Dữ liệu đang khoá ở patch ${esc(f.patch || "?")}</b>${f.since ? ` <span class="dim small">từ ${esc(f.since)}</span>` : ""}
+        <p>${esc(f.reason)}</p><p class="small dim">Dò patch và xem kế hoạch vẫn được. Mọi thao tác ghi bị server từ chối. Hub không có nút mở khoá:
+        muốn cập nhật thật, sửa tay <span class="mono">${esc(f.file)}</span> thành <span class="mono">frozen: false</span>, khởi động lại hub, xong thì khoá lại.</p></div></div>`
+    : `<div class="banner open" role="alert">${icon("lock")}<div><b>Đang MỞ khoá ghi dữ liệu</b><p>Nhớ đặt lại <span class="mono">frozen: true</span> trong <span class="mono">${esc(f.file)}</span> sau khi cập nhật xong.</p></div></div>`;
+  const fr = OPS.freshness;
+  $("#up-fresh-meta").textContent = fr.patch ? `so với patch ${fr.patch} trong data/patch_state.json` : "chưa có data/patch_state.json";
+  $("#up-fresh").innerHTML = fr.rows.length ? `<div class="table-wrap"><table>
+    <thead><tr><th scope="col">Bảng</th><th scope="col">Trạng thái</th><th scope="col">Chi tiết</th><th scope="col">File</th></tr></thead>
+    <tbody>${fr.rows.map(r => { const v = FRESH[r.status] || ["warn", r.status];
+      return `<tr><td><b>${esc(r.dataset)}</b></td><td>${status(v[0], v[1])}</td><td class="small">${esc(r.detail)}</td><td class="mono dim">${esc(r.file)}</td></tr>`; }).join("")}</tbody></table></div>`
+    : `<div class="empty">Chưa có data/patch_state.json: chạy dò patch trước.</div>`;
+  $("#up-cmds").innerHTML = OPS.commands.map((c, i) => `<div class="card"><span class="label">${esc(c.label)}</span>
+    <div class="cmd"><pre id="ucmd-${i}">${esc(c.cmd)}</pre><button class="btn icon" data-ucopy="${i}" aria-label="Sao chép lệnh: ${esc(c.label)}">${icon("copy")}</button></div></div>`).join("");
+  $("#up-backups").innerHTML = OPS.backups.length
+    ? `<ul class="warns">${OPS.backups.map(b => `<li style="border-left-color:var(--c-border)"><span class="t mono">.cache/admin_hub/${esc(b)}</span></li>`).join("")}</ul>`
+    : `<div class="empty">Chưa có bản sao lưu nào. Hub tạo một bản trước mỗi lần ghi (giữ 5 bản mới nhất).</div>`;
+  renderChecks();
+}
+function renderChecks() {
+  if (!OPS) return;
+  const dirty = OPS.git_dirty;
+  const checks = [
+    [!OPS.freeze.frozen, OPS.freeze.frozen ? `Đang khoá ở ${OPS.freeze.patch || "?"}` : "Đã mở khoá ghi"],
+    [!!(refreshPlan && refreshPlan.token), refreshPlan && refreshPlan.token ? `Có kế hoạch cho patch ${refreshPlan.phrase} (giữ 10 phút)`
+      : refreshPlan ? `Chưa có kế hoạch: ${refreshPlan.reason}` : "Chưa dò patch (bước 1)"],
+    [Array.isArray(dirty) && !dirty.length, dirty == null ? "Không hỏi được git" : dirty.length ? `data/ có ${dirty.length} file sửa chưa commit` : "data/ sạch trên git, hoàn tác được"],
+  ];
+  $("#up-checks").innerHTML = checks.map(([ok, t]) => `<li>${status(ok ? "ok" : "bad", t)}</li>`).join("");
+  $("#up-run").disabled = !checks.every(c => c[0]);
+  $("#up-run").textContent = refreshPlan && refreshPlan.token ? `Cập nhật lên ${refreshPlan.phrase}…` : "Cập nhật dữ liệu…";
+}
+$("#up-recheck").onclick = () => { loadUpdate(); toast("Đã kiểm lại độ tươi"); };
+$("#up-cmds").addEventListener("click", async e => {
+  const btn = e.target.closest("[data-ucopy]");
+  if (!btn) return;
+  try { await navigator.clipboard.writeText($(`#ucmd-${btn.dataset.ucopy}`).textContent); toast("Đã sao chép lệnh"); }
+  catch { toast("Trình duyệt chặn sao chép, hãy bôi đen rồi Ctrl+C", true); }
+});
+function planSummary(stdout) {
+  const m = /^patch hien tai: (\S+)\s+\(phieu: (.*)\)$/m.exec(stdout);
+  const steps = [...stdout.matchAll(/^\s+(run|manual|skip)\s+(\S+)\s+(.*)$/gm)].map(x => ({ d: x[1], name: x[2], why: x[3] }));
+  return { patch: m && m[1], votes: m && m[2], steps };
+}
+$("#up-preview").onclick = async () => {
+  const btn = $("#up-preview"), st = $("#up-preview-st");
+  btn.disabled = true; refreshPlan = null; renderChecks();
+  st.textContent = "Đang dò…";
+  try {
+    const r = await runAndWait("refresh_preview", {}, s => { st.textContent = `Đang dò… ${s} s`; });
+    refreshPlan = r.plan;
+    const p = planSummary(r.stdout), frozenAt = OPS && OPS.freeze.patch;
+    const n = d => p.steps.filter(x => x.d === d).length;
+    st.innerHTML = r.passed ? status("ok", `Xong (${r.elapsed_s} s)`) : status("bad", r.label);
+    $("#up-plan").innerHTML = (p.patch ? `<p style="margin:0">Patch hiện tại: <b class="mono">${esc(p.patch)}</b> <span class="dim small">phiếu: ${esc(p.votes)}</span></p>
+      ${frozenAt && p.patch !== frozenAt ? `<p class="small" style="margin:0">${status("warn", `Khác patch đang khoá (${frozenAt}): cập nhật sẽ thay dữ liệu ${frozenAt}.`)}</p>` : ""}
+      <p class="small dim" style="margin:0">${n("run")} bước chạy · ${n("manual")} bước làm tay · ${n("skip")} bỏ qua</p>
+      <div class="table-wrap" style="max-height:320px"><table><thead><tr><th scope="col">Bước</th><th scope="col">Quyết định</th><th scope="col">Lý do</th></tr></thead>
+      <tbody>${p.steps.map(x => `<tr><td class="mono">${esc(x.name)}</td><td>${x.d === "run" ? status("warn", "chạy") : x.d === "manual" ? status("bad", "làm tay") : '<span class="dim small">bỏ qua</span>'}</td>
+        <td class="small">${esc(x.why)}</td></tr>`).join("")}</tbody></table></div>` : "")
+      + `<details><summary class="small dim">Kết quả đầy đủ</summary><pre>${esc(outText(r))}</pre></details>`;
+  } catch (err) { st.innerHTML = status("bad", err.message); }
+  finally { btn.disabled = false; renderChecks(); }
+};
+$("#up-run").onclick = async () => {
+  const plan = refreshPlan;
+  const typed = await confirmTyped({ title: `Cập nhật dữ liệu lên patch ${plan.phrase}?`,
+    text: `Các bước "chạy" trong kế hoạch sẽ ghi đè data/ và config/data_sources.yaml. Hub sao lưu trước vào .cache/admin_hub/; hoàn tác bằng git checkout -- data config/data_sources.yaml.`,
+    phrase: plan.phrase });
+  if (!typed) return;
+  const st = $("#up-run-st"), out = $("#up-run-out");
+  refreshPlan = null; renderChecks();
+  st.textContent = "Đang cập nhật…";
+  try {
+    const r = await runAndWait("refresh_run", { token: plan.token, confirm_text: typed }, s => { st.textContent = `Đang cập nhật… ${s} s`; });
+    out.hidden = false;
+    out.textContent = outText(r);
+    st.innerHTML = r.passed ? status("ok", `Xong. Sao lưu: ${r.backup}`) : status("bad", `${r.label}. Sao lưu: ${r.backup}`);
+    for (const k in loaded) delete loaded[k];
+    loaded.update = true;
+    loadUpdate();
+  } catch (err) { st.innerHTML = status("bad", err.message); }
+};
+
+/* ---------- Danh gia ---------- */
+let EV = null;
+async function loadEval() {
+  const el = $("#ev-cards");
+  try { EV = await api("/api/jobs"); } catch (err) { errorBox(el, err, loadEval); return; }
+  renderEval();
+}
+function lastLine(r) {
+  if (!r) return `<span class="sub">Chưa chạy trong phiên này.</span>`;
+  return `${status(r.passed ? "ok" : "bad", r.label || (r.passed ? "Đạt" : "Lỗi"))}
+    <span class="sub num">${esc(fmtDate(r.finished_at))} · ${r.elapsed_s} s</span>`;
+}
+function renderEval(running = null) {
+  const jobs = EV.jobs.filter(j => EV.eval_jobs.includes(j.name));
+  $("#ev-cards").innerHTML = jobs.map(j => `<div class="card"><h3>${esc(j.title)}</h3>
+    <span class="sub mono">${esc(j.name)} · ${esc(j.estimate)}</span><div>${lastLine(j.last)}</div>
+    <div class="actions"><button class="btn primary" data-run="${j.name}" ${running ? "disabled" : ""}
+      aria-describedby="${running && running !== j.name ? "ev-busy" : ""}">${icon("play")}${running === j.name ? "Đang chạy…" : "Chạy"}</button>
+      ${j.last ? `<button class="btn" data-show="${j.name}">Xem kết quả</button>` : ""}</div></div>`).join("")
+    + (running ? `<p id="ev-busy" class="small dim" style="margin:0">Mỗi lần chỉ chạy một job.</p>` : "");
+}
+function showResult(r, title) {
+  $("#ev-out-title").textContent = `Kết quả: ${title}`;
+  $("#ev-out").innerHTML = `<div style="display:flex;gap:12px;align-items:center;margin-bottom:8px">${lastLine(r)}<span class="sub mono">${esc(r.log)}</span></div>
+    <pre>${esc(outText(r))}</pre>`;
+}
+$("#ev-cards").addEventListener("click", async e => {
+  const show = e.target.closest("[data-show]");
+  if (show) { const j = EV.jobs.find(x => x.name === show.dataset.show); showResult(j.last, j.title); return; }
+  const btn = e.target.closest("[data-run]");
+  if (!btn) return;
+  const name = btn.dataset.run, title = EV.jobs.find(x => x.name === name).title;
+  renderEval(name);
+  try {
+    const r = await runAndWait(name, {}, s => {
+      const b = document.querySelector(`[data-run="${name}"]`);
+      if (b) b.lastChild.textContent = `Đang chạy… ${s} s`;
+    });
+    showResult(r, title);
+    toast(r.passed ? `${title}: xong` : `${title}: ${r.label}`, !r.passed);
+  } catch (err) { toast(err.message, true); }
+  finally { renderEval(); }
+});
+
+const LOADERS = { overview: loadOverview, review: loadReview, features: loadFeatures, update: loadUpdate, eval: loadEval };
+loadOverview(); loaded.overview = true;
+showTab(parseHash().tab);
+</script>
+</body>
+</html>

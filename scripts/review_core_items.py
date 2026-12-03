@@ -14,9 +14,6 @@ import argparse
 import json
 from pathlib import Path
 import sys
-import threading
-import webbrowser
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
@@ -28,6 +25,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_core_items  # noqa: E402
 from review_item_labels import item_options  # noqa: E402
+from src.admin_hub.server import Feature, atomic_write_json, serve_feature  # noqa: E402
 
 OVERRIDES = ROOT / "data/core_items.overrides.json"
 TABLE = ROOT / "data/core_items.json"
@@ -101,51 +99,32 @@ def save(champions: dict) -> str:
     over = load(OVERRIDES) if OVERRIDES.is_file() else {}
     over["champions"] = champions
     over.setdefault("note", "Dòng người chơi (Challenger) đã duyệt, đè lên dòng build_core_items.py sinh.")
-    OVERRIDES.write_text(json.dumps(over, ensure_ascii=False, indent=1), encoding="utf-8")
+    atomic_write_json(OVERRIDES, over)
     build_core_items.main([])
     return f"đã lưu {len(champions)} tướng vào {OVERRIDES.relative_to(ROOT).as_posix()}, sinh lại {TABLE.name}"
 
 
-def make_handler():
-    class Handler(BaseHTTPRequestHandler):
-        def log_message(self, *_args) -> None:      # noqa: D102
-            pass
+class CoreItemsFeature(Feature):
+    name = "core-items"
+    title = "Bảng đồ core"
+    page = PAGE
 
-        def _send(self, code: int, body: bytes, ctype: str) -> None:
-            self.send_response(code)
-            self.send_header("Content-Type", ctype)
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
+    def state(self) -> dict:
+        return state()
 
-        def _json(self, code: int, data) -> None:
-            self._send(code, json.dumps(data, ensure_ascii=False).encode("utf-8"),
-                       "application/json; charset=utf-8")
+    def save(self, payload) -> dict:
+        champions, errors = clean(payload or {})
+        if errors:
+            return {"ok": False, "errors": errors[:20]}
+        msg = save(champions)
+        print(msg, flush=True)
+        return {"ok": True, "message": msg}
 
-        def do_GET(self) -> None:                   # noqa: N802
-            if self.path in ("/", "/index.html"):
-                return self._send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
-            if self.path == "/api/state":
-                return self._json(200, state())
-            if self.path.startswith("/file/"):
-                target = (ROOT / self.path[len("/file/"):]).resolve()
-                if not target.is_file() or ROOT not in target.parents or target.suffix != ".png":
-                    return self._send(404, b"not found", "text/plain")
-                return self._send(200, target.read_bytes(), "image/png")
-            self._send(404, b"not found", "text/plain")
-
-        def do_POST(self) -> None:                  # noqa: N802
-            if self.path != "/api/save":
-                return self._json(404, {"error": "không có endpoint này"})
-            payload = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
-            champions, errors = clean(payload)
-            if errors:
-                return self._json(200, {"ok": False, "errors": errors[:20]})
-            msg = save(champions)
-            print(msg, flush=True)
-            return self._json(200, {"ok": True, "message": msg})
-
-    return Handler
+    def summary(self) -> dict:
+        over = load(OVERRIDES).get("champions", {}) if OVERRIDES.is_file() else {}
+        total = len(load(TABLE).get("champions") or {}) if TABLE.is_file() else 0
+        done = sum(1 for row in over.values() if row.get("verified"))
+        return {"done": done, "total": total, "unit": "tướng đã duyệt"}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -153,18 +132,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--port", type=int, default=8767)
     ap.add_argument("--no-browser", action="store_true")
     args = ap.parse_args(argv)
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler())
-    url = f"http://127.0.0.1:{args.port}/"
-    print(f"Mở {url} để duyệt bảng core. Ctrl+C để dừng.")
-    if not args.no_browser:
-        threading.Timer(0.5, lambda: webbrowser.open(url)).start()
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        print("\nđã dừng.")
-    finally:
-        server.server_close()
-    return 0
+    return serve_feature(CoreItemsFeature(), args.port, "Mở {url} để duyệt bảng core. Ctrl+C để dừng.",
+                         no_browser=args.no_browser)
 
 
 if __name__ == "__main__":

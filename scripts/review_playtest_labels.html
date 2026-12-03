@@ -1,42 +1,45 @@
 <!doctype html>
+<html lang="vi">
 <meta charset="utf-8">
 <title>Xem lại nhãn playtest</title>
+<link rel="stylesheet" href="/_hub/tokens.css">
+<script>if (location.pathname.startsWith("/review/")) document.documentElement.classList.add("in-hub");</script>
 <style>
-  :root { color-scheme: dark; }
-  body { margin: 0; background: #0f1621; color: #d8e6f5; font: 14px/1.5 system-ui, sans-serif; }
-  header { position: sticky; top: 0; z-index: 5; background: #142033; border-bottom: 1px solid #2b558c;
+  body { margin: 0; background: var(--c-bg); color: var(--c-fg); font: 14px/1.5 var(--font); }
+  header { position: sticky; top: 0; z-index: 5; background: var(--c-header); border-bottom: 1px solid var(--c-border);
            padding: 10px 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   h1 { font-size: 15px; margin: 0; font-weight: 600; }
   main { padding: 16px; max-width: 1200px; }
-  .screen { border: 1px solid #24405f; border-radius: 6px; margin-bottom: 18px; background: #131f2f; }
-  .screen > h2 { font-size: 14px; margin: 0; padding: 8px 12px; background: #16283f; border-radius: 6px 6px 0 0; }
+  .screen { border: 1px solid var(--c-border); border-radius: 6px; margin-bottom: 18px; background: var(--c-surface); }
+  .screen > h2 { font-size: 14px; margin: 0; padding: 8px 12px; background: var(--c-muted); border-radius: 6px 6px 0 0; }
   .body { padding: 12px; }
   .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 10px; }
-  label { display: block; font-size: 12px; color: #86a5c4; margin-bottom: 2px; }
-  input, select, textarea { background: #0d1722; color: #e6f0fb; border: 1px solid #2b4a6f;
+  label { display: block; font-size: 12px; color: var(--c-fg-dim); margin-bottom: 2px; }
+  input, select, textarea { background: var(--c-header); color: var(--c-fg); border: 1px solid var(--c-border);
     border-radius: 4px; padding: 5px 7px; font: inherit; }
   input.num { width: 84px; }
   input.name { width: 260px; }
-  .offer { border-top: 1px dashed #24405f; padding: 10px 0; display: flex; gap: 14px; }
-  .offer img { width: 300px; border-radius: 4px; border: 1px solid #24405f; cursor: zoom-in; }
+  .offer { border-top: 1px dashed var(--c-border); padding: 10px 0; display: flex; gap: 14px; }
+  .offer img { width: 300px; border-radius: 4px; border: 1px solid var(--c-border); cursor: zoom-in; }
   .offer .fields { flex: 1; min-width: 320px; }
-  .warn { color: #ffcf6b; font-size: 12px; }
-  .ocr { color: #7f97ae; font-size: 11px; white-space: pre-wrap; margin-top: 6px; max-height: 64px; overflow: auto; }
-  button { background: #1a3c68; color: #dceaff; border: 1px solid #2b558c; border-radius: 4px;
+  .warn { color: #B45309; font-size: 12px; }
+  .ocr { color: var(--c-fg-dim); font-size: 11px; white-space: pre-wrap; margin-top: 6px; max-height: 64px; overflow: auto; }
+  button { background: var(--c-muted); color: var(--c-fg); border: 1px solid var(--c-border); border-radius: 4px;
            padding: 6px 10px; font: inherit; cursor: pointer; }
-  button:hover { background: #0077b6; }
+  button:hover { background: var(--c-primary-strong); color: #fff; }
   button.ghost { background: transparent; }
   #status { font-size: 13px; }
-  #errors { color: #ff9c9c; font-size: 12px; white-space: pre-wrap; }
-  .ok { color: #8ff0a4; }
-  .traits { border-top: 1px dashed #24405f; padding: 10px 0; display: flex; gap: 14px; }
-  .traits img { width: 238px; border-radius: 4px; border: 1px solid #24405f; }
+  #errors { color: #DC2626; font-size: 12px; white-space: pre-wrap; }
+  .ok { color: #15803D; }
+  .traits { border-top: 1px dashed var(--c-border); padding: 10px 0; display: flex; gap: 14px; }
+  .traits img { width: 238px; border-radius: 4px; border: 1px solid var(--c-border); }
   .traits .trow { display: flex; gap: 6px; margin-bottom: 4px; }
   .traits input.tname { width: 200px; }
   .traits input.tcount { width: 56px; }
-  .checked { color: #8ff0a4; }
+  .checked { color: #15803D; }
 </style>
 
+<nav class="hub-back" aria-label="Admin hub"><a href="/#review">← Về Admin Hub</a></nav>
 <header>
   <h1 id="title">Đang tải…</h1>
   <span id="game"></span>
@@ -84,7 +87,7 @@ function el(html) {
 function offerNode(screen, offer, index) {
   const unsettled = (offer.ocr_raw || []).some((r) => r.startsWith("CHƯA"));
   const node = el(`<div class="offer">
-    ${offer.snapshot ? `<a href="/file/${offer.snapshot}" target="_blank"><img src="/file/${offer.snapshot}"></a>` : "<div style='width:300px'></div>"}
+    ${offer.snapshot ? `<a href="file/${offer.snapshot}" target="_blank"><img src="file/${offer.snapshot}"></a>` : "<div style='width:300px'></div>"}
     <div class="fields">
       ${unsettled ? '<div class="warn">⚠ Thẻ chưa kịp đứng yên khi chụp — kiểm kỹ ảnh</div>' : ""}
       <div class="row">
@@ -126,7 +129,7 @@ function offerNode(screen, offer, index) {
     read();
     if (!STATE.has_video) { setStatus("Chạy lại kèm --video để chụp được ảnh", true); return; }
     setStatus("đang chụp…");
-    const res = await post("/api/snapshot", { at_s: offer.at_s });
+    const res = await post("api/snapshot", { at_s: offer.at_s });
     if (res.error) { setStatus(res.error, true); return; }
     offer.snapshot = res.snapshot;
     setStatus("đã chụp ảnh");
@@ -140,7 +143,7 @@ function traitsNode(screen) {
   if (screen.traits == null && !screen.traits_snapshot) return el("<div></div>");
   const rows = Object.entries(screen.traits || {});
   const node = el(`<div class="traits">
-    ${screen.traits_snapshot ? `<a href="/file/${screen.traits_snapshot}" target="_blank"><img src="/file/${screen.traits_snapshot}"></a>` : ""}
+    ${screen.traits_snapshot ? `<a href="file/${screen.traits_snapshot}" target="_blank"><img src="file/${screen.traits_snapshot}"></a>` : ""}
     <div class="fields">
       <label>Tộc/hệ đang hiện trên bảng (cả dòng chưa kích hoạt) — lúc offer đầu</label>
       <div class="trows">${rows.map(([api, n]) => `<div class="trow">
@@ -270,7 +273,7 @@ async function post(url, body) {
 
 $("#save").onclick = async () => {
   setStatus("đang lưu…");
-  const res = await post("/api/save", STATE.labels);
+  const res = await post("api/save", STATE.labels);
   if (res.ok) {
     $("#errors").textContent = "";
     setStatus(`đã lưu — ${res.verified} màn verified`);
@@ -281,7 +284,7 @@ $("#save").onclick = async () => {
 };
 
 (async () => {
-  STATE = await (await fetch("/api/state")).json();
+  STATE = await (await fetch("api/state")).json();
   const dl = $("#augments");
   for (const opt of STATE.options) {
     for (const api of opt.api) API2VI.set(api, opt.vi);

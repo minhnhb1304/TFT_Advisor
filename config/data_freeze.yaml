@@ -1,0 +1,9 @@
+# Khoa ghi du lieu cua admin hub (docs/admin-hub/operations.md).
+#
+# Khi frozen: true, admin hub TU CHOI moi job ghi data/ (cap nhat theo patch, ap ban duyet).
+# Hub khong co nut mo khoa: muon cap nhat that thi sua tay frozen: false, khoi dong lai hub,
+# lam xong thi khoa lai. Thieu file hoac file hong cung bi coi la dang khoa.
+frozen: true
+patch: "18.6"
+since: 2026-12-02
+reason: "Patch 18.6 là bản cuối của đồ án; số liệu đánh giá chạy trên dữ liệu 18.6. Game đã sang set mới, cập nhật sẽ ghi đè dữ liệu 18.6."

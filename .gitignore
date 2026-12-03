@@ -34,6 +34,7 @@ config/secrets.yaml
 
 # Runtime Data
 data/meta_cache/
+.cache/
 data/game_logs/
 
 # Test artifacts

@@ -163,9 +163,13 @@ def judge(dataset: Dataset, path: Path, state: PatchState) -> Freshness:
     return Freshness(dataset.name, path, UNKNOWN, "khong co patch lan ngay sinh de so")
 
 
-def check_all(settings: Any, datasets: tuple[Dataset, ...] = DATASETS) -> tuple[PatchState | None, list[Freshness]]:
-    """Phan xu moi bang runtime doc. Chua co patch_state.json thi tra danh sach rong."""
-    state = PatchState.load(settings.path("patch_state"))
+def check_all(settings: Any, datasets: tuple[Dataset, ...] = DATASETS,
+              state: PatchState | None = None) -> tuple[PatchState | None, list[Freshness]]:
+    """Phan xu moi bang runtime doc. Chua co patch_state.json thi tra danh sach rong.
+
+    `state`: so voi patch nay thay vi file (refresh_data --preview: patch vua do, chua ghi).
+    """
+    state = state or PatchState.load(settings.path("patch_state"))
     if state is None:
         return None, []
     results = []

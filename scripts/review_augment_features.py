@@ -32,10 +32,7 @@ import dataclasses
 import json
 import re
 import sys
-import threading
-import webbrowser
 from datetime import datetime, timezone
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 for _stream in (sys.stdout, sys.stderr):
@@ -50,9 +47,10 @@ from src.knowledge.augment_features import (  # noqa: E402
     OFFER_ROUNDS, TEMPOS,
     AugmentFeature, FeatureTable, check_feature,
 )
+from src.admin_hub.server import Feature, atomic_write_json, serve_feature  # noqa: E402
 from src.knowledge.cdragon_client import apply_overrides, select_set_data  # noqa: E402
 
-PAGE = (Path(__file__).parent / "review_augment_features.html").read_text(encoding="utf-8")
+PAGE = Path(__file__).parent / "review_augment_features.html"
 
 # `category` van luu trong `original` (de so voi review cu) nhung trong `fix` no
 # luon suy ra tu categories[0], khong sua rieng.
@@ -247,103 +245,86 @@ def load_reviews(path: Path) -> dict:
 
 
 def write_reviews(path: Path, data: dict) -> None:
-    """Ghi qua file tam roi thay the, de Ctrl+C giua chung khong de lai file hong."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-    tmp.replace(path)
+    """Ghi nguyen tu (file tam + replace), de Ctrl+C giua chung khong de lai file hong."""
+    atomic_write_json(path, data, indent=2)
 
 
-def make_handler(rows: list[dict], options: dict, review_path: Path, features_path: Path,
-                 flags_since: str | None = None):
-    by_api = {r["api_name"]: r for r in rows}
-    allowed = {"item_grants": set(options["item_grants"]),
-               "trait_affinity": {t["api"] for t in options["trait_affinity"]}}
-    lock = threading.Lock()
+class AugmentFeaturesFeature(Feature):
+    name = "features"
+    title = "Duyệt đặc trưng lõi"
+    page = PAGE
 
-    class Handler(BaseHTTPRequestHandler):
-        def log_message(self, *_args) -> None:      # noqa: D102 - im lang, khong spam console
-            pass
+    def __init__(self, rows: list[dict], options: dict, review_path: Path, features_path: Path,
+                 flags_since: str | None = None) -> None:
+        super().__init__()
+        self.rows = rows
+        self.options = options
+        self.review_path = review_path
+        self.features_path = features_path
+        self.flags_since = flags_since
+        self.by_api = {r["api_name"]: r for r in rows}
+        self.allowed = {"item_grants": set(options["item_grants"]),
+                        "trait_affinity": {t["api"] for t in options["trait_affinity"]}}
 
-        def _json(self, code: int, data: dict) -> None:
-            body = json.dumps(data, ensure_ascii=False).encode("utf-8")
-            self.send_response(code)
-            self.send_header("Content-Type", "application/json; charset=utf-8")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
+    def state(self) -> dict:
+        with self.lock:
+            raw = load_reviews(self.review_path)["reviews"]
+        reviews = {k: migrate_review(v, self.by_api.get(k)) for k, v in raw.items()}
+        return {"rows": self.rows, "options": self.options, "reviews": reviews,
+                "flags_since": self.flags_since,
+                "path": str(self.review_path.relative_to(ROOT))}
 
-        def do_GET(self) -> None:                   # noqa: N802
-            if self.path in ("/", "/index.html"):
-                body = PAGE.encode("utf-8")
-                self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
-                self.wfile.write(body)
-                return
-            if self.path == "/api/state":
-                with lock:
-                    raw = load_reviews(review_path)["reviews"]
-                reviews = {k: migrate_review(v, by_api.get(k)) for k, v in raw.items()}
-                return self._json(200, {"rows": rows, "options": options, "reviews": reviews,
-                                        "flags_since": flags_since,
-                                        "path": str(review_path.relative_to(ROOT))})
-            self._json(404, {"error": "không có endpoint này"})
+    def summary(self) -> dict:
+        reviews = load_reviews(self.review_path)["reviews"]
+        return {"done": sum(1 for k in reviews if k in self.by_api), "total": len(self.rows),
+                "unit": "lõi đã duyệt"}
 
-        def do_POST(self) -> None:                  # noqa: N802
-            if self.path != "/api/save":
-                return self._json(404, {"error": "không có endpoint này"})
-            length = int(self.headers.get("Content-Length") or 0)
-            payload = json.loads(self.rfile.read(length) or b"{}")
-            api = payload.get("api_name")
-            review = payload.get("review")
-            if api not in by_api:
-                return self._json(400, {"error": f"không có lõi {api!r}"})
-
-            with lock:
-                data = load_reviews(review_path)
-                data["meta"] = {"features_file": features_path.relative_to(ROOT).as_posix(),
-                                "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-                if review is None:
-                    data["reviews"].pop(api, None)
-                else:
-                    if review.get("verdict") not in VERDICTS:
-                        return self._json(400, {"error": "verdict phải là ok / wrong / unsure"})
-                    row = by_api[api]
-                    entry = {
-                        "verdict": review["verdict"],
-                        "note": str(review.get("note") or ""),
-                        "original": {k: row.get(k) for k in LABEL_FIELDS},
-                        "extraction_method": row.get("extraction_method"),
-                        "updated_at": data["meta"]["updated_at"],
-                    }
-                    if review["verdict"] == "wrong":
-                        fix = {k: v for k, v in (review.get("fix") or {}).items() if k in LABEL_FIELDS}
-                        cat = fix.pop("category", None)      # client cu chi gui nhan don
-                        if cat is not None and "categories" not in fix:
-                            fix["categories"] = [cat]
-                        for k, ok in allowed.items():
-                            bad = [v for v in fix.get(k) or [] if v not in ok]
-                            if bad:
-                                return self._json(400, {"error": f"{k} có giá trị không hợp lệ: {bad}"})
-                        errs = validate_fix(row, fix)
-                        if errs:
-                            print(f"TỪ CHỐI {api}: {'; '.join(errs)}", flush=True)
-                            return self._json(400, {"error": "Nhãn chưa hợp lệ: " + "; ".join(errs)})
-                        if fix.get("categories"):
-                            fix["category"] = fix["categories"][0]
-                        entry["fix"] = {k: v for k, v in fix.items() if v != row.get(k)}
-                    data["reviews"][api] = entry
-                write_reviews(review_path, data)
-                n = len(data["reviews"])
-            print(f"đã lưu {api} ({review['verdict'] if review else 'xóa'}) — {n}/{len(rows)} lõi đã duyệt", flush=True)
-            self._json(200, {"ok": True, "entry": data["reviews"].get(api)})
-
-    return Handler
+    def save(self, payload) -> dict:
+        payload = payload or {}
+        api = payload.get("api_name")
+        review = payload.get("review")
+        if api not in self.by_api:
+            return {"ok": False, "error": f"không có lõi {api!r}"}
+        data = load_reviews(self.review_path)
+        data["meta"] = {"features_file": self.features_path.relative_to(ROOT).as_posix(),
+                        "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        if review is None:
+            data["reviews"].pop(api, None)
+        else:
+            if review.get("verdict") not in VERDICTS:
+                return {"ok": False, "error": "verdict phải là ok / wrong / unsure"}
+            row = self.by_api[api]
+            entry = {
+                "verdict": review["verdict"],
+                "note": str(review.get("note") or ""),
+                "original": {k: row.get(k) for k in LABEL_FIELDS},
+                "extraction_method": row.get("extraction_method"),
+                "updated_at": data["meta"]["updated_at"],
+            }
+            if review["verdict"] == "wrong":
+                fix = {k: v for k, v in (review.get("fix") or {}).items() if k in LABEL_FIELDS}
+                cat = fix.pop("category", None)      # client cu chi gui nhan don
+                if cat is not None and "categories" not in fix:
+                    fix["categories"] = [cat]
+                for k, ok in self.allowed.items():
+                    bad = [v for v in fix.get(k) or [] if v not in ok]
+                    if bad:
+                        return {"ok": False, "error": f"{k} có giá trị không hợp lệ: {bad}"}
+                errs = validate_fix(row, fix)
+                if errs:
+                    print(f"TỪ CHỐI {api}: {'; '.join(errs)}", flush=True)
+                    return {"ok": False, "error": "Nhãn chưa hợp lệ: " + "; ".join(errs)}
+                if fix.get("categories"):
+                    fix["category"] = fix["categories"][0]
+                entry["fix"] = {k: v for k, v in fix.items() if v != row.get(k)}
+            data["reviews"][api] = entry
+        write_reviews(self.review_path, data)
+        n = len(data["reviews"])
+        print(f"đã lưu {api} ({review['verdict'] if review else 'xóa'}) — {n}/{len(self.rows)} lõi đã duyệt", flush=True)
+        return {"ok": True, "entry": data["reviews"].get(api)}
 
 
-def main(argv: list[str] | None = None) -> int:
+def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description="Duyệt tay nhãn phân loại lõi trong trình duyệt")
     ap.add_argument("--features", default="data/augment_features.json")
     ap.add_argument("--locale", default="data/cdragon_cache/en_us.json")
@@ -355,8 +336,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default="data/eval/augment_feature_review.json")
     ap.add_argument("--port", type=int, default=8766)
     ap.add_argument("--no-browser", action="store_true")
-    args = ap.parse_args(argv)
+    return ap
 
+
+def make_feature(args: argparse.Namespace | None = None) -> AugmentFeaturesFeature:
+    """Dung Feature tu file du lieu; admin hub goi khong tham so (mac dinh cua CLI)."""
+    args = args or parser().parse_args([])
     features_path = (ROOT / args.features).resolve()
     review_path = (ROOT / args.out).resolve()
     # Qua FeatureTable/AugmentFeature de bang shape cu (chua co categories, carry
@@ -369,19 +354,16 @@ def main(argv: list[str] | None = None) -> int:
                       load_datatft((ROOT / args.rounds).resolve()), flags)
     options = build_options(locale)
 
-    server = ThreadingHTTPServer(("127.0.0.1", args.port),
-                                 make_handler(rows, options, review_path, features_path, flags_since))
-    url = f"http://127.0.0.1:{args.port}/"
-    print(f"Mở {url} để duyệt {len(rows)} lõi. Kết quả ghi vào {review_path.relative_to(ROOT)}. Ctrl+C để dừng.")
-    if not args.no_browser:
-        threading.Timer(0.5, lambda: webbrowser.open(url)).start()
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        print("\nđã dừng.")
-    finally:
-        server.server_close()
-    return 0
+    return AugmentFeaturesFeature(rows, options, review_path, features_path, flags_since)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parser().parse_args(argv)
+    feature = make_feature(args)
+    return serve_feature(
+        feature, args.port,
+        f"Mở {{url}} để duyệt {len(feature.rows)} lõi. Kết quả ghi vào {feature.review_path.relative_to(ROOT)}. Ctrl+C để dừng.",
+        no_browser=args.no_browser)
 
 
 if __name__ == "__main__":
