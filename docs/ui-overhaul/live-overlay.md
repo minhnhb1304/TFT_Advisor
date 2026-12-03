@@ -31,14 +31,14 @@ lệnh". Demo chạy trên video 18.6 (`run_live.py --video`), không chơi ván
 
 ## Việc
 
-| # | Việc | File | Kiểm bằng |
-|---|---|---|---|
-| L1 | `OverlayMode` + tách `paint` thành `_paint_compact` / `_paint_full` | `src/replay/overlay.py` | Test: chế độ gọn không sinh chuỗi số nào trong các nhãn vẽ |
-| L2 | Hàm thuần `compact_chips(slots, plans) -> list[ChipVM]` (chữ bậc + token, 1 chip/thẻ, thẻ trống hướng → chỉ bậc) | `src/replay/viewmodel.py` | Test: mỗi thẻ ≤ 1 chip; dòng `secondary` không vào chip |
-| L3 | Vị trí chip từ `regions` (`card_text_i`, `reroll_i`): đáy ô chữ, trên nút đổi | `overlay.layout` | Test layout: chip không giao ô mô tả, không giao nút đổi |
-| L4 | Viền/verdict theo `is_clear_lead` + câu "Sát nút" | `overlay.py`, `viewmodel.py` | Test: gap < `close` → không viền |
-| L5 | Phím `M` / cờ `--mode` | `live_window.py`, `run_live.py` | `test_live_shell` thêm case |
-| L6 | Chụp `run_live.py --video` trên `minh_11` 3 màn, cả 3 chế độ | `--shot` | Ảnh vào `docs/ui-overhaul/img/` |
+| # | Việc | File | Kiểm bằng | Trạng thái |
+|---|---|---|---|---|
+| L1 | `OverlayMode` + tách `paint` thành `_paint_compact` / `_paint_full` | `src/replay/overlay.py` | Test: chế độ gọn không sinh chuỗi số nào trong các nhãn vẽ | done (`compact_labels`) |
+| L2 | Hàm thuần `compact_chips(slots, plans) -> list[ChipVM]` (chữ bậc + token, 1 chip/thẻ, thẻ trống hướng → chỉ bậc) | `src/replay/viewmodel.py` | Test: mỗi thẻ ≤ 1 chip; dòng `secondary` không vào chip | done; `$` (cash) cũng bị loại |
+| L3 | Vị trí chip từ `regions` (`card_text_i`, `reroll_i`): đáy ô chữ, trên nút đổi | `overlay.layout` | Test layout: chip không giao ô mô tả, không giao nút đổi | done (1080p, 16:10, 900p) |
+| L4 | Viền/verdict theo `is_clear_lead` + câu "Sát nút" | `overlay.py`, `viewmodel.py` | Test: gap < `close` → không viền | done; ĐỔI cũng không viền thẻ (chỉ vòng nút) |
+| L5 | Phím `M` / cờ `--mode` | `live_window.py`, `run_live.py` | `test_live_shell` thêm case | done (test ở `test_overlay_compact.py`); `O` ở replay cũng xoay vòng; hotkey toàn cục: **skipped** (cần khoá mới trong settings, không kiểm được khi không có desktop game) |
+| L6 | Chụp `run_live.py --video` trên `minh_11` 3 màn, cả 3 chế độ | `--shot` | Ảnh vào `docs/ui-overhaul/img/` | done (9 ảnh `live-<chế độ>-<màn>.png`); `dat_01` 16:10 chỉ test layout, chưa chụp |
 
 ## Rủi ro
 

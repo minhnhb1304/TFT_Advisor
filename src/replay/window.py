@@ -125,7 +125,7 @@ class ReplayWindow(QtWidgets.QMainWindow):
         self.is_playing = False
         self._last_submit_t = float("-inf")
         # Overlay ve len video: (cot the, ket luan) cua lan khuyen gan nhat.
-        self.show_overlay = True
+        self.overlay_mode = overlay.OverlayMode.COMPACT
         self._overlay: tuple[list, Any] | None = None
         self._screen_visible = False
         self._frame = None
@@ -409,15 +409,16 @@ class ReplayWindow(QtWidgets.QMainWindow):
         resized = cv2.resize(image, (int(w * scale), int(h * scale)), interpolation=cv2.INTER_LINEAR)
         rgb = cv2.cvtColor(resized, cv2.COLOR_BGR2RGB)
         lay = None
-        if self.show_overlay and self._overlay is not None and self._screen_visible:
+        mode = self.overlay_mode
+        if mode is not overlay.OverlayMode.OFF and self._overlay is not None and self._screen_visible:
             lay = overlay.layout(self.regions, rgb.shape[1], rgb.shape[0])
-            if self._overlay[1].action:
+            if self._overlay[1].action and mode is overlay.OverlayMode.FULL:
                 overlay.frost(rgb, lay.verdict)
         qimg = QtGui.QImage(rgb.data, rgb.shape[1], rgb.shape[0], rgb.shape[1] * 3,
                             QtGui.QImage.Format.Format_RGB888)
         if lay is not None:
             painter = QtGui.QPainter(qimg)
-            overlay.paint(painter, lay, *self._overlay)
+            overlay.paint(painter, lay, *self._overlay, mode=mode)
             painter.end()
         self.video_label.setPixmap(QtGui.QPixmap.fromImage(qimg))
 
@@ -501,7 +502,7 @@ class ReplayWindow(QtWidgets.QMainWindow):
         elif key == QtCore.Qt.Key.Key_F3:
             self.force_refresh()
         elif key == QtCore.Qt.Key.Key_O:
-            self.show_overlay = not self.show_overlay
+            self.overlay_mode = self.overlay_mode.next()      # gon -> day du -> tat
             self._set_overlay(self._overlay)
         elif key in (QtCore.Qt.Key.Key_Escape, QtCore.Qt.Key.Key_Q):
             self.close()
