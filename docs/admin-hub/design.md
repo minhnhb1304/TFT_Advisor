@@ -6,7 +6,7 @@ Thiết kế giao diện, lập 2026-12-03 theo skill `ui-ux-pro-max` (`--design
 
 | Mục | Chốt | Lý do |
 |---|---|---|
-| Phong cách | Minimalism & Swiss, nền tối, dày thông tin | Công cụ nội bộ, nhiều bảng; uupm xếp hạng cao nhất cho dashboard/admin |
+| Phong cách | Minimalism & Swiss, **nền sáng**, dày thông tin | Công cụ nội bộ, nhiều bảng. Ban đầu nền tối; 2026-12-03 đổi sang sáng cho hội đồng dễ đọc khi trình chiếu |
 | Font | `system-ui` (chữ), `ui-monospace, Consolas` (số, mã, `api_name`) | uupm gợi ý Fira Sans/Fira Code qua Google Fonts; **bỏ** vì hub phải chạy offline. Số liệu dùng `font-variant-numeric: tabular-nums` |
 | Hiệu ứng | Chỉ đổi màu viền/nền khi hover, 150 ms; tắt hết khi `prefers-reduced-motion` | Motion 2/10; không dùng GSAP, không scroll reveal |
 | Icon | SVG nội tuyến (Lucide, nét 1,5 px, 16 px), không emoji | Không thêm thư viện, không CDN |
@@ -18,24 +18,24 @@ Một file `scripts/admin_hub/tokens.css` dùng chung. 4 trang duyệt **giữ t
 
 | Token | Giá trị | Biến cũ ánh xạ | Dùng cho |
 |---|---|---|---|
-| `--c-bg` | `#0F172A` | `--bg` | Nền trang |
-| `--c-surface` | `#1B2336` | `--card` | Thẻ, bảng |
-| `--c-muted` | `#272F42` | – | Nền nút, hàng hover, header bảng |
-| `--c-border` | `#475569` | `--line` | Viền, vạch chia |
-| `--c-fg` | `#F8FAFC` | `--text` | Chữ chính (≈17:1 trên nền) |
-| `--c-fg-dim` | `#94A3B8` | `--dim` | Chữ phụ (≈7:1 trên nền, ≈6:1 trên thẻ) |
-| `--c-primary` | `#3B82F6` | `--accent` | Nút chính, tab đang chọn, link |
-| `--c-ok` | `#22C55E` | `--ok` | Đạt, đã duyệt |
-| `--c-warn` | `#F59E0B` | `--warn` | Cảnh báo, chờ duyệt |
-| `--c-bad` | `#EF4444` | `--bad` | Lỗi, nút ghi (`--write`) |
-| `--c-ring` | `#FFFFFF` | – | Viền focus 2 px, cách 2 px |
+| `--c-bg` | `#F3F6FB` | `--bg` | Nền trang |
+| `--c-surface` | `#FFFFFF` | `--card` | Thẻ, bảng |
+| `--c-muted` | `#EEF2F7` | – | Nền nút, hàng hover, header bảng |
+| `--c-border` | `#E2E8F0` (thẻ), `#94A3B8` (ô nhập) | `--line` = `#CBD5E1` | Viền, vạch chia |
+| `--c-fg` | `#0F172A` | `--text` | Chữ chính (≈17:1 trên nền) |
+| `--c-fg-dim` | `#475569` | `--dim` | Chữ phụ (≈7,5:1 trên trắng) |
+| `--c-primary` | `#2563EB` | `--accent` | Nút chính, tab đang chọn, link |
+| `--c-ok` | `#15803D` | `--ok` | Đạt, đã duyệt |
+| `--c-warn` | `#B45309` | `--warn` | Cảnh báo, chờ duyệt |
+| `--c-bad` | `#DC2626` | `--bad` | Lỗi, nút ghi (`--write`) |
+| `--c-ring` | `#2563EB` | – | Viền focus 2 px, cách 2 px |
 
 Màu trạng thái **luôn đi kèm chữ hoặc icon** ("Đạt", "3 cảnh báo"), không dùng màu một mình.
 
 ## Khoảng cách, cỡ chữ
 
 - Lưới 4 px. Dense: `--s-1` 4 · `--s-2` 8 · `--s-3` 12 · `--s-4` 16 · `--s-6` 24 · `--s-8` 32.
-- Cỡ chữ: 12 (nhãn bảng, chú thích) · 14 (thân) · 16 (tiêu đề thẻ) · 20 (tiêu đề tab). Thân 14 px vì là trang desktop dày dữ liệu; không chữ nào dưới 12 px.
+- Cỡ chữ: 12–13 (nhãn bảng, chú thích) · 15 (thân) · 16 (tiêu đề thẻ) · 24 (tiêu đề tab). Thân 15 px cho dễ đọc khi trình chiếu; không chữ nào dưới 12 px.
 - Bo góc 6 px; không đổ bóng (Swiss), tách lớp bằng nền + viền.
 - Nội dung tối đa 1440 px; bảng rộng nằm trong khung `overflow-x: auto`.
 
