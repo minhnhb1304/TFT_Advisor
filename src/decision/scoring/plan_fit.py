@@ -73,6 +73,8 @@ class PlanProfile:
 
     key: str
     label: str
+    # Chip ngan (F9/F8/R/$) tren UI; de canh `label` de khong lech voi engine.
+    token: str = ""
     eco: float = 0.0
     power: float = 0.0
     econ_type: dict[str, float] = field(default_factory=dict)
@@ -104,6 +106,7 @@ class PlanProfile:
         base = cls(
             key=key,
             label=str(data.get("label") or key),
+            token=str(data.get("token") or ""),
             eco=float(data.get("eco", 0.0)),
             power=float(data.get("power", 0.0)),
             econ_type=econ_type,
@@ -115,7 +118,7 @@ class PlanProfile:
         stages = []
         for start, override in (data.get("by_stage") or {}).items():
             merged = {
-                "label": base.label, "eco": base.eco, "power": base.power,
+                "label": base.label, "token": base.token, "eco": base.eco, "power": base.power,
                 "econ_type": dict(base.econ_type), "min_hp": min_hp,
                 "short_on_cash": base.short_on_cash, **(override or {}),
             }

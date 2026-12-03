@@ -90,3 +90,15 @@ def test_secondary_line_is_marked_on_every_surface():
     assert plan_pills(vms)[slot][-1] == ("Mạnh ngay", "fast8", True)
     text = render_text(build_rows(bundle.ranking), bundle.reroll, build_plan_rows(bundle.plans))
     assert "[Mạnh ngay] (dự phòng) →" in text
+
+
+def test_plan_lines_carry_token_and_verdict_carries_band():
+    from src.replay.bands import CLOSE
+    event = event_for(advise())
+    lines = build_plans(event)
+    assert all(line.token and len(line.tokens) == len(line.plans) for line in lines)
+    assert all(line.token == line.tokens[0] for line in lines)
+    _, verdict, slots = build_view(event)
+    scores = sorted((s.score for s in slots if s.score is not None), reverse=True)
+    expect_close = (scores[0] - scores[1]) < 0.02
+    assert (verdict.band == CLOSE) is expect_close

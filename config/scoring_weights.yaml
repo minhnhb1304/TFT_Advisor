@@ -104,6 +104,7 @@ tuning:
     plans:
       fast9:
         label: "Muốn lên 9"
+        token: "F9"   # chip ngan tren overlay (docs/ui-overhaul, Q3)
         routes: [fast9]
         eco: 0.20
         power: 0.0
@@ -111,12 +112,14 @@ tuning:
         min_hp: 40
       fast8:
         label: "Mạnh ngay, chơi ở 8"
+        token: "F8"   # chip ngan tren overlay (docs/ui-overhaul, Q3)
         routes: [fast8, standard]
         eco: -0.10
         power: 0.20
         econ_type: {gold: 0.07, xp: 0.05, reroll: 0.02}
       reroll:
         label: "Reroll"
+        token: "R"   # chip ngan tren overlay (docs/ui-overhaul, Q3)
         routes: [reroll1, reroll2, reroll3]
         eco: 0.05
         power: 0.05
@@ -126,6 +129,7 @@ tuning:
           4: {eco: -0.10, power: 0.20, econ_type: {}}
       cash:
         label: "Thiếu kinh tế"
+        token: "$"   # chip ngan tren overlay (docs/ui-overhaul, Q3)
         eco: 0.20
         power: 0.0
         econ_type: {gold: 0.10, xp: 0.10}

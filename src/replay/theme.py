@@ -16,6 +16,12 @@ Nen khong bao gio den thuan; chu dung do mo, khong dung hex dac.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
+
+from ..decision.scoring.plan_fit import PlanSettings
+from ..decision.scoring.types import ScoringConfig
+
+WEIGHTS_PATH = Path(__file__).resolve().parents[2] / "config" / "scoring_weights.yaml"
 
 # --- token ---------------------------------------------------------------
 
@@ -26,7 +32,7 @@ PALETTES: dict[str, dict[str, object]] = {
     "arena": {
         "BG": "#0a0d13", "SURFACE_1": "#10141c", "SURFACE_2": "#151b26", "SURFACE_3": "#1d2533",
         "BORDER": "#222b3a", "BORDER_STRONG": "#303c51",
-        "ACCENT": "#2ee6c5", "WARN": "#f5b544", "DANGER": "#ff6b81", "OK": "#5ee09a",
+        "ACCENT": "#2ee6c5", "WARN": "#f5b544", "DANGER": "#D55E00", "OK": "#009E73",
         "TIER_COLORS": {"S": "#f5b544", "A": "#2ee6c5", "B": "#7aa2ff", "C": "#9aa4b2",
                         "D": "#5c6676", "": "#5c6676"},
     },
@@ -144,12 +150,18 @@ RARITY = {
     3: ("ngọc sắc", "#9b8cff", "#5ecfd6"),
 }
 
-# Mau theo HUONG di (directional). Co dinh qua moi bang mau: nguoi choi hoc mau
-# cua huong mot lan roi nhan ra no o panel, overlay tren video va overlay trong
-# tran. Vang = giu tien, do = danh ngay, ngoc = reroll, xanh la = thieu tien.
+# Mau theo HUONG di (directional) - bang Wong (an toan mu mau), khong con cap do-xanh la.
+# Co dinh qua moi bang mau: nguoi choi hoc mau cua huong mot lan roi nhan ra no o
+# panel, overlay tren video va overlay trong tran. Mau luon di kem token chu.
 PLAN_COLORS = {
-    "fast9": "#ffb547", "fast8": "#ff6b81", "reroll": "#3fd5ff", "cash": "#9be15d",
+    "fast9": "#E69F00", "fast8": "#CC79A7", "reroll": "#56B4E9", "cash": "#F0E442",
 }
+# Token chu ngan (F9/F8/R/$) lay tu config huong, canh `label`, de khong lech voi engine.
+PLAN_TOKENS: dict[str, str] = {
+    p.key: p.token for p in PlanSettings.from_config(ScoringConfig.load(WEIGHTS_PATH)).plans
+}
+# Dai chenh diem (src/replay/bands.py): mau luon di kem dau + chu cua dai.
+BAND_COLORS = {"match": "#009E73", "close": TEXT_2, "off": "#E69F00", "far": "#D55E00"}
 PLAN_FALLBACK = "#a6acb9"
 
 
@@ -225,6 +237,35 @@ def tier_style(tier: str) -> TierStyle:
 def rarity_style(tier: int | None) -> tuple[str, str, str]:
     """(ten, mau trai, mau phai) - hai mau bang nhau tru 'ngoc sac'."""
     return RARITY.get(int(tier or 0), ("", BORDER, BORDER))
+
+
+def _rgb(color: str) -> tuple[float, float, float, float]:
+    """'#rrggbb' hoac 'rgba(r,g,b,a)' -> (r, g, b, a)."""
+    color = color.strip()
+    if color.startswith("#"):
+        h = color.lstrip("#")
+        return (*(float(int(h[i:i + 2], 16)) for i in (0, 2, 4)), 1.0)
+    if color.lower().startswith("rgb"):
+        nums = [float(x) for x in color[color.index("(") + 1:color.rindex(")")].split(",")]
+        return nums[0], nums[1], nums[2], (nums[3] if len(nums) > 3 else 1.0)
+    raise ValueError(f"không đọc được màu {color!r}")
+
+
+def contrast(fg: str | tuple, bg: str | tuple) -> float:
+    """Ti le tuong phan WCAG 2.x. Chu/nen co alpha duoc tron len nen opaque dang sau (den)."""
+    def parse(c):
+        return _rgb(c) if isinstance(c, str) else (*map(float, c[:3]), (c[3] / 255 if len(c) > 3 else 1.0))
+
+    def lum(rgb):
+        lin = [(v / 255) / 12.92 if v / 255 <= 0.03928 else (((v / 255) + 0.055) / 1.055) ** 2.4 for v in rgb]
+        return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+    br, bgc, bb, ba = parse(bg)
+    bg_rgb = (br * ba, bgc * ba, bb * ba)             # nen trong suot -> tron len den
+    r, g, b, a = parse(fg)
+    fg_rgb = tuple(c * a + k * (1 - a) for c, k in zip((r, g, b), bg_rgb))
+    hi, lo = sorted((lum(fg_rgb), lum(bg_rgb)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
 
 
 def _alpha(hex_color: str, alpha: float) -> str:
