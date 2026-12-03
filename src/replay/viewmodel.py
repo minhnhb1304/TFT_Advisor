@@ -16,7 +16,6 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Sequence
 
-from ..decision import margin
 from .bands import CLOSE, Band, is_clear_lead
 
 MAX_REASONS = 3
@@ -345,7 +344,8 @@ def _verdict(bundle, slots: Sequence[SlotVM], ranking=None) -> VerdictVM:
     close_slots = tuple(sorted((ranked[0].slot, ranked[1].slot))) if band is not None else None
     # Cau nay noi ve XEP HANG, khong noi ve hanh dong - nen no dung ca khi
     # khuyen nghi la DOI.
-    edge = margin.explain(margin.compare(ranking), ranking) if ranking is not None else ""
+    from .detail import plan_sentence      # tranh vong import luc nap module
+    edge = plan_sentence(ranking, False) if ranking is not None else ""
 
     if advice is None:
         if not ranked:

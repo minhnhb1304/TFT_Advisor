@@ -34,8 +34,8 @@ from ..vision.hud_reader import HudReader
 from ..vision.reroll_buttons import RerollButtonReader
 from . import icons, overlay, theme, theming, widgets
 from .choice_source import ChoiceSource
-from .detail import build_detail
-from .review import ChoiceVM, GameReviewVM, build_choice, build_guess
+from .detail import build_detail, plan_sentence, plan_summary
+from .review import ChoiceVM, GameReviewVM, _plan_tag, _ranking, build_choice, build_guess
 from .scan import ScreenMarker
 from .viewmodel import PlanLineVM, SlotVM, VerdictVM, build_plans, build_view, hud_only, with_hud, with_plan_totals
 from .worker import AnalysisWorker, ScanWorker
@@ -857,22 +857,35 @@ class ReplayWindow(QtWidgets.QMainWindow):
         self._guess_pending = None
         self._choice = self._guesses[event.stage] if self.guess_mode else self.review.choices.get(event.stage)
         suggested = self._choice.suggested_slot if self._choice else None
+        summary = ""                                # hang goi y: tom tat gon thay cho cau dai + dong "so voi ke"
         if self._choice is not None:       # so tren cot = tong cua cung Ranking voi bong bong
             slots = with_plan_totals(slots, event, self._choice.plan_key)
             if verdict.action == "CHỌN" and verdict.slot == suggested:
                 top = sorted((s.score for s in slots if s.score is not None), reverse=True)
                 if len(top) >= 2:                 # "+x so voi ke" cung so voi cot (khong doi o duoc goi y)
-                    verdict = replace(verdict, delta=top[0] - top[1])
+                    verdict = replace(verdict, delta=top[0] - top[1], edge=self._plan_edge(event))
+                    summary = self._plan_edge(event, brief=True)
         for column, slot in zip(self.columns, slots):
             # Cot noi bat theo the GOI Y dung de so sanh voi ban chon (cung Ranking voi bong bong).
             if suggested is not None:
                 slot = replace(slot, recommended=slot.slot == suggested)
             column.set_data(slot)
             # Hang duoc goi y mo rong: ly do 2 dong + chenh lech so voi the ke (truoc day nam o the lon).
-            column.set_extra(*(widgets.suggestion_extra(verdict) if slot.recommended and slot.slot == verdict.slot
-                               else ("", "")))
+            if slot.recommended and slot.slot == verdict.slot:
+                column.set_extra(*((widgets.nb(summary), "") if summary else widgets.suggestion_extra(verdict)))
+            else:
+                column.set_extra("", "")
         self._show_choice(event, self._choice)
         return slots, verdict, plans
+
+    def _plan_edge(self, event: AdviceReady, brief: bool = False) -> str:
+        """Cau "hon nhu the nao" cua Ranking dang dung (huong da chon), cung so voi "+x so voi ke"; brief = tom tat gon."""
+        bundle = getattr(event, "bundle", None)
+        ranking, used = _ranking(bundle, self._choice.plan_key)
+        tag = _plan_tag(bundle, used).strip("()") if used else ""
+        if ranking is None:
+            return ""
+        return (plan_summary if brief else plan_sentence)(ranking, used is not None, tag)
 
     # -- P4: doan truoc (G, roi 1/2/3) ----------------------------------------
 

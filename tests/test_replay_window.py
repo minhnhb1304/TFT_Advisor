@@ -17,7 +17,7 @@ from src.decision.scoring.types import ComponentScore
 from src.replay import theme
 from src.replay.bands import CLOSE, FAR, MATCH, OFF
 from src.replay.choice_source import ChoiceLabel, ChoiceSource, LabelScreen
-from src.replay.detail import build_detail
+from src.replay.detail import build_detail, plan_parts, plan_sentence, plan_summary
 from src.replay.overlay import PickBorder, pick_borders
 from src.replay.review import ChoiceVM, build_choice, build_guess
 from src.replay.scan import ScreenMarker
@@ -122,6 +122,52 @@ def test_slot_rows_show_the_total_the_bubble_compares(plan_key):
     if plan_key:
         assert any(abs(by_slot[s.slot].score - s.score) > 1e-6 for s in base_slots)   # that su doi so
     assert by_slot[0].score_text.count(".") == 1 and "," not in by_slot[0].score_text
+
+
+@pytest.mark.parametrize("plan_key", ["fast9", "fast8", None])
+def test_sentence_parts_sum_to_the_gap_the_verdict_shows(plan_key):
+    from src.replay.review import _ranking
+    event = _scored_event()
+    ranking, used = _ranking(event.bundle, plan_key)
+    parts = plan_parts(ranking, used is not None, "F9")
+    gap = ranking.entries[0].total - ranking.entries[1].total
+    assert abs(sum(parts.values()) - gap) < 1e-9
+    sentence = build_detail(event, plan_key).sentence
+    assert "." not in sentence.split("(", 1)[-1].split(")")[0]            # dau phay, khong dau cham
+    if used is None:
+        assert not any(k.startswith("hợp hướng") or k.startswith("lõi") for k, v in parts.items() if v)
+
+
+def test_sentence_parts_sum_with_combo_and_off_damage():
+    comp = lambda score, **d: ComponentScore("c", score, "ly do", d)    # noqa: E731
+    weights = {"base": 0.6, "plan_fit": 0.15, "core_fit": 0.10}
+    a = NS(api_name="A", name="A", total=0.6 * 0.5 + 0.15 * 0.2 + 0.03 + 0.10 * 0.4, components={
+        "base": comp(0.5), "plan_fit": comp(0.7, combo_delta=0.03), "core_fit": comp(0.7, bonus=0.4, off_damage=False)})
+    b = NS(api_name="B", name="B", total=(0.6 * 0.55 + 0.15 * 0.1) * 0.15, components={
+        "base": comp(0.55), "plan_fit": comp(0.6, combo_delta=0.0), "core_fit": comp(0.0, bonus=0.0, off_damage=True)})
+    ranking = NS(entries=[a, b], weights=weights)
+    parts = plan_parts(ranking, True, "F8")
+    assert abs(sum(parts.values()) - (a.total - b.total)) < 1e-9
+    assert "lõi lệch sát thương" in parts and "hợp hướng F8" in parts
+    sentence = plan_sentence(ranking, True, "F8")
+    assert sentence.startswith("Hơn lựa chọn kế chủ yếu nhờ ") and "," in sentence and "." not in sentence
+    assert plan_sentence(NS(entries=[a], weights=weights), True) == ""
+    assert plan_summary(NS(entries=[a], weights=weights), True) == ""
+
+
+def test_summary_lists_gap_then_wins_then_losses_by_size():
+    comp = lambda score, **d: ComponentScore("c", score, "ly do", d)    # noqa: E731
+    weights = {"base": 1.0, "item_fit": 1.0, "tempo_fit": 1.0, "plan_fit": 1.0}
+    a = NS(api_name="A", name="A", total=0.5 + 0.9 + 0.1 + 0.30, components={
+        "base": comp(0.5), "item_fit": comp(0.9), "tempo_fit": comp(0.1), "plan_fit": comp(0.8, combo_delta=0.0)})
+    b = NS(api_name="B", name="B", total=0.45 + 0.8 + 0.15 + 0.34, components={
+        "base": comp(0.45), "item_fit": comp(0.8), "tempo_fit": comp(0.15), "plan_fit": comp(0.84, combo_delta=0.0)})
+    ranking = NS(entries=[a, b], weights=weights)
+    text = plan_summary(ranking, True, "F9")
+    gap = a.total - b.total
+    assert text == "+0,06: nhờ trang bị +0,10 · nhờ bảng tier +0,05 · kém nhịp độ 0,05 · kém hợp hướng F9 0,04"
+    assert abs(gap - 0.06) < 1e-9 and "." not in text
+    assert plan_sentence(ranking, True, "F9").endswith("dù kém nhịp độ (0,05), hợp hướng F9 (0,04)")
 
 
 def test_detail_borrowed_line_lists_other_plans_with_their_slot():
@@ -277,10 +323,11 @@ def test_only_the_suggested_row_expands_with_reason_and_delta(win):
         "phần thưởng vòng 3-2", "+0,04 so với kế")
     assert suggestion_extra(VerdictVM("ĐỔI", 0, "A", 0.01, note="đổi để tìm lõi tốt hơn"))[1] == "ĐỔI · lợi kỳ vọng +0,01"
     _feed(win, picked="XP")
-    shown = [c.extra_delta.isVisibleTo(win) for c in win.columns]
+    shown = [c.extra_reason.isVisibleTo(win) for c in win.columns]
     assert shown.count(True) == 1 and win.columns[shown.index(True)]._vm.recommended
-    assert "so với kế" in win.columns[shown.index(True)].extra_delta.text()
-    assert win.columns[shown.index(True)].extra_reason.height() <= 2 * win.columns[0].fontMetrics().lineSpacing() + 6
+    row = win.columns[shown.index(True)]
+    assert row.extra_reason.toolTip().startswith(("+", "−")) and not row.extra_delta.isVisibleTo(win)   # chenh lech nam trong tom tat
+    assert row.extra_reason.height() <= 2 * win.columns[0].fontMetrics().lineSpacing() + 6
 
 
 def test_timeline_hover_names_the_screen(win):

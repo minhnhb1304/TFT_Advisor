@@ -71,6 +71,69 @@ def _row(slot: int, entry: Any, weights: dict[str, float], name: str, with_plan:
     return DetailRow(slot, entry.api_name, name, base, plan, core, other, entry.total, off_damage)
 
 
+def _fmt(value: float) -> str:
+    return f"{value:.2f}".replace(".", ",")
+
+
+def plan_parts(ranking: Any, with_plan: bool, plan_token: str = "") -> dict[str, float]:
+    """Chenh lech #1 - #2 tach theo phan (cung cach tach voi `_row`), cong lai = chenh tong. Rong neu < 2 the."""
+    entries = list(getattr(ranking, "entries", None) or [])
+    if len(entries) < 2:
+        return {}
+    weights = dict(getattr(ranking, "weights", None) or {})
+    first, second = entries[0], entries[1]
+    r1 = _row(0, first, weights, "", with_plan)
+    r2 = _row(0, second, weights, "", with_plan)
+    parts: dict[str, float] = {}
+    for key in {*first.components, *second.components} - {PLAN_FIT, CORE_FIT}:
+        c1, c2 = first.components.get(key), second.components.get(key)
+        delta = weights.get(key, 0.0) * ((c1.score if c1 else 0.0) - (c2.score if c2 else 0.0))
+        parts[margin.LABELS.get(key, key)] = delta
+    parts[f"hợp hướng {plan_token}".strip()] = r1.plan - r2.plan
+    parts["lõi lệch sát thương" if r1.off_damage or r2.off_damage else "lõi"] = r1.core - r2.core
+    parts["khác"] = r1.other - r2.other
+    return parts
+
+
+def plan_sentence(ranking: Any, with_plan: bool, plan_token: str = "") -> str:
+    """Giong `margin.explain` nhung giai thich DUNG chenh lech cua Ranking dang dung (goc + huong + loi), dau phay."""
+    parts = plan_parts(ranking, with_plan, plan_token)
+    gains = {k: v for k, v in parts.items() if v >= margin.MIN_PART}
+    if not gains:
+        return ""
+    lead = max(gains, key=lambda k: gains[k])
+    text = f"Hơn lựa chọn kế chủ yếu nhờ {lead} (+{_fmt(gains[lead])})"
+    label_to_key = {margin.LABELS.get(k, k): k for k in ranking.entries[0].components}
+    if lead in label_to_key:
+        detail = margin._detail(ranking, ranking.entries[0].api_name, label_to_key[lead])
+        if detail:
+            text += f": {detail}"
+    losses = sorted(((k, v) for k, v in parts.items() if v <= -margin.MIN_PART), key=lambda kv: kv[1])
+    if losses:
+        text += " — dù kém " + ", ".join(f"{k} ({_fmt(abs(v))})" for k, v in losses)
+    return text
+
+
+def plan_summary(ranking: Any, with_plan: bool, plan_token: str = "", limit: int = 4) -> str:
+    """Tom tat gon cho hang goi y: "+0,01: nhờ trang bị +0,08 · kém nhịp độ 0,05" (chenh lech truoc, phan lon nhat truoc)."""
+    parts = plan_parts(ranking, with_plan, plan_token)
+    if not parts:
+        return ""
+    gap = sum(parts.values())
+    gains = sorted(((k, v) for k, v in parts.items() if v >= margin.MIN_PART), key=lambda kv: -kv[1])
+    losses = sorted(((k, v) for k, v in parts.items() if v <= -margin.MIN_PART), key=lambda kv: kv[1])
+    shown = (gains + losses)[:limit]
+    rest = gap - sum(v for _, v in shown)
+    if abs(rest) >= margin.MIN_PART and len(shown) == limit:
+        shown = shown[:limit - 1]                # nhuong cho "phan khac" de cac so cong ra dung chenh
+        rest = gap - sum(v for _, v in shown)
+    items = [f"nhờ {k} +{_fmt(v)}" if v > 0 else f"kém {k} {_fmt(abs(v))}" for k, v in shown]
+    if abs(rest) >= margin.MIN_PART:
+        items.append(f"phần khác {'+' if rest > 0 else '−'}{_fmt(abs(rest))}")
+    head = f"{'+' if gap >= 0 else '−'}{_fmt(abs(gap))}"
+    return f"{head}: " + " · ".join(items) if items else head
+
+
 def borrowed_line(event: Any, plan_key: str | None) -> str:
     """Dong du phong Q4: huong khac (khong phai huong da dung) dang chi o nao. Rong = khong co."""
     parts: list[str] = []
@@ -99,5 +162,6 @@ def build_detail(event: Any, plan_key: str | None) -> DetailVM:
         entry = entries.get(card.api_names[0]) if card.api_names else None
         if entry is not None:
             rows.append(_row(card.slot, entry, weights, card.title or entry.name, used is not None))
-    sentence = margin.explain(margin.compare(ranking), ranking) if ranking is not None else ""
-    return DetailVM(used, _plan_tag(bundle, used), tuple(rows), sentence, borrowed_line(event, used))
+    tag = _plan_tag(bundle, used)
+    sentence = plan_sentence(ranking, used is not None, tag.strip("()") if used else "") if ranking is not None else ""
+    return DetailVM(used, tag, tuple(rows), sentence, borrowed_line(event, used))
