@@ -35,7 +35,7 @@ from ..vision.reroll_buttons import RerollButtonReader
 from . import icons, overlay, theme, widgets
 from .choice_source import ChoiceSource
 from .detail import build_detail
-from .review import ChoiceVM, GameReviewVM, build_choice
+from .review import ChoiceVM, GameReviewVM, build_choice, build_guess
 from .scan import ScreenMarker
 from .viewmodel import PlanLineVM, SlotVM, VerdictVM, build_plans, build_view, hud_only, with_hud
 from .worker import AnalysisWorker, ScanWorker
@@ -107,7 +107,9 @@ KEY_HELP = (
     ("← / →", "lùi / tới 5 giây"),
     ("A", "bật / tắt viền “bạn chọn” và “gợi ý” trên video"),
     ("O", "chế độ overlay: gọn → đầy đủ → tắt"),
-    ("F3", "đọc lại thẻ"),
+    ("G", "chế độ đoán trước: dừng ở màn chọn lõi, ẩn gợi ý"),
+    ("1 / 2 / 3", "chốt ô bạn đoán (khi đang đoán) rồi xem gợi ý"),
+    ("F3", "đọc lại thẻ (và phân tích lại cả ván)"),
     ("?", "bảng phím này"),
     ("Esc / Q", "đóng bảng phím, hoặc thoát"),
 )
@@ -158,6 +160,15 @@ class ReplayWindow(QtWidgets.QMainWindow):
         self._shown_stage = ""
         self.show_borders = True
         self.analyzing = False
+        # Cache phan tich ca van (theo chi so man): ket qua nay thang ket qua phat truc tiep, vi nhay
+        # giua van thi mat loi da cam o cac man truoc -> diem huong lech (minh_11 3-2: -0,05 vs -0,01).
+        self._full_events: dict[int, AdviceReady] = {}
+        self._full_choices: dict[int, ChoiceVM] = {}
+        # P4 doan truoc: `_guess_pending` = man dang an cho nguoi xem bam 1/2/3; `_guesses` theo man.
+        self.guess_mode = False
+        self._guess_pending: AdviceReady | None = None
+        self._guesses: dict[str, ChoiceVM] = {}
+        self._current_event: AdviceReady | None = None
         self.help_dialog: QtWidgets.QDialog | None = None
         self.frame_index = 0
 
@@ -247,6 +258,9 @@ class ReplayWindow(QtWidgets.QMainWindow):
         right.setSpacing(8)
         self.bubble = widgets.ChoiceBubble()
         right.addWidget(self.bubble)
+        self.analysis_note = widgets._label("", size=theme.SIZES["sm"], color=theme.WARN)
+        self.analysis_note.setVisible(False)
+        right.addWidget(self.analysis_note)
 
         actions = QtWidgets.QHBoxLayout()
         self.btn_explain = QtWidgets.QPushButton("Giải thích")
@@ -374,6 +388,8 @@ class ReplayWindow(QtWidgets.QMainWindow):
             self.scan_worker.cancel()
             self.scan_worker.wait()
         self._clear_markers()
+        self.worker.cancel_batch()
+        self._invalidate_full()
         self.btn_rescan.setEnabled(False)
         self._clear_panel("Đang quét video để tìm các vòng chọn lõi…")
         self.scan_worker = ScanWorker(self.video_path, self.regions, self)
@@ -395,6 +411,7 @@ class ReplayWindow(QtWidgets.QMainWindow):
             return
         self._clear_panel(f"Thấy {len(self.markers)} vòng chọn lõi. Bấm một mốc, hoặc N để nhảy màn kế.")
         self.seek_to_seconds(max(0.0, self.markers[0].open_s - MARKER_LEAD_S))
+        self.analyze_all()                  # chay ngam ca van ngay khi mo: moi so tren man hinh lay tu cache nay
 
     def _set_markers(self, markers: list) -> None:
         self.markers = list(markers)
@@ -447,7 +464,8 @@ class ReplayWindow(QtWidgets.QMainWindow):
         if event is not None:
             self._present(event)
         else:
-            self.bubble.set_choice(None, f"Màn {marker.label}: phát video tới đây để phân tích")
+            wait = "đang phân tích cả ván…" if self.analyzing else "phát video tới đây để phân tích"
+            self.bubble.set_choice(None, f"Màn {marker.label}: {wait}")
 
     def _jump_to_time(self, t: float) -> None:
         index = self._marker_index_for(t + 0.01)
@@ -476,8 +494,13 @@ class ReplayWindow(QtWidgets.QMainWindow):
         self._screen_events.clear()
         self._held_seen.clear()
         self._choice = None
+        self._invalidate_full()
+        self._guesses.clear()
+        self._guess_pending = None
+        self._current_event = None
         self.markers = []
         self.analyzing = False
+        self.analysis_note.setVisible(False)
         self.review_panel.btn_analyze.setText("Phân tích cả ván")
         self.review_panel.progress.setText("")
         self.bubble.set_choice(None)
@@ -496,8 +519,9 @@ class ReplayWindow(QtWidgets.QMainWindow):
         return self._record_choice(event)
 
     def _record_choice(self, event: AdviceReady) -> ChoiceVM:
-        choice = self._judge(event)
         index = self._marker_index_for(event.t)
+        frozen = self._full_choices.get(index) if index is not None and self._full_events.get(index) is event else None
+        choice = frozen or self._judge(event)
         self.review.record(choice, self.markers[index].open_s if index is not None else event.t)
         self._refresh_review()
         return choice
@@ -512,7 +536,7 @@ class ReplayWindow(QtWidgets.QMainWindow):
             event = self._screen_events.get(stage) if stage else None
             if event is not None:
                 choice = self._record_choice(event)
-                if stage == self._shown_stage:
+                if stage == self._shown_stage and not self.guess_mode:
                     self._choice = choice
                     self._show_choice(event, choice)
                     self._repaint()
@@ -522,7 +546,8 @@ class ReplayWindow(QtWidgets.QMainWindow):
         bands = []
         for i in range(len(self.markers)):
             event = self._event_of_marker(i)
-            choice = self.review.choices.get(event.stage) if event is not None else None
+            choices = self._guesses if self.guess_mode else self.review.choices     # doan truoc: chua doan thi chua lo dai
+            choice = choices.get(event.stage) if event is not None else None
             bands.append(choice.band if choice is not None else None)
         self.timeline.set_bands(bands)
 
@@ -536,20 +561,39 @@ class ReplayWindow(QtWidgets.QMainWindow):
             return
         if self.is_playing:
             self.toggle_play()
+        self._invalidate_full()
         self.analyzing = True
         self.review_panel.btn_analyze.setText("Dừng phân tích")
         self.review_panel.progress.setText(f"Đang phân tích 0/{len(self.markers)} màn…")
+        self._note_analysis(f"Đang phân tích cả ván… 0/{len(self.markers)} màn (điểm tạm, sẽ cập nhật khi xong)")
         self.worker.analyze_markers(self.video_path, self.markers, self.ref_prefix, self.analysis_fps)
+
+    def _invalidate_full(self) -> None:
+        self._full_events.clear()
+        self._full_choices.clear()
+
+    def _note_analysis(self, text: str) -> None:
+        self.analysis_note.setText(text)
+        self.analysis_note.setVisible(bool(text))
 
     def _on_batch_event(self, index: int, event: Any) -> None:
         if isinstance(event, AdviceReady):
+            self._full_events[index] = event
             self._record_advice(event)
             self.review_panel.progress.setText(f"Đang phân tích {index + 1}/{len(self.markers)} màn…")
+            self._note_analysis(
+                f"Đang phân tích cả ván… {index + 1}/{len(self.markers)} màn (điểm tạm, sẽ cập nhật khi xong)")
         else:
             self._feed_held(event.state)
 
     def _on_batch_done(self, completed: bool) -> None:
         self.analyzing = False
+        self._note_analysis("")
+        # Chot lua chon cua tung man trong cache: doi sau nay (tua lui xoa dai icon) khong lam doi so.
+        for index, event in self._full_events.items():
+            choice = self.review.choices.get(event.stage)
+            if choice is not None:
+                self._full_choices[index] = choice
         self.review_panel.btn_analyze.setText("Phân tích cả ván")
         self.review_panel.progress.setText(
             f"Xong: {self.review.summary}" if completed else "Đã dừng phân tích")
@@ -597,6 +641,8 @@ class ReplayWindow(QtWidgets.QMainWindow):
         self.worker.force_refresh()
         self._last_submit_t = float("-inf")
         self.strip.set_data(self._last_strip, "Đang đọc lại thẻ…")
+        if self.markers and not self.analyzing:
+            self.analyze_all()              # the doc lai co the doi ket qua: cache cu het gia tri, chay lai ca van
         self.cap.set(cv2.CAP_PROP_POS_FRAMES, self.frame_index)
         self._show_frame()
 
@@ -630,6 +676,7 @@ class ReplayWindow(QtWidgets.QMainWindow):
         cur_m, cur_s = divmod(int(t), 60)
         tot_m, tot_s = divmod(int(self.duration_s), 60)
         self.time_label.setText(f"{cur_m:02d}:{cur_s:02d} / {tot_m:02d}:{tot_s:02d}")
+        self.timeline.set_position(t)           # vach vi tri chay theo khung dang xem, khong chi theo loi khuyen
         self.slider.blockSignals(True)
         self.slider.setValue(self.frame_index)
         self.slider.blockSignals(False)
@@ -705,23 +752,29 @@ class ReplayWindow(QtWidgets.QMainWindow):
 
     def _show_advice(self, event: AdviceReady) -> None:
         self._screen_visible = True
+        index = self._marker_index_for(event.t)
+        event = self._full_events.get(index, event) if index is not None else event    # cache ca van thang phat truc tiep
         for api, image in event.card_icons.items():
             icons.remember(api, image)
         self._record_advice(event)
         view = self._present(event, status=self._status_line(event))
         self._set_overlay(view)
-        self.timeline.set_position(event.t)
 
-    def _present(self, event: AdviceReady, status: str = "") -> tuple[list[SlotVM], VerdictVM, list[PlanLineVM]]:
+    def _present(self, event: AdviceReady, status: str = "") -> tuple[list[SlotVM], VerdictVM, list[PlanLineVM]] | None:
         """Do ket qua mot man vao cac panel (khong dong den overlay tren video). Tra ve (cot, ket luan, huong)."""
         strip, verdict, slots = build_view(event, rarity_of=self._rarity_of)
-        plans = build_plans(event)
+        self._current_event = event
         self._last_strip = strip
         self.strip.set_data(strip, status)
+        if self.guess_mode and event.stage not in self._guesses:
+            self._hide_for_guess(event)
+            return None
+        plans = build_plans(event)
         target = next((s.api_name for s in slots if s.slot == verdict.slot), "")
         self.verdict.set_data(verdict, target)
         self.plans.set_data(plans)
-        self._choice = self.review.choices.get(event.stage)
+        self._guess_pending = None
+        self._choice = self._guesses[event.stage] if self.guess_mode else self.review.choices.get(event.stage)
         suggested = self._choice.suggested_slot if self._choice else None
         for column, slot in zip(self.columns, slots):
             # Cot noi bat theo the GOI Y dung de so sanh voi ban chon (cung Ranking voi bong bong).
@@ -730,6 +783,48 @@ class ReplayWindow(QtWidgets.QMainWindow):
             column.set_data(slot)
         self._show_choice(event, self._choice)
         return slots, verdict, plans
+
+    # -- P4: doan truoc (G, roi 1/2/3) ----------------------------------------
+
+    def _hide_for_guess(self, event: AdviceReady) -> None:
+        """Dung video, an goi y / vien / bong bong / dai cho toi khi nguoi xem bam 1/2/3."""
+        self._guess_pending = event
+        self._choice, self._shown_stage = None, event.stage
+        self._last_strip = hud_only(self._last_strip)       # loi khuyen cap/kinh te tren thanh cung la goi y the
+        self.strip.set_data(self._last_strip)
+        if self.is_playing:
+            self.toggle_play()
+        self.verdict.set_data(VerdictVM())
+        self.plans.set_data([])
+        for i, column in enumerate(self.columns):
+            column.set_data(SlotVM(i, "—"))
+            column.set_marks(False, None)
+        self.detail_panel.set_detail(None, None)
+        self.bubble.set_choice(None, f"Đoán trước màn {event.stage}: bấm 1 / 2 / 3 để chọn ô bạn sẽ lấy")
+        self._set_overlay(None)
+
+    def toggle_guess(self) -> None:
+        self.guess_mode = not self.guess_mode
+        self._guess_pending = None
+        if self.guess_mode:
+            self._guesses.clear()
+        event = self._current_event
+        if event is not None and self._screen_visible:
+            self._set_overlay(self._present(event))
+        elif not self.guess_mode:
+            self.bubble.set_choice(None)
+        else:
+            self.bubble.set_choice(None, "Đoán trước: video sẽ dừng ở màn chọn lõi, bấm 1 / 2 / 3 để đoán")
+        self._refresh_review()
+
+    def make_guess(self, slot: int) -> None:
+        event = self._guess_pending
+        if not self.guess_mode or event is None:
+            return
+        real = self.review.choices.get(event.stage) or self._judge(event)
+        self._guesses[event.stage] = build_guess(event, slot, real)
+        self._set_overlay(self._present(event))
+        self._refresh_review()
 
     def _show_choice(self, event: AdviceReady, choice: ChoiceVM | None) -> None:
         """Bong bong, nhan tren cot the va tab Chi tiet cho `choice` cua man `event`."""
@@ -776,6 +871,10 @@ class ReplayWindow(QtWidgets.QMainWindow):
         elif key == keys.Key_A:
             self.show_borders = not self.show_borders
             self._repaint()
+        elif key == keys.Key_G:
+            self.toggle_guess()
+        elif key in (keys.Key_1, keys.Key_2, keys.Key_3):
+            self.make_guess(key - keys.Key_1)
         elif key == keys.Key_F3:
             self.force_refresh()
         elif key == keys.Key_O:

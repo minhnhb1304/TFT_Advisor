@@ -372,7 +372,7 @@ class IconTile(QtWidgets.QWidget):
             painter.drawPixmap(inset.toRect(), self._pixmap)
             painter.restore()
         else:
-            painter.setPen(QtGui.QColor(theme.TEXT_2))
+            painter.setPen(_qcolor(theme.TEXT_2))
             font = painter.font()
             font.setPixelSize(max(10, int(n * 0.38)))
             font.setWeight(QtGui.QFont.Weight.DemiBold)
@@ -791,21 +791,29 @@ class Timeline(QtWidgets.QWidget):
         painter.setBrush(QtGui.QColor(theme.SURFACE_3))
         painter.drawRoundedRect(QtCore.QRectF(0, mid - 2, self.width(), 4), 2, 2)
 
-        for t in self.rerolls:
-            self._marker(painter, t, QtGui.QColor(theme.TEXT_MUTED), triangle=True)
-        for t, css in zip(self.rounds, self.dot_colors()):
-            self._marker(painter, t, _qcolor(css), triangle=False)
-
+        # Vach vi tri ve TRUOC cac cham: cham man nam tren vach, khong bi vach che mot nua.
         x = self._x(self.position)
-        painter.setBrush(QtGui.QColor(theme.TEXT))
+        painter.setBrush(_qcolor(theme.TEXT))       # TEXT la chuoi rgba(): QColor(str) khong doc duoc -> den tren nen toi
         painter.drawRoundedRect(QtCore.QRectF(x - 1, mid - 9, 2, 18), 1, 1)
+
+        for t in self.rerolls:
+            self._marker(painter, t, _qcolor(theme.TEXT_MUTED), triangle=True)
+        for t, css in zip(self.rounds, self.dot_colors()):
+            # chua biet dai: vong rong, de khong lan voi xam cua "Sat nut" (hinh + mau)
+            self._marker(painter, t, _qcolor(css), triangle=False, hollow=css == DOT_UNKNOWN)
 
     def _x(self, t: float) -> float:
         return max(0.0, min(1.0, t / self.duration)) * self.width()
 
-    def _marker(self, painter: QtGui.QPainter, t: float, color: QtGui.QColor, *, triangle: bool) -> None:
+    def _marker(self, painter: QtGui.QPainter, t: float, color: QtGui.QColor, *, triangle: bool,
+                hollow: bool = False) -> None:
         x, mid = self._x(t), self.height() / 2
-        painter.setBrush(color)
+        painter.save()
+        if hollow:
+            painter.setBrush(QtCore.Qt.BrushStyle.NoBrush)
+            painter.setPen(QtGui.QPen(color, 1.5))
+        else:
+            painter.setBrush(color)
         if triangle:
             path = QtGui.QPainterPath()
             path.moveTo(x, mid - 7)
@@ -815,6 +823,7 @@ class Timeline(QtWidgets.QWidget):
             painter.drawPath(path)
         else:
             painter.drawEllipse(QtCore.QPointF(x, mid), 4.5, 4.5)
+        painter.restore()
 
 
 def _plain(value: float) -> str:
@@ -882,7 +891,7 @@ class DetailPanel(QtWidgets.QScrollArea):
                 tags.append(f"<span style='color:{css}'>{band.mark + ' ' if band else ''}Bạn chọn</span>")
             cells = [("gốc", row.base)]
             if planned:
-                cells.append((f"hướng {detail.plan_tag}", row.plan))
+                cells.append((f"<span style='font-family:{theme.DISPLAY_HTML}'>Δ</span> hướng {detail.plan_tag}", row.plan))
                 if row.off_damage or abs(row.core) >= 0.005:
                     cells.append(("chấp lõi" if row.off_damage else "lõi", row.core))
             if abs(row.other) >= 0.005:

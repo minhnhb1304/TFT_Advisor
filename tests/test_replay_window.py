@@ -19,7 +19,7 @@ from src.replay.bands import CLOSE, FAR, MATCH, OFF
 from src.replay.choice_source import ChoiceLabel, ChoiceSource, LabelScreen
 from src.replay.detail import build_detail
 from src.replay.overlay import PickBorder, pick_borders
-from src.replay.review import ChoiceVM
+from src.replay.review import ChoiceVM, build_choice, build_guess
 from src.replay.scan import ScreenMarker
 from src.replay.widgets import DOT_UNKNOWN
 from tests.test_plan_fit import FAST8, FAST9, advisor, state
@@ -52,9 +52,9 @@ def test_borders_nothing_without_choice_or_slots():
 
 # -- tab Chi tiet: goc + delta = tong ---------------------------------------
 
-def _scored_event(plan_keys=("fast9", "fast8")):
+def _scored_event(plan_keys=("fast9", "fast8"), **state_kw):
     adv = advisor(FAST9, FAST8)
-    st = state()
+    st = state(**state_kw)
     names = ["ECO", "XP", "COMBAT"]
     plans = adv.rank_by_plan(names, st)
     for line in plans.lines:                              # config thu trong test khong co token: gan tay nhu config that
@@ -243,3 +243,156 @@ def test_backward_seek_resets_icon_picks_but_keeps_the_review(win):
 
 def test_band_objects_are_the_shared_ones():
     assert {MATCH.key, CLOSE.key, OFF.key, FAR.key} <= set(theme.BAND_COLORS)
+
+
+# -- nhat quan: ket qua phan tich ca van thang phat truc tiep -------------------
+
+@pytest.fixture
+def stub_advice(monkeypatch):
+    """Su kien gia la SimpleNamespace: cho `isinstance(.., AdviceReady)` cua cua so chap nhan chung."""
+    from src.replay import window as window_module
+
+    monkeypatch.setattr(window_module, "AdviceReady", NS)
+
+
+def _label_for(win, picked="XP"):
+    label = ChoiceLabel("syn_01.mp4", "standard", "2-1", (LabelScreen("3-2", 10.0, 20.0, picked),))
+    win.choices = ChoiceSource(label)
+
+
+def test_jump_into_a_cached_screen_shows_the_full_game_result_not_the_live_one(win, stub_advice):
+    _label_for(win, "COMBAT")
+    full, live = _scored_event(), _scored_event(gold=0, hp=20)    # live: thieu loi cam -> state khac
+    win._show_advice(live)
+    live_choice = win.review.choices["3-2"]
+    win._on_batch_event(0, full)
+    win._on_batch_done(True)
+    full_choice = win.review.choices["3-2"]
+    assert full_choice != live_choice                              # neu bang nhau thi test vo nghia
+
+    _press(win, QtCore.Qt.Key.Key_N)                               # nhay: chi tua video
+    assert win.screen_index == 0 and win._choice == full_choice
+    win._show_advice(live)                                         # phat truc tiep toi man do
+    assert win._choice == full_choice and win.review.choices["3-2"] == full_choice
+    assert full_choice.line in win.bubble.text()
+    assert win.detail_panel.detail == build_detail(full, full_choice.plan_key)
+    assert win.timeline.dot_colors()[0] == theme.BAND_COLORS[full_choice.band.key]
+
+
+def test_events_outside_cached_screens_and_before_the_analysis_stay_live(win, stub_advice):
+    _label_for(win)
+    live = _scored_event(gold=0, hp=20)
+    win._show_advice(live)                                         # chua co cache: hanh vi cu
+    assert win._current_event is live
+    win._on_batch_event(1, _scored_event())                        # cache man 4-2 thoi
+    win._show_advice(live)
+    assert win._current_event is live
+
+
+def test_rescan_and_f3_invalidate_the_cache(win, stub_advice):
+    win._on_batch_event(0, _scored_event())
+    win._on_batch_done(True)
+    assert win._full_events and win._full_choices
+    win.start_scan()
+    assert not win._full_events and not win._full_choices
+    win.scan_worker.wait()
+    win._on_batch_event(0, _scored_event())
+    win.force_refresh()                                            # chay lai ca van (co man) -> cache cu bo
+    assert win.analyzing and not win._full_events
+    win.worker.cancel_batch()
+
+
+# -- P4: doan truoc ----------------------------------------------------------------
+
+def _real(win, picked="XP"):
+    _label_for(win, picked)
+    event = _scored_event()
+    win._show_advice(event)
+    return event, win.review.choices["3-2"]
+
+
+def test_build_guess_uses_the_same_ranking_and_adds_the_real_pick():
+    event = _scored_event()
+    real = build_choice(event, "XP", "fast8")
+    for slot in (0, 1, 2):
+        guess = build_guess(event, slot, real)
+        expect = build_choice(event, event.cards[slot].api_names[0], "fast8")
+        assert (guess.band, guess.gap, guess.suggested_slot, guess.plan_key) ==             (expect.band, expect.gap, expect.suggested_slot, expect.plan_key)
+        assert guess.line.startswith(f"Bạn đoán ô {slot + 1}") and guess.line.endswith("Người chơi chọn ô 2")
+        assert guess.source == "guess"
+    assert build_guess(event, real.suggested_slot, real).band is MATCH
+    assert build_guess(event, 0, None).line.endswith("chưa rõ người chơi chọn ô nào")
+    assert build_guess(event, 2, real).picked_slot == 2
+    unread = build_guess(NS(**{**vars(event), "cards": event.cards[:2]}), 2, real)
+    assert unread.band is None and "chưa đọc được" in unread.line
+
+
+def test_guess_mode_hides_the_answer_pauses_and_reveals_after_1_2_3(win):
+    K = QtCore.Qt.Key
+    event, real = _real(win)
+    win.toggle_play()
+    _press(win, K.Key_G)
+    assert win.guess_mode and not win.is_playing                   # G o ngay man dang hien: an + dung
+    assert win._guess_pending is event and win._choice is None and win._overlay is None
+    assert "Đoán trước" in win.bubble.text() and "Lệch" not in win.bubble.text()
+    assert not win.review.choices["3-2"].line in win.bubble.text()
+    assert win.timeline.dot_colors()[0] == DOT_UNKNOWN
+    from src.replay.viewmodel import hud_only
+
+    assert win._last_strip == hud_only(win._last_strip)               # thanh duoi khong ro ri goi y
+    win.toggle_play()
+    assert win.is_playing
+    win.toggle_play()
+    win._show_advice(event)                                        # su kien tiep theo cua cung man van an
+    assert win._guess_pending is event and win._overlay is None
+
+    _press(win, K.Key_1)                                           # doan o 1
+    guess = win._guesses["3-2"]
+    assert guess.picked_slot == 0 and win._choice == guess and win._guess_pending is None
+    assert "Bạn đoán ô 1" in win.bubble.text() and f"Người chơi chọn ô {real.picked_slot + 1}" in win.bubble.text()
+    assert win._overlay is not None
+    assert win.timeline.dot_colors()[0] == theme.BAND_COLORS[guess.band.key]
+    _press(win, K.Key_2)                                           # da doan roi: phim so khong doi ket qua
+    assert win._guesses["3-2"] is guess
+
+
+def test_guess_keys_do_nothing_when_not_waiting_and_g_toggles_off(win):
+    K = QtCore.Qt.Key
+    _real(win)
+    _press(win, K.Key_1)
+    assert not win._guesses
+    _press(win, K.Key_G)
+    _press(win, K.Key_G)
+    assert not win.guess_mode and win._guess_pending is None
+    assert win._choice == win.review.choices["3-2"] and win._overlay is not None
+
+
+def test_n_jump_in_guess_mode_hides_the_cached_screen_too(win, stub_advice):
+    _real(win)
+    win._on_batch_event(1, _scored_event())
+    _press(win, QtCore.Qt.Key.Key_G)
+    win.go_to_screen(0)
+    assert win._guess_pending is not None and win._choice is None
+
+
+def test_help_lists_the_guess_keys():
+    from src.replay.window import KEY_HELP
+
+    keys = [k for k, _ in KEY_HELP]
+    assert "G" in keys and "1 / 2 / 3" in keys
+
+
+def test_timeline_playhead_is_visible_and_dots_are_drawn_above_it(win):
+    from PyQt6 import QtGui
+
+    tl = win.timeline
+    tl.resize(400, 30)
+    tl.set_data(100.0, [50.0], [])
+    tl.set_bands([OFF])                                     # cham dac (chua biet = vong rong)
+    tl.set_position(50.0)
+    img = tl.grab().toImage()
+    x, mid = tl.width() // 2, tl.height() // 2
+    head = QtGui.QColor(img.pixel(x, mid - 7))              # phan vach nho ra tren cham
+    dot = QtGui.QColor(img.pixel(x, mid))
+    assert head.lightness() > 150                           # TEXT la rgba(): tung ve ra mau den
+    assert dot.name() == QtGui.QColor(theme.BAND_COLORS["off"]).name().lower()  # cham de len vach

@@ -1,7 +1,7 @@
 # UI Overhaul
 
 Kế hoạch 2026-12-03, áp [research/261121-overlay-replay-ui.md](../../research/261121-overlay-replay-ui.md)
-vào code. **Đang làm** trên nhánh `feat/ui-overhaul`. Mốc cứng: tuần 12 (từ **2026-12-21**) đóng băng số; ngưỡng dải chỉnh trên
+vào code. **Xong P0–P5** (2026-12-03, chưa merge) trên nhánh `feat/ui-overhaul`. Mốc cứng: tuần 12 (từ **2026-12-21**) đóng băng số; ngưỡng dải chỉnh trên
 dev nên phải chốt trước mốc này.
 
 ## Mục tiêu
@@ -50,15 +50,17 @@ Nếu trễ: cắt P4, rồi tab "Toàn ván" của P3; không cắt P0/P2.
 | Q5 | Live hiện mọi hướng hay hướng người chơi chọn bằng phím | Mặc định mọi hướng (đúng quyết định "không suy hướng"); phím chọn hướng để sau | P1 |
 | Q6 | Replay so "bạn chọn" với gợi ý của hướng nào | Hướng `plan.route` trong file nhãn nếu có, không thì xếp hạng chung; bong bóng ghi rõ hướng | P2 |
 
-## P5: kiểm thử và nghiệm thu
+## P5: kiểm thử và nghiệm thu (2026-12-03)
 
-| Kiểm | Đạt khi |
-|---|---|
-| `pytest` | Toàn bộ xanh; test mới cho dải, token, `ChoiceVM`, phím nhảy màn |
-| Chụp màn `minh_11` (5 màn) ở replay và `run_live.py --video` | Ảnh lưu `docs/ui-overhaul/img/`; mỗi thẻ ≤ 1 khối tín hiệu ở live |
-| Tương phản | Chữ trên chip ≥ 4,5:1; chữ ≥ 18 px ở 1080p; không còn cặp đỏ–xanh lá |
-| Đối chiếu nhãn | Bong bóng "bạn chọn" khớp `picked` ở 15/15 màn held-out 18.6 tự quay |
-| Không đổi số | `scripts/eval_plan_advice.py` trên dev cho ra đúng số trước khi đổi UI |
+| Kiểm | Đạt khi | Kết quả |
+|---|---|---|
+| `pytest` | Toàn bộ xanh; test mới cho dải, token, `ChoiceVM`, phím nhảy màn | **1393 xanh**; replay window 29 test (cache, đoán trước, vạch timeline) |
+| Chụp màn `minh_11` ở replay | Ảnh lưu `img/` | `replay-ketluan`, `-chitiet`, `-toanvan`, `-timeline`, `-guess`, `-guess-hidden` (.png); đã sửa vạch vị trí timeline, Δ hướng, thanh dưới lộ lời khuyên khi đoán |
+| Chụp `run_live.py --video` 16:10 | Mỗi thẻ ≤ 1 khối tín hiệu | `img/live-compact-dat01-3-2.png` (`dat_01`, 1728×1080): một chip mỗi thẻ, vừa ô |
+| Tương phản | Chữ trên chip ≥ 4,5:1; chữ ≥ 18 px ở 1080p; không còn cặp đỏ–xanh lá | Đạt (test kiểm tương phản P0); dải "Sát nút" dùng xám `TEXT_2`, gần màu "chưa biết" của chấm timeline |
+| Đối chiếu nhãn | Bong bóng "bạn chọn" khớp `picked` ở 15/15 màn held-out 18.6 tự quay | 15/15 (test nhãn thật, P2) |
+| Không đổi số | `eval_plan_advice.py` trên dev đúng số trước khi đổi UI | Đạt: top-1 tắt 9/15 · bật 12/15; lõi chọn trong dòng chính 13/15 · kể cả phụ 14/15 |
+| Nhất quán | Cùng màn, cùng dải dù đi bằng N hay phát liên tục | `minh_11` 3-2: −0,01 Sát nút ở cả hai (trước: −0,05 Lệch qua N) |
 
 ## Related
 

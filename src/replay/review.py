@@ -7,7 +7,7 @@ dong chu luon noi huong nao da dung.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from .bands import MATCH, Band, band_of
@@ -83,6 +83,29 @@ def build_choice(event: Any, picked_api: str | None, plan_key: str | None = None
         shown = f"−{_num(gap)}" if round(gap, 2) > 0 else _num(0.0)
         line = f"Bạn chọn ô {picked.slot + 1} · gợi ý ô {suggested_slot + 1} · {shown} · {band.label} {tag}"
     return vm(picked_slot=picked.slot, gap=gap, band=band, line=line)
+
+
+def build_guess(event: Any, guessed_slot: int, real: ChoiceVM | None) -> ChoiceVM:
+    """P4 "doan truoc": o `guessed_slot` cua nguoi xem so voi goi y, CUNG Ranking voi bong bong
+    (`real.plan_key`), kem lua chon that cua nguoi choi (`real.picked_slot`)."""
+    plan_key = real.plan_key if real is not None else None
+    card = next((c for c in event.cards if c.slot == guessed_slot and c.api_names), None)
+    base = build_choice(event, card.api_names[0] if card else None, plan_key, "guess")
+    head = f"Bạn đoán ô {guessed_slot + 1}"
+    if card is None:
+        line = f"{head} · ô này chưa đọc được"
+        base = replace(base, picked_slot=None, band=None, gap=None)
+    elif base.band is None:
+        line = f"{head} · {base.line}"
+    elif base.line.startswith("Bạn chọn"):
+        line = f"{head} · {base.line.split(' · ', 1)[1]}"
+    else:
+        line = f"{head} · {base.line}"
+    if real is not None and real.picked_slot is not None:
+        line += f" · Người chơi chọn ô {real.picked_slot + 1}"
+    else:
+        line += " · chưa rõ người chơi chọn ô nào"
+    return replace(base, source="guess", line=line)
 
 
 @dataclass

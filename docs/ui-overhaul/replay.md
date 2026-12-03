@@ -40,7 +40,7 @@ class ChoiceVM:
 
 ## P3: bố cục và điều hướng
 
-Trạng thái 2026-12-03: xong, chưa commit. Code: `window.py`, `widgets.py`, `detail.py`, `overlay.py`, `worker.py`.
+Trạng thái 2026-12-03: xong (đã commit `9e587ac`). Code: `window.py`, `widgets.py`, `detail.py`, `overlay.py`, `worker.py`.
 
 | # | Luật (research) | Việc | Trạng thái |
 |---|---|---|---|
@@ -48,7 +48,7 @@ Trạng thái 2026-12-03: xong, chưa commit. Code: `window.py`, `widgets.py`, `
 | 2 | Cột phải theo thứ tự | Bong bóng → **Giải thích** / **Tiếp** → tab → timeline nhỏ → điều khiển | xong |
 | 3 | Dải có tên | Bong bóng + thẻ dùng `BAND_COLORS` + dấu ✓ ≈ ! !! | xong |
 | 4 | Timeline màu, phím | Chấm theo dải; `N`/`Shift+N` (tới `open_s − 2 s`), `Home`/`End`, `A`, `?` | xong; reroll chưa có dữ liệu rẻ nên `rerolls=[]` giữ nguyên |
-| 5 | Tab mức chi tiết | **Kết luận** / **Chi tiết điểm** `gốc + Δ hướng = tổng` + dòng hướng khác (Q4) / **Toàn ván** | xong (`detail.py`; tiêu đề cột ghi "hướng", không có chữ Δ vì font thiếu glyph) |
+| 5 | Tab mức chi tiết | **Kết luận** / **Chi tiết điểm** `gốc + Δ hướng = tổng` + dòng hướng khác (Q4) / **Toàn ván** | xong (`detail.py`; chữ Δ dùng Chakra Petch vì Be Vietnam Pro thiếu glyph) |
 | 6 | Tóm tắt ván | "Khớp 2/3", mỗi lần lệch là một dòng nhảy màn | xong; nút "Phân tích cả ván" chạy qua `AnalysisWorker` (không phát video) |
 | 7 | Viền trên video | Gợi ý: liền ACCENT; đã chọn: nét đứt màu dải; trùng → một viền ✓ | xong (`overlay.pick_borders` + `paint_borders`, phím `A`) |
 
@@ -57,8 +57,10 @@ Trạng thái 2026-12-03: xong, chưa commit. Code: `window.py`, `widgets.py`, `
 - Sửa kèm: `_overlay` đã annotate đúng kiểu. `LiveSession.new_game()` nay reset mốc đọc HUD
   (`_last_hud_t`), nếu không thì tua lui xong HUD không được đọc lại tới khi phát quá mốc cũ.
 - Nhảy màn bằng `N` gọi `worker.warm_up` (đọc HUD ở `open_s − 10 s`) rồi mới tua tới `open_s − 2 s`.
-- Hạn chế: nhảy vào giữa ván thì chưa biết lõi đã cầm của các màn trước, điểm hướng có thể lệch vài
-  phần trăm so với phát liên tục hoặc "Phân tích cả ván" (minh_11 3-2: −0,05 so với −0,01).
+- **Nhất quán (đã sửa):** nhảy vào giữa ván mất lõi đã cầm nên điểm hướng lệch (minh_11 3-2: −0,05 so với −0,01).
+  Nay mở video xong tự chạy "phân tích cả ván" ngầm (ghi chú "Đang phân tích cả ván…" dưới bong bóng) và cache
+  theo màn; bong bóng, tab, viền, chấm timeline, tab Toàn ván lấy từ cache khi playhead trong màn đó. `N` chỉ tua.
+  "Đọc lại thẻ [F3]" và "Quét lại video" bỏ cache và chạy lại.
 
 | Kiểm | Đạt khi | Kết quả |
 |---|---|---|
@@ -66,10 +68,11 @@ Trạng thái 2026-12-03: xong, chưa commit. Code: `window.py`, `widgets.py`, `
 | Test tab Chi tiết | `gốc + Σ Δ = tổng` khớp `ScoredAugment.total` | đạt (xếp hạng thật của `AugmentAdvisor`) |
 | Chụp `minh_11` | 1 ảnh mỗi tab + 1 ảnh timeline | `img/replay-ketluan.png`, `-chitiet.png`, `-toanvan.png`, `-timeline.png` |
 
-## P4 (tuỳ chọn): đoán trước
+## P4: đoán trước (xong)
 
-Phím `G`: tới màn chọn lõi thì dừng video, ẩn gợi ý và viền, người xem bấm `1`/`2`/`3`, rồi hiện
-gợi ý + dải của lựa chọn đó. Hợp buổi bảo vệ (hội đồng tự đoán trước). Cắt đầu tiên nếu trễ.
+Phím `G` bật/tắt. Tới màn chọn lõi thì dừng video, ẩn gợi ý, viền, bong bóng, dải và chấm timeline của màn đó;
+bấm `1`/`2`/`3` rồi hiện gợi ý + dải của ô đã đoán (`review.build_guess`, cùng Ranking với bong bóng) + lõi người chơi
+thật chọn. Hợp buổi bảo vệ (hội đồng tự đoán trước). Tab Toàn ván vẫn hiện tóm tắt thật.
 
 ## Related
 
