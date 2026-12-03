@@ -26,7 +26,7 @@ Một file `scripts/admin_hub/tokens.css` dùng chung. 4 trang duyệt **giữ t
 | `--c-fg-dim` | `#475569` | `--dim` | Chữ phụ (≈7,5:1 trên trắng) |
 | `--c-primary` | `#2563EB` | `--accent` | Nút chính, tab đang chọn, link |
 | `--c-ok` | `#15803D` | `--ok` | Đạt, đã duyệt |
-| `--c-warn` | `#B45309` | `--warn` | Cảnh báo, chờ duyệt |
+| `--c-warn` | `#9A3412` | `--warn` | Cảnh báo, chờ duyệt |
 | `--c-bad` | `#DC2626` | `--bad` | Lỗi, nút ghi (`--write`) |
 | `--c-ring` | `#2563EB` | – | Viền focus 2 px, cách 2 px |
 

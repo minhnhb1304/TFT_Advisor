@@ -14,7 +14,7 @@
   --c-primary: #2563EB;
   --c-primary-strong: #1D4ED8;
   --c-ok: #15803D;              /* mau chu trang thai: >= 4.5:1 tren trang */
-  --c-warn: #B45309;
+  --c-warn: #9A3412;            /* ~7:1 tren trang, >4.5:1 tren nen xanh nhat */
   --c-bad: #DC2626;
   --c-ring: #2563EB;
 
@@ -50,7 +50,7 @@ html.in-hub .hub-back {
   display: flex; align-items: center; gap: var(--s-2); padding: var(--s-1) var(--s-4);
   background: var(--c-header); border-bottom: 1px solid var(--c-border); font: 13px/1.4 var(--font);
 }
-html.in-hub .hub-back a { color: var(--c-primary); text-decoration: none; }
+html.in-hub .hub-back a { color: var(--c-primary); text-decoration: none; display: inline-flex; align-items: center; min-height: 28px; }
 html.in-hub .hub-back a:hover { text-decoration: underline; }
 
 @media (prefers-reduced-motion: reduce) {
