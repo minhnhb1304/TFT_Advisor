@@ -198,6 +198,7 @@ LIGHT: dict[str, object] = {
     "BORDER": "#DBEAFE", "BORDER_STRONG": "#3B82F6",
     "TEXT": "#1E3A8A", "TEXT_2": "#475569", "TEXT_MUTED": "#5B6B82", "TEXT_FAINT": "rgba(71,85,105,0.55)",
     "ACCENT": "#1E40AF", "ON_ACCENT": "#FFFFFF", "ACCENT_INK": "#1E40AF",
+    "PROGRESS": "#64748B",       # phan da xem tren thanh tua: xam slate trung tinh, khong lan voi dai "Khop" xanh
     "WARN": "#D97706", "ON_WARN": "#000000", "WARN_INK": "#B45309",
     "OK_INK": "#007F5D", "DANGER_INK": "#DC2626",
     "TIER_COLORS": {"S": "#B45309", "A": "#1E40AF", "B": "#2563EB", "C": "#475569",
@@ -217,6 +218,7 @@ def _dark_tokens() -> dict[str, object]:
                           else "#66738a"),
         "TEXT": TEXT, "TEXT_2": TEXT_2, "TEXT_MUTED": TEXT_MUTED, "TEXT_FAINT": TEXT_FAINT,
         "ACCENT": pal["ACCENT"], "ON_ACCENT": "#06110f", "ACCENT_INK": pal["ACCENT"],
+        "PROGRESS": "#94A3B8",
         "WARN": pal["WARN"], "ON_WARN": "#0a0d13", "WARN_INK": pal["WARN"],
         "OK_INK": pal["OK"], "DANGER_INK": DARK_INK.get(str(pal["DANGER"]).upper(), pal["DANGER"]),
         "TIER_COLORS": {k: (v if contrast(v, str(pal["SURFACE_2"])) >= 4.5 else "#8b95a7")     # bac D xam nham: nang len de doc duoc

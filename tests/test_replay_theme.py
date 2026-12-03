@@ -104,7 +104,13 @@ def test_borders_dots_and_playhead_meet_non_text_contrast(variant, variant_of):
     dots = [theme.band_ink(k) for k in theme.BAND_COLORS] + [theme.DOT_UNKNOWN]
     for color in dots:                                                             # cham man tren thanh tua
         assert _ratio(color, [c.SURFACE_1, c.SURFACE_3]) >= 3, (mode, color)
-    assert theme.contrast(c.ACCENT, c.SURFACE_3) >= 3                               # phan da xem
+    # Phan da xem: xam trung tinh (khong phai accent). Cham co vien SURFACE_1 2 px: vien phai tach duoc
+    # khoi phan da xem VA cham phai tach duoc khoi vien -> moi cham doc ro tren ca phan da xem lan chua xem.
+    assert theme.contrast(c.PROGRESS, c.SURFACE_3) >= 3
+    assert theme.contrast(c.PROGRESS, c.SURFACE_1) >= 3                             # vien cham vs phan da xem
+    assert c.PROGRESS != c.ACCENT
+    for color in dots:
+        assert theme.contrast(color, c.SURFACE_1) >= 3, (mode, color)               # cham vs vien
     assert theme.contrast(c.TEXT, c.SURFACE_3) >= 3                                 # vach vi tri
 
 
@@ -188,7 +194,7 @@ def test_timeline_repaints_with_the_theme_tokens(app, mode_of, mode):
     c = theme.C
     mid = tl.height() // 2
     assert _pixel(tl, 360, mid) == QtGui.QColor(theme.qcolor(c.SURFACE_3)).name().lower()        # vach chua xem
-    assert _pixel(tl, 100, mid) == QtGui.QColor(theme.qcolor(c.ACCENT)).name().lower()           # vach da xem
+    assert _pixel(tl, 100, mid) == QtGui.QColor(theme.qcolor(c.PROGRESS)).name().lower()           # vach da xem
     assert _pixel(tl, 200, mid) == QtGui.QColor(theme.qcolor(theme.band_ink("off"))).name().lower()   # cham man
     head = QtGui.QColor(tl.grab().toImage().pixel(320, mid - 9))                                 # vach vi tri
     assert head.lightness() < 100 if mode == "light" else head.lightness() > 150

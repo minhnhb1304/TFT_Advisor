@@ -916,6 +916,8 @@ class PlanPanel(QtWidgets.QFrame):
         self.rows = [PlanRow(self) for _ in range(self.MAX_ROWS)]
         for row in self.rows:
             layout.addWidget(row)
+        self._lines: list[PlanLineVM] = []
+        self._folded = False
         self.set_data([])
 
     def set_data(self, lines: Sequence[PlanLineVM]) -> None:
@@ -923,7 +925,13 @@ class PlanPanel(QtWidgets.QFrame):
             if i < len(lines):
                 row.set_data(lines[i])
             row.setVisible(i < len(lines))
-        self.setVisible(bool(lines))
+        self._lines = list(lines)
+        self.setVisible(bool(lines) and not self._folded)
+
+    def set_folded(self, folded: bool) -> None:
+        """An khoi trang de nhuong cho Chi tiet diem khi mo (Chi tiet da ghi lai xep hang theo huong)."""
+        self._folded = folded
+        self.setVisible(bool(self._lines) and not folded)
 
     def restyle(self) -> None:
         for row in self.rows:
@@ -1027,11 +1035,12 @@ class Timeline(QtWidgets.QWidget):
         painter.setPen(QtCore.Qt.PenStyle.NoPen)
         painter.setBrush(_qcolor(C.SURFACE_3))
         painter.drawRoundedRect(QtCore.QRectF(0, mid - 3, self.width(), 6), 3, 3)
-        painter.setBrush(_qcolor(C.ACCENT))                  # phan da xem
+        painter.setBrush(_qcolor(C.PROGRESS))                # phan da xem: xam trung tinh de cham dai khong chim
         painter.drawRoundedRect(QtCore.QRectF(0, mid - 3, max(0.0, x), 6), 3, 3)
 
         # Vach vi tri ve TRUOC cac cham: cham man nam tren vach, khong bi vach che mot nua.
         painter.setBrush(_qcolor(C.TEXT))        # TEXT la chuoi rgba(): QColor(str) khong doc duoc
+        painter.setPen(QtGui.QPen(_qcolor(C.SURFACE_1), 1))                 # vien tach vach khoi phan da xem
         painter.drawRoundedRect(QtCore.QRectF(x - 1.5, mid - 11, 3, 22), 1.5, 1.5)
 
         for t in self.rerolls:
@@ -1052,7 +1061,7 @@ class Timeline(QtWidgets.QWidget):
             painter.setPen(QtGui.QPen(color, 2))
         else:
             painter.setBrush(color)
-            painter.setPen(QtGui.QPen(_qcolor(C.SURFACE_1), 1.5))      # vien tach cham khoi vach
+            painter.setPen(QtGui.QPen(_qcolor(C.SURFACE_1), 2))        # vien 2 px tach cham khoi vach / phan da xem
         if triangle:
             path = QtGui.QPainterPath()
             path.moveTo(x, mid - 8)
@@ -1109,7 +1118,7 @@ class DetailPanel(QtWidgets.QFrame):
         super().__init__(parent)
         self.setObjectName("bar")
         layout = QtWidgets.QVBoxLayout(self)
-        layout.setContentsMargins(12, 12, 12, 12)
+        layout.setContentsMargins(12, 8, 12, 8)
         self.label = QtWidgets.QLabel()
         self.label.setTextFormat(QtCore.Qt.TextFormat.RichText)
         self.label.setWordWrap(True)
@@ -1147,22 +1156,21 @@ class DetailPanel(QtWidgets.QFrame):
             if abs(row.other) >= 0.005:
                 cells.append(("khác", row.other))
             muted = f"color:{C.TEXT_2}"
-            head = lambda text: f"<td style='{muted}; font-size:{cap}px'>{text}</td>"   # noqa: E731
-            op = lambda text: f"<td style='{muted}; padding:0 8px'>{text}</td>"           # noqa: E731
-            heads = "".join(("<td></td>" if i else "") + head(h) for i, (h, _) in enumerate(cells))
-            vals = "".join(
-                (op("−" if v < 0 and round(v, 2) != 0 else "+") if i else "")
-                + f"<td style='font-size:{big}px; font-weight:600'>{_plain(abs(v) if i else v)}</td>"
-                for i, (_, v) in enumerate(cells))
+            nbsp = chr(0xA0)
+            cap_of = lambda text: f"<span style='{muted}; font-size:{cap}px'>{text.replace(' ', nbsp)}</span>"   # noqa: E731
+            parts = []
+            for i, (h, v) in enumerate(cells):             # mot dong: "goc 0,56 + Δ huong 0,05 = tong 0,61", tu xuong dong khi hep
+                if i:
+                    parts.append(f"<span style='{muted}'> {'−' if v < 0 and round(v, 2) != 0 else '+'} </span>")
+                parts.append(f"{cap_of(h)}{nbsp}<span style='font-size:{big}px; font-weight:600'>{_plain(abs(v) if i else v)}</span>")
+            parts.append(f"<span style='{muted}'> = </span>{cap_of('tổng')}{nbsp}"
+                         f"<span style='font-size:{big}px; font-weight:600'>{_plain(row.total)}</span>")
             out.append(
-                f"<div style='margin-top:12px; font-weight:600'>{nb(f'Ô {row.slot + 1}')} · {row.name}"
-                f" &nbsp;{' '.join(tags)}</div>"
-                f"<table cellspacing='0'><tr>{heads}<td></td>{head('tổng')}</tr>"
-                f"<tr>{vals}{op('=')}<td style='font-size:{total}px; font-weight:600'>"
-                f"{_plain(row.total)}</td></tr></table>"
+                f"<div style='margin-top:8px; font-weight:600'>{nb(f'Ô {row.slot + 1}')} · {row.name}"
+                f" &nbsp;{' '.join(tags)}</div><div>{''.join(parts)}</div>"
             )
         if detail.sentence:
-            out.append(f"<div style='margin-top:12px; color:{C.TEXT_2}; line-height:116%'>{detail.sentence}</div>")
+            out.append(f"<div style='margin-top:8px; color:{C.TEXT_2}; line-height:116%'>{detail.sentence}</div>")
         if detail.borrowed:
             out.append(f"<div style='margin-top:8px; color:{C.TEXT_2}; line-height:116%'>{nb(detail.borrowed)}</div>")
         self.label.setText("".join(out))

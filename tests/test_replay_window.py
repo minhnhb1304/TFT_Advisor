@@ -488,3 +488,17 @@ def test_timeline_playhead_is_visible_and_dots_are_drawn_above_it(win):
     dot = QtGui.QColor(img.pixel(x, mid))
     assert head.lightness() > 150                           # TEXT la rgba(): tung ve ra mau den
     assert dot.name() == QtGui.QColor(theme.BAND_COLORS["off"]).name().lower()  # cham de len vach
+
+
+def test_opening_score_detail_folds_plan_block_and_closing_restores_it(win):
+    win.plans._lines = [object()]                        # co dong huong: khoi "Theo huong di" dang hien
+    win.plans.set_folded(False)
+    assert win.plans.isVisibleTo(win.plans.parentWidget())
+    win.detail_section.set_open(True)                    # Chi tiet mo -> gap khoi huong de vua khung, khong cuon
+    assert not win.plans.isVisibleTo(win.plans.parentWidget())
+    win.plans.set_data([])                               # cap nhat du lieu luc dang mo van khong hien lai
+    assert not win.plans.isVisibleTo(win.plans.parentWidget())
+    win.detail_section.set_open(False)
+    win.plans._lines = [object()]
+    win.plans.set_folded(False)
+    assert win.plans.isVisibleTo(win.plans.parentWidget())

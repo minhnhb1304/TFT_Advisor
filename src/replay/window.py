@@ -362,7 +362,7 @@ class ReplayWindow(QtWidgets.QMainWindow):
         page.addWidget(self.plans)
         self.detail_panel = widgets.DetailPanel()
         self.detail_section = widgets.CollapsibleSection("CHI TIẾT ĐIỂM", self.detail_panel)
-        self.detail_section.toggled.connect(lambda _open: self.tabs.stack.updateGeometry())
+        self.detail_section.toggled.connect(self._on_detail_toggled)
         page.addWidget(self.detail_section)
         page.addStretch(1)
         self.review_panel = widgets.ReviewPanel()
@@ -387,6 +387,11 @@ class ReplayWindow(QtWidgets.QMainWindow):
         """Menu "⋯": can le phai theo nut."""
         size = self.menu_more.sizeHint()
         self.menu_more.popup(self.btn_more.mapToGlobal(QtCore.QPoint(self.btn_more.width() - size.width(), self.btn_more.height() + 4)))
+
+    def _on_detail_toggled(self, is_open: bool) -> None:
+        """Chi tiet mo: gap khoi "Theo huong di" de vua khung, khong phai cuon."""
+        self.plans.set_folded(is_open)
+        self.tabs.stack.updateGeometry()
 
     def explain(self) -> None:
         """Nut Giai thich: ve tab Man nay, mo Chi tiet diem va cuon toi do."""
