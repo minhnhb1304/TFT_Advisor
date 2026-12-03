@@ -57,6 +57,7 @@ from .scoring import (
 )
 from .scoring.core_fit import NAME as CORE_FIT
 from .scoring.augment_combos import ComboTable
+from .scoring.plan_label import GROUP_LABELS, GROUP_PLANS, GROUPS, NATIVE_ONLY, OFF_PLAN, PlanLabelTable
 from .scoring.core_fit import CoreFit, CoreFitSettings
 
 
@@ -167,10 +168,6 @@ class Ranking:
         }
 
 
-# So loi toi thieu cac dong theo huong phai phu (dong chinh + dong phu).
-MIN_PLAN_AUGMENTS = 2
-
-
 @dataclass
 class PlanLine:
     """Mot dong goi y theo huong: "<huong> -> lay <augment>".
@@ -185,9 +182,6 @@ class PlanLine:
     warnings: list[str] = field(default_factory=list)
     # Thuong manh core / chap loi cua huong dau tien (None = CoreFit tat).
     core_fit: ComponentScore | None = None
-    # Dong phu: KHONG phai hang 1 cua huong, chi them de goi y phu >= 2 loi
-    # (`MIN_PLAN_AUGMENTS`). Overlay ve mo hon dong chinh.
-    secondary: bool = False
 
     @property
     def label(self) -> str:
@@ -202,26 +196,47 @@ class PlanLine:
             "total": round(self.entry.total, 4),
             "plan_fit": {"score": round(self.plan_fit.score, 4), "reason": self.plan_fit.reason},
             "warnings": self.warnings,
-            **({"secondary": True} if self.secondary else {}),
             **({"core_fit": {"score": round(self.core_fit.score, 4), "reason": self.core_fit.reason,
                              "detail": self.core_fit.detail}} if self.core_fit else {}),
         }
 
 
 @dataclass
+class CardLabel:
+    """Nhan huong tren MOT the: "<Fast8/9|Reroll>" (docs/directional-augment/plan-labels.md).
+
+    Moi nhom nhan co toi da mot the. `borrowed` = khong the nao thuoc nhom theo ban chat
+    loi, nen the co tong diem cao nhat cua nhom duoc muon de nhom van hien (buoc 3).
+    """
+
+    group: str
+    label: str
+    entry: ScoredAugment
+    total: float
+    plan_key: str
+    borrowed: bool = False
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"group": self.group, "label": self.label, "api_name": self.entry.api_name,
+                "total": round(self.total, 4), "plan": self.plan_key, "borrowed": self.borrowed}
+
+
+@dataclass
 class PlanAdvice:
-    """Ket qua `rank_by_plan`: mot xep hang cho moi huong, va cac dong da gop."""
+    """Ket qua `rank_by_plan`: mot xep hang cho moi huong, cac dong da gop va nhan tren the."""
 
     rankings: dict[str, Ranking] = field(default_factory=dict)
     plan_fits: dict[str, dict[str, ComponentScore]] = field(default_factory=dict)
     lines: list[PlanLine] = field(default_factory=list)
+    cards: list[CardLabel] = field(default_factory=list)
 
     def top_for(self, plan_key: str) -> str | None:
         ranking = self.rankings.get(plan_key)
         return ranking.top.api_name if ranking and ranking.top else None
 
     def to_dict(self) -> dict[str, Any]:
-        return {"lines": [line.to_dict() for line in self.lines]}
+        return {"lines": [line.to_dict() for line in self.lines],
+                "cards": [card.to_dict() for card in self.cards]}
 
 
 class AugmentAdvisor:
@@ -234,6 +249,7 @@ class AugmentAdvisor:
         config: ScoringConfig | None = None,
         core_table: CoreTable | None = None,
         combos: ComboTable | None = None,
+        plan_labels: PlanLabelTable | None = None,
     ) -> None:
         self.features = features or FeatureTable.empty()
         self.stats = stats or NullProvider()
@@ -243,6 +259,8 @@ class AugmentAdvisor:
         self.core_table = core_table
         # Bang combo loi (docs/directional-augment/augment-combos.md). None = tat.
         self.combos = combos
+        # Bang gan tay nhan huong tren the (data/augment_plan_labels.json). Rong = chi luat chung.
+        self.plan_labels = plan_labels or PlanLabelTable()
 
         self.scorers = {
             "base": BaseScorer(self.stats, self.config),
@@ -324,6 +342,10 @@ class AugmentAdvisor:
                 if self.core_table is not None and core_settings.enabled else None)
         base = self.rank(choices, state)
         held = [f for f in (self.features.get(a) for a in state.augments) if f is not None]
+        # Phat lech huong theo tung loi (data/augment_plan_labels.json): api -> {huong: phat}. Huong "cash" khong bao gio bi phat.
+        off_plan = {e.api_name: rule for e in base.entries
+                    if (rule := self.plan_labels.off_plan_penalties(
+                        e.api_name, self.features.get(e.api_name), state.stage_number)) is not None}
 
         advice = PlanAdvice()
         for plan in plans:
@@ -331,7 +353,8 @@ class AugmentAdvisor:
             entries: list[ScoredAugment] = []
             for e in base.entries:
                 feature = self.features.get(e.api_name)
-                fit = scorer(e.api_name, feature, state, plan, held)
+                rule = off_plan.get(e.api_name)
+                fit = scorer(e.api_name, feature, state, plan, held, skip_only_plans=rule is not None)
                 fits[e.api_name] = fit
                 total = (e.total + settings.weight * (fit.score - 0.5)
                          + float(fit.detail.get("combo_delta") or 0.0))
@@ -343,6 +366,14 @@ class AugmentAdvisor:
                         total *= core_settings.off_damage_factor
                     else:
                         total += core_settings.weight * float(cf.detail.get("bonus") or 0.0)
+                penalty = rule.get(plan.key) if rule is not None else None
+                if penalty:
+                    # Loi lech huong nay: tru `penalty` cua ca tong (sau core_fit), cung dang voi off_damage_factor.
+                    keep = 1.0 - penalty
+                    total *= keep
+                    components[OFF_PLAN] = ComponentScore(
+                        OFF_PLAN, keep, f"lệch hướng lõi: điểm hướng {plan.token} bị trừ {penalty:.0%}",
+                        {"penalty": penalty, "plan": plan.key})
                 entries.append(
                     ScoredAugment(
                         api_name=e.api_name,
@@ -378,44 +409,45 @@ class AugmentAdvisor:
             for warning in fit.detail.get("warnings") or ():
                 if warning not in line.warnings:
                     line.warnings.append(warning)
-        self._add_secondary_lines(advice, plans)
+        advice.cards = self._card_labels(advice, base, state.stage_number)
         return advice
 
-    @staticmethod
-    def _add_secondary_lines(advice: PlanAdvice, plans: Sequence[PlanProfile]) -> None:
-        """Moi huong deu ra cung mot loi thi goi y chi gan huong cho MOT the.
+    def _card_labels(self, advice: PlanAdvice, base: Ranking, stage: int) -> list[CardLabel]:
+        """Nhan tren the theo BAN CHAT loi, khong theo huong nao cho diem cao nhat.
 
-        Muc tieu cua nguoi choi (2026-11-21): goi y phu it nhat `MIN_PLAN_AUGMENTS`
-        loi. Them dong phu: trong cac huong chua co dong phu, lay loi tot nhat
-        CHUA duoc goi y cua moi huong, chon huong co loi do sat diem hang 1 nhat.
-        Dong chinh khong doi, nen `top_for()` va phep cham top-1 cung khong doi.
+        Buoc 1: moi loi thuoc nhom Fast8/9, Reroll hoac khong nhan (`PlanLabelTable`).
+        Buoc 2: moi nhom chi hien MOT the - the thuoc nhom co tong diem cao nhat
+        (hai the khac nhom -> hien ca hai).
+        Buoc 3: nhom khong co the nao thuoc ve van hien the co tong diem cao nhat cua nhom.
+        Tong diem cua nhom = tong cao nhat cua loi do trong cac huong cua nhom
+        (`GROUP_PLANS`); diem va xep hang tung huong khong doi.
         """
-        def card(e: ScoredAugment) -> int:
-            # The mo ho co nhieu apiName cung mot o: phu tinh theo THE, khong theo ten.
-            return e.choice_index
+        def group_total(api_name: str, group: str) -> tuple[float, str] | None:
+            best: tuple[float, str] | None = None
+            for key in GROUP_PLANS[group]:
+                ranking = advice.rankings.get(key)
+                entry = next((e for e in ranking.entries if e.api_name == api_name), None) if ranking else None
+                if entry is not None and (best is None or entry.total > best[0]):
+                    best = (entry.total, key)
+            return best
 
-        covered = {card(line.entry) for line in advice.lines}
-        used: set[str] = set()
-        while len(covered) < MIN_PLAN_AUGMENTS:
-            best: tuple[float, int, PlanProfile, ScoredAugment] | None = None
-            for order, plan in enumerate(plans):
-                ranking = advice.rankings.get(plan.key)
-                if plan.key in used or ranking is None or ranking.top is None:
+        out: list[CardLabel] = []
+        for group in GROUPS:
+            candidates: list[tuple[float, int, str, ScoredAugment, str, bool]] = []
+            for e in base.entries:
+                scored = group_total(e.api_name, group)
+                if scored is None:
                     continue
-                entry = next((e for e in ranking.entries if card(e) not in covered), None)
-                if entry is None:
-                    continue
-                gap = ranking.top.total - entry.total
-                if best is None or (gap, order) < best[:2]:
-                    best = (gap, order, plan, entry)
-            if best is None:
-                return
-            _, _, plan, entry = best
-            fit = advice.plan_fits[plan.key][entry.api_name]
-            advice.lines.append(PlanLine([plan], entry, fit, list(fit.detail.get("warnings") or ()),
-                                         core_fit=entry.components.get(CORE_FIT), secondary=True))
-            covered.add(card(entry))
-            used.add(plan.key)
+                native = self.plan_labels.group(e.api_name, self.features.get(e.api_name), stage) == group
+                candidates.append((scored[0], e.choice_index, e.api_name, e, scored[1], native))
+            if not candidates:
+                continue
+            if group in NATIVE_ONLY and not any(c[5] for c in candidates):
+                continue                      # nhom hiem: khong muon the khac
+            pool = [c for c in candidates if c[5]] or candidates
+            total, _, _, entry, plan_key, native = min(pool, key=lambda c: (-c[0], c[1], c[2]))
+            out.append(CardLabel(group, GROUP_LABELS[group], entry, total, plan_key, borrowed=not native))
+        return out
 
     # -- reroll (SPEC 3.5.5) -----------------------------------------------
 

@@ -868,10 +868,9 @@ class PlanRow(QtWidgets.QFrame):
         self.name.setText(nb(f"{where}{vm.name}"))
         pill = {"eco": ("KINH TẾ", theme.PLAN_COLORS["fast9"]),
                 "combat": ("COMBAT", theme.PLAN_COLORS["fast8"])}.get(vm.kind)
-        backup = "dự phòng" if vm.secondary else ""
         self.cost.setText(
             f"<span style='color:{theme.ink(pill[1])}; font-weight:600; letter-spacing:0.6px'>{pill[0]}</span>"
-            if pill else backup)
+            if pill else "")
         tip = [", ".join(labels)]
         if vm.cost:
             tip.append(vm.cost)
@@ -884,13 +883,6 @@ class PlanRow(QtWidgets.QFrame):
             f" stop:0 {theme._alpha(lead, 0.14)}, stop:0.5 {C.SURFACE_2}, stop:1 {C.SURFACE_2});"
             f" border: 1px solid {C.BORDER}; border-radius: 8px; }}"
         )
-        # Dong phu mo hon dong chinh: van doc duoc nhung khong tranh voi hang 1.
-        if vm.secondary:
-            effect = QtWidgets.QGraphicsOpacityEffect(self)
-            effect.setOpacity(0.7)
-            self.setGraphicsEffect(effect)
-        else:
-            self.setGraphicsEffect(None)
 
     def restyle(self) -> None:
         if self._last is not None:
@@ -1153,6 +1145,8 @@ class DetailPanel(QtWidgets.QFrame):
                 cells.append((f"<span style='font-family:{theme.DISPLAY_HTML}'>Δ</span> hướng {detail.plan_tag}", row.plan))
                 if row.off_damage or abs(row.core) >= 0.005:
                     cells.append(("chấp lõi" if row.off_damage else "lõi", row.core))
+            if abs(row.off_plan) >= 0.005:
+                cells.append(("lệch hướng lõi", row.off_plan))
             if abs(row.other) >= 0.005:
                 cells.append(("khác", row.other))
             muted = f"color:{C.TEXT_2}"

@@ -81,7 +81,8 @@ ACTION_LABELS = {"PICK": "CHỌN", "REROLL": "ĐỔI"}
 # Mau theo huong - TRUNG voi src/replay/theme.PLAN_COLORS de nguoi choi nhan ra
 # cung mot huong o replay lan trong tran. Khong import replay (keo ca vo Qt kia).
 PLAN_COLORS = {"fast9": (255, 181, 71), "fast8": (255, 107, 129),
-               "reroll": (63, 213, 255), "cash": (155, 225, 93)}
+               "reroll": (63, 213, 255), "cash": (155, 225, 93),
+               "fast89": (0, 158, 115)}       # nhan the Fast8/9 (Fast9 dung khoa "fast9")
 # Bang mau "arena" cua replay (src/replay/theme.py) - cung ngon ngu hinh anh.
 ACCENT = (46, 230, 197)
 WARN = (245, 181, 68)
@@ -103,7 +104,6 @@ class PlanRowVM:
     name: str
     cost: str = ""
     warnings: list[str] = field(default_factory=list)
-    secondary: bool = False
 
 
 def build_plan_rows(plan_advice: Any) -> list[PlanRowVM]:
@@ -117,7 +117,6 @@ def build_plan_rows(plan_advice: Any) -> list[PlanRowVM]:
         rows.append(PlanRowVM(
             labels=[p.label for p in line.plans], keys=[p.key for p in line.plans],
             name=line.entry.name, cost=cost, warnings=list(line.warnings),
-            secondary=bool(getattr(line, "secondary", False)),
         ))
     return rows
 
@@ -159,8 +158,7 @@ def render_text(rows: list[PanelRow], advice: Any = None,
     for plan in plans or []:
         warn = f"  ⚠ {'; '.join(plan.warnings)}" if plan.warnings else ""
         cost = f"  ({plan.cost})" if plan.cost else ""
-        backup = " (dự phòng)" if plan.secondary else ""
-        lines.append(f"[{' / '.join(plan.labels)}]{backup} → {plan.name}{cost}{warn}")
+        lines.append(f"[{' / '.join(plan.labels)}] → {plan.name}{cost}{warn}")
     for row in rows:
         badge = f"  [{' · '.join(row.badges)}]" if row.badges else ""
         lines.append(f"{row.rank}. {row.name}  {row.score:.3f}{badge}")

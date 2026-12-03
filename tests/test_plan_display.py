@@ -8,7 +8,7 @@ from src.decision.advisor import Advisor
 from src.game_state.models import GameState
 from src.overlay.widgets.augment_panel import build_plan_rows, build_rows, render_text
 from src.replay.overlay import plan_pills
-from src.replay.viewmodel import build_plans, build_view
+from src.replay.viewmodel import SlotVM, build_card_labels, build_plans, build_view, compact_chips
 
 OFFER = ["DA_SlamminPlus", "DA_URF", "DA_GoldDestinyPlus"]
 
@@ -52,12 +52,12 @@ def test_replay_strip_shows_held_augments():
     assert strip.held == ["DA_URF"]
 
 
-def test_video_pills_split_merged_lines_per_plan():
-    lines = build_plans(event_for(advise()))
-    pills = plan_pills(lines)
-    assert sum(len(v) for v in pills.values()) == sum(len(line.plans) for line in lines)
+def test_video_pills_follow_card_labels():
+    cards = build_card_labels(event_for(advise()))
+    pills = plan_pills(cards)
+    assert sum(len(v) for v in pills.values()) == len(cards)
     for slot, items in pills.items():
-        assert all(isinstance(label, str) and key for label, key, _ in items)
+        assert all(label in ("Fast8/9", "Reroll") and key for label, key, _ in items)
 
 
 def test_low_hp_warning_reaches_every_surface():
@@ -74,22 +74,15 @@ def test_panel_without_plans_renders_as_before():
     assert render_text(rows, bundle.reroll) == render_text(rows, bundle.reroll, [])
 
 
-def test_secondary_line_is_marked_on_every_surface():
-    from src.decision.augment_advisor import PlanLine
-    from src.decision.scoring import PlanProfile
-
+def test_card_labels_reach_every_surface_in_full_words():
     bundle = advise()
-    first = bundle.plans.lines[0]
-    other = next(a for a in OFFER if a not in {line.entry.api_name for line in bundle.plans.lines})
-    entry = next(e for e in bundle.plans.rankings[first.plans[0].key].entries if e.api_name == other)
-    bundle.plans.lines.append(PlanLine([PlanProfile("fast8", "Mạnh ngay")], entry, first.plan_fit,
-                                       secondary=True))
-    vms = build_plans(event_for(bundle))
-    assert [vm.secondary for vm in vms][-1] is True
-    slot = vms[-1].slot
-    assert plan_pills(vms)[slot][-1] == ("Mạnh ngay", "fast8", True)
-    text = render_text(build_rows(bundle.ranking), bundle.reroll, build_plan_rows(bundle.plans))
-    assert "[Mạnh ngay] (dự phòng) →" in text
+    assert bundle.plans.cards and bundle.to_dict()["plans"]["cards"]
+    cards = build_card_labels(event_for(bundle))
+    assert {c.text for c in cards} <= {"Fast8/9", "Reroll"} and len(cards) == len(bundle.plans.cards)
+    slot = cards[0].slot
+    assert plan_pills(cards)[slot][0] == (cards[0].text, cards[0].group, cards[0].borrowed)
+    assert cards[0].text in {c.text for c in compact_chips([SlotVM(slot, "x")], cards)[0:1]} | {
+        t for chip in compact_chips([SlotVM(slot, "x")], cards) for t in chip.tokens}
 
 
 def test_plan_lines_carry_token_and_verdict_carries_band():

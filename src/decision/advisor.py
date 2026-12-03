@@ -33,6 +33,7 @@ from .position_advisor import PositionAdvice, PositionAdvisor
 from .reroll_policy import RerollAdvice, RerollState
 from .rules_engine import Advice, EconomyRules
 from .scoring.augment_combos import ComboTable
+from .scoring.plan_label import PlanLabelTable
 from .scoring.plan_fit import PlanSettings
 from .scoring.types import ScoringConfig
 
@@ -107,6 +108,7 @@ class Advisor:
             self.features, self.stats, config,
             core_table=CoreTable.load(s.path("core_items"), s.path("item_recipes")),
             combos=ComboTable.load(s.path("augment_combos")),
+            plan_labels=PlanLabelTable.load(s.path("augment_plan_labels")),
         )
         self.plan_settings = PlanSettings.from_config(config)
 

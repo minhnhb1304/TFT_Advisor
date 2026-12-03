@@ -172,7 +172,9 @@ class PlanFitScorer:
         state: GameState,
         plan: PlanProfile,
         held: Sequence[AugmentFeature] = (),
+        skip_only_plans: bool = False,
     ) -> ComponentScore:
+        """`skip_only_plans`: loi da co phat lech huong `off_plan_penalty` (nhan tong) nen bo phat cong `only_plans` (tranh tinh hai lan)."""
         if feature is None:
             return neutral(NAME, "Không có dữ liệu đặc trưng cho augment này", plan=plan.key)
 
@@ -215,7 +217,8 @@ class PlanFitScorer:
         combo_delta = 0.0
         if self.combos is not None:
             effect = self.combos.effect(feature, held, plan.key,
-                                        {**DEFAULT_COMBO_STRENGTH, **self.settings.combo_strength})
+                                        {**DEFAULT_COMBO_STRENGTH, **self.settings.combo_strength},
+                                        skip_only_plans=skip_only_plans)
             # Khong vao `delta`: rank_by_plan() cong thang vao tong diem.
             combo_delta = effect.delta
             parts.extend(effect.reasons)

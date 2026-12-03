@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhãn hướng</title>
+<link rel="stylesheet" href="/_hub/tokens.css">
+<script>if (location.pathname.startsWith("/review/")) document.documentElement.classList.add("in-hub");</script>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 var(--font); }
+  header { position:sticky; top:0; z-index:5; background:var(--c-header); border-bottom:1px solid var(--line);
+           padding:10px 16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  header b { font-size:16px; }
+  button, select, input { font:inherit; }
+  button, select { background:var(--c-muted); color:var(--text); border:1px solid var(--c-border-strong); border-radius:6px; padding:4px 10px; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--c-primary-strong); border-color:var(--c-primary-strong); color:#fff; }
+  input[type=text], input[type=search] { background:var(--c-header); color:var(--text); border:1px solid var(--c-border-strong); border-radius:6px; padding:3px 8px; }
+  label.chk { display:inline-flex; gap:4px; align-items:center; font-size:13px; }
+  main { padding:16px; max-width:1440px; margin:0 auto; }
+  .help { color:var(--dim); font-size:13px; margin:0 0 12px; max-width:110ch; }
+  .counts { color:var(--dim); font-size:13px; }
+  .wrap { overflow-x:auto; border:1px solid var(--c-border); border-radius:var(--radius-sm); background:var(--card); }
+  table { border-collapse:collapse; width:100%; min-width:1180px; }
+  th { text-align:left; font-size:12px; color:var(--dim); background:var(--c-muted); padding:6px 8px; position:sticky; top:0; }
+  td { padding:6px 8px; border-top:1px solid var(--c-border); vertical-align:top; font-size:13px; }
+  tr.edited td:first-child { box-shadow:inset 3px 0 0 var(--accent); }
+  tr.dirty td:first-child { box-shadow:inset 3px 0 0 var(--warn); }
+  td img { width:36px; height:36px; border-radius:4px; display:block; }
+  .noicon { width:36px; height:36px; border-radius:4px; background:var(--c-muted); }
+  .en { color:var(--dim); font-size:12px; }
+  .api { font-family:var(--font-mono); font-size:11px; color:var(--dim); }
+  .desc { max-width:360px; font-size:12px; }
+  .tag { display:inline-block; font-size:11px; padding:0 6px; border-radius:10px; border:1px solid var(--line); color:var(--dim); margin:0 2px 2px 0; }
+  .tag.warn { border-color:var(--warn); color:var(--warn); }
+  td input[type=text] { width:100%; min-width:140px; }
+  td input.pen { width:56px; min-width:0; font-variant-numeric:tabular-nums; }
+  .err { color:var(--bad); }
+  #status.ok { color:var(--ok); }
+</style>
+</head>
+<body>
+<nav class="hub-back" aria-label="Admin hub"><a href="/#review">← Về Admin Hub</a></nav>
+<header>
+  <b>Nhãn hướng</b>
+  <span id="counts" class="counts" aria-live="polite"></span>
+  <select id="f-round" aria-label="Lọc theo lượt chào">
+    <option value="">Mọi lượt</option><option value="2-1">2-1</option><option value="3-2">3-2</option><option value="4-2">4-2</option>
+  </select>
+  <select id="f-econ" aria-label="Lọc theo econ_type"></select>
+  <label class="chk"><input type="checkbox" id="f-edited"> Chỉ dòng đã sửa</label>
+  <label class="chk"><input type="checkbox" id="f-combat"> Hiện mọi lõi combat</label>
+  <input type="search" id="f-q" placeholder="Tìm tên / api" aria-label="Tìm lõi">
+  <button class="primary" id="save">Lưu (Ctrl+S)</button>
+  <span id="status" class="counts" role="status"></span>
+</header>
+<main>
+  <p class="help">
+    Mỗi dòng một lõi. <b>Nhãn</b> = nhóm hiện trên thẻ: Fast9 (chỉ hướng F9), Fast8/9, Reroll hoặc không nhãn;
+    <b>= tự động</b> là theo luật chung (cột "Tự động"). <b>Phạt hướng khác</b> (%, từ 0 đến dưới 100, để trống = không phạt) là phần bị trừ khỏi
+    điểm của lõi ở mọi hướng KHÔNG thuộc nhóm của nó (phạt 25 = còn 75% điểm; không có nhãn thì phạt chung vô tác dụng).
+    <b>Phạt riêng F9 / F8 / R</b> đè lên phạt chung cho từng hướng (để trống = dùng phạt chung; 0 = không phạt hướng đó),
+    dùng được cả khi lõi không có nhãn. Hướng $ (thiếu kinh tế) không bao giờ bị phạt. Lõi có phạt thì bỏ phạt
+    <code>only_plans</code> trong augment_combos. Lưu chỉ ghi các dòng đã sửa vào <code id="path"></code>; mục khác giữ nguyên.
+    Engine đọc file khi khởi động, sửa xong cần mở lại app / replay.
+  </p>
+  <div class="wrap"><table>
+    <thead><tr><th></th><th>Lõi</th><th>Lượt</th><th>Mô tả</th><th>econ_type</th><th>Tự động</th><th>Nhãn</th><th>Từ stage 4</th><th>Phạt hướng khác (%)</th><th>Phạt riêng F9 / F8 / R (%)</th><th>Ghi chú</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</main>
+<script>
+"use strict";
+let S = null, edits = {}, dirty = new Set();
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const valueText = v => (S.values.find(x => x.value === v) || {}).text || "không nhãn";
+const baseline = r => {
+  const c = r.current || {};
+  const bp = c.by_plan || {}, pct = v => v == null ? "" : String(Math.round(v * 1000) / 10).replace(".", ",");
+  return {label: c.label || "", stage4: c.stage4 || "", pen: pct(c.penalty), p_fast9: pct(bp.fast9), p_fast8: pct(bp.fast8), p_reroll: pct(bp.reroll), note: c.note || ""};
+};
+const same = (a, b) => ["label", "stage4", "pen", "p_fast9", "p_fast8", "p_reroll", "note"].every(k => String(a[k] ?? "") === String(b[k] ?? ""));
+const edit = r => edits[r.api_name];
+const hasOverride = r => { const e = edit(r); return !!(e.label || e.stage4 || [e.pen, e.p_fast9, e.p_fast8, e.p_reroll].some(x => String(x).trim()) || e.note.trim()); };
+
+// Nhap theo %, tra ve phan (0 <= p < 1) cho file.
+function parsePct(text) {
+  const t = String(text ?? "").trim().replace(",", ".");
+  if (!t) return {value: null};
+  const n = Number(t);
+  if (!Number.isFinite(n) || n < 0 || n >= 100) return {error: "Phạt phải từ 0 đến dưới 100 (%)"};
+  return {value: Math.round(n * 10) / 1000};
+}
+const PEN_FIELDS = ["pen", "p_fast9", "p_fast8", "p_reroll"];
+
+async function load() {
+  S = await (await fetch("api/state")).json();
+  edits = {}; dirty = new Set();
+  for (const r of S.rows) edits[r.api_name] = baseline(r);
+  $("#path").textContent = S.path;
+  const types = [...new Set(S.rows.flatMap(r => r.econ_type))].sort();
+  $("#f-econ").innerHTML = `<option value="">Mọi econ_type</option><option value="__empty">(trống)</option>` +
+    types.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+  render();
+}
+
+function visible(r) {
+  if (r.kind === "combat" && !r.candidate && !$("#f-combat").checked) return false;
+  const round = $("#f-round").value; if (round && !r.rounds.includes(round)) return false;
+  const t = $("#f-econ").value;
+  if (t === "__empty" ? r.econ_type.length : t && !r.econ_type.includes(t)) return false;
+  if ($("#f-edited").checked && !(hasOverride(r) || dirty.has(r.api_name))) return false;
+  const q = $("#f-q").value.trim().toLowerCase();
+  return !q || `${r.name_vi} ${r.name_en} ${r.api_name}`.toLowerCase().includes(q);
+}
+
+const select = (api, field, withAuto, value, autoText) =>
+  `<select data-api="${esc(api)}" data-f="${field}" aria-label="${field === "label" ? "Nhãn" : "Nhãn từ stage 4"}">
+    <option value="">${withAuto ? "= tự động (" + esc(autoText) + ")" : "= như nhãn chính"}</option>
+    ${S.values.map(v => `<option value="${v.value}"${v.value === value ? " selected" : ""}>${esc(v.text)}</option>`).join("")}</select>`;
+
+function rowHtml(r) {
+  const e = edit(r), api = esc(r.api_name);
+  const cls = dirty.has(r.api_name) ? "dirty" : (hasOverride(r) ? "edited" : "");
+  const tags = r.reasons.map(x => `<span class="tag warn">${esc(x)}</span>`).join("");
+  return `<tr id="r-${api}" class="${cls}" data-kind="${r.kind}">
+    <td>${r.icon ? `<img loading="lazy" src="file/${esc(r.icon)}" alt="">` : `<div class="noicon"></div>`}</td>
+    <td><b>${esc(r.name_vi)}</b><div class="en">${esc(r.name_en)}</div><div class="api">${api}</div>${tags}</td>
+    <td class="num">${esc(r.rounds.join(", ") || "-")}</td>
+    <td class="desc" title="${esc(r.desc_en)}">${esc(r.desc_vi || r.desc_en)}</td>
+    <td>${r.econ_type.length ? r.econ_type.map(t => `<span class="tag">${esc(t)}</span>`).join("") : `<span class="tag warn">trống</span>`}</td>
+    <td>${esc(valueText(r.auto))}</td>
+    <td>${select(r.api_name, "label", true, e.label, valueText(r.auto))}</td>
+    <td>${r.rounds.some(x => x.startsWith("4")) || e.stage4 ? select(r.api_name, "stage4", false, e.stage4, "") : `<span class="en">-</span>`}</td>
+    <td><input class="pen" type="text" inputmode="decimal" data-api="${api}" data-f="pen" value="${esc(e.pen)}" placeholder="%" aria-label="Phạt hướng khác (%)"></td>
+    <td>${[["p_fast9", "F9"], ["p_fast8", "F8"], ["p_reroll", "R"]].map(([f, n]) =>
+      `<input class="pen" type="text" inputmode="decimal" data-api="${api}" data-f="${f}" value="${esc(e[f])}" placeholder="${n}" title="Phạt riêng hướng ${n} (%)" aria-label="Phạt riêng ${n} (%)">`).join(" ")}</td>
+    <td><input type="text" data-api="${api}" data-f="note" value="${esc(e.note)}" aria-label="Ghi chú"></td>
+  </tr>`;
+}
+
+function render() {
+  const rows = S.rows.filter(visible);
+  $("#rows").innerHTML = rows.map(rowHtml).join("") || `<tr><td colspan="11" class="counts">Không có dòng nào khớp bộ lọc.</td></tr>`;
+  counts(rows.length);
+}
+function counts(shown) {
+  const econ = S.rows.filter(r => r.kind === "econ").length, cand = S.rows.filter(r => r.kind === "combat" && r.candidate).length;
+  const withOverride = S.rows.filter(hasOverride).length;
+  $("#counts").textContent = `Hiện ${shown ?? $("#rows").children.length}/${S.rows.length} · kinh tế ${econ} · combat nghi có điều kiện ${cand} · đã gắn ${withOverride} · chưa lưu ${dirty.size}`;
+}
+
+document.addEventListener("input", ev => {
+  const t = ev.target, api = t.dataset && t.dataset.api;
+  if (!api) return;
+  const r = S.rows.find(x => x.api_name === api);
+  edit(r)[t.dataset.f] = t.value;
+  const bad = PEN_FIELDS.includes(t.dataset.f) ? parsePct(t.value).error : null;
+  t.style.borderColor = bad ? "var(--bad)" : ""; t.title = bad || "";
+  if (same(edit(r), baseline(r))) dirty.delete(api); else dirty.add(api);
+  const tr = document.getElementById("r-" + api);
+  if (tr) tr.className = dirty.has(api) ? "dirty" : (hasOverride(r) ? "edited" : "");
+  counts();
+});
+for (const id of ["#f-round", "#f-econ", "#f-edited", "#f-combat"]) $(id).addEventListener("change", render);
+$("#f-q").addEventListener("input", render);
+
+window.addEventListener("beforeunload", ev => { if (dirty.size) { ev.preventDefault(); ev.returnValue = ""; } });
+
+async function save() {
+  const st = $("#status"), rows = {}, bad = [];
+  for (const api of dirty) {
+    const e = edit(S.rows.find(r => r.api_name === api)), p = {};
+    const err = PEN_FIELDS.map(k => (p[k] = parsePct(e[k])).error).find(Boolean);
+    if (err) { bad.push(`${api}: ${err}`); continue; }
+    rows[api] = {label: e.label, stage4: e.stage4, penalty: p.pen.value,
+                 by_plan: {fast9: p.p_fast9.value, fast8: p.p_fast8.value, reroll: p.p_reroll.value}, note: e.note};
+  }
+  if (bad.length) { st.className = "err"; st.textContent = bad.join("; "); return; }
+  st.className = "counts"; st.textContent = "đang lưu…";
+  let res;
+  try { res = await (await fetch("api/save", {method: "POST", body: JSON.stringify({rows})})).json(); }
+  catch (err) { st.className = "err"; st.textContent = "Không lưu được: " + err.message; return; }
+  if (res.ok) { await load(); st.className = "ok"; st.textContent = res.message; }
+  else { st.className = "err"; st.textContent = (res.errors || [res.error]).join("; "); }
+}
+$("#save").addEventListener("click", save);
+document.addEventListener("keydown", ev => { if ((ev.ctrlKey || ev.metaKey) && ev.key === "s") { ev.preventDefault(); save(); } });
+load().catch(err => { $("#status").className = "err"; $("#status").textContent = "Không tải được: " + err.message; });
+</script>
+</body>
+</html>

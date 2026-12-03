@@ -6,6 +6,7 @@ Moi hang tach `ScoredAugment.total` cua Ranking DA DUNG de so sanh (cung Ranking
     goc   = sum w_c * score_c      (5 thanh phan co ban)
     huong = w_plan * (plan_fit - 0.5) + combo_delta
     loi   = w_core * bonus         (hoac phan giam do "chap loi", suy tu tong)
+    lech  = phan giam do phat lech huong cua loi (off_plan_penalty), nhan ca tong
     khac  = phan du; ky vong ~0, neu lon la dau hieu cong thuc engine da doi
 
 Rank chung (khong co huong) thi chi con `goc`.
@@ -18,6 +19,7 @@ from typing import Any
 
 from ..decision import margin
 from ..decision.scoring.core_fit import NAME as CORE_FIT
+from ..decision.scoring.plan_label import OFF_PLAN
 from .review import _plan_tag, _ranking
 from .viewmodel import build_plans
 
@@ -37,10 +39,11 @@ class DetailRow:
     other: float                 # phan du
     total: float
     off_damage: bool = False     # loi bi chap: diem huong con ~15%
+    off_plan: float = 0.0        # phan giam do phat lech huong cua loi (off_plan_penalty), <= 0
 
     @property
     def parts_sum(self) -> float:
-        return self.base + self.plan + self.core + self.other
+        return self.base + self.plan + self.core + self.other + self.off_plan
 
 
 @dataclass(frozen=True)
@@ -54,9 +57,14 @@ class DetailVM:
 
 def _row(slot: int, entry: Any, weights: dict[str, float], name: str, with_plan: bool) -> DetailRow:
     comps = entry.components
-    base = sum(weights.get(k, 0.0) * c.score for k, c in comps.items() if k not in (PLAN_FIT, CORE_FIT))
-    plan = core = 0.0
+    base = sum(weights.get(k, 0.0) * c.score for k, c in comps.items() if k not in (PLAN_FIT, CORE_FIT, OFF_PLAN))
+    plan = core = off_plan = 0.0
     off_damage = False
+    pre_total = entry.total                          # tong truoc phat lech huong
+    op = comps.get(OFF_PLAN) if with_plan else None
+    if op is not None and op.score:
+        pre_total = entry.total / op.score
+        off_plan = entry.total - pre_total
     fit = comps.get(PLAN_FIT) if with_plan else None
     if fit is not None:
         plan = weights.get(PLAN_FIT, 0.0) * (fit.score - 0.5) + float(fit.detail.get("combo_delta") or 0.0)
@@ -64,11 +72,11 @@ def _row(slot: int, entry: Any, weights: dict[str, float], name: str, with_plan:
     if cf is not None:
         off_damage = bool(cf.detail.get("off_damage"))
         if off_damage:
-            core = entry.total - (base + plan)       # tong bi nhan he so chap loi
+            core = pre_total - (base + plan)         # tong bi nhan he so chap loi
         else:
             core = weights.get(CORE_FIT, 0.0) * float(cf.detail.get("bonus") or 0.0)
-    other = entry.total - (base + plan + core)
-    return DetailRow(slot, entry.api_name, name, base, plan, core, other, entry.total, off_damage)
+    other = pre_total - (base + plan + core)
+    return DetailRow(slot, entry.api_name, name, base, plan, core, other, entry.total, off_damage, off_plan)
 
 
 def _fmt(value: float) -> str:
@@ -85,12 +93,14 @@ def plan_parts(ranking: Any, with_plan: bool, plan_token: str = "") -> dict[str,
     r1 = _row(0, first, weights, "", with_plan)
     r2 = _row(0, second, weights, "", with_plan)
     parts: dict[str, float] = {}
-    for key in {*first.components, *second.components} - {PLAN_FIT, CORE_FIT}:
+    for key in {*first.components, *second.components} - {PLAN_FIT, CORE_FIT, OFF_PLAN}:
         c1, c2 = first.components.get(key), second.components.get(key)
         delta = weights.get(key, 0.0) * ((c1.score if c1 else 0.0) - (c2.score if c2 else 0.0))
         parts[margin.LABELS.get(key, key)] = delta
     parts[f"hợp hướng {plan_token}".strip()] = r1.plan - r2.plan
     parts["lõi lệch sát thương" if r1.off_damage or r2.off_damage else "lõi"] = r1.core - r2.core
+    if r1.off_plan or r2.off_plan:
+        parts["lệch hướng lõi"] = r1.off_plan - r2.off_plan
     parts["khác"] = r1.other - r2.other
     return parts
 
@@ -139,7 +149,7 @@ def borrowed_line(event: Any, plan_key: str | None) -> str:
     parts: list[str] = []
     seen: set[tuple[str, int]] = set()
     for line in build_plans(event):
-        if line.slot is None or line.secondary:
+        if line.slot is None:
             continue
         for key, token in zip(line.plans, line.tokens):
             if key in (plan_key, CASH_PLAN) or not token or (key, line.slot) in seen:

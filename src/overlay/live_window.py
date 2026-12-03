@@ -19,7 +19,7 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 
 from ..replay import overlay, theme
 from ..replay.overlay import OverlayMode
-from ..replay.viewmodel import build_plans, build_view
+from ..replay.viewmodel import build_card_labels, build_view
 
 
 class LiveOverlay(QtWidgets.QWidget):
@@ -59,7 +59,7 @@ class LiveOverlay(QtWidgets.QWidget):
 
         if isinstance(event, AdviceReady):
             strip, verdict, slots = build_view(event)
-            self._advice = (slots, verdict, build_plans(event))
+            self._advice = (slots, verdict, build_card_labels(event))
             held = len(strip.held)
             self.status = f"{event.stage} · đã cầm {held} lõi" if held else f"{event.stage}"
         elif isinstance(event, Cleared):

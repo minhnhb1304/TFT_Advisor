@@ -70,7 +70,8 @@ def test_every_plan_key_has_token():
 
 def test_wong_plan_and_band_colors():
     assert theme.PLAN_COLORS == {"fast9": "#E69F00", "fast8": "#CC79A7",
-                                 "reroll": "#56B4E9", "cash": "#F0E442"}
+                                 "reroll": "#56B4E9", "cash": "#F0E442",
+                                 "fast89": "#009E73"}
     assert theme.BAND_COLORS == {"match": "#009E73", "close": theme.TEXT_2,
                                  "off": "#E69F00", "far": "#D55E00"}
 

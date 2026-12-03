@@ -280,6 +280,9 @@ RARITY = {
 # panel, overlay tren video va overlay trong tran. Mau luon di kem token chu.
 PLAN_COLORS = {
     "fast9": "#E69F00", "fast8": "#CC79A7", "reroll": "#56B4E9", "cash": "#F0E442",
+    # Nhan the: "Fast9" dung mau F9 (khoa "fast9"); "Fast8/9" (gop hai huong fast) mau Wong rieng,
+    # TAM THOI (nguoi choi chot sau): luc xanh #009E73, khong trung token huong nao.
+    "fast89": "#009E73",
 }
 # Token chu ngan (F9/F8/R/$) lay tu config huong, canh `label`, de khong lech voi engine.
 PLAN_TOKENS: dict[str, str] = {

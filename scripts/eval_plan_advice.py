@@ -89,8 +89,9 @@ def evaluate(labels: PlaytestLabels, advisor: Advisor) -> list[dict[str, object]
             "picked": screen.picked,
             "off": off.api_name if off else None,
             "on": on,
-            "lines": [(line.label, line.entry.api_name, line.warnings, line.secondary)
+            "lines": [(line.label, line.entry.api_name, line.warnings)
                       for line in advice.lines],
+            "cards": [(c.label, c.entry.api_name, c.borrowed) for c in advice.cards],
         })
         held.append(screen.picked)
     return rows
@@ -107,7 +108,7 @@ def main(argv: list[str] | None = None) -> int:
         ROOT / "data/eval/playtest" / f"{vid}.json" for vid in development_ids(split)
     ]
     base_settings = Settings.load()
-    total = off_hits = on_hits = main_cover = any_cover = 0
+    total = off_hits = on_hits = main_cover = card_cover = 0
     for path in paths:
         if not path.exists():
             print(f"bỏ qua {path.name}: chưa có nhãn")
@@ -123,21 +124,22 @@ def main(argv: list[str] | None = None) -> int:
             total += 1
             off_hits += row["off"] == row["picked"]
             on_hits += row["on"] == row["picked"]
-            # Phu: loi nguoi choi chon co nam trong cac dong theo huong khong.
-            main_cover += any(api == row["picked"] for _, api, _, sec in row["lines"] if not sec)
-            any_cover += any(api == row["picked"] for _, api, _, _ in row["lines"])
+            # Phu: loi nguoi choi chon co nam trong cac dong theo huong / mang nhan the khong.
+            main_cover += any(api == row["picked"] for _, api, _ in row["lines"])
+            card_cover += any(api == row["picked"] for _, api, _ in row["cards"])
             mark = lambda x: "✓" if x == row["picked"] else "✗"  # noqa: E731
             print(f"  {row['stage']}  chọn {row['picked']}  |  tắt {mark(row['off'])} {row['off']}"
                   f"  |  bật {mark(row['on'])} {row['on']}")
-            for label, api, warnings, secondary in row["lines"]:
+            for label, api, warnings in row["lines"]:
                 warn = f"  ⚠ {'; '.join(warnings)}" if warnings else ""
-                backup = " (dự phòng)" if secondary else ""
-                print(f"      {label}{backup} → {api}{warn}")
+                print(f"      {label} → {api}{warn}")
+            for label, api, borrowed in row["cards"]:
+                print(f"      thẻ: {label}{' (mượn)' if borrowed else ''} → {api}")
     if total:
         print(f"\nTop-1 khớp lựa chọn người chơi ({total} màn): "
               f"tắt {off_hits}/{total} · bật {on_hits}/{total}")
-        print(f"Lõi đã chọn nằm trong các dòng theo hướng: dòng chính {main_cover}/{total}"
-              f" · kể cả dòng phụ {any_cover}/{total}")
+        print(f"Lõi đã chọn nằm trong các dòng theo hướng: {main_cover}/{total}"
+              f" · mang nhãn trên thẻ (Fast8/9, Reroll): {card_cover}/{total}")
     return 0
 
 

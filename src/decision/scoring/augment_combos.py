@@ -91,7 +91,8 @@ class ComboTable:
         return None
 
     def effect(self, cand: AugmentFeature, held: Sequence[AugmentFeature], plan_key: str,
-               strength: Mapping[str, float] = DEFAULT_COMBO_STRENGTH) -> ComboEffect:
+               strength: Mapping[str, float] = DEFAULT_COMBO_STRENGTH,
+               skip_only_plans: bool = False) -> ComboEffect:
         delta, reasons, warnings = 0.0, [], []
         for rule in self.pairs:
             h = self._partner(rule, cand, held)
@@ -129,6 +130,6 @@ class ComboTable:
         if rule:
             warnings.append(rule["warning"])
             only = rule.get("only_plans")
-            if only and plan_key not in only:
+            if only and plan_key not in only and not skip_only_plans:
                 delta -= strength[rule["strength"]]
         return ComboEffect(delta, reasons, warnings)

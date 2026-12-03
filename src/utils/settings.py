@@ -47,6 +47,7 @@ DEFAULTS: dict[str, Any] = {
         "item_recipes": "data/item_recipes.json",
         "core_items": "data/core_items.json",
         "augment_combos": "data/augment_combos.json",
+        "augment_plan_labels": "data/augment_plan_labels.json",
         "champion_costs": "data/champion_costs.json",
         "item_stats": "data/tactics_tools_stats.json",
         "name_index": "data/name_index.json",

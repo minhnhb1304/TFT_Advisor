@@ -24,6 +24,7 @@ import apply_manual_review  # noqa: E402
 import review_augment_features  # noqa: E402
 import review_core_items  # noqa: E402
 import review_item_labels  # noqa: E402
+import review_plan_labels  # noqa: E402
 import review_playtest_labels  # noqa: E402
 from src.admin_hub.features_table import build_feature_rows  # noqa: E402
 from src.admin_hub.guard import git_dirty  # noqa: E402
@@ -77,6 +78,7 @@ def build_router(jobs: JobRunner | None = None) -> Router:
         "features": review_augment_features.make_feature(),
         "core-items": review_core_items.CoreItemsFeature(),
         "item-labels": review_item_labels.ItemLabelsFeature(),
+        "plan-labels": review_plan_labels.make_feature(),
     }
     for name, feature in pages.items():
         router.mount(f"/review/{name}/", feature)

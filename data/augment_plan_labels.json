@@ -1,0 +1,195 @@
+{
+  "meta": {
+    "purpose": "Gan tay nhan huong tren the cho loi KHONG theo luat chung (docs/directional-augment/plan-labels.md, chot 2026-12-04).",
+    "rule": "Luat chung (auto_group trong src/decision/scoring/plan_label.py): co XP -> fast; co luot roll -> reroll; chi vang -> khong nhan; combat khong dieu kien -> khong nhan. Bang nay ghi de luat chung, khop theo api_name; gia tri co the la {\"default\": v, \"4\": v2} de doi nhan tu stage 4.",
+    "values": "fast9 = Fast9 (chi huong fast9) | fast = Fast8/9 | reroll = Reroll | none = khong nhan (tien ich trung tinh)",
+    "extended": "Dang day du: {\"group\": <gia tri hoac {default, so stage}>, \"off_plan_penalty\": 0-<1 (phan BI TRU cua tong diem o moi huong KHONG thuoc nhom cua loi; bo qua phat only_plans cua augment_combos), \"penalty_by_plan\": {\"fast9\": p, \"fast8\": p, \"reroll\": p} (phat rieng tung huong, uu tien hon phat chung, dung duoc ca khi khong co nhom), \"note\": \"..\"}. Huong $ (thieu kinh te) khong bao gio bi phat. Duyet o trang hub /review/plan-labels/.",
+    "roll_review": "nguoi choi duyet 2026-11-21 (bang 'Phan loai loi loai luot roll')",
+    "conditional_combat": "Loi combat co dieu kien: them vao 'labels' voi fast/reroll. Mua 18.6 khong co hero augment nen de trong."
+  },
+  "labels": {
+    "DA_BirthdayReunion": {
+      "group": "fast9",
+      "off_plan_penalty": 0.4
+    },
+    "DA_HedgeFund": {
+      "group": "fast",
+      "off_plan_penalty": 0.15
+    },
+    "DA_InvestmentStrategy": {
+      "group": "reroll",
+      "off_plan_penalty": 0.2
+    },
+    "DA_InvestedPlus": "fast",
+    "DA_InvestedPlusPlus": {
+      "group": "fast9",
+      "off_plan_penalty": 0.2
+    },
+    "DA_EpicRolldown": "fast",
+    "DA_ShoppingSpree": "fast",
+    "DA_UpwardMobility": {
+      "group": "fast9",
+      "off_plan_penalty": 0.25,
+      "note": "phạt fast 8 0.25, reroll 0.5",
+      "penalty_by_plan": {
+        "fast8": 0.25,
+        "reroll": 0.5
+      }
+    },
+    "DA_Epoch": "fast",
+    "DA_EpochPlus": "fast",
+    "DA_PatienceIsAVirtue": "fast",
+    "DA_MaxBuild": {
+      "group": "fast9",
+      "off_plan_penalty": 0.3
+    },
+    "DA_CommerceCore": {
+      "group": "none",
+      "note": "hợp với fast 8, reroll 3v nhưng nếu là thiếu kinh tế"
+    },
+    "DA_TradeSector": {
+      "off_plan_penalty": 0.15
+    },
+    "DA_TradeSectorPlus": "reroll",
+    "DA_RollingForDays": {
+      "group": "none",
+      "note": "phạt nhẹ fast 9",
+      "penalty_by_plan": {
+        "fast9": 0.15
+      }
+    },
+    "DA_PrismaticTicket": {
+      "off_plan_penalty": 0.2
+    },
+    "DA_CalculatedLoss": {
+      "group": "reroll",
+      "penalty_by_plan": {
+        "fast9": 0.15
+      }
+    },
+    "DA_CraftedCrafting": "none",
+    "DA_Recombobulator": "none",
+    "DA_CognitiveOverload": "none",
+    "DA_NestingDollsPlus": "none",
+    "DA_NestingDollsPlusPlus": "none",
+    "DA_TeamBuilding": "reroll",
+    "DA_Warpath": "fast",
+    "DA_18_LunarTraitAugment": "reroll",
+    "DA_18_FOURcing": {
+      "group": "fast",
+      "off_plan_penalty": 0.1
+    },
+    "DA_18_DuoQueue": {
+      "default": "none",
+      "4": "none"
+    },
+    "DA_InvestmentStrategyI": {
+      "group": "reroll",
+      "off_plan_penalty": 0.2
+    },
+    "DA_PandorasBench": {
+      "note": "cơ chế lõi reroll tận dụng tốt => reroll thưởng vừa"
+    },
+    "DA_Slammin": {
+      "off_plan_penalty": 0.3
+    },
+    "DA_ClutteredMind": {
+      "off_plan_penalty": 0.3
+    },
+    "DA_PatientStudy": {
+      "off_plan_penalty": 0.1
+    },
+    "DA_BirthdayPresent": {
+      "group": "fast9",
+      "off_plan_penalty": 0.3
+    },
+    "DA_CognitiveTax": "none",
+    "DA_GoingLong": {
+      "off_plan_penalty": 0.2
+    },
+    "DA_ClearMind": {
+      "off_plan_penalty": 0.4
+    },
+    "DA_LevelUp": {
+      "group": "fast9",
+      "off_plan_penalty": 0.1,
+      "note": "phạt 0.1 với fast 8, 0.5 với reroll",
+      "penalty_by_plan": {
+        "fast8": 0.1,
+        "reroll": 0.5
+      }
+    },
+    "DA_LateGameScaling": {
+      "group": "fast9",
+      "off_plan_penalty": 0.4
+    },
+    "DA_QuickStreaks": "fast",
+    "DA_SoloLeveling": "none",
+    "DA_CapitalGainsI": {
+      "group": "fast",
+      "off_plan_penalty": 0.15
+    },
+    "DA_CapitalGainsII": {
+      "group": "fast",
+      "off_plan_penalty": 0.15
+    },
+    "DA_BuildABud": "fast",
+    "DA_CalledShot": {
+      "group": "fast",
+      "note": "tempo cao/dominate lobby"
+    },
+    "DA_SilverSpoon": {
+      "note": "tempo cao"
+    },
+    "DA_FutureFocused": "fast",
+    "DA_LuxurySubscription": "fast9",
+    "DA_LateGameSpecialist": {
+      "group": "fast9",
+      "off_plan_penalty": 0.5
+    },
+    "DA_CognitiveTaxPlus": "none",
+    "DA_ExplosiveGrowth": {
+      "group": "fast9",
+      "off_plan_penalty": 0.25,
+      "note": "fast 8 không phạt, phạt reroll",
+      "penalty_by_plan": {
+        "fast8": 0,
+        "reroll": 0.25
+      }
+    },
+    "DA_ExplosiveGrowthPlus": {
+      "group": "fast9",
+      "off_plan_penalty": 0.25
+    },
+    "DA_18_InfernoTraitAugment": "reroll",
+    "DA_CaretakersFavor": "fast",
+    "DA_MakeshiftArmorI": "fast",
+    "DA_MakeshiftArmorII": "fast",
+    "DA_18_RivalsAugment": {
+      "group": "reroll",
+      "off_plan_penalty": 0.3
+    },
+    "DA_18_SprykinAugment": {
+      "group": "reroll",
+      "off_plan_penalty": 0.1
+    },
+    "DA_18_SolarTraitAugment": {
+      "group": "reroll",
+      "off_plan_penalty": 0.4
+    },
+    "DA_TraitLadder": {
+      "group": "fast",
+      "off_plan_penalty": 0.1
+    },
+    "DA_18_CaretakersAlly": "fast",
+    "DA_VerticalityI": "fast",
+    "DA_VerticalityII": "fast",
+    "DA_VerticalityIII": "fast",
+    "DA_HoldTheLine": {
+      "note": "fast 8/9 thưởng nhẹ vì tối ưu lõi tốt hơn rr"
+    },
+    "DA_HeroicGrabBag": "reroll",
+    "DA_HeroicGrabBagPlus": "reroll",
+    "DA_HeroicGrabBagPlusPlus": "reroll"
+  }
+}

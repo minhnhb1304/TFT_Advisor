@@ -139,7 +139,6 @@ class PlanLineVM:
     slot: int | None = None
     kind: str = ""                   # eco | combat | "" - cai gia: full bai hay full form
     warnings: list[str] = field(default_factory=list)
-    secondary: bool = False          # dong phu (khong phai hang 1 cua huong): ve mo hon
 
     @property
     def cost(self) -> str:
@@ -150,28 +149,35 @@ CASH_PLAN = "cash"                   # `$` la ghi chu tien, khong phai huong - k
 
 
 @dataclass(frozen=True)
+class CardLabelVM:
+    """Nhan huong tren MOT the (Fast8/9 / Reroll), theo ban chat loi - xem `CardLabel` o decision."""
+
+    slot: int
+    group: str                       # khoa nhom = khoa mau (theme.PLAN_COLORS)
+    text: str                        # viet du chu, khong dung token ngan
+    borrowed: bool = False           # khong the nao thuoc nhom -> muon the diem cao nhat (ve mo hon)
+
+
+@dataclass(frozen=True)
 class ChipVM:
     """Chip co dinh duoi mot the: chu bac + token huong. Khong bao gio bia bac."""
 
     slot: int
     tier: str = ""
-    plans: tuple[str, ...] = ()      # khoa huong - de to mau
-    tokens: tuple[str, ...] = ()     # F9/F8/R, cung thu tu `plans`
+    plans: tuple[str, ...] = ()      # khoa nhom nhan - de to mau
+    tokens: tuple[str, ...] = ()     # Fast8/9 / Reroll, cung thu tu `plans`
 
     @property
     def text(self) -> str:
         return " · ".join(part for part in (self.tier, " ".join(self.tokens)) if part)
 
 
-def compact_chips(slots: Sequence[SlotVM], plans: Sequence[PlanLineVM]) -> list[ChipVM]:
-    """<= 1 chip moi the. Dong phu (`secondary`) va huong `cash` khong vao chip."""
+def compact_chips(slots: Sequence[SlotVM], cards: Sequence[CardLabelVM]) -> list[ChipVM]:
+    """<= 1 chip moi the: chu bac + nhan the. `cash` khong phai nhan the nen khong vao day."""
     by_slot: dict[int, dict[str, str]] = {}
-    for line in plans:
-        if line.slot is None or line.secondary:
-            continue
-        for key, token in zip(line.plans, line.tokens):
-            if key != CASH_PLAN and token:
-                by_slot.setdefault(line.slot, {}).setdefault(key, token)
+    for card in cards:
+        if card.text:
+            by_slot.setdefault(card.slot, {}).setdefault(card.group, card.text)
     chips: list[ChipVM] = []
     for slot in slots:
         found = by_slot.get(slot.slot, {})
@@ -179,6 +185,14 @@ def compact_chips(slots: Sequence[SlotVM], plans: Sequence[PlanLineVM]) -> list[
         if tier or found:
             chips.append(ChipVM(slot.slot, tier, tuple(found), tuple(found.values())))
     return chips
+
+
+def build_card_labels(event: Any) -> list[CardLabelVM]:
+    """Nhan huong tren the tu `bundle.plans.cards` (luat theo ban chat loi). Chi the doc duoc o co nhan."""
+    plans = getattr(getattr(event, "bundle", None), "plans", None)
+    slots = {a: c.slot for c in getattr(event, "cards", []) for a in c.api_names}
+    return [CardLabelVM(slots[card.entry.api_name], card.group, card.label, card.borrowed)
+            for card in getattr(plans, "cards", None) or [] if card.entry.api_name in slots]
 
 
 def build_plans(event: Any) -> list[PlanLineVM]:
@@ -202,7 +216,6 @@ def build_plans(event: Any) -> list[PlanLineVM]:
             slot=card.slot if card else None,
             kind="eco" if eco and not power else ("combat" if power and not eco else ""),
             warnings=list(line.warnings),
-            secondary=bool(getattr(line, "secondary", False)),
         ))
     return out
 

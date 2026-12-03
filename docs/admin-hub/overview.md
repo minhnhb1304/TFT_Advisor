@@ -48,7 +48,7 @@ admin_hub.html ── 4 tab: Tổng quan · Duyệt & gắn nhãn · Bảng đ�
 | Tab | Use case | Nội dung |
 |---|---|---|
 | Tổng quan | UC-07, UC-08 | Phiên bản 18.6, `generated_at`/`fetched_at` từng file; số dòng theo nguồn nhãn (luật / LLM / duyệt tay); số video dev/held-out; **cảnh báo** (44 bản sửa `item_grants` chờ extractor v2, dòng chưa duyệt). Lệnh cập nhật chỉ **hiện để copy**, không chạy |
-| Duyệt & gắn nhãn | UC-05, UC-06 | 4 trang duyệt ngay trong hub (chọn file nhãn video từ danh sách); nút **Áp bản duyệt**: chạy thử trước, xem báo cáo, xác nhận rồi mới `--write` |
+| Duyệt & gắn nhãn | UC-05, UC-06 | 4 trang duyệt (+ trang **Nhãn hướng**, 2026-12-04) ngay trong hub (chọn file nhãn video từ danh sách); nút **Áp bản duyệt**: chạy thử trước, xem báo cáo, xác nhận rồi mới `--write` |
 | Bảng đặc trưng | UC-06 | Tìm theo tên; lọc theo loại, nguồn nhãn, vòng xuất hiện, `econ_type`; xem chi tiết một lõi |
 | Cập nhật dữ liệu | UC-07 | Độ tươi từng bảng, dò patch + kế hoạch (chỉ đọc), chạy cập nhật qua 4 lớp khoá: [operations.md](operations.md) |
 | Đánh giá | UC-09 | Nút chạy `eval_plan_advice` (0,6 s), `eval_item_reading` (3,5 s), `run_evaluation` (9 s); hiện kết quả lần chạy gần nhất |

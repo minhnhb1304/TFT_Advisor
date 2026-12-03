@@ -143,9 +143,8 @@ def test_low_hp_warns_without_changing_score():
 def test_plans_with_same_top_collapse_into_one_line():
     advice = advisor(FAST9, FAST8, REROLL).rank_by_plan(["ECO", "COMBAT"], state())
     tops = {p: advice.top_for(p) for p in ("fast9", "fast8", "reroll")}
-    main = [line for line in advice.lines if not line.secondary]
-    assert len(main) == len(set(tops.values()))
-    for line in main:
+    assert len(advice.lines) == len(set(tops.values()))
+    for line in advice.lines:
         assert all(tops[p.key] == line.entry.api_name for p in line.plans)
 
 
@@ -177,44 +176,3 @@ def test_committed_config_follows_econ_resource_rule():
         econ = by_key[fast]
         assert econ.get("gold", 0) > by_key["reroll"].get("gold", 0), fast
         assert 0 < econ.get("reroll", 0) < min(econ.get("gold", 0), econ.get("xp", 0)), fast
-
-
-# --- dong phu: goi y phu it nhat 2 loi (next-steps muc 11, 2026-11-21) -------
-
-
-def test_all_plans_on_one_augment_adds_one_secondary_line():
-    """Hai hướng cùng ra COMBAT: thêm một dòng phụ cho thẻ khác, top-1 không đổi."""
-    engine = advisor(FAST8, SILENT)
-    advice = engine.rank_by_plan(["ECO", "COMBAT"], state())
-    tops = {advice.top_for(p) for p in ("fast8", "silent")}
-    assert len(tops) == 1
-    main = [line for line in advice.lines if not line.secondary]
-    extra = [line for line in advice.lines if line.secondary]
-    assert len(main) == 1 and len(extra) == 1
-    assert extra[0].entry.api_name != main[0].entry.api_name
-    assert len(extra[0].plans) == 1 and extra[0].to_dict()["secondary"] is True
-
-
-def test_secondary_goes_to_the_plan_where_the_other_card_is_closest():
-    """Hướng có lõi thứ hai sát điểm hạng 1 nhất là hướng nhận dòng phụ."""
-    advice = advisor(FAST8, SILENT).rank_by_plan(["ECO", "COMBAT"], state())
-    extra = next(line for line in advice.lines if line.secondary)
-
-    def gap(key):
-        r = advice.rankings[key]
-        return r.top.total - next(e.total for e in r.entries if e.api_name == extra.entry.api_name)
-
-    assert gap(extra.plans[0].key) == min(gap("fast8"), gap("silent"))
-
-
-def test_no_secondary_when_plans_already_cover_two_cards():
-    power = PlanProfile("p", "Power", eco=-1.0, power=1.0)
-    eco = PlanProfile("e", "Eco", eco=1.0, power=-1.0)
-    advice = advisor(power, eco).rank_by_plan(["ECO", "COMBAT"], state())
-    assert {advice.top_for("p"), advice.top_for("e")} == {"COMBAT", "ECO"}
-    assert not any(line.secondary for line in advice.lines)
-
-
-def test_single_card_offer_has_no_secondary():
-    advice = advisor(FAST8, SILENT).rank_by_plan(["COMBAT"], state())
-    assert [line.secondary for line in advice.lines] == [False]

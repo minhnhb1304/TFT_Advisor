@@ -11,7 +11,7 @@ from src.capture.regions import Region, ScreenRegions
 from src.replay import overlay, theme
 from src.replay.bands import CLOSE
 from src.replay.overlay import OverlayMode, compact_labels
-from src.replay.viewmodel import (PlanLineVM, SlotVM, VerdictVM, build_view, compact_chips,
+from src.replay.viewmodel import (CardLabelVM, SlotVM, VerdictVM, build_view, compact_chips,
                                   compact_verdict)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,9 +30,8 @@ def slots(scores=(0.50, 0.46, 0.40), tiers=("A", "B", "")):
     return [SlotVM(i, f"Lõi {i}", tier=t, score=s, rank=1 + i) for i, (s, t) in enumerate(zip(scores, tiers))]
 
 
-def line(slot, plans, tokens, secondary=False):
-    return PlanLineVM(label="/".join(plans), plans=list(plans), api_name=f"X{slot}", name="x",
-                      token=tokens[0], tokens=list(tokens), slot=slot, secondary=secondary)
+def card(slot, group, text, borrowed=False):
+    return CardLabelVM(slot, group, text, borrowed)
 
 
 def intersects(a, b) -> bool:
@@ -41,27 +40,20 @@ def intersects(a, b) -> bool:
 
 # -- L2: compact_chips ----------------------------------------------------
 
-def test_chip_is_tier_plus_tokens_and_never_invents_a_tier():
-    chips = compact_chips(slots(), [line(0, ["fast9", "fast8"], ["F9", "F8"]), line(2, ["reroll"], ["R"])])
+def test_chip_is_tier_plus_label_and_never_invents_a_tier():
+    chips = compact_chips(slots(), [card(0, "fast89", "Fast8/9"), card(2, "reroll", "Reroll")])
     by_slot = {c.slot: c for c in chips}
-    assert by_slot[0].text == "A · F9 F8"
-    assert by_slot[1].text == "B"                       # khong co huong -> chi bac
-    assert by_slot[2].text == "R" and by_slot[2].tier == ""   # khong co bac -> chi token
+    assert by_slot[0].text == "A · Fast8/9"
+    assert by_slot[1].text == "B"                       # khong co nhan -> chi bac
+    assert by_slot[2].text == "Reroll" and by_slot[2].tier == ""   # khong co bac -> chi nhan
 
 
 def test_at_most_one_chip_per_card_and_none_for_empty_cards():
-    plans = [line(0, ["fast9"], ["F9"]), line(0, ["fast9", "reroll"], ["F9", "R"])]
-    chips = compact_chips(slots(tiers=("A", "", "")), plans)
-    assert [c.slot for c in chips] == [0]               # o 1, 2 khong bac/huong -> khong chip
-    assert chips[0].tokens == ("F9", "R")               # gop, khong lap F9
-
-
-def test_secondary_lines_and_cash_note_stay_out_of_chips():
-    plans = [line(0, ["fast9"], ["F9"]), line(0, ["reroll"], ["R"], secondary=True),
-             line(1, ["cash"], ["$"])]
-    chips = {c.slot: c for c in compact_chips(slots(tiers=("A", "", "")), plans)}
-    assert chips[0].tokens == ("F9",)
-    assert 1 not in chips
+    labels = [card(0, "fast89", "Fast8/9"), card(0, "fast89", "Fast8/9"), card(0, "reroll", "Reroll", True)]
+    chips = compact_chips(slots(tiers=("A", "", "")), labels)
+    assert [c.slot for c in chips] == [0]               # o 1, 2 khong bac/nhan -> khong chip
+    assert chips[0].tokens == ("Fast8/9", "Reroll")     # gop, khong lap nhan
+    assert chips[0].plans == ("fast89", "reroll")       # khoa mau theo nhom
 
 
 # -- L1: khong so trong nhan ve -------------------------------------------
@@ -72,7 +64,7 @@ NUMERIC = re.compile(r"\d+[.,]\d+|#\d|[+\-−]\d|\d+\s*%")
 @pytest.mark.parametrize("action,delta", [("CHỌN", 0.30), ("ĐỔI", 0.04)])
 def test_compact_labels_carry_no_scores_or_deltas(action, delta):
     verdict = VerdictVM(action, 0, "Lõi", delta, note="ngưỡng 0.540", edge="hơn 0.12")
-    labels = compact_labels(slots(), verdict, [line(0, ["fast9"], ["F9"])])
+    labels = compact_labels(slots(), verdict, [card(0, "fast89", "Fast8/9")])
     assert labels and not [t for t in labels if NUMERIC.search(t)]
     assert not any(s.score_text in t for t in labels for s in slots())
 

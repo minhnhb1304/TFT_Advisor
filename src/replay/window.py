@@ -37,7 +37,7 @@ from .choice_source import ChoiceSource
 from .detail import build_detail, plan_sentence, plan_summary
 from .review import ChoiceVM, GameReviewVM, _plan_tag, _ranking, build_choice, build_guess
 from .scan import ScreenMarker
-from .viewmodel import PlanLineVM, SlotVM, VerdictVM, build_plans, build_view, hud_only, with_hud, with_plan_totals
+from .viewmodel import CardLabelVM, SlotVM, VerdictVM, build_card_labels, build_plans, build_view, hud_only, with_hud, with_plan_totals
 from .worker import AnalysisWorker, ScanWorker
 
 def build_session(
@@ -152,7 +152,7 @@ class ReplayWindow(QtWidgets.QMainWindow):
         self._last_submit_t = float("-inf")
         # Overlay ve len video: (cot the, ket luan) cua lan khuyen gan nhat.
         self.overlay_mode = overlay.OverlayMode.COMPACT
-        self._overlay: tuple[list[SlotVM], VerdictVM, list[PlanLineVM]] | None = None
+        self._overlay: tuple[list[SlotVM], VerdictVM, list[CardLabelVM]] | None = None
         self._screen_visible = False
         self._frame = None
         # P3: "Ban chon" / tong ket van. `review` giu ket qua tung man; `_screen_events` giu lan khuyen
@@ -843,8 +843,8 @@ class ReplayWindow(QtWidgets.QMainWindow):
         view = self._present(event, status=self._status_line(event))
         self._set_overlay(view)
 
-    def _present(self, event: AdviceReady, status: str = "") -> tuple[list[SlotVM], VerdictVM, list[PlanLineVM]] | None:
-        """Do ket qua mot man vao cac panel (khong dong den overlay tren video). Tra ve (cot, ket luan, huong)."""
+    def _present(self, event: AdviceReady, status: str = "") -> tuple[list[SlotVM], VerdictVM, list[CardLabelVM]] | None:
+        """Do ket qua mot man vao cac panel (khong dong den overlay tren video). Tra ve (cot, ket luan, nhan tren the)."""
         strip, verdict, slots = build_view(event, rarity_of=self._rarity_of)
         self._current_event = event
         self._last_strip = strip
@@ -876,7 +876,7 @@ class ReplayWindow(QtWidgets.QMainWindow):
             else:
                 column.set_extra("", "")
         self._show_choice(event, self._choice)
-        return slots, verdict, plans
+        return slots, verdict, build_card_labels(event)
 
     def _plan_edge(self, event: AdviceReady, brief: bool = False) -> str:
         """Cau "hon nhu the nao" cua Ranking dang dung (huong da chon), cung so voi "+x so voi ke"; brief = tom tat gon."""
@@ -938,7 +938,7 @@ class ReplayWindow(QtWidgets.QMainWindow):
                              choice if choice is not None and i == choice.picked_slot else None)
         self.detail_panel.set_detail(build_detail(event, choice.plan_key if choice else None), choice)
 
-    def _set_overlay(self, value: tuple[list[SlotVM], VerdictVM, list[PlanLineVM]] | None) -> None:
+    def _set_overlay(self, value: tuple[list[SlotVM], VerdictVM, list[CardLabelVM]] | None) -> None:
         """Doi noi dung overlay roi ve lai khung dang dung - video co the dang dung."""
         self._overlay = value
         self._repaint()

@@ -9,19 +9,36 @@ Cách tính điểm theo hướng giữ nguyên (`rank_by_plan()`); chỉ đổi
 
 | Bước | Luật |
 |---|---|
-| 1 | Mỗi thẻ thuộc hướng cho nó điểm cao nhất (điểm nền giống nhau ở mọi hướng, nên đây là độ hợp hướng) |
-| 2 | Hai thẻ khác hướng: hiện cả hai. Cùng hướng: chỉ thẻ tổng điểm cao hơn |
-| 3 | Hướng không có thẻ nào thuộc về: vẫn hiện thẻ tổng điểm cao nhất của hướng đó (phương án b) |
+| 1 | **Sửa 2026-12-04:** mỗi thẻ mang nhãn theo **bản chất lõi** (bảng dưới), không theo hướng cho nó điểm cao nhất |
+| 2 | Hai thẻ khác nhóm: hiện cả hai. Cùng nhóm: chỉ thẻ tổng điểm cao hơn |
+| 3 | Nhóm không có thẻ nào thuộc về: vẫn hiện thẻ tổng điểm cao nhất của nhóm đó (phương án b) |
+
+Nhãn theo bản chất lõi (người chơi chốt 2026-12-04):
+
+| Loại lõi | Nhãn | Lý do |
+|---|---|---|
+| Kinh tế XP | **Fast8/9** | Đi 8 hay 9 tuỳ trạng thái ván (bàn đủ def giữ máu lên 9, không thì đánh ở 8), không tuỳ lõi. Người chơi tự chọn, đúng nguyên tắc không suy hướng |
+| Kinh tế vàng, không điều kiện | Không nhãn hướng | Bài nào cũng dùng tiền để tối ưu lợi tức (người chơi, 2026-12-04) |
+| Kinh tế có điều kiện fast (ôm > 50 vàng, nâng trần lãi, lên cấp, ngừng mua tướng) | **Fast8/9** | Xét điều lõi bắt làm, ví dụ Đầu Tư+/++, Hedge Fund. Điều kiện giữ ≤ 50 vàng thì không nhãn: lãi chặn ở 50 nên bài nào cũng giữ tới đó; lõi nâng trần lãi chỉ có giá trị khi G > 50 (`research/economy_in_tft/TFT_Economy_Report_EN.pdf`, Part IV.3 và Conclusion 2, Set 17, số phải tính lại theo pool 18.6) |
+| Kinh tế + combat | Theo phần kinh tế, cùng luật trên (vàng + combat: không nhãn; XP + combat: Fast8/9) | |
+| Lesser Champion Duplicator (Máy Sao Chép Tướng Cỡ Nhỏ, tướng ≤ 3 vàng) | **Reroll**, mọi stage; lõi cho Lesser + vàng theo phần Lesser (Túi Đồ Siêu Hùng/+/++, Xây Dựng Đội Hình) | Người chơi 2026-12-04: thường giữ lại để sao chép bản cuối lên 3 sao (dùng sớm chiếm 1 ô hàng chờ và bớt 1 bản trong pool shop). Cú 2-1 dồn 2 bản lên tướng 3 vàng 2 sao là đẩy tempo theo tình huống, thuộc điểm (`tempo_fit`), không đổi nhãn. Cần loại tài nguyên riêng trong dữ liệu đặc trưng, hiện đang quy ra vàng |
+| Champion Duplicator thường (mọi giá) | Không nhãn; lõi cho nó theo phần còn lại (Một Bùa, Hai Bùa: không nhãn; Đội Hình Tối Ưu: Fast8/9 theo điều kiện cấp) | Người chơi 2026-12-04: dùng cho tướng 5 vàng 2 sao, 4 vàng 2 sao / 3 vàng 3 sao khi sắp hết máu, đôi khi 4 vàng 3 sao, 5 vàng 3 sao; tuỳ mục đích người chơi nên không ép hướng |
+| Kinh tế lượt roll | **Reroll**; lõi roll có điều kiện fast (bảng "Luật người chơi" dưới) thì **Fast8/9** | Xét điều lõi bắt làm |
+| Combat không điều kiện | Không nhãn hướng (tốt cho mọi bài) | Hồ sơ F8 thắng lõi combat chỉ vì `power` cao, lõi không bắt đi hướng nào |
+| Combat có điều kiện | Theo điều kiện (trường gán tay, duyệt trên trang review; mặc định không nhãn) | Mùa 18.6 không có hero augment nên nhóm này gần như rỗng |
+
+Điểm và xếp hạng từng hướng (`rank_by_plan()`) giữ nguyên; panel "Theo hướng đi" vẫn có dòng F9 / F8 / R
+riêng. Chỉ nhãn trên thẻ đổi. Nhãn viết đủ chữ `Fast8/9`, `Reroll` (không dùng token ngắn trên thẻ).
 
 ## Vướng mắc đang bàn
 
 | # | Vướng mắc | Trạng thái |
 |---|---|---|
-| 1 | 4 nhãn chỉ tách được 2 nhóm (dev, 45 thẻ: Lên 9 + Thiếu tiền bằng điểm 16, Fast 8 riêng 13, Fast 8 + Reroll bằng điểm 10; Reroll chưa lần nào đứng riêng) | Đang bàn, xem dưới |
+| 1 | 4 nhãn chỉ tách được 2 nhóm (dev, 45 thẻ: Lên 9 + Thiếu tiền bằng điểm 16, Fast 8 riêng 13, Fast 8 + Reroll bằng điểm 10; Reroll chưa lần nào đứng riêng) | **Chốt 2026-12-04:** chấp nhận, đổi luật bước 1 sang nhãn theo bản chất lõi. Hồ sơ R (eco 0,05, power 0,05) nằm giữa F9 và F8 nên với cờ kinh tế/combat không bao giờ cao nhất, chỉ thắng lõi lượt roll; F8 và F9 không tách được bằng lõi mà bằng trạng thái ván |
 | 2 | "Thiếu tiền lên cấp" là trạng thái, không phải hướng | **Chốt 2026-11-21:** chỉ là ghi chú, không phải nhãn hướng; tên hiển thị **"Thiếu kinh tế"** (đã đổi `label` trong config). Khi làm lại luật hiện thẻ: không tham gia luật "thẻ thuộc hướng", không có viền nhãn riêng |
 | 3 | Hướng thắng chỉ hơn ~0,03 (tối đa 0,10): có cần ngưỡng mới gắn nhãn | **Chốt 2026-12-03:** `close` 0,02, `far` 0,10 ở `config/ui_bands.yaml`, xem "Ngưỡng dải" dưới |
-| 4 | Một thẻ mang quá nhiều tín hiệu (viền CHỌN + nhãn của nó + nhãn mượn) | Chưa bàn |
-| 5 | Tên nhãn không cùng kiểu, dài | Chưa bàn |
+| 4 | Một thẻ mang quá nhiều tín hiệu (viền CHỌN + nhãn của nó + nhãn mượn) | **Chốt 2026-12-03** (ui-overhaul): live mỗi thẻ một chip, bỏ nhãn mượn; replay hiện nhãn mượn ở dòng dự phòng |
+| 5 | Tên nhãn không cùng kiểu, dài | **Chốt 2026-12-03:** token `F9`/`F8`/`R` cho dòng hướng; nhãn trên thẻ viết đủ `Fast8/9` / `Reroll` (2026-12-04) |
 
 Nguyên nhân câu 1: ở stage 4 Reroll dùng đúng hồ sơ Fast 8 (`by_stage: 4`, luật của người chơi,
 cố ý). Ở 2-1/3-2 hồ sơ Reroll nằm giữa (eco +0,05, combat +0,05), nên không bao giờ là hướng
@@ -63,9 +80,9 @@ Phân loại lõi loại "lượt roll" (người chơi duyệt 2026-11-21):
 
 | Hướng | Lõi |
 |---|---|
-| Fast | Đầu Tư+/++ (ôm > 50 vàng), Epic Rolldown (cấp 8), Shopping Spree, Upward Mobility (khi lên cấp), Epoch/Epoch+ (XP), Patience Is A Virtue (vòng trước không mua tướng), Max Build (tướng 4 vàng) |
-| Reroll | Commerce Core, Trade Sector/+, Rolling For Days, Prismatic Ticket |
-| Reroll + Fast 8, **không** Fast 9 | Calculated Loss: chuỗi thua rồi lật kèo. Fast 9 khó vì thua mất máu, lên 9 không chắc lật được ngay; thắng thì không tối ưu lõi |
+| Fast (Đầu Tư++, Upward Mobility, Max Build: nhãn Fast9 từ 2026-12-04) | Đầu Tư+/++ (ôm > 50 vàng), Epic Rolldown (cấp 8), Shopping Spree, Upward Mobility (khi lên cấp), Epoch/Epoch+ (XP), Patience Is A Virtue (vòng trước không mua tướng), Max Build (tướng 4 vàng) |
+| Reroll | Trade Sector/+, Prismatic Ticket (Commerce Core, Rolling For Days: không nhãn từ 2026-12-04, người chơi duyệt lại) |
+| Reroll + Fast 8, **không** Fast 9 (nhãn `reroll`, 2026-12-04) | Calculated Loss: chuỗi thua rồi lật kèo. Fast 9 khó vì thua mất máu, lên 9 không chắc lật được ngay; thắng thì không tối ưu lõi |
 | Trung tính (tiện ích, đa dụng) | Crafted Crafting, Recombobulator, Cognitive Overload, Nesting Dolls |
 
 Đề xuất: một trường gán tay fast / reroll / trung tính cho lõi loại lượt roll, duyệt trên trang
@@ -80,6 +97,16 @@ Fast 8 trùng Fast 9 thường hơn (`dat_01` 3-2), làm vướng mắc #1 rõ h
 
 **Để sau (người chơi, 2026-11-21):** chọn lõi ở 2-1/3-2 là chuyện riêng, kể cả tách Reroll theo giá
 tướng (reroll 3 vàng có thể cần XP lên 7).
+
+## Nhãn Fast9 và hệ số lệch hướng (2026-12-04)
+
+| Mục | Luật |
+|---|---|
+| Nhóm **Fast9** (chip `Fast9`, màu F9 cam) | Lõi có điều kiện **ép lên cấp 9** (vd Birthday Reunion: cấp 9 nhận tướng 5 vàng 2 sao). Chỉ thuộc hướng `fast9`; `Fast8/9` gồm `fast9` + `fast8` (màu lục `#009E73`, tạm thời). Chỉ hiện khi có thẻ **thuộc về** nhóm, không mượn thẻ khác |
+| Gán tay | `data/augment_plan_labels.json`: `fast9` / `fast` / `reroll` / `none`. Seed: Birthday Reunion → `fast9`; Hedge Fund, Investment Strategy II (nâng trần lãi) → `fast` |
+| `off_plan_penalty` | Dạng đầy đủ `{"group": .., "off_plan_penalty": 0,4, "penalty_by_plan": {"fast8": 0,25}, "note": ".."}`. Phạt = **phần bị trừ** của tổng (tổng nhân `1 - phạt`, sau `core_fit`), khoảng [0, 1). Từng hướng: `penalty_by_plan[hướng]` nếu có, không thì phạt chung nếu hướng **không** thuộc nhóm của lõi, không thì 0; phạt riêng dùng được cả khi lõi không nhãn (F8 và F9 chồng nhau, chỉ Reroll tách hẳn nên một số chung là chưa đủ). Hướng `$` (thiếu kinh tế) là ghi chú trạng thái, không bao giờ bị phạt. Có phạt thì bỏ phạt cộng `only_plans` ở `augment_combos.json` (không tính hai lần). Rỗng = điểm không đổi một byte |
+| Replay | Phần giảm do phạt hiện riêng là "lệch hướng lõi" ở bảng chi tiết điểm, không rơi vào "khác" |
+| Trang gắn | Hub tab Duyệt & gắn nhãn → **Nhãn hướng** (`/review/plan-labels/`) |
 
 ## Related
 

@@ -24,7 +24,7 @@ import numpy as np
 
 from ..capture.regions import ScreenRegions
 from .bands import Band
-from .viewmodel import PlanLineVM, SlotVM, VerdictVM, compact_chips, compact_verdict
+from .viewmodel import CardLabelVM, SlotVM, VerdictVM, compact_chips, compact_verdict
 
 Rect = tuple[int, int, int, int]                 # left, top, right, bottom
 
@@ -109,20 +109,16 @@ def badge_text(slot: SlotVM) -> str:
     return f"{rank}{slot.score_text}{mark}"
 
 
-def plan_pills(plans: Sequence[PlanLineVM]) -> dict[int, list[tuple[str, str, bool]]]:
-    """O -> [(ten huong, khoa huong, dong phu?)] cua cac huong chon o do. Thuan, test duoc."""
+def plan_pills(cards: Sequence[CardLabelVM]) -> dict[int, list[tuple[str, str, bool]]]:
+    """O -> [(nhan, khoa nhom, muon?)] cua cac nhan o do. Thuan, test duoc."""
     out: dict[int, list[tuple[str, str, bool]]] = {}
-    for line in plans:
-        if line.slot is None:
-            continue
-        labels = [part.strip() for part in line.label.split("/")]
-        out.setdefault(line.slot, []).extend((label, key, line.secondary)
-                                             for label, key in zip(labels, line.plans))
+    for card in cards:
+        out.setdefault(card.slot, []).append((card.text, card.group, card.borrowed))
     return out
 
 
 def compact_labels(slots: Sequence[SlotVM], verdict: VerdictVM,
-                   plans: Sequence[PlanLineVM] = ()) -> list[str]:
+                   plans: Sequence[CardLabelVM] = ()) -> list[str]:
     """Moi chuoi che do gon se ve - thuan, test duoc khong can Qt."""
     labels = [chip.text for chip in compact_chips(slots, plans)]
     if verdict.action:
@@ -175,7 +171,7 @@ def pick_borders(choice) -> list[PickBorder]:
 
 
 def paint(painter, lay: Layout, slots: Sequence[SlotVM], verdict: VerdictVM,
-          plans: Sequence[PlanLineVM] = (), mode: OverlayMode = OverlayMode.COMPACT,
+          plans: Sequence[CardLabelVM] = (), mode: OverlayMode = OverlayMode.COMPACT,
           card_borders: bool = True) -> None:
     """Ve overlay theo `mode`: OFF khong ve gi, FULL nhu cu, COMPACT la chip + mot dong.
 
@@ -237,7 +233,7 @@ def paint_borders(painter, lay: Layout, borders: Sequence[PickBorder]) -> None:
 
 
 def _paint_compact(painter, lay: Layout, slots: Sequence[SlotVM], verdict: VerdictVM,
-                   plans: Sequence[PlanLineVM], card_borders: bool = True) -> None:
+                   plans: Sequence[CardLabelVM], card_borders: bool = True) -> None:
     """Chip bac + huong duoi moi the, vien chi khi vuot ro, mot dong ket luan. Nen dac, chu >= 18 px."""
     from PyQt6 import QtCore, QtGui
 
@@ -328,7 +324,7 @@ def _paint_compact(painter, lay: Layout, slots: Sequence[SlotVM], verdict: Verdi
 
 
 def _paint_full(painter, lay: Layout, slots: Sequence[SlotVM], verdict: VerdictVM,
-                plans: Sequence[PlanLineVM] = (), card_borders: bool = True) -> None:
+                plans: Sequence[CardLabelVM] = (), card_borders: bool = True) -> None:
     """Ve huy hieu, vien o duoc khuyen, vong nut doi, nhan huong va widget ket luan."""
     from PyQt6 import QtCore, QtGui
 
@@ -403,10 +399,10 @@ def _paint_full(painter, lay: Layout, slots: Sequence[SlotVM], verdict: VerdictV
         total = sum(widths) + gap * (len(widths) - 1)
         x = (left + right) / 2 - total / 2
         y = bottom + 3                               # ngay duoi o chu, khong de len mo ta
-        for (label, key, secondary), w in zip(pills, widths):
+        for (label, key, borrowed), w in zip(pills, widths):
             color = QtGui.QColor(theme.plan_color(key))
             fill = QtGui.QColor(color)
-            fill.setAlpha(110 if secondary else 235)     # dong phu: vien mo hon
+            fill.setAlpha(110 if borrowed else 235)      # nhan muon: vien mo hon
             painter.setPen(QtCore.Qt.PenStyle.NoPen)
             painter.setBrush(fill)
             rect = QtCore.QRectF(x, y, w, ph)

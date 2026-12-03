@@ -50,7 +50,7 @@ Màu trạng thái **luôn đi kèm chữ hoặc icon** ("Đạt", "3 cảnh bá
 
 - Tab là `role="tablist"`, đổi bằng phím ←/→; tab đang mở ghi vào hash (`#features?q=…`) để F5 và chia sẻ link giữ nguyên.
 - **Tổng quan:** hàng 4 thẻ số (phiên bản · video dev/held-out · lõi theo nguồn nhãn · cảnh báo). Dưới là bảng file dữ liệu (tên, `generated_at`, patch, nguồn) và danh sách cảnh báo, mỗi dòng có nút dẫn tới chỗ xử lý. Lệnh cập nhật hiện trong khối mã có nút **Sao chép**.
-- **Duyệt & gắn nhãn:** 4 thẻ, mỗi thẻ một trang duyệt (mô tả 1 dòng, số dòng chưa duyệt, nút **Mở**). Trang playtest có ô chọn file nhãn video. Trang duyệt mở **cùng tab** tại `/review/<tên>/`, có thanh "← Hub" ở trên. Khối **Áp bản duyệt** nằm riêng cuối tab: nút "Chạy thử" (chính) → báo cáo → nút "Ghi" màu đỏ, phải xác nhận.
+- **Duyệt & gắn nhãn:** 4 thẻ duyệt cũ + thẻ **Nhãn hướng** (2026-12-04, `/review/plan-labels/`, ghi `data/augment_plan_labels.json`), mỗi thẻ một trang duyệt (mô tả 1 dòng, số dòng chưa duyệt, nút **Mở**). Trang playtest có ô chọn file nhãn video. Trang duyệt mở **cùng tab** tại `/review/<tên>/`, có thanh "← Hub" ở trên. Khối **Áp bản duyệt** nằm riêng cuối tab: nút "Chạy thử" (chính) → báo cáo → nút "Ghi" màu đỏ, phải xác nhận.
 - **Bảng đặc trưng:** thanh lọc (ô tìm + chip lọc loại, nguồn nhãn, vòng, `econ_type`; chip xuống dòng khi hẹp). Bảng dính tiêu đề, sắp xếp được (`aria-sort`), cột số căn phải. Bấm dòng mở ngăn chi tiết bên phải (mô tả tiếng Anh, nguồn từng trường); `Esc` đóng.
 - **Đánh giá:** 3 thẻ job (tên, thời gian chạy ước tính, lần chạy gần nhất + kết quả). Khi chạy: nút khoá, hiện "Đang chạy… 2 s", các job khác bị khoá kèm lý do. Xong: khối stdout cuộn được, đánh dấu Đạt/Lỗi bằng chữ.
 
