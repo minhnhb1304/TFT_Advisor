@@ -132,6 +132,24 @@
            padding: var(--s-2) var(--s-3); max-width: 360px; }
   .toast.bad { border-left-color: var(--c-bad); }
 
+  .banner { display: flex; gap: var(--s-3); align-items: flex-start; border: 1px solid var(--c-warn); border-left-width: 3px;
+            background: #422006; border-radius: var(--radius); padding: var(--s-3) var(--s-4); }
+  .banner.open { border-color: var(--c-bad); background: #450A0A; }
+  .banner svg { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--c-warn); }
+  .banner.open svg { color: #F87171; }
+  .banner p { margin: var(--s-1) 0 0; }
+  .badge.lock { border-color: var(--c-warn); color: #FCD34D; }
+  a.badge { text-decoration: none; }
+  .badge.lock svg { width: 12px; height: 12px; }
+  .badge.unlocked { border-color: var(--c-bad); color: #FCA5A5; }
+  ul.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-1); }
+  .steps { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+  .step-no { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: var(--c-muted); align-items: center;
+             justify-content: center; font-size: 12px; font-weight: 600; margin-right: var(--s-2); }
+  dialog label { display: grid; gap: var(--s-1); margin-top: var(--s-3); font-size: 13px; color: var(--c-fg-dim); }
+  dialog input { min-height: 36px; background: var(--c-header); color: var(--c-fg); border: 1px solid var(--c-border);
+                 border-radius: var(--radius); padding: 0 var(--s-2); font: 15px var(--font-mono); }
+  dialog code { font: 600 14px var(--font-mono); background: var(--c-header); padding: 1px 6px; border-radius: 4px; }
   dialog { background: var(--c-surface); color: var(--c-fg); border: 1px solid var(--c-border); border-radius: var(--radius); padding: var(--s-6); max-width: 480px; }
   dialog::backdrop { background: rgb(2 6 23 / .7); }
   dialog .actions { display: flex; justify-content: flex-end; gap: var(--s-2); margin-top: var(--s-4); }
@@ -155,6 +173,8 @@
     <g id="i-warn" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></g>
     <g id="i-bad" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></g>
     <g id="i-close" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></g>
+    <g id="i-lock" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g>
+    <g id="i-update" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></g>
     <g id="i-refresh" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></g>
   </defs>
 </svg>
@@ -163,6 +183,7 @@
   <div class="bar">
     <h1>TFT Admin Hub</h1>
     <span class="badge" id="patch-badge">patch …</span>
+    <a class="badge lock" id="lock-badge" href="#update" hidden></a>
     <span class="spacer"></span>
     <span class="badge fresh" id="fresh" title="Thời điểm sinh bảng đặc trưng lõi"><span class="dot" aria-hidden="true"></span><span id="fresh-text">đang tải…</span></span>
     <button class="btn icon" id="reload" aria-label="Tải lại dữ liệu" title="Tải lại dữ liệu"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"/></svg></button>
@@ -171,6 +192,7 @@
     <button role="tab" id="tab-overview" aria-controls="overview" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-overview"/></svg>Tổng quan <span class="count warn" id="warn-count" hidden></span></button>
     <button role="tab" id="tab-review" aria-controls="review" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-review"/></svg>Duyệt &amp; gắn nhãn</button>
     <button role="tab" id="tab-features" aria-controls="features" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-table"/></svg>Bảng đặc trưng</button>
+    <button role="tab" id="tab-update" aria-controls="update" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-update"/></svg>Cập nhật dữ liệu</button>
     <button role="tab" id="tab-eval" aria-controls="eval" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eval"/></svg>Đánh giá</button>
   </nav>
 </header>
@@ -191,7 +213,8 @@
     <div class="grid wide" id="rv-cards"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
     <section class="block card" aria-labelledby="apply-title">
       <h3 id="apply-title">Áp bản duyệt vào bảng đặc trưng</h3>
-      <p class="dim" style="margin:0">Chạy thử trước để xem lõi nào đổi. Nút <b>Ghi</b> chỉ mở sau một lần chạy thử thành công, và vẫn hỏi lại trước khi ghi <span class="mono">data/augment_features.json</span>.</p>
+      <p class="dim" style="margin:0">Chạy thử trước để xem lõi nào đổi. Nút <b>Ghi</b> chỉ mở khi dữ liệu không bị khoá và đã có một lần chạy thử thành công trong 10 phút; khi ghi phải gõ lại cụm từ xác nhận. Ghi đè <span class="mono">data/augment_features.json</span>.</p>
+      <div id="apply-lock"></div>
       <div class="actions">
         <button class="btn primary" id="apply-dry"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Chạy thử</button>
         <button class="btn danger" id="apply-write" disabled>Ghi vào bảng…</button>
@@ -219,6 +242,32 @@
     </div>
   </section>
 
+  <!-- Cap nhat du lieu -->
+  <section role="tabpanel" id="update" aria-labelledby="tab-update" hidden>
+    <div class="head"><h2>Cập nhật dữ liệu theo patch</h2><p>Kiểm độ tươi, dò patch mới, lập kế hoạch và chạy cập nhật (UC-07).</p></div>
+    <div id="up-lock"><div class="skeleton" style="min-height:64px"></div></div>
+    <section class="block"><div class="head"><h3>Độ tươi dữ liệu</h3><p class="small" id="up-fresh-meta"></p>
+      <button class="btn" id="up-recheck"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"/></svg>Kiểm lại</button></div>
+      <div id="up-fresh"><div class="skeleton"></div></div></section>
+    <div class="steps">
+      <section class="card" aria-labelledby="up-s1">
+        <h3 id="up-s1"><span class="step-no">1</span>Dò patch + lập kế hoạch</h3>
+        <p class="dim small" style="margin:0">Hỏi MetaTFT, TFT Academy, lolchess xem patch hiện tại, rồi liệt kê bước nào sẽ chạy. Chỉ đọc mạng, <b>không ghi file nào</b>, kể cả khi đang khoá.</p>
+        <div class="actions"><button class="btn primary" id="up-preview"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Dò patch</button><span id="up-preview-st" class="small" aria-live="polite"></span></div>
+        <div id="up-plan"></div>
+      </section>
+      <section class="card" aria-labelledby="up-s2">
+        <h3 id="up-s2"><span class="step-no">2</span>Chạy cập nhật</h3>
+        <p class="dim small" style="margin:0">Chạy các bước <b>run</b> của kế hoạch, ghi <span class="mono">data/</span> và <span class="mono">config/data_sources.yaml</span>. Hub tự sao lưu vào <span class="mono">.cache/admin_hub/</span> trước khi ghi.</p>
+        <ul class="checks" id="up-checks"></ul>
+        <div class="actions"><button class="btn danger" id="up-run" disabled>Cập nhật dữ liệu…</button><span id="up-run-st" class="small" aria-live="polite"></span></div>
+        <pre id="up-run-out" hidden></pre>
+      </section>
+    </div>
+    <section class="block"><h3>Lệnh tương đương</h3><p class="dim small" style="margin:0">Để chạy tay khi cần (một bước riêng, hoặc hoàn tác).</p><div id="up-cmds" class="grid wide"></div></section>
+    <section class="block"><h3>Bản sao lưu</h3><div id="up-backups"></div></section>
+  </section>
+
   <!-- Danh gia -->
   <section role="tabpanel" id="eval" aria-labelledby="tab-eval" hidden>
     <div class="head"><h2>Đánh giá</h2><p>Chấm lại trên tập development. Không chấm held-out ở đây.</p></div>
@@ -228,10 +277,11 @@
 </main>
 
 <div id="toasts" aria-live="polite" aria-atomic="false"></div>
-<dialog id="confirm" aria-labelledby="confirm-title">
-  <h3 id="confirm-title">Ghi bản duyệt vào bảng?</h3>
+<dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+  <h3 id="confirm-title"></h3>
   <p id="confirm-text"></p>
-  <div class="actions"><button class="btn" value="cancel" id="confirm-no">Huỷ</button><button class="btn danger" id="confirm-yes">Ghi</button></div>
+  <label>Gõ <code id="confirm-phrase"></code> để xác nhận<input id="confirm-input" autocomplete="off" spellcheck="false"></label>
+  <div class="actions"><button class="btn" id="confirm-no">Huỷ</button><button class="btn danger" id="confirm-yes" disabled>Ghi</button></div>
 </dialog>
 
 <script>
@@ -269,7 +319,7 @@ function errorBox(el, err, retry) {
 }
 
 /* ---------- Tab + hash ---------- */
-const TABS = ["overview", "review", "features", "eval"];
+const TABS = ["overview", "review", "features", "update", "eval"];
 const loaded = {};
 function parseHash() {
   const [tab, qs] = location.hash.slice(1).split("?");
@@ -322,6 +372,7 @@ async function loadOverview() {
   let o;
   try { o = await api("/api/overview"); } catch (err) { errorBox(stats, err, loadOverview); return; }
   $("#patch-badge").textContent = `patch ${o.patch || "?"}`;
+  if (o.freeze) renderFreeze(o.freeze);
   const gen = o.features_meta.generated_at;
   $("#fresh-text").textContent = gen ? `bảng đặc trưng: ${fmtDate(gen)}` : "chưa rõ thời điểm sinh";
   const src = o.features.by_source, total = o.features.total || 1;
@@ -395,39 +446,88 @@ async function loadReview() {
   }
 }
 
-let dryOk = false;
-async function runJob(name, extra = {}) {
+/* ---------- Job chay nen + khoa ghi ---------- */
+let FREEZE = null, applyPlan = null;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function startJob(name, extra = {}) {
   return api("/api/jobs/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ job: name, ...extra }) });
 }
+/* Bat dau job roi hoi /api/jobs toi khi xong. Loi 4xx (khoa, chua co ke hoach, go sai) nem ra ngay. */
+async function runAndWait(name, extra = {}, onTick = null) {
+  await startJob(name, extra);
+  const t0 = Date.now();
+  for (;;) {
+    await sleep(800);
+    const s = await api("/api/jobs");
+    if (onTick) onTick(Math.round((Date.now() - t0) / 1000));
+    if (!s.running) {
+      if (EV) EV = s;
+      return s.jobs.find(j => j.name === name).last;
+    }
+  }
+}
+function renderFreeze(freeze) {
+  FREEZE = freeze;
+  const b = $("#lock-badge");
+  b.hidden = false;
+  b.className = "badge " + (freeze.frozen ? "lock" : "unlocked");
+  b.innerHTML = `${icon("lock")}${freeze.frozen ? `Khoá dữ liệu ${esc(freeze.patch || "")}` : "Đang MỞ khoá ghi"}`;
+  b.title = freeze.frozen ? freeze.reason : `Đã mở khoá trong ${freeze.file}: nhớ khoá lại sau khi cập nhật`;
+  const note = $("#apply-lock");
+  if (note) note.innerHTML = freeze.frozen ? `<p class="small" style="margin:0">${status("warn", `Đang khoá dữ liệu ${freeze.patch || ""}: chạy thử được, ghi thì không.`)}</p>` : "";
+  syncApplyWrite();
+}
+function syncApplyWrite() {
+  const btn = $("#apply-write");
+  if (btn) btn.disabled = !(applyPlan && applyPlan.token && FREEZE && !FREEZE.frozen);
+}
+/* Hop thoai ghi: phai go dung cum tu server dua ra; nut Ghi chi mo khi khop. */
+function confirmTyped({ title, text, phrase }) {
+  const dlg = $("#confirm"), input = $("#confirm-input"), yes = $("#confirm-yes");
+  $("#confirm-title").textContent = title;
+  $("#confirm-text").textContent = text;
+  $("#confirm-phrase").textContent = phrase;
+  input.value = "";
+  yes.disabled = true;
+  input.oninput = () => { yes.disabled = input.value.trim() !== phrase; };
+  return new Promise(resolve => {
+    const done = ok => { dlg.close(); resolve(ok ? input.value.trim() : null); };
+    yes.onclick = () => done(true);
+    $("#confirm-no").onclick = () => done(false);
+    dlg.oncancel = () => resolve(null);
+    dlg.showModal();
+    input.focus();
+  });
+}
+const outText = r => r.stdout + (r.stderr ? "\n--- stderr ---\n" + r.stderr : "");
+
 $("#apply-dry").onclick = async () => {
   const btn = $("#apply-dry"), out = $("#apply-out"), st = $("#apply-status");
-  btn.disabled = true; $("#apply-write").disabled = true; dryOk = false;
+  btn.disabled = true; applyPlan = null; syncApplyWrite();
   st.textContent = "Đang chạy thử…";
   try {
-    const r = await runJob("apply_review_dry");
+    const r = await runAndWait("apply_review_dry");
     out.hidden = false;
-    out.textContent = r.stdout + (r.stderr ? "\n" + r.stderr : "");
-    dryOk = r.passed;
-    st.innerHTML = r.passed ? status("ok", `Chạy thử xong (${r.elapsed_s} s). Xem báo cáo rồi mới ghi.`)
-                            : status("bad", "Chạy thử báo lỗi: script sẽ không ghi. Sửa file duyệt hoặc bảng trước.");
-    $("#apply-write").disabled = !dryOk;
+    out.textContent = outText(r);
+    applyPlan = r.plan;
+    st.innerHTML = !r.passed ? status("bad", "Chạy thử báo lỗi: script sẽ không ghi. Sửa file duyệt hoặc bảng trước.")
+      : r.plan && r.plan.token ? status("ok", `Chạy thử xong (${r.elapsed_s} s). Kế hoạch giữ 10 phút.`)
+      : status("ok", `Chạy thử xong: ${r.plan ? r.plan.reason : ""}.`);
   } catch (err) { st.innerHTML = status("bad", err.message); }
-  finally { btn.disabled = false; }
+  finally { btn.disabled = false; syncApplyWrite(); }
 };
-$("#apply-write").onclick = () => {
-  $("#confirm-text").textContent = "Bảng data/augment_features.json sẽ bị ghi đè theo báo cáo chạy thử ở trên. Có thể hoàn tác bằng git.";
-  $("#confirm").showModal();
-};
-$("#confirm-no").onclick = () => $("#confirm").close();
-$("#confirm-yes").onclick = async () => {
-  $("#confirm").close();
-  const st = $("#apply-status");
-  $("#apply-write").disabled = true;
+$("#apply-write").onclick = async () => {
+  const typed = await confirmTyped({ title: "Ghi bản duyệt vào bảng đặc trưng?",
+    text: "data/augment_features.json sẽ bị ghi đè theo báo cáo chạy thử ở trên. Hub sao lưu trước khi ghi; hoàn tác được bằng git.",
+    phrase: applyPlan.phrase });
+  if (!typed) return;
+  const st = $("#apply-status"), plan = applyPlan;
+  applyPlan = null; syncApplyWrite();
   st.textContent = "Đang ghi…";
   try {
-    const r = await runJob("apply_review_write", { confirm: true });
-    $("#apply-out").textContent = r.stdout + (r.stderr ? "\n" + r.stderr : "");
-    st.innerHTML = r.passed ? status("ok", "Đã ghi bảng đặc trưng.") : status("bad", "Script từ chối ghi, xem báo cáo.");
+    const r = await runAndWait("apply_review_write", { token: plan.token, confirm_text: typed });
+    $("#apply-out").textContent = outText(r);
+    st.innerHTML = r.passed ? status("ok", `Đã ghi bảng đặc trưng. Sao lưu: ${r.backup}`) : status("bad", "Script từ chối ghi, xem báo cáo.");
     toast(r.passed ? "Đã áp bản duyệt" : "Không ghi được", !r.passed);
     delete loaded.overview; delete loaded.features;
   } catch (err) { st.innerHTML = status("bad", err.message); }
@@ -561,6 +661,98 @@ $("#ft-table").addEventListener("keydown", e => {
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && selected && !$("#confirm").open) closeDrawer(); });
 
+/* ---------- Cap nhat du lieu ---------- */
+const FRESH = { fresh: ["ok", "mới"], stale: ["warn", "cũ"], missing: ["bad", "thiếu file"], unreadable: ["bad", "không đọc được"], unknown: ["warn", "chưa rõ"] };
+let OPS = null, refreshPlan = null;
+async function loadUpdate() {
+  const box = $("#up-lock");
+  try { OPS = await api("/api/ops"); } catch (err) { errorBox(box, err, loadUpdate); return; }
+  renderFreeze(OPS.freeze);
+  const f = OPS.freeze;
+  box.innerHTML = f.frozen
+    ? `<div class="banner" role="status">${icon("lock")}<div><b>Dữ liệu đang khoá ở patch ${esc(f.patch || "?")}</b>${f.since ? ` <span class="dim small">từ ${esc(f.since)}</span>` : ""}
+        <p>${esc(f.reason)}</p><p class="small dim">Dò patch và xem kế hoạch vẫn được. Mọi thao tác ghi bị server từ chối. Hub không có nút mở khoá:
+        muốn cập nhật thật, sửa tay <span class="mono">${esc(f.file)}</span> thành <span class="mono">frozen: false</span>, khởi động lại hub, xong thì khoá lại.</p></div></div>`
+    : `<div class="banner open" role="alert">${icon("lock")}<div><b>Đang MỞ khoá ghi dữ liệu</b><p>Nhớ đặt lại <span class="mono">frozen: true</span> trong <span class="mono">${esc(f.file)}</span> sau khi cập nhật xong.</p></div></div>`;
+  const fr = OPS.freshness;
+  $("#up-fresh-meta").textContent = fr.patch ? `so với patch ${fr.patch} trong data/patch_state.json` : "chưa có data/patch_state.json";
+  $("#up-fresh").innerHTML = fr.rows.length ? `<div class="table-wrap"><table>
+    <thead><tr><th scope="col">Bảng</th><th scope="col">Trạng thái</th><th scope="col">Chi tiết</th><th scope="col">File</th></tr></thead>
+    <tbody>${fr.rows.map(r => { const v = FRESH[r.status] || ["warn", r.status];
+      return `<tr><td><b>${esc(r.dataset)}</b></td><td>${status(v[0], v[1])}</td><td class="small">${esc(r.detail)}</td><td class="mono dim">${esc(r.file)}</td></tr>`; }).join("")}</tbody></table></div>`
+    : `<div class="empty">Chưa có data/patch_state.json: chạy dò patch trước.</div>`;
+  $("#up-cmds").innerHTML = OPS.commands.map((c, i) => `<div class="card"><span class="label">${esc(c.label)}</span>
+    <div class="cmd"><pre id="ucmd-${i}">${esc(c.cmd)}</pre><button class="btn icon" data-ucopy="${i}" aria-label="Sao chép lệnh: ${esc(c.label)}">${icon("copy")}</button></div></div>`).join("");
+  $("#up-backups").innerHTML = OPS.backups.length
+    ? `<ul class="warns">${OPS.backups.map(b => `<li style="border-left-color:var(--c-border)"><span class="t mono">.cache/admin_hub/${esc(b)}</span></li>`).join("")}</ul>`
+    : `<div class="empty">Chưa có bản sao lưu nào. Hub tạo một bản trước mỗi lần ghi (giữ 5 bản mới nhất).</div>`;
+  renderChecks();
+}
+function renderChecks() {
+  if (!OPS) return;
+  const dirty = OPS.git_dirty;
+  const checks = [
+    [!OPS.freeze.frozen, OPS.freeze.frozen ? `Đang khoá ở ${OPS.freeze.patch || "?"}` : "Đã mở khoá ghi"],
+    [!!(refreshPlan && refreshPlan.token), refreshPlan && refreshPlan.token ? `Có kế hoạch cho patch ${refreshPlan.phrase} (giữ 10 phút)`
+      : refreshPlan ? `Chưa có kế hoạch: ${refreshPlan.reason}` : "Chưa dò patch (bước 1)"],
+    [Array.isArray(dirty) && !dirty.length, dirty == null ? "Không hỏi được git" : dirty.length ? `data/ có ${dirty.length} file sửa chưa commit` : "data/ sạch trên git, hoàn tác được"],
+  ];
+  $("#up-checks").innerHTML = checks.map(([ok, t]) => `<li>${status(ok ? "ok" : "bad", t)}</li>`).join("");
+  $("#up-run").disabled = !checks.every(c => c[0]);
+  $("#up-run").textContent = refreshPlan && refreshPlan.token ? `Cập nhật lên ${refreshPlan.phrase}…` : "Cập nhật dữ liệu…";
+}
+$("#up-recheck").onclick = () => { loadUpdate(); toast("Đã kiểm lại độ tươi"); };
+$("#up-cmds").addEventListener("click", async e => {
+  const btn = e.target.closest("[data-ucopy]");
+  if (!btn) return;
+  try { await navigator.clipboard.writeText($(`#ucmd-${btn.dataset.ucopy}`).textContent); toast("Đã sao chép lệnh"); }
+  catch { toast("Trình duyệt chặn sao chép, hãy bôi đen rồi Ctrl+C", true); }
+});
+function planSummary(stdout) {
+  const m = /^patch hien tai: (\S+)\s+\(phieu: (.*)\)$/m.exec(stdout);
+  const steps = [...stdout.matchAll(/^\s+(run|manual|skip)\s+(\S+)\s+(.*)$/gm)].map(x => ({ d: x[1], name: x[2], why: x[3] }));
+  return { patch: m && m[1], votes: m && m[2], steps };
+}
+$("#up-preview").onclick = async () => {
+  const btn = $("#up-preview"), st = $("#up-preview-st");
+  btn.disabled = true; refreshPlan = null; renderChecks();
+  st.textContent = "Đang dò…";
+  try {
+    const r = await runAndWait("refresh_preview", {}, s => { st.textContent = `Đang dò… ${s} s`; });
+    refreshPlan = r.plan;
+    const p = planSummary(r.stdout), frozenAt = OPS && OPS.freeze.patch;
+    const n = d => p.steps.filter(x => x.d === d).length;
+    st.innerHTML = r.passed ? status("ok", `Xong (${r.elapsed_s} s)`) : status("bad", r.label);
+    $("#up-plan").innerHTML = (p.patch ? `<p style="margin:0">Patch hiện tại: <b class="mono">${esc(p.patch)}</b> <span class="dim small">phiếu: ${esc(p.votes)}</span></p>
+      ${frozenAt && p.patch !== frozenAt ? `<p class="small" style="margin:0">${status("warn", `Khác patch đang khoá (${frozenAt}): cập nhật sẽ thay dữ liệu ${frozenAt}.`)}</p>` : ""}
+      <p class="small dim" style="margin:0">${n("run")} bước chạy · ${n("manual")} bước làm tay · ${n("skip")} bỏ qua</p>
+      <div class="table-wrap" style="max-height:320px"><table><thead><tr><th scope="col">Bước</th><th scope="col">Quyết định</th><th scope="col">Lý do</th></tr></thead>
+      <tbody>${p.steps.map(x => `<tr><td class="mono">${esc(x.name)}</td><td>${x.d === "run" ? status("warn", "chạy") : x.d === "manual" ? status("bad", "làm tay") : '<span class="dim small">bỏ qua</span>'}</td>
+        <td class="small">${esc(x.why)}</td></tr>`).join("")}</tbody></table></div>` : "")
+      + `<details><summary class="small dim">Kết quả đầy đủ</summary><pre>${esc(outText(r))}</pre></details>`;
+  } catch (err) { st.innerHTML = status("bad", err.message); }
+  finally { btn.disabled = false; renderChecks(); }
+};
+$("#up-run").onclick = async () => {
+  const plan = refreshPlan;
+  const typed = await confirmTyped({ title: `Cập nhật dữ liệu lên patch ${plan.phrase}?`,
+    text: `Các bước "chạy" trong kế hoạch sẽ ghi đè data/ và config/data_sources.yaml. Hub sao lưu trước vào .cache/admin_hub/; hoàn tác bằng git checkout -- data config/data_sources.yaml.`,
+    phrase: plan.phrase });
+  if (!typed) return;
+  const st = $("#up-run-st"), out = $("#up-run-out");
+  refreshPlan = null; renderChecks();
+  st.textContent = "Đang cập nhật…";
+  try {
+    const r = await runAndWait("refresh_run", { token: plan.token, confirm_text: typed }, s => { st.textContent = `Đang cập nhật… ${s} s`; });
+    out.hidden = false;
+    out.textContent = outText(r);
+    st.innerHTML = r.passed ? status("ok", `Xong. Sao lưu: ${r.backup}`) : status("bad", `${r.label}. Sao lưu: ${r.backup}`);
+    for (const k in loaded) delete loaded[k];
+    loaded.update = true;
+    loadUpdate();
+  } catch (err) { st.innerHTML = status("bad", err.message); }
+};
+
 /* ---------- Danh gia ---------- */
 let EV = null;
 async function loadEval() {
@@ -570,7 +762,7 @@ async function loadEval() {
 }
 function lastLine(r) {
   if (!r) return `<span class="sub">Chưa chạy trong phiên này.</span>`;
-  return `${r.passed ? status("ok", "Đạt") : status("bad", r.exit_code == null ? "Quá thời gian" : `Lỗi (mã ${r.exit_code})`)}
+  return `${status(r.passed ? "ok" : "bad", r.label || (r.passed ? "Đạt" : "Lỗi"))}
     <span class="sub num">${esc(fmtDate(r.finished_at))} · ${r.elapsed_s} s</span>`;
 }
 function renderEval(running = null) {
@@ -585,30 +777,27 @@ function renderEval(running = null) {
 function showResult(r, title) {
   $("#ev-out-title").textContent = `Kết quả: ${title}`;
   $("#ev-out").innerHTML = `<div style="display:flex;gap:12px;align-items:center;margin-bottom:8px">${lastLine(r)}<span class="sub mono">${esc(r.log)}</span></div>
-    <pre>${esc(r.stdout)}${r.stderr ? "\n--- stderr ---\n" + esc(r.stderr) : ""}</pre>`;
+    <pre>${esc(outText(r))}</pre>`;
 }
 $("#ev-cards").addEventListener("click", async e => {
   const show = e.target.closest("[data-show]");
   if (show) { const j = EV.jobs.find(x => x.name === show.dataset.show); showResult(j.last, j.title); return; }
   const btn = e.target.closest("[data-run]");
   if (!btn) return;
-  const name = btn.dataset.run, job = EV.jobs.find(x => x.name === name);
+  const name = btn.dataset.run, title = EV.jobs.find(x => x.name === name).title;
   renderEval(name);
-  const started = Date.now();
-  const tick = setInterval(() => {
-    const b = document.querySelector(`[data-run="${name}"]`);
-    if (b) b.lastChild.textContent = `Đang chạy… ${Math.round((Date.now() - started) / 1000)} s`;
-  }, 1000);
   try {
-    const r = await runJob(name);
-    job.last = r;
-    showResult(r, job.title);
-    toast(r.passed ? `${job.title}: xong` : `${job.title}: lỗi`, !r.passed);
+    const r = await runAndWait(name, {}, s => {
+      const b = document.querySelector(`[data-run="${name}"]`);
+      if (b) b.lastChild.textContent = `Đang chạy… ${s} s`;
+    });
+    showResult(r, title);
+    toast(r.passed ? `${title}: xong` : `${title}: ${r.label}`, !r.passed);
   } catch (err) { toast(err.message, true); }
-  finally { clearInterval(tick); renderEval(); }
+  finally { renderEval(); }
 });
 
-const LOADERS = { overview: loadOverview, review: loadReview, features: loadFeatures, eval: loadEval };
+const LOADERS = { overview: loadOverview, review: loadReview, features: loadFeatures, update: loadUpdate, eval: loadEval };
 loadOverview(); loaded.overview = true;
 showTab(parseHash().tab);
 </script>

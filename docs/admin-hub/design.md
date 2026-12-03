@@ -43,7 +43,7 @@ Màu trạng thái **luôn đi kèm chữ hoặc icon** ("Đạt", "3 cảnh bá
 
 ```
 ┌ TFT Admin Hub · 18.6 ──────────────── [● dữ liệu: 12-02 14:30] ┐  header dính, 48 px
-│ Tổng quan │ Duyệt & gắn nhãn │ Bảng đặc trưng │ Đánh giá        │  tab, gạch chân 2 px khi chọn
+│ Tổng quan │ Duyệt │ Bảng đặc trưng │ Cập nhật dữ liệu │ Đánh giá  │  tab, gạch chân 2 px khi chọn
 ├──────────────────────────────────────────────────────────────────┤
 │ nội dung tab                                                     │
 ```
@@ -77,3 +77,4 @@ Màu trạng thái **luôn đi kèm chữ hoặc icon** ("Đạt", "3 cảnh bá
 
 - [overview.md](overview.md): mục tiêu, kiến trúc server, quyết định D1–D3
 - [phases.md](phases.md): các bước làm
+- [operations.md](operations.md): khoá ghi; nhãn khoá vàng ở header, nút ghi viền đỏ, hộp thoại phải gõ cụm từ

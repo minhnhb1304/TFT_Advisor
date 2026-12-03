@@ -22,6 +22,15 @@ UPDATE_COMMANDS = [
     {"label": "Sinh lại bảng đồ core", "cmd": r".venv\Scripts\python scripts\build_core_items.py"},
 ]
 
+# Tab Cap nhat du lieu: lenh tuong duong cac nut, de chay tay khi can (vd --only mot buoc).
+REFRESH_COMMANDS = [
+    {"label": "Kiểm độ tươi (offline)", "cmd": r".venv\Scripts\python scripts\refresh_data.py --check"},
+    {"label": "Dò patch + kế hoạch, không ghi", "cmd": r".venv\Scripts\python scripts\refresh_data.py --preview"},
+    {"label": "Chỉ chạy một bước", "cmd": r".venv\Scripts\python scripts\refresh_data.py --only crawl_metatft_tiers"},
+    {"label": "Hoàn tác dữ liệu sau khi cập nhật", "cmd": "git checkout -- data config/data_sources.yaml"},
+]
+STALE_STATUSES = ("stale", "missing", "unreadable")
+
 
 def load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
@@ -63,8 +72,9 @@ def playtest_summary(path: Path) -> dict:
             "placement": data.get("final_placement")}
 
 
-def build_overview(root: Path, review_report: dict | None = None) -> dict:
-    """Toan bo tab Tong quan. `review_report`: dem tu apply_review (applied/unsure/...)."""
+def build_overview(root: Path, review_report: dict | None = None, freshness: list[dict] | None = None) -> dict:
+    """Toan bo tab Tong quan. `review_report`: dem tu apply_review (applied/unsure/...);
+    `freshness`: dong cua check_all (dataset/status/detail)."""
     data_dir = root / "data"
     files = [file_meta(p, root) for p in sorted(data_dir.glob("*.json"))]
 
@@ -98,13 +108,13 @@ def build_overview(root: Path, review_report: dict | None = None) -> dict:
                      "not_live": sum(1 for r in rows.values() if r.get("live") is False)},
         "verdicts": dict(verdicts),
         "files": files,
-        "warnings": warnings(files, playtests, rows, reviews, review_report),
+        "warnings": warnings(files, playtests, rows, reviews, review_report, freshness or []),
         "commands": UPDATE_COMMANDS,
     }
 
 
 def warnings(files: list[dict], playtests: list[dict], rows: dict, reviews: dict,
-             review_report: dict | None) -> list[dict]:
+             review_report: dict | None, freshness: list[dict] = ()) -> list[dict]:
     """Moi canh bao: level (warn/bad), text, va tab dan toi cho xu ly."""
     out: list[dict] = []
     for f in files:
@@ -120,6 +130,10 @@ def warnings(files: list[dict], playtests: list[dict], rows: dict, reviews: dict
         if review_report.get("applied"):
             out.append({"level": "warn", "tab": "review",
                         "text": f"{review_report['applied']} lõi có bản duyệt chưa áp vào bảng đặc trưng"})
+    stale = [f"{r['dataset']} ({r['detail']})" for r in freshness if r.get("status") in STALE_STATUSES]
+    if stale:
+        out.append({"level": "warn", "tab": "update",
+                    "text": f"{len(stale)} bảng cũ hơn patch đang lưu: {'; '.join(stale)}"})
     unreviewed = [a for a in rows if a not in reviews]
     if unreviewed:
         out.append({"level": "warn", "tab": "review", "text": f"{len(unreviewed)} lõi chưa được duyệt"})

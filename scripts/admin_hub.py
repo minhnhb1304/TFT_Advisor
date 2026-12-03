@@ -26,9 +26,12 @@ import review_core_items  # noqa: E402
 import review_item_labels  # noqa: E402
 import review_playtest_labels  # noqa: E402
 from src.admin_hub.features_table import build_feature_rows  # noqa: E402
+from src.admin_hub.guard import git_dirty  # noqa: E402
 from src.admin_hub.jobs import EVAL_JOBS, JobRunner  # noqa: E402
-from src.admin_hub.overview import build_overview, load_json  # noqa: E402
+from src.admin_hub.overview import REFRESH_COMMANDS, build_overview, load_json  # noqa: E402
 from src.admin_hub.server import Feature, Reply, Router, json_reply, serve  # noqa: E402
+from src.knowledge.data_freshness import check_all  # noqa: E402
+from src.utils.settings import Settings  # noqa: E402
 
 PAGE = Path(__file__).resolve().parent / "admin_hub" / "index.html"
 FEATURES = ROOT / "data" / "augment_features.json"
@@ -45,6 +48,16 @@ def review_report() -> dict:
             "invalid": len(report["invalid"])}
 
 
+def freshness() -> dict:
+    """Do tuoi tung bang so voi data/patch_state.json (offline, chi doc)."""
+    state, results = check_all(Settings.load(ROOT / "config" / "settings.yaml"))
+    return {"patch": state.current_patch if state else None,
+            "released_at": state.released_at if state else None,
+            "rows": [{"dataset": r.dataset, "status": r.status, "detail": r.detail,
+                      "file": r.path.relative_to(ROOT).as_posix() if ROOT in r.path.parents else str(r.path)}
+                     for r in results]}
+
+
 def feature_rows() -> list[dict]:
     reviews = load_json(REVIEWS).get("reviews", {}) if REVIEWS.is_file() else {}
     items = load_json(LOCALE).get("items", []) if LOCALE.is_file() else []
@@ -59,7 +72,6 @@ def safe_summary(feature: Feature) -> dict:
 
 
 def build_router(jobs: JobRunner | None = None) -> Router:
-    jobs = jobs or JobRunner(ROOT)
     router = Router()
     pages: dict[str, Feature] = {
         "features": review_augment_features.make_feature(),
@@ -73,6 +85,12 @@ def build_router(jobs: JobRunner | None = None) -> Router:
         """Sau khi ap ban duyet, trang duyet dac trung phai so voi bang MOI."""
         pages["features"] = review_augment_features.make_feature()
         router.mount("/review/features/", pages["features"])
+
+    def job_done(result: dict) -> None:
+        if result.get("job") == "apply_review_write" and result.get("passed"):
+            reload_features_page()
+
+    jobs = jobs or JobRunner(ROOT, on_done=job_done)
     router.add_resolver(review_playtest_labels.playtest_resolver)
 
     def page(_path, _query, _payload) -> Reply:
@@ -83,8 +101,13 @@ def build_router(jobs: JobRunner | None = None) -> Router:
             report = review_report()
         except Exception as exc:  # noqa: BLE001
             report = {"invalid": 0, "error": str(exc)}
-        data = build_overview(ROOT, report)
+        try:
+            fresh = freshness()
+        except Exception as exc:  # noqa: BLE001
+            fresh = {"patch": None, "rows": [], "error": str(exc)}
+        data = build_overview(ROOT, report, fresh["rows"])
         data["review_report"] = report
+        data["freeze"] = jobs.freeze()
         return json_reply(200, data)
 
     def review_pages(_path, _query, _payload) -> Reply:
@@ -100,9 +123,12 @@ def build_router(jobs: JobRunner | None = None) -> Router:
 
     def job_run(_path, _query, payload) -> Reply:
         code, result = jobs.run(payload if isinstance(payload, dict) else {})
-        if result.get("job") == "apply_review_write" and result.get("passed"):
-            reload_features_page()
         return json_reply(code, result)
+
+    def ops(_path, _query, _payload) -> Reply:
+        backups = sorted((p.name for p in (ROOT / ".cache" / "admin_hub").glob("backup-*") if p.is_dir()), reverse=True)
+        return json_reply(200, {"freeze": jobs.freeze(), "freshness": freshness(), "git_dirty": git_dirty(ROOT),
+                                "backups": backups, "commands": REFRESH_COMMANDS})
 
     router.route("GET", "/", page)
     router.route("GET", "/index.html", page)
@@ -110,6 +136,7 @@ def build_router(jobs: JobRunner | None = None) -> Router:
     router.route("GET", "/api/review-pages", review_pages)
     router.route("GET", "/api/features", features)
     router.route("GET", "/api/jobs", job_status)
+    router.route("GET", "/api/ops", ops)
     router.route("POST", "/api/jobs/run", job_run)
     return router
 

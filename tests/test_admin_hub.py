@@ -1,14 +1,12 @@
-"""Tab Tong quan, bang dac trung va job cua admin hub (src/admin_hub/). Khong bat server,
-khong chay script that: job dung runner gia."""
+"""Tab Tong quan va bang dac trung cua admin hub (src/admin_hub/). Khong bat server.
+Job va khoa ghi: tests/test_admin_hub_jobs.py."""
 
 from __future__ import annotations
 
 import json
-import subprocess
 from pathlib import Path
 
 from src.admin_hub.features_table import build_feature_rows, short_source
-from src.admin_hub.jobs import JOBS, JobRunner, command
 from src.admin_hub.overview import build_overview, file_meta
 
 
@@ -65,6 +63,10 @@ def test_build_overview_counts_and_warnings(tmp_path):
     assert "1 lõi đánh dấu" in texts                     # A2 unsure
     assert "a" in texts and "còn màn chưa duyệt" in texts
     assert {w["level"] for w in o["warnings"]} == {"bad", "warn"}
+    stale_rows = [{"dataset": "meta_comps", "status": "stale", "detail": "patch 18.5 < 18.6"},
+                  {"dataset": "name_index", "status": "fresh", "detail": "set TFTSet18"}]
+    upd = [w for w in build_overview(tmp_path, None, stale_rows)["warnings"] if w["tab"] == "update"]
+    assert len(upd) == 1 and "meta_comps (patch 18.5 < 18.6)" in upd[0]["text"]
 
 
 def test_build_overview_without_report_or_files(tmp_path):
@@ -90,53 +92,3 @@ def test_build_feature_rows_joins_review_and_desc():
     assert [r["api_name"] for r in rows] == ["A", "B"]
     assert rows[0]["desc"] == "Gain 3 gold" and rows[1]["desc"] == ""
     assert (rows[1]["verdict"], rows[1]["note"], rows[1]["source"]["kind"]) == ("wrong", "n", "llm")
-
-
-class FakeRun:
-    def __init__(self, code=0, out="ok\n", timeout=False):
-        self.calls, self.code, self.out, self.timeout = [], code, out, timeout
-
-    def __call__(self, cmd, **kw):
-        self.calls.append((cmd, kw))
-        if self.timeout:
-            raise subprocess.TimeoutExpired(cmd, kw["timeout"], output=b"partial")
-        return subprocess.CompletedProcess(cmd, self.code, self.out, "")
-
-
-def test_jobs_reject_unknown_and_unconfirmed_write(tmp_path):
-    fake = FakeRun()
-    runner = JobRunner(tmp_path, tmp_path / "logs", fake)
-    assert runner.run({"job": "rm -rf"})[0] == 400
-    assert runner.run({"job": ["plan_advice"]})[0] == 400
-    assert runner.run({"job": "apply_review_write"})[0] == 400
-    assert runner.run({"job": "apply_review_write", "confirm": "yes"})[0] == 400
-    assert fake.calls == []
-    code, res = runner.run({"job": "apply_review_write", "confirm": True})
-    assert code == 200 and res["passed"]
-    assert fake.calls[0][0][-2:] == [str(tmp_path / "scripts/apply_manual_review.py"), "--write"]
-
-
-def test_job_command_lines():
-    root = Path("R")
-    assert command(JOBS["plan_advice"], root)[1:] == [str(root / "scripts/eval_plan_advice.py")]
-    assert command(JOBS["offline_eval"], root)[1:] == [str(root / "scripts/run_evaluation.py")]
-    assert command(JOBS["apply_review_dry"], root)[1:] == [str(root / "scripts/apply_manual_review.py")]
-    assert all(not j.writes for n, j in JOBS.items() if n != "apply_review_write")
-
-
-def test_job_logs_and_busy(tmp_path):
-    runner = JobRunner(tmp_path, tmp_path / "logs", FakeRun(code=1, out="fail"))
-    code, res = runner.run({"job": "item_reading"})
-    assert code == 200 and res["passed"] is False and res["exit_code"] == 1
-    assert (tmp_path / res["log"]).read_text(encoding="utf-8") == "fail"
-    assert runner.status()["jobs"][1]["last"]["exit_code"] == 1
-    runner.lock.acquire()
-    runner.running = "plan_advice"
-    assert runner.run({"job": "item_reading"})[0] == 409
-
-
-def test_job_timeout(tmp_path):
-    runner = JobRunner(tmp_path, tmp_path / "logs", FakeRun(timeout=True))
-    code, res = runner.run({"job": "offline_eval"})
-    assert code == 200 and res["exit_code"] is None and "quá 120 s" in res["stderr"]
-    assert res["stdout"] == "partial"

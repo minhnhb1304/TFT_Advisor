@@ -1,6 +1,6 @@
 # Admin Hub Phases
 
-Tổng khoảng 3,5 ngày, dự kiến 22–26/11/2026, trên nhánh `feat/admin-hub`. **Trạng thái 2026-12-03: P1–P6 xong** (1297 test xanh); còn bạn kiểm tay lưu/hoàn tác ở từng trang duyệt. Mỗi phase một commit, `pytest` xanh trước khi sang phase sau. Giao diện theo [design.md](design.md).
+Tổng khoảng 3,5 ngày, dự kiến 22–26/11/2026, trên nhánh `feat/admin-hub`. **Trạng thái 2026-12-03: P1–P7 xong** (1309 test xanh); còn bạn kiểm tay lưu/hoàn tác ở từng trang duyệt. Mỗi phase một commit, `pytest` xanh trước khi sang phase sau. Giao diện theo [design.md](design.md).
 
 ## P1 · Lõi server dùng chung + feature đầu tiên (0,75 ngày)
 
@@ -62,6 +62,19 @@ Mỗi lần chỉ chạy một job (`threading.Lock`), qua `subprocess.run` vớ
 - `.gitignore` thêm `.cache/`. Ghi lệnh mở hub vào `next-steps.md`.
 - Chụp 2–3 ảnh (Tổng quan, Bảng đặc trưng, Đánh giá) vào `local_docs/bao-cao/hinh/chuong-3/`.
 - Kiểm tay toàn luồng: mở hub → dùng cả 4 trang duyệt → chạy 3 job → áp bản duyệt ở chế độ chạy thử → `git diff data/` sạch.
+
+## P7 · Cập nhật dữ liệu theo patch + khoá ghi (2026-12-03, sau khi xong P1–P6)
+
+Hub là bàn điều khiển của người vận hành: thêm tab **Cập nhật dữ liệu** (UC-07) và khoá mọi job ghi. Chi tiết: [operations.md](operations.md).
+
+| Việc | File |
+|---|---|
+| `refresh_data.py --preview`: dò patch + kế hoạch, không ghi `patch_state.json`; kế hoạch so với patch vừa dò | `scripts/refresh_data.py`, `src/knowledge/data_freshness.py` |
+| Khoá đóng băng, git sạch, mã kế hoạch, sao lưu | `src/admin_hub/guard.py`, `config/data_freeze.yaml` |
+| Job chạy nền + trang hỏi tiến độ; job ghi qua 4 lớp | `src/admin_hub/jobs.py` |
+| Tab mới, nhãn khoá ở header, hộp thoại gõ xác nhận | `scripts/admin_hub/index.html` |
+
+**Test** `tests/test_admin_hub_jobs.py`: khoá chặn mọi job ghi kể cả khi có kế hoạch hợp lệ; thiếu/hỏng file khoá = khoá; mở khoá cần khởi động lại, khoá lại có hiệu lực ngay; mã dùng một lần, quá hạn, sai họ; gõ sai; git bẩn/không hỏi được; chạy thử lỗi không cấp mã.
 
 ## Tiêu chí xong
 
