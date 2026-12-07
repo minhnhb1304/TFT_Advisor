@@ -11,7 +11,7 @@ from src.capture.regions import Region, ScreenRegions
 from src.replay import overlay, theme
 from src.replay.bands import CLOSE
 from src.replay.overlay import OverlayMode, compact_labels
-from src.replay.viewmodel import (CardLabelVM, SlotVM, VerdictVM, build_view, compact_chips,
+from src.replay.viewmodel import (CardLabelVM, ChipVM, PlanMarkVM, SlotVM, VerdictVM, build_view, compact_chips,
                                   compact_verdict)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,8 +30,8 @@ def slots(scores=(0.50, 0.46, 0.40), tiers=("A", "B", "")):
     return [SlotVM(i, f"Lõi {i}", tier=t, score=s, rank=1 + i) for i, (s, t) in enumerate(zip(scores, tiers))]
 
 
-def card(slot, group, text, borrowed=False):
-    return CardLabelVM(slot, group, text, borrowed)
+def card(slot, group, text):
+    return CardLabelVM(slot, group, text)
 
 
 def intersects(a, b) -> bool:
@@ -49,7 +49,7 @@ def test_chip_is_tier_plus_label_and_never_invents_a_tier():
 
 
 def test_at_most_one_chip_per_card_and_none_for_empty_cards():
-    labels = [card(0, "fast89", "Fast8/9"), card(0, "fast89", "Fast8/9"), card(0, "reroll", "Reroll", True)]
+    labels = [card(0, "fast89", "Fast8/9"), card(0, "fast89", "Fast8/9"), card(0, "reroll", "Reroll")]
     chips = compact_chips(slots(tiers=("A", "", "")), labels)
     assert [c.slot for c in chips] == [0]               # o 1, 2 khong bac/nhan -> khong chip
     assert chips[0].tokens == ("Fast8/9", "Reroll")     # gop, khong lap nhan
@@ -161,3 +161,37 @@ def test_run_live_mode_flag():
     assert parser.parse_args(["--mode", "off"]).mode == "off"
     with pytest.raises(SystemExit):
         parser.parse_args(["--mode", "tiny"])
+
+
+# -- dau huong (plan-selector phase 3) -------------------------------------
+
+WORST = ChipVM(0, "A", ("fast89",), ("Fast8/9",), PlanMarkVM(0, ("fast9", "fast8"), ("F9", "F8")))
+AGREE = ChipVM(0, "A", ("reroll",), ("Reroll",), PlanMarkVM(0, ("fast9", "fast8", "reroll"), ("F9", "F8", "R"), True))
+
+
+def test_chip_text_packs_tier_label_and_mark():
+    assert WORST.text == "A · Fast8/9 · ▸F9 F8"
+    assert AGREE.text == "A · Reroll · ▸Mọi hướng"
+    head, mark = overlay.chip_parts(WORST)
+    assert "".join(t for t, _ in head) == "A · Fast8/9" and "".join(t for t, _ in mark) == "▸F9 F8"
+
+
+def test_chip_wraps_to_two_rows_instead_of_cutting_text():
+    width = len                                       # 1 ky tu = 1 don vi
+    assert len(overlay.chip_rows(WORST, width, 100)) == 1
+    rows = overlay.chip_rows(WORST, width, 10)
+    assert len(rows) == 2 and "".join(t for r in rows for t, _ in r) == "A · Fast8/9▸F9 F8"
+    only_mark = ChipVM(0, "", (), (), WORST.mark)
+    assert len(overlay.chip_rows(only_mark, width, 1)) == 1   # mot phan thi khong tach
+
+
+@pytest.mark.parametrize("make,size", [(default_regions, (1920, 1080)), (regions_16_10, (1728, 1080)),
+                                       (default_regions, (1600, 900))])
+def test_second_chip_row_and_full_mark_row_stay_in_the_gap(make, size):
+    lay = overlay.layout(make(), *size)
+    ph = max(10, int(lay.badge_h * 0.8))
+    for chip, card, reroll in zip(lay.chips, lay.cards, lay.rerolls):
+        upper_top = chip[1] - (chip[3] - chip[1] + overlay.CHIP_ROW_GAP)
+        assert upper_top > card[3]                    # dong tren khong de o mo ta
+        assert ph <= chip[3] - chip[1]                # che do day du: hang nhan + dau huong nam gon trong khe chip
+

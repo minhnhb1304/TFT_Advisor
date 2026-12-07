@@ -45,6 +45,8 @@ def state_of(screen: ScreenLabel) -> GameState:
         stage=screen.stage,
         streak=int(hud.get("streak") or 0),
         active_traits=dict(screen.traits or {}),
+        # HUD khong doc duoc -> gia tri mac dinh o tren chi la placeholder, khong phai so that.
+        unread=tuple(k for k in ("gold", "level", "hp", "xp", "xp_needed") if hud.get(k) is None),
     )
 
 

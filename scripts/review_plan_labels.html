@@ -50,6 +50,7 @@
   </select>
   <select id="f-econ" aria-label="Lọc theo econ_type"></select>
   <label class="chk"><input type="checkbox" id="f-edited"> Chỉ dòng đã sửa</label>
+  <label class="chk" title="Mọi lõi kinh tế chào ở 3-2/4-2 (cả tự động có lẫn không)"><input type="checkbox" id="f-scaling"> Lõi tiền 3-2/4-2</label>
   <label class="chk"><input type="checkbox" id="f-combat"> Hiện mọi lõi combat</label>
   <input type="search" id="f-q" placeholder="Tìm tên / api" aria-label="Tìm lõi">
   <button class="primary" id="save">Lưu (Ctrl+S)</button>
@@ -61,12 +62,16 @@
     <b>= tự động</b> là theo luật chung (cột "Tự động"). <b>Phạt hướng khác</b> (%, từ 0 đến dưới 100, để trống = không phạt) là phần bị trừ khỏi
     điểm của lõi ở mọi hướng KHÔNG thuộc nhóm của nó (phạt 25 = còn 75% điểm; không có nhãn thì phạt chung vô tác dụng).
     <b>Phạt riêng F9 / F8 / R</b> đè lên phạt chung cho từng hướng (để trống = dùng phạt chung; 0 = không phạt hướng đó),
-    dùng được cả khi lõi không có nhãn. Hướng $ (thiếu kinh tế) không bao giờ bị phạt. Lõi có phạt thì bỏ phạt
+    dùng được cả khi lõi không có nhãn.
+    <b>Vàng ngay</b> (chỉ lõi kinh tế, số nguyên ≥ 0): vàng dùng được ngay vòng này, để trống = tự động (số + cách tính ghi dưới ô).
+    Quy đổi: vàng = số vàng; 1 lượt roll = 2; XP chỉ tính phần chẵn (7 XP = 6); tướng cho = giá bán (1 sao = giá tướng, 2 sao 1-cost = 3,
+    "N vàng tướng ngẫu nhiên" = N trừ 5 nếu bảo đảm 5-cost), tướng 5-cost = 0; đồ / anvil / duplicator / lõi ngẫu nhiên = 0;
+    phần trễ hoặc lặp lại (mỗi vòng, sau N vòng, khi lên cấp...) không tính (xem plan-shortage.md). Chip <b>Lõi tiền 3-2/4-2</b> lọc mọi lõi kinh tế chào ở 3-2/4-2 để duyệt tay. Lõi có phạt thì bỏ phạt
     <code>only_plans</code> trong augment_combos. Lưu chỉ ghi các dòng đã sửa vào <code id="path"></code>; mục khác giữ nguyên.
     Engine đọc file khi khởi động, sửa xong cần mở lại app / replay.
   </p>
   <div class="wrap"><table>
-    <thead><tr><th></th><th>Lõi</th><th>Lượt</th><th>Mô tả</th><th>econ_type</th><th>Tự động</th><th>Nhãn</th><th>Từ stage 4</th><th>Phạt hướng khác (%)</th><th>Phạt riêng F9 / F8 / R (%)</th><th>Ghi chú</th></tr></thead>
+    <thead><tr><th></th><th>Lõi</th><th>Lượt</th><th>Mô tả</th><th>econ_type</th><th>Tự động</th><th>Nhãn</th><th>Từ stage 4</th><th>Phạt hướng khác (%)</th><th>Phạt riêng F9 / F8 / R (%)</th><th>Vàng ngay</th><th>Ghi chú</th></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
 </main>
@@ -79,11 +84,11 @@ const valueText = v => (S.values.find(x => x.value === v) || {}).text || "không
 const baseline = r => {
   const c = r.current || {};
   const bp = c.by_plan || {}, pct = v => v == null ? "" : String(Math.round(v * 1000) / 10).replace(".", ",");
-  return {label: c.label || "", stage4: c.stage4 || "", pen: pct(c.penalty), p_fast9: pct(bp.fast9), p_fast8: pct(bp.fast8), p_reroll: pct(bp.reroll), note: c.note || ""};
+  return {label: c.label || "", stage4: c.stage4 || "", pen: pct(c.penalty), p_fast9: pct(bp.fast9), p_fast8: pct(bp.fast8), p_reroll: pct(bp.reroll), note: c.note || "", gold_now: c.gold_now == null ? "" : String(c.gold_now)};
 };
-const same = (a, b) => ["label", "stage4", "pen", "p_fast9", "p_fast8", "p_reroll", "note"].every(k => String(a[k] ?? "") === String(b[k] ?? ""));
+const same = (a, b) => ["label", "stage4", "pen", "p_fast9", "p_fast8", "p_reroll", "note", "gold_now"].every(k => String(a[k] ?? "") === String(b[k] ?? ""));
 const edit = r => edits[r.api_name];
-const hasOverride = r => { const e = edit(r); return !!(e.label || e.stage4 || [e.pen, e.p_fast9, e.p_fast8, e.p_reroll].some(x => String(x).trim()) || e.note.trim()); };
+const hasOverride = r => { const e = edit(r); return !!(e.label || e.stage4 || String(e.gold_now).trim() || [e.pen, e.p_fast9, e.p_fast8, e.p_reroll].some(x => String(x).trim()) || e.note.trim()); };
 
 // Nhap theo %, tra ve phan (0 <= p < 1) cho file.
 function parsePct(text) {
@@ -111,6 +116,7 @@ function visible(r) {
   const round = $("#f-round").value; if (round && !r.rounds.includes(round)) return false;
   const t = $("#f-econ").value;
   if (t === "__empty" ? r.econ_type.length : t && !r.econ_type.includes(t)) return false;
+  if ($("#f-scaling").checked && !(r.econ_ctl && r.rounds.some(x => x === "3-2" || x === "4-2"))) return false;
   if ($("#f-edited").checked && !(hasOverride(r) || dirty.has(r.api_name))) return false;
   const q = $("#f-q").value.trim().toLowerCase();
   return !q || `${r.name_vi} ${r.name_en} ${r.api_name}`.toLowerCase().includes(q);
@@ -120,6 +126,12 @@ const select = (api, field, withAuto, value, autoText) =>
   `<select data-api="${esc(api)}" data-f="${field}" aria-label="${field === "label" ? "Nhãn" : "Nhãn từ stage 4"}">
     <option value="">${withAuto ? "= tự động (" + esc(autoText) + ")" : "= như nhãn chính"}</option>
     ${S.values.map(v => `<option value="${v.value}"${v.value === value ? " selected" : ""}>${esc(v.text)}</option>`).join("")}</select>`;
+
+const goldNowCell = (r, e) => {
+  if (!r.econ_ctl) return `<span class="en">—</span>`;
+  return `<input class="pen" type="text" inputmode="numeric" data-api="${esc(r.api_name)}" data-f="gold_now" value="${esc(e.gold_now)}" placeholder="= ${r.gold_now_auto}" aria-label="Vàng ngay (trống = tự động)">
+    <div class="en">tự động <b>${r.gold_now_auto}</b>: ${esc(r.gold_now_why)}</div>`;
+};
 
 function rowHtml(r) {
   const e = edit(r), api = esc(r.api_name);
@@ -137,13 +149,14 @@ function rowHtml(r) {
     <td><input class="pen" type="text" inputmode="decimal" data-api="${api}" data-f="pen" value="${esc(e.pen)}" placeholder="%" aria-label="Phạt hướng khác (%)"></td>
     <td>${[["p_fast9", "F9"], ["p_fast8", "F8"], ["p_reroll", "R"]].map(([f, n]) =>
       `<input class="pen" type="text" inputmode="decimal" data-api="${api}" data-f="${f}" value="${esc(e[f])}" placeholder="${n}" title="Phạt riêng hướng ${n} (%)" aria-label="Phạt riêng ${n} (%)">`).join(" ")}</td>
+    <td>${goldNowCell(r, e)}</td>
     <td><input type="text" data-api="${api}" data-f="note" value="${esc(e.note)}" aria-label="Ghi chú"></td>
   </tr>`;
 }
 
 function render() {
   const rows = S.rows.filter(visible);
-  $("#rows").innerHTML = rows.map(rowHtml).join("") || `<tr><td colspan="11" class="counts">Không có dòng nào khớp bộ lọc.</td></tr>`;
+  $("#rows").innerHTML = rows.map(rowHtml).join("") || `<tr><td colspan="12" class="counts">Không có dòng nào khớp bộ lọc.</td></tr>`;
   counts(rows.length);
 }
 function counts(shown) {
@@ -157,14 +170,15 @@ document.addEventListener("input", ev => {
   if (!api) return;
   const r = S.rows.find(x => x.api_name === api);
   edit(r)[t.dataset.f] = t.value;
-  const bad = PEN_FIELDS.includes(t.dataset.f) ? parsePct(t.value).error : null;
+  const bad = PEN_FIELDS.includes(t.dataset.f) ? parsePct(t.value).error
+    : t.dataset.f === "gold_now" && t.value.trim() && !/^\d+$/.test(t.value.trim()) ? "Vàng ngay phải là số nguyên ≥ 0" : null;
   t.style.borderColor = bad ? "var(--bad)" : ""; t.title = bad || "";
   if (same(edit(r), baseline(r))) dirty.delete(api); else dirty.add(api);
   const tr = document.getElementById("r-" + api);
   if (tr) tr.className = dirty.has(api) ? "dirty" : (hasOverride(r) ? "edited" : "");
   counts();
 });
-for (const id of ["#f-round", "#f-econ", "#f-edited", "#f-combat"]) $(id).addEventListener("change", render);
+for (const id of ["#f-round", "#f-econ", "#f-edited", "#f-scaling", "#f-combat"]) $(id).addEventListener("change", render);
 $("#f-q").addEventListener("input", render);
 
 window.addEventListener("beforeunload", ev => { if (dirty.size) { ev.preventDefault(); ev.returnValue = ""; } });
@@ -173,10 +187,11 @@ async function save() {
   const st = $("#status"), rows = {}, bad = [];
   for (const api of dirty) {
     const e = edit(S.rows.find(r => r.api_name === api)), p = {};
-    const err = PEN_FIELDS.map(k => (p[k] = parsePct(e[k])).error).find(Boolean);
+    const err = PEN_FIELDS.map(k => (p[k] = parsePct(e[k])).error).find(Boolean)
+      || (e.gold_now.trim() && !/^\d+$/.test(e.gold_now.trim()) ? "Vàng ngay phải là số nguyên ≥ 0" : "");
     if (err) { bad.push(`${api}: ${err}`); continue; }
     rows[api] = {label: e.label, stage4: e.stage4, penalty: p.pen.value,
-                 by_plan: {fast9: p.p_fast9.value, fast8: p.p_fast8.value, reroll: p.p_reroll.value}, note: e.note};
+                 by_plan: {fast9: p.p_fast9.value, fast8: p.p_fast8.value, reroll: p.p_reroll.value}, note: e.note, gold_now: e.gold_now.trim()};
   }
   if (bad.length) { st.className = "err"; st.textContent = bad.join("; "); return; }
   st.className = "counts"; st.textContent = "đang lưu…";

@@ -190,6 +190,9 @@ def main(argv: list[str] | None = None) -> int:
     else:
         provenance["traits"] = "từ pixel (Gemini Vision)"
 
+    # Truong chua tung thay tren HUD van la gia tri mac dinh -> danh dau `unread`, tru khi co ghi de bang co.
+    overridden = {k for k, v in (("gold", args.gold), ("level", args.level), ("hp", args.hp), ("stage", args.stage))
+                  if v is not None}
     state = GameState(
         gold=final_gold,
         level=final_level,
@@ -197,6 +200,7 @@ def main(argv: list[str] | None = None) -> int:
         stage=final_stage,
         xp=final_xp,
         active_traits=final_traits,
+        unread=tuple(f for f in reading.state.unread if f not in overridden),
     )
 
     # Choices

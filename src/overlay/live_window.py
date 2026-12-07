@@ -19,11 +19,13 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 
 from ..replay import overlay, theme
 from ..replay.overlay import OverlayMode
-from ..replay.viewmodel import build_card_labels, build_view
+from ..replay.viewmodel import apply_plan, build_card_labels, build_view, plan_marks
 
 
 class LiveOverlay(QtWidgets.QWidget):
     """Lop ve loi khuyen. Nhan su kien LiveSession qua `on_event` (luong Qt)."""
+
+    mode_changed = QtCore.pyqtSignal(object)     # phim M o preview -> cum nut cap nhat theo
 
     def __init__(self, regions: Any, preview: bool = False,
                  mode: OverlayMode = OverlayMode.COMPACT) -> None:
@@ -31,7 +33,10 @@ class LiveOverlay(QtWidgets.QWidget):
         self.regions = regions
         self.preview = preview
         self.mode = mode
-        self._advice: tuple[list, Any, list] | None = None
+        # Huong nguoi choi bam tren cum nut (None = Moi huong, D2); giu ca phien, khong luu qua lan chay.
+        self.plan_choice: str | None = None
+        self._event: Any = None
+        self._advice: tuple[list, Any, list, list] | None = None
         # Chi ve loi khuyen khi man chon loi DANG HIEN; man an tam thi giu du
         # lieu (de hien lai ngay khi mo lai) nhung khong ve len ban co.
         self.visible = False
@@ -58,18 +63,41 @@ class LiveOverlay(QtWidgets.QWidget):
             self.update()
 
         if isinstance(event, AdviceReady):
-            strip, verdict, slots = build_view(event)
-            self._advice = (slots, verdict, build_card_labels(event))
+            self._event = event
+            strip = self._compose()
             held = len(strip.held)
             self.status = f"{event.stage} · đã cầm {held} lõi" if held else f"{event.stage}"
         elif isinstance(event, Cleared):
-            self._advice = None
+            self._event = self._advice = None
             self.status = "đã rời màn chọn lõi"
         elif isinstance(event, Status):
             self.status = event.message
         elif isinstance(event, Exception):
             self.status = f"lỗi: {event}"
         self.update()
+
+    def _compose(self):
+        """Loi khuyen theo huong dang chon: Moi huong = xep hang chung + dau huong tren the."""
+        strip, verdict, slots = build_view(self._event)
+        slots, verdict = apply_plan(slots, verdict, self._event, self.plan_choice)
+        marks = plan_marks(self._event) if self.plan_choice is None else []
+        self._advice = (slots, verdict, build_card_labels(self._event), marks)
+        return strip
+
+    def set_plan(self, plan_key: str | None) -> None:
+        """Tu cum nut: doi huong, giu qua cac man sau toi khi bam doi."""
+        self.plan_choice = plan_key
+        if self._event is not None:
+            self._compose()
+        self.update()
+
+    def set_mode(self, mode: OverlayMode) -> None:
+        self.mode = mode
+        self.update()
+
+    def wants_controls(self) -> bool:
+        """Cum nut chi hien o man chon loi dang mo, co loi khuyen."""
+        return self.visible and self._event is not None
 
     def set_frame(self, image_bgr) -> None:
         """Chi dung o che do preview."""
@@ -83,8 +111,8 @@ class LiveOverlay(QtWidgets.QWidget):
     def keyPressEvent(self, event) -> None:  # noqa: N802
         """Chi cua so preview (--video) nhan phim; `M` xoay vong gon -> day du -> tat."""
         if event.key() == QtCore.Qt.Key.Key_M:
-            self.mode = self.mode.next()
-            self.update()
+            self.set_mode(self.mode.next())
+            self.mode_changed.emit(self.mode)
         else:
             super().keyPressEvent(event)
 
@@ -99,13 +127,13 @@ class LiveOverlay(QtWidgets.QWidget):
 
         if self._advice is not None and self.visible and self.mode is not OverlayMode.OFF:
             lay = overlay.layout(self.regions, w, h)
-            slots, verdict, plans = self._advice
+            slots, verdict, plans, marks = self._advice
             if verdict.action and self.mode is OverlayMode.FULL:     # che do gon tu ve nen dac
                 left, top, right, bottom = lay.verdict
                 painter.setPen(QtCore.Qt.PenStyle.NoPen)
                 painter.setBrush(QtGui.QColor(10, 13, 19, 215))
                 painter.drawRoundedRect(QtCore.QRectF(left, top, right - left, bottom - top), 8, 8)
-            overlay.paint(painter, lay, slots, verdict, plans, self.mode)
+            overlay.paint(painter, lay, slots, verdict, plans, self.mode, marks=marks)
         self._paint_status(painter, h)
         painter.end()
 

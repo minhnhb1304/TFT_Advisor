@@ -24,7 +24,7 @@ import numpy as np
 
 from ..capture.regions import ScreenRegions
 from .bands import Band
-from .viewmodel import CardLabelVM, SlotVM, VerdictVM, compact_chips, compact_verdict
+from .viewmodel import ALL_PLANS, MARK, CardLabelVM, ChipVM, PlanMarkVM, SlotVM, VerdictVM, compact_chips, compact_verdict
 
 Rect = tuple[int, int, int, int]                 # left, top, right, bottom
 
@@ -52,6 +52,7 @@ VERDICT_H = 0.078
 VERDICT_W = 0.66
 CHIP_FONT = 1 / 60                                # 18 px o khung 1080 - san chu cua che do gon
 CHIP_GAP = 0.008                                  # khe giua chip va nut doi
+CHIP_ROW_GAP = 3                                  # px giua hai dong chip khi tran be ngang the
 
 
 @dataclass(frozen=True)
@@ -109,18 +110,64 @@ def badge_text(slot: SlotVM) -> str:
     return f"{rank}{slot.score_text}{mark}"
 
 
-def plan_pills(cards: Sequence[CardLabelVM]) -> dict[int, list[tuple[str, str, bool]]]:
-    """O -> [(nhan, khoa nhom, muon?)] cua cac nhan o do. Thuan, test duoc."""
-    out: dict[int, list[tuple[str, str, bool]]] = {}
+def plan_pills(cards: Sequence[CardLabelVM]) -> dict[int, list[tuple[str, str]]]:
+    """O -> [(nhan, khoa nhom)] cua cac nhan o do. Thuan, test duoc."""
+    out: dict[int, list[tuple[str, str]]] = {}
     for card in cards:
-        out.setdefault(card.slot, []).append((card.text, card.group, card.borrowed))
+        out.setdefault(card.slot, []).append((card.text, card.group))
     return out
 
 
+Part = tuple[str, tuple[str, ...]]                # (chu, mau trai -> phai; hai mau = khoa ghep Fast8/9)
+
+
+def mark_parts(mark: PlanMarkVM) -> list[Part]:
+    """`▸F9 F8` / `▸Mọi hướng`: mui ten mo, moi token mau huong cua no."""
+    from . import theme
+
+    if mark.agree:
+        return [(MARK, (COMPACT_DIM,)), (ALL_PLANS, (rgb_css(COMPACT_TEXT),))]
+    out: list[Part] = [(MARK, (COMPACT_DIM,))]
+    for i, (key, token) in enumerate(zip(mark.plans, mark.tokens)):
+        if i:
+            out.append((" ", (COMPACT_DIM,)))
+        out.append((token, theme.plan_fills(key)))
+    return out
+
+
+def chip_parts(chip: ChipVM) -> tuple[list[Part], list[Part]]:
+    """(phan bac + nhan ban chat, phan dau huong) cua mot chip - thuan, test duoc khong can Qt."""
+    from . import theme
+
+    head: list[Part] = []
+    if chip.tier:
+        head.append((chip.tier, (tier_text_color(chip.tier),)))
+    for i, (key, token) in enumerate(zip(chip.plans, chip.tokens)):
+        if i == 0 and chip.tier:
+            head.append((" · ", (COMPACT_DIM,)))
+        elif i:
+            head.append((" ", (COMPACT_DIM,)))
+        head.append((token, theme.plan_fills(key)))
+    return head, mark_parts(chip.mark) if chip.mark else []
+
+
+def chip_rows(chip: ChipVM, width_of, max_width: float) -> list[list[Part]]:
+    """Mot dong neu vua be ngang the, khong thi hai dong (bac + nhan | dau huong). Khong bao gio cat chu (D3)."""
+    head, mark = chip_parts(chip)
+    one = head + ([(" · ", (COMPACT_DIM,))] if head and mark else []) + mark
+    if not (head and mark) or sum(width_of(t) for t, _ in one) <= max_width:
+        return [one]
+    return [head, mark]
+
+
+def rgb_css(rgb: tuple[int, ...]) -> str:
+    return "#%02x%02x%02x" % tuple(rgb[:3])
+
+
 def compact_labels(slots: Sequence[SlotVM], verdict: VerdictVM,
-                   plans: Sequence[CardLabelVM] = ()) -> list[str]:
+                   plans: Sequence[CardLabelVM] = (), marks: Sequence[PlanMarkVM] = ()) -> list[str]:
     """Moi chuoi che do gon se ve - thuan, test duoc khong can Qt."""
-    labels = [chip.text for chip in compact_chips(slots, plans)]
+    labels = [chip.text for chip in compact_chips(slots, plans, marks)]
     if verdict.action:
         labels.append(compact_verdict(verdict))
         if verdict.action == "ĐỔI" and verdict.slot is not None:
@@ -172,15 +219,16 @@ def pick_borders(choice) -> list[PickBorder]:
 
 def paint(painter, lay: Layout, slots: Sequence[SlotVM], verdict: VerdictVM,
           plans: Sequence[CardLabelVM] = (), mode: OverlayMode = OverlayMode.COMPACT,
-          card_borders: bool = True) -> None:
+          card_borders: bool = True, marks: Sequence[PlanMarkVM] = ()) -> None:
     """Ve overlay theo `mode`: OFF khong ve gi, FULL nhu cu, COMPACT la chip + mot dong.
 
     `card_borders=False` khi replay da tu ve vien goi y/da chon (`paint_borders`): tranh hai vien chong nhau.
+    `marks` = dau huong (chi khi dang o Moi huong; da chon mot huong thi rong).
     """
     if mode is OverlayMode.FULL:
-        _paint_full(painter, lay, slots, verdict, plans, card_borders)
+        _paint_full(painter, lay, slots, verdict, plans, card_borders, marks)
     elif mode is OverlayMode.COMPACT:
-        _paint_compact(painter, lay, slots, verdict, plans, card_borders)
+        _paint_compact(painter, lay, slots, verdict, plans, card_borders, marks)
 
 
 def paint_borders(painter, lay: Layout, borders: Sequence[PickBorder]) -> None:
@@ -233,7 +281,8 @@ def paint_borders(painter, lay: Layout, borders: Sequence[PickBorder]) -> None:
 
 
 def _paint_compact(painter, lay: Layout, slots: Sequence[SlotVM], verdict: VerdictVM,
-                   plans: Sequence[CardLabelVM], card_borders: bool = True) -> None:
+                   plans: Sequence[CardLabelVM], card_borders: bool = True,
+                   marks: Sequence[PlanMarkVM] = ()) -> None:
     """Chip bac + huong duoi moi the, vien chi khi vuot ro, mot dong ket luan. Nen dac, chu >= 18 px."""
     from PyQt6 import QtCore, QtGui
 
@@ -270,31 +319,37 @@ def _paint_compact(painter, lay: Layout, slots: Sequence[SlotVM], verdict: Verdi
 
     painter.setFont(font())
     metrics = painter.fontMetrics()
-    for chip in compact_chips(slots, plans):
-        if chip.slot >= len(lay.chips):
-            continue
-        left, top, right, bottom = lay.chips[chip.slot]
-        parts: list[tuple[str, str]] = []                 # (chu, mau)
-        if chip.tier:
-            parts.append((chip.tier, tier_text_color(chip.tier)))
-        for i, (key, token) in enumerate(zip(chip.plans, chip.tokens)):
-            if i == 0 and chip.tier:
-                parts.append((" · ", COMPACT_DIM))
-            elif i:
-                parts.append((" ", COMPACT_DIM))
-            parts.append((token, theme.plan_color(key)))
-        pad = (bottom - top) // 2
+
+    def paint_row(parts: list[Part], left: float, top: float, right: float, bottom: float, pad: int) -> None:
         text_w = sum(metrics.horizontalAdvance(t) for t, _ in parts)
         width = min(text_w + 2 * pad, right - left)
         box = QtCore.QRectF((left + right - width) / 2, top, width, bottom - top)
         pill(box)
         x = box.left() + (width - text_w) / 2
-        for text, color in parts:
-            painter.setPen(QtGui.QColor(color))
+        for text, colors in parts:
             w = metrics.horizontalAdvance(text)
+            if len(colors) == 1:
+                painter.setPen(QtGui.QColor(colors[0]))
+            else:                                         # khoa ghep (Fast8/9): chu hai nua mau
+                grad = QtGui.QLinearGradient(x, 0, x + w, 0)
+                for j, c in enumerate(colors):
+                    grad.setColorAt(j / len(colors), QtGui.QColor(c))
+                    grad.setColorAt((j + 1) / len(colors) - (1e-3 if j + 1 < len(colors) else 0), QtGui.QColor(c))
+                painter.setPen(QtGui.QPen(QtGui.QBrush(grad), 1))
             painter.drawText(QtCore.QRectF(x, box.top(), w + 2, box.height()),
                              QtCore.Qt.AlignmentFlag.AlignVCenter | QtCore.Qt.AlignmentFlag.AlignLeft, text)
             x += w
+
+    for chip in compact_chips(slots, plans, marks):
+        if chip.slot >= len(lay.chips):
+            continue
+        left, top, right, bottom = lay.chips[chip.slot]
+        pad = (bottom - top) // 2
+        rows = chip_rows(chip, metrics.horizontalAdvance, right - left - 2 * pad)
+        # Hai dong: dong tren (bac + nhan) dat ngay tren dong duoi, van trong khe o chu -> nut doi.
+        for row_index, parts in enumerate(rows):
+            shift = (len(rows) - 1 - row_index) * (bottom - top + CHIP_ROW_GAP)
+            paint_row(parts, left, top - shift, right, bottom - shift, pad)
 
     if reroll and verdict.slot is not None and verdict.slot < len(lay.rerolls):
         left, top, right, bottom = lay.rerolls[verdict.slot]
@@ -324,8 +379,9 @@ def _paint_compact(painter, lay: Layout, slots: Sequence[SlotVM], verdict: Verdi
 
 
 def _paint_full(painter, lay: Layout, slots: Sequence[SlotVM], verdict: VerdictVM,
-                plans: Sequence[CardLabelVM] = (), card_borders: bool = True) -> None:
-    """Ve huy hieu, vien o duoc khuyen, vong nut doi, nhan huong va widget ket luan."""
+                plans: Sequence[CardLabelVM] = (), card_borders: bool = True,
+                marks: Sequence[PlanMarkVM] = ()) -> None:
+    """Ve huy hieu, vien o duoc khuyen, vong nut doi, nhan ban chat, dau huong va widget ket luan."""
     from PyQt6 import QtCore, QtGui
 
     from . import theme
@@ -386,30 +442,60 @@ def _paint_full(painter, lay: Layout, slots: Sequence[SlotVM], verdict: VerdictV
         painter.drawText(QtCore.QRectF(x, box.top(), text_w + 4, bh),
                          QtCore.Qt.AlignmentFlag.AlignVCenter | QtCore.Qt.AlignmentFlag.AlignLeft, text)
 
-    # Nhan huong neo NGAY TREN THE (mau Blitz): duoi o chu, moi huong mot vien.
-    for slot_index, pills in plan_pills(plans).items():
-        if slot_index >= len(lay.cards):
+    # Nhan ban chat + dau huong: MOT hang trong khe giua the va nut doi (cung cho chip che do gon) -
+    # mo ta dai cua game tran xuong duoi o chu, dat ngay duoi o chu se de len chu (anh 3-2 minh_11).
+    pills_of = plan_pills(plans)
+    mark_of = {m.slot: m for m in marks}
+    ph = max(10, int(bh * 0.8))
+    for slot_index in sorted(set(pills_of) | set(mark_of)):
+        if slot_index >= len(lay.chips):
             continue
-        left, top, right, bottom = lay.cards[slot_index]
-        ph = max(10, int(bh * 0.8))
+        left, top, right, bottom = lay.chips[slot_index]
         painter.setFont(font(int(ph * 0.58), QtGui.QFont.Weight.Bold))
         metrics = painter.fontMetrics()
-        widths = [metrics.horizontalAdvance(label) + ph for label, _, _ in pills]
+        pills = pills_of.get(slot_index, [])
+        mark = mark_of.get(slot_index)
+        widths = [metrics.horizontalAdvance(label) + ph for label, _ in pills]
+        parts = mark_parts(mark) if mark else []
+        mark_w = sum(metrics.horizontalAdvance(t) for t, _ in parts) + ph if mark else 0
         gap = 4
-        total = sum(widths) + gap * (len(widths) - 1)
+        items = len(widths) + (1 if mark else 0)
+        total = sum(widths) + mark_w + gap * (items - 1)
         x = (left + right) / 2 - total / 2
-        y = bottom + 3                               # ngay duoi o chu, khong de len mo ta
-        for (label, key, borrowed), w in zip(pills, widths):
-            color = QtGui.QColor(theme.plan_color(key))
-            fill = QtGui.QColor(color)
-            fill.setAlpha(110 if borrowed else 235)      # nhan muon: vien mo hon
-            painter.setPen(QtCore.Qt.PenStyle.NoPen)
-            painter.setBrush(fill)
+        y = (top + bottom) / 2 - ph / 2
+        for (label, key), w in zip(pills, widths):
             rect = QtCore.QRectF(x, y, w, ph)
-            painter.drawRoundedRect(rect, ph / 2, ph / 2)
+            radius = ph / 2
+
+            def split(alpha: int) -> QtGui.QLinearGradient:
+                """Mau huong trai -> phai; khoa ghep (Fast8/9): hai nua cat gon o giua."""
+                fills = [QtGui.QColor(c) for c in theme.plan_fills(key)]
+                grad = QtGui.QLinearGradient(rect.topLeft(), rect.topRight())
+                for i, fill in enumerate(fills):
+                    fill.setAlpha(alpha)
+                    grad.setColorAt(i / len(fills), fill)
+                    grad.setColorAt((i + 1) / len(fills) - (1e-3 if i + 1 < len(fills) else 0), fill)
+                return grad
+
+            painter.setPen(QtCore.Qt.PenStyle.NoPen)
+            painter.setBrush(split(235))
+            painter.drawRoundedRect(rect, radius, radius)
             painter.setPen(QtGui.QColor(12, 12, 16))
             painter.drawText(rect, QtCore.Qt.AlignmentFlag.AlignCenter, label)
             x += w + gap
+        if mark:
+            # Dau huong (chi o Moi huong): nen toi + chu mau huong - khong lan voi chip nen dac cua nhan ban chat.
+            rect = QtCore.QRectF(x, y, mark_w, ph)
+            painter.setPen(QtCore.Qt.PenStyle.NoPen)
+            painter.setBrush(QtGui.QColor(*COMPACT_BG))
+            painter.drawRoundedRect(rect, ph / 2, ph / 2)
+            tx = rect.left() + ph / 2
+            for text, colors in parts:
+                w = metrics.horizontalAdvance(text)
+                painter.setPen(QtGui.QColor(colors[0]))
+                painter.drawText(QtCore.QRectF(tx, y, w + 2, ph),
+                                 QtCore.Qt.AlignmentFlag.AlignVCenter | QtCore.Qt.AlignmentFlag.AlignLeft, text)
+                tx += w
 
     if reroll and verdict.slot is not None and verdict.slot < len(lay.rerolls):
         left, top, right, bottom = lay.rerolls[verdict.slot]

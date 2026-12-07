@@ -44,6 +44,9 @@ def neutral_state(state: GameState) -> GameState:
         item_components=list(state.item_components),
         completed_items=list(state.completed_items),
         active_traits=dict(state.active_traits),
+        # Vang/cap/XP o day chi la moc doi chieu, khong phai so doc tu HUD: danh dau chua doc de plan_fit
+        # khong tinh "thieu tien" tren tien gia (30 vang < moc fast9 = thieu gia, lech state_effect).
+        unread=("gold", "level", "xp"),
     )
 
 

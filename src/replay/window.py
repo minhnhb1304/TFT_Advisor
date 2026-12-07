@@ -37,8 +37,13 @@ from .choice_source import ChoiceSource
 from .detail import build_detail, plan_sentence, plan_summary
 from .review import ChoiceVM, GameReviewVM, _plan_tag, _ranking, build_choice, build_guess
 from .scan import ScreenMarker
-from .viewmodel import CardLabelVM, SlotVM, VerdictVM, build_card_labels, build_plans, build_view, hud_only, with_hud, with_plan_totals
+from .viewmodel import (CardLabelVM, PlanMarkVM, SlotVM, VerdictVM, apply_plan, build_card_labels, build_plans,
+                        build_view, hud_only, plan_marks, with_hud, with_plan_totals)
 from .worker import AnalysisWorker, ScanWorker
+
+# Du lieu overlay video: (cot, ket luan, nhan ban chat, dau huong).
+OverlayData = tuple[list[SlotVM], VerdictVM, list[CardLabelVM], list[PlanMarkVM]]
+
 
 def build_session(
     regions: ScreenRegions,
@@ -152,7 +157,9 @@ class ReplayWindow(QtWidgets.QMainWindow):
         self._last_submit_t = float("-inf")
         # Overlay ve len video: (cot the, ket luan) cua lan khuyen gan nhat.
         self.overlay_mode = overlay.OverlayMode.COMPACT
-        self._overlay: tuple[list[SlotVM], VerdictVM, list[CardLabelVM]] | None = None
+        self._overlay: OverlayData | None = None
+        # Thanh chon huong: overlay video theo huong nay (D1); tab Chi tiet / Toan van van theo huong trong nhan.
+        self.plan_choice = theming.load_plan()
         self._screen_visible = False
         self._frame = None
         # P3: "Ban chon" / tong ket van. `review` giu ket qua tung man; `_screen_events` giu lan khuyen
@@ -163,7 +170,8 @@ class ReplayWindow(QtWidgets.QMainWindow):
         self._held_seen: set[str] = set()
         self._choice: ChoiceVM | None = None
         self._shown_stage = ""
-        self.show_borders = True
+        # Vien review (goi y / ban chon) tat mac dinh: overlay giu nhu mot van that, so sanh nam o panel ngoai video (nguoi choi 2026-12-07); phim A bat lai.
+        self.show_borders = False
         self.analyzing = False
         # Cache phan tich ca van (theo chi so man): ket qua nay thang ket qua phat truc tiep, vi nhay
         # giua van thi mat loi da cam o cac man truoc -> diem huong lech (minh_11 3-2: -0,05 vs -0,01).
@@ -257,6 +265,9 @@ class ReplayWindow(QtWidgets.QMainWindow):
         left = QtWidgets.QVBoxLayout()
         left.setSpacing(8)
         left.setContentsMargins(0, 0, 0, 0)
+        self.plan_bar = widgets.PlanBar(self.plan_choice)
+        self.plan_bar.changed.connect(self.set_plan_choice)
+        left.addWidget(self.plan_bar)
         self.video_label = widgets.VideoView()
         self.video_label.resized.connect(self._repaint)
         left.addWidget(self.video_label)
@@ -782,7 +793,8 @@ class ReplayWindow(QtWidgets.QMainWindow):
         if lay is not None:
             painter = QtGui.QPainter(qimg)
             # Co vien goi y/da chon thi bo vien khuyen cu cua overlay: hai vien chong nhau se roi mat.
-            overlay.paint(painter, lay, *self._overlay, mode=mode, card_borders=not borders)
+            slots, verdict, cards, marks = self._overlay
+            overlay.paint(painter, lay, slots, verdict, cards, mode=mode, card_borders=not borders, marks=marks)
             overlay.paint_borders(painter, lay, borders)
             painter.end()
         self.video_label.set_image(qimg.copy())
@@ -843,9 +855,11 @@ class ReplayWindow(QtWidgets.QMainWindow):
         view = self._present(event, status=self._status_line(event))
         self._set_overlay(view)
 
-    def _present(self, event: AdviceReady, status: str = "") -> tuple[list[SlotVM], VerdictVM, list[CardLabelVM]] | None:
-        """Do ket qua mot man vao cac panel (khong dong den overlay tren video). Tra ve (cot, ket luan, nhan tren the)."""
+    def _present(self, event: AdviceReady, status: str = "") -> OverlayData | None:
+        """Do ket qua mot man vao cac panel. Tra ve du lieu overlay video: (cot, ket luan, nhan, dau huong)
+        theo thanh chon huong - KHONG theo huong trong nhan review (D1)."""
         strip, verdict, slots = build_view(event, rarity_of=self._rarity_of)
+        shown = self._overlay_data(event, slots, verdict)
         self._current_event = event
         self._last_strip = strip
         self.strip.set_data(strip, status)
@@ -876,7 +890,23 @@ class ReplayWindow(QtWidgets.QMainWindow):
             else:
                 column.set_extra("", "")
         self._show_choice(event, self._choice)
-        return slots, verdict, build_card_labels(event)
+        return shown
+
+    def _overlay_data(self, event: AdviceReady, slots: list[SlotVM], verdict: VerdictVM) -> OverlayData:
+        """Overlay video theo huong dang chon; Moi huong (None) = xep hang chung + dau huong tren the."""
+        slots, verdict = apply_plan(slots, verdict, event, self.plan_choice)
+        marks = plan_marks(event) if self.plan_choice is None else []
+        return slots, verdict, build_card_labels(event), marks
+
+    def set_plan_choice(self, plan_key: str | None) -> None:
+        """Bam thanh chon huong: luu lai (giu qua cac man, D2) va ve lai overlay man dang hien."""
+        self.plan_choice = plan_key
+        self.plan_bar.set_plan(plan_key)
+        theming.save_plan(plan_key)
+        event = self._current_event
+        if event is not None and self._overlay is not None:
+            _, verdict, slots = build_view(event, rarity_of=self._rarity_of)
+            self._set_overlay(self._overlay_data(event, slots, verdict))
 
     def _plan_edge(self, event: AdviceReady, brief: bool = False) -> str:
         """Cau "hon nhu the nao" cua Ranking dang dung (huong da chon), cung so voi "+x so voi ke"; brief = tom tat gon."""
@@ -938,7 +968,7 @@ class ReplayWindow(QtWidgets.QMainWindow):
                              choice if choice is not None and i == choice.picked_slot else None)
         self.detail_panel.set_detail(build_detail(event, choice.plan_key if choice else None), choice)
 
-    def _set_overlay(self, value: tuple[list[SlotVM], VerdictVM, list[CardLabelVM]] | None) -> None:
+    def _set_overlay(self, value: OverlayData | None) -> None:
         """Doi noi dung overlay roi ve lai khung dang dung - video co the dang dung."""
         self._overlay = value
         self._repaint()

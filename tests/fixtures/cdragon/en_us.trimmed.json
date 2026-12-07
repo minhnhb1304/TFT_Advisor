@@ -2628,7 +2628,8 @@
    "icon": "assets/maps/tft/icons/augments/hexcore/missing-t2.tex",
    "effects": {},
    "associatedTraits": [],
-   "isAugment": true
+   "isAugment": true,
+   "live": false
   },
   {
    "apiName": "DA_BoosterPackPlusPlus",

@@ -70,7 +70,8 @@ DEFAULT_ADAPTIVE: dict[str, Any] = {
         "gold_per_buy": 4,
         "passive_xp_per_round": 2,
         "reroll_cost": 2,
-        "xp_to_next": {2: 2, 3: 6, 4: 10, 5: 20, 6: 36, 7: 56, 8: 64, 9: 64},
+        # 8 -> 9 = 68: HUD xp_needed doc o maris_05/maris_06 (18.6); lolchess 18.2 ghi 64 (cu).
+        "xp_to_next": {2: 2, 3: 6, 4: 10, 5: 20, 6: 36, 7: 56, 8: 68, 9: 64},
     },
     "item_type": {"component_weight": 0.3, "full_mass": 2.0, "exact_match_weight": 0.2},
     "emblem": {"top4_low": 0.40, "top4_high": 0.70, "min_sample_n": 200},

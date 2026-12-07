@@ -14,7 +14,7 @@ import pytest
 from PyQt6 import QtCore, QtTest, QtWidgets
 
 from src.decision.scoring.types import ComponentScore
-from src.replay import theme
+from src.replay import theme, theming
 from src.replay.bands import CLOSE, FAR, MATCH, OFF
 from src.replay.choice_source import ChoiceLabel, ChoiceSource, LabelScreen
 from src.replay.detail import build_detail, plan_parts, plan_sentence, plan_summary
@@ -193,6 +193,12 @@ def video(tmp_path_factory):
     return path
 
 
+@pytest.fixture(autouse=True)
+def _prefs(tmp_path, monkeypatch):
+    """Tuy chon cua so (theme, huong dang xem) ghi vao thu muc tam, khong dung .cache/ui_prefs.ini that."""
+    monkeypatch.setattr(theming, "PREFS_PATH", tmp_path / "ui_prefs.ini")
+
+
 @pytest.fixture
 def win(app, video):
     from src.replay.window import ReplayWindow
@@ -243,11 +249,11 @@ def test_question_mark_opens_the_key_help_and_esc_closes_only_it(win):
 
 
 def test_a_toggles_the_on_video_borders(win):
+    assert not win.show_borders                           # mac dinh tat: overlay nhu van that
+    _press(win, QtCore.Qt.Key.Key_A)
     assert win.show_borders
     _press(win, QtCore.Qt.Key.Key_A)
     assert not win.show_borders
-    _press(win, QtCore.Qt.Key.Key_A)
-    assert win.show_borders
 
 
 def test_explain_opens_detail_section_and_next_button_is_n(win):
@@ -569,3 +575,37 @@ def test_opening_score_detail_folds_plan_block_and_closing_restores_it(win):
     win.plans._lines = [object()]
     win.plans.set_folded(False)
     assert win.plans.isVisibleTo(win.plans.parentWidget())
+
+
+# -- thanh chon huong (plan-selector phase 4) ---------------------------------
+
+def test_plan_bar_moves_video_overlay_and_keeps_detail_on_the_labelled_plan(win):
+    event, real = _real(win)
+    assert win.plan_choice is None and win.plan_bar.plan() is None               # D2: mac dinh Moi huong
+    slots, verdict, _, marks = win._overlay
+    assert marks and {k for m in marks for k in m.plans} <= {"fast9", "fast8", "reroll"}
+    rankings = event.bundle.plans.rankings
+    slot_of = {c.api_names[0]: c.slot for c in event.cards}
+    for index, key in enumerate(("fast9", "fast8", "reroll"), start=1):
+        win.plan_bar.buttons()[index].click()
+        slots, verdict, _, marks = win._overlay
+        assert win.plan_choice == key and marks == []                            # da chon huong: an dau
+        if verdict.action == "CHỌN" and key in rankings:                       # huong khong co xep hang -> xep hang chung
+            assert verdict.slot == slot_of[rankings[key].top.api_name]
+            assert [s.slot for s in slots if s.recommended] == [verdict.slot]
+        assert win._choice == real                                               # D1: review giu huong trong nhan
+    assert theming.load_plan() == "reroll"                                       # luu lai, mo lai van giu
+    win.plan_bar.buttons()[0].click()
+    assert win.plan_choice is None and theming.load_plan() is None and win._overlay[3]
+
+
+def test_panel_chips_spell_out_plan_names(app):
+    """Chip panel ghi du ten huong (khop chip `Fast8/9` tren the); token o cho khac giu ngan."""
+    from src.replay.viewmodel import PlanLineVM
+    from src.replay.widgets import PlanRow
+
+    row = PlanRow()
+    row.set_data(PlanLineVM(label="Muốn lên 9 / Mạnh ngay, chơi ở 8 / Reroll",
+                            plans=["fast9", "fast8", "reroll"], api_name="X", name="X",
+                            tokens=["F9", "F8", "R"]))
+    assert [c.text() for c in row.chips] == ["Fast 9", "Fast 8", "Reroll"]

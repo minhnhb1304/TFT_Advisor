@@ -3,7 +3,7 @@
     "purpose": "Gan tay nhan huong tren the cho loi KHONG theo luat chung (docs/directional-augment/plan-labels.md, chot 2026-12-04).",
     "rule": "Luat chung (auto_group trong src/decision/scoring/plan_label.py): co XP -> fast; co luot roll -> reroll; chi vang -> khong nhan; combat khong dieu kien -> khong nhan. Bang nay ghi de luat chung, khop theo api_name; gia tri co the la {\"default\": v, \"4\": v2} de doi nhan tu stage 4.",
     "values": "fast9 = Fast9 (chi huong fast9) | fast = Fast8/9 | reroll = Reroll | none = khong nhan (tien ich trung tinh)",
-    "extended": "Dang day du: {\"group\": <gia tri hoac {default, so stage}>, \"off_plan_penalty\": 0-<1 (phan BI TRU cua tong diem o moi huong KHONG thuoc nhom cua loi; bo qua phat only_plans cua augment_combos), \"penalty_by_plan\": {\"fast9\": p, \"fast8\": p, \"reroll\": p} (phat rieng tung huong, uu tien hon phat chung, dung duoc ca khi khong co nhom), \"note\": \"..\"}. Huong $ (thieu kinh te) khong bao gio bi phat. Duyet o trang hub /review/plan-labels/.",
+    "extended": "Dang day du: {\"group\": <gia tri hoac {default, so stage}>, \"off_plan_penalty\": 0-<1 (phan BI TRU cua tong diem o moi huong KHONG thuoc nhom cua loi; bo qua phat only_plans cua augment_combos), \"penalty_by_plan\": {\"fast9\": p, \"fast8\": p, \"reroll\": p} (phat rieng tung huong, uu tien hon phat chung, dung duoc ca khi khong co nhom), \"note\": \"..\", \"gold_now\": so nguyen >= 0 (vang dung ngay vong nay cua loi kinh te, ghi de gia tri tu dong trong data/augment_gold_now.json; doi: vang=vang, 1 roll=2, XP chan, tuong cho=gia ban, tuong 5-cost/do/anvil=0, phan tre khong tinh; xem plan-shortage.md va scripts/gen_augment_gold_now.py)}. Duyet o trang hub /review/plan-labels/.",
     "roll_review": "nguoi choi duyet 2026-11-21 (bang 'Phan loai loi loai luot roll')",
     "conditional_combat": "Loi combat co dieu kien: them vao 'labels' voi fast/reroll. Mua 18.6 khong co hero augment nen de trong."
   },
@@ -45,7 +45,10 @@
     },
     "DA_CommerceCore": {
       "group": "none",
-      "note": "hợp với fast 8, reroll 3v nhưng nếu là thiếu kinh tế"
+      "note": "hợp với fast 8, reroll 3v nhưng nếu là thiếu kinh tế",
+      "penalty_by_plan": {
+        "fast9": 0.2
+      }
     },
     "DA_TradeSector": {
       "off_plan_penalty": 0.15
@@ -190,6 +193,17 @@
     },
     "DA_HeroicGrabBag": "reroll",
     "DA_HeroicGrabBagPlus": "reroll",
-    "DA_HeroicGrabBagPlusPlus": "reroll"
+    "DA_HeroicGrabBagPlusPlus": "reroll",
+    "DA_ConstructACompanion": {
+      "group": "reroll",
+      "note": "Tình huống ở 3-2/4-2: lấy khi thiếu đúng 1 key 1 vàng 3 sao; tướng 1 vàng chủ yếu có đất diễn ở reroll, fast 8/9 gần như không dùng (người chơi 2026-12-05)."
+    },
+    "DA_ForgeAFriend": {
+      "group": "reroll",
+      "note": "Tình huống ở 3-2/4-2: lấy khi thiếu đúng 1 key 1 vàng 3 sao; tướng 1 vàng chủ yếu có đất diễn ở reroll, fast 8/9 gần như không dùng (người chơi 2026-12-05)."
+    },
+    "DA_MissedConnections": {
+      "note": "Ngon cho cả Fast 8/9 (≈ 14 vàng: mỗi tướng 1 vàng một bản); hợp reroll nhưng chỉ ở mức 1 vàng - thưởng nhẹ, không cộng điểm (người chơi 2026-12-05)."
+    }
   }
 }

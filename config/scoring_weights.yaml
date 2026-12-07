@@ -101,6 +101,21 @@ tuning:
     # cong (tru neu ki nhau) THANG vao tong diem huong, khong nhan weight.
     # ~1/2, 1, 2 lan khoang cach top-1/top-2 trung vi tren dev (0.039).
     combo_strength: {info: 0.0, light: 0.02, medium: 0.04, strong: 0.08}
+    # THIEU TIEN theo huong (docs/directional-augment/plan-shortage.md, chot voi
+    # nguoi choi 2026-12-06). Moi huong co `need` theo stage (chi 3 va 4, 2-1 khong
+    # xet): {stage: {level, gold}} = phai len `level` roi CON `gold` vang.
+    #   thieu = max(0, vang len cap + gold - vang dang co); vang len cap = XP con
+    #   thieu (mau so thanh XP tren HUD, khong doc duoc thi bang duoi) + XP cac cap
+    #   sau, lam tron len goi 4 XP = 4 vang.
+    # Thieu > 0 thi loi kinh te duoc cong THANG vao tong (khong nhan weight), nhu combo:
+    #   fill  = min(vang ngay cua loi, thieu) / thieu      (data/augment_gold_now.json + ghi de)
+    #   accum = clamp01(max(econ_value,1)/3 - vang ngay/30) (phan tich luy, gia dinh)
+    #   low   = 1 - min(mang, 3)/3; mang = max(0, mau - push_hp) / life_hp
+    #   cong  = k_now * fill * ((1 - low_hp_boost) + low_hp_boost * low) + k_acc * accum * (1 - low)
+    # `calm_tempo`: thieu thi bo phan tempo_fit do mau thap / cham nhip (cu day combat) o dong huong do;
+    # giu phan uu tien loi cong don luc nhieu mau (nguoi choi: "bo cu day combat khi mau thap").
+    # Du tien thi khong cong gi, bat ke mau. Moi so la GIA DINH TIEN NGHIEM, chua fit.
+    life_hp: 10        # thua sat o stage 4 ~ 8 + 1/tuong dich con song ~ 9-11 mau = 1 mang
     plans:
       fast9:
         label: "Muốn lên 9"
@@ -109,7 +124,13 @@ tuning:
         eco: 0.20
         power: 0.0
         econ_type: {gold: 0.10, xp: 0.10, reroll: 0.02}
-        min_hp: 40
+        need: {3: {gold: 50}, 4: {level: 8, gold: 40}}
+        # Duoi push_hp: het mang du -> phai day nhanh len 9 (khong phai bo Fast 9).
+        push_hp: 30
+        push_hint: "đẩy nhanh lên 9, thiếu tiền thì lấy tiền"
+        # Thieu, it mau: cong manh nhat, uu tien tien ngay; nhieu mau: cong vua (ngay + tich luy).
+        # Thieu thi tat cu day combat cua tempo_fit ("form def lom chua chac thang ai").
+        shortage: {k_now: 0.08, k_acc: 0.03, low_hp_boost: 0.5, calm_tempo: true}
       fast8:
         label: "Mạnh ngay, chơi ở 8"
         token: "F8"   # chip ngan tren overlay (docs/ui-overhaul, Q3)
@@ -117,6 +138,9 @@ tuning:
         eco: -0.10
         power: 0.20
         econ_type: {gold: 0.07, xp: 0.05, reroll: 0.02}
+        need: {3: {gold: 30}, 4: {level: 8, gold: 30}}  # nguoi choi: len 8 con ~30 la chap nhan duoc
+        # Chi tien ngay (roll down ngay vong nay); F8 khong doi mau lay thoi gian.
+        shortage: {k_now: 0.06}
       reroll:
         label: "Reroll"
         token: "R"   # chip ngan tren overlay (docs/ui-overhaul, Q3)
@@ -127,14 +151,10 @@ tuning:
         # Tu stage 4: bai reroll da roll xong -> du eco, thieu combat.
         by_stage:
           4: {eco: -0.10, power: 0.20, econ_type: {}}
-      cash:
-        label: "Thiếu kinh tế"
-        token: "$"   # chip ngan tren overlay (docs/ui-overhaul, Q3)
-        eco: 0.20
-        power: 0.0
-        econ_type: {gold: 0.10, xp: 0.10}
-        # Cam >= 2 lo combat: dong nay uu tien eco, cac dong khac them combat.
-        short_on_cash: true
+        need: {3: {gold: 50}, 4: {level: 7, gold: 50}}
+        push_hp: 30
+        # Nhu F8 nhung nhe hon; loi tich luy van duoc cong khi con nhieu mau.
+        shortage: {k_now: 0.04, k_acc: 0.02}
   # Thuong manh core + chap loi THEO HUONG - docs/item-reading/plan-item-fit.md.
   # Cung kieu plan_fit: KHONG nam trong `weights`, chi rank_by_plan() dung, va
   # chi khi co bang data/core_items.json + doc duoc it nhat mot mon do.
@@ -203,7 +223,8 @@ comp_selector:
     gold_per_buy: 4
     passive_xp_per_round: 2
     reroll_cost: 2
-    xp_to_next: {2: 2, 3: 6, 4: 10, 5: 20, 6: 36, 7: 56, 8: 64, 9: 64}
+    # 8 -> 9 = 68: mau so HUD xp_needed doc o maris_05/maris_06 (18.6); lolchess 18.2 ghi 64 (cu).
+    xp_to_next: {2: 2, 3: 6, 4: 10, 5: 20, 6: 36, 7: 56, 8: 68, 9: 64}
 
   # Loai do: tinh tu cong thuc ghep CDragon (data/item_recipes.json). Do tank
   # KHONG chi huong - moi doi hinh deu can mot tank chinh + 2-3 tank phu.

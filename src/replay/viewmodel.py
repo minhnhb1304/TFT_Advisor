@@ -134,7 +134,7 @@ class PlanLineVM:
     plans: list[str]
     api_name: str
     name: str
-    token: str = ""                  # chip ngan cua huong dau (F9/F8/R/$), tu config huong
+    token: str = ""                  # chip ngan cua huong dau (F9/F8/R), tu config huong
     tokens: list[str] = field(default_factory=list)   # moi huong mot token, cung thu tu `plans`
     slot: int | None = None
     kind: str = ""                   # eco | combat | "" - cai gia: full bai hay full form
@@ -145,9 +145,6 @@ class PlanLineVM:
         return {"eco": "cần full bài", "combat": "full form là đủ"}.get(self.kind, "")
 
 
-CASH_PLAN = "cash"                   # `$` la ghi chu tien, khong phai huong - khong len chip live
-
-
 @dataclass(frozen=True)
 class CardLabelVM:
     """Nhan huong tren MOT the (Fast8/9 / Reroll), theo ban chat loi - xem `CardLabel` o decision."""
@@ -155,7 +152,6 @@ class CardLabelVM:
     slot: int
     group: str                       # khoa nhom = khoa mau (theme.PLAN_COLORS)
     text: str                        # viet du chu, khong dung token ngan
-    borrowed: bool = False           # khong the nao thuoc nhom -> muon the diem cao nhat (ve mo hon)
 
 
 @dataclass(frozen=True)
@@ -166,24 +162,29 @@ class ChipVM:
     tier: str = ""
     plans: tuple[str, ...] = ()      # khoa nhom nhan - de to mau
     tokens: tuple[str, ...] = ()     # Fast8/9 / Reroll, cung thu tu `plans`
+    mark: "PlanMarkVM | None" = None  # dau huong (`▸F9 F8`) - chi khi dang o Moi huong
 
     @property
     def text(self) -> str:
-        return " · ".join(part for part in (self.tier, " ".join(self.tokens)) if part)
+        parts = (self.tier, " ".join(self.tokens), self.mark.text if self.mark else "")
+        return " · ".join(part for part in parts if part)
 
 
-def compact_chips(slots: Sequence[SlotVM], cards: Sequence[CardLabelVM]) -> list[ChipVM]:
-    """<= 1 chip moi the: chu bac + nhan the. `cash` khong phai nhan the nen khong vao day."""
+def compact_chips(slots: Sequence[SlotVM], cards: Sequence[CardLabelVM],
+                  marks: Sequence["PlanMarkVM"] = ()) -> list[ChipVM]:
+    """<= 1 chip moi the: chu bac + nhan ban chat + dau huong."""
     by_slot: dict[int, dict[str, str]] = {}
     for card in cards:
         if card.text:
             by_slot.setdefault(card.slot, {}).setdefault(card.group, card.text)
+    mark_of = {m.slot: m for m in marks}
     chips: list[ChipVM] = []
     for slot in slots:
         found = by_slot.get(slot.slot, {})
         tier = (slot.tier or "").strip().upper()
-        if tier or found:
-            chips.append(ChipVM(slot.slot, tier, tuple(found), tuple(found.values())))
+        mark = mark_of.get(slot.slot)
+        if tier or found or mark:
+            chips.append(ChipVM(slot.slot, tier, tuple(found), tuple(found.values()), mark))
     return chips
 
 
@@ -191,8 +192,90 @@ def build_card_labels(event: Any) -> list[CardLabelVM]:
     """Nhan huong tren the tu `bundle.plans.cards` (luat theo ban chat loi). Chi the doc duoc o co nhan."""
     plans = getattr(getattr(event, "bundle", None), "plans", None)
     slots = {a: c.slot for c in getattr(event, "cards", []) for a in c.api_names}
-    return [CardLabelVM(slots[card.entry.api_name], card.group, card.label, card.borrowed)
+    return [CardLabelVM(slots[card.entry.api_name], card.group, card.label)
             for card in getattr(plans, "cards", None) or [] if card.entry.api_name in slots]
+
+
+# Huong co dau tren the (docs/directional-augment/plan-selector.md).
+MARK_PLANS = ("fast9", "fast8", "reroll")
+ALL_PLANS = "Mọi hướng"
+MARK = "▸"
+# Chip panel "theo hướng đi" ghi du ten huong (khop chip `Fast8/9` tren the); cho khac giu token ngan.
+PANEL_NAMES = {"fast9": "Fast 9", "fast8": "Fast 8", "reroll": "Reroll"}
+# Nut chon huong (replay + live) (docs/directional-augment/plan-selector.md): None = Moi huong (mac dinh, D2).
+PLAN_CHOICES = ((None, "Mọi hướng", "Mỗi thẻ ghi hướng nào chọn nó"),
+                ("fast9", "F9", "Muốn lên 9: viền và điểm theo hướng Fast9"),
+                ("fast8", "F8", "Mạnh ngay, chơi ở 8: viền và điểm theo hướng Fast8"),
+                ("reroll", "R", "Reroll: viền và điểm theo hướng Reroll"))
+
+
+@dataclass(frozen=True)
+class PlanMarkVM:
+    """Dau huong tren MOT the: cac huong co the nay dung dau (`▸F9 F8`); ca ba huong cung the -> `▸Mọi hướng`.
+
+    Khac nhan ban chat (`CardLabelVM`, chip nen dac ghi du chu): dau la token co mui ten tren nen toi.
+    """
+
+    slot: int
+    plans: tuple[str, ...]           # khoa huong, theo thu tu MARK_PLANS - de to mau
+    tokens: tuple[str, ...]          # F9 / F8 / R, cung thu tu `plans`
+    agree: bool = False
+
+    @property
+    def text(self) -> str:
+        return MARK + (ALL_PLANS if self.agree else " ".join(self.tokens))
+
+
+def plan_marks(event: Any) -> list[PlanMarkVM]:
+    """O nao dung dau huong nao (top cua `rankings[huong]`, chinh la cac dong theo huong). Thuan, test duoc."""
+    by_slot: dict[int, dict[str, str]] = {}
+    for line in build_plans(event):
+        if line.slot is None:
+            continue
+        for key, token in zip(line.plans, line.tokens):
+            if key in MARK_PLANS:
+                by_slot.setdefault(line.slot, {})[key] = token
+    agree = len(by_slot) == 1 and set(next(iter(by_slot.values()))) == set(MARK_PLANS)
+    out: list[PlanMarkVM] = []
+    for slot in sorted(by_slot):
+        keys = tuple(k for k in MARK_PLANS if k in by_slot[slot])
+        out.append(PlanMarkVM(slot, keys, tuple(by_slot[slot][k] for k in keys), agree))
+    return out
+
+
+def apply_plan(slots: Sequence[SlotVM], verdict: VerdictVM, event: Any,
+               plan_key: str | None) -> tuple[list[SlotVM], VerdictVM]:
+    """Cot + ket luan theo huong NGUOI CHOI chon tren thanh chon huong (None = Moi huong: giu nguyen).
+
+    Chi doi o cua loi khuyen CHON: the dung dau `rankings[plan_key]`, dai chenh = top1 - top2 cua huong do.
+    Loi khuyen DOI (chinh sach doi, cham theo xep hang chung) giu nguyen. Khong bao gio doan huong.
+    """
+    if plan_key is None:
+        return list(slots), verdict
+    from .detail import plan_sentence      # tranh vong import luc nap module
+    from .review import _plan_tag, _ranking
+    bundle = getattr(event, "bundle", None)
+    ranking, used = _ranking(bundle, plan_key)
+    if used is None:                       # khong co xep hang theo huong nay -> giu xep hang chung
+        return list(slots), verdict
+    out = with_plan_totals(slots, event, plan_key)
+    if verdict.action != "CHỌN":
+        return out, verdict
+    top = getattr(ranking, "top", None)
+    best = next((s for s in out if top is not None and s.api_name == top.api_name), None)
+    if best is None:
+        return out, verdict
+    scores = sorted((s.score for s in out if s.score is not None), reverse=True)
+    delta = scores[0] - scores[1] if len(scores) >= 2 else None
+    band = CLOSE if delta is not None and not is_clear_lead(delta) else None
+    close_slots = None
+    if band is not None:
+        runner = max((s for s in out if s.score is not None and s.slot != best.slot), key=lambda s: s.score)
+        close_slots = tuple(sorted((best.slot, runner.slot)))
+    out = [replace(s, recommended=s.slot == best.slot) for s in out]
+    return out, replace(verdict, slot=best.slot, name=best.name, delta=delta, band=band,
+                        close_slots=close_slots,
+                        edge=plan_sentence(ranking, True, _plan_tag(bundle, used).strip("()")))
 
 
 def build_plans(event: Any) -> list[PlanLineVM]:

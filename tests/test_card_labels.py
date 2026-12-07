@@ -86,36 +86,32 @@ def state() -> GameState:
 
 
 def labels_of(advice):
-    return {c.group: (c.entry.api_name, c.label, c.borrowed) for c in advice.cards}
+    return {c.group: (c.entry.api_name, c.label) for c in advice.cards}
 
 
 def test_two_cards_of_different_groups_show_both():
     advice = engine(XP, ROLL, COMBAT).rank_by_plan(["XP", "ROLL", "COMBAT"], state())
-    assert labels_of(advice) == {FAST: ("XP", "Fast8/9", False), REROLL: ("ROLL", "Reroll", False)}
+    assert labels_of(advice) == {FAST: ("XP", "Fast8/9"), REROLL: ("ROLL", "Reroll")}
 
 
 def test_same_group_shows_only_the_higher_total():
     advice = engine(XP, XP2, COMBAT).rank_by_plan(["XP", "XP2", "COMBAT"], state())
     fast = [c for c in advice.cards if c.group == FAST]
-    assert len(fast) == 1 and not fast[0].borrowed
+    assert len(fast) == 1
     other = "XP2" if fast[0].entry.api_name == "XP" else "XP"
     ranking = advice.rankings[fast[0].plan_key]
     assert fast[0].total >= next(e.total for e in ranking.entries if e.api_name == other)
 
 
-def test_group_without_a_card_falls_back_to_its_best_total_card():
+def test_group_without_a_card_shows_no_label():
     advice = engine(XP, COMBAT, COMBAT2).rank_by_plan(["XP", "COMBAT", "COMBAT2"], state())
-    got = labels_of(advice)
-    assert got[FAST][0] == "XP" and got[FAST][2] is False
-    reroll = next(c for c in advice.cards if c.group == REROLL)
-    assert reroll.borrowed and reroll.label == "Reroll"
-    best = max(advice.rankings["reroll"].entries, key=lambda e: (e.total, e.api_name))
-    assert reroll.entry.api_name == best.api_name        # the co tong diem cao nhat cua huong Reroll
+    assert labels_of(advice) == {FAST: ("XP", "Fast8/9")}        # khong muon the cho Reroll
 
 
-def test_pure_combat_offer_still_shows_each_group_as_fallback():
+def test_pure_combat_offer_shows_no_label():
     advice = engine(COMBAT, COMBAT2).rank_by_plan(["COMBAT", "COMBAT2"], state())
-    assert [c.group for c in advice.cards] == [FAST, REROLL] and all(c.borrowed for c in advice.cards)
+    assert advice.cards == []
+    assert set(advice.rankings) >= {"fast9", "fast8", "reroll"}   # diem tung huong van tinh
 
 
 def test_scores_and_per_plan_rankings_do_not_depend_on_labels():

@@ -4,7 +4,7 @@ Moi hang tach `ScoredAugment.total` cua Ranking DA DUNG de so sanh (cung Ranking
 `ChoiceVM`) thanh cac phan lay thang tu `components` va trong so cua Ranking:
 
     goc   = sum w_c * score_c      (5 thanh phan co ban)
-    huong = w_plan * (plan_fit - 0.5) + combo_delta
+    huong = w_plan * (plan_fit - 0.5) + combo_delta + shortage_delta (thieu tien)
     loi   = w_core * bonus         (hoac phan giam do "chap loi", suy tu tong)
     lech  = phan giam do phat lech huong cua loi (off_plan_penalty), nhan ca tong
     khac  = phan du; ky vong ~0, neu lon la dau hieu cong thuc engine da doi
@@ -24,7 +24,6 @@ from .review import _plan_tag, _ranking
 from .viewmodel import build_plans
 
 PLAN_FIT = "plan_fit"
-CASH_PLAN = "cash"
 RESIDUAL_SHOWN = 0.005          # duoi nguong nay phan du khong dang hien
 
 
@@ -34,7 +33,7 @@ class DetailRow:
     api_name: str
     name: str
     base: float
-    plan: float                  # delta huong (plan_fit + combo)
+    plan: float                  # delta huong (plan_fit + combo + thieu tien)
     core: float                  # delta loi (core_fit)
     other: float                 # phan du
     total: float
@@ -67,7 +66,8 @@ def _row(slot: int, entry: Any, weights: dict[str, float], name: str, with_plan:
         off_plan = entry.total - pre_total
     fit = comps.get(PLAN_FIT) if with_plan else None
     if fit is not None:
-        plan = weights.get(PLAN_FIT, 0.0) * (fit.score - 0.5) + float(fit.detail.get("combo_delta") or 0.0)
+        plan = (weights.get(PLAN_FIT, 0.0) * (fit.score - 0.5) + float(fit.detail.get("combo_delta") or 0.0)
+                + float(fit.detail.get("shortage_delta") or 0.0))
     cf = comps.get(CORE_FIT) if with_plan else None
     if cf is not None:
         off_damage = bool(cf.detail.get("off_damage"))
@@ -152,7 +152,7 @@ def borrowed_line(event: Any, plan_key: str | None) -> str:
         if line.slot is None:
             continue
         for key, token in zip(line.plans, line.tokens):
-            if key in (plan_key, CASH_PLAN) or not token or (key, line.slot) in seen:
+            if key == plan_key or not token or (key, line.slot) in seen:
                 continue
             seen.add((key, line.slot))
             parts.append(f"{token} → ô {line.slot + 1}")

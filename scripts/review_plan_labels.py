@@ -28,9 +28,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from review_augment_features import load_datatft, render_desc  # noqa: E402
 from src.admin_hub.server import Feature, atomic_write_json, serve_feature  # noqa: E402
-from src.decision.scoring.plan_label import GROUP_LABELS, VALUE_KEYS, PENALTY_PLANS, PlanLabelTable, auto_group, parse_penalty, parse_plan_penalties  # noqa: E402
+from src.decision.scoring.plan_label import GROUP_LABELS, VALUE_KEYS, PENALTY_PLANS, PlanLabelTable, auto_group, require_gold_now_file, is_gold_now_econ, parse_gold_now, parse_penalty, parse_plan_penalties  # noqa: E402
 from src.knowledge.augment_features import OFFER_ROUNDS, AugmentFeature, FeatureTable  # noqa: E402
 from src.knowledge.cdragon_client import apply_overrides  # noqa: E402
+from src.utils.settings import DEFAULT_PATH, Settings  # noqa: E402
 
 PAGE = Path(__file__).with_suffix(".html")
 LABELS = ROOT / "data/augment_plan_labels.json"
@@ -61,8 +62,11 @@ def round_rank(rounds: list[str]) -> int:
 
 
 def build_rows(features: dict[str, AugmentFeature], en_items: list[dict], vi_items: list[dict], datatft: dict,
-               icons_dir: Path) -> list[dict]:
-    """Moi loi dang chay (live) mot dong, da xep: kinh te (econ_type rong truoc) -> combat nghi co dieu kien -> con lai."""
+               icons_dir: Path, gold_auto: dict | None = None) -> list[dict]:
+    """Moi loi dang chay (live) mot dong, da xep: kinh te (econ_type rong truoc) -> combat nghi co dieu kien -> con lai.
+
+    `gold_auto` = {api: {"value", "why"}} tu data/augment_gold_now.json (scripts/gen_augment_gold_now.py).
+    """
     en = {str(i.get("apiName")): i for i in en_items if i.get("isAugment")}
     vi = {str(i.get("apiName")): i for i in vi_items if i.get("isAugment")}
     rows = []
@@ -89,6 +93,10 @@ def build_rows(features: dict[str, AugmentFeature], en_items: list[dict], vi_ite
             "candidate": bool(reasons), "reasons": reasons,
             "icon": icon.relative_to(ROOT).as_posix() if icon.is_file() and ROOT in icon.parents else None,
             "auto": GROUP_TO_VALUE.get(auto_group(feature) or ""),
+            # "Vang ngay": chi loi kinh te moi co o duyet
+            "econ_ctl": is_gold_now_econ(feature),
+            "gold_now_auto": int((gold_auto or {}).get(api, {}).get("value", 0)),
+            "gold_now_why": (gold_auto or {}).get(api, {}).get("why", ""),
         })
 
     def order(r: dict) -> tuple:
@@ -100,11 +108,12 @@ def build_rows(features: dict[str, AugmentFeature], en_items: list[dict], vi_ite
 
 
 def split_entry(raw) -> dict:
-    """Muc trong file -> {"label", "stage4", "penalty", "by_plan", "note", "extra"} cho trang (rong = "= tu dong")."""
-    out = {"label": "", "stage4": "", "penalty": None, "by_plan": {}, "note": "", "extra": {}}
+    """Muc trong file -> {"label", "stage4", "penalty", "by_plan", "note", "gold_now", "extra"} cho trang (rong = "= tu dong")."""
+    out = {"label": "", "stage4": "", "penalty": None, "by_plan": {}, "note": "", "gold_now": None, "extra": {}}
     group = raw
-    if isinstance(raw, dict) and any(k in raw for k in ("group", "off_plan_penalty", "penalty_by_plan", "note")):
+    if isinstance(raw, dict) and any(k in raw for k in ("group", "off_plan_penalty", "penalty_by_plan", "note", "gold_now")):
         group = raw.get("group")
+        out["gold_now"] = raw.get("gold_now")
         out["penalty"] = raw.get("off_plan_penalty")
         out["by_plan"] = dict(raw.get("penalty_by_plan") or {})
         out["note"] = raw.get("note") or ""
@@ -121,14 +130,17 @@ def _group_of(value: str) -> str | None:
     return PlanLabelTable({"labels": {"x": value}}).overrides["x"][0]
 
 
-def make_entry(label: str, stage4: str, penalty: float | None, by_plan: dict, note: str, extra: dict, auto: str | None):
+def make_entry(label: str, stage4: str, penalty: float | None, by_plan: dict, note: str, extra: dict, auto: str | None,
+               gold_now: int | None = None, auto_gold: int = 0):
     """Nguoc lai `split_entry`: gia tri de ghi vao file, hoac None neu khong can muc nao."""
     group = None
     if stage4 or extra:
         group = {"default": label or auto or "none", **({STAGE_KEY: stage4} if stage4 else {}), **extra}
     elif label and _group_of(label) != _group_of(auto or "none"):
         group = label
-    if penalty is None and not by_plan and not note:
+    if gold_now == auto_gold:
+        gold_now = None                       # trung gia tri tu dong: khong ghi
+    if penalty is None and not by_plan and not note and gold_now is None:
         return group
     entry: dict = {}
     if group is not None:
@@ -139,6 +151,8 @@ def make_entry(label: str, stage4: str, penalty: float | None, by_plan: dict, no
         entry["penalty_by_plan"] = by_plan
     if note:
         entry["note"] = note
+    if gold_now is not None:
+        entry["gold_now"] = gold_now
     return entry
 
 
@@ -151,6 +165,17 @@ def clean_penalty(raw) -> float | None:
         except ValueError:
             raise ValueError(f"phạt không phải số: {raw!r}") from None
     return parse_penalty(raw)
+
+
+def clean_gold_now(raw) -> int | None:
+    """Trang gui "" (tu dong) | so nguyen >= 0 (chuoi hoac so); gia tri khac -> loi."""
+    if raw is None or (isinstance(raw, str) and not raw.strip()):
+        return None
+    if isinstance(raw, str):
+        if not raw.strip().isdigit():
+            raise ValueError(f"Vàng ngay phải là số nguyên >= 0, gặp {raw!r}")
+        raw = int(raw.strip())
+    return parse_gold_now(raw)
 
 
 def clean_by_plan(raw) -> dict:
@@ -193,7 +218,7 @@ class PlanLabelsFeature(Feature):
                 "unit": "lõi đã gắn tay"}
 
     def save(self, payload) -> dict:
-        """payload = {"rows": {api: {"label", "stage4", "penalty", "by_plan", "note"}}}: chi cac dong da sua."""
+        """payload = {"rows": {api: {"label", "stage4", "penalty", "by_plan", "note", "gold_now"}}}: chi cac dong da sua."""
         edits = (payload or {}).get("rows") or {}
         errors: list[str] = []
         data = self.load()
@@ -211,11 +236,17 @@ class PlanLabelsFeature(Feature):
             try:
                 penalty = clean_penalty(edit.get("penalty"))
                 by_plan = clean_by_plan(edit.get("by_plan"))
+                current = split_entry(labels[api]) if api in labels else split_entry(None)
+                # Dong khong gui khoa `gold_now` -> giu ghi de dang luu (khong xoa ngam).
+                gold_now = clean_gold_now(edit["gold_now"]) if "gold_now" in edit else current["gold_now"]
+                if gold_now is not None and not row["econ_ctl"] and gold_now != current["gold_now"]:
+                    raise ValueError("lõi không phải lõi kinh tế, không có cột Vàng ngay")
             except ValueError as exc:
                 errors.append(f"{api}: {exc}")
                 continue
-            extra = split_entry(labels[api])["extra"] if api in labels else {}
-            entry = make_entry(label, stage4, penalty, by_plan, str(edit.get("note") or "").strip(), extra, row["auto"])
+            extra = current["extra"]
+            entry = make_entry(label, stage4, penalty, by_plan, str(edit.get("note") or "").strip(), extra, row["auto"],
+                               gold_now, row["gold_now_auto"])
             if entry is None:
                 labels.pop(api, None)
             else:
@@ -234,8 +265,10 @@ def make_feature() -> PlanLabelsFeature:
     cache = ROOT / "data/cdragon_cache"
     en = apply_overrides(json.loads((cache / "en_us.json").read_text(encoding="utf-8")), "en_us")
     vi = apply_overrides(json.loads((cache / "vi_vn.json").read_text(encoding="utf-8")), "vi_vn")
+    gold_auto = json.loads(require_gold_now_file(Settings.load(ROOT / DEFAULT_PATH).path("augment_gold_now"))
+                           .read_text(encoding="utf-8")).get("augments", {})
     rows = build_rows(features, en.get("items", []), vi.get("items", []),
-                      load_datatft(ROOT / "data/augment_rounds.datatft.json"), ROOT / "data/augment_icons")
+                      load_datatft(ROOT / "data/augment_rounds.datatft.json"), ROOT / "data/augment_icons", gold_auto)
     return PlanLabelsFeature(rows)
 
 

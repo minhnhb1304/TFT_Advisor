@@ -108,7 +108,7 @@ class Advisor:
             self.features, self.stats, config,
             core_table=CoreTable.load(s.path("core_items"), s.path("item_recipes")),
             combos=ComboTable.load(s.path("augment_combos")),
-            plan_labels=PlanLabelTable.load(s.path("augment_plan_labels")),
+            plan_labels=PlanLabelTable.load(s.path("augment_plan_labels"), s.path("augment_gold_now")),
         )
         self.plan_settings = PlanSettings.from_config(config)
 

@@ -65,15 +65,28 @@ def test_every_plan_key_has_token():
     for p in plans:
         assert theme.PLAN_TOKENS[p.key] == p.token and p.token
         assert p.key in theme.PLAN_COLORS
-    assert theme.PLAN_TOKENS == {"fast9": "F9", "fast8": "F8", "reroll": "R", "cash": "$"}
+    assert theme.PLAN_TOKENS == {"fast9": "F9", "fast8": "F8", "reroll": "R"}
 
 
 def test_wong_plan_and_band_colors():
     assert theme.PLAN_COLORS == {"fast9": "#E69F00", "fast8": "#CC79A7",
-                                 "reroll": "#56B4E9", "cash": "#F0E442",
-                                 "fast89": "#009E73"}
+                                 "reroll": "#56B4E9"}
+    # Fast8/9: hai nua F9 | F8, khong mau rieng (luc cu trung dai "Khop")
+    assert theme.plan_fills("fast89") == ("#E69F00", "#CC79A7")
+    assert theme.plan_fills("reroll") == ("#56B4E9",)
+    assert theme.plan_color("fast89") == "#E69F00"
+    assert theme.BAND_COLORS["match"] not in theme.plan_fills("fast89")
     assert theme.BAND_COLORS == {"match": "#009E73", "close": theme.TEXT_2,
                                  "off": "#E69F00", "far": "#D55E00"}
+
+
+def test_live_overlay_plan_colors_match_theme():
+    """Overlay trong tran khong import replay nen giu ban sao: phai trung mau theme (hoc mau mot lan)."""
+    from src.overlay.widgets import augment_panel
+
+    live = {k: "#%02X%02X%02X" % rgb for k, rgb in augment_panel.PLAN_COLORS.items()}
+    assert live == theme.PLAN_COLORS
+    assert augment_panel.PLAN_SPLIT == theme.PLAN_SPLIT
 
 
 def _hue(hex_color: str) -> tuple[float, float]:

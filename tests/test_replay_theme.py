@@ -79,7 +79,7 @@ def test_ink_colors_are_readable_on_cards(variant, variant_of):
     inks = {name: getattr(c, name) for name in ("ACCENT_INK", "WARN_INK", "OK_INK", "DANGER_INK")}
     inks |= {f"tier {k or '-'}": v for k, v in c.TIER_COLORS.items()}
     inks |= {f"band {k}": theme.band_ink(k) for k in theme.BAND_COLORS}
-    inks |= {f"plan {k}": theme.ink(v) for k, v in theme.PLAN_COLORS.items() if not (mode == "light" and k == "cash")}
+    inks |= {f"plan {k}": theme.ink(v) for k, v in theme.PLAN_COLORS.items()}
     for name, color in inks.items():
         assert _ratio(color, cards) >= 4.5, (mode, name, color)
 
@@ -118,12 +118,11 @@ def test_light_ink_colors_follow_the_research_table(mode_of):
     mode_of("light")
     assert [theme.ink(c) for c in ("#E69F00", "#CC79A7", "#56B4E9", "#009E73", "#D55E00")] == [
         "#976800", "#B94786", "#1777AE", "#007F5D", "#BB5300"]
-    assert theme.ink("#F0E442") == theme.C.TEXT_2          # vang $ chi la nen chip, khong co ban chu
 
 
 def test_wong_hues_stay_fixed_and_media_stays_dark(mode_of):
     mode_of("light")
-    assert theme.PLAN_COLORS["fast9"] == "#E69F00" and theme.plan_color("cash") == "#F0E442"
+    assert theme.PLAN_COLORS["fast9"] == "#E69F00" and theme.plan_color("reroll") == "#56B4E9"
     assert theme.MEDIA_BG.lower() < "#202020"               # vung video toi o theme sang
     assert theme.contrast("#ffffff", theme.MEDIA_BG) >= 15
 

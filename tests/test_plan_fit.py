@@ -20,7 +20,7 @@ XP = AugmentFeature(api_name="XP", name="Xp", category="econ", categories=["econ
 COMBAT = AugmentFeature(api_name="COMBAT", name="Combat", category="combat", categories=["combat"])
 
 FAST9 = PlanProfile("fast9", "Muốn lên 9", eco=0.20, econ_type={"gold": 0.10, "xp": 0.10},
-                    min_hp=40)
+                    push_hp=30, push_hint="đẩy nhanh lên 9, thiếu tiền thì lấy tiền")
 FAST8 = PlanProfile("fast8", "Mạnh ngay", eco=-0.10, power=0.20, routes=("fast8", "standard"))
 REROLL = PlanProfile("reroll", "Reroll", econ_type={"xp": -0.20}, routes=("reroll1",))
 SILENT = PlanProfile("silent", "Không ý kiến")
@@ -33,7 +33,7 @@ def advisor(*plans: PlanProfile, debt_bonus: float = 0.05) -> AugmentAdvisor:
         "debt_bonus": debt_bonus,
         "plans": {
             p.key: {"label": p.label, "eco": p.eco, "power": p.power, "econ_type": p.econ_type,
-                    "routes": list(p.routes), "min_hp": p.min_hp}
+                    "routes": list(p.routes), "push_hp": p.push_hp, "push_hint": p.push_hint}
             for p in plans
         },
     }
@@ -96,20 +96,23 @@ def test_held_combat_springboard_makes_eco_worth_more():
     assert scorer("COMBAT", COMBAT, state(), SILENT, held=balanced).detail["debt_delta"] == 0
 
 
-def test_two_combat_held_stacks_combat_unless_short_on_cash():
-    """Cam 2 combat: du kinh te -> them combat; thieu kinh te -> eco (2026-11-18)."""
+def test_two_combat_held_stacks_combat_unless_short_of_gold():
+    """Cam 2 combat: du kinh te -> them combat; thieu tien (bang can cua huong, HUD) -> eco (2026-11-18)."""
     scorer = PlanFitScorer(PlanSettings(debt_bonus=0.05))
-    cash = PlanProfile("cash", "Thiếu tiền", short_on_cash=True)
+    needy = PlanProfile.from_config("needy", {"need": {3: {"gold": 50}}})
     held = [COMBAT, COMBAT]
     assert scorer("COMBAT", COMBAT, state(), SILENT, held=held).detail["debt_delta"] == pytest.approx(0.10)
     assert scorer("ECO", ECO, state(), SILENT, held=held).detail["debt_delta"] == 0
-    assert scorer("ECO", ECO, state(), cash, held=held).detail["debt_delta"] == pytest.approx(0.10)
-    assert scorer("COMBAT", COMBAT, state(), cash, held=held).detail["debt_delta"] == 0
+    assert scorer("ECO", ECO, state(gold=30), needy, held=held).detail["debt_delta"] == pytest.approx(0.10)
+    assert scorer("COMBAT", COMBAT, state(gold=30), needy, held=held).detail["debt_delta"] == 0
+    assert scorer("COMBAT", COMBAT, state(gold=60), needy, held=held).detail["debt_delta"] == pytest.approx(0.10)
 
 
-def test_short_on_cash_survives_stage_override():
-    plan = PlanProfile.from_config("cash", {"short_on_cash": True, "by_stage": {4: {"eco": 0.1}}})
-    assert plan.at_stage(4).short_on_cash
+def test_need_and_shortage_rule_survive_stage_override():
+    plan = PlanProfile.from_config("x", {"need": {4: {"level": 8, "gold": 40}}, "push_hp": 25,
+                                         "shortage": {"k_now": 0.05}, "by_stage": {4: {"eco": 0.1}}})
+    late = plan.at_stage(4)
+    assert late.eco == 0.1 and late.need_at(4).level == 8 and late.push_hp == 25 and late.shortage.k_now == 0.05
 
 
 def test_stage_override_switches_weights_but_keeps_label():
@@ -134,10 +137,11 @@ def test_cost_note_names_full_bai_vs_full_form():
 
 def test_low_hp_warns_without_changing_score():
     scorer = PlanFitScorer(PlanSettings())
-    healthy = scorer("ECO", ECO, state(hp=80), FAST9)
-    dying = scorer("ECO", ECO, state(hp=30), FAST9)
+    healthy = scorer("ECO", ECO, state(hp=30), FAST9)
+    dying = scorer("ECO", ECO, state(hp=25), FAST9)
     assert dying.score == healthy.score
-    assert "30 máu" in dying.detail["warning"] and not healthy.detail["warning"]
+    assert dying.detail["warning"] == "còn 25 máu — đẩy nhanh lên 9, thiếu tiền thì lấy tiền"
+    assert not healthy.detail["warning"]
 
 
 def test_plans_with_same_top_collapse_into_one_line():

@@ -119,6 +119,7 @@ class GameStateTracker:
             stage=str(resolved["stage"]),
             streak=int(resolved["streak"]),
             active_traits=dict(traits or {}),
+            unread=self.never_seen,
         )
 
     @property

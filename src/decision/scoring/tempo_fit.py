@@ -30,6 +30,11 @@ DEFAULT_PACE_WEIGHT = 0.15
 MAX_PACE_STEPS = 2
 
 
+def tempo_score(tempo: str, urgency: float) -> float:
+    """Diem tempo theo do cap bach: immediate 0.5 -> 1.0, cong don 1.0 -> 0.3."""
+    return 0.5 + 0.5 * urgency if tempo == "immediate" else 1.0 - 0.7 * urgency
+
+
 class TempoFitScorer:
     """Cham diem tempo cua augment theo HP hien tai."""
 
@@ -72,14 +77,13 @@ class TempoFitScorer:
         pace_delta, pace_reason = self.pace_urgency(state)
         urgency = clamp01(urgency + pace_delta)
 
+        score = tempo_score(feature.tempo, urgency)
         if feature.tempo == "immediate":
-            score = 0.5 + 0.5 * urgency
             if urgency >= 0.6:
                 reason = f"HP {state.hp} — cần sức mạnh ngay, augment này cho ngay"
             else:
                 reason = f"HP {state.hp} còn thoải mái — sức mạnh tức thì là an toàn"
         else:
-            score = 1.0 - 0.7 * urgency
             if urgency >= 0.6:
                 reason = f"HP {state.hp} — augment cộng dồn khó kịp phát huy"
             else:

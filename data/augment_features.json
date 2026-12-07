@@ -882,7 +882,7 @@
       "offer_rounds": [
         "3-2"
       ],
-      "live": true,
+      "live": false,
       "extraction_method": "llm:gemini-3.5-flash-lite",
       "confidence": 0.2
     },

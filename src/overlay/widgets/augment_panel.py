@@ -80,9 +80,11 @@ ACTION_LABELS = {"PICK": "CHỌN", "REROLL": "ĐỔI"}
 
 # Mau theo huong - TRUNG voi src/replay/theme.PLAN_COLORS de nguoi choi nhan ra
 # cung mot huong o replay lan trong tran. Khong import replay (keo ca vo Qt kia).
-PLAN_COLORS = {"fast9": (255, 181, 71), "fast8": (255, 107, 129),
-               "reroll": (63, 213, 255), "cash": (155, 225, 93),
-               "fast89": (0, 158, 115)}       # nhan the Fast8/9 (Fast9 dung khoa "fast9")
+# Bang Wong: fast9 #E69F00, fast8 #CC79A7, reroll #56B4E9 (test kiem khop theme).
+PLAN_COLORS = {"fast9": (230, 159, 0), "fast8": (204, 121, 167),
+               "reroll": (86, 180, 233)}
+# Nhan the Fast8/9: chip hai nua F9 | F8 (nhu theme.PLAN_SPLIT); Fast9 dung khoa "fast9".
+PLAN_SPLIT = {"fast89": ("fast9", "fast8")}
 # Bang mau "arena" cua replay (src/replay/theme.py) - cung ngon ngu hinh anh.
 ACCENT = (46, 230, 197)
 WARN = (245, 181, 68)
@@ -262,10 +264,15 @@ def create_panel(parent: Any = None):
             small.setBold(True)
             painter.setFont(small)
             for label, key in zip(plan.labels, plan.keys):
-                r, g, b = PLAN_COLORS.get(key, PLAN_FALLBACK)
                 w = painter.fontMetrics().horizontalAdvance(label) + 14
+                fills = [QtGui.QColor(*PLAN_COLORS.get(k, PLAN_FALLBACK), 235)
+                         for k in PLAN_SPLIT.get(key, (key,))]
+                brush = QtGui.QLinearGradient(x, y, x + w, y)
+                for i, fill in enumerate(fills):     # khoa ghep: hai nua cat gon o giua
+                    brush.setColorAt(i / len(fills), fill)
+                    brush.setColorAt((i + 1) / len(fills) - (1e-3 if i + 1 < len(fills) else 0), fill)
                 painter.setPen(QtCore.Qt.PenStyle.NoPen)
-                painter.setBrush(QtGui.QColor(r, g, b, 235))
+                painter.setBrush(brush)
                 painter.drawRoundedRect(QtCore.QRectF(x, y, w, 18), 9, 9)
                 painter.setPen(QtGui.QColor(12, 12, 16))
                 painter.drawText(QtCore.QRectF(x, y, w, 18), QtCore.Qt.AlignmentFlag.AlignCenter, label)

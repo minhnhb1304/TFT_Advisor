@@ -31,7 +31,7 @@ from .detail import DetailVM
 from .icons import augment_pixmap
 from .review import ChoiceVM, GameReviewVM
 from .theme import C
-from .viewmodel import PlanLineVM, SlotVM, StripVM, VerdictVM
+from .viewmodel import PANEL_NAMES, PLAN_CHOICES, PlanLineVM, SlotVM, StripVM, VerdictVM
 
 # Dung cham tron thay cho dau tick: Segoe UI khong co glyph ✓/✗, se ra o vuong.
 # (nhan, khoa mau): mau doc o luc ve theo theme, khong luu hex.
@@ -832,7 +832,7 @@ class PlanRow(QtWidgets.QFrame):
         row.setContentsMargins(8, 4, 8, 4)
         row.setSpacing(8)
         # Moi huong mot chip rieng: dong da gop nhieu huong van doc ro tung cai.
-        self.chips = [QtWidgets.QLabel(self) for _ in range(4)]
+        self.chips = [QtWidgets.QLabel(self) for _ in range(3)]   # F9 / F8 / R
         for chip in self.chips:
             row.addWidget(chip)
         self.icon = IconTile(self, size=28)
@@ -842,7 +842,7 @@ class PlanRow(QtWidgets.QFrame):
         row.addWidget(self.name, stretch=1)
         self.cost = _label("", "caption", wrap=False)
         self.cost.setTextFormat(QtCore.Qt.TextFormat.RichText)
-        row.addWidget(self.cost)
+        row.addWidget(self.cost, alignment=QtCore.Qt.AlignmentFlag.AlignVCenter)
         self.warn = _label("▲", "warn", wrap=False)
         row.addWidget(self.warn)
 
@@ -855,7 +855,8 @@ class PlanRow(QtWidgets.QFrame):
             if not visible:
                 continue
             key = vm.plans[i] if i < len(vm.plans) else ""
-            chip.setText(vm.tokens[i] if i < len(vm.tokens) and vm.tokens[i] else labels[i])
+            token = vm.tokens[i] if i < len(vm.tokens) and vm.tokens[i] else labels[i]
+            chip.setText(PANEL_NAMES.get(key, token))
             chip.setToolTip(labels[i])
             # Chip: nen Wong co dinh + chu den (>= 4,5:1) o ca hai theme.
             chip.setStyleSheet(
@@ -866,11 +867,12 @@ class PlanRow(QtWidgets.QFrame):
         self.icon.set_data(vm.name, None, api_name=vm.api_name)
         where = f"Ô {vm.slot + 1} · " if vm.slot is not None else ""
         self.name.setText(nb(f"{where}{vm.name}"))
-        pill = {"eco": ("KINH TẾ", theme.PLAN_COLORS["fast9"]),
-                "combat": ("COMBAT", theme.PLAN_COLORS["fast8"])}.get(vm.kind)
-        self.cost.setText(
-            f"<span style='color:{theme.ink(pill[1])}; font-weight:600; letter-spacing:0.6px'>{pill[0]}</span>"
-            if pill else "")
+        # Loai loi: vien xam trung tinh - mau Wong danh rieng cho huong (chip ben trai), khong muon lai.
+        pill = {"eco": "KINH TẾ", "combat": "COMBAT"}.get(vm.kind)
+        self.cost.setVisible(bool(pill))
+        self.cost.setText(f"<span style='font-weight:600; letter-spacing:0.6px'>{pill}</span>" if pill else "")
+        self.cost.setStyleSheet(
+            f"color: {C.TEXT_2}; border: 1px solid {C.TEXT_MUTED}; border-radius: 6px; padding: 1px 6px;")
         tip = [", ".join(labels)]
         if vm.cost:
             tip.append(vm.cost)
@@ -1237,6 +1239,48 @@ class FitStack(QtWidgets.QStackedWidget):
     def minimumSizeHint(self) -> QtCore.QSize:           # noqa: N802
         page = self.currentWidget()
         return page.minimumSizeHint() if page is not None else super().minimumSizeHint()
+
+
+class PlanBar(QtWidgets.QWidget):
+    """Hang nut pill bam chuot: xem overlay video theo mot huong. Chi doi o CHON, khong doi loi khuyen DOI."""
+
+    changed = QtCore.pyqtSignal(object)            # str | None
+
+    def __init__(self, current: str | None = None, parent=None) -> None:
+        super().__init__(parent)
+        layout = QtWidgets.QHBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(8)
+        caption = QtWidgets.QLabel("Xem theo hướng")
+        caption.setProperty("role", "muted")
+        layout.addWidget(caption)
+        self._group = QtWidgets.QButtonGroup(self)
+        self._group.setExclusive(True)
+        self._keys: list[str | None] = []
+        for key, text, tip in PLAN_CHOICES:
+            button = QtWidgets.QPushButton(text)
+            button.setProperty("role", "tab")
+            button.setCheckable(True)
+            button.setFocusPolicy(QtCore.Qt.FocusPolicy.NoFocus)
+            button.setToolTip(tip)
+            if key is not None:                    # gach mau huong duoi nut: biet ngay dang xem huong nao
+                button.setStyleSheet(f"QPushButton:checked {{ border-bottom: 3px solid {theme.plan_color(key)}; }}")
+            self._group.addButton(button, len(self._keys))
+            self._keys.append(key)
+            layout.addWidget(button)
+        layout.addStretch(1)
+        self.set_plan(current)
+        self._group.idClicked.connect(lambda i: self.changed.emit(self._keys[i]))
+
+    def plan(self) -> str | None:
+        return self._keys[self._group.checkedId()] if self._group.checkedId() >= 0 else None
+
+    def set_plan(self, plan_key: str | None) -> None:
+        index = self._keys.index(plan_key) if plan_key in self._keys else 0
+        self._group.button(index).setChecked(True)
+
+    def buttons(self) -> list[QtWidgets.QPushButton]:
+        return [self._group.button(i) for i in range(len(self._keys))]
 
 
 class PillTabs(QtWidgets.QWidget):

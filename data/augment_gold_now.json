@@ -1,0 +1,648 @@
+{
+ "meta": {
+  "purpose": "Vang dung ngay (gold_now) TU DONG cho moi loi kinh te; sinh boi scripts/gen_augment_gold_now.py, dung de doi sau khi sua luat/du lieu.",
+  "rules": "vang=vang | 1 luot roll=2 | XP chi phan chan 2*floor(xp/2) | tuong cho=gia ban (5-cost=0) | do/anvil/duplicator/loi ngau nhien=0 | phan tre/lap lai khong tinh. Ghi de trong data/augment_plan_labels.json bang 'gold_now'."
+ },
+ "augments": {
+  "DA_18_BigGrabBag": {
+   "name": "Big Grab Bag",
+   "value": 2,
+   "why": "2 vàng"
+  },
+  "DA_18_BlossomTraitAugment": {
+   "name": "Blossom's Call",
+   "value": 4,
+   "why": "Yorick 1-cost + Yunara 2-cost + Karma 1-cost"
+  },
+  "DA_18_CovenTraitAugment": {
+   "name": "Coven Acolyte",
+   "value": 5,
+   "why": "Caitlyn 2-cost + Camille 1-cost + Elise 2-cost"
+  },
+  "DA_18_DuoQueue": {
+   "name": "Duo Queue",
+   "value": 0,
+   "why": "2×5-cost"
+  },
+  "DA_18_FOURcing": {
+   "name": "FOURcing",
+   "value": 4,
+   "why": "1×4-cost"
+  },
+  "DA_18_FloraFatalisAugment": {
+   "name": "Consuming Flora",
+   "value": 3,
+   "why": "3 vàng"
+  },
+  "DA_18_GoodForSomethingI": {
+   "name": "Good For Something I",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_18_LunarTraitAugment": {
+   "name": "Sun and Moon",
+   "value": 6,
+   "why": "Diana 3-cost + Leona 1-cost + Kayle 2-cost"
+  },
+  "DA_18_LunarTraitAugmentPlus": {
+   "name": "Sun and Moon+",
+   "value": 7,
+   "why": "Aphelios 4-cost + Leona 1-cost + Kayle 2-cost"
+  },
+  "DA_18_OneTwoFive": {
+   "name": "One, Two, Five!",
+   "value": 2,
+   "why": "2 vàng + 1×5-cost"
+  },
+  "DA_18_OnesTwosThree": {
+   "name": "Ones Two Three",
+   "value": 7,
+   "why": "2×1-cost + 1×2-cost + 1×3-cost"
+  },
+  "DA_18_WispRebatePlus": {
+   "name": "Wisp Rebate",
+   "value": 4,
+   "why": "4 vàng"
+  },
+  "DA_18_WispRebatePlusPlus": {
+   "name": "Wisp Rebate+",
+   "value": 8,
+   "why": "8 vàng"
+  },
+  "DA_AdvancedLoan": {
+   "name": "Advanced Loan",
+   "value": 20,
+   "why": "20 vàng"
+  },
+  "DA_AdvancedLoanPlus": {
+   "name": "Advanced Loan+",
+   "value": 33,
+   "why": "33 vàng"
+  },
+  "DA_BirthdayPresent": {
+   "name": "Birthday Present",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_BirthdayReunion": {
+   "name": "Birthday Reunion",
+   "value": 5,
+   "why": "1×2★ 2-cost"
+  },
+  "DA_BonusGift": {
+   "name": "Bonus Gifts",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_BonusGiftPlus": {
+   "name": "Bonus Gifts+",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_BoosterPack": {
+   "name": "Booster Pack",
+   "value": 12,
+   "why": "12 vàng tướng ngẫu nhiên"
+  },
+  "DA_BoosterPackPlus": {
+   "name": "Booster Pack+",
+   "value": 18,
+   "why": "18 vàng tướng ngẫu nhiên"
+  },
+  "DA_BoosterPackPlusPlus": {
+   "name": "Booster Pack++",
+   "value": 21,
+   "why": "26 vàng tướng ngẫu nhiên -5 (5-cost)"
+  },
+  "DA_BuildABud": {
+   "name": "Build A Bud",
+   "value": 18,
+   "why": "1×3★ 1-cost + 9 vàng"
+  },
+  "DA_CalculatedLoss": {
+   "name": "Calculated Loss",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_CalledShot": {
+   "name": "Called Shot",
+   "value": 4,
+   "why": "4 vàng"
+  },
+  "DA_CapitalGainsI": {
+   "name": "Capital Gains I",
+   "value": 1,
+   "why": "1 vàng"
+  },
+  "DA_CapitalGainsII": {
+   "name": "Capital Gains II",
+   "value": 3,
+   "why": "3 vàng"
+  },
+  "DA_ChampDelivery": {
+   "name": "Champ Delivery",
+   "value": 6,
+   "why": "3×2-cost"
+  },
+  "DA_ChampDeliveryPlus": {
+   "name": "Champ Delivery+",
+   "value": 9,
+   "why": "3×3-cost"
+  },
+  "DA_ChampDeliveryPlusPlus": {
+   "name": "Champ Delivery++",
+   "value": 12,
+   "why": "3×4-cost"
+  },
+  "DA_ClearMind": {
+   "name": "Clear Mind",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_ClutteredMind": {
+   "name": "Cluttered Mind",
+   "value": 4,
+   "why": "4×1-cost"
+  },
+  "DA_CognitiveOverload": {
+   "name": "Cognitive Overload",
+   "value": 20,
+   "why": "7 vàng + 1 XP→0 + 1 roll×2 + 1×2★ 1-cost + 1×2-cost + 2×3-cost"
+  },
+  "DA_CognitiveTax": {
+   "name": "Cognitive Tax",
+   "value": 8,
+   "why": "8 vàng + 1 XP→0"
+  },
+  "DA_CognitiveTaxPlus": {
+   "name": "Cognitive Tax+",
+   "value": 14,
+   "why": "12 vàng + 3 XP→2"
+  },
+  "DA_CommerceCore": {
+   "name": "Commerce Core",
+   "value": 32,
+   "why": "16 roll×2"
+  },
+  "DA_ComponentQuest": {
+   "name": "Component Quest",
+   "value": 1,
+   "why": "1 vàng"
+  },
+  "DA_ConstructACompanion": {
+   "name": "Construct a Companion",
+   "value": 2,
+   "why": "2 vàng"
+  },
+  "DA_CraftedCrafting": {
+   "name": "Crafted Crafting",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_EpicRolldown": {
+   "name": "Epic Rolldown",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_Epoch": {
+   "name": "Epoch",
+   "value": 8,
+   "why": "4 XP→4 + 2 roll×2"
+  },
+  "DA_EpochPlus": {
+   "name": "Epoch+",
+   "value": 12,
+   "why": "8 XP→8 + 2 roll×2"
+  },
+  "DA_ExclusiveCustomization": {
+   "name": "Exclusive Customization",
+   "value": 7,
+   "why": "7 vàng"
+  },
+  "DA_ExpectedUnexpectedness": {
+   "name": "Expected Unexpectedness",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_Expedition": {
+   "name": "Expedition",
+   "value": 3,
+   "why": "1×3-cost"
+  },
+  "DA_ExplosiveGrowth": {
+   "name": "Explosive Growth",
+   "value": 6,
+   "why": "7 XP→6"
+  },
+  "DA_ExplosiveGrowthPlus": {
+   "name": "Explosive Growth+",
+   "value": 8,
+   "why": "9 XP→8"
+  },
+  "DA_FeelingLucky": {
+   "name": "Feeling Lucky",
+   "value": 12,
+   "why": "12 vàng"
+  },
+  "DA_ForgeAFriend": {
+   "name": "Forge A Friend",
+   "value": 5,
+   "why": "5 vàng"
+  },
+  "DA_FutureFocused": {
+   "name": "Future Focused",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_GainGold": {
+   "name": "Gain 21 Gold",
+   "value": 21,
+   "why": "21 vàng"
+  },
+  "DA_GildedSteel": {
+   "name": "Gilded Steel",
+   "value": 0,
+   "why": "2×5-cost"
+  },
+  "DA_GoingLong": {
+   "name": "Going Long",
+   "value": 10,
+   "why": "10 vàng"
+  },
+  "DA_GoldDestiny": {
+   "name": "Gold Destiny",
+   "value": 3,
+   "why": "3 vàng"
+  },
+  "DA_GoldDestinyPlus": {
+   "name": "Gold Destiny+",
+   "value": 5,
+   "why": "5 vàng"
+  },
+  "DA_GoldenEgg": {
+   "name": "The Golden Egg",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_GoldenGamble": {
+   "name": "Golden Gamble",
+   "value": 2,
+   "why": "2 vàng"
+  },
+  "DA_GoldenGamblePlus": {
+   "name": "Golden Gamble+",
+   "value": 3,
+   "why": "3 vàng"
+  },
+  "DA_GoldenGamblePlusPlus": {
+   "name": "Golden Gamble++",
+   "value": 6,
+   "why": "6 vàng"
+  },
+  "DA_HardBargain": {
+   "name": "Hard Bargain",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_HardCommit": {
+   "name": "Hard Commit",
+   "value": 5,
+   "why": "tay: 3 vàng + tướng 1 sao cost = Stage 2 (chào 2-1) = 2"
+  },
+  "DA_HedgeFund": {
+   "name": "Hedge Fund",
+   "value": 22,
+   "why": "22 vàng"
+  },
+  "DA_HeroicGrabBag": {
+   "name": "Heroic Grab Bag",
+   "value": 6,
+   "why": "6 vàng"
+  },
+  "DA_HeroicGrabBagPlus": {
+   "name": "Heroic Grab Bag+",
+   "value": 8,
+   "why": "8 vàng"
+  },
+  "DA_HeroicGrabBagPlusPlus": {
+   "name": "Heroic Grab Bag++",
+   "value": 14,
+   "why": "14 vàng"
+  },
+  "DA_Hustler": {
+   "name": "Hustler",
+   "value": 3,
+   "why": "3 vàng"
+  },
+  "DA_InfinityProtection": {
+   "name": "Infinity Protection",
+   "value": 3,
+   "why": "3 vàng"
+  },
+  "DA_InvestedPlus": {
+   "name": "Invested+",
+   "value": 26,
+   "why": "26 vàng"
+  },
+  "DA_InvestedPlusPlus": {
+   "name": "Invested++",
+   "value": 45,
+   "why": "45 vàng"
+  },
+  "DA_InvestmentStrategy": {
+   "name": "Investment Strategy II",
+   "value": 6,
+   "why": "6 vàng"
+  },
+  "DA_InvestmentStrategyI": {
+   "name": "Investment Strategy I",
+   "value": 3,
+   "why": "3 vàng"
+  },
+  "DA_IronAssets": {
+   "name": "Iron Assets",
+   "value": 3,
+   "why": "3 vàng"
+  },
+  "DA_ItsMeBaby": {
+   "name": "It's Me, Baby",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_KickStart": {
+   "name": "Kick Start",
+   "value": 6,
+   "why": "1 vàng + 1×2★ 2-cost"
+  },
+  "DA_Kingslayer": {
+   "name": "Kingslayer",
+   "value": 1,
+   "why": "1 vàng"
+  },
+  "DA_LateGameScaling": {
+   "name": "Late Game Scaling",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_LateGameSpecialist": {
+   "name": "Late Game Specialist",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_LevelUp": {
+   "name": "Level Up!",
+   "value": 10,
+   "why": "tay: 'Gain 10 immediately' = 10 XP -> 10"
+  },
+  "DA_LoadedDice": {
+   "name": "Loaded Dice",
+   "value": 4,
+   "why": "tay: xúc xắc kỳ vọng 3,5 + đồng xu 0,5 = 4"
+  },
+  "DA_LuckyGloves": {
+   "name": "Lucky Gloves",
+   "value": 4,
+   "why": "4 vàng"
+  },
+  "DA_LuxurySubscription": {
+   "name": "Luxury Subscription",
+   "value": 8,
+   "why": "5 vàng + 1×5-cost + 1×2★ 1-cost"
+  },
+  "DA_MaliciousMonetization": {
+   "name": "Malicious Monetization",
+   "value": 6,
+   "why": "6 vàng"
+  },
+  "DA_MaxBuild": {
+   "name": "Max Build",
+   "value": 20,
+   "why": "10 roll×2"
+  },
+  "DA_Min_Max": {
+   "name": "Min-Max",
+   "value": 4,
+   "why": "4 vàng"
+  },
+  "DA_MissedConnections": {
+   "name": "Missed Connections",
+   "value": 14,
+   "why": "14×1-cost"
+  },
+  "DA_MoneyHungryPlus": {
+   "name": "Money Hungry+",
+   "value": 13,
+   "why": "13 vàng"
+  },
+  "DA_MoneyHungry_NotBroken": {
+   "name": "Money Hungry",
+   "value": 7,
+   "why": "7 vàng"
+  },
+  "DA_MoneyMonsoon": {
+   "name": "Money Monsoon",
+   "value": 7,
+   "why": "7 vàng"
+  },
+  "DA_NestingAnvils": {
+   "name": "Nesting Anvils",
+   "value": 6,
+   "why": "tay: 6 vàng sau khi mở 2 anvil (mở ngay trong vòng)"
+  },
+  "DA_NestingAnvilsPlus": {
+   "name": "Nesting Anvils+",
+   "value": 8,
+   "why": "tay: 8 vàng sau khi mở 2 anvil (mở ngay trong vòng)"
+  },
+  "DA_PandorasBench": {
+   "name": "Pandora's Bench",
+   "value": 1,
+   "why": "1 vàng"
+  },
+  "DA_PandorasItemsIIMinus": {
+   "name": "Pandora's Items II",
+   "value": 1,
+   "why": "1 vàng"
+  },
+  "DA_PandorasItemsIIPlus": {
+   "name": "Pandora's Items II+",
+   "value": 4,
+   "why": "4 vàng"
+  },
+  "DA_PandorasItemsIIPlusPlus": {
+   "name": "Pandora's Items II++",
+   "value": 6,
+   "why": "6 vàng"
+  },
+  "DA_PatienceIsAVirtue": {
+   "name": "Patience Is A Virtue",
+   "value": 10,
+   "why": "5 roll×2"
+  },
+  "DA_PatientStudy": {
+   "name": "Patient Study",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_Pilfer": {
+   "name": "Pilfer",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_PrismaticDestiny": {
+   "name": "Prismatic Destiny",
+   "value": 2,
+   "why": "2 vàng"
+  },
+  "DA_PrismaticDestinyPlus": {
+   "name": "Prismatic Destiny+",
+   "value": 7,
+   "why": "7 vàng"
+  },
+  "DA_PrismaticTicket": {
+   "name": "Prismatic Ticket",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_QuickStreaks": {
+   "name": "Quick Streaks",
+   "value": 2,
+   "why": "2 vàng"
+  },
+  "DA_Recombobulator": {
+   "name": "Recombobulator",
+   "value": 6,
+   "why": "3 roll×2"
+  },
+  "DA_RollingForDays": {
+   "name": "Rolling For Days",
+   "value": 20,
+   "why": "10 roll×2"
+  },
+  "DA_ShimmerscaleEssence": {
+   "name": "Shimmerscale Essence",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_ShoppingSpree": {
+   "name": "Shopping Spree",
+   "value": 6,
+   "why": "6 vàng"
+  },
+  "DA_SilverDestiny": {
+   "name": "Silver Destiny",
+   "value": 2,
+   "why": "2 vàng"
+  },
+  "DA_SilverDestinyPlus": {
+   "name": "Silver Destiny+",
+   "value": 4,
+   "why": "4 vàng"
+  },
+  "DA_SilverDestinyPlusPlus": {
+   "name": "Silver Destiny++",
+   "value": 7,
+   "why": "7 vàng"
+  },
+  "DA_SilverSpoon": {
+   "name": "Silver Spoon",
+   "value": 10,
+   "why": "10 XP→10"
+  },
+  "DA_Slammin": {
+   "name": "Slammin'",
+   "value": 3,
+   "why": "3 vàng"
+  },
+  "DA_SlamminPlus": {
+   "name": "Slammin'+",
+   "value": 14,
+   "why": "4 vàng + 10 XP→10"
+  },
+  "DA_SliceOfLife": {
+   "name": "Slice of Life",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_SoloLeveling": {
+   "name": "Solo Leveling",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_SpeedyDoubleKill": {
+   "name": "Speedy Double Kill",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_SpreadingRootsPlus": {
+   "name": "Spreading Roots+",
+   "value": 2,
+   "why": "2 vàng"
+  },
+  "DA_TeamBuilding": {
+   "name": "Team Building",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_TheGoldenDragon": {
+   "name": "The Golden Dragon",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_TheTraitTree": {
+   "name": "The Trait Tree",
+   "value": 2,
+   "why": "2 vàng"
+  },
+  "DA_TheTraitTreePlus": {
+   "name": "The Trait Tree+",
+   "value": 4,
+   "why": "4 vàng"
+  },
+  "DA_TimeSkip": {
+   "name": "Time Skip",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_TradeSector": {
+   "name": "Trade Sector",
+   "value": 2,
+   "why": "2 vàng"
+  },
+  "DA_TradeSectorPlus": {
+   "name": "Trade Sector+",
+   "value": 8,
+   "why": "8 vàng"
+  },
+  "DA_UpwardMobility": {
+   "name": "Upward Mobility",
+   "value": 0,
+   "why": "không có phần dùng ngay"
+  },
+  "DA_UrfsGrabBag": {
+   "name": "Urf's Grab Bag",
+   "value": 5,
+   "why": "5 vàng"
+  },
+  "DA_Warpath": {
+   "name": "Warpath",
+   "value": 5,
+   "why": "1×2★ 2-cost"
+  },
+  "DA_WorththeWait": {
+   "name": "Worth the Wait",
+   "value": 1,
+   "why": "1×1-cost"
+  },
+  "DA_WorththeWaitII": {
+   "name": "Worth the Wait II",
+   "value": 4,
+   "why": "2×2-cost"
+  },
+  "DA_YoungAndWildAndFree": {
+   "name": "Young and Wild and Free",
+   "value": 5,
+   "why": "5 vàng"
+  }
+ }
+}

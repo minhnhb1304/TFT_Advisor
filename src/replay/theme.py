@@ -34,7 +34,8 @@ PALETTES: dict[str, dict[str, object]] = {
         "BG": "#0a0d13", "SURFACE_1": "#10141c", "SURFACE_2": "#151b26", "SURFACE_3": "#1d2533",
         "BORDER": "#222b3a", "BORDER_STRONG": "#303c51",
         "ACCENT": "#2ee6c5", "WARN": "#f5b544", "DANGER": "#D55E00", "OK": "#009E73",
-        "TIER_COLORS": {"S": "#f5b544", "A": "#2ee6c5", "B": "#7aa2ff", "C": "#9aa4b2",
+        # B: ngoc nhat cung ho A (nhu Blitz), khong dung xanh duong - trung chip Reroll #56B4E9.
+        "TIER_COLORS": {"S": "#f5b544", "A": "#2ee6c5", "B": "#9DD5D7", "C": "#9aa4b2",
                         "D": "#5c6676", "": "#5c6676"},
     },
     # --- nhom "song dong": mau nhan bao hoa cao tren nen gan trung tinh -------
@@ -181,7 +182,7 @@ MEDIA_BG = "#07090d"            # nen vung video: toi o moi theme
 CHIP_TEXT = "#000000"           # chu tren chip Wong (nen Wong, chu den) - dung o ca hai theme
 DOT_UNKNOWN = "#737a8c"         # man chua biet dai (chua phat qua / chua co nhan); #6b7080 -> #737a8c de >= 3:1 tren muted #272F42 cua uupm
 
-# Ban CHU cua mau Wong cho theme sang (nen Wong tren trang chi ~2:1). Vang $ chi la nen chip.
+# Ban CHU cua mau Wong cho theme sang (nen Wong tren trang chi ~2:1).
 LIGHT_INK = {
     "#E69F00": "#976800", "#CC79A7": "#B94786", "#56B4E9": "#1777AE",
     "#009E73": "#007F5D", "#D55E00": "#BB5300",
@@ -192,7 +193,7 @@ DARK_INK = {"#D55E00": "#E8681A"}
 
 # Theme sang (chot 2026-12-03, docs/ui-overhaul/layout-rework.md): bang "uupm-analytics" - nen #F8FAFC, chu navy,
 # nhan #1E40AF. Dieu chinh de dat tuong phan: vien #DBEAFE chi 1,2:1 (giu cho BORDER trang tri) -> BORDER_STRONG
-# #3B82F6 (3,7:1); cam #D97706 chi 3,2:1 lam chu -> WARN_INK #B45309; xanh #3B82F6 lam tier B -> #2563EB.
+# #3B82F6 (3,7:1); cam #D97706 chi 3,2:1 lam chu -> WARN_INK #B45309; tier B ngoc dam #0F766E (xanh duong trung Reroll).
 LIGHT: dict[str, object] = {
     "BG": "#F8FAFC", "SURFACE_1": "#FFFFFF", "SURFACE_2": "#FFFFFF", "SURFACE_3": "#E9EEF6",
     "BORDER": "#DBEAFE", "BORDER_STRONG": "#3B82F6",
@@ -201,7 +202,7 @@ LIGHT: dict[str, object] = {
     "PROGRESS": "#64748B",       # phan da xem tren thanh tua: xam slate trung tinh, khong lan voi dai "Khop" xanh
     "WARN": "#D97706", "ON_WARN": "#000000", "WARN_INK": "#B45309",
     "OK_INK": "#007F5D", "DANGER_INK": "#DC2626",
-    "TIER_COLORS": {"S": "#B45309", "A": "#1E40AF", "B": "#2563EB", "C": "#475569",
+    "TIER_COLORS": {"S": "#B45309", "A": "#1E40AF", "B": "#0F766E", "C": "#475569",
                     "D": "#475569", "": "#475569"},
 }
 
@@ -279,12 +280,12 @@ RARITY = {
 # Co dinh qua moi bang mau: nguoi choi hoc mau cua huong mot lan roi nhan ra no o
 # panel, overlay tren video va overlay trong tran. Mau luon di kem token chu.
 PLAN_COLORS = {
-    "fast9": "#E69F00", "fast8": "#CC79A7", "reroll": "#56B4E9", "cash": "#F0E442",
-    # Nhan the: "Fast9" dung mau F9 (khoa "fast9"); "Fast8/9" (gop hai huong fast) mau Wong rieng,
-    # TAM THOI (nguoi choi chot sau): luc xanh #009E73, khong trung token huong nao.
-    "fast89": "#009E73",
+    "fast9": "#E69F00", "fast8": "#CC79A7", "reroll": "#56B4E9",
 }
-# Token chu ngan (F9/F8/R/$) lay tu config huong, canh `label`, de khong lech voi engine.
+# Nhan the "Fast8/9" gop hai huong fast: chip hai nua mau F9 | F8, khong them mau moi
+# (luc #009E73 cu trung dai "Khop"). "Fast9" dung thang mau F9 (khoa "fast9").
+PLAN_SPLIT = {"fast89": ("fast9", "fast8")}
+# Token chu ngan (F9/F8/R) lay tu config huong, canh `label`, de khong lech voi engine.
 PLAN_TOKENS: dict[str, str] = {
     p.key: p.token for p in PlanSettings.from_config(ScoringConfig.load(WEIGHTS_PATH)).plans
 }
@@ -294,7 +295,13 @@ PLAN_FALLBACK = "#a6acb9"
 
 
 def plan_color(key: str) -> str:
-    return PLAN_COLORS.get(key, PLAN_FALLBACK)
+    """Mot mau cua khoa; khoa ghep (PLAN_SPLIT) lay mau dau - ve du hai nua thi dung `plan_fills`."""
+    return PLAN_COLORS.get(PLAN_SPLIT.get(key, (key,))[0], PLAN_FALLBACK)
+
+
+def plan_fills(key: str) -> tuple[str, ...]:
+    """Cac mau nen chip cua khoa, trai -> phai: mot mau, hoac hai nua voi khoa ghep."""
+    return tuple(plan_color(k) for k in PLAN_SPLIT.get(key, (key,)))
 
 
 def apply(name: str) -> str:

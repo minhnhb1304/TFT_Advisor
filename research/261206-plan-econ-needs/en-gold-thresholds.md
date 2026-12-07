@@ -1,0 +1,7 @@
+# EN gold thresholds per plan (Set 18, researched 2026-12-06)
+Sources: S1 metabot https://metabot.gg/en/TFT/guides/tft-set-18-leveling-guide-when-to-roll (2641 ranked games, labelled "patch 16.20" on page - suspect label)
+S2 tftsense fast9 https://tftsense.gg/study-hall/tft-fast-9-guide/ (Set 18 p18.6, upd 2026-11-04)
+S3 BunnyMuffins https://bunnymuffins.lol/tft-leveling-guide/ (page is now SET 19, not 18)
+S4 Mobalytics set-18 fast 9 https://mobalytics.gg/tft/guides/set-18-how-to-play-fast-9 (403 on fetch; search snippets only)
+S5 Reddit r/CompetitiveTFT thread 1ky02z3 (snippet only, undated, general)
+S6 overgear/search-snippet fast 8 (unverified)

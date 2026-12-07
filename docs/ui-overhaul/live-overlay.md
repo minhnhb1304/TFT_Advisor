@@ -11,7 +11,7 @@ lệnh". Demo chạy trên video 18.6 (`run_live.py --video`), không chơi ván
 | Huy hiệu trên thẻ | ô bậc + `#rank` + điểm số | **Bỏ** |
 | Chip đáy thẻ | không có (pill hướng dưới ô chữ) | **Một chip cố định** ngay trên nút đổi: chữ bậc + token hướng (`A · F9`), không che mô tả |
 | Viền thẻ khuyên | luôn vẽ cho hạng 1 | Chỉ khi `is_clear_lead`; sát nút thì không viền, verdict ghi "Sát nút: ô 1 ≈ ô 2" |
-| Nhãn hướng mượn / dòng phụ (`secondary`) | pill mờ | **Bỏ** ở live (Q4) |
+| Nhãn hướng mượn / dòng phụ (`secondary`) | pill mờ (2026-12-04: viền màu trên nền tối) | **Bỏ** ở live (Q4); 2026-12-05 bỏ hẳn ở engine, thay bằng dấu hướng trong chip (`A · Reroll · ▸R`, [plan-selector](../directional-augment/plan-selector.md)) |
 | Vòng nút đổi + chữ "ĐỔI" | khi ĐỔI | Giữ, chỉ khi được khuyên đổi (luật 3) |
 | Verdict giữa trên | headline + `delta_text` + edge | Một dòng ≤ 2 chữ lý do; bỏ `delta_text` số |
 | Chữ | `bh*0.52`, tối thiểu 9 px, Segoe UI | ≥ 18 px ở 1080p, nền đặc, font theme |
@@ -37,7 +37,7 @@ lệnh". Demo chạy trên video 18.6 (`run_live.py --video`), không chơi ván
 | L2 | Hàm thuần `compact_chips(slots, plans) -> list[ChipVM]` (chữ bậc + token, 1 chip/thẻ, thẻ trống hướng → chỉ bậc) | `src/replay/viewmodel.py` | Test: mỗi thẻ ≤ 1 chip; dòng `secondary` không vào chip | done; `$` (cash) cũng bị loại |
 | L3 | Vị trí chip từ `regions` (`card_text_i`, `reroll_i`): đáy ô chữ, trên nút đổi | `overlay.layout` | Test layout: chip không giao ô mô tả, không giao nút đổi | done (1080p, 16:10, 900p) |
 | L4 | Viền/verdict theo `is_clear_lead` + câu "Sát nút" | `overlay.py`, `viewmodel.py` | Test: gap < `close` → không viền | done; ĐỔI cũng không viền thẻ (chỉ vòng nút) |
-| L5 | Phím `M` / cờ `--mode` | `live_window.py`, `run_live.py` | `test_live_shell` thêm case | done (test ở `test_overlay_compact.py`); `O` ở replay cũng xoay vòng; hotkey toàn cục: **skipped** (cần khoá mới trong settings, không kiểm được khi không có desktop game) |
+| L5 | Phím `M` / cờ `--mode` (2026-12-05: thêm cụm nút chuột kéo thả `PlanControls`: hướng + Gọn/Đầy đủ/Tắt) | `live_window.py`, `run_live.py` | `test_live_shell` thêm case | done (test ở `test_overlay_compact.py`); `O` ở replay cũng xoay vòng; hotkey toàn cục: **skipped** (cần khoá mới trong settings, không kiểm được khi không có desktop game) |
 | L6 | Chụp `run_live.py --video` trên `minh_11` 3 màn, cả 3 chế độ | `--shot` | Ảnh vào `docs/ui-overhaul/img/` | done (9 ảnh `live-<chế độ>-<màn>.png`); `dat_01` 16:10 chỉ test layout, chưa chụp |
 
 ## Rủi ro

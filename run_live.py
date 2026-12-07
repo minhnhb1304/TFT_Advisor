@@ -64,7 +64,9 @@ def main(argv: list[str] | None = None) -> int:
     from src.knowledge.name_index import NameIndex  # noqa: PLC0415
     from src.live.runner import AnalysisLoop, VideoClockSource  # noqa: PLC0415
     from src.overlay.live_window import LiveOverlay  # noqa: PLC0415
+    from src.overlay.plan_controls import PlanControls  # noqa: PLC0415
     from src.replay import theme  # noqa: PLC0415
+    from src.replay.theming import PREFS_PATH  # noqa: PLC0415
     from src.replay.window import build_session  # noqa: PLC0415
     from src.utils.settings import Settings  # noqa: PLC0415
 
@@ -79,6 +81,18 @@ def main(argv: list[str] | None = None) -> int:
 
     preview = bool(args.video)
     view = LiveOverlay(regions, preview=preview, mode=OverlayMode(args.mode))
+    # Cum nut bam chuot (chon huong + che do), keo tha duoc; overlay chinh van click xuyen qua.
+    controls = PlanControls(PREFS_PATH, view.mode)
+    controls.plan_changed.connect(view.set_plan)
+    controls.mode_changed.connect(view.set_mode)
+    view.mode_changed.connect(controls.set_mode)
+
+    def sync_controls(*_args) -> None:
+        if view.isVisible() and view.wants_controls():
+            controls.follow(view.geometry())
+            controls.show()
+        else:
+            controls.hide()
 
     if preview:
         source = VideoClockSource(args.video, start_s=args.start)
@@ -103,6 +117,7 @@ def main(argv: list[str] | None = None) -> int:
 
     bridge = Bridge()
     bridge.event.connect(view.on_event)
+    bridge.event.connect(sync_controls)
     latest_frame: list = [None]
 
     # Log do tre de do NFR that trong tran (do tre doc HUD khi game chay that chua tung duoc do).
@@ -137,8 +152,7 @@ def main(argv: list[str] | None = None) -> int:
                 record["reroll"] = {"action": bundle.reroll.action,
                                     "slot": bundle.reroll.target_slot}
             if bundle.plans:
-                record["plans"] = {line.label + (" (dự phòng)" if line.secondary else ""):
-                                   line.entry.api_name for line in bundle.plans.lines}
+                record["plans"] = {line.label: line.entry.api_name for line in bundle.plans.lines}
             # Do doc duoc luc khuyen (CoreFit): de cham sau tran doc dung chua.
             record["items"] = {"completed": list(event.state.completed_items),
                                "components": list(event.state.item_components)}
@@ -191,6 +205,7 @@ def main(argv: list[str] | None = None) -> int:
                 view.status = f"lỗi chụp: {source.error}"
 
     timer.timeout.connect(tick)
+    timer.timeout.connect(sync_controls)              # cua so game di chuyen / an -> cum nut theo
     timer.start()
 
     # Ctrl+C: Qt chan tin hieu Python neu khong co gi chay Python dinh ky.

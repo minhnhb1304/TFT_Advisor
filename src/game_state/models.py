@@ -88,6 +88,9 @@ class GameState:
     xp_needed: int | None = None
     stage: str = "1-1"
     streak: int = 0
+    # Truong HUD CHUA TUNG doc duoc (dang la gia tri mac dinh o tren), vd ("gold", "level").
+    # Rong = moi truong doc duoc hoac nguon khong biet - GameStateTracker.never_seen.
+    unread: tuple[str, ...] = ()
 
     board: list[Champion] = field(default_factory=list)
     bench: list[Champion] = field(default_factory=list)
@@ -170,4 +173,6 @@ def state_from_dict(data: dict[str, Any]) -> GameState:
         for k, v in data.items()
         if k not in ("board", "bench", "shop", "opponents")
     }
+    if "unread" in scalar:                       # JSON khong co tuple
+        scalar["unread"] = tuple(scalar["unread"])
     return GameState(**scalar, **champs, opponents=opponents)

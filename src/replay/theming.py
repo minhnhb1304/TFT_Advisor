@@ -44,6 +44,31 @@ def save_mode(mode: str, path: Path | None = None) -> None:
         pass
 
 
+PLAN_KEY = "replay/plan"
+PLAN_KEYS = ("fast9", "fast8", "reroll")          # "" / thieu = Moi huong (D2)
+
+
+def load_plan(path: Path | None = None) -> str | None:
+    """Huong dang xem tren thanh chon huong; thieu / sai -> None (Moi huong)."""
+    try:
+        value = str(QtCore.QSettings(str(path or PREFS_PATH), QtCore.QSettings.Format.IniFormat)
+                    .value(PLAN_KEY, ""))
+    except Exception:                                    # noqa: BLE001 - mat file tuy chon khong duoc lam hong cua so
+        return None
+    return value if value in PLAN_KEYS else None
+
+
+def save_plan(plan_key: str | None, path: Path | None = None) -> None:
+    target = Path(path or PREFS_PATH)
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        settings = QtCore.QSettings(str(target), QtCore.QSettings.Format.IniFormat)
+        settings.setValue(PLAN_KEY, plan_key or "")
+        settings.sync()
+    except OSError:
+        pass
+
+
 def build_palette(mode: str) -> QtGui.QPalette:
     """QPalette khop token: widget Qt chua duoc QSS phu (menu, dialog goc, hop chon) van dung mau."""
     tok = theme.tokens(mode)

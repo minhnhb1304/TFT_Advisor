@@ -9,6 +9,9 @@ choi chon tu do), cham hai cach roi so voi `picked`:
   - tat : top-1 cua `rank()`          - dong doi chung, hanh vi hien tai
   - bat : top-1 cua dong huong THAT    - `rank_by_plan()` voi huong cua nhan
 
+Phu (plan-selector.md): "dong y" = ca ba huong F9 / F8 / R cung chon mot the (the hien
+`▸Mọi hướng`); khi tach huong, lõi nguoi choi chon co mang dau cua huong THAT khong.
+
 Loi da cam o man truoc di vao state (`state.augments`), nen luat "no suc manh"
 duoc do. Moi video cham bang du lieu patch CUA NO (split.json `data_patch`).
 
@@ -36,6 +39,7 @@ from src.decision.augment_advisor import AugmentChoice  # noqa: E402
 from src.decision.scoring import PlanSettings  # noqa: E402
 from src.eval.playtest_labels import PlaytestLabels, load  # noqa: E402
 from src.game_state.models import GameState  # noqa: E402
+from src.replay.viewmodel import MARK_PLANS  # noqa: E402
 from src.utils.settings import Settings  # noqa: E402
 
 
@@ -51,6 +55,7 @@ def state_of(screen, held: list[str]) -> GameState:
         streak=int(hud.get("streak") or 0),
         active_traits=dict(screen.traits or {}),
         augments=list(held),
+        unread=tuple(k for k in ("gold", "level", "hp", "xp", "xp_needed") if hud.get(k) is None),
     )
 
 
@@ -91,7 +96,8 @@ def evaluate(labels: PlaytestLabels, advisor: Advisor) -> list[dict[str, object]
             "on": on,
             "lines": [(line.label, line.entry.api_name, line.warnings)
                       for line in advice.lines],
-            "cards": [(c.label, c.entry.api_name, c.borrowed) for c in advice.cards],
+            "cards": [(c.label, c.entry.api_name) for c in advice.cards],
+            "agree": len({advice.top_for(k) for k in MARK_PLANS}) == 1,
         })
         held.append(screen.picked)
     return rows
@@ -108,7 +114,7 @@ def main(argv: list[str] | None = None) -> int:
         ROOT / "data/eval/playtest" / f"{vid}.json" for vid in development_ids(split)
     ]
     base_settings = Settings.load()
-    total = off_hits = on_hits = main_cover = card_cover = 0
+    total = off_hits = on_hits = main_cover = agree = split_hits = 0
     for path in paths:
         if not path.exists():
             print(f"bỏ qua {path.name}: chưa có nhãn")
@@ -126,20 +132,23 @@ def main(argv: list[str] | None = None) -> int:
             on_hits += row["on"] == row["picked"]
             # Phu: loi nguoi choi chon co nam trong cac dong theo huong / mang nhan the khong.
             main_cover += any(api == row["picked"] for _, api, _ in row["lines"])
-            card_cover += any(api == row["picked"] for _, api, _ in row["cards"])
+            agree += row["agree"]
+            # Tach huong: dau huong THAT nam tren the nguoi choi chon (= "bat" tren cac man tach).
+            split_hits += not row["agree"] and row["on"] == row["picked"]
             mark = lambda x: "✓" if x == row["picked"] else "✗"  # noqa: E731
             print(f"  {row['stage']}  chọn {row['picked']}  |  tắt {mark(row['off'])} {row['off']}"
                   f"  |  bật {mark(row['on'])} {row['on']}")
             for label, api, warnings in row["lines"]:
                 warn = f"  ⚠ {'; '.join(warnings)}" if warnings else ""
                 print(f"      {label} → {api}{warn}")
-            for label, api, borrowed in row["cards"]:
-                print(f"      thẻ: {label}{' (mượn)' if borrowed else ''} → {api}")
+            for label, api in row["cards"]:
+                print(f"      thẻ: {label} → {api}")
     if total:
         print(f"\nTop-1 khớp lựa chọn người chơi ({total} màn): "
               f"tắt {off_hits}/{total} · bật {on_hits}/{total}")
-        print(f"Lõi đã chọn nằm trong các dòng theo hướng: {main_cover}/{total}"
-              f" · mang nhãn trên thẻ (Fast8/9, Reroll): {card_cover}/{total}")
+        print(f"Lõi đã chọn nằm trong các dòng theo hướng: {main_cover}/{total}")
+        print(f"Ba hướng F9/F8/R đồng ý (▸Mọi hướng): {agree}/{total}"
+              f" · khi tách hướng, lõi đã chọn mang dấu hướng thật: {split_hits}/{total - agree}")
     return 0
 
 

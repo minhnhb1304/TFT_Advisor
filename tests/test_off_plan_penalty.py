@@ -75,7 +75,7 @@ def test_seeded_labels():
 
 def test_fast9_card_shows_only_when_a_card_belongs_to_it():
     got = {c.group: c for c in engine({"labels": {"BDAY": "fast9"}}).rank_by_plan(OFFER, state()).cards}
-    assert got[FAST9].entry.api_name == "BDAY" and got[FAST9].label == "Fast9" and not got[FAST9].borrowed
+    assert got[FAST9].entry.api_name == "BDAY" and got[FAST9].label == "Fast9"
     assert got[FAST].entry.api_name == "XP"
     assert FAST9 not in {c.group for c in engine().rank_by_plan(OFFER, state()).cards}   # khong muon the khac
 
@@ -95,7 +95,7 @@ def test_penalty_removes_its_share_only_in_plans_outside_the_group():
     cut = engine({"labels": {"BDAY": {"group": "fast9", "off_plan_penalty": 0.4}}}).rank_by_plan(OFFER, state())
     after = totals(cut)
     for plan, row in after.items():
-        if plan in ("fast9", "cash"):                    # trong nhom / huong $ khong bi phat
+        if plan == "fast9":                              # trong nhom khong bi phat
             assert row["BDAY"] == base[plan]["BDAY"]
         else:
             assert row["BDAY"] == pytest.approx(base[plan]["BDAY"] * 0.6)
@@ -139,16 +139,6 @@ def test_per_plan_penalty_works_without_any_group():
     assert got["fast8"]["BDAY"] == base["fast8"]["BDAY"] and got["reroll"]["BDAY"] == base["reroll"]["BDAY"]
 
 
-def test_cash_plan_is_never_penalised():
-    labels = {"labels": {"BDAY": {"group": "fast9", "off_plan_penalty": 0.5, "penalty_by_plan": {"fast9": 0.2}}}}
-    base = totals(engine({"labels": {"BDAY": "fast9"}}).rank_by_plan(OFFER, state()))
-    cut = engine(labels).rank_by_plan(OFFER, state())
-    assert "cash" in cut.rankings
-    assert totals(cut)["cash"] == base["cash"]
-    assert all(OFF_PLAN not in e.components for e in cut.rankings["cash"].entries)
-    assert "cash" not in PlanLabelTable(labels).off_plan_penalties("BDAY", BDAY)
-
-
 def test_penalty_replaces_the_only_plans_penalty_instead_of_adding_to_it():
     plain = totals(engine({"labels": {"BDAY": "fast9"}}, COMBOS).rank_by_plan(OFFER, state()))
     free = totals(engine({"labels": {"BDAY": "fast9"}}).rank_by_plan(OFFER, state()))
@@ -169,7 +159,7 @@ def test_penalty_outside_zero_to_below_one_is_rejected(bad):
 
 def test_penalty_by_plan_rejects_unknown_plan():
     with pytest.raises(ValueError):
-        PlanLabelTable({"labels": {"BDAY": {"penalty_by_plan": {"cash": 0.2}}}})
+        PlanLabelTable({"labels": {"BDAY": {"penalty_by_plan": {"cash": 0.2}}}})      # huong $ da bo (plan-shortage.md)
 
 
 def test_legacy_value_forms_still_parse():

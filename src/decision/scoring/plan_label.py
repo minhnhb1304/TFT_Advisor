@@ -34,17 +34,31 @@ GROUP_LABELS = {FAST9: "Fast9", FAST: "Fast8/9", REROLL: "Reroll"}
 # Huong nao cho diem cua nhom: tong cua nhom = tong cao nhat trong cac huong nay.
 # Fast9 chi thuoc huong fast9 (loi ep len cap 9); Fast8/9 gom ca fast9 va fast8.
 GROUP_PLANS = {FAST9: ("fast9",), FAST: ("fast9", "fast8"), REROLL: ("reroll",)}
-# Nhom hiem: chi hien khi co the THUOC VE no, khong muon the khac (buoc 3 cua luat hien the khong ap dung).
 # Ten thanh phan ghi vao `components` khi phat lech huong duoc ap (chi khi co phat).
 OFF_PLAN = "off_plan"
-# Cac huong co the bi phat. Huong "cash" ($, thieu kinh te) la ghi chu trang thai, khong phai huong: KHONG BAO GIO phat.
+# Cac huong co the bi phat.
 PENALTY_PLANS = ("fast9", "fast8", "reroll")
-NATIVE_ONLY = frozenset({FAST9})
 
 _VALUES = {"fast9": FAST9, "fast": FAST, "reroll": REROLL, "none": None}
 VALUE_KEYS = tuple(_VALUES)
 # Khoa cua dang day du {"group": .., "off_plan_penalty": .., "penalty_by_plan": {..}, "note": ..}; dang cu chi co "default"/so stage.
-_EXTENDED_KEYS = ("group", "off_plan_penalty", "penalty_by_plan", "note")
+_EXTENDED_KEYS = ("group", "off_plan_penalty", "penalty_by_plan", "note", "gold_now")
+# Gia tri tu dong cua "vang dung ngay" (docs/directional-augment/plan-shortage.md): file sinh boi scripts/gen_augment_gold_now.py.
+GOLD_NOW_FILE = "augment_gold_now.json"
+
+
+def is_gold_now_econ(feature: AugmentFeature) -> bool:
+    """Loi kinh te co cot "vang ngay": econ_type khac rong, hoac econ_value > 0 (dung chung hub va gen_augment_gold_now)."""
+    return bool(feature.econ_type) or (feature.econ_value or 0) > 0
+
+
+def require_gold_now_file(path: Path) -> Path:
+    """File gold_now tu dong BAT BUOC co: thieu thi bao loi ro, khong am tham coi moi loi la 0 vang."""
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"Thiếu {path}: bảng 'vàng dùng ngay' của lõi kinh tế. Sinh lại bằng "
+            "python scripts/gen_augment_gold_now.py")
+    return path
 
 
 def auto_group(feature: AugmentFeature | None) -> str | None:
@@ -57,6 +71,15 @@ def auto_group(feature: AugmentFeature | None) -> str | None:
     if "reroll" in types:
         return REROLL
     return None
+
+
+def parse_gold_now(raw: Any, api: str = "") -> int | None:
+    """`gold_now` trong file: so nguyen >= 0 ghi de gia tri tu dong; None = khong ghi de. Khac -> loi."""
+    if raw is None:
+        return None
+    if isinstance(raw, bool) or not isinstance(raw, int) or raw < 0:
+        raise ValueError(f"augment_plan_labels: {api}: gold_now phải là số nguyên >= 0, gặp {raw!r}")
+    return raw
 
 
 def _steps(raw: Any, api: str) -> dict[int, str | None]:
@@ -100,20 +123,23 @@ class PlanLabelTable:
     Gia tri trong file, mot trong ba dang (dang cu van doc duoc):
       "fast9" | "fast" | "reroll" | "none"                 nhan, moi stage nhu nhau
       {"default": v, "4": v2}                              doi nhan tu stage 4 tro di
-      {"group": <hai dang tren>, "off_plan_penalty": 0.4, "penalty_by_plan": {"fast8": 0.25}, "note": ".."}
+      {"group": <hai dang tren>, "off_plan_penalty": 0.4, "penalty_by_plan": {"fast8": 0.25}, "note": "..", "gold_now": 14}
                                                            dang day du, moi truong tuy chon
     `off_plan_penalty` [0, 1): phan BI TRU cua tong (tong *= 1 - phat) o moi huong KHONG thuoc nhom cua loi
     (xem `GROUP_PLANS`); loi khong nhan (nhom None) thi phat chung khong co tac dung.
     `penalty_by_plan`: phat rieng tung huong (fast9/fast8/reroll), uu tien hon phat chung, dung duoc ca khi
     khong co nhom. Thieu `group` trong dang day du = nhom theo luat chung (`auto_group`).
-    Huong "cash" ($) khong bao gio bi phat.
+    `gold_now` (int >= 0): vang dung ngay vong nay cua loi kinh te, ghi de gia tri tu dong (`auto_gold_now`, file
+    data/augment_gold_now.json). Luat doi vang / roll / XP / tuong: scripts/gen_augment_gold_now.py.
     """
 
-    def __init__(self, data: Mapping[str, Any] | None = None) -> None:
+    def __init__(self, data: Mapping[str, Any] | None = None, auto_gold_now: Mapping[str, int] | None = None) -> None:
         self.overrides: dict[str, dict[int, str | None]] = {}
         self.penalties: dict[str, float] = {}
         self.plan_penalties: dict[str, dict[str, float]] = {}
         self.notes: dict[str, str] = {}
+        self.auto_gold_now: dict[str, int] = dict(auto_gold_now or {})
+        self.gold_now_overrides: dict[str, int] = {}
         for api, raw in dict((data or {}).get("labels") or {}).items():
             if isinstance(raw, dict) and any(k in raw for k in _EXTENDED_KEYS):
                 if raw.get("group") is not None:
@@ -126,14 +152,19 @@ class PlanLabelTable:
                     self.plan_penalties[api] = by_plan
                 if raw.get("note"):
                     self.notes[api] = str(raw["note"])
+                gold_now = parse_gold_now(raw.get("gold_now"), api)
+                if gold_now is not None:
+                    self.gold_now_overrides[api] = gold_now
             else:
                 self.overrides[api] = _steps(raw, api)
 
     @classmethod
-    def load(cls, path: Path) -> "PlanLabelTable":
-        if not path.is_file():
-            return cls()
-        return cls(json.loads(path.read_text(encoding="utf-8")))
+    def load(cls, path: Path, gold_now_path: Path | None = None) -> "PlanLabelTable":
+        """`gold_now_path` mac dinh = file ke ben `path` (GOLD_NOW_FILE). Thieu file gold_now -> FileNotFoundError."""
+        auto_path = require_gold_now_file(gold_now_path or path.with_name(GOLD_NOW_FILE))
+        auto = json.loads(auto_path.read_text(encoding="utf-8")).get("augments", {})
+        data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+        return cls(data, {api: a["value"] for api, a in auto.items()})
 
     def group(self, api_name: str, feature: AugmentFeature | None, stage: int = 0) -> str | None:
         """Nhom nhan cua loi: FAST9 / FAST / REROLL / None (khong nhan)."""
@@ -142,6 +173,11 @@ class PlanLabelTable:
             return auto_group(feature)
         start = max((k for k in steps if k <= stage), default=min(steps))
         return steps[start]
+
+    def gold_now(self, api_name: str) -> int:
+        """Vang dung ngay cua loi (0 neu khong phai loi cho tien ngay): ghi de trong file neu co, khong thi gia tri tu dong."""
+        override = self.gold_now_overrides.get(api_name)
+        return self.auto_gold_now.get(api_name, 0) if override is None else override
 
     def off_plan_penalties(self, api_name: str, feature: AugmentFeature | None, stage: int = 0) -> dict[str, float] | None:
         """{huong: phat} (> 0) cho cac huong bi phat, hoac None khi loi khong co phat nao.
