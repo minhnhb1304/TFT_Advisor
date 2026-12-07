@@ -8,14 +8,19 @@
   ],
   "game_id": null,
   "player_id": null,
-  "final_placement": null,
+  "final_placement": 5,
   "capture_profile": null,
-  "plan": null,
-  "encounter": null,
+  "plan": {
+    "route": "fast8",
+    "carry": "bụi gai đỏ",
+    "since": "3-2",
+    "notes": "sau khi chọn lõi 2 mạnh cho bài 7 quái rừng"
+  },
+  "encounter": "yunara",
   "screens": [
     {
       "stage": "2-1",
-      "status": "draft",
+      "status": "verified",
       "open_s": 200.5,
       "close_s": 212.75,
       "hud": {
@@ -32,7 +37,7 @@
         "DA_18_Spellweaver": 1,
         "DA_18_Summoner": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/maris_05/traits_0201.25_.png",
       "offers": [
         {
@@ -44,7 +49,9 @@
             [
               "DA_ShimmerscaleEssence"
             ],
-            []
+            [
+              "DA_BuildABud"
+            ]
           ],
           "rerolled_slot": null,
           "ocr_raw": [
@@ -63,7 +70,9 @@
             [
               "DA_WorththeWaitII"
             ],
-            []
+            [
+              "DA_BuildABud"
+            ]
           ],
           "rerolled_slot": 1,
           "ocr_raw": [
@@ -82,7 +91,9 @@
             [
               "DA_WorththeWaitII"
             ],
-            []
+            [
+              "DA_ExpectedUnexpectedness"
+            ]
           ],
           "rerolled_slot": 2,
           "ocr_raw": [
@@ -101,7 +112,9 @@
             [
               "DA_WorththeWaitII"
             ],
-            []
+            [
+              "DA_ExpectedUnexpectedness"
+            ]
           ],
           "rerolled_slot": 0,
           "ocr_raw": [
@@ -110,34 +123,15 @@
             "ô 3: K Vng Bt Ng / Ngay bây gi và khi bt / đu 2 giai đon tip theo, / đ 3 xúc xc. Nhn nhiu / loi phn thưng da trên / tng s đ đưc."
           ],
           "snapshot": "data/eval/playtest/snapshots/maris_05/00200_x-x_offer4.jpg"
-        },
-        {
-          "at_s": 211.0,
-          "cards": [
-            [
-              "DA_ComponentQuest"
-            ],
-            [
-              "DA_WorththeWaitII"
-            ],
-            []
-          ],
-          "rerolled_slot": null,
-          "ocr_raw": [
-            "ô 1: Nhim V Trang B / Nhn 1 trang b thành phn / ngu nhiên và 1 vàng. Trong 7 / ln tip theo bn thng giao / tranh ngưi chơi, nhn 1 trang / b thành phn ngu nhiên khác / nhau, Sau đó, nhân 1 vàng.",
-            "ô 2: Ch Đi Xng Đáng II / Nhn 2 bn sao ca 1 tưng 2 / vàng ngu nhiên. Nhn 1 bn / sao nũa ca tưng đó khi bt / đu mi vòng đu cho đn / ht trn.",
-            "ô 3: K Vng Bt Ng / Ngay bây gi và khi bt đu 2 / giai đon tip theo, đ 3 xúc / xc. Nhn nhiu loi phn / thưng da trên tng s đ / đuc."
-          ],
-          "snapshot": "data/eval/playtest/snapshots/maris_05/00200_x-x_offer5.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_ExpectedUnexpectedness",
       "expert": null,
       "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; stage 'rỗng' -> 2-1: ô stage bị overlay donate của stream che, nháp lấy vòng trước; sửa theo thứ tự màn"
     },
     {
       "stage": "3-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 734.5,
       "close_s": 737.25,
       "hud": {
@@ -157,7 +151,7 @@
         "DA_Riftbeast18": 1,
         "DA_18_Elderwood": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/maris_05/traits_0735.25_3-1.png",
       "offers": [
         {
@@ -225,13 +219,13 @@
           "snapshot": "data/eval/playtest/snapshots/maris_05/00734_3-1_offer3.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_VerticalityIII",
       "expert": null,
       "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; stage '3-1' -> 3-2: ô stage bị overlay donate của stream che, nháp lấy vòng trước; sửa theo thứ tự màn"
     },
     {
       "stage": "4-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 1177.75,
       "close_s": 1186.75,
       "hud": {
@@ -251,7 +245,7 @@
         "DA_18_Vanguard": 1,
         "DA_18_Blossom": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/maris_05/traits_1178.50_4-1.png",
       "offers": [
         {
@@ -318,7 +312,7 @@
           "snapshot": "data/eval/playtest/snapshots/maris_05/01177_4-1_offer3.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_BaronsLair",
       "expert": null,
       "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; stage '4-1' -> 4-2: ô stage bị overlay donate của stream che, nháp lấy vòng trước; sửa theo thứ tự màn"
     }

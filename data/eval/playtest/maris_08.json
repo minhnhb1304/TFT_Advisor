@@ -8,14 +8,19 @@
   ],
   "game_id": null,
   "player_id": null,
-  "final_placement": null,
+  "final_placement": 2,
   "capture_profile": null,
-  "plan": null,
-  "encounter": null,
+  "plan": {
+    "route": "fast8",
+    "carry": "bụi gai đỏ",
+    "since": "3-2",
+    "notes": ""
+  },
+  "encounter": "ashe",
   "screens": [
     {
       "stage": "2-1",
-      "status": "draft",
+      "status": "verified",
       "open_s": 187.25,
       "close_s": 212.5,
       "hud": {
@@ -35,7 +40,7 @@
         "DA_Riftbeast18": 1,
         "DA_18_Elderwood": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/maris_08/traits_0188.00_2-1.png",
       "offers": [
         {
@@ -102,13 +107,13 @@
           "snapshot": "data/eval/playtest/snapshots/maris_08/00187_2-1_offer3.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_Kingslayer",
       "expert": null,
       "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
     },
     {
       "stage": "3-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 696.25,
       "close_s": 707.75,
       "hud": {
@@ -128,7 +133,7 @@
         "DA_18_Slayer": 1,
         "DA_18_Elderwood": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/maris_08/traits_0697.00_3-2.png",
       "offers": [
         {
@@ -179,7 +184,9 @@
             [
               "DA_TradeSectorPlus"
             ],
-            [],
+            [
+              "DA_PromisedProtection"
+            ],
             [
               "DA_HeroicGrabBagPlus"
             ]
@@ -198,7 +205,9 @@
             [
               "DA_SlamminPlus"
             ],
-            [],
+            [
+              "DA_PromisedProtection"
+            ],
             [
               "DA_HeroicGrabBagPlus"
             ]
@@ -212,13 +221,13 @@
           "snapshot": "data/eval/playtest/snapshots/maris_08/00696_3-2_offer4.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_PromisedProtection",
       "expert": null,
       "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
     },
     {
       "stage": "4-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 1155.0,
       "close_s": 1162.25,
       "hud": {
@@ -226,8 +235,8 @@
         "level": 8,
         "xp": 0,
         "xp_needed": 66,
-        "hp": null,
-        "streak": 1
+        "hp": 30,
+        "streak": 2
       },
       "traits": {
         "DA_Riftbeast18": 7,
@@ -239,7 +248,7 @@
         "DA_18_Hunter": 1,
         "DA_18_Brawler": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/maris_08/traits_1155.75_4-2.png",
       "offers": [
         {
@@ -308,7 +317,7 @@
           "snapshot": "data/eval/playtest/snapshots/maris_08/01155_4-2_offer3.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_18_DuoQueue",
       "expert": null,
       "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
     }

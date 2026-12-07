@@ -8,14 +8,19 @@
   ],
   "game_id": null,
   "player_id": null,
-  "final_placement": null,
+  "final_placement": 3,
   "capture_profile": null,
-  "plan": null,
-  "encounter": null,
+  "plan": {
+    "route": "fast8",
+    "carry": "sivir",
+    "since": "3-2",
+    "notes": "lấy lõi 2 để ghép ấn tiên linh"
+  },
+  "encounter": "leona",
   "screens": [
     {
       "stage": "2-1",
-      "status": "draft",
+      "status": "verified",
       "open_s": 186.0,
       "close_s": 193.5,
       "hud": {
@@ -34,7 +39,7 @@
         "DA_Riftbeast18": 1,
         "DA_18_Coven": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/maris_04/traits_0187.00_.png",
       "offers": [
         {
@@ -122,13 +127,13 @@
           "snapshot": "data/eval/playtest/snapshots/maris_04/00186_x-x_offer4.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_PatientStudy",
       "expert": null,
       "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; stage 'rỗng' -> 2-1: ô stage bị overlay donate của stream che, nháp lấy vòng trước; sửa theo thứ tự màn"
     },
     {
       "stage": "3-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 686.25,
       "close_s": 689.25,
       "hud": {
@@ -150,7 +155,7 @@
         "DA_18_Executioner": 1,
         "DA_18_Coven": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/maris_04/traits_0687.00_3-1.png",
       "offers": [
         {
@@ -187,7 +192,7 @@
               "DA_URF"
             ]
           ],
-          "rerolled_slot": null,
+          "rerolled_slot": 0,
           "ocr_raw": [
             "ô 1: Quá Ti Tư Duy / Nhn 7 vàng, 1 tưng 1 / vàng 2 sao, 1 tưng 2 / vàng, 2 tưng 3 vàng, 1 XP / và 1 lưt đi Ca Hàng.",
             "ô 2: Ån Trm / Mi vòng đu, nhn 1 bn / sao 1 sao ca tưng đu tiên / bn tiêu dit  giao tranh / trưc. Ln đu tiên bn nhn / đưc s lưng tưng tr giá / 21 vàng theo cách này, nhân",
@@ -218,13 +223,13 @@
           "snapshot": "data/eval/playtest/snapshots/maris_04/00686_3-1_offer3.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_URF",
       "expert": null,
       "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; stage '3-1' -> 3-2: ô stage bị overlay donate của stream che, nháp lấy vòng trước; sửa theo thứ tự màn"
     },
     {
       "stage": "4-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 1141.75,
       "close_s": 1177.25,
       "hud": {
@@ -246,7 +251,7 @@
         "DA_FloraFatalis18": 1,
         "DA_18_Lunar": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/maris_04/traits_1142.50_4-1.png",
       "offers": [
         {
@@ -318,7 +323,9 @@
             [
               "DA_PandorasItemsIIPlusPlus"
             ],
-            [],
+            [
+              "DA_ExclusiveCustomization"
+            ],
             [
               "DA_ChallengersGrace"
             ]
@@ -333,7 +340,7 @@
           "snapshot": "data/eval/playtest/snapshots/maris_04/01141_4-1_offer4.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_ExclusiveCustomization",
       "expert": null,
       "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; stage '4-1' -> 4-2: ô stage bị overlay donate của stream che, nháp lấy vòng trước; sửa theo thứ tự màn"
     }

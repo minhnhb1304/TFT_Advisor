@@ -8,14 +8,18 @@
   ],
   "game_id": null,
   "player_id": null,
-  "final_placement": null,
+  "final_placement": 5,
   "capture_profile": null,
-  "plan": null,
-  "encounter": null,
+  "plan": {
+    "route": "reroll1",
+    "carry": "karma",
+    "notes": "người chơi 2026-12-07: reroll 1 vàng Karma (giống minh_14)"
+  },
+  "encounter": "ashe",
   "screens": [
     {
       "stage": "2-1",
-      "status": "draft",
+      "status": "verified",
       "open_s": 189.5,
       "close_s": 208.5,
       "hud": {
@@ -35,7 +39,7 @@
         "DA_18_Slayer": 1,
         "DA_18_Blossom": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/maris_03/traits_0190.25_.png",
       "offers": [
         {
@@ -102,13 +106,13 @@
           "snapshot": "data/eval/playtest/snapshots/maris_03/00189_x-x_offer3.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_ExtraBuckles",
       "expert": null,
       "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; stage 'rỗng' -> 2-1: ô stage bị overlay donate của stream che, nháp lấy vòng trước; sửa theo thứ tự màn"
     },
     {
       "stage": "3-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 704.5,
       "close_s": 728.5,
       "hud": {
@@ -128,7 +132,7 @@
         "DA_18_Solar": 1,
         "DA_18_Elderwood": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/maris_03/traits_0705.25_3-1.png",
       "offers": [
         {
@@ -179,7 +183,7 @@
           "at_s": 709.5,
           "cards": [
             [
-              "DA_GroupHugI"
+              "DA_GroupHugII"
             ],
             [
               "DA_GainGold"
@@ -218,13 +222,13 @@
           "snapshot": "data/eval/playtest/snapshots/maris_03/00704_3-1_offer4.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_CryMeARiver",
       "expert": null,
       "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; stage '3-1' -> 3-2: ô stage bị overlay donate của stream che, nháp lấy vòng trước; sửa theo thứ tự màn"
     },
     {
       "stage": "4-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 1149.25,
       "close_s": 1155.5,
       "hud": {
@@ -244,7 +248,7 @@
         "DA_18_Solar": 1,
         "DA_18_Elderwood": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/maris_03/traits_1150.00_4-1.png",
       "offers": [
         {
@@ -281,7 +285,7 @@
               "DA_GildedSteel"
             ]
           ],
-          "rerolled_slot": null,
+          "rerolled_slot": 1,
           "ocr_raw": [
             "ô 1: Th Rèn Kim / Nhn 2 trang b hoàn chinh / ngu nhiên đưc ghép t / Kim B.F.",
             "ô 2: Dòng Tin M Ám / Nhn 6 vàng. Trong 2 vòng / tip theo, tưng đch s rt / ra 2 vàng khi b tiêu dit.",
@@ -312,7 +316,7 @@
           "snapshot": "data/eval/playtest/snapshots/maris_03/01149_4-1_offer3.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_Swordsmith",
       "expert": null,
       "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; stage '4-1' -> 4-2: ô stage bị overlay donate của stream che, nháp lấy vòng trước; sửa theo thứ tự màn"
     }

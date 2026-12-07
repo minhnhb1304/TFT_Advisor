@@ -8,14 +8,19 @@
   ],
   "game_id": null,
   "player_id": null,
-  "final_placement": null,
+  "final_placement": 4,
   "capture_profile": null,
-  "plan": null,
-  "encounter": null,
+  "plan": {
+    "route": "fast8",
+    "carry": "ahri",
+    "since": null,
+    "notes": "chơi tiên hắc ám nổ hũ - comeback ở lv 8"
+  },
+  "encounter": "yunara",
   "screens": [
     {
       "stage": "2-1",
-      "status": "draft",
+      "status": "verified",
       "open_s": 189.0,
       "close_s": 221.75,
       "hud": {
@@ -33,7 +38,7 @@
         "DA_18_Slayer": 1,
         "DA_18_Defender": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/maris_02/traits_0191.25_.png",
       "offers": [
         {
@@ -121,13 +126,13 @@
           "snapshot": "data/eval/playtest/snapshots/maris_02/00189_x-x_offer4.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_SalvageBin",
       "expert": null,
       "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; stage 'rỗng' -> 2-1: ô stage bị overlay donate của stream che, nháp lấy vòng trước; sửa theo thứ tự màn"
     },
     {
       "stage": "3-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 701.0,
       "close_s": 730.0,
       "hud": {
@@ -147,7 +152,7 @@
         "DA_18_Fae": 1,
         "DA_18_Slayer": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/maris_02/traits_0703.50_3-1.png",
       "offers": [
         {
@@ -180,7 +185,9 @@
             [
               "DA_AdvancedLoanPlus"
             ],
-            []
+            [
+              "DA_ExclusiveCustomization"
+            ]
           ],
           "rerolled_slot": 2,
           "ocr_raw": [
@@ -222,7 +229,9 @@
             [
               "DA_ChallengersGrace"
             ],
-            []
+            [
+              "DA_ExclusiveCustomization"
+            ]
           ],
           "rerolled_slot": 1,
           "ocr_raw": [
@@ -233,13 +242,13 @@
           "snapshot": "data/eval/playtest/snapshots/maris_02/00701_3-1_offer4.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_ExclusiveCustomization",
       "expert": null,
       "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; stage '3-1' -> 3-2: ô stage bị overlay donate của stream che, nháp lấy vòng trước; sửa theo thứ tự màn"
     },
     {
       "stage": "4-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 1121.75,
       "close_s": 1125.0,
       "hud": {
@@ -247,8 +256,8 @@
         "level": 7,
         "xp": 29,
         "xp_needed": 56,
-        "hp": null,
-        "streak": 1
+        "hp": 39,
+        "streak": -5
       },
       "traits": {
         "DA_18_Caustic": 1,
@@ -261,7 +270,7 @@
         "DA_18_Coven": 2,
         "DA_Juggernaut18": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/maris_02/traits_1122.75_4-1.png",
       "offers": [
         {
@@ -286,6 +295,25 @@
           "snapshot": "data/eval/playtest/snapshots/maris_02/01121_4-1_offer1.jpg"
         },
         {
+          "at_s": 1123.85,
+          "cards": [
+            [
+              "DA_HoldTheLine"
+            ],
+            [
+              "DA_CelestialBlessingIII"
+            ],
+            [
+              "DA_GiantAndMighty"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "(chèn tay)"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/maris_02/manual_1123.85.jpg"
+        },
+        {
           "at_s": 1125.0,
           "cards": [
             [
@@ -298,7 +326,7 @@
               "DA_NestingAnvilsPlus"
             ]
           ],
-          "rerolled_slot": null,
+          "rerolled_slot": 2,
           "ocr_raw": [
             "CHƯA ỔN ĐỊNH — thẻ chưa kịp đứng yên, kiểm kỹ ảnh",
             "ô 1: Gi Vng Hàng Ngũ / Các tưng  2 hàng sau nhn / 11% Sc Mnh Phép Thut và / 11% Sc Mnh Công Kích vi / mi tưng bt u giao tranh /  hàngên.",
@@ -308,7 +336,7 @@
           "snapshot": "data/eval/playtest/snapshots/maris_02/01121_4-1_offer2.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_HoldTheLine",
       "expert": null,
       "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; stage '4-1' -> 4-2: ô stage bị overlay donate của stream che, nháp lấy vòng trước; sửa theo thứ tự màn"
     }

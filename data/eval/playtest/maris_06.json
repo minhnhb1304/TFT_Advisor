@@ -8,14 +8,19 @@
   ],
   "game_id": null,
   "player_id": null,
-  "final_placement": null,
+  "final_placement": 8,
   "capture_profile": null,
-  "plan": null,
-  "encounter": null,
+  "plan": {
+    "route": "fast8",
+    "carry": "bụi gai đỏ",
+    "since": "3-2",
+    "notes": "người chơi có thể đã chốt từ 2-1, nhưng dấu hiệu rõ ràng xuất hiện ở 3-2"
+  },
+  "encounter": "tristana",
   "screens": [
     {
       "stage": "2-1",
-      "status": "draft",
+      "status": "verified",
       "open_s": 250.0,
       "close_s": 253.75,
       "hud": {
@@ -33,7 +38,7 @@
         "DA_18_Defender": 1,
         "DA_18_Executioner": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/maris_06/traits_0251.50_2-1.png",
       "offers": [
         {
@@ -73,7 +78,7 @@
               "DA_18_FloraFatalisAugmentPlus"
             ]
           ],
-          "rerolled_slot": null,
+          "rerolled_slot": 1,
           "ocr_raw": [
             "ô 1: Thua Có Tính Toán / Sau khi thua giao tranh, nhn / 2 vàng và i lưt đi Ca / Hàng min phí.",
             "ô 2: Nồi Nu Ån / Khi bt đu mi lưt, tt cå / các đồng minh đang mang / trang b Xng Vàng hoc / Cho Vàng s vînh vin tăng / cho tưng gn nht 70 Máu. / Nhân 1 Cho Vàng.",
@@ -103,22 +108,22 @@
           "snapshot": "data/eval/playtest/snapshots/maris_06/00250_2-1_offer3.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_CalculatedLoss",
       "expert": null,
       "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
     },
     {
       "stage": "3-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 768.25,
       "close_s": 786.25,
       "hud": {
-        "gold": null,
-        "level": null,
-        "xp": null,
-        "xp_needed": null,
-        "hp": 36,
-        "streak": -1
+        "gold": 50,
+        "level": 5,
+        "xp": 18,
+        "xp_needed": 20,
+        "hp": 68,
+        "streak": -6
       },
       "traits": {
         "DA_Juggernaut18": 2,
@@ -131,7 +136,7 @@
         "DA_18_Blossom": 1,
         "DA_18_Coven": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/maris_06/traits_0769.50_3-2.png",
       "offers": [
         {
@@ -219,13 +224,13 @@
           "snapshot": "data/eval/playtest/snapshots/maris_06/00768_3-2_offer4.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_CyberneticImplants_Gold",
       "expert": null,
       "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
     },
     {
       "stage": "4-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 1212.5,
       "close_s": 1222.0,
       "hud": {
@@ -313,7 +318,7 @@
           "snapshot": "data/eval/playtest/snapshots/maris_06/01212_4-2_offer3.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_PlotArmor",
       "expert": null,
       "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
     }
