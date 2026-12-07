@@ -23,6 +23,8 @@ def feat(api, cats, econ_type=(), value=0):
 GOLD = feat("GOLD", ["econ"], ["gold"], 3)
 XP = feat("XP", ["econ"], ["xp"], 3)
 ROLL = feat("ROLL", ["econ", "reroll"], ["reroll"], 3)
+LESSER = feat("LESSER", ["econ"], ["dupe_lesser"], 2)
+GOLD_LESSER = feat("GOLD_LESSER", ["econ"], ["gold", "dupe_lesser"], 2)
 COMBAT = feat("COMBAT", ["combat"])
 COMBAT2 = feat("COMBAT2", ["combat"])
 GOLD_COMBAT = feat("GOLD_COMBAT", ["combat", "econ"], ["gold"], 1)
@@ -37,6 +39,8 @@ TABLE = PlanLabelTable.load(ROOT / "data/augment_plan_labels.json")
     (XP, FAST),                               # XP -> Fast8/9
     (GOLD, None),                             # vang tron: bai nao cung dung -> khong nhan
     (ROLL, REROLL),                           # luot roll khong dieu kien -> Reroll
+    (LESSER, REROLL),                         # Lesser CD: giu de len 3 sao -> Reroll
+    (GOLD_LESSER, REROLL),                    # vang + Lesser CD: theo phan Lesser
     (COMBAT, None),                           # combat khong dieu kien -> khong nhan
     (XP_COMBAT, FAST), (GOLD_COMBAT, None),   # lai eco + combat: theo phan eco
 ])

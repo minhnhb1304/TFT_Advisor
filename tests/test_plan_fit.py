@@ -180,3 +180,27 @@ def test_committed_config_follows_econ_resource_rule():
         econ = by_key[fast]
         assert econ.get("gold", 0) > by_key["reroll"].get("gold", 0), fast
         assert 0 < econ.get("reroll", 0) < min(econ.get("gold", 0), econ.get("xp", 0)), fast
+
+
+def test_committed_reroll_plan_values_lesser_duplicator_highly():
+    """Lesser CD len 3 sao la gia tri cuoi cua Reroll: dupe_lesser cao nhu reroll, chi Reroll huong (stage < 4)."""
+    settings = PlanSettings.from_config(ScoringConfig.load(ROOT / "config/scoring_weights.yaml"))
+    by_key = {p.key: p for p in settings.plans}
+    reroll = by_key["reroll"]
+    assert reroll.econ_type["dupe_lesser"] >= reroll.econ_type["reroll"] > reroll.econ_type["gold"]
+    assert all(by_key[k].econ_type.get("dupe_lesser", 0) <= 0.02 for k in ("fast9", "fast8"))
+    assert reroll.at_stage(4).econ_type == {}   # stage 4: Reroll da roll xong
+
+
+def test_lesser_duplicator_lifts_only_the_reroll_plan():
+    settings = PlanSettings.from_config(ScoringConfig.load(ROOT / "config/scoring_weights.yaml"))
+    by_key = {p.key: p for p in settings.plans}
+    lesser = AugmentFeature(api_name="L", name="L", category="econ", categories=["econ"],
+                            econ_value=2, econ_type=["dupe_lesser"])
+    plain = AugmentFeature(api_name="P", name="P", category="econ", categories=["econ"], econ_value=2)
+    scorer = PlanFitScorer(settings)
+    gain = {k: scorer("L", lesser, state(), p).score - scorer("P", plain, state(), p).score
+            for k, p in by_key.items() if k in ("fast9", "fast8", "reroll")}
+    assert gain["reroll"] > 0.05
+    assert gain["fast9"] == pytest.approx(0) and gain["fast8"] == pytest.approx(0)
+

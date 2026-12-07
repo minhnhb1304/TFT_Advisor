@@ -874,7 +874,9 @@
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
-      "econ_type": [],
+      "econ_type": [
+        "dupe_lesser"
+      ],
       "tempo": "scaling",
       "item_grants": [],
       "board_condition": "Have a 3-star champion",
@@ -3722,7 +3724,8 @@
       "trait_affinity": [],
       "econ_value": 2,
       "econ_type": [
-        "gold"
+        "gold",
+        "dupe_lesser"
       ],
       "tempo": "immediate",
       "item_grants": [],
@@ -3748,7 +3751,8 @@
       "trait_affinity": [],
       "econ_value": 2,
       "econ_type": [
-        "gold"
+        "gold",
+        "dupe_lesser"
       ],
       "tempo": "immediate",
       "item_grants": [],
@@ -3774,7 +3778,8 @@
       "trait_affinity": [],
       "econ_value": 2,
       "econ_type": [
-        "gold"
+        "gold",
+        "dupe_lesser"
       ],
       "tempo": "immediate",
       "item_grants": [],
@@ -6254,7 +6259,9 @@
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
-      "econ_type": [],
+      "econ_type": [
+        "dupe_lesser"
+      ],
       "tempo": "immediate",
       "item_grants": [],
       "board_condition": null,

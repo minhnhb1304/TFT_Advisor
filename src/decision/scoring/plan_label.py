@@ -68,7 +68,8 @@ def auto_group(feature: AugmentFeature | None) -> str | None:
     types = set(feature.econ_type)
     if "xp" in types:
         return FAST
-    if "reroll" in types:
+    # Lesser Champion Duplicator: giu lai de len 3 sao -> Reroll moi stage (plan-labels.md).
+    if "reroll" in types or "dupe_lesser" in types:
         return REROLL
     return None
 

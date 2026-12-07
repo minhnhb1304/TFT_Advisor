@@ -1,0 +1,110 @@
+"""Form Google: parser du 15 man, .gs khong ro ri nhan/huong, chuoi JS dung."""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+import pytest  # noqa: E402
+from build_google_form import (  # noqa: E402
+    DEFAULT_FORM_DIR, DEFAULT_INTRO_SRC, parse_intro, parse_paste, render_gs, render_preview,
+)
+
+PASTE = DEFAULT_FORM_DIR / "form-paste.md"
+pytestmark = pytest.mark.skipif(not PASTE.exists(), reason="chua co form-paste.md")
+
+
+@pytest.fixture(scope="module")
+def screens():
+    return parse_paste(PASTE.read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def intro():
+    return parse_intro(DEFAULT_INTRO_SRC.read_text(encoding="utf-8"))
+
+
+def test_parser_15_screens_and_titles(screens):
+    assert [s.code for s in screens] == [f"M{i:02d}" for i in range(1, 16)]
+    for s in screens:
+        two = bool(s.q_swap)
+        assert s.q_pick == f"{s.page_title} — " + (
+            "Trong 3 lõi sau khi đổi, anh/chị chọn lõi nào?" if two else "Anh/chị chọn lõi nào?")
+        assert [c[:3] for c in s.pick_choices] == ["Ô 1", "Ô 2", "Ô 3"] and all(" — " in c for c in s.pick_choices)
+        if two:
+            assert s.q_swap == (f"{s.page_title} — Anh/chị có muốn lấy một lõi đã bị đổi đi thay cho lựa chọn "
+                                "trên không?")
+            assert s.swap_choices[0] == "Không" and all(c.startswith("Có: ") for c in s.swap_choices[1:])
+            assert len(s.swap_choices) >= 2
+        assert s.q_note == f"{s.page_title} — Ghi chú"
+        assert re.match(r"Ván \d+/\d+ · Màn \d-\d", s.description)
+
+
+def test_gs_each_title_once_and_balanced(screens, intro):
+    gs = render_gs(screens, intro)
+    for s in screens:
+        for t in (s.q_pick, s.q_note, s.q_swap):
+            if not t:
+                continue
+            assert gs.count(json.dumps(t, ensure_ascii=False)) == 1
+    stripped = re.sub(r'"(?:[^"\\]|\\.)*"', '""', gs)  # bo noi dung chuoi
+    for o, c in ("{}", "()", "[]"):
+        assert stripped.count(o) == stripped.count(c)
+    for s in screens:  # thu tu tren trang: a, c, d
+        pos = [gs.index(json.dumps(t, ensure_ascii=False)) for t in (s.q_pick, s.q_swap, s.q_note) if t]
+        assert pos == sorted(pos)
+    assert "FOLDER_ID" in gs and "getEditUrl" in gs and "getPublishedUrl" in gs
+
+
+def test_gs_strings_are_json_escaped(screens, intro):
+    gs = render_gs(screens, intro)
+    assert json.dumps(intro, ensure_ascii=False) in gs
+    from build_google_form import screen_body
+
+    for s in screens:
+        assert json.dumps(screen_body(s), ensure_ascii=False) in gs
+
+
+def test_no_label_leak(screens, intro):
+    gs = render_gs(screens, intro)
+    page = render_preview(screens, intro)
+    for text in (gs, page):
+        for bad in ("Bạn chọn", "plan", "route", "hạng"):
+            assert bad not in text, bad
+
+
+def test_intro_and_guide_have_no_markdown_bold(intro):
+    from build_google_form import parse_guide
+
+    guide = parse_guide(DEFAULT_INTRO_SRC.read_text(encoding="utf-8"))
+    assert "**" not in intro and "**" not in guide
+    assert "Ban đầu" in guide and "Sau khi đổi" in guide and "Ban đầu" not in intro  # chi tiet sang trang 2
+
+
+def test_intro_is_short_and_guide_is_its_own_page(screens, intro):
+    from build_google_form import GUIDE_TITLE, parse_guide
+
+    guide = parse_guide(DEFAULT_INTRO_SRC.read_text(encoding="utf-8"))
+    assert len(intro) < 700 and "cảm ơn" in intro.lower()          # trang 1 ngan: tom tat + cam on
+    assert "Ban đầu" in guide and "Ô 1 / 2 / 3" in guide and "\n- " in guide  # chi tiet o trang 2, giu dong
+    gs = render_gs(screens, intro, guide)
+    page_break = gs.index(json.dumps(GUIDE_TITLE, ensure_ascii=False))
+    assert gs.index('"Tên thật"') < page_break < gs.index(json.dumps(screens[0].page_title, ensure_ascii=False))
+    page = render_preview(screens, intro, guide)
+    assert "Trang 2/7" in page and "Trang 7/7" in page   # thong tin + huong dan + 5 van
+
+
+def test_one_page_per_game_with_screens_in_time_order(screens, intro):
+    from build_google_form import group_by_game, screen_body
+
+    games = group_by_game(screens)
+    assert [t for t, _, _ in games] == [f"Ván {k}/5" for k in range(1, 6)]
+    assert [s.code for _, _, g in games for s in g] == [s.code for s in screens]
+    for _, help_text, g in games:
+        stages = [s.page_title.split(" · ")[1] for s in g]
+        assert stages == sorted(stages) and " → ".join(stages) in help_text
+        assert all(screen_body(s).startswith("Vàng: ") and "Màn " not in screen_body(s) for s in g)
+    gs = render_gs(screens, intro)
+    assert gs.count("addPageBreakItem") == 5 and gs.count("addSectionHeaderItem") == 1 + len(screens)

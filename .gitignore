@@ -79,3 +79,10 @@ data/live_logs/
 
 # Anh khung cho nhan do (tai tao duoc bang scripts/review_item_labels.py build)
 data/eval/items/frames/
+
+# Anh form chuyen gia: tao lai bang scripts/export_expert_form.py
+research/261207-expert-form/screens/
+research/261207-expert-form/form/*.png
+
+# Anh JPEG de tai len Drive cho Google Form: tao lai bang scripts/build_google_form.py
+research/261207-expert-form/form/upload/

@@ -103,6 +103,24 @@ def test_econ_type_is_multi_label() -> None:
     assert extract_econ_type("Gain a random 4-cost champion.", "X") == []
 
 
+def test_econ_type_dupe_lesser_is_its_own_resource() -> None:
+    """Lesser Champion Duplicator khong quy ra vang: loai rieng, cung ton tai voi vang."""
+    desc = "Gain 2 Lesser Champion Duplicators. Gain @Gold@ gold."
+    assert extract_econ_type(desc, "Heroic Grab Bag") == ["gold", "dupe_lesser"]
+    assert extract_econ_type("Gain a Lesser Champion Duplicator.", "Team Building") == ["dupe_lesser"]
+    # Champion Duplicator thuong (moi gia) khong phai Lesser -> khong co loai nay
+    assert extract_econ_type("Gain a Red Buff and a Champion Duplicator.", "One Buff") == []
+
+
+def test_committed_table_tags_every_lesser_duplicator_augment(table) -> None:
+    """Loi cho Lesser CD phai mang dupe_lesser tren bang da commit (luat tu gan Reroll)."""
+    committed = json.loads(COMMITTED.read_text(encoding="utf-8"))["augments"]
+    expected = {"DA_18_WeightTheWorth", "DA_HeroicGrabBag", "DA_HeroicGrabBagPlus",
+                "DA_HeroicGrabBagPlusPlus", "DA_TeamBuilding"}
+    tagged = {a for a, f in committed.items() if "dupe_lesser" in f["econ_type"]}
+    assert tagged == expected
+
+
 def test_interest_is_the_strongest_economic_signal() -> None:
     assert extract_econ_value("Your max interest is increased to 10.", "X") == 3
 

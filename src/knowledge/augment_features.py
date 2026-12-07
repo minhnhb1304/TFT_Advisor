@@ -82,7 +82,9 @@ LEGACY_CARRY_TANK = "tank"     # gia tri cu, chi con trong du lieu truoc 2026-10
 TEMPOS = ("immediate", "scaling")
 # Hinh thai kinh te (multi-label): loi cho vang, XP hay reroll. Trich TAT DINH tu
 # desc, khong LLM, khong sua tay - docs/directional-augment/architecture.md.
-ECON_TYPES = ("gold", "xp", "reroll")
+# dupe_lesser = Lesser Champion Duplicator (sao chep tuong <= 3 vang): giu lai de len 3 sao
+# nen la tai nguyen cua huong Reroll, khong quy ra vang (plan-labels.md, 2026-12-06).
+ECON_TYPES = ("gold", "xp", "reroll", "dupe_lesser")
 # Huong thuong theo SO LUONG trait (khong gan trait cu the nao):
 #   vertical - thuong theo so dong minh CHUNG trait (di sau mot trait)
 #   wide     - thuong theo so trait DANG BAT (bat nhieu trait khac nhau)
@@ -138,6 +140,7 @@ ECON_KEYWORDS = {
     "gold": r"\bgold\b",
     "xp": r"\bxp\b|\bexperience\b",
     "reroll": r"\brerolls?\b|\brefresh(es|ed)?\b",
+    "dupe_lesser": r"\blesser (champion )?duplicators?\b",
     "loss_streak": r"\bloss(ing)? streak\b",
     "win_streak": r"\bwin(ning)? streak\b",
 }
@@ -394,6 +397,7 @@ def extract_econ_type(desc: str, name: str) -> list[str]:
         "gold": f"{ECON_KEYWORDS['gold']}|{ECON_KEYWORDS['interest']}",
         "xp": ECON_KEYWORDS["xp"],
         "reroll": ECON_KEYWORDS["reroll"],
+        "dupe_lesser": ECON_KEYWORDS["dupe_lesser"],
     }
     return [t for t in ECON_TYPES if re.search(patterns[t], text, re.I)]
 

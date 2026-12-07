@@ -147,7 +147,7 @@ tuning:
         routes: [reroll1, reroll2, reroll3]
         eco: 0.05
         power: 0.05
-        econ_type: {reroll: 0.20, gold: 0.05, xp: -0.20}
+        econ_type: {reroll: 0.20, gold: 0.05, xp: -0.20, dupe_lesser: 0.20}
         # Tu stage 4: bai reroll da roll xong -> du eco, thieu combat.
         by_stage:
           4: {eco: -0.10, power: 0.20, econ_type: {}}
