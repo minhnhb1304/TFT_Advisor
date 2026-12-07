@@ -1,7 +1,7 @@
 """Cham dong thuan chuyen gia tu CSV Google Form (SPEC 12.3).
 
     python scripts/score_expert_form.py responses.csv
-    python scripts/score_expert_form.py responses.csv --mapping research/261207-expert-form/form/mapping-private.csv \
+    python scripts/score_expert_form.py responses.csv --mapping local_docs/expert-form/form/mapping-private.csv \
         --tidy-out out/tidy.csv --json-out out/score.json
     python scripts/score_expert_form.py responses.csv --freeze-ok     # CHI sau khi so da dong bang
 
@@ -65,7 +65,7 @@ from src.eval.expert_study import (  # noqa: E402
 
 QUESTIONS = ("a", "fast9", "fast8", "reroll")
 PLAN_OF = {"fast9": "fast9", "fast8": "fast8", "reroll": "reroll"}
-DEFAULT_MAPPING = ROOT / "research/261207-expert-form/form/mapping-private.csv"
+DEFAULT_MAPPING = ROOT / "local_docs/expert-form/form/mapping-private.csv"
 FREEZE_DATE = "2026-12-21"
 
 

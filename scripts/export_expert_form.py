@@ -1,7 +1,7 @@
 """Xuat tai lieu cho Google Form chuyen gia (SPEC 12.3) tu cac man da gan nhan.
 
     python scripts/export_expert_form.py
-    python scripts/export_expert_form.py --videos minh_11 chien_01 --out research/261207-expert-form
+    python scripts/export_expert_form.py --videos minh_11 chien_01 --out local_docs/expert-form
     python scripts/export_expert_form.py --form --crop --select minh_11 minh_12 minh_14 chien_01 maris_03
 
 Moi man chon augment -> 1 anh PNG (khung goc cua video, KHONG overlay) + 1 khoi chu
@@ -455,7 +455,7 @@ def main(argv: list[str] | None = None) -> int:
                     help="id video can xuat (--select la ten khac)")
     ap.add_argument("--labels-dir", default=str(ROOT / "data/eval/playtest"))
     ap.add_argument("--video-dir", default="D:/workspace/tft_record")
-    ap.add_argument("--out", default=str(ROOT / "research/261207-expert-form"))
+    ap.add_argument("--out", default=str(ROOT / "local_docs/expert-form"))
     ap.add_argument("--offset", type=float, default=DEFAULT_OFFSET_S, help="giay cong them sau at_s cua offer cuoi")
     ap.add_argument("--no-frames", action="store_true", help="chi xuat chu, bo qua trich khung")
     ap.add_argument("--crop", action="store_true", help="cat khung theo bang CROPS (video stream)")

@@ -52,4 +52,4 @@ Thứ tự: 1 → 2 → 3 → (4 ∥ 5) → 6. Có thể commit gộp theo cụm
 ## Related
 
 - [plan-labels.md](plan-labels.md) · [plan-conditioned-advice.md](plan-conditioned-advice.md)
-- [../ui-overhaul/overview.md](../ui-overhaul/overview.md) · [../next-steps.md](../next-steps.md)
+- [../ui-overhaul/overview.md](../ui-overhaul/overview.md) · [local_docs/next-steps.md](../../local_docs/next-steps.md)

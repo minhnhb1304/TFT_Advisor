@@ -65,4 +65,4 @@ Phases 1 and 2 are independent and can run in parallel after Phase 0.
 - [Risks](risks.md)
 - [Capture design decision](../../research/vanguard/capture-design.md)
 - [Testing protocol](../../research/vanguard/testing-protocol.md) — Normal games, timeboxed sessions
-- [Next steps §7](../next-steps.md) — latency and ROI items this plan closes
+- [Next steps §7](../../local_docs/next-steps.md) — latency and ROI items this plan closes

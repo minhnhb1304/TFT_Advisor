@@ -2,7 +2,7 @@
 
 Kế hoạch đổi `category` của lõi từ **một nhãn** sang **1–3 nhãn**, lập 2026-10-05. Cùng đợt đổi
 schema: `carry_type` bỏ giá trị `tank`, thêm `both`, và thêm trường `frontline`. Trạng thái:
-**P1–P4 xong (2026-10-12); P5 số tạm ở [next-steps](../next-steps.md); P6: chưa mở cho cộng điểm theo nhãn, nhưng `plan_fit` dùng `categories` để phân eco/power** (Q1–Q4 đã chốt 2026-10-05).
+**P1–P4 xong (2026-10-12); P5 số tạm ở [next-steps](../../local_docs/next-steps.md); P6: chưa mở cho cộng điểm theo nhãn, nhưng `plan_fit` dùng `categories` để phân eco/power** (Q1–Q4 đã chốt 2026-10-05).
 
 ## Vấn đề
 
@@ -66,4 +66,4 @@ rất dễ **đếm hai lần** cùng một phần sức mạnh.
 - [phases.md](phases.md): các pha, file đụng tới, tiêu chí xong
 - [../directional-augment/feature-audit.md](../directional-augment/feature-audit.md): định nghĩa các trường khác, nhãn `manual-audit`
 - [../directional-augment/blind-spots.md](../directional-augment/blind-spots.md): §2, LLM ghi đè nhãn
-- [../next-steps.md](../next-steps.md): bảng việc
+- [local_docs/next-steps.md](../../local_docs/next-steps.md): bảng việc

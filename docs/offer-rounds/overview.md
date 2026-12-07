@@ -2,7 +2,7 @@
 
 Kế hoạch thêm thông tin **lõi xuất hiện ở lượt nào** (2-1 / 3-2 / 4-2) vào bảng feature, lấy từ
 datatft.com. Lập 2026-10-06. Trạng thái: **P1–P4 xong (2026-10-08); P5 bỏ (3/5 nhóm cùng lượt); P6 số tạm: Jaccard 0,818**
-([next-steps](../next-steps.md)); chi tiết pha ở [phases.md](phases.md). Snapshot hiện tại (crawl 2026-10-26): 258 lõi, datatft khớp 253.
+([next-steps](../../local_docs/next-steps.md)); chi tiết pha ở [phases.md](phases.md). Snapshot hiện tại (crawl 2026-10-26): 258 lõi, datatft khớp 253.
 
 ## Vấn đề
 
@@ -43,7 +43,7 @@ Pool cùng bậc lớn hơn pool thật **1,8–2,6 lần**; pool thật nhỏ n
 
 | Tín hiệu | Dùng cho | Lưu ý |
 |---|---|---|
-| `type`: 1–2 mã/lõi (57 lõi 2 mã) | Nguồn ngoài **thứ hai** để so `categories`, cạnh MetaTFT | Ý nghĩa mã **đã xác nhận** (từ `DatabaseView-*.js`, xem [next-steps](../next-steps.md)): 1 kinh tế, 2 chiến đấu, 3 trang bị, 4 tộc hệ, 5 độc quyền, 6 khác |
+| `type`: 1–2 mã/lõi (57 lõi 2 mã) | Nguồn ngoài **thứ hai** để so `categories`, cạnh MetaTFT | Ý nghĩa mã **đã xác nhận** (từ `DatabaseView-*.js`, xem [next-steps](../../local_docs/next-steps.md)): 1 kinh tế, 2 chiến đấu, 3 trang bị, 4 tộc hệ, 5 độc quyền, 6 khác |
 | 49 lõi đang `immediate` mà **chỉ có ở 2-1** | Danh sách ưu tiên xem lại `tempo` khi duyệt tay | Không tự đổi nhãn: nhiều lõi trong đó đúng là `immediate` |
 
 ## Kết quả điều tra ở P1
@@ -74,4 +74,4 @@ Pool cùng bậc lớn hơn pool thật **1,8–2,6 lần**; pool thật nhỏ n
 - [phases.md](phases.md): các pha, file đụng tới, tiêu chí xong
 - [../category-multilabel/overview.md](../category-multilabel/overview.md): đợt đổi schema `categories` / `carry_type`
 - [../directional-augment/feature-audit.md](../directional-augment/feature-audit.md): định nghĩa `tempo`
-- [../next-steps.md](../next-steps.md): bảng việc
+- [local_docs/next-steps.md](../../local_docs/next-steps.md): bảng việc

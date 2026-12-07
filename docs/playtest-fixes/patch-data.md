@@ -51,4 +51,4 @@ Giới hạn còn lại: cờ `live` (pool đổi lõi) theo bản hiện tại,
 ## Related
 
 - [Dataset split](dataset-split.md) · [Recording protocol](recording-protocol.md)
-- [Next steps](../next-steps.md)
+- [Next steps](../../local_docs/next-steps.md)

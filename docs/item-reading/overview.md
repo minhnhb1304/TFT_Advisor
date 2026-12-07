@@ -62,4 +62,4 @@ Tuần 7 = 2026-11-16. **Tuần 12 (từ 2026-12-21) đóng băng số**: mọi 
 
 - [unit-items](unit-items.md) · [bench-components](bench-components.md) · [core-items](core-items.md) · [plan-item-fit](plan-item-fit.md) · [evaluation](evaluation.md)
 - [Kế hoạch đã duyệt](../../local_docs/ke-hoach-do-an-da-duyet.md) — hàng 4 có tư vấn đồ
-- [next-steps](../next-steps.md)
+- [next-steps](../../local_docs/next-steps.md)

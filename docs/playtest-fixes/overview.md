@@ -1,6 +1,6 @@
 # Playtest Fixes
 
-> Kế hoạch 2026-09-17, M0–M5 đã xong; lịch sử. Hiện trạng: [next-steps](../next-steps.md).
+> Kế hoạch 2026-09-17, M0–M5 đã xong; lịch sử. Hiện trạng: [next-steps](../../local_docs/next-steps.md).
 
 Plan triển khai sau buổi test **1 game do chính người chơi đánh và record** (2026-09-16),
 chạy bằng `run_replay.py` (commit `d537eb0`). Soạn 2026-09-17. Trạng thái: **draft**.
@@ -93,4 +93,4 @@ SPEC §12.0).
 - [Recording protocol](recording-protocol.md) · [Dataset split](dataset-split.md)
 - [Live mode](../live-mode/overview.md)
 - [Expert prior](../expert-prior/overview.md)
-- [Next steps](../next-steps.md)
+- [Next steps](../../local_docs/next-steps.md)

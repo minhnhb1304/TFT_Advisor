@@ -39,7 +39,7 @@ Chi tiết: [verified-gep.md](261007-overwolf-overlay/verified-gep.md).
 |---|---|
 | Từ **2026-10-06** Riot chặn truy cập bộ nhớ game với app lạ ở mọi tựa, kể cả TFT; tool đã duyệt được gia hạn tới 04-2027. Văn bản nhắc cả "overlays", không nêu tên Overwolf | Overlay inject (Overwolf) nằm trong vùng xám. Đọc màn hình + cửa sổ topmost không được nhắc tới: không cấm, cũng không bảo đảm. [Riot support](https://support.riotgames.com/en-us/riot/performance/game-memory-access-removed-for-third-party-apps) |
 | Riot coi gợi ý thời gian thực thay đổi theo diễn biến trận, "dictate player decisions", là **không được duyệt**, trên mọi nền tảng. Dạng được phép là dữ liệu tĩnh trước trận | Xếp hạng "chọn lõi này" trên màn chọn lõi là rủi ro chính sách cao dù overlay viết bằng gì. Đọc màn hình thay cho GEP không đổi điều này. [docs/tft](https://developer.riotgames.com/docs/tft) |
-| Ngày ra client standalone: Riot tự mâu thuẫn, trang tin ghi **09-10**, trang hỗ trợ ghi **03-11** | Mốc "probe trước 2026-10-09" trong `docs/next-steps.md` có thể sớm hơn thực tế; chạy probe sớm vẫn không hại |
+| Ngày ra client standalone: Riot tự mâu thuẫn, trang tin ghi **09-10**, trang hỗ trợ ghi **03-11** | Mốc "probe trước 2026-10-09" trong `local_docs/next-steps.md` có thể sớm hơn thực tế; chạy probe sớm vẫn không hại |
 | Không tìm thấy ca khoá tài khoản nào do overlay thụ động, ở cả 3 ngôn ngữ | Vắng bằng chứng, không phải bằng chứng an toàn. FAQ Vanguard là bản 2024 |
 
 Chi tiết: [verified-policy.md](261007-overwolf-overlay/verified-policy.md).

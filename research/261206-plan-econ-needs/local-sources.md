@@ -9,7 +9,7 @@ Short names for sources:
 - **ZH** = `research/261113-tft-leveling-rules/zh-leveling.md`.
 - **VI** = `research/261113-tft-leveling-rules/vi-leveling.md`.
 - **SUM** = `research/261113-tft-leveling-rules.md` (summary: level table lines 14-21, HP table lines 30-37).
-- **PDF** = `research/economy_in_tft/TFT_Economy_Report_EN.pdf` (52 pages, text read with pdftotext).
+- **PDF** = `local_docs/economy_in_tft/TFT_Economy_Report_EN.pdf` (52 pages, text read with pdftotext).
 - **YAML** = `config/scoring_weights.yaml`.
 
 ## 0. What the PDF does and does not contain

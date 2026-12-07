@@ -58,4 +58,4 @@ Dò được patch **19.1** (MetaTFT; TFT Academy còn 18.7b). Kế hoạch: 10 
 - [overview.md](overview.md): kiến trúc hub
 - [design.md](design.md): giao diện
 - [phases.md](phases.md): P7 là phần này
-- [../next-steps.md](../next-steps.md)
+- [local_docs/next-steps.md](../../local_docs/next-steps.md)

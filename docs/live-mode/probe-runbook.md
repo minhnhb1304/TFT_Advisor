@@ -99,4 +99,4 @@ phải docstring. Quay OBS thì **Display Capture**, không bao giờ **Game Cap
 - [Phase 0 — Spike and preflight](phase-0-spike.md) — bảng Q1–Q7 và exit criteria
 - [Phase 1 — Capture source](phase-1-capture.md) — việc probe này mở đường cho · [Overview](overview.md)
 - [Testing protocol](../../research/vanguard/testing-protocol.md) — vì sao timebox và dùng Normal
-- [Next steps](../next-steps.md) — probe là việc gấp duy nhất có hạn ngoài
+- [Next steps](../../local_docs/next-steps.md) — probe là việc gấp duy nhất có hạn ngoài

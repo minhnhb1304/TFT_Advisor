@@ -1,7 +1,7 @@
 """Tao form Google tu form-paste.md: Apps Script mot cu bam + anh JPEG + huong dan + ban xem truoc.
 
     python scripts/build_google_form.py
-    python scripts/build_google_form.py --form-dir research/261207-expert-form/form
+    python scripts/build_google_form.py --form-dir local_docs/expert-form/form
 
 Sinh ra trong thu muc form/:
   upload/Mxx.jpg          anh JPEG (rong <= 1200 px, quality 85) de tai len thu muc Drive
@@ -26,8 +26,8 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_FORM_DIR = ROOT / "research" / "261207-expert-form" / "form"
-DEFAULT_INTRO_SRC = ROOT / "research" / "261207-expert-form" / "form-va-loi-moi.md"
+DEFAULT_FORM_DIR = ROOT / "local_docs" / "expert-form" / "form"
+DEFAULT_INTRO_SRC = ROOT / "local_docs" / "expert-form" / "form-va-loi-moi.md"
 
 MAX_WIDTH = 1200
 JPEG_QUALITY = 85
@@ -239,7 +239,7 @@ Form có {n} màn ({first}..{last}). Không cần biết lập trình; làm lầ
 ## Các bước
 
 1. Mở https://drive.google.com, tạo một thư mục mới (ví dụ `form-chuyen-gia`).
-2. Kéo thả **toàn bộ** file trong `research/261207-expert-form/form/upload/` (`{first}.jpg` .. `{last}.jpg`) vào thư mục đó.
+2. Kéo thả **toàn bộ** file trong `local_docs/expert-form/form/upload/` (`{first}.jpg` .. `{last}.jpg`) vào thư mục đó.
 3. Mở thư mục trên Drive, nhìn thanh địa chỉ: `https://drive.google.com/drive/folders/XXXXXXXX`. Phần `XXXXXXXX` là **ID thư mục**, copy lại.
 4. Mở https://script.google.com, bấm **Dự án mới** (New project).
 5. Xoá hết code mẫu, dán toàn bộ nội dung file `tao-form.gs`. Ở dòng đầu thay `DIEN_ID_THU_MUC_DRIVE_VAO_DAY` bằng ID vừa copy (giữ dấu nháy kép). Bấm Lưu (Ctrl+S).

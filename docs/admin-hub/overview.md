@@ -73,4 +73,4 @@ admin_hub.html ── 4 tab: Tổng quan · Duyệt & gắn nhãn · Bảng đ�
 - [phases.md](phases.md): các bước, test, tiêu chí xong
 - [design.md](design.md): giao diện (theo skill `ui-ux-pro-max`)
 - [operations.md](operations.md): tab Cập nhật dữ liệu, 4 lớp khoá ghi
-- [../next-steps.md](../next-steps.md): dòng 6 (`item_grants`)
+- [local_docs/next-steps.md](../../local_docs/next-steps.md): dòng 6 (`item_grants`)

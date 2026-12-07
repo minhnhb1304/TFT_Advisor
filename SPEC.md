@@ -4,7 +4,7 @@
 > **Author**: minhnhb1304  
 > **Created**: 2026-08-06  
 > **Updated**: 2026-11-14 (v4 — khớp với code tại `84ccbb3`; v3 Thesis Edition 2026-08-29)  
-> **Status**: 🛠️ Đang triển khai — kế hoạch hiện hành ở [`docs/next-steps.md`](docs/next-steps.md)  
+> **Status**: 🛠️ Đang triển khai — kế hoạch hiện hành ở [`local_docs/next-steps.md`](local_docs/next-steps.md)  
 > **Loại dự án**: **Đồ án tốt nghiệp** — chạy cục bộ, single-user, **KHÔNG phát hành** (§11)  
 > **Language**: Python 3.11+  
 > **Platform**: Windows (PC — League Client)  
@@ -31,7 +31,7 @@ thì giữ lại và đánh dấu *(lịch sử)*.
 | 6 | Bảng đặc trưng: **258** lõi; trích tất định → LLM chỉ sửa 4 trường → duyệt tay; schema thêm `econ_type`, `trait_count_reward`, `live`, `tier`, `extraction_method`, `confidence` | §3.4.1 |
 | 7 | `Base`: lõi không có trong bảng tier nhận `unknown_score` 0,35, không phải trung tính. `BoardFit` không đọc `CompSelector`. Pool đổi lõi theo bậc **và** lượt chào | §3.4.2, §3.5, §3.5.4, §3.5.5 |
 | 8 | Thước đo thực tế: `eval_playtest.py`, `eval_held_augments.py`, `eval_plan_advice.py`; scenario schema 3 | §12 |
-| 9 | §7 là lịch sử; kế hoạch hiện hành ở `docs/next-steps.md` | §7 |
+| 9 | §7 là lịch sử; kế hoạch hiện hành ở `local_docs/next-steps.md` | §7 |
 
 **v4.1 (2026-11-16)**
 
@@ -522,7 +522,7 @@ class GameEvent(Enum):
 
 > *(lịch sử)* Bảng đo trên là metadata CDragon lúc n = 254 (đầu Set 18). Bảng đặc trưng hiện tại có
 > **258** lõi (`meta.n`): 253 lõi của CDragon 18.5b + 5 lõi CDragon đã bỏ nhưng client live vẫn có, giữ
-> lại qua `data/augment_overrides.json` (xem `docs/next-steps.md`). Cờ `live` cho biết lõi còn trong game.
+> lại qua `data/augment_overrides.json` (xem `local_docs/next-steps.md`). Cờ `live` cho biết lõi còn trong game.
 
 **Giải pháp — trích đặc trưng offline, ba tầng, cache lại, audit được:**
 
@@ -984,7 +984,7 @@ TFT_Agent/
 ├── run_live.py                  # vỏ live: WGC theo cửa sổ → AnalysisLoop → overlay (§3.6)
 │
 ├── research/                    # báo cáo research — mục lục: research/overview.md
-├── docs/                        # thiết kế chi tiết; kế hoạch hiện hành: docs/next-steps.md
+├── docs/                        # thiết kế chi tiết; kế hoạch hiện hành: local_docs/next-steps.md
 │   ├── directional-augment/     # §3.5.6 — plan-conditioned-advice.md, implementation-plan.md
 │   ├── augment-reroll/ · offer-rounds/ · expert-prior/ · category-multilabel/
 │   └── live-mode/ · playtest-fixes/ · vision/
@@ -1102,7 +1102,7 @@ windows-capture>=2.0.1; sys_platform == "win32"   # WGC theo cửa sổ, cho run
 ## 7. Kế Hoạch Phát Triển
 
 > 📌 **v4 — mục này là LỊCH SỬ.** Kế hoạch hiện hành (trạng thái, việc tiếp theo, hạn) nằm ở
-> [`docs/next-steps.md`](docs/next-steps.md); kế hoạch directional augment ở
+> [`local_docs/next-steps.md`](local_docs/next-steps.md); kế hoạch directional augment ở
 > [implementation-plan](docs/directional-augment/implementation-plan.md). Các ô đánh dấu dưới đây
 > không được cập nhật thêm.
 

@@ -2,7 +2,7 @@
 
 > Lịch sử dự án. Checkbox trong [`SPEC.md §7`](SPEC.md) đã lỗi thời ở vài chỗ.
 > Kế hoạch hiện hành và việc tồn đọng giữa các phiên:
-> [`docs/next-steps.md`](docs/next-steps.md).
+> [`local_docs/next-steps.md`](local_docs/next-steps.md).
 >
 > Cập nhật: **2026-12-02** · 1248 test xanh. Mục 1–13 và "Dự kiến triển khai"
 > viết lúc 2026-09-07, giữ làm lịch sử.
@@ -26,7 +26,7 @@
 | 08-06 → 08-14 | `0efe27e`…`3d2dc8b` | SPEC v1→v2, báo cáo research đa ngôn ngữ |
 | 08-29 → 08-31 | `c712ae8` | **Lõi Track A**: knowledge · scoring · advisor · eval harness · 155 test |
 | 09-01 | `7f473c1` | Sửa bẫy `setData[0]` |
-| 09-01 | `2ed54f4` | Tier 1 + Tier 3 của `claude_feedback.md` |
+| 09-01 | `2ed54f4` | Tier 1 + Tier 3 của `local_docs/claude_feedback.md` |
 | 09-01 | `a5a88a6` | Tài liệu hoá cảnh báo dữ liệu giả lập |
 | 09-01 | `160fdf8` | Nạp key từ `.env` |
 | 09-01 | `96dda89` | Tinh chỉnh đặc trưng bằng Gemini |
@@ -919,4 +919,4 @@ owner-window. PBE báo cáo ~09-09. **Đây là lý do việc #1 ở trên phả
 [`SPEC.md`](SPEC.md) — đặc tả v4 · [`README.md`](README.md) — cài đặt & cảnh báo dữ liệu ·
 [`research/`](research/overview.md) — báo cáo nghiên cứu ·
 [`research/vanguard/`](research/vanguard/overview.md) — đánh giá rủi ro Vanguard + quy trình test ·
-[`claude_feedback.md`](claude_feedback.md) — quyết định Tier 1–5
+[`local_docs/claude_feedback.md`](local_docs/claude_feedback.md) — quyết định Tier 1–5

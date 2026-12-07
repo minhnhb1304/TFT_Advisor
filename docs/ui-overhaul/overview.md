@@ -67,4 +67,4 @@ Nếu trễ: cắt P4, rồi tab "Toàn ván" của P3; không cắt P0/P2.
 ## Related
 
 - [shared-semantics.md](shared-semantics.md) · [live-overlay.md](live-overlay.md) · [replay.md](replay.md)
-- [Research](../../research/261121-overlay-replay-ui.md) · [Plan labels](../directional-augment/plan-labels.md) · [Next steps](../next-steps.md)
+- [Research](../../research/261121-overlay-replay-ui.md) · [Plan labels](../directional-augment/plan-labels.md) · [Next steps](../../local_docs/next-steps.md)

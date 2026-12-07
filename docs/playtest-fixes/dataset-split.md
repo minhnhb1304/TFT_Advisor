@@ -24,7 +24,7 @@ bao nhiêu.
 
 Đã xảy ra một lần: bộ đọc nút đổi thẻ chọn ba ngưỡng từ khe đo trên **255 khung của 3 VOD**, rồi
 báo **105/105 = 100,00%** trên 35 khung của **cùng 3 VOD đó**. 100% không đáng ngạc nhiên —
-ngưỡng được chọn để đúng những khung đó. [next-steps §7.1](../next-steps.md) kết luận đúng:
+ngưỡng được chọn để đúng những khung đó. [next-steps §7.1](../../local_docs/next-steps.md) kết luận đúng:
 không con số nào trong bảng đó được làm số liệu chính thức của SPEC §12.1.
 
 Hai loại độc lập, phải có cả hai: **độc lập nhãn** (gán bằng mắt trước khi xem đầu ra của máy —

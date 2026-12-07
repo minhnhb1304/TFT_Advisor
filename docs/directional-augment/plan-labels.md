@@ -1,7 +1,7 @@
 # Plan Labels
 
 Nhãn hướng trên thẻ lõi: thẻ nào hiện, gắn hướng nào. Thảo luận với người chơi 2026-11-21,
-**đang chốt từng câu, chưa code** (phần đã code ở mục 11 [next-steps](../next-steps.md) sẽ thay).
+**đang chốt từng câu, chưa code** (phần đã code ở mục 11 [next-steps](../../local_docs/next-steps.md) sẽ thay).
 
 ## Luật hiện thẻ (đã chốt)
 
@@ -19,7 +19,7 @@ Nhãn theo bản chất lõi (người chơi chốt 2026-12-04):
 |---|---|---|
 | Kinh tế XP | **Fast8/9** | Đi 8 hay 9 tuỳ trạng thái ván (bàn đủ def giữ máu lên 9, không thì đánh ở 8), không tuỳ lõi. Người chơi tự chọn, đúng nguyên tắc không suy hướng |
 | Kinh tế vàng, không điều kiện | Không nhãn hướng | Bài nào cũng dùng tiền để tối ưu lợi tức (người chơi, 2026-12-04) |
-| Kinh tế có điều kiện fast (ôm > 50 vàng, nâng trần lãi, lên cấp, ngừng mua tướng) | **Fast8/9** | Xét điều lõi bắt làm, ví dụ Đầu Tư+/++, Hedge Fund. Điều kiện giữ ≤ 50 vàng thì không nhãn: lãi chặn ở 50 nên bài nào cũng giữ tới đó; lõi nâng trần lãi chỉ có giá trị khi G > 50 (`research/economy_in_tft/TFT_Economy_Report_EN.pdf`, Part IV.3 và Conclusion 2, Set 17, số phải tính lại theo pool 18.6) |
+| Kinh tế có điều kiện fast (ôm > 50 vàng, nâng trần lãi, lên cấp, ngừng mua tướng) | **Fast8/9** | Xét điều lõi bắt làm, ví dụ Đầu Tư+/++, Hedge Fund. Điều kiện giữ ≤ 50 vàng thì không nhãn: lãi chặn ở 50 nên bài nào cũng giữ tới đó; lõi nâng trần lãi chỉ có giá trị khi G > 50 (`local_docs/economy_in_tft/TFT_Economy_Report_EN.pdf`, Part IV.3 và Conclusion 2, Set 17, số phải tính lại theo pool 18.6) |
 | Kinh tế + combat | Theo phần kinh tế, cùng luật trên (vàng + combat: không nhãn; XP + combat: Fast8/9) | |
 | Lesser Champion Duplicator (Máy Sao Chép Tướng Cỡ Nhỏ, tướng ≤ 3 vàng) | **Reroll**, mọi stage; lõi cho Lesser + vàng theo phần Lesser (Túi Đồ Siêu Hùng/+/++, Xây Dựng Đội Hình) | Người chơi 2026-12-04: thường giữ lại để sao chép bản cuối lên 3 sao (dùng sớm chiếm 1 ô hàng chờ và bớt 1 bản trong pool shop). Cú 2-1 dồn 2 bản lên tướng 3 vàng 2 sao là đẩy tempo theo tình huống, thuộc điểm (`tempo_fit`), không đổi nhãn. **Xong 2026-12-06:** loại tài nguyên `dupe_lesser` trong dữ liệu đặc trưng (Túi Đồ Siêu Hùng/+/++, Xây Dựng Đội Hình, Xứng Đáng Chờ Đợi); `auto_group` gán `Reroll`, hồ sơ Reroll có `econ_type.dupe_lesser` 0,20 (như `reroll`, bỏ từ stage 4). Dev không đổi (top-1 9/15 · 12/15): chỉ `dat_01` 4-2 có lõi này, mà stage 4 bỏ `econ_type`. `tempo_fit` **không** chấm cú 2-1 dồn 2 Lesser CD lên tướng 3 vàng (chỉ đọc `tempo`, HP, cấp) |
 | Champion Duplicator thường (mọi giá) | Không nhãn; lõi cho nó theo phần còn lại (Một Bùa, Hai Bùa: không nhãn; Đội Hình Tối Ưu: Fast8/9 theo điều kiện cấp) | Người chơi 2026-12-04: dùng cho tướng 5 vàng 2 sao, 4 vàng 2 sao / 3 vàng 3 sao khi sắp hết máu, đôi khi 4 vàng 3 sao, 5 vàng 3 sao; tuỳ mục đích người chơi nên không ép hướng |
@@ -114,4 +114,4 @@ tướng (reroll 3 vàng có thể cần XP lên 7).
 ## Related
 
 - [Plan-conditioned advice](plan-conditioned-advice.md) · [Implementation plan](implementation-plan.md)
-- [Augment combos](augment-combos.md) · [Next steps](../next-steps.md)
+- [Augment combos](augment-combos.md) · [Next steps](../../local_docs/next-steps.md)

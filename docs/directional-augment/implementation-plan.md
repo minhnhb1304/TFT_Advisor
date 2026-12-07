@@ -79,4 +79,4 @@ Luật của bạn: cầm 2 lõi combat, đủ kinh tế thì lấy thêm combat
 ## Related
 
 - [Plan-conditioned advice](plan-conditioned-advice.md) · [Overview](overview.md)
-- [dev_log §16](../../dev_log.md) · [Next steps](../next-steps.md)
+- [dev_log §16](../../dev_log.md) · [Next steps](../../local_docs/next-steps.md)

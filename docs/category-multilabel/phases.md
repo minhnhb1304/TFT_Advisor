@@ -9,7 +9,7 @@ làm **trước** directional (#3).
 |---|---|
 | P0 chốt định nghĩa | Xong 2026-10-05 |
 | P1–P4 | Xong (2026-10-12) |
-| P5 | Số tạm ở [next-steps](../next-steps.md) |
+| P5 | Số tạm ở [next-steps](../../local_docs/next-steps.md) |
 | P6 | Xem [overview](overview.md) |
 
 ## P0: Chốt định nghĩa (xong)

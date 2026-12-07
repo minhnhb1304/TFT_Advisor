@@ -4,7 +4,7 @@ Research 2026-12-06, mode medium, EN + ZH + tài liệu local. Chi tiết:
 [en](261206-plan-econ-needs/en-gold-thresholds.md) ·
 [zh](261206-plan-econ-needs/zh-gold-thresholds.md) ·
 [local](261206-plan-econ-needs/local-sources.md).
-Mục đích: "thiếu" = cần (theo hướng đã chốt) − đang có (HUD), xem `docs/next-steps.md` mục 0.2.
+Mục đích: "thiếu" = cần (theo hướng đã chốt) − đang có (HUD), xem `local_docs/next-steps.md` mục 0.2.
 
 ## Kết luận
 

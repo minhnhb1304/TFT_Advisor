@@ -66,7 +66,7 @@ ngoài đều có fixture trong `tests/fixtures/`.
 | A15 Nguồn bên thứ ba | ✅ | `scripts/crawl_tactics_tools.py` → `data/meta_comps_tactics.json` + `data/tactics_tools_stats.json` |
 | A16 Bảng tier do người xếp | ✅ | `scripts/crawl_tftacademy_tiers.py` + `scripts/crawl_metatft_tiers.py` → `data/augment_tiers.json` (crawl TFT Academy + MetaTFT ở 18.6; thứ tự, **không** phải số đo) |
 
-**Trạng thái hiện tại** (thị giác, replay, live): xem [`docs/next-steps.md`](docs/next-steps.md). Hai lệnh chạy chính:
+**Trạng thái hiện tại** (thị giác, replay, live): xem [`local_docs/next-steps.md`](local_docs/next-steps.md). Hai lệnh chạy chính:
 
 ```bash
 python run_replay.py --video <file>   # mặc định --card-reader hybrid (RapidOCR trước, Gemini chỉ cho ô chưa chắc)
@@ -204,5 +204,5 @@ Bẫy này **không lộ ra ở fixture trimmed** (fixture chỉ giữ đúng m�
 ## Related
 
 - [`SPEC.md`](SPEC.md) — đặc tả v4
-- [`docs/next-steps.md`](docs/next-steps.md) — trạng thái hiện tại và việc tiếp theo
+- [`local_docs/next-steps.md`](local_docs/next-steps.md) — trạng thái hiện tại và việc tiếp theo
 - [`dev_log.md`](dev_log.md) — nhật ký phát triển
