@@ -5,9 +5,11 @@
 
 Sinh ra trong thu muc form/:
   upload/Mxx.jpg          anh JPEG (rong <= 1200 px, quality 85) de tai len thu muc Drive
+                          (+ Mxx_ban.jpg: anh trang thai van truoc man chon loi, neu co)
   tao-form.gs             Apps Script: chay taoForm() la ra form that
   huong-dan-tao-form.md   cac buoc cho tac gia
   xem-truoc.html          ban xem truoc local (mo bang double-click)
+  xem-truoc-gui.html      nhu tren nhung anh nhung san (base64): gui 1 file la xem duoc
 
 Gioi han Google: Apps Script ImageItem nhan blob anh toi ~ vai MB; script nay giu moi anh < 2 MB
 (canh bao neu vuot). Tieu de cau hoi giu nguyen tu form-paste.md (phai chua ma man Mxx).
@@ -16,6 +18,7 @@ Gioi han Google: Apps Script ImageItem nhan blob anh toi ~ vai MB; script nay gi
 from __future__ import annotations
 
 import argparse
+import base64
 import html
 import json
 import re
@@ -34,15 +37,21 @@ JPEG_QUALITY = 85
 MAX_BYTES = 2 * 1024 * 1024
 
 FORM_TITLE = "Khảo sát ý kiến chuyên gia: chọn lõi ĐTCL bản 18.6"
-NOTE_HELP = "Điều gì khiến anh/chị chọn lõi này? Anh/chị có phân vân giữa hai lõi, hay sẽ chọn khác nếu thấy thêm thông tin gì không? Vài dòng ngắn cũng rất quý với em."
+NOTE_HELP = "Lý do chọn, thứ tự roll lõi, lõi muốn lấy nếu anh/chị roll khác người chơi, hoặc thông tin còn thiếu để quyết định."
+ROLL_HELP = "Chọn được nhiều ô (mỗi ô có nút roll riêng). Bỏ trống nếu không muốn roll."
 RANKS = ["Thách Đấu", "Đại Cao Thủ", "Cao Thủ"]  # + "Khác" (showOtherOption)
 # Ghi cong: "Co" = bao cao ghi ca ten thi dau va ten that (nguoi choi 12-08)
 CREDIT_Q = "Anh/chị có muốn được ghi công (credit) trong báo cáo đồ án không?"
 CREDIT_HELP = "Nếu chọn Có, tên in-game và tên thật của anh/chị sẽ được ghi ở phần lời cảm ơn của báo cáo."
 CREDIT_CHOICES = ["Có", "Không"]
 REAL_NAME_Q = "Tên thật"
-REAL_NAME_HELP = "Chỉ cần điền nếu chọn Có ở câu trên."
+REAL_NAME_HELP = 'Bỏ qua nếu anh/chị chọn "Không" ở câu trên.'
 GUIDE_TITLE = "Cách trả lời"
+# Trang hoi truoc moi van khong bat buoc (nguoi choi 2026-12-08): chi bat 3 van, van sau tuy y nhung
+# phai noi ro vi sao mong lam them. "Gui luon" = PageNavigationType.SUBMIT; cau hoi khong mang ma Mxx
+# nen scorer bo qua cot nay.
+CONTINUE_Q = "Anh/chị có muốn làm tiếp không?"
+SUBMIT_CHOICE = "Gửi câu trả lời luôn"
 THANKS = "Em đã nhận được câu trả lời. Cảm ơn anh/chị rất nhiều!"
 
 
@@ -55,9 +64,14 @@ class Screen:
     q_pick: str
     pick_choices: list[str]   # "Ô 1 — <ten>" ...
     q_note: str
-    q_swap: str = ""          # (c) chi co khi man co reroll
-    swap_choices: list[str] = field(default_factory=list)  # "Không", "Có: <ten>" ...
+    q_first: str = ""         # (b) chon trong 3 loi ban dau, chi man co reroll
+    first_choices: list[str] = field(default_factory=list)
+    q_roll: str = ""          # (e) hop kiem: muon roll di loi nao (moi man)
+    roll_choices: list[str] = field(default_factory=list)
     pending: bool = False
+    board_image: str = ""     # Mxx_ban.png: anh trang thai van, dat truoc anh chon loi (co the khong co)
+    board_title: str = ""
+    optional: bool = False    # van khong bat buoc: co trang hoi "lam tiep / gui luon" dung truoc
 
 
 def parse_paste(text: str) -> list[Screen]:
@@ -67,12 +81,14 @@ def parse_paste(text: str) -> list[Screen]:
     for part in parts:
         head, _, body = part.partition("\n")
         pending = "chờ duyệt" in head
+        optional = "không bắt buộc" in head
         m_title = re.search(r"Tiêu đề trang: `([^`]+)`", body)
         m_img = re.search(r"Ảnh: `([^`]+)`", body)
+        m_board = re.search(r"Ảnh trạng thái[^`\n]*`([^`]+)` — tiêu đề ảnh: `([^`]+)`", body)
         m_desc = re.search(r"```\n(.*?)\n```", body, re.S)
         qs = {}
-        for blk in re.split(r"(?m)^(?=- \([a-d]\) )", body)[1:]:
-            m = re.match(r"- \(([a-d])\) tiêu đề câu hỏi: `([^`]+)`", blk)
+        for blk in re.split(r"(?m)^(?=- \([a-e]\) )", body)[1:]:
+            m = re.match(r"- \(([a-e])\) tiêu đề câu hỏi: `([^`]+)`", blk)
             if m:
                 qs[m.group(1)] = (m.group(2), re.findall(r"lựa chọn: `([^`]+)`", blk))
         if not (m_title and m_img and m_desc and {"a", "d"} <= set(qs)):
@@ -82,8 +98,10 @@ def parse_paste(text: str) -> list[Screen]:
             code=title.split()[0], page_title=title, image=m_img.group(1),
             description=m_desc.group(1), q_pick=qs["a"][0], pick_choices=qs["a"][1],
             q_note=qs["d"][0],
-            q_swap=qs["c"][0] if "c" in qs else "", swap_choices=qs["c"][1] if "c" in qs else [],
-            pending=pending))
+            q_first=qs["b"][0] if "b" in qs else "", first_choices=qs["b"][1] if "b" in qs else [],
+            q_roll=qs["e"][0] if "e" in qs else "", roll_choices=qs["e"][1] if "e" in qs else [],
+            pending=pending, optional=optional,
+            board_image=m_board.group(1) if m_board else "", board_title=m_board.group(2) if m_board else ""))
     return screens
 
 
@@ -98,6 +116,15 @@ def game_of(s: Screen) -> tuple[int, int]:
     return int(m.group(1)), int(m.group(2))
 
 
+def screen_questions(s: Screen) -> list[tuple[str, str, str, list[str]]]:
+    """Cau hoi bat buoc cua man theo thu tu tren trang: [(kieu radio|check, khoa, tieu de, lua chon)].
+    Man co doi: b, e (3 loi ban dau) roi a (loi cuoi); man khong doi: a, e. Ghi chu (d) them sau."""
+    first = [("radio", "b", s.q_first, s.first_choices)] if s.q_first else []
+    roll = [("check", "e", s.q_roll, s.roll_choices)] if s.q_roll else []
+    pick = [("radio", "a", s.q_pick, s.pick_choices)]
+    return first + roll + pick if s.q_first else pick + roll
+
+
 def screen_body(s: Screen) -> str:
     """Mo ta man bo dong dau "Van k/n · Man x-y": van da nam o tieu de trang, man o tieu de muc."""
     return s.description.split("\n", 1)[1] if "\n" in s.description else ""
@@ -108,13 +135,35 @@ def group_by_game(screens: list[Screen]) -> list[tuple[str, str, list[Screen]]]:
     out: list[tuple[str, str, list[Screen]]] = []
     for s in screens:
         k, n = game_of(s)
-        title = f"Ván {k}/{n}"
+        title = f"Ván {k}/{n}" + (" (không bắt buộc)" if s.optional else "")
         if out and out[-1][0] == title:
             out[-1][2].append(s)
         else:
             out.append((title, "", [s]))
     return [(t, f"{len(g)} màn chọn lõi của cùng một ván, theo thứ tự "
                 f"{' → '.join(x.page_title.split(' · ')[1] for x in g)}.", g) for t, _, g in out]
+
+
+def checkpoint(games: list[tuple[str, str, list[Screen]]], i: int) -> tuple[str, str, str] | None:
+    """Trang hoi dung truoc van thu i (0-based) neu van do khong bat buoc: (tieu de, mo ta, lua chon
+    lam tiep); van bat buoc -> None. Van khong bat buoc dau tien: cam on + ly do mong lam them."""
+    group = games[i][2]
+    if i == 0 or not group[0].optional:
+        return None
+    k, _ = game_of(group[0])
+    left = sum(1 for g in games[i:] if g[2][0].optional)
+    go_on = f"Làm tiếp ván {k}"
+    if games[i - 1][2][0].optional:
+        title = "Còn 1 ván cuối" if left == 1 else f"Còn {left} ván"
+        help_text = (f"Em cảm ơn anh/chị đã làm thêm! {title} ({len(group)} màn, khoảng 5–7 phút). "
+                     "Anh/chị làm tiếp nếu còn thời gian, hoặc gửi luôn, câu trả lời đã làm vẫn được giữ.")
+        return title, help_text, go_on
+    help_text = (f"Em cảm ơn anh/chị! {i} ván vừa rồi đã đủ cho đồ án, em rất trân trọng.\n\n"
+                 f"Nếu anh/chị còn thời gian, em rất mong anh/chị làm thêm {left} ván nữa (mỗi ván 3 màn, "
+                 "khoảng 5–7 phút): mỗi ván thêm là thêm tình huống để so công cụ với lựa chọn của người chơi "
+                 "đỉnh cao, kết quả đánh giá sẽ chắc chắn hơn.\n\n"
+                 f"Còn nếu bận, anh/chị cứ chọn \"{SUBMIT_CHOICE}\", làm {i} ván là em đã rất vui rồi.")
+    return f"Đã xong {i} ván bắt buộc", help_text, go_on
 
 
 def parse_block(text: str, label: str) -> str:
@@ -135,17 +184,27 @@ def parse_guide(text: str) -> str:
     return parse_block(text, "Trang hướng dẫn")
 
 
+def jpg(png: str) -> str:
+    """Ten file JPEG tai len Drive: M01.png -> M01.jpg, M01_ban.png -> M01_ban.jpg."""
+    return Path(png).stem + ".jpg"
+
+
+def all_images(screens: list[Screen]) -> list[str]:
+    """Moi anh PNG theo thu tu tren form (anh trang thai truoc anh chon loi)."""
+    return [n for s in screens for n in (s.board_image, s.image) if n]
+
+
 def make_jpegs(screens: list[Screen], form_dir: Path, out_dir: Path) -> list[str]:
     out_dir.mkdir(parents=True, exist_ok=True)
     warns = []
-    for s in screens:
-        src = form_dir / s.image
+    for name in all_images(screens):
+        src = form_dir / name
         if not src.exists():
             raise FileNotFoundError(f"thieu anh {src}; chay scripts/export_expert_form.py truoc")
         img = Image.open(src).convert("RGB")
         if img.width > MAX_WIDTH:
             img = img.resize((MAX_WIDTH, round(img.height * MAX_WIDTH / img.width)), Image.LANCZOS)
-        dst = out_dir / (s.code + ".jpg")
+        dst = out_dir / jpg(name)
         img.save(dst, "JPEG", quality=JPEG_QUALITY, optimize=True)
         if dst.stat().st_size >= MAX_BYTES:
             warns.append(f"{dst.name} = {dst.stat().st_size // 1024} KB (>= 2 MB)")
@@ -171,7 +230,7 @@ def render_gs(screens: list[Screen], intro: str, guide: str = "") -> str:
     a('const FOLDER_ID = "DIEN_ID_THU_MUC_DRIVE_VAO_DAY";')
     a(f"const TITLE = {js(FORM_TITLE)};")
     a(f"const INTRO = {js(intro)};")
-    a(f"const IMAGES = {js_list([s.code + '.jpg' for s in screens])};")
+    a(f"const IMAGES = {js_list([jpg(n) for n in all_images(screens)])};")
     a("")
     a("function layAnh_(folder) {")
     a("  // Kiem tra du anh truoc khi tao form, tranh de lai form do dang")
@@ -209,19 +268,33 @@ def render_gs(screens: list[Screen], intro: str, guide: str = "") -> str:
     if guide:  # trang 2: chi co chu, khong co cau hoi
         a("")
         a(f"  form.addPageBreakItem().setTitle({js(GUIDE_TITLE)}).setHelpText({js(guide)});")
-    for title, help_text, group in group_by_game(screens):
+    games = group_by_game(screens)
+    for i, (title, help_text, group) in enumerate(games):
+        cp = checkpoint(games, i)
+        if cp:
+            cp_title, cp_help, go_on = cp
+            a("")
+            a(f"  // ==== hoi lam tiep: {cp_title} ====")
+            a(f"  form.addPageBreakItem().setTitle({js(cp_title)}).setHelpText({js(cp_help)});")
+            a(f"  const tiep{i} = form.addMultipleChoiceItem().setTitle({js(CONTINUE_Q)}).setRequired(true);")
+            a(f"  tiep{i}.setChoices([tiep{i}.createChoice({js(go_on)}, FormApp.PageNavigationType.CONTINUE),")
+            a(f"    tiep{i}.createChoice({js(SUBMIT_CHOICE)}, FormApp.PageNavigationType.SUBMIT)]);")
         a("")
         a(f"  // ==== {title} ====")
         a(f"  form.addPageBreakItem().setTitle({js(title)}).setHelpText({js(help_text)});")
         for s in group:
             a(f"  // ---- {s.page_title} ----")
             a(f"  form.addSectionHeaderItem().setTitle({js(s.page_title)}).setHelpText({js(screen_body(s))});")
-            a(f"  form.addImageItem().setImage(blobs[{js(s.code + '.jpg')}]);")
-            a(f"  form.addMultipleChoiceItem().setTitle({js(s.q_pick)})")
-            a(f"    .setChoiceValues({js_list(s.pick_choices)}).setRequired(true);")
-            if s.q_swap:
-                a(f"  form.addMultipleChoiceItem().setTitle({js(s.q_swap)})")
-                a(f"    .setChoiceValues({js_list(s.swap_choices)}).setRequired(true);")
+            if s.board_image:
+                a(f"  form.addImageItem().setTitle({js(s.board_title)})"
+                  f".setImage(blobs[{js(jpg(s.board_image))}]);")
+            a(f"  form.addImageItem().setImage(blobs[{js(jpg(s.image))}]);")
+            for kind, _, q, choices in screen_questions(s):
+                if kind == "check":
+                    a(f"  form.addCheckboxItem().setTitle({js(q)}).setHelpText({js(ROLL_HELP)})")
+                else:
+                    a(f"  form.addMultipleChoiceItem().setTitle({js(q)})")
+                a(f"    .setChoiceValues({js_list(choices)}).setRequired({'false' if kind == 'check' else 'true'});")  # roll: trong = khong roll
             a(f"  form.addParagraphTextItem().setTitle({js(s.q_note)}).setHelpText({js(NOTE_HELP)})"
               ".setRequired(false);")
     a("")
@@ -252,7 +325,7 @@ Nếu báo `Thieu anh trong thu muc Drive: ...` thì tải thiếu file ảnh; t
 
 | Việc | Cách làm |
 |---|---|
-| Xem thử | Mở link chỉnh sửa, bấm biểu tượng con mắt (Xem trước); kiểm tra ảnh, mô tả, các câu mỗi màn (a, c nếu màn có đổi lõi, d) |
+| Xem thử | Mở link chỉnh sửa, bấm biểu tượng con mắt (Xem trước); kiểm tra ảnh, mô tả, các câu mỗi màn (b, e, a, d; màn không đổi lõi: a, e, d) |
 | Lưu câu trả lời vào Sheets | Tab **Câu trả lời** (Responses), **Liên kết với Google Trang tính** (Link to Sheets) |
 | Lấy CSV để chấm | Trong Sheets: Tệp, Tải xuống, CSV; đưa vào `scripts/score_expert_form.py` |
 | Email | Script đã tắt thu thập email; không cần đổi |
@@ -273,7 +346,7 @@ Muốn bỏ màn chờ duyệt, hoặc nhãn đã đổi sau khi xem lại:
 - Script tạo form mới mỗi lần chạy; không cập nhật form đã có.
 - Mỗi ảnh < 2 MB (script đã nén JPEG, rộng tối đa 1200 px).
 - Mỗi trang một ván (các màn 2-1 → 3-2 → 4-2 liền nhau); thứ tự các ván đã trộn sẵn (seed 261207), đừng sắp xếp lại.
-- Bản xem trước local: mở `xem-truoc.html` bằng double-click (chỉ để xem, không gửi được).
+- Bản xem trước local: mở `xem-truoc.html` bằng double-click (chỉ để xem, không gửi được). Gửi người khác xem: dùng `xem-truoc-gui.html` (ảnh nhúng sẵn, 1 file).
 
 ## Related
 
@@ -291,8 +364,8 @@ def render_guide(screens: list[Screen]) -> str:
 
 
 # Ban xem truoc mo phong giao dien nguoi tra loi cua Google Form: moi muc (page break) mot trang,
-# nut Tiep/Quay lai/Gui, thanh "Trang x/n", bao loi cau bat buoc, trang cam on. Chu giao dien theo
-# ban tieng Viet cua Google Form.
+# nut Tiep/Quay lai/Gui, thanh "Trang x/n", trang cam on. Tiep khong chan cau bat buoc (xem het moi
+# trang khong can dien). Chu giao dien theo ban tieng Viet cua Google Form.
 CSS = """
 :root{--p:#673ab7;--bg:#f0ebf8;--card:#fff;--line:#dadce0;--tx:#202124;--mut:#70757a;--err:#d93025}
 *{box-sizing:border-box}
@@ -314,7 +387,7 @@ body{margin:0;background:var(--bg);color:var(--tx);font:14px/20px Roboto,Arial,s
 .help{color:var(--mut);font-size:12px;margin:-12px 0 16px}
 img{max-width:100%;height:auto;display:block}
 label{display:flex;align-items:center;gap:12px;min-height:32px;margin:4px 0;cursor:pointer}
-input[type=radio]{accent-color:var(--p);width:20px;height:20px;margin:0;flex:none}
+input[type=radio],input[type=checkbox]{accent-color:var(--p);width:20px;height:20px;margin:0;flex:none}
 input[type=text],textarea{width:50%;border:0;border-bottom:1px solid var(--line);padding:4px 0;font:inherit;
  background:transparent;resize:none}
 textarea{width:100%}
@@ -342,24 +415,19 @@ JS = """
 const pages=[...document.querySelectorAll('.page')];let cur=0;
 function show(i){pages.forEach((p,k)=>p.classList.toggle('on',k===i));cur=i;window.scrollTo(0,0);}
 function ok(card){
-  const r=card.querySelectorAll('input[type=radio]');
+  const r=card.querySelectorAll('input[type=radio],input[type=checkbox]');
   let good=r.length?[...r].some(x=>x.checked):card.querySelector('input[type=text],textarea').value.trim()!=='';
   if(card.querySelector('.other:checked'))good=card.querySelector('.othertext').value.trim()!=='';
   card.classList.toggle('bad',!good);return good;
 }
-function pageOk(){
-  const bad=[...pages[cur].querySelectorAll('.card[data-req]')].filter(c=>!ok(c));
-  if(bad.length)bad[0].scrollIntoView({behavior:'smooth',block:'center'});
-  return !bad.length;
-}
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-go]');if(!b)return;
   const go=b.dataset.go;
-  if(go==='next'&&pageOk())show(cur+1);
+  if(go==='next')show(pages[cur].querySelector('input[data-submit]:checked')?pages.length-1:cur+1);
   if(go==='back')show(cur-1);
-  if(go==='send'&&pageOk())show(pages.length-1);
+  if(go==='send')show(pages.length-1);
   if(go==='clear'&&confirm('Xóa hết câu trả lời?')){
-    document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);
+    document.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(x=>x.checked=false);
     document.querySelectorAll('input[type=text],textarea').forEach(x=>x.value='');
     document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));show(0);}
 });
@@ -394,6 +462,15 @@ def _q_radio(name: str, title: str, choices: list[str], other: bool = False, hel
     return "".join(out)
 
 
+def _q_check(name: str, title: str, choices: list[str], help_text: str = "") -> str:
+    out = [f'<div class="card" data-req=1><p class=q>{e(title)} <span class=req>*</span></p>']
+    if help_text:
+        out.append(f"<p class=help>{e(help_text)}</p>")
+    out += [f'<label><input type=checkbox name="{e(name)}">{e(c)}</label>' for c in choices]
+    out.append(f"<div class=errmsg>&#9888; {ERR}</div></div>")
+    return "".join(out)
+
+
 def _q_text(title: str, required: bool, help_text: str = "", para: bool = False) -> str:
     req = " data-req=1" if required else ""
     star = " <span class=req>*</span>" if required else ""
@@ -409,7 +486,7 @@ def render_preview(screens: list[Screen], intro: str, guide: str = "") -> str:
     (dung thu tu va noi dung tao-form.gs), roi trang cam on. Co `guide` thi trang 2 la trang huong dan."""
     games = group_by_game(screens)
     first_game = 3 if guide else 2
-    n = len(games) + first_game - 1
+    n = len(games) + first_game - 1 + sum(1 for i in range(len(games)) if checkpoint(games, i))
 
     def title_card(first: bool) -> str:
         desc = f"<p class=desc>{e(intro)}</p>" if first else ""
@@ -446,15 +523,31 @@ def render_preview(screens: list[Screen], intro: str, guide: str = "") -> str:
         a(f'<div class="card sec"><span class=tab>{e(GUIDE_TITLE)}</span><div class=body>{e(guide)}</div></div>')
         a(nav(2) + "</section>")
 
-    for k, (title, help_text, group) in enumerate(games, first_game):
+    k = first_game - 1
+    for i, (title, help_text, group) in enumerate(games):
+        cp = checkpoint(games, i)
+        if cp:
+            k += 1
+            cp_title, cp_help, go_on = cp
+            a("<section class=page>" + title_card(False))
+            a(f'<div class="card sec"><span class=tab>{e(cp_title)}</span><div class=body>{e(cp_help)}</div></div>')
+            a(_q_radio(f"tiep{i}", CONTINUE_Q, [go_on, SUBMIT_CHOICE]).replace(
+                f">{e(SUBMIT_CHOICE)}</label>", f" data-submit=1>{e(SUBMIT_CHOICE)}</label>"))
+            a(nav(k) + "</section>")
+        k += 1
         a("<section class=page>" + title_card(False))
         a(f'<div class="card sec"><span class=tab>{e(title)}</span><div class=body>{e(help_text)}</div></div>')
         for s in group:  # addSectionHeaderItem: tieu de lon + mo ta, khong sang trang
             a(f'<div class="card"><p class=h2>{e(s.page_title)}</p><p class=shdesc>{e(screen_body(s))}</p></div>')
-            a(f'<div class="card"><img src="upload/{e(s.code)}.jpg" alt="{e(s.page_title)}"></div>')
-            a(_q_radio(f"{s.code}a", s.q_pick, s.pick_choices))
-            if s.q_swap:
-                a(_q_radio(f"{s.code}c", s.q_swap, s.swap_choices))
+            if s.board_image:
+                a(f'<div class="card"><p class=q>{e(s.board_title)}</p>'
+                  f'<img src="upload/{e(jpg(s.board_image))}" alt="{e(s.board_title)}"></div>')
+            a(f'<div class="card"><img src="upload/{e(jpg(s.image))}" alt="{e(s.page_title)}"></div>')
+            for kind, key, q, choices in screen_questions(s):
+                if kind == "check":
+                    a(_q_check(f"{s.code}{key}", q, choices, ROLL_HELP))
+                else:
+                    a(_q_radio(f"{s.code}{key}", q, choices))
             a(_q_text(s.q_note, False, NOTE_HELP, para=True))
         a(nav(k) + "</section>")
 
@@ -463,6 +556,16 @@ def render_preview(screens: list[Screen], intro: str, guide: str = "") -> str:
     a("<div class=foot>Nội dung này không phải do Google tạo ra hay xác nhận.<b>Google Biểu mẫu</b></div>")
     a(f"</div><script>{JS}</script></body></html>")
     return "\n".join(h)
+
+
+def embed_images(page: str, upload_dir: Path) -> str:
+    """Thay src="upload/X.jpg" bang data URI de gui 1 file HTML; thieu anh -> loi ro rang."""
+    def data_uri(m: re.Match) -> str:
+        src = upload_dir / m.group(1)
+        if not src.exists():
+            raise FileNotFoundError(f"thieu anh {src}")
+        return f'src="data:image/jpeg;base64,{base64.b64encode(src.read_bytes()).decode()}"'
+    return re.sub(r'src="upload/([^"]+\.jpg)"', data_uri, page)
 
 
 def main() -> int:
@@ -479,13 +582,15 @@ def main() -> int:
     warns = make_jpegs(screens, form_dir, form_dir / "upload")
     (form_dir / "tao-form.gs").write_text(render_gs(screens, intro, guide), encoding="utf-8")
     (form_dir / "huong-dan-tao-form.md").write_text(render_guide(screens), encoding="utf-8")
-    (form_dir / "xem-truoc.html").write_text(render_preview(screens, intro, guide), encoding="utf-8")
+    page = render_preview(screens, intro, guide)
+    (form_dir / "xem-truoc.html").write_text(page, encoding="utf-8")
+    (form_dir / "xem-truoc-gui.html").write_text(embed_images(page, form_dir / "upload"), encoding="utf-8")
 
-    sizes = [(form_dir / "upload" / f"{s.code}.jpg").stat().st_size for s in screens]
-    print(f"{len(screens)} man; anh JPEG max {max(sizes) // 1024} KB, tong {sum(sizes) // 1024} KB")
+    sizes = [(form_dir / "upload" / jpg(n)).stat().st_size for n in all_images(screens)]
+    print(f"{len(screens)} man, {len(sizes)} anh; anh JPEG max {max(sizes) // 1024} KB, tong {sum(sizes) // 1024} KB")
     for w in warns:
         print("CANH BAO:", w, file=sys.stderr)
-    print(f"Da ghi tao-form.gs, huong-dan-tao-form.md, xem-truoc.html vao {form_dir}")
+    print(f"Da ghi tao-form.gs, huong-dan-tao-form.md, xem-truoc.html, xem-truoc-gui.html vao {form_dir}")
     return 0
 
 

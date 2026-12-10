@@ -98,7 +98,9 @@ def records():
                         "text": f"Màn {st}\nVàng: 1", "cards": ["DA_A", "DA_B", "DA_C"],
                         "choices": ["Loi A", "Loi B", "Loi C"], "two_strips": st != "2-1",
                         "rerolled_apis": ["DA_X"] if st != "2-1" else [],
-                        "rerolled_names": ["Loi X"] if st != "2-1" else []})
+                        "rerolled_names": ["Loi X"] if st != "2-1" else [],
+                        "initial_cards": ["DA_X", "DA_B", "DA_C"] if st != "2-1" else ["DA_A", "DA_B", "DA_C"],
+                        "initial_choices": ["Loi X", "Loi B", "Loi C"] if st != "2-1" else ["Loi A", "Loi B", "Loi C"]})
     return out
 
 
@@ -116,16 +118,30 @@ def test_order_groups_by_game_in_time_order():
     assert len({tuple(games(s)) for s in range(6)}) > 1  # thu tu van doi theo seed
 
 
+def test_required_games_first_rest_optional():
+    req = ["v4", "v2", "v5"]
+    a = shuffle_codes(records(), 7, req)
+    order = [r["video"] for r in a][::3]
+    assert set(order[:3]) == set(req) and all(r["optional"] == (r["video"] not in req) for r in a)
+    base = [v for v in [r["video"] for r in shuffle_codes(records(), 7)][::3]]
+    assert order == [v for v in base if v in req] + [v for v in base if v not in req]  # giu thu tu tron
+    assert not any(r["optional"] for r in shuffle_codes(records(), 7))  # mac dinh: moi van bat buoc
+    paste = render_form_paste(a, 7)
+    heads = [ln for ln in paste.splitlines() if ln.startswith("## ")]
+    assert [h.endswith("(không bắt buộc)") for h in heads] == [r["optional"] for r in a]
+    assert "Ván không bắt buộc: 4, 5" in paste
+
+
 def test_form_paste_has_no_leaks():
     shuffled = shuffle_codes(records(), 7)
     paste = render_form_paste(shuffled, 7)
     assert "chờ duyệt" in paste
     for r in shuffled:  # moi cau hoi mang ma man (Google Sheets khong xuat tieu de trang)
         code = f"{r['code']} · {r['stage']}"
-        qa = "Trong 3 lõi sau khi đổi, anh/chị chọn lõi nào?" if r["two_strips"] else "Anh/chị chọn lõi nào?"
+        qa = 'Người chơi đã đổi lõi. Với 3 lựa chọn cuối cùng (ảnh "Sau khi đổi"), anh/chị chọn lõi nào?' if r["two_strips"] else "Anh/chị chọn lõi nào?"
         qs = [qa, "Ghi chú"]
         if r["two_strips"]:
-            qs.append("Anh/chị có muốn lấy một lõi đã bị đổi đi thay cho lựa chọn trên không?")
+            qs.append('Với 3 lõi ban đầu (ảnh "Ban đầu", trước khi người chơi đổi), anh/chị đã muốn chọn lõi nào chưa?')
         for q in qs:
             assert f"`{code} — {q}`" in paste
         assert "`Ô 1 — Loi A`" in paste
@@ -135,11 +151,11 @@ def test_form_paste_has_no_leaks():
     for banned in ("v1", "v5", "da_", "fast9", "reroll1", "route", "plan", "hạng", "điểm", "placement"):
         assert banned not in low
     assert paste.count("(chờ duyệt)") == 3  # chi 3 man cua game nhap
-    assert paste.count("(c) tiêu đề") == 10 and paste.count("`Có: Loi X`") == 10  # c chi o man co doi loi
-    assert paste.count("`Không`") == 10
-    assert "(b)" not in paste and "Fast 9" not in paste  # bo cau theo huong (nguoi choi 12-07)
-    for block in paste.split("## ")[1:]:  # thu tu tren trang: a, c, d
-        idx = [i for i in (block.find(f"({k}) tiêu đề") for k in "acd") if i != -1]
+    assert "(c) tiêu đề" not in paste and "đã bị đổi đi" not in paste  # (c) bo 2026-12-09 (trung y voi (b))
+    assert paste.count("(b) tiêu đề") == 10  # b chi o man co doi loi
+    assert "Fast 9" not in paste  # bo cau theo huong (nguoi choi 12-07); (b) nay la chon trong 3 loi ban dau
+    for block in paste.split("## ")[1:]:  # thu tu tren trang: (b, e,) a, d
+        idx = [i for i in (block.find(f"({k}) tiêu đề") for k in "ad") if i != -1]
         assert idx == sorted(idx)
 
 
@@ -202,10 +218,12 @@ def test_compose_sheet_full_frames_single_without_reroll_and_marks_changes():
     assert single.shape == (CAPTION_H + h, w, 3)
     double = compose_sheet(top, bottom, [True, False, False])
     assert double.shape == (2 * (CAPTION_H + h), w, 3)
-    # vien cam chi o the 1 cua dai duoi (BGR cam = (0,150,255))
-    row = CAPTION_H + h + CAPTION_H + CARD_Y[0] + 300
-    assert tuple(double[row, CARD_X[0][0] - 6 + 2]) == (0, 150, 255)
-    assert tuple(double[row, CARD_X[2][0]]) != (0, 150, 255)
+    # nhan cam "da doi" chi o the 1 cua dai duoi (BGR cam = (0,150,255)); khong vien quanh the
+    oy = CAPTION_H + h + CAPTION_H
+    tag_x = lambda k: (CARD_X[k][0] + CARD_X[k][1]) // 2 - 55
+    assert tuple(double[oy + CARD_Y[0] + 26, tag_x(0)]) == (0, 150, 255)
+    assert tuple(double[oy + CARD_Y[0] + 26, tag_x(2)]) != (0, 150, 255)
+    assert tuple(double[oy + CARD_Y[0] + 300, CARD_X[0][0] - 6 + 2]) == (90, 90, 90)
 
 
 def test_stream_cover_blacks_out_overlays_only_for_maris_and_scales():
@@ -245,3 +263,109 @@ def test_captions_wording():
     from export_expert_form import CAP_FIRST, CAP_LAST, CAP_SAME
 
     assert (CAP_FIRST, CAP_LAST, CAP_SAME) == ("Ban đầu", "Sau khi đổi", "Không đổi lõi")
+
+
+def test_board_image_round_trip_and_order():
+    """Anh trang thai van (cuoi luot dan quan vong truoc) dung truoc anh chon loi; parser + .gs doc duoc."""
+    from build_google_form import parse_paste, render_gs
+    from export_expert_form import board_title, prev_round
+
+    assert [prev_round(s) for s in ("2-1", "3-2", "4-2", "3-1")] == ["1-4", "3-1", "4-1", "2-7"]
+    shuffled = shuffle_codes(records(), 7)
+    shuffled[0]["board_t"] = 100.0  # chi man dau co anh trang thai
+    paste = render_form_paste(shuffled, 7)
+    first = shuffled[0]
+    assert f"`{first['code']}_ban.png` — tiêu đề ảnh: `{board_title(first['stage'])}`" in paste
+    assert paste.count("_ban.png") == 1
+    screens = parse_paste(paste)
+    assert screens[0].board_image == f"{first['code']}_ban.png" and screens[0].board_title == board_title(first['stage'])
+    assert all(not s.board_image for s in screens[1:])
+    gs = render_gs(screens, "intro")
+    i_board, i_main = gs.index(f'"{first["code"]}_ban.jpg"]'), gs.index(f'"{first["code"]}.jpg"]')
+    assert i_board < i_main  # anh trang thai truoc anh chon loi
+    assert gs.count("_ban.jpg") == 2  # IMAGES + addImageItem
+
+
+def test_board_title_hidden_panel():
+    """Man 2-1: khung nguoi choi an bang loi (trong man chon loi) co tieu de rieng."""
+    from export_expert_form import board_title
+
+    assert board_title("2-1", hidden=True) == "Board state: round 2-1"
+    assert board_title("2-1") == "Board state: round 1-4"
+
+
+def test_plan_only_after_the_screen_that_locked_it():
+    from export_expert_form import PLAN_CONTEXT, PLAN_OPEN, plan_line
+
+    plan = {"route": "fast9", "carry": "draven", "since": "2-1", "notes": "lấy lõi 1 chốt luôn hướng lên 9"}
+    assert plan_line("minh_11", plan, "2-1") == PLAN_OPEN          # man chot: chuyen gia chon mu
+    after = plan_line("minh_11", plan, "3-2")
+    assert after.startswith(PLAN_CONTEXT["minh_11"]) and "chốt ở 2-1" in after and "đoán" not in after
+    assert "lõi 1" not in after                                     # khong chep notes (chi so o)
+    assert plan_line("minh_12", {"since": "3-1"}, "2-1") == PLAN_OPEN
+    assert plan_line("minh_12", {"since": "3-1"}, "3-2").endswith("(chốt ở 3-1)")
+    assert plan_line("maris_04", {"since": "3-2"}, "3-2") == PLAN_OPEN
+    assert "(đoán qua video" in plan_line("maris_04", {"since": "3-2"}, "4-2")  # maris: tac gia doan
+    assert plan_line("x_01", None, "4-2") == PLAN_OPEN and plan_line("x_01", {"since": "2-1"}, "3-2") is None
+    text = build_text(screen(), [], NAMES, plan=PLAN_OPEN)
+    assert text.splitlines()[-1] == f"Hướng: {PLAN_OPEN}"
+
+
+def test_form_paste_asks_initial_pick_and_roll():
+    from export_expert_form import Q_B, Q_ROLL_CHANGED, Q_ROLL_SAME
+
+    shuffled = shuffle_codes(records(), 7)
+    paste = render_form_paste(shuffled, 7)
+    for r in shuffled:
+        code = f"{r['code']} · {r['stage']}"
+        block = paste.split(f"## {code}")[1].split(chr(10) + "## ")[0]
+        q_roll = Q_ROLL_CHANGED if r["two_strips"] else Q_ROLL_SAME
+        assert f"- (e) tiêu đề câu hỏi: `{code} — {q_roll}` — Hộp kiểm — Không bắt buộc" in block
+        assert f"`Ô 1 — {r['initial_choices'][0]}`" in block
+        assert (f"`{code} — {Q_B}`" in block) == r["two_strips"]   # man khong doi: (a) da la cau nay
+        assert ("`Chưa quyết định`" in block) == r["two_strips"]  # (b) co lua chon chua quyet dinh
+        assert "Không roll lõi nào" not in block  # (e) bo trong = khong roll
+        if r["two_strips"]:
+            assert block.index("- (b)") < block.index("- (e)") < block.index("- (a)") < block.index("- (d)")
+
+
+def test_initial_cards_keep_overrides_on_unchanged_slots():
+    from export_expert_form import initial_cards
+
+    s = ScreenLabel(stage="4-2", open_s=1.0, close_s=9.0, status="verified",
+                    offers=[Offer(at_s=2.0, cards=[["DA_A"], ["DA_I", "DA_II"], ["DA_C"]]),
+                            Offer(at_s=4.0, cards=[["DA_Z"], ["DA_I", "DA_II"], ["DA_C"]])])
+    assert initial_cards("v", s) == [["DA_A"], ["DA_I", "DA_II"], ["DA_C"]]
+    CARD_OVERRIDES[("v", "4-2", 2)] = "DA_I"
+    try:
+        assert initial_cards("v", s)[1] == ["DA_I"]
+    finally:
+        del CARD_OVERRIDES[("v", "4-2", 2)]
+
+
+def test_compose_sheet_draws_context_inside_first_frame():
+    from export_expert_form import CAPTION_H, CONTEXT_BOTTOM, CONTEXT_LEFT, CONTEXT_RIGHT, REF_SIZE, compose_sheet
+
+    w, h = REF_SIZE
+    frame = np.full((h, w, 3), 60, dtype=np.uint8)
+    for changed in ([False] * 3, [True, False, False]):
+        plain = compose_sheet(frame, frame, changed)
+        ctx = compose_sheet(frame, frame, changed, ["M01 · Ván 1/5 · Màn 2-1", "Vàng: 10", "Hướng: chưa chốt"])
+        assert ctx.shape == plain.shape                       # khong them dai/vien
+        y = CAPTION_H + CONTEXT_BOTTOM - 5
+        assert (ctx[y, CONTEXT_LEFT[0] + 20] != plain[y, CONTEXT_LEFT[0] + 20]).any()    # hop trai (HUD)
+        assert (ctx[y, CONTEXT_RIGHT[0] + 20] != plain[y, CONTEXT_RIGHT[0] + 20]).any()  # hop phai (Huong)
+        assert (ctx[:CAPTION_H + 700] == plain[:CAPTION_H + 700]).all()                  # the + nut roll khong bi de
+        assert (ctx[CAPTION_H + h:] == plain[CAPTION_H + h:]).all()                       # khung sau giu nguyen
+
+def test_image_lines_are_short_and_plan_is_route_and_carry():
+    from export_expert_form import PLAN_OPEN, build_image_lines, plan_short
+
+    plan = {"route": "fast9", "carry": "draven", "since": "2-1", "notes": "lấy lõi 1 chốt luôn hướng lên 9"}
+    assert plan_short("minh_11", plan, "2-1") == PLAN_OPEN
+    assert plan_short("minh_11", plan, "3-2") == "Fast 9 · Draven"            # khong ly do, khong moc chot
+    assert plan_short("maris_04", {"since": "3-2"}, "4-2") == "Fast 8 · Sivir"
+    lines = build_image_lines(screen(), ["DA_HELD"], NAMES, "leona", "Fast 9 · Draven")
+    assert lines == ["Màn 3-2", "50 vàng · Cấp 5 (2/20) · chuỗi thua 3", "Lõi: Loi Da Co",
+                     "Map: Leona — cả 3 lõi vàng", "Hướng: Fast 9 · Draven"]
+    assert "Loi Nguoi Chon" not in " ".join(lines)

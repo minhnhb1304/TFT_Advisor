@@ -24,14 +24,21 @@ BAO VE DONG BANG SO: video held-out khong duoc cham truoc khi so dong bang (tuan
 2026-12-21). Co video held-out (hoac khong co trong split) thi script tu choi chay tru khi co
 `--freeze-ok`.
 
-Cau (c) (man co doi loi): "Anh/chị có muốn lấy một lõi đã bị đổi đi thay cho lựa chọn trên không?"
+Cau (c) (man co doi loi): 'Nếu được lấy một lõi đã bị đổi đi (ảnh "Ban đầu") thay cho lõi vừa chọn, anh/chị lấy lõi nào?'
 - dap an "Không" | "Có: <ten loi>"; ten duoc doi sang apiName qua cot rerolled_names/rerolled_apis cua
 mapping. Bao cao RIENG (ti le giu lai loi da bi doi, dong thuan chuyen gia-chuyen gia, S voi
 k = 1 + so loi bi doi), khong tron vao S cua (a). Cau (a) doc theo "Ô n" o dau lua chon
 ("Ô 2 — Tên lõi").
 
-Giu y: tieu de moi cau hoi trong form PHAI chua ma man (vd "M07 · 3-2 — Trong 3 lõi sau khi đổi,
-anh/chị chọn lõi nào?"), vi CSV Google Sheets khong ghi tieu de trang.
+Cau (b) (man co doi loi): 'Với 3 lõi ban đầu (ảnh "Ban đầu", trước khi người chơi đổi), anh/chị đã muốn chọn lõi nào chưa?'
+- o tinh theo the BAN DAU (cot initial_apis cua mapping), luu question="b", khong vao thong ke (a).
+- "Chưa quyết định" -> slot -1, api "UNDECIDED" trong tidy.
+Cau (roll) (checkbox, moi man): 'Anh/chị muốn roll đi lõi nào?' - CSV ghep "Ô 1 — Tên A, Ô 3 — Tên C"
+hoac de trong (khong bat buoc): trong ma man do da tra loi (a)/(b) = khong roll (tap rong), man bo qua
+(van tuy chon chua lam) = khong ghi. O tinh theo the ban dau. Chi doc vao tidy (RollAnswer), chua thong ke.
+
+Giu y: tieu de moi cau hoi trong form PHAI chua ma man (vd "M07 · 3-2 — Người chơi đã đổi lõi. Với 3 lựa chọn
+cuối cùng (ảnh \"Sau khi đổi\"), anh/chị chọn lõi nào?"), vi CSV Google Sheets khong ghi tieu de trang.
 """
 
 from __future__ import annotations
@@ -98,6 +105,10 @@ def classify_header(header: str) -> tuple[str, str] | None:
         return code, "note"
     if "da bi doi" in h:
         return code, "c"
+    if re.search(r"\broll\b", h):
+        return code, "roll"
+    if "ban dau" in h:
+        return code, "b"
     if "o nao" in h or "chon loi nao" in h:
         return code, "a"
     return None
@@ -110,6 +121,17 @@ def parse_slot(value: str) -> int | None:
         return None
     n = int(m.group(1))
     return n - 1 if n >= 1 else None
+
+
+def parse_roll(value: str) -> tuple[bool, list[int]]:
+    """Dap an roll: (hop le, cac o 0-based). 'Không roll lõi nào' -> (True, []). Trong / rac -> (False, [])."""
+    v = (value or "").strip()
+    if not v:
+        return False, []
+    if norm(v).startswith("khong"):
+        return True, []
+    slots = [int(n) - 1 for n in re.findall(r"(?:^|,)\s*[ÔôOo]\s*(\d)", v) if int(n) >= 1]
+    return (True, sorted(set(slots))) if slots else (False, [])
 
 
 def parse_swap(value: str) -> tuple[bool, str | None]:
@@ -130,7 +152,7 @@ def parse_swap(value: str) -> tuple[bool, str | None]:
 class Answer:
     respondent: str
     code: str
-    question: str          # a | fast9 | fast8 | reroll
+    question: str          # a | b | fast9 | fast8 | reroll   (b = the ban dau, khong thuoc QUESTIONS)
     slot: int              # 0-based
     note: str = ""
 
@@ -145,9 +167,19 @@ class SwapAnswer:
 
 
 @dataclass
+class RollAnswer:
+    """Cau roll: slots = cac o (0-based, theo the ban dau) muon roll di; rong = khong roll (o de trong)."""
+
+    respondent: str
+    code: str
+    slots: list[int]
+
+
+@dataclass
 class FormData:
     answers: list[Answer] = field(default_factory=list)
     swaps: list[SwapAnswer] = field(default_factory=list)
+    rolls: list[RollAnswer] = field(default_factory=list)
     names: dict[str, str] = field(default_factory=dict)       # respondent -> ten in-game
     warnings: list[str] = field(default_factory=list)
 
@@ -188,6 +220,21 @@ def parse_form(path: Path) -> FormData:
                 elif row[i].strip():
                     data.warnings.append(f"{rid} {code} c: không đọc được '{row[i]}'")
                 continue
+            if q == "roll":
+                if not row[i].strip():  # khong bat buoc: trong = khong roll, neu man da duoc tra loi
+                    if any(c == code and cq in ("a", "b") and j < len(row) and row[j].strip()
+                           for j, (c, cq) in cols.items()):
+                        data.rolls.append(RollAnswer(rid, code, []))
+                    continue
+                ok, slots = parse_roll(row[i])
+                if ok:
+                    data.rolls.append(RollAnswer(rid, code, slots))
+                elif row[i].strip():
+                    data.warnings.append(f"{rid} {code} roll: không đọc được '{row[i]}'")
+                continue
+            if q == "b" and "chua quyet dinh" in norm(row[i]):  # "Chua quyet dinh": slot -1
+                data.answers.append(Answer(rid, code, q, -1, notes.get(code, "")))
+                continue
             slot = parse_slot(row[i])
             if slot is None:
                 if row[i].strip():
@@ -208,6 +255,7 @@ class MapRow:
     cards: list[str]       # apiName theo thu tu o; "" = o trong
     swap_apis: list[str] = field(default_factory=list)    # loi da bi doi (thu tu o cua offer dau)
     swap_names: list[str] = field(default_factory=list)   # ten VI tuong ung (khop dap an (c))
+    initial: list[str] = field(default_factory=list)      # apiName 3 the offer ban dau theo o; "" = o trong
 
 
 def load_mapping(path: Path) -> dict[str, MapRow]:
@@ -228,8 +276,10 @@ def load_mapping(path: Path) -> dict[str, MapRow]:
             def split(key: str) -> list[str]:
                 return [x.strip() for x in r.get(key, "").split("|") if x.strip()]
 
+            # initial_apis giu o trong ("A||C"); thieu cot / de trong -> man khong doi, ban dau = cards
+            initial = [x.strip() for x in r["initial_apis"].split("|")] if r.get("initial_apis") else list(cards)
             out[code] = MapRow(code, r.get("video", ""), r.get("stage", ""), cards,
-                               split("rerolled_apis"), split("rerolled_names"))
+                               split("rerolled_apis"), split("rerolled_names"), initial)
     return out
 
 
@@ -287,6 +337,7 @@ class ScreenTruth:
     tops: AdvisorTops
     swap_apis: list[str] = field(default_factory=list)
     swap_names: list[str] = field(default_factory=list)
+    initial: list[str] = field(default_factory=list)
 
     @property
     def open_slots(self) -> list[int]:
@@ -358,7 +409,7 @@ def score_screens(
                 warnings.append(f"{code}: mapping ô {i + 1} ({name}) lệch nhãn {slots[i] if i < len(slots) else '-'}")
         tops = tops_fn(row.video, choices, state_of(screen, held))
         out[code] = ScreenTruth(code, row.video, row.stage, list(row.cards), tops,
-                                list(row.swap_apis), list(row.swap_names))
+                                list(row.swap_apis), list(row.swap_names), list(row.initial))
     return out
 
 
@@ -583,8 +634,16 @@ def write_tidy(form: FormData, truths: dict[str, ScreenTruth], path: Path) -> No
         w.writerow(["respondent", "code", "question", "slot", "api", "note"])
         for a in form.answers:
             t = truths.get(a.code)
-            api = t.names[a.slot] if t and a.slot < len(t.names) else ""
+            names = t.initial if t and a.question == "b" and t.initial else (t.names if t else [])
+            api = "UNDECIDED" if a.slot < 0 else names[a.slot] if a.slot < len(names) else ""
             w.writerow([a.respondent, a.code, a.question, a.slot, api, a.note])
+        for r in form.rolls:   # roll: mot dong moi o roll di (api theo the ban dau); 'khong roll' = 1 dong slot/api rong
+            t = truths.get(r.code)
+            names = (t.initial or t.names) if t else []
+            if not r.slots:
+                w.writerow([r.respondent, r.code, "roll", "", "", ""])
+            for s in r.slots:
+                w.writerow([r.respondent, r.code, "roll", s, names[s] if s < len(names) else "", ""])
         for a in form.swaps:   # cau (c): api = loi da bi doi muon lay lai (giu_lai), de trong = khong
             t = truths.get(a.code)
             api = swap_choice(t, a.name) if t else None
@@ -631,7 +690,7 @@ def main(argv: list[str] | None = None) -> int:
 
     form = parse_form(Path(args.csv))
     mapping = load_mapping(Path(args.mapping))
-    codes = {a.code for a in form.answers} | {a.code for a in form.swaps}
+    codes = {a.code for a in form.answers} | {a.code for a in form.swaps} | {a.code for a in form.rolls}
     split = Path(args.split)
     freeze_guard([mapping[c].video for c in codes if c in mapping], video_roles(split), args.freeze_ok)
 

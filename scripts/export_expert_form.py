@@ -32,7 +32,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from review_augment_features import render_desc  # noqa: E402
-from src.eval.playtest_labels import PlaytestLabels, ScreenLabel, load  # noqa: E402
+from src.eval.playtest_labels import ENCOUNTERS, PlaytestLabels, ScreenLabel, load  # noqa: E402
 from src.knowledge.cdragon_client import apply_overrides  # noqa: E402
 
 VIDEOS = ["minh_11", "minh_12", "minh_13", "minh_14", "chien_01",
@@ -70,17 +70,57 @@ MASKS: dict[str, list[tuple[int, int, int, int]]] = {"chien_01": _TIER_MASK}
 _STREAM_COVER = [(0, 0, 660, 200), (680, 10, 930, 88), (1620, 8, 1820, 140), (1610, 652, 1795, 820)]
 COVERS: dict[str, list[tuple[int, int, int, int]]] = {f"maris_{i:02d}": _STREAM_COVER for i in range(1, 9)}
 
+# Anh trang thai van dat truoc anh chon loi (phan hoi 2026-12-08: moi man can them boi canh): khung cuoi
+# luot dan quan cua vong ngay truoc (2-1 <- 1-4, x-2 <- x-1), camera tren ban cua nguoi choi, ngay truoc
+# banner "Giao Tranh". KHONG lay khung sau khi chon: loi vua chon (do, vang, icon loi) lo dap an.
+# Chon tay tung man, nhin anh (giay tren video goc). Man khong co moc -> khong co anh trang thai + canh bao.
+# Man 2-1 (vong truoc la PvE 1-4, nguoi choi 2026-12-08): uu tien khung nguoi choi AN bang loi de xem ban
+# (cach nguoi choi check bai) -> moc nam trong [at_s, close_s); van truoc luc chon nen khong lo dap an.
+# chien_01 2-1 khong an bang lan nao (quet buoc 0.1 s) -> giu khung cuoi luot dan quan 1-4.
+BOARD_TIMES: dict[tuple[str, str], float] = {
+    ("chien_01", "2-1"): 108.5, ("chien_01", "3-2"): 637.0, ("chien_01", "4-2"): 1120.5,
+    ("maris_04", "2-1"): 192.3, ("maris_04", "3-2"): 648.75, ("maris_04", "4-2"): 1092.0,
+    ("minh_14", "2-1"): 139.25, ("minh_14", "3-2"): 594.0, ("minh_14", "4-2"): 1038.0,
+    ("minh_11", "2-1"): 144.0, ("minh_11", "3-2"): 613.0, ("minh_11", "4-2"): 1083.5,
+    ("minh_12", "2-1"): 106.0, ("minh_12", "3-2"): 601.0, ("minh_12", "4-2"): 1044.0,
+}
+BOARD_SUFFIX = "_ban"
+
+# Huong da chot (nguoi choi 2026-12-08): chi hien o man SAU man chot huong (plan.since trong nhan); man chot
+# va truoc do = "chua chot huong" (chuyen gia chon mu). Chu viet tay, KHONG chep plan.notes: notes nhac lua
+# chon o man dang hoi (vd minh_14 "may sao chep" = dap an 3-2). Chi duoc nhac loi cua man truoc (da hien o
+# "Loi da co"). maris: huong do tac gia doan qua video stream, nguoi choi khong tu khai.
+# (huong, chu luc, ly do): anh chi ghi huong + chu luc (phan hoi 2026-12-09: chu trong anh ngan gon),
+# mo ta form ghi du ca ly do + moc chot.
+PLAN_CONTEXT: dict[str, tuple[str, str, str]] = {
+    "minh_11": ("Fast 9", "Draven", "lõi 2-1 hợp hướng lên 9"),
+    "minh_12": ("Fast 8", "Ezreal + Soraka", "Thần Rừng; có xẻng từ vòng đi chợ, 3-1 lắp ấn Thần Rừng"),
+    "minh_14": ("Reroll 1 vàng", "Karma", "nhiều Karma + tướng Mặt Trời"),
+    "chien_01": ("Reroll 3 vàng", "Cassiopeia", "Vệ Quân; lõi 2-1 cho ấn Vệ Quân"),
+    "maris_04": ("Fast 8", "Sivir", "ghép ấn Tiên Linh"),
+}
+PLAN_GUESSED = {f"maris_{i:02d}" for i in range(1, 9)}
+PLAN_OPEN = "chưa chốt"
+
 SHUFFLE_SEED = 261207
 CARD_COUNT = 3
 # Cau hoi: tieu de moi cau bat dau bang "Mxx · y-z — " (Google Sheets khong xuat tieu de trang).
-# Thu tu tren trang: anh, a, c (chi khi co reroll), b, d. Dong bo voi form-va-loi-moi.md.
-Q_A_CHANGED = "Trong 3 lõi sau khi đổi, anh/chị chọn lõi nào?"
+# Thu tu tren trang: man co doi b, e, a, d; man khong doi a, e, d. Dong bo voi form-va-loi-moi.md.
+# (c) "lay lai loi da bi doi" bo 2026-12-09 (trung y voi (b)); scorer van doc (c) cua CSV cu.
+# (a) phan hoi 2026-12-08: "sau khi doi" de hieu nham la chuyen gia duoc doi -> noi ro nguoi choi da doi.
+# Scorer nhan (a) qua cum "chon loi nao", (c) qua "da bi doi": (a), (b), (e) KHONG duoc chua "da bi doi".
+Q_A_CHANGED = "Người chơi đã đổi lõi. Với 3 lựa chọn cuối cùng (ảnh \"Sau khi đổi\"), anh/chị chọn lõi nào?"
 Q_A_SAME = "Anh/chị chọn lõi nào?"
-Q_C = "Anh/chị có muốn lấy một lõi đã bị đổi đi thay cho lựa chọn trên không?"
 Q_D = "Ghi chú"
-Q_D_HINT = "Điều gì khiến anh/chị chọn lõi này? Anh/chị có phân vân giữa hai lõi, hay sẽ chọn khác nếu thấy thêm thông tin gì không? Vài dòng ngắn cũng rất quý với em."
-SWAP_NO = "Không"
-SWAP_YES = "Có: "
+Q_D_HINT = "Lý do chọn, thứ tự roll lõi, lõi muốn lấy nếu anh/chị roll khác người chơi, hoặc thông tin còn thiếu để quyết định."
+# (b) + (roll) phan hoi 2026-12-08: voi 3 loi ban dau, chuyen gia chon loi nao va muon roll di loi nao
+# (co the roll khac nguoi choi). (b) chi o man co doi (man khong doi: (a) da la cau nay); (roll) moi man,
+# hop kiem (moi o co nut roll rieng). Scorer: (roll) qua chu "roll", (b) qua "ban dau" (sau "da bi doi").
+Q_B = 'Với 3 lõi ban đầu (ảnh "Ban đầu", trước khi người chơi đổi), anh/chị đã muốn chọn lõi nào chưa?'
+B_UNDECIDED = "Chưa quyết định"  # (b) phan hoi 2026-12-09 lan 2; scorer nhan qua "chua quyet dinh"
+Q_ROLL_CHANGED = 'Với 3 lõi ban đầu (ảnh "Ban đầu"), anh/chị muốn roll đi lõi nào?'
+Q_ROLL_SAME = "Anh/chị muốn roll đi lõi nào?"
+Q_ROLL_HINT = "Chọn được nhiều ô (mỗi ô có nút roll riêng). Bỏ trống nếu không muốn roll."
 
 
 _PLACEHOLDER_RE = re.compile(r"@[^@\s]+@")
@@ -149,6 +189,12 @@ def changed_slots(first: list[list[str]], last: list[list[str]]) -> list[bool]:
     return [not (set(f) & set(l)) for f, l in zip(first, last)]
 
 
+def initial_cards(vid: str, screen: ScreenLabel) -> list[list[str]]:
+    """3 o cua offer dau; o khong doi lay tu final_cards (giu CARD_OVERRIDES)."""
+    first, last = screen.offers[0].cards, final_cards(vid, screen)
+    return [list(f) if ch else l for f, l, ch in zip(first, last, changed_slots(first, last))]
+
+
 def rerolled_away(first: list[list[str]], last: list[list[str]]) -> list[str]:
     """apiName cac the cua offer dau da bi doi di (thu tu o), bo the van con trong offer cuoi, bo trung."""
     kept = {api for slot in last for api in slot}
@@ -159,10 +205,54 @@ def rerolled_away(first: list[list[str]], last: list[list[str]]) -> list[str]:
     return out
 
 
-def build_text(screen: ScreenLabel, held: list[str | None], names: dict[str, dict]) -> str:
-    """Khoi chu cho form: chi phan HUD bi man chon loi che (vang, cap/XP, chuoi, loi da co).
-    Toc/he, mau, 3 the va the da bi doi deu thay tren anh nguyen man hinh nen khong ghi lai.
-    Khong cham vao picked/plan/placement."""
+def plan_line(video: str, plan: dict | None, stage: str) -> str | None:
+    """Noi dung dong "Huong" cho man `stage`; None = van chua co chu PLAN_CONTEXT (man da qua moc chot)."""
+    since = (plan or {}).get("since")
+    if not since or stage_key(stage) <= stage_key(since):
+        return PLAN_OPEN
+    if video not in PLAN_CONTEXT:
+        return None
+    route, carry, why = PLAN_CONTEXT[video]
+    guess = " (đoán qua video, người chơi không tự khai)" if video in PLAN_GUESSED else ""
+    return f"{route}, chủ lực {carry}; {why} (chốt ở {since}){guess}"
+
+
+def plan_short(video: str, plan: dict | None, stage: str) -> str:
+    """Dong "Huong" trong anh: chi huong + chu luc; cung moc chot voi plan_line."""
+    line = plan_line(video, plan, stage)
+    if line is None:
+        return UNKNOWN
+    if line == PLAN_OPEN:
+        return PLAN_OPEN
+    route, carry, _ = PLAN_CONTEXT[video]
+    return f"{route} · {carry}"
+
+
+def build_image_lines(screen: ScreenLabel, held: list[str | None], names: dict[str, dict],
+                      encounter: str | None, plan: str) -> list[str]:
+    """Chu ve trong anh chon loi: cung noi dung build_text nhung gon (phan hoi 2026-12-09)."""
+    hud = screen.hud or {}
+
+    def val(key: str) -> str:
+        return "?" if hud.get(key) is None else str(hud[key])
+
+    streak = streak_text(hud.get("streak"))
+    held_txt = (UNKNOWN if None in held else ", ".join(aug_name(a, names) for a in held) if held else "chưa có")
+    return [
+        f"Màn {screen.stage}",
+        f"{val('gold')} vàng · Cấp {val('level')} ({val('xp')}/{val('xp_needed')}) · "
+        + ("không chuỗi" if streak == "không có" else f"chuỗi {streak}"),
+        f"Lõi: {held_txt}",
+        f"Map: {ENCOUNTERS.get(encounter, UNKNOWN) if encounter else UNKNOWN}",
+        f"Hướng: {plan}",
+    ]
+
+
+def build_text(screen: ScreenLabel, held: list[str | None], names: dict[str, dict],
+               encounter: str | None = None, plan: str | None = None) -> str:
+    """Khoi chu cho form: phan HUD bi man chon loi che (vang, cap/XP, chuoi, loi da co) + map (Ky Ngo,
+    phan hoi 2026-12-08) + dong "Huong" (plan: chu tu plan_line, da loc theo moc chot). Toc/he, mau, 3 the
+    va the da bi doi deu thay tren anh nguyen man hinh nen khong ghi lai. Khong cham vao picked/placement."""
     hud = screen.hud or {}
 
     def val(key: str) -> str:
@@ -177,7 +267,10 @@ def build_text(screen: ScreenLabel, held: list[str | None], names: dict[str, dic
         f"Vàng: {val('gold')} | Cấp: {val('level')} (XP {val('xp')}/{val('xp_needed')})"
         f" | Chuỗi: {streak_text(hud.get('streak'))}",
         f"Lõi đã có: {held_txt}",
+        f"Map (Kỳ Ngộ): {ENCOUNTERS.get(encounter, UNKNOWN) if encounter else UNKNOWN}",
     ]
+    if plan:
+        lines.append(f"Hướng: {plan}")
     return "\n".join(lines)
 
 
@@ -278,6 +371,19 @@ def load_font(size: int):
     raise RuntimeError("không tìm thấy font có glyph tiếng Việt (Segoe UI/Arial/DejaVu)")
 
 
+def prev_round(stage: str) -> str:
+    """Vong ngay truoc man chon loi: 2-1 -> 1-4 (stage 1 co 4 vong), 3-2 -> 3-1, 3-1 -> 2-7."""
+    a, b = stage_key(stage)
+    if b > 1:
+        return f"{a}-{b - 1}"
+    return "1-4" if a == 2 else f"{a - 1}-7"
+
+
+def board_title(stage: str, hidden: bool = False) -> str:
+    """hidden: khung luc nguoi choi an bang loi de xem ban (moc nam trong man chon loi)."""
+    return f"Board state: round {stage if hidden else prev_round(stage)}"
+
+
 def offer_frame_time(screen: ScreenLabel, idx: int, offset: float) -> tuple[float, float]:
     """(thoi diem lay khung, moc cuoi de thu lai) cho offer thu idx: song trong [at_s, offer ke tiep | close_s]."""
     start = screen.offers[idx].at_s
@@ -317,9 +423,61 @@ def grab_frame(source, t: float, retry_until: float | None, masks=None, covers=N
     return image, ok
 
 
-def compose_sheet(first, last, changed: list[bool]):
-    """Anh ghep BGR: 1 khung ("Khong doi loi") neu khong co o nao doi, nguoc lai 2 khung, o doi bi vien + nhan.
-    first/last: khung BGR nguyen man hinh kich thuoc REF_SIZE."""
+CONTEXT_FONT = 32
+CONTEXT_PAD = 14
+CONTEXT_COLOR = (130, 205, 255)  # xanh nhat: khac tieu de trang va nhan cam "da doi"
+# Dai trong cua man chon loi (khung chuan): duoi nut roll tung the (y ~888), hai ben nut doi giua (x 856-1064).
+CONTEXT_BOTTOM = 1072
+CONTEXT_LEFT = (12, 840)
+CONTEXT_RIGHT = (1080, 1836)
+
+
+def wrap_lines(draw, lines: list[str], font, width: int) -> list[str]:
+    """Ngat dong theo do rong pixel (giu nguyen dong da co)."""
+    out = []
+    for line in lines:
+        cur = ""
+        for word in line.split(" "):
+            cand = f"{cur} {word}".strip()
+            if cur and draw.textlength(cand, font=font) > width:
+                out.append(cur)
+                cur = "    " + word  # dong noi tiep thut vao
+            else:
+                cur = cand
+        out.append(cur)
+    return out
+
+
+def draw_context(sheet, context: list[str], img_y: int) -> None:
+    """Ve context de len khung (bat dau tai img_y): moi hop neo day CONTEXT_BOTTOM, nen den mo 75%."""
+    from PIL import Image, ImageDraw
+
+    font = load_font(CONTEXT_FONT)
+    line_h = CONTEXT_FONT + 10
+    right = [ln for ln in context if ln.startswith("Hướng")]
+    left = [ln for ln in context if not ln.startswith("Hướng")]
+    layer = Image.new("RGBA", sheet.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    for lines, (x0, x1) in ((left, CONTEXT_LEFT), (right, CONTEXT_RIGHT)):
+        if not lines:
+            continue
+        rows = wrap_lines(draw, lines, font, x1 - x0 - 2 * CONTEXT_PAD)
+        y1 = img_y + CONTEXT_BOTTOM
+        y0 = y1 - len(rows) * line_h - 2 * CONTEXT_PAD
+        x1 = x0 + 2 * CONTEXT_PAD + int(max(draw.textlength(r, font=font) for r in rows))  # hop vua chu
+        draw.rounded_rectangle((x0, y0, x1, y1), 12, fill=(10, 12, 16, 190))
+        for j, row in enumerate(rows):
+            draw.text((x0 + CONTEXT_PAD, y0 + CONTEXT_PAD + j * line_h), row, font=font, fill=CONTEXT_COLOR + (255,))
+    sheet.paste(Image.alpha_composite(sheet.convert("RGBA"), layer).convert("RGB"))
+
+
+def compose_sheet(first, last, changed: list[bool], context: list[str] | None = None):
+    """Anh ghep BGR: 1 khung ("Khong doi loi") neu khong co o nao doi, nguoc lai 2 khung, o doi chi co nhan
+    (khong vien: nguoi choi 2026-12-08).
+    first/last: khung BGR nguyen man hinh kich thuoc REF_SIZE. context: cac dong chu (HUD bi che, map, huong)
+    ve DE LEN khung dau, dai trong duoi cung (duoi nut roll tung the, hai ben nut doi giua), nen toi mo, chu
+    xanh nhat; dong "Huong" o ben phai, con lai ben trai (phan hoi 2026-12-09: gon trong man hinh, khong them
+    vien)."""
     import cv2
     import numpy as np
     from PIL import Image, ImageDraw
@@ -332,15 +490,17 @@ def compose_sheet(first, last, changed: list[bool]):
     cap_font, tag_font = load_font(34), load_font(26)
     for i, (caption, frame, mark) in enumerate(blocks):
         y0 = i * (CAPTION_H + h)
+        img_y = y0 + CAPTION_H
         draw.text((16, y0 + CAPTION_H // 2), caption, font=cap_font, fill=(255, 255, 255), anchor="lm")
-        sheet.paste(Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)), (0, y0 + CAPTION_H))
+        sheet.paste(Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)), (0, img_y))
+        if i == 0 and context:
+            draw_context(sheet, context, img_y)
         if not mark:
             continue
         for (x0, x1), is_changed in zip(CARD_X, changed):
             if not is_changed:
                 continue
-            oy = y0 + CAPTION_H
-            draw.rectangle((x0 - 6, oy + CARD_Y[0], x1 + 6, oy + CARD_Y[1]), outline=(255, 150, 0), width=5)
+            oy = img_y
             cx = (x0 + x1) // 2
             draw.rounded_rectangle((cx - 62, oy + CARD_Y[0] + 6, cx + 62, oy + CARD_Y[0] + 46), 10, fill=(255, 150, 0))
             draw.text((cx, oy + CARD_Y[0] + 26), TAG_CHANGED, font=tag_font, fill=(20, 20, 20), anchor="mm")
@@ -390,16 +550,21 @@ def collect(labels: PlaytestLabels, vid: str) -> list[tuple[str, ScreenLabel, li
     return rows
 
 
-def shuffle_codes(records: list[dict], seed: int = SHUFFLE_SEED) -> list[dict]:
+def shuffle_codes(records: list[dict], seed: int = SHUFFLE_SEED,
+                  required: list[str] | None = None) -> list[dict]:
     """Xep theo van: tron thu tu cac van (co dinh seed), trong moi van giu dung thu tu thoi gian
     2-1 -> 3-2 -> 4-2 (quyet dinh truoc anh huong quyet dinh sau; man sau khong duoc lo truoc man truoc).
-    Gan ma Mxx lien tiep va "game" = so thu tu van (1..n)."""
+    required: van bat buoc dung truoc, van con lai "optional" (giu thu tu tron trong moi nhom);
+    None = moi van bat buoc. Gan ma Mxx lien tiep va "game" = so thu tu van (1..n)."""
     videos = sorted({r["video"] for r in records})
     random.Random(seed).shuffle(videos)
+    if required is not None:
+        videos.sort(key=lambda v: v not in required)  # sort on dinh: giu thu tu tron trong nhom
     out = []
     for g, vid in enumerate(videos, 1):
         screens = sorted((r for r in records if r["video"] == vid), key=lambda r: stage_key(r["stage"]))
-        out += [{**r, "game": g} for r in screens]
+        optional = required is not None and vid not in required
+        out += [{**r, "game": g, "optional": optional} for r in screens]
     return [{**r, "code": f"M{n:02d}"} for n, r in enumerate(out, 1)]
 
 
@@ -413,25 +578,41 @@ def render_form_paste(shuffled: list[dict], seed: int = SHUFFLE_SEED) -> str:
     Khong ghi ten video / apiName / lua chon / huong bai; chi ghi ma Mxx can duyet."""
     pending = [r["code"] for r in shuffled if r["status"] != "verified"]
     n_games = max((r["game"] for r in shuffled), default=0)
+    opt_games = sorted({r["game"] for r in shuffled if r.get("optional")})
     out = ["# Nội dung dán vào Google Form", "",
            f"- Xếp theo ván (thứ tự ván trộn, seed {seed}; trong ván theo thời gian 2-1 → 3-2 → 4-2);"
            f" tạo trang theo đúng thứ tự M01..M{len(shuffled):02d}.",
            "- File này không chứa đáp án; bảng đối chiếu ở `mapping-private.csv` (KHÔNG gửi cho chuyên gia).",
            f"- Chờ duyệt (nhãn nháp, tác giả xem lại trước khi gửi): {', '.join(pending) or 'không có'}.",
+           f"- Ván không bắt buộc: {', '.join(map(str, opt_games)) or 'không có'}"
+           + (" (trước mỗi ván có trang hỏi làm tiếp hay gửi luôn)." if opt_games else "."),
            ""]
     for r in shuffled:
         title = f"{r['code']} · {r['stage']}"
         flag = " (chờ duyệt)" if r["status"] != "verified" else ""
-        out += [f"## {title}{flag}", "", f"- Tiêu đề trang: `{title}`", f"- Ảnh: `{r['code']}.png`", "",
+        flag += " (không bắt buộc)" if r.get("optional") else ""
+        has_board = r.get("board_t") is not None
+        out += [f"## {title}{flag}", "", f"- Tiêu đề trang: `{title}`"]
+        if has_board:
+            out.append(f"- Ảnh trạng thái (đặt trước ảnh chọn lõi): `{r['code']}{BOARD_SUFFIX}.png`"
+                       f" — tiêu đề ảnh: `{board_title(r['stage'], r.get('board_hidden', False))}`")
+        out += [f"- Ảnh: `{r['code']}.png`", "",
                 "Dán vào mô tả của trang:", "", "```", f"Ván {r['game']}/{n_games} · " + r["text"], "```", "",
-                "Câu hỏi (thứ tự trên trang: ảnh, a, c, d):", ""]
+                f"Câu hỏi (thứ tự trên trang: {'ảnh trạng thái, ' if has_board else ''}ảnh, {'b, e, a' if r['two_strips'] else 'a, e'}, d):", ""]
         # Google Sheets khong xuat tieu de trang: moi cau hoi phai tu mang ma man (scorer doc theo ma).
         q_a = Q_A_CHANGED if r["two_strips"] else Q_A_SAME
-        out.append(f"- (a) tiêu đề câu hỏi: `{title} — {q_a}` — Trắc nghiệm — Bắt buộc")
-        out += [f"  - lựa chọn: `Ô {i} — {name}`" for i, name in enumerate(r["choices"], 1)]
-        if r["rerolled_names"]:
-            out.append(f"- (c) tiêu đề câu hỏi: `{title} — {Q_C}` — Trắc nghiệm — Bắt buộc")
-            out += [f"  - lựa chọn: `{SWAP_NO}`"] + [f"  - lựa chọn: `{SWAP_YES}{n}`" for n in r["rerolled_names"]]
+        pick_a = [f"- (a) tiêu đề câu hỏi: `{title} — {q_a}` — Trắc nghiệm — Bắt buộc"]
+        pick_a += [f"  - lựa chọn: `Ô {i} — {name}`" for i, name in enumerate(r["choices"], 1)]
+        q_roll = Q_ROLL_CHANGED if r["two_strips"] else Q_ROLL_SAME
+        roll = [f"- (e) tiêu đề câu hỏi: `{title} — {q_roll}` — Hộp kiểm — Không bắt buộc — mô tả câu hỏi: {Q_ROLL_HINT}"]
+        roll += [f"  - lựa chọn: `Ô {i} — {name}`" for i, name in enumerate(r["initial_choices"], 1)]
+        if r["two_strips"]:  # quyet dinh tren 3 loi ban dau truoc (b, e), roi moi den loi cuoi (a)
+            out.append(f"- (b) tiêu đề câu hỏi: `{title} — {Q_B}` — Trắc nghiệm — Bắt buộc")
+            out += [f"  - lựa chọn: `Ô {i} — {name}`" for i, name in enumerate(r["initial_choices"], 1)]
+            out.append(f"  - lựa chọn: `{B_UNDECIDED}`")
+            out += roll + pick_a
+        else:
+            out += pick_a + roll
         out.append(f"- (d) tiêu đề câu hỏi: `{title} — {Q_D}` — Đoạn — Không bắt buộc — mô tả câu hỏi: {Q_D_HINT}")
         out.append("")
     return "\n".join(out)
@@ -443,10 +624,12 @@ def write_form(shuffled: list[dict], out: Path, seed: int = SHUFFLE_SEED) -> Non
     (form / "form-paste.md").write_text(render_form_paste(shuffled, seed), encoding="utf-8")
     with (form / "mapping-private.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["code", "video", "stage", "card1", "card2", "card3", "rerolled_apis", "rerolled_names"])
+        w.writerow(["code", "video", "stage", "card1", "card2", "card3", "rerolled_apis", "rerolled_names",
+                    "initial_apis"])
         for r in shuffled:
             w.writerow([r["code"], r["video"], r["stage"], *r["cards"],
-                        "|".join(r["rerolled_apis"]), "|".join(r["rerolled_names"])])
+                        "|".join(r["rerolled_apis"]), "|".join(r["rerolled_names"]),
+                        "|".join(r["initial_cards"])])
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -462,6 +645,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--form", action="store_true",
                     help="xuat form/: anh M01..Mnn xao tron, form-paste.md, mapping-private.csv (khong ghi screens.md)")
     ap.add_argument("--seed", type=int, default=SHUFFLE_SEED)
+    ap.add_argument("--required", nargs="*", default=None,
+                    help="van bat buoc (xep truoc); van con lai khong bat buoc. Bo trong = moi van bat buoc")
     args = ap.parse_args(argv)
 
     out = Path(args.out)
@@ -472,19 +657,28 @@ def main(argv: list[str] | None = None) -> int:
         if not path.exists():
             print(f"bỏ qua {vid}: chưa có nhãn")
             continue
-        for sid, screen, held in collect(load(path), vid):
+        labels = load(path)
+        for sid, screen, held in collect(labels, vid):
             cards = final_cards(vid, screen)
+            plan = plan_line(vid, labels.plan, screen.stage)
             records.append({
                 "id": sid, "video": vid, "stage": screen.stage, "screen": screen,
                 "status": "verified" if screen.verified else "draft",
-                "image": f"screens/{sid}.png", "text": build_text(screen, held, names),
+                "image": f"screens/{sid}.png", "text": build_text(screen, held, names, labels.encounter, plan or UNKNOWN),
+                "image_lines": build_image_lines(screen, held, names, labels.encounter,
+                                                 plan_short(vid, labels.plan, screen.stage)),
                 "cards": [(slot[0] if slot else "") for slot in cards],
                 "choices": [slot_label(slot, names)[0] for slot in cards],
+                "initial_cards": [(slot[0] if slot else "") for slot in initial_cards(vid, screen)],
+                "initial_choices": [slot_label(slot, names)[0] for slot in initial_cards(vid, screen)],
                 "two_strips": any(changed_slots(screen.offers[0].cards, cards)),
                 "rerolled_apis": rerolled_away(screen.offers[0].cards, cards),
                 "rerolled_names": [slot_label([a], names)[0]
                                    for a in rerolled_away(screen.offers[0].cards, cards)],
-                "warnings": warnings_for(screen, cards),
+                "warnings": warnings_for(screen, cards) + ([] if plan else ["thiếu PLAN_CONTEXT (hướng ghi 'chưa rõ')"]),
+                "board_t": BOARD_TIMES.get((vid, screen.stage)),
+                # moc nam trong man chon loi = khung nguoi choi an bang loi xem ban
+                "board_hidden": BOARD_TIMES.get((vid, screen.stage), -1.0) >= screen.offers[0].at_s,
             })
 
     def grab(rec: dict, target: Path) -> None:
@@ -496,8 +690,8 @@ def main(argv: list[str] | None = None) -> int:
         if err:
             rec["warnings"].append(err)
 
-    def grab_sheet(rec: dict, target: Path) -> None:
-        """Anh ghep Mxx.png: offer dau (tren) + offer cuoi (duoi) neu co o bi doi."""
+    def grab_sheet(rec: dict, target: Path, context: list[str] | None = None) -> None:
+        """Anh ghep Mxx.png: khung context + offer dau (tren) + offer cuoi (duoi) neu co o bi doi."""
         import cv2
 
         if args.no_frames:
@@ -525,13 +719,51 @@ def main(argv: list[str] | None = None) -> int:
         if not (ok_first and ok_last):
             rec["warnings"].append("khung không hiện đủ 3 thẻ (kiểm tra ảnh)")
         target.parent.mkdir(parents=True, exist_ok=True)
-        if not cv2.imwrite(str(target), compose_sheet(first, last, changed)):
+        if not cv2.imwrite(str(target), compose_sheet(first, last, changed, context)):
             rec["warnings"].append("không ghi được PNG")
 
+    def grab_board(rec: dict, target: Path) -> None:
+        """Anh trang thai Mxx_ban.png: khung BOARD_TIMES nguyen man hinh, che stream (khong co the de che)."""
+        import cv2
+
+        if args.no_frames:
+            return
+        t = rec["board_t"]
+        if t is None:
+            rec["warnings"].append("chưa có mốc ảnh trạng thái (BOARD_TIMES)")
+            return
+        if t >= rec["screen"].close_s:
+            rec["warnings"].append(f"mốc ảnh trạng thái {t:.2f}s không trước lúc chọn lõi")
+            return
+        from src.capture.video_source import VideoFrameSource
+
+        try:
+            frame = VideoFrameSource(Path(args.video_dir) / f"{rec['video']}.mp4").grab(t)
+        except Exception as exc:
+            rec["warnings"].append(f"không đọc được khung trạng thái ({exc})")
+            return
+        if frame is None:
+            rec["warnings"].append(f"không đọc được khung trạng thái tại {t:.2f}s")
+            return
+        if t >= rec["screen"].offers[0].at_s and cards_visible(frame.image):  # khung an bang: phai thay ban
+            rec["warnings"].append(f"mốc ảnh trạng thái {t:.2f}s vẫn thấy bảng lõi")
+        image = cover_image(frame.image, COVERS.get(rec["video"]))
+        if (image.shape[1], image.shape[0]) != REF_SIZE:
+            image = cv2.resize(image, REF_SIZE)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if not cv2.imwrite(str(target), image):
+            rec["warnings"].append("không ghi được PNG trạng thái")
+
     if args.form:
-        shuffled = shuffle_codes(records, args.seed)
+        unknown = set(args.required or []) - {r["video"] for r in records}
+        if unknown:
+            ap.error(f"--required co van khong nam trong danh sach xuat: {', '.join(sorted(unknown))}")
+        shuffled = shuffle_codes(records, args.seed, args.required)
         for r in shuffled:
-            grab_sheet(r, out / "form" / f"{r['code']}.png")
+            grab_board(r, out / "form" / f"{r['code']}{BOARD_SUFFIX}.png")
+            lines = r["image_lines"]  # dong dau "Man x-y" -> ghep ma man + van
+            context = [f"{r['code']} · Ván {r['game']}/{shuffled[-1]['game']} · {lines[0]}", *lines[1:]]
+            grab_sheet(r, out / "form" / f"{r['code']}.png", context)
             print(f"{r['code']} <- {r['id']} {r['status']} {'; '.join(r['warnings'])}")
         write_form(shuffled, out, args.seed)
         print(f"\n{len(shuffled)} màn -> {out / 'form'} (seed {args.seed})")

@@ -60,8 +60,10 @@ def test_header_classification_and_accents():
     c = sef.classify_header
     assert c("M07 · 3-2 — Anh/chị chọn ô nào?") == ("M07", "a")
     assert c("M07 · 3-2 — Trong 3 lõi sau khi đổi, anh/chị chọn lõi nào?") == ("M07", "a")
+    assert c('M07 · 3-2 — Người chơi đã đổi lõi. Với 3 lựa chọn cuối cùng (ảnh "Sau khi đổi"), anh/chị chọn lõi nào?') == ("M07", "a")
     assert c("M07 · 3-2 — Anh/chị chọn lõi nào?") == ("M07", "a")
     assert c("M07 · 3-2 — Anh/chị có muốn lấy một lõi đã bị đổi đi thay cho lựa chọn trên không?") == ("M07", "c")
+    assert c('M07 · 3-2 — Nếu được lấy một lõi đã bị đổi đi (ảnh "Ban đầu") thay cho lõi vừa chọn, anh/chị lấy lõi nào?') == ("M07", "c")
     assert c("m7: Nếu đi theo từng hướng, anh/chị chọn ô nào? [Fast 9]") == ("M07", "fast9")
     assert c("M07 Nếu đi theo ... [ Fast  8 ]") == ("M07", "fast8")
     assert c("M07 ... [Reroll]") == ("M07", "reroll")
@@ -223,7 +225,7 @@ def test_score_screens_with_engine_and_held_picks(mapping):
 
 # --- cau (c): lay lai loi da bi doi ------------------------------------------------------
 
-SWAP_Q = "Anh/chị có muốn lấy một lõi đã bị đổi đi thay cho lựa chọn trên không?"
+SWAP_Q = 'Nếu được lấy một lõi đã bị đổi đi (ảnh "Ban đầu") thay cho lõi vừa chọn, anh/chị lấy lõi nào?'
 SWAP_MAPPING = [
     ["code", "video", "stage", "card1", "card2", "card3", "rerolled_apis", "rerolled_names"],
     ["M01", "g1", "3-2", "ECO", "XP", "COMBAT", "OLD1|OLD2", "Lõi Cũ Một|Lõi Cũ Hai"],
@@ -292,3 +294,87 @@ def test_tidy_includes_swap_rows(swap_truths, tmp_path):
     sef.write_tidy(form, swap_truths, out)
     rows = list(csv.DictReader(open(out, encoding="utf-8-sig")))
     assert [(r["question"], r["api"]) for r in rows] == [("c", "OLD2"), ("c", "")]
+
+
+# --- cau (b) the ban dau va cau roll ----------------------------------------------------------
+
+B_Q = 'Với 3 lõi ban đầu (ảnh "Ban đầu", trước khi người chơi đổi), anh/chị đã muốn chọn lõi nào chưa?'
+ROLL_Q1 = 'Với 3 lõi ban đầu (ảnh "Ban đầu"), anh/chị muốn roll đi lõi nào?'
+ROLL_Q2 = "Anh/chị muốn roll đi lõi nào?"
+INIT_MAPPING = [
+    ["code", "video", "stage", "card1", "card2", "card3", "initial_apis"],
+    ["M01", "g1", "3-2", "ECO", "XP", "COMBAT", "OLD1|OLD2|OLD3"],
+    ["M02", "g1", "4-2", "ECO", "XP", "COMBAT", "A||C"],
+    ["M03", "g2", "3-2", "XP", "COMBAT", "ECO", ""],
+]
+
+
+def test_classify_b_and_roll_titles():
+    c = sef.classify_header
+    assert c(f"M07 · 3-2 — {B_Q}") == ("M07", "b")
+    assert c(f"M07 · 3-2 — {ROLL_Q1}") == ("M07", "roll")
+    assert c(f"M07 · 3-2 — {ROLL_Q2}") == ("M07", "roll")
+    final = 'Người chơi đã đổi lõi. Với 3 lựa chọn cuối cùng (ảnh "Sau khi đổi"), anh/chị chọn lõi nào?'
+    assert c(f"M07 · 3-2 — {final}") == ("M07", "a")
+    assert c(f"M07 · 3-2 — {SWAP_Q}") == ("M07", "c")
+    assert c("M07 · 3-2 — Ghi chú") == ("M07", "note")
+    assert c("M07 · 3-2 — Nếu đi theo từng hướng, anh/chị chọn ô nào? [Reroll]") == ("M07", "reroll")
+    assert c("Anh/chị có muốn làm tiếp không?") is None
+
+
+def test_parse_roll():
+    assert sef.parse_roll("Ô 1 — Tên A, Ô 3 — Tên C") == (True, [0, 2])
+    assert sef.parse_roll("Ô 2 — Tên B") == (True, [1])
+    assert sef.parse_roll("Không roll lõi nào") == (True, [])
+    assert sef.parse_roll("") == (False, []) and sef.parse_roll("linh tinh") == (False, [])
+
+
+def test_parse_form_reads_b_and_roll(tmp_path):
+    t = "M01 · 3-2"
+    header = HEAD + [f"{t} — {B_Q}", f"{t} — {ROLL_Q1}"]
+    rows = [person("An", ["Ô 2 — X", "Ô 1 — A, Ô 3 — C"]),
+            person("Bình", ["Chưa quyết định", ""]),      # roll de trong + man da tra loi = khong roll
+            person("Cường", ["Ô 1", "xyz"]),
+            person("Dũng", ["", ""])]                     # van tuy chon chua lam: khong ghi roll
+    form = sef.parse_form(write_csv(tmp_path / "r.csv", header, rows))
+    assert [(a.respondent, a.question, a.slot) for a in form.answers] == [
+        ("R01", "b", 1), ("R02", "b", -1), ("R03", "b", 0)]
+    assert [(r.respondent, r.slots) for r in form.rolls] == [("R01", [0, 2]), ("R02", [])]
+    assert any("R03 M01 roll" in w for w in form.warnings)
+
+
+def test_mapping_initial_apis_keeps_empties(tmp_path):
+    m = sef.load_mapping(write_csv(tmp_path / "m.csv", INIT_MAPPING[0], INIT_MAPPING[1:]))
+    assert m["M02"].initial == ["A", "", "C"]
+    assert m["M01"].initial == ["OLD1", "OLD2", "OLD3"] and m["M01"].cards == ["ECO", "XP", "COMBAT"]
+    assert m["M03"].initial == ["XP", "COMBAT", "ECO"]        # de trong -> the cuoi
+    m2 = sef.load_mapping(write_csv(tmp_path / "m2.csv", MAPPING_ROWS[0], MAPPING_ROWS[1:]))
+    assert m2["M01"].initial == ["ECO", "XP", "COMBAT"]       # thieu cot -> the cuoi
+
+
+def test_b_not_in_a_stats_and_tidy_uses_initial(tmp_path):
+    m = sef.load_mapping(write_csv(tmp_path / "m.csv", INIT_MAPPING[0], INIT_MAPPING[1:]))
+    truths = {c: sef.ScreenTruth(c, r.video, r.stage, r.cards, sef.AdvisorTops(0, 0, 0, 0, 0),
+                                 initial=r.initial) for c, r in m.items()}
+    form = sef.FormData(
+        answers=[sef.Answer("R01", "M02", "b", 2), sef.Answer("R01", "M02", "a", 0)],
+        rolls=[sef.RollAnswer("R01", "M02", [0, 2]), sef.RollAnswer("R02", "M02", [])])
+    res = sef.score(form, truths)
+    assert res["questions"]["a"]["advisor_vs_expert"]["counts"][0] == 1     # (b) khong lan vao (a)
+    out = tmp_path / "t.csv"
+    sef.write_tidy(form, truths, out)
+    rows = list(csv.DictReader(open(out, encoding="utf-8-sig")))
+    assert [(r["respondent"], r["question"], r["slot"], r["api"]) for r in rows] == [
+        ("R01", "b", "2", "C"), ("R01", "a", "0", "ECO"),
+        ("R01", "roll", "0", "A"), ("R01", "roll", "2", "C"), ("R02", "roll", "", "")]
+
+
+def test_b_undecided_is_slot_minus_one_and_tidy_marks_it(tmp_path):
+    header = ["Tên in-game", 'M01 · 2-1 — Với 3 lõi ban đầu (ảnh "Ban đầu", trước khi người chơi đổi), anh/chị đã muốn chọn lõi nào chưa?']
+    form = sef.parse_form(write_csv(tmp_path / "f.csv", header, [["p1", "Chưa quyết định"], ["p2", "Ô 2 — B"]]))
+    assert [(a.question, a.slot) for a in form.answers] == [("b", -1), ("b", 1)] and not form.warnings
+    truth = sef.ScreenTruth("M01", "v", "2-1", ["X", "Y", "Z"], sef.AdvisorTops(), initial=["A", "B", "C"])
+    out = tmp_path / "tidy.csv"
+    sef.write_tidy(form, {"M01": truth}, out)
+    rows = out.read_text(encoding="utf-8-sig").splitlines()
+    assert any(",b,-1,UNDECIDED," in r for r in rows) and any(",b,1,B," in r for r in rows)

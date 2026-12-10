@@ -1,0 +1,287 @@
+{
+  "schema": 2,
+  "video": "minh_08.mp4",
+  "video_sha256": "bc4f6557e645e554e260bcbc0e337020e6aa97c5047c39c90ade0aac4245c8e4",
+  "size": [
+    1920,
+    1080
+  ],
+  "game_id": null,
+  "player_id": null,
+  "final_placement": null,
+  "capture_profile": null,
+  "screens": [
+    {
+      "stage": "2-1",
+      "status": "draft",
+      "open_s": 118.25,
+      "close_s": 129.25,
+      "hud": {
+        "gold": 2,
+        "level": 3,
+        "xp": 0,
+        "xp_needed": 6,
+        "hp": 100,
+        "streak": 0
+      },
+      "traits": null,
+      "offers": [
+        {
+          "at_s": 120.25,
+          "cards": [
+            [
+              "DA_BodyguardTraining"
+            ],
+            [
+              "DA_NoScoutNoPivot"
+            ],
+            [
+              "DA_18_RiftbeastTraitAugment"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "CHƯA ỔN ĐỊNH — thẻ chưa kịp đứng yên, kiểm kỹ ảnh",
+            "ô 1: Hun Luyn Cn V / Các đồng minh nhn 15 Giáp / và Kháng Phép, tăng thêm 2 / vi mi cp ngưi chơi. / Chung Kt Th Gii Thi Đi / Công Nabô 2022",
+            "ô 2: NHM MÁT CHOI BA / Các tưóng tham gia giao / tranh ngưi chơi không th / đưc đưa v hàng d b hoc / bán. Đi ca bn nhn 1% / Máu, 1% Sc Mnh Công Kích / và Cúe Manb Dhén Thuât cau",
+            "ô 3: Quái Rng Omega / Gi đây bn có th chn thêm / mt Quái Rùng Đu Đàn th / hai. Nhn 1 Cua K Cc, 1 / Mm Non và 1 Si."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_08/00118_2-1_offer1.jpg"
+        },
+        {
+          "at_s": 121.75,
+          "cards": [
+            [
+              "DA_BodyguardTraining"
+            ],
+            [
+              "DA_NoScoutNoPivot"
+            ],
+            [
+              "DA_BoosterPack"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Hun Luyn Cn V / Các đồng minh nhn 15 Giáp / và Kháng Phép, tăng thêm 2 / vi mi cp ngưi chơi. / Chung Kt Th Gii Thi Đi / Công Nabô 2022",
+            "ô 2: NHM MÁT CHOI BA / Các tưóng tham gia giao / tranh ngưi chơi không th / đưc đưa v hàng d b hoc / bán. Đi ca bn nhn 1% / Máu, 1% Sc Mnh Công Kích / và Cúe Manb Dhén Thuât cau",
+            "ô 3: Gói Tăng Cưng / Nhn các tưng ngu nhiên / có tng giá là 12 vàng. (Đm / bo có ít nht mt tưng 3 / vàng!)"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_08/00118_2-1_offer2.jpg"
+        },
+        {
+          "at_s": 128.25,
+          "cards": [
+            [
+              "DA_BodyguardTraining"
+            ],
+            [
+              "DA_TradeSector"
+            ],
+            [
+              "DA_BoosterPack"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Hun Luyn Cn V / Các đồng minh nhn 15 Giáp / và Kháng Phép, tăng thêm 2 / vi mi cp ngưi chơi. / Chung Kt Th Gii Thi Đi / Công Nabô.2022",
+            "ô 2: Khu Giao Dch / Nhn 1 lưt đi Ca Hàng mi / vòng đu. Nhn 2 vàng.",
+            "ô 3: Gói Tăng Cưng / Nhn các tưng ngu nhiên / có tng giá là 12 vàng. (Đm / bo có ít nht mt tưng 3 / vàng!)"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_08/00118_2-1_offer3.jpg"
+        }
+      ],
+      "picked": null,
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    },
+    {
+      "stage": "3-2",
+      "status": "draft",
+      "open_s": 611.75,
+      "close_s": 636.0,
+      "hud": {
+        "gold": 34,
+        "level": 6,
+        "xp": 2,
+        "xp_needed": 36,
+        "hp": null,
+        "streak": 6
+      },
+      "traits": null,
+      "offers": [
+        {
+          "at_s": 613.25,
+          "cards": [
+            [
+              "DA_ElectrochargeII"
+            ],
+            [
+              "DA_GroupHugII"
+            ],
+            [
+              "DA_TonsOfStatsI",
+              "DA_TonsOfStatsII"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Tų Đin II / Mồi khi đồng minh nhn 4 / đòn đánh, h s gây 50 - 140 / (dra trên Giai Đon hin ti) / sát thương phép lên kė đch / gn đó (1 giây hi chiêu).",
+            "ô 2: Ôm Tp Th II / Bt đu giao tranh: Các / tưng s tăng cho các tưng / lin k khác 10 Giáp và / Kháng Phép. Hiu ng này có / th cng dồn.",
+            "ô 3: Cng Mt Nghi! / Đi ca bn nhn thêm 44 / Máu, 4% Sc Mnh Công / Kích, 4% Sc Mnh Phép / Thut, 4 Giáp, 4 Kháng Phép, / 4% Tc Đ Đánh và 4 Năng / Lương."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_08/00611_3-2_offer1.jpg"
+        },
+        {
+          "at_s": 622.25,
+          "cards": [
+            [
+              "DA_ElectrochargeII"
+            ],
+            [
+              "DA_GroupHugII"
+            ],
+            [
+              "DA_BonusGiftPlus"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Tų Đin II / Mồi khi đồng minh nhn 4 / đòn đánh, h s gây 50 - 140 / (dra trên Giai Đon hin ti) / sát thương phép lên kė đch / gn đó (1 giây hi chiêu).",
+            "ô 2: Ôm Tp Th II / Bt đu giao tranh: Các / tưng s tăng cho các tưng / lin k khác 10 Giáp và / Kháng Phép. Hiu ng này có / th cng dồn.",
+            "ô 3: Quà Tng Thêm+ / Bt c khi nào bn m hp / vt phm, bn có 25% cơ hi / nhn đưc 1 hp vt phm / xám. Nhn 2 hp vt phm / xám."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_08/00611_3-2_offer2.jpg"
+        },
+        {
+          "at_s": 623.25,
+          "cards": [
+            [
+              "DA_CelestialBlessingII"
+            ],
+            [
+              "DA_GroupHugII"
+            ],
+            [
+              "DA_BonusGiftPlus"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Phưc Lành Vū Tr II / Đi ca bn nhn 18% Hút / Máu Toàn Phn. Lưng hi / máu ph tri s đưc chuyn / thành lá chn, ti đa 400 / Máu.",
+            "ô 2: Ôm Tp Th II / Bt đu giao tranh: Các / tưng s tăng cho các tưng / lin k khác 10 Giáp và / Kháng Phép. Hiu ng này có / th cng dồn.",
+            "ô 3: Quà Tng Thêm+ / Bt c khi nào bn m hp / vt phm, bn có 25% cơ hi / nhn đưc 1 hp vt phm / xám. Nhn 2 hp vt phm / xám."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_08/00611_3-2_offer3.jpg"
+        },
+        {
+          "at_s": 625.0,
+          "cards": [
+            [
+              "DA_CelestialBlessingII"
+            ],
+            [
+              "DA_CognitiveOverload"
+            ],
+            [
+              "DA_BonusGiftPlus"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Phưc Lành Vū Tr II / Đi ca bn nhn 18% Hút / Máu Toàn Phn. Lưng hi / máu ph tri s đưc chuyn / thành lá chn, ti đa 400 / Máu.",
+            "ô 2: Quá Ti Tư Duy / Nhn 7 vàng, 1 tưng 1 vàng / 2 sao, 1 tưng 2 vàng, 2 / tưng 3 vàng, 1 XP và 1 lưt / đi Ca Hàng.",
+            "ô 3: Quà Tng Thêm+ / Bt c khi nào bn m hp / vt phm, bn có 25% cơ hi / nhn đưc 1 hp vt phm / xám. Nhn 2 hp vt phm / xám."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_08/00611_3-2_offer4.jpg"
+        }
+      ],
+      "picked": null,
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    },
+    {
+      "stage": "4-2",
+      "status": "draft",
+      "open_s": 1066.5,
+      "close_s": 1080.25,
+      "hud": {
+        "gold": 51,
+        "level": 7,
+        "xp": 8,
+        "xp_needed": 56,
+        "hp": 100,
+        "streak": 11
+      },
+      "traits": null,
+      "offers": [
+        {
+          "at_s": 1070.5,
+          "cards": [
+            [
+              "DA_NestingAnvilsPlus"
+            ],
+            [
+              "DA_CelestialBlessingIII"
+            ],
+            [
+              "DA_OneBuffTwoBuff"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Gói Trang B Bt Ng+ / Nhn 1 Gói Trang B To Tác. / Sau khi bn m nó, nhn 1 / Gói Trang B Thành Phn. Sau / khi bn m th đó, nhn 8 / vàng.",
+            "ô 2: Phưc Lành Vū Tr III / Đi ca bn nhn 25% Hút / Máu Toàn Phn. Lưng hi / máu ph tri s đưc chuyn / thành lá chn, ti đa 1.000 / Máu.",
+            "ô 3: Mt Bùa, Hai Bùa / Nhn 1 Bùa Đ, 1 Bùa Xanh / và 1 Máy Sao Chép Tưng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_08/01066_4-2_offer1.jpg"
+        },
+        {
+          "at_s": 1077.25,
+          "cards": [
+            [
+              "DA_NestingAnvilsPlus"
+            ],
+            [
+              "DA_RadiantRelic"
+            ],
+            [
+              "DA_OneBuffTwoBuff"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Gói Trang B Bt Ng+ / Nhn 1 Gói Trang B To Tác. / Sau khi bn m nó, nhn 1 / Gói Trang B Thành Phn. Sau / khi bn m th đó, nhn 8 / vàng.",
+            "ô 2: Kho Thn Tích / Chn 1 trong 5 Trang B Ánh / Sáng. Nhn 1 Nam Châm Ma / Thut.",
+            "ô 3: Mt Bùa, Hai Bùa / Nhn 1 Bùa Đ, 1 Bùa Xanh / và 1 Máy Sao Chép Tưng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_08/01066_4-2_offer2.jpg"
+        },
+        {
+          "at_s": 1078.0,
+          "cards": [
+            [
+              "DA_NestingAnvilsPlus"
+            ],
+            [
+              "DA_RadiantRelic"
+            ],
+            [
+              "DA_CallToChaos"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Gói Trang B Bt Ng+ / Nhn 1 Gói Trang B To Tác. / Sau khi bn m nó, nhn 1 / Gói Trang B Thành Phn. Sau / khi bn m th đó, nhn 8 / vàng.",
+            "ô 2: Kho Thn Tích / Chn 1 trong 5 Trang B Ánh / Sáng. Nhn 1 Nam Châm Ma / Thut.",
+            "ô 3: Triu Gi Hn Mang / Nhn 1 phn thưng mnh / m và ngu nhiên."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_08/01066_4-2_offer3.jpg"
+        }
+      ],
+      "picked": null,
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+    }
+  ]
+}
