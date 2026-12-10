@@ -70,6 +70,7 @@ ngoài đều có fixture trong `tests/fixtures/`.
 
 ```bash
 python run_replay.py --video <file>   # mặc định --card-reader hybrid (RapidOCR trước, Gemini chỉ cho ô chưa chắc)
+python run_replay.py --web [--video <file>] [--port 8772] [--no-browser]   # bản web (demo): http://127.0.0.1:8772, docs/replay-web/
 python run_live.py                    # theo cửa sổ game, log ở data/live_logs/; tổng hợp bằng tools/live_latency_report.py
 ```
 

@@ -853,6 +853,19 @@ Trên 12 video (máy dev rảnh): hai khung liền nhau ra cùng kết quả **4
 
 **Test:** 1393 xanh (riêng `tests/test_replay_window.py`: 29). Dải, token, `ChoiceVM`, phím nhảy màn, cache, đoán trước, tương phản đều có test.
 
+### 26. Replay web W1–W6: thay replay PyQt làm bề mặt demo
+
+2026-12-10. Kế hoạch, ảnh, kết quả nghiệm thu: [`docs/replay-web/`](docs/replay-web/overview.md). Lệnh `run_replay.py --web` → `http://127.0.0.1:8772`; replay PyQt giữ làm dự phòng. Không đổi chấm điểm: dev vẫn top-1 tắt 9/15 · bật 12/15, dòng 13/15.
+
+| Phần | Kết quả |
+|---|---|
+| Service | `ReplayService` không Qt, 1 luồng làm việc + hàng đợi; vòng lặp "phân tích cả ván" tách ra `src/replay/batch.py`, PyQt `worker._run_batch` gọi lại (hành vi giữ nguyên); cache `.cache/replay_web/` |
+| Server | `http.server` 127.0.0.1, video có Range 206/416, `/icon`, `/api/*` |
+| Giao diện | HTML/CSS/JS thuần theo mockup B, chống xê dịch, chọn hướng, chi tiết điểm, đoán trước (G) |
+| Nghiệm thu W5 | 1781 test xanh; `scripts/compare_replay_web.py`: 9/9 màn khớp PyQt (`minh_11`, `minh_14`, `dat_01`); "Bạn chọn" 15/15 màn held-out; audit 128 trạng thái × 2 cỡ: 0 khối xê dịch |
+
+**Lỗi tìm được khi nghiệm thu.** (1) F3: `/api/status` còn "ready" ngay sau POST nên trang thôi hỏi, màn đọc lại kẹt "đang phân tích": nay đặt "analyzing" lúc nhận lệnh, từ chối F3 khi đang bận. (2) Cache không biết nhãn / code / dữ liệu đổi: thêm dấu vân `inputs` (mtime `src/`, `config/`, `data/*`, `data/patches/`, file nhãn). (3) Server: chặn DNS rebinding (Host phải là máy này), POST phải `application/json` (chặn CSRF), từ chối đường dẫn UNC ở `/api/open` (lộ NTLM), giới hạn `Content-Length`; Range sai cú pháp / đơn vị lạ thì bỏ qua (RFC 9110). (4) Hàng "Lý do" ở 1920×1080 cắt nửa dòng: số dòng nay tính theo chiều cao thật (2 dòng ở 1920×1080, 5 ở 1440×880), luôn kèm "…".
+
 ## Dự kiến triển khai
 
 ### Chặn mọi thứ — Track B, Phase 0 (§7)

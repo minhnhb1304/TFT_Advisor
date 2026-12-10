@@ -20,81 +20,22 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 
 from ..capture.frame_source import Frame, format_ref
 from ..capture.regions import ScreenRegions
-from ..decision.advisor import Advisor
-from ..knowledge.augment_features import FeatureTable
 from ..knowledge.name_index import NameIndex
-from ..live.card_reader import GeminiCardReader, HybridCardReader, OcrCardReader
 from ..live.events import AdviceReady, Cleared, Idle, Status
-from ..live.item_tracker import default_item_tracker
-from ..live.session import LiveSession
 from ..eval.dataset_split import data_patch_for
 from ..utils.settings import Settings
-from ..vision.held_augments import HeldAugmentTracker, IconBank
-from ..vision.hud_reader import HudReader
-from ..vision.reroll_buttons import RerollButtonReader
 from . import icons, overlay, theme, theming, widgets
 from .choice_source import ChoiceSource
 from .detail import build_detail, plan_sentence, plan_summary
 from .review import ChoiceVM, GameReviewVM, _plan_tag, _ranking, build_choice, build_guess
 from .scan import ScreenMarker
+from .session_factory import build_session
 from .viewmodel import (CardLabelVM, PlanMarkVM, SlotVM, VerdictVM, apply_plan, build_card_labels, build_plans,
                         build_view, hud_only, plan_marks, with_hud, with_plan_totals)
 from .worker import AnalysisWorker, ScanWorker
 
 # Du lieu overlay video: (cot, ket luan, nhan ban chat, dau huong).
 OverlayData = tuple[list[SlotVM], VerdictVM, list[CardLabelVM], list[PlanMarkVM]]
-
-
-def build_session(
-    regions: ScreenRegions,
-    settings: Settings,
-    name_index: NameIndex,
-    card_reader: str = "ocr",
-    source_id: str = "",
-) -> LiveSession:
-    """Dung LiveSession y het cach vo live se dung - do la diem cua M1."""
-    if card_reader in ("gemini", "hybrid"):
-        from ..vision.augment_reader import AugmentReader
-
-        reader: Any = GeminiCardReader(AugmentReader.load(regions))
-        if card_reader == "hybrid":
-            reader = HybridCardReader(_ocr_reader(regions, settings, name_index), reader)
-    else:
-        reader = _ocr_reader(regions, settings, name_index)
-    return LiveSession(
-        card_reader=reader,
-        hud_reader=HudReader.load(regions),
-        reroll_reader=RerollButtonReader.load(regions),
-        advisor=Advisor(settings=settings),
-        regions=regions,
-        source_id=source_id,
-        held_tracker=_held_tracker(settings),
-        item_tracker=default_item_tracker(settings.root),
-    )
-
-
-def _ocr_reader(regions: ScreenRegions, settings: Any, name_index: NameIndex) -> OcrCardReader:
-    """Bo doc OCR, kem luot chao + bac de chot loi ho nhieu bac tu tieu de."""
-    path = settings.path("augment_features")
-    features = FeatureTable.load(path) if path.exists() else FeatureTable.empty()
-    return OcrCardReader(
-        regions, name_index,
-        offer_rounds={a: f.offer_rounds for a, f in features.features.items()},
-        rarity={a: f.tier for a, f in features.features.items()},
-    )
-
-
-def _held_tracker(settings: Any) -> HeldAugmentTracker:
-    """Bo doc loi da chon. Mau chinh cat tu the loi; icon CDragon chi la du phong,
-    nen thieu `data/augment_icons` (chua chay fetch_augment_icons) van chay."""
-    icons = Path(settings.root) / "data" / "augment_icons"
-    path = settings.path("augment_features")
-    features = FeatureTable.load(path) if path.exists() else FeatureTable.empty()
-    return HeldAugmentTracker(
-        IconBank(icons),
-        {a: f.offer_rounds for a, f in features.features.items()},
-        {a: f.tier for a, f in features.features.items()},
-    )
 
 
 # Bam moc thi tua toi truoc man chon loi chung nay giay: man che vang/cap/mau,

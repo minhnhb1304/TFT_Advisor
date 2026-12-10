@@ -1,0 +1,217 @@
+// Ve giao dien tu (man, moc): panel ket luan, bang 3 cot, cot man, chip tren video.
+import { S, nameOf, planData, judged, reScored, bandShown, hidden, guessOf, guessTally } from "./model.js";
+import { $, esc, fmt, sgn, iconHtml, put, flash, flashState, PLANS, PLAN_LABEL, ROUTE_LABEL, BAND_COLOR } from "./util.js";
+
+const CELLS = ["h", "s", "p", "r"];
+const setq = (el, html) => { if (el.innerHTML !== html) el.innerHTML = html; };
+
+// ---- khung bang: dung 1 lan, sau do chi doi noi dung tung o (khong xe dich) ----
+export function buildCmp() {
+  // moi hang boc trong .row (display:contents) de co role table/row/cell cho trinh doc man hinh
+  const cells = (pre, cls = "") => [0, 1, 2].map((j) => `<div class="${cls}" role="cell" data-k="${pre}${j}"></div>`).join("");
+  let h = '<div class="row" role="row"><div class="detbtn" role="columnheader"><button class="btn" id="bDet" title="Thành phần điểm: gốc / hướng / lõi / khác">Chi tiết</button></div>' +
+    [0, 1, 2].map((j) => `<div class="h" role="columnheader" data-k="h${j}"></div>`).join("") + "</div>";
+  h += '<div class="row" role="row"><div class="lab" role="rowheader" id="labS">Điểm</div>' + cells("s") + "</div>";
+  h += '<div class="row" role="row"><div class="lab selc" role="rowheader"><span class="lab" id="labP">Hợp hướng</span><div class="seg" id="seg" role="group" aria-label="Chọn hướng">' +
+    ["all", "fast9", "fast8", "reroll"].map((k) => `<button data-plan="${k}" title="${PLAN_LABEL[k]}" aria-pressed="false">${k === "all" ? "Mọi" : PLAN_LABEL[k]}</button>`).join("") + "</div></div>" + cells("p") + "</div>";
+  h += '<div class="row" role="row"><div class="lab rsc" role="rowheader" id="labR">Lý do</div>' + cells("r", "rsc") + "</div>";
+  $("cmp").innerHTML = h;
+  new ResizeObserver(fitReasons).observe($("cmp"));
+}
+
+// So dong "Ly do" theo chieu cao that cua hang (1fr): luon cat tron dong + "…", khong cat ngang chu.
+const RS_LINE = 19;
+export function fitReasons() {
+  const r = cell("r0");
+  if (!r) return;
+  const cs = getComputedStyle(r);
+  const n = Math.max(1, Math.floor((r.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) / RS_LINE));
+  if ($("cmp").style.getPropertyValue("--rs-lines") !== String(n)) $("cmp").style.setProperty("--rs-lines", n);
+}
+
+function cell(k) { return document.querySelector(`#cmp [data-k="${k}"]`); }
+
+// ---- cot trai ----
+export function renderSide(cur) {
+  const g = S.game;
+  const items = g.screens.map((s, i) => {
+    const b = bandShown(s), ready = s.status === "done", lock = hidden(s);
+    const pick = lock ? `<span class="cl2 muted">${ready ? "Chưa đoán" : "Đang phân tích…"}</span>` : ready && s.picked ? `${iconHtml(s.picked, nameOf(s.picked))}<span class="cl2">${esc(nameOf(s.picked))}</span>`
+      : `<span class="cl2 muted">${ready ? "Chưa rõ lõi đã chọn" : "Đang phân tích…"}</span>`;
+    const vd = lock ? `<span class="dot"></span><span class="muted">Gợi ý đang ẩn</span>` : ready && b ? `<span class="dot" style="background:${BAND_COLOR[b.key]}"></span>${esc(b.mark + " " + b.label)}`
+      : `<span class="dot"></span><span class="muted">${ready ? "Chưa kết luận" : s.status === "analyzing" ? "Đang phân tích" : "Chờ"}</span>`;
+    const tip = lock || !(ready && s.picked) ? "" : ` title="${esc(nameOf(s.picked))}"`;
+    return `<button class="scr${i === cur ? " on" : ""}" data-i="${i}"${i === cur ? ' aria-current="true"' : ""}${tip}><span class="st num">${esc(s.stage)}</span><span class="pk">${pick}</span><span class="vd">${vd}</span></button>`;
+  });
+  setq($("screens"), items.join(""));
+  const sm = S.guess.on ? (({ n, match }) => ({ judged: n, matched: match }))(guessTally()) : g.summary || { judged: 0, matched: 0 };
+  setq($("sum"), `<b class="num">${sm.matched} / ${sm.judged}</b>${S.guess.on ? "màn đoán khớp gợi ý" : "màn khớp gợi ý"}<br>${S.guess.on ? "Chế độ đoán trước" : "Hướng: " + esc(ROUTE_LABEL[g.plan_route] || g.plan_route || "—")}`);
+}
+
+// ---- panel ket luan ----
+function vlineHtml(scr, ev, idle) {
+  if (hidden(scr)) return `<span class="muted">${idle ? "Đoán trước · gợi ý màn " + esc(scr.stage) + " đang ẩn" : ev ? "Video đã dừng · gợi ý đang ẩn" : "Đang phân tích màn này…"}</span>`;
+  if (idle) return `<span class="muted">Đang ngoài màn chọn lõi · giữ kết quả ${esc(scr.stage)}</span>`;
+  if (!ev) return '<span class="muted">Đang phân tích màn này…</span>';
+  const g = guessOf(scr);
+  if (g) { // phan "Nguoi choi chon" chuyen xuong tieu de, dong nay chi giu ket qua doan
+    const line = g.line.split(" · Người chơi")[0];
+    return `<span style="color:${g.band ? BAND_COLOR[g.band.key] : "var(--t2)"}" title="${esc(g.line)}">${g.band ? esc(g.band.mark) + " " : ""}${esc(line)}</span>`;
+  }
+  const j = judged(scr, ev);
+  if (!scr.picked || !j.c) return `<span class="muted">Chưa rõ lõi bạn chọn · gợi ý theo ${esc(PLAN_LABEL[S.sel])}</span>`;
+  const same = (j.c.plan_key || "all") === S.sel;
+  if (same) {
+    const b = j.c.band;
+    if (!b) return '<span class="muted">Lõi bạn chọn không nằm trong 3 ô lúc này</span>';
+    const gap = b.key !== "match" && j.c.gap >= 0.005 ? " · −" + fmt(j.c.gap) : "";
+    return `<span style="color:${BAND_COLOR[b.key]}">${esc(b.mark)} ${esc(b.label)}${gap} theo ${esc(PLAN_LABEL[S.sel])}</span>`;
+  }
+  const r = reScored(scr, ev);
+  if (!r) return `<span class="muted">Lõi bạn chọn không có trong 3 ô lúc này · theo ${esc(PLAN_LABEL[S.sel])}</span>`;
+  return r.same ? `<span style="color:var(--ok)">✓ Khớp gợi ý theo ${esc(PLAN_LABEL[S.sel])}</span>`
+    : `<span style="color:var(--t2)">Khác gợi ý · −${fmt(r.gap)} theo ${esc(PLAN_LABEL[S.sel])}</span>`;
+}
+
+function headHtml(scr, ev, idle) {
+  const pd = planData(ev);
+  if (hidden(scr)) return `<span class="s">Đoán trước màn ${esc(scr.stage)}</span><br>${idle ? "Video sẽ dừng khi tới màn này" : "Bấm 1 / 2 / 3 để chọn ô bạn sẽ lấy"}`;
+  const g = guessOf(scr), gs = g && pd ? pd.slots.find((s) => s.slot === g.picked_slot) : null;
+  if (gs && !gs.unread) {
+    const rec = pd.slots.find((s) => s.recommended);
+    if (rec) { // dung thi con cho ghi nguoi choi chon; sai thi tieu de da day 2 dong (nguoi choi chon: xem cot trai / the "Ban chon")
+      const who = scr.picked ? ` <span class="muted">Người chơi chọn ${esc(nameOf(scr.picked))}.</span>` : "";
+      return gs.slot === rec.slot ? `Bạn đoán <span class="s">${esc(gs.name)}</span>, đúng gợi ý.${who}` : `Bạn đoán ${esc(gs.name)}. Gợi ý: <span class="s">${esc(rec.name)}</span>.`;
+    }
+  }
+  const j = judged(scr, ev);
+  let sug = null;
+  if (j.c && (j.c.plan_key || "all") === S.sel) sug = j.sugName;
+  else { const r = reScored(scr, ev); sug = r ? r.sugName : null; }
+  if (!j.pickedName || !sug) return esc(pd && pd.verdict ? pd.verdict.headline : "");
+  const pk = esc(j.pickedName), sg = esc(sug);
+  return j.pickedName === sug ? `Bạn lấy <span class="s">${pk}</span>, đúng gợi ý.` : `Bạn lấy ${pk}. Gợi ý: <span class="s">${sg}</span>.`;
+}
+
+// so HUD cu: chi canh bao khi lan doc cuoi truoc open_s - STALE_S (man che HUD nen so luc nao cung doc luc khoi dong)
+const STALE_S = 15;
+function hudHtml(h, t, scr) {
+  const old = (f) => { const r = h.read_t && h.read_t[f]; return r == null || r < scr.open_s - STALE_S; };
+  const st = new Set((h.stale || []).filter(old));
+  const kv = (label, val, warn, tip = "") => {
+    const bad = val == null || warn;
+    return `<div><span>${label}</span><b class="num${bad ? " w" : ""}"${bad ? ` title="${esc(tip || (val == null ? "chưa đọc được" : "số cũ, đọc từ rất lâu trước màn chọn lõi"))}"` : ""}>${val == null ? "?" : esc(val)}</b></div>`;
+  };
+  const lv = h.level == null ? null : `${h.level} · ${h.xp ?? "?"}`;
+  const streak = h.streak == null ? null : String(h.streak).replace("-", "−");
+  const used = h.rerolls_left == null ? null : `${3 - h.rerolls_left}/3`;
+  return kv("Cấp", lv, st.has("level") || st.has("xp")) + kv("Vàng", h.gold, st.has("gold")) +
+    kv("Máu", h.hp, st.has("hp")) + kv("Chuỗi", streak, st.has("streak")) +
+    kv("Đổi thẻ", used, false) + kv("Thời điểm", fmtT(t), false);
+}
+
+export function renderPanel(scr, ev, idle, t) {
+  $("crumbStage").textContent = scr.stage;
+  put($("vline"), vlineHtml(scr, ev, idle));
+  $("vline").title = $("vline").textContent;
+  const pd = planData(ev);
+  put($("head"), ev ? headHtml(scr, ev, idle) : '<span class="muted">Đang phân tích…</span>');
+  const edge = ev && pd && pd.verdict && !hidden(scr) ? (pd.verdict.edge || "") : "";
+  put($("why"), esc(edge));
+  $("why").title = hidden(scr) ? "" : [edge, ev && ev.summary].filter(Boolean).join("\n");
+  put($("hud"), ev ? hudHtml(ev.hud, ev.t, scr) : ["Cấp", "Vàng", "Máu", "Chuỗi", "Đổi thẻ", "Thời điểm"].map((l) => `<div><span>${l}</span><b class="num muted">—</b></div>`).join(""));
+  const held = ev ? ev.held || [] : [];
+  put($("held"), held.length ? held.map((a) => `<span class="it" title="${esc(nameOf(a))}">${iconHtml(a, nameOf(a))}<span class="ell">${esc(nameOf(a))}</span></span>`).join("") : `<span class="none">${ev ? "Chưa có" : "—"}</span>`);
+  const tips = ev && !hidden(scr) ? (ev.hud.econ || ev.state_note || "") : "";
+  put($("tips"), esc(tips));
+  $("tips").title = tips;
+}
+const fmtT = (t) => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
+
+// ---- bang so sanh ----
+function tagHtml(slot, scr) {
+  if (slot.recommended) return '<span class="tag tg">Gợi ý</span>';
+  if (scr.picked && slot.api_name === scr.picked) return '<span class="tag ty">Bạn chọn</span>';
+  return "";
+}
+
+export function renderCmp(scr, ev, idle) {
+  const pd = planData(ev);
+  const slots = pd ? pd.slots : [];
+  const det = ev && ev.detail ? (ev.detail[S.sel] || ev.detail.all) : null;
+  const lock = hidden(scr);
+  $("cmp").classList.toggle("dim", idle);
+  $("cmp").classList.toggle("lock", !!(lock && !idle && ev));
+  $("bDet").classList.toggle("on", S.detail);
+  $("bDet").setAttribute("aria-pressed", S.detail);
+  $("labS").textContent = S.detail ? "Gốc" : "Điểm";
+  $("labP").textContent = S.detail ? "Hướng" : "Hợp hướng";
+  $("labR").textContent = S.detail ? "Lõi · khác" : "Lý do";
+  document.querySelectorAll("#seg button").forEach((b) => { const on = b.dataset.plan === S.sel; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  const planHit = Object.fromEntries(PLANS.map(([k]) => [k, ev && ev.by_plan[k] ? ev.by_plan[k].verdict : null]));
+  for (let j = 0; j < 3; j++) {
+    const sl = slots.find((x) => x.slot === j);
+    const d = det ? det.rows.find((r) => r.slot === j) : null;
+    const hc = cell("h" + j), sc = cell("s" + j), pc = cell("p" + j), rc = cell("r" + j);
+    const sug = !!(sl && sl.recommended) && !lock;
+    CELLS.forEach((c) => cell(c + j).classList.toggle("sug", sug));
+    if (!sl) {
+      const msg = ev ? "—" : j === 0 ? "đang phân tích" : "";
+      put(hc, `<span class="muted">${msg}</span>`); put(sc, ""); put(pc, ""); put(rc, "");
+      continue;
+    }
+    const nm = sl.unread ? "Chưa đọc được" : sl.name;
+    const ic = sl.unread ? '<span class="ph">?</span>' : iconHtml(sl.api_name, sl.name);
+    const tier = sl.tier && !sl.unread && !lock ? `<span class="tier t${/^[AB]$/.test(sl.tier) ? sl.tier : "C"}">${esc(sl.tier)}</span>` : "";
+    const tag = lock ? (idle || !ev ? "" : `<span class="tag ty">Bấm ${j + 1}</span>`) : tagHtml(sl, scr);
+    put(hc, `<span class="ic">${ic}${tier}</span><b class="cl2" title="${esc(nm)}">${esc(nm)}</b><span class="tagslot">${tag}</span>`);
+    if (lock) {
+      const dash = '<span class="muted">—</span>';
+      put(sc, dash); put(pc, dash); put(rc, dash);
+    } else if (S.detail && d) {
+      put(sc, `<b class="num sc">${fmt(d.base)}</b><span class="mini"><i style="width:${Math.max(0, Math.min(1, d.base)) * 100}%"></i></span>`);
+      put(pc, `<b class="num">${sgn(d.plan)}</b><span class="muted">tổng</span><b class="num">${fmt(d.total)}</b>`);
+      put(rc, `<span class="rs det">Lõi ${sgn(d.core)} · Khác ${sgn(d.other)}${d.off_damage ? "<br>lệch hướng sát thương" : ""}</span>`);
+    } else {
+      put(sc, sl.score == null ? '<span class="muted">—</span>' : `<b class="num sc">${fmt(sl.score)}</b><span class="mini"><i style="width:${Math.max(0, Math.min(1, sl.score)) * 100}%"></i></span><span class="muted num rk">#${sl.rank ?? "–"}</span>`);
+      put(pc, '<span class="pl">' + PLANS.map(([k, lb]) => { const v = planHit[k]; return `<i class="${v && v.action === "CHỌN" && v.slot === j ? "" : "off"}">${lb}</i>`; }).join("") + "</span>");
+      const why = sl.unread ? `Chưa đọc được${sl.raw_text ? ": “" + sl.raw_text + "”" : ""}` : (sl.reasons || []).join(" · ") || "—";
+      put(rc, `<span class="rs cl2${sl.unread ? " raw" : ""}" title="${esc(why)}">${esc(why)}</span>`);
+    }
+  }
+}
+
+// ---- chip tren video ----
+export function placeChips() {
+  const r = S.regions;
+  document.querySelectorAll(".ochip").forEach((c, j) => {
+    const b = r && r.card_text && r.card_text[j];
+    if (b) { c.style.left = (b.x + b.w / 2) * 100 + "%"; c.style.top = (b.y + b.h + 0.084) * 100 + "%"; }
+  });
+}
+
+export function renderChips(scr, ev, show) {
+  const pd = planData(ev);
+  document.querySelectorAll(".ochip").forEach((c, j) => {
+    const chip = pd && pd.chips.find((x) => x.slot === j);
+    const sl = pd && pd.slots.find((x) => x.slot === j);
+    const on = show && chip && S.overlay === "compact" && !hidden(scr);
+    c.classList.toggle("hide", !on);
+    c.classList.toggle("best", !!(on && sl && sl.recommended));
+    if (!chip) return;
+    const toks = (chip.mark ? chip.mark.tokens : chip.tokens).join(" · ");
+    c.innerHTML = `<span class="t" style="background:${chip.tier === "A" ? "#3ddc97" : "#9DD5D7"}">${esc(chip.tier || "?")}</span>${esc(toks)}`;
+  });
+}
+
+// ---- timeline ----
+export function renderMarks(cur, dur) {
+  const g = S.game;
+  const h = g.screens.map((s, i) => {
+    const b = bandShown(s);
+    return `<button class="mk${i === cur ? " cur" : ""}" data-i="${i}"${i === cur ? ' aria-current="true"' : ""} tabindex="-1" style="left:${(s.open_s / dur) * 100}%;${b ? `background:${BAND_COLOR[b.key]}` : ""}" aria-label="Màn ${esc(s.stage)}${b ? " · " + esc(b.label) : ""}" title="${esc(s.stage)}${b ? " · " + esc(b.label) : ""}"></button>`;
+  }).join("");
+  setq($("marks"), h);
+}
+
+export { flashState, flash };

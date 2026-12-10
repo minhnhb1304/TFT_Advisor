@@ -18,14 +18,10 @@ from PyQt6 import QtCore
 
 from ..capture.frame_source import Frame, format_ref
 from ..capture.regions import ScreenRegions
-from ..live.events import AdviceReady, Idle
 from ..live.session import LiveSession
+from .batch import native_fps, screen_events
 from .scan import ScreenMarker, find_screens
 
-# Phan tich ca van: moi man chay tu LEAD s truoc khi mo (de doc HUD: vang/cap/stage) toi TAIL s sau
-# khi dong (de dai icon thay loi vua chon, nuoi `held_tracker` cho man ke tiep).
-BATCH_LEAD_S = 10.0
-BATCH_TAIL_S = 8.0
 
 
 class ScanWorker(QtCore.QThread):
@@ -126,29 +122,15 @@ class AnalysisWorker(QtCore.QThread):
 
     def _run_batch(self, video: str, markers: list[ScreenMarker], prefix: str, fps: float) -> None:
         cap = cv2.VideoCapture(video)
-        native = (cap.get(cv2.CAP_PROP_FPS) or 60.0) if cap.isOpened() else 60.0
+        native = native_fps(cap)
         stride = max(1, round(native / fps))
         done = cap.isOpened()
         for i, marker in enumerate(markers):
             if self._batch_cancel or not done:
                 break
-            start = max(0.0, marker.open_s - BATCH_LEAD_S)
-            self.session.seek(start)
-            cap.set(cv2.CAP_PROP_POS_FRAMES, int(start * native))
-            n = 0
-            while not self._batch_cancel and cap.grab():
-                t = (int(cap.get(cv2.CAP_PROP_POS_FRAMES)) - 1) / native
-                if t > marker.close_s + BATCH_TAIL_S:
-                    break
-                n += 1
-                if n % stride:
-                    continue
-                ok, image = cap.retrieve()
-                if not ok:
-                    break
-                event = self.session.step(Frame(image=image, t=t, ref=format_ref(prefix, t)))
-                if isinstance(event, AdviceReady) or (isinstance(event, Idle) and event.state is not None):
-                    self.batch_event.emit(i, event)
+            for event in screen_events(self.session, cap, native, stride, marker, prefix,
+                                       lambda: self._batch_cancel):
+                self.batch_event.emit(i, event)
         cap.release()
         self.batch_done.emit(done and not self._batch_cancel)
 
