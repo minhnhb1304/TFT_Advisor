@@ -188,3 +188,11 @@ def test_two_components_beat_one_completed_item_only_with_crafted_crafting():
             state = GameState(stage="3-2", gold=30, hp=80, augments=held, item_components=comps)
             top = engine.rank_by_plan(["COMP", "FULL"], state).top_for("fast8")
             assert top == ("COMP" if held else "FULL"), (held, comps)
+
+
+def test_spatula_users_pair_with_spatula_givers(table, features):
+    """Cooking Pot / URF / Legion of Threes manh theo so an/Xeng/Chao, khong theo tong do."""
+    e = effect(table, features, "DA_CookingPot", ["DA_LegionOfThrees"])
+    assert any("Xẻng/Chảo" in r for r in e.reasons)
+    other = effect(table, features, "DA_CookingPot", ["DA_SweetTreats"])
+    assert not any("Xẻng/Chảo" in r for r in other.reasons)

@@ -8,6 +8,11 @@ Hai tin hieu nhan nhau:
 
 Y thu hai la thu mot bang stats tinh khong bao gio noi duoc: gia tri cua "mot
 Kiem" phu thuoc vao viec ban da co san mot Kiem hay chua.
+
+Bang tier (w1) da tinh gia tri mon do loi tang trong mot van DIEN HINH, nen
+ItemFit chi cham phan LECH khoi muc do dien hinh cua stage (2026-12-12): it do
+hon thi cong, nhieu do hon thi tru, dung muc thi trung tinh. Truoc do moi loi
+tang do deu duoc cong (san 0.4) - tinh trung voi bac tier.
 """
 
 from __future__ import annotations
@@ -24,8 +29,12 @@ NAME = "item_fit"
 GENERIC_GRANTS = {k for k, kind in GRANT_KIND.items() if kind in ("component", "emblem")}
 COMPLETED_GRANTS = {k for k, kind in GRANT_KIND.items() if kind == "completed"}
 
-# Bao nhieu component roi thi coi la "du do" - dung de chuan hoa muc doi kem.
-RICH_THRESHOLD = 6.0
+# Truong `GameState.unread` khi chua doc duoc do: ItemFit trung tinh.
+ITEMS_UNREAD = "items"
+
+# Do dang cam dien hinh theo stage, tinh bang manh (do da ghep = 2). Trung vi
+# 9 video dev doc bang bo doc that (2026-12-12): 2-1 ~3, 3-2 ~6, 4-2 ~12.
+DEFAULT_TYPICAL_OWNED = {2: 3.0, 3: 6.0, 4: 12.0}
 
 
 class ItemFitScorer:
@@ -36,14 +45,27 @@ class ItemFitScorer:
         self.exact = float(tune.get("exact_component", 1.0))
         self.generic = float(tune.get("generic_component", 0.6))
         self.completed = float(tune.get("completed_item", 0.8))
+        typical = tune.get("typical_owned") or DEFAULT_TYPICAL_OWNED
+        self.typical_owned = {int(k): float(v) for k, v in typical.items()}
+        # Nhieu do hon dien hinh van con gia tri, nen muc tru toi da nho hon muc cong.
+        self.min_deviation = float(tune.get("min_deviation", -0.5))
+        # Loi manh len theo so do dang cam (Sweet Treats...): dao dau do lech.
+        self.scales_with_items = set(tune.get("scales_with_items") or ())
 
-    def starvation(self, state: GameState) -> float:
-        """Muc doi kem trang bi: 1.0 khi trang tay, 0.0 khi da du do.
+    def typical(self, state: GameState) -> float:
+        """Do dien hinh cua stage; stage ngoai bang lay stage gan nhat."""
+        stage = state.stage_number
+        nearest = min(self.typical_owned, key=lambda s: abs(s - stage))
+        return self.typical_owned[nearest]
+
+    def deviation(self, state: GameState) -> float:
+        """Thieu do so voi dien hinh: 1.0 trang tay, 0 dung muc, am khi du hon.
 
         Item da ghep tinh bang 2 component vi no dung 2 component that.
         """
         owned = len(state.item_components) + 2 * len(state.completed_items)
-        return clamp01((RICH_THRESHOLD - owned) / RICH_THRESHOLD)
+        typical = self.typical(state)
+        return max(self.min_deviation, min(1.0, (typical - owned) / typical))
 
     def __call__(
         self, api_name: str, feature: AugmentFeature | None, state: GameState
@@ -52,6 +74,8 @@ class ItemFitScorer:
             return neutral(NAME, "Không có dữ liệu đặc trưng cho augment này")
         if not feature.item_grants:
             return neutral(NAME, "Không tặng trang bị — không tính điểm trang bị")
+        if ITEMS_UNREAD in state.unread:
+            return neutral(NAME, "Chưa đọc được đồ — không tính điểm trang bị")
 
         held = Counter(component_key(c) for c in state.item_components)
         best_value = 0.0
@@ -73,14 +97,16 @@ class ItemFitScorer:
             if value > best_value:
                 best_value, best_reason = value, reason
 
-        starve = self.starvation(state)
-        # He so 0.4 la san: tang trang bi thi khong bao gio la xau, ke ca khi
-        # da du do. Phan con lai (0.6) moi phu thuoc muc doi kem.
-        score = clamp01(0.5 + 0.5 * best_value * (0.4 + 0.6 * starve))
+        deviation = self.deviation(state)
+        if api_name in self.scales_with_items:
+            deviation = max(self.min_deviation, -deviation)
+            best_reason += " — mạnh lên theo số đồ đang cầm"
+        score = clamp01(0.5 + 0.5 * best_value * deviation)
 
         context = (
             f"đang có {len(state.item_components)} mảnh + "
-            f"{len(state.completed_items)} item hoàn chỉnh"
+            f"{len(state.completed_items)} item hoàn chỉnh, "
+            f"điển hình ở stage {state.stage_number} ~{self.typical(state):g} mảnh"
         )
         return ComponentScore(
             NAME,
@@ -88,7 +114,7 @@ class ItemFitScorer:
             f"{best_reason} ({context})",
             {
                 "grants": feature.item_grants,
-                "starvation": round(starve, 3),
+                "deviation": round(deviation, 3),
                 "components_held": dict(held),
             },
         )

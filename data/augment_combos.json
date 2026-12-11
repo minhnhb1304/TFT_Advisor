@@ -8,6 +8,8 @@
   "item_givers": {"category": "item"},
   "flexible": {"apis": ["DA_Flexible"]},
   "emblem_givers": {"grant": "Emblem"},
+  "spatula_users": {"apis": ["DA_LegionOfThrees", "DA_CookingPot", "DA_URF"], "note": "buff tướng đang lắp ấn / cầm Xẻng, Chảo"},
+  "spatula_givers": {"grant": ["Emblem", "Spatula", "FryingPan"]},
   "verticality_high": {"apis": ["DA_VerticalityII", "DA_VerticalityIII"]},
   "lotus": {"apis": ["DA_JeweledLotus_I", "DA_JeweledLotus_II"]},
   "crit_gloves": {"apis": ["DA_BandOfThievesII", "DA_BandOfThievesIIPlus", "DA_BandOfThievesIIPlusPlus", "DA_LuckyGloves", "DA_LuckyGlovesPlus"]},
@@ -22,6 +24,7 @@
   {"id": "bonus_gift_orbs", "a": "bonus_gift", "b": "orb_payers", "one_way": true, "strength": "strong", "reason": "Bonus Gifts + lõi trả quà dạng orb", "order": "Bonus Gifts phải cầm trước: lõi trả orb chọn trước thì orb đã trả, không hưởng thêm (người chơi, 2026-11-18). Champ Delivery / Booster Pack bản thường chỉ có ở 2-1 nên luôn đến trước Bonus Gifts+ (3-2).", "source": "bonus gift: tối ưu kinh tế bang cách chọn them lõi trả quà dạng orbs. ví dụ điển hình: Missed Connections, 'One, Two, Five!', Champ Delivery +/++, Booster Pack +/++, pilfer"},
   {"id": "sweet_treats_items", "a": "sweet_treats", "b": "item_givers", "strength": "medium", "reason": "Sweet Treats mạnh khi có nhiều item", "source": "Sweet Treats: tối ưu chỉ số từ lõi nếu có nhiều item => chọn nếu các lõi trước cho item; nếu chọn thì các lõi sau cũng hướng thêm item"},
   {"id": "flexible_emblems", "a": "flexible", "b": "emblem_givers", "strength": "medium", "reason": "Flexible scale theo số ấn", "source": "Flexible: giống sweet treats nhưng scale theo số lượng ấn (emblem) => chọn them các lõi cho ấn"},
+  {"id": "spatula_users_givers", "a": "spatula_users", "b": "spatula_givers", "strength": "medium", "reason": "Lõi buff tướng cầm ấn/Xẻng/Chảo + lõi tặng ấn/Xẻng/Chảo", "source": "Claude soạn 2026-12-12 theo mô tả CDragon, người chơi giao: Legion of Threes buff tướng lắp ấn; Cooking Pot, URF buff tướng cầm Xẻng/Chảo => càng nhiều ấn/Xẻng/Chảo càng mạnh, cùng kiểu Flexible (scale theo số ấn), không theo tổng số đồ."},
   {"id": "double_verticality", "a": "verticality_high", "b": "verticality_high", "strength": "medium", "reason": "2 Verticality: lợi lớn nếu tộc hệ chính mốc 7–10", "source": "combo 2 verticaly: họ lõi này ở 2 bậc vàng và kim cương có thể xuất hiện chung => chọn các bài đấu tộc hệ chính ở mốc cao từ 7 - 10 sẽ hưởng lợi lớn."},
   {"id": "lotus_gloves", "a": "lotus", "b": "crit_gloves", "strength": "strong", "reason": "crit từ găng đạo tặc + Jeweled Lotus", "source": "Jeweled Lotus(gold, prismatic) +  Band of Thieves II/Lucky Gloves II (gồm cả các biến thể +/++): tối ưu chỉ số crit từ gang đạo tặc + lõi lotus"},
   {"id": "crafted_crafting_components", "a": "crafted_crafting", "b": "component_givers", "one_way": true, "strength": "medium", "reason": "Crafted Crafting: tự ghép mảnh mới ra lượt roll", "order": "Crafted Crafting cầm trước, lõi trả mảnh là ứng viên. Mức vừa (0,04) là mức nhỏ nhất luôn tách được 2 mảnh > 1 đồ hoàn chỉnh: đồ hoàn chỉnh hơn mảnh 0,012–0,030 điểm tổng tuỳ đồ đang cầm (đo 2026-11-21), mức nhẹ 0,02 không lật được khi trắng tay.", "source": "người chơi 2026-11-21: Crafted Crafting chọn trước, các lõi sau chọn lõi trả mảnh đồ lẻ/đe đồ lẻ để nhận thêm lượt roll; ghép ấn cũng tính; chỉ cộng nhẹ để tách biệt 2 mảnh đồ > 1 đồ hoàn chỉnh"}
@@ -39,6 +42,8 @@
   {"api": "DA_BirthdayReunion", "warning": "Birthday Reunion: phải chốt fast 9 từ 2-1", "only_plans": ["fast9"], "strength": "medium", "source": "Birthday Reunion (2-1): gần như phải chốt fast 9 ngay từ 2.1, nếu không lên được 9 thì không tối ưu lõi"},
   {"api": "DA_SpeedyDoubleKill", "warning": "Speedy Double Kill: chấp tài nguyên tới khi 2 người bị loại", "source": "Speedy Double Kill(2-1): chấp 1 phần tài nguyên cho đến khi có 2 người chơi bị loại (cuối stage 4 - đầu stage 5)"},
   {"api": "DA_CallToChaos", "warning": "Call To Chaos: thưởng ngẫu nhiên, tệ nhất Golden Egg + 1 đe", "source": "Call To Chaos(4-2): không biết trước phần thưởng (nhưng biết được bể gồm: xp, tiền - có dạng tướng, shop reroll và tiền thẳng, item - nhiều dạng, The Golden Egg + 1 completed anvil - tệ nhất)"},
-  {"api": "DA_TraitLadder", "warning": "Trait Ladder: phải kích nhiều tộc hệ tăng dần, khó hoàn thành", "source": "Trait Ladder(2-1): cần kích hoạt số lượng tộc hệ cùng lúc tăng dần để nhận thưởng, thưởng là 12 tộc hệ có thể coi là hòa/lãi. những người chơi mới, thiếu kinh nghiệm sẽ khó thể hoàn thành nhiệm vụ để tối ưu lõi."}
+  {"api": "DA_TraitLadder", "warning": "Trait Ladder: phải kích nhiều tộc hệ tăng dần, khó hoàn thành", "source": "Trait Ladder(2-1): cần kích hoạt số lượng tộc hệ cùng lúc tăng dần để nhận thưởng, thưởng là 12 tộc hệ có thể coi là hòa/lãi. những người chơi mới, thiếu kinh nghiệm sẽ khó thể hoàn thành nhiệm vụ để tối ưu lõi."},
+  {"api": "DA_BonusGift", "warning": "Bonus Gifts: phụ thuộc may mắn, đỏ thì lãi, đen thì lỗ", "source": "Bonus Gifts (người chơi, 2026-12-12): lõi có tính chất may mắn, đỏ thì sẽ lãi hơn còn đen thì lỗ và thua các lõi kia."},
+  {"api": "DA_BonusGiftPlus", "warning": "Bonus Gifts+: phụ thuộc may mắn, đỏ thì lãi, đen thì lỗ", "source": "Bonus Gifts+ (người chơi, 2026-12-12): lõi có tính chất may mắn, đỏ thì sẽ lãi hơn còn đen thì lỗ và thua các lõi kia."}
  ]
 }

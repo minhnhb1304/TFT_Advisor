@@ -42,6 +42,8 @@ from src.game_state.models import GameState  # noqa: E402
 from src.replay.viewmodel import MARK_PLANS  # noqa: E402
 from src.utils.settings import Settings  # noqa: E402
 
+VIDEO_DIR = Path(r"D:\workspace\tft_record")
+
 
 def state_of(screen, held: list[str]) -> GameState:
     hud = screen.hud or {}
@@ -55,8 +57,40 @@ def state_of(screen, held: list[str]) -> GameState:
         streak=int(hud.get("streak") or 0),
         active_traits=dict(screen.traits or {}),
         augments=list(held),
-        unread=tuple(k for k in ("gold", "level", "hp", "xp", "xp_needed") if hud.get(k) is None),
+        # Nhan khong ghi do: mac dinh "chua doc", ItemFit trung tinh (khong coi la trang tay).
+        unread=tuple(k for k in ("gold", "level", "hp", "xp", "xp_needed") if hud.get(k) is None)
+        + ("items",),
     )
+
+
+def with_items(state: GameState, completed: list[str], parts: list[str]) -> GameState:
+    """Ghi do doc tu video vao state; khong thay mon nao thi giu "chua doc"."""
+    if completed or parts:
+        state.completed_items, state.item_components = list(completed), list(parts)
+        state.unread = tuple(k for k in state.unread if k != "items")
+    return state
+
+
+def items_before(cap, reader, t_open: float, lookback: float = 60.0, step: float = 2.0):
+    """(t, da ghep, manh) o khung chuan bi gan nhat truoc t_open co it nhat mot mon
+    (tren tuong + thanh do chua lap) - giong ItemTracker luc live."""
+    import cv2  # noqa: PLC0415
+
+    from src.live.item_tracker import held_items  # noqa: PLC0415
+    from src.vision.bench_items import bench_items  # noqa: PLC0415
+    from src.vision.unit_items import find_health_bars  # noqa: PLC0415
+
+    t = t_open - 1.0
+    while t >= max(0.0, t_open - lookback):
+        cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000)
+        ok, frame = cap.read()
+        if ok and not find_health_bars(frame, own=False):
+            units = reader.read(frame)
+            completed, parts = held_items(units, bench_items(frame, reader))
+            if units and (completed or parts):
+                return t, completed, parts
+        t -= step
+    return None, [], []
 
 
 def development_ids(split_path: Path) -> list[str]:
@@ -72,7 +106,8 @@ def data_patch(split_path: Path, video_id: str) -> str | None:
     return None
 
 
-def evaluate(labels: PlaytestLabels, advisor: Advisor) -> list[dict[str, object]]:
+def evaluate(labels: PlaytestLabels, advisor: Advisor, items_at=None) -> list[dict[str, object]]:
+    """`items_at(screen) -> (da ghep, manh)`: do doc tu video; None = chua doc."""
     engine = advisor.augment_advisor
     settings = PlanSettings.from_config(engine.config)
     route = (labels.plan or {}).get("route")
@@ -86,6 +121,8 @@ def evaluate(labels: PlaytestLabels, advisor: Advisor) -> list[dict[str, object]
             continue
         choices = [AugmentChoice(list(slot), slot=i) for i, slot in enumerate(screen.offers[-1].cards) if slot]
         state = state_of(screen, held)
+        if items_at is not None:
+            with_items(state, *items_at(screen))
         off = engine.rank(choices, state).top
         advice = engine.rank_by_plan(choices, state)
         on = advice.top_for(plan.key) if plan else None
@@ -107,7 +144,13 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("labels", nargs="*", help="file nhãn; bỏ trống = mọi bản development")
     ap.add_argument("--split", default=str(ROOT / "data/eval/split.json"))
+    ap.add_argument("--no-items", action="store_true",
+                    help="không đọc đồ từ video (nhanh; ItemFit trung tính)")
     args = ap.parse_args(argv)
+    reader = None
+    if not args.no_items:
+        from src.vision.unit_items import UnitItemReader  # noqa: PLC0415
+        reader = UnitItemReader(ROOT / "data/item_icons", ROOT / "data/item_templates")
 
     split = Path(args.split)
     paths = [Path(p) for p in args.labels] or [
@@ -126,7 +169,18 @@ def main(argv: list[str] | None = None) -> int:
             continue
         advisor = Advisor(settings=base_settings.for_patch(data_patch(split, path.stem)))
         print(f"\n{path.stem} — hướng thật: {route}")
-        for row in evaluate(labels, advisor):
+        cap, items_at = None, None
+        video = VIDEO_DIR / f"{path.stem}.mp4"
+        if reader is not None and video.exists():
+            import cv2  # noqa: PLC0415
+            cap = cv2.VideoCapture(str(video))
+            items_at = lambda screen: items_before(cap, reader, screen.open_s)[1:]  # noqa: E731
+        elif reader is not None:
+            print(f"  (không có video {video.name}: đồ chưa đọc)")
+        rows = evaluate(labels, advisor, items_at)
+        if cap is not None:
+            cap.release()
+        for row in rows:
             total += 1
             off_hits += row["off"] == row["picked"]
             on_hits += row["on"] == row["picked"]

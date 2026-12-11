@@ -32,34 +32,16 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from eval_plan_advice import data_patch, development_ids, state_of  # noqa: E402
+from eval_plan_advice import (  # noqa: E402
+    VIDEO_DIR, data_patch, development_ids, items_before, state_of, with_items,
+)
 from src.decision.advisor import Advisor  # noqa: E402
 from src.decision.augment_advisor import AugmentAdvisor, AugmentChoice  # noqa: E402
 from src.decision.scoring import PlanSettings  # noqa: E402
 from src.decision.scoring.core_fit import CoreFit, CoreFitSettings  # noqa: E402
 from src.eval.playtest_labels import load  # noqa: E402
-from src.live.item_tracker import held_items  # noqa: E402
 from src.utils.settings import Settings  # noqa: E402
-from src.vision.bench_items import bench_items  # noqa: E402
-from src.vision.unit_items import UnitItemReader, find_health_bars  # noqa: E402
-
-VIDEO_DIR = Path(r"D:\workspace\tft_record")
-
-
-def items_before(cap, reader: UnitItemReader, t_open: float, lookback: float, step: float):
-    """(t, da ghep, manh) o khung chuan bi gan nhat truoc t_open co it nhat mot mon
-    (tren tuong + thanh do chua lap)."""
-    t = t_open - 1.0
-    while t >= max(0.0, t_open - lookback):
-        cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000)
-        ok, frame = cap.read()
-        if ok and not find_health_bars(frame, own=False):
-            units = reader.read(frame)
-            completed, parts = held_items(units, bench_items(frame, reader))
-            if units and (completed or parts):
-                return t, completed, parts
-        t -= step
-    return None, [], []
+from src.vision.unit_items import UnitItemReader  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -101,7 +83,7 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             t, completed, parts = items_before(cap, reader, screen.open_s, args.lookback, args.step)
             state = state_of(screen, held)
-            state.completed_items, state.item_components = completed, parts
+            with_items(state, completed, parts)
             choices = [AugmentChoice(list(s), slot=i) for i, s in enumerate(screen.offers[-1].cards) if s]
             off = off_engine.rank_by_plan(choices, state).top_for(plan.key)
             ranking = on_engine.rank_by_plan(choices, state).rankings[plan.key]

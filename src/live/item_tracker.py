@@ -40,11 +40,13 @@ class ItemTracker:
     completed: list[str] = field(default_factory=list)
     components: list[str] = field(default_factory=list)
     uncertain: int = 0
+    seen: bool = False                             # da doc duoc it nhat mot lan trong van
     last_ms: float | None = None
     _last_t: float = float("-inf")
 
     def reset(self) -> None:
         self.completed, self.components, self.uncertain = [], [], 0
+        self.seen = False
         self._last_t = float("-inf")
 
     def observe(self, image: Any, t: float) -> bool:
@@ -68,13 +70,21 @@ class ItemTracker:
             self.last_ms = (time.perf_counter() - t0) * 1000.0
         self.completed, self.components = held_items(units, bench)
         self.uncertain = sum(1 for u in units for c in u.cells if c.api_name is None)
+        self.seen = True
         return True
 
     def apply(self, state: Any) -> Any:
-        """Ghi do da doc vao GameState (state tracker khong biet gi ve do)."""
+        """Ghi do da doc vao GameState (state tracker khong biet gi ve do).
+        Chua doc lan nao thi danh dau `items` chua doc, khong coi la trang tay."""
         state.completed_items = list(self.completed)
         state.item_components = list(self.components)
+        if not self.seen:
+            state.unread = mark_items_unread(state.unread)
         return state
+
+
+def mark_items_unread(unread: tuple[str, ...]) -> tuple[str, ...]:
+    return unread if "items" in unread else (*unread, "items")
 
 
 def default_item_tracker(root: Any = ".") -> ItemTracker:

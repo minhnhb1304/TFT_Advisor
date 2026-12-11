@@ -866,6 +866,19 @@ Trên 12 video (máy dev rảnh): hai khung liền nhau ra cùng kết quả **4
 
 **Lỗi tìm được khi nghiệm thu.** (1) F3: `/api/status` còn "ready" ngay sau POST nên trang thôi hỏi, màn đọc lại kẹt "đang phân tích": nay đặt "analyzing" lúc nhận lệnh, từ chối F3 khi đang bận. (2) Cache không biết nhãn / code / dữ liệu đổi: thêm dấu vân `inputs` (mtime `src/`, `config/`, `data/*`, `data/patches/`, file nhãn). (3) Server: chặn DNS rebinding (Host phải là máy này), POST phải `application/json` (chặn CSRF), từ chối đường dẫn UNC ở `/api/open` (lộ NTLM), giới hạn `Content-Length`; Range sai cú pháp / đơn vị lạ thì bỏ qua (RFC 9110). (4) Hàng "Lý do" ở 1920×1080 cắt nửa dòng: số dòng nay tính theo chiều cao thật (2 dòng ở 1920×1080, 5 ở 1440×880), luôn kèm "…".
 
+### 27. ItemFit chấm phần lệch khỏi đồ điển hình; chấm dev bằng đồ đọc thật
+
+2026-12-12, từ phân tích 3 màn lệch dev (`minh_04` 2-1 Shimmerscale Essence bậc C đứng đầu vì ItemFit). Số dev là **trong mẫu** (đã dùng để tìm lỗi).
+
+| Phần | Thay đổi |
+|---|---|
+| Lỗi đo | `eval_plan_advice.py` chấm KHÔNG có đồ (`state_of` để trống → đói tối đa), khác live. Nay đọc đồ thật từ video trước mỗi màn (`items_before`, dùng chung với `eval_core_fit.py`); không thấy món nào → `unread` có `items`. Live: `ItemTracker` chưa đọc lần nào trong ván cũng đánh dấu `items` |
+| Tính trùng | Bậc tier đã tính giá trị món được tặng ở ván điển hình, nhưng ItemFit cộng cho MỌI lõi tặng đồ (sàn 0,4): +1 bậc khi đủ đồ, +3 bậc khi trắng tay. Nay `0,5 + 0,5 × giá trị × độ lệch`, độ lệch = (điển hình − đang có)/điển hình ∈ [−0,5; 1]; điển hình 2-1 ~3, 3-2 ~6, 4-2 ~12 mảnh (trung vị 9 video dev, đồ ghép = 2) |
+| Lõi theo số đồ | Sweet Treats, Cybernetic Implants/Uplink (mô tả CDragon: mạnh theo đồ đang cầm) đảo dấu, `scales_with_items` trong config. Lõi theo ấn/Xẻng/Chảo (Legion of Threes, Cooking Pot, URF) vào combo `spatula_users_givers`, cùng kiểu `flexible_emblems` |
+| Khác | Cảnh báo `risky` Bonus Gifts/+ (chỉ hiện); lý do base "bảng tier chuyên gia" |
+
+Dev (đồ đọc thật): top-1 tắt 7/15 · **bật 13/15**, dòng 14/15. Hai màn còn lệch là lựa chọn cá nhân (`minh_05` 2-1 Warpath: đọc lobby yếu; `minh_06` 3-2 Bonus Gifts+: lõi may mắn). `minh_04` 2-1 còn một nguyên nhân phụ: Expected Unexpectedness không có bậc vì ván 18.3 chấm bằng dữ liệu 18.2 (lõi mới ở 18.3; held-out 18.6 thiếu 0 lõi). Lõi mạnh khi ÍT đồ (Makeshift Armor, Good For Something, Slammin') không tặng đồ nên ItemFit chưa chấm: Hướng phát triển.
+
 ## Dự kiến triển khai
 
 ### Chặn mọi thứ — Track B, Phase 0 (§7)

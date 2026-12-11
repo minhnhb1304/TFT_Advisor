@@ -85,7 +85,7 @@ class BaseScorer:
             # trong `reason` la tu tay tao ra cau lap: do duoc 10/33 o tren
             # nhan playtest (A3). No di sang `caveat` de cac tang hien chi noi
             # MOT lan - bo di thi khong duoc, day la rao chan trung thuc.
-            reason = f"Bậc {stats.tier} theo bảng tier của người chơi"
+            reason = f"Bậc {stats.tier} theo bảng tier chuyên gia"
             caveat = f"bậc lấy từ {stats.source} — xếp hạng chủ quan, KHÔNG phải số đo"
         else:
             # Co mau nho thi keo diem ve trung tinh thay vi tin han vao no. Day la

@@ -77,6 +77,15 @@ tuning:
     exact_component: 1.0
     generic_component: 0.6
     completed_item: 0.8
+    # 2026-12-12: chi cham phan LECH khoi do dien hinh cua stage (bac tier da
+    # tinh gia tri mon do o van dien hinh). Tinh bang manh, do da ghep = 2;
+    # trung vi 9 video dev doc bang bo doc that.
+    typical_owned: {2: 3, 3: 6, 4: 12}
+    # Du do hon dien hinh: tru toi da bang nua muc cong (do thua van dung duoc).
+    min_deviation: -0.5
+    # Loi MANH LEN theo tong do dang cam (mo ta CDragon): nhieu do hon dien hinh
+    # thi cong, it hon thi tru (dao dau). Loi theo an/Xeng/Chao nam o combo.
+    scales_with_items: [DA_SweetTreats, DA_CyberneticImplants_Gold, DA_CyberneticUplink_Gold]
   tempo_fit:
     # Duoi nguong HP nay thi scaling bi phat nang - khong con thoi gian de no lon.
     low_hp: 35

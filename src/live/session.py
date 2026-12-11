@@ -37,7 +37,7 @@ from ..vision.held_augments import HeldAugmentTracker, card_icon, rounds_between
 from ..vision.hud_reader import HudReading
 from .card_reader import SLOTS, CardReader
 from .events import AdviceReady, Cleared, Idle, LiveEvent, Status
-from .item_tracker import ItemTracker
+from .item_tracker import ItemTracker, mark_items_unread
 from .screen_tracker import AugmentScreenTracker, thumb_diff
 
 # O HUD dung de nhan ra "khung nay khong co gi moi de doc".
@@ -237,6 +237,8 @@ class LiveSession:
         state = self.game_tracker.state(traits=traits)
         if self.item_tracker is not None:
             self.item_tracker.apply(state)
+        else:
+            state.unread = mark_items_unread(state.unread)
         # Icon cat tu the o khung vua doc (the da on dinh `stable_frames`): mau so
         # sanh cho dai loi da chon, va icon de ve khi CDragon khong co.
         icons = {a: card_icon(frame.image, c.slot) for c in choices if c.slot is not None

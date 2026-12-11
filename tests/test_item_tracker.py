@@ -82,3 +82,15 @@ def test_frame_without_own_units_keeps_last_read():
     tracker.observe(None, 0.0)
     assert not tracker.observe(None, 1.0)
     assert tracker.completed == ["DA_InfinityEdge"]
+
+
+def test_never_read_marks_items_unread():
+    """Chua doc lan nao trong van thi ItemFit phai trung tinh, khong coi la trang tay."""
+    from src.game_state.models import GameState
+
+    tracker = ItemTracker(FakeReader([unit("DA_InfinityEdge")]))
+    assert "items" in tracker.apply(GameState(unread=("gold",))).unread
+    tracker.observe(None, 0.0)
+    assert "items" not in tracker.apply(GameState()).unread
+    tracker.reset()
+    assert "items" in tracker.apply(GameState()).unread

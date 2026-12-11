@@ -330,11 +330,38 @@ def test_item_fit_falls_when_board_is_item_rich(config) -> None:
     assert starved > rich
 
 
-def test_item_fit_never_below_neutral(config) -> None:
-    """Duoc tang trang bi khong bao gio la mot dieu xau - chi la it gia tri hon."""
+def test_item_fit_neutral_at_typical_items(config) -> None:
+    """Bac tier da tinh gia tri mon do o van dien hinh: dung muc dien hinh thi khong cong."""
     scorer = ItemFitScorer(config)
-    rich = GameState(completed_items=["a", "b", "c", "d", "e"])
-    assert scorer("A", feature(item_grants=["AnyComponent"]), rich).score >= 0.5
+    feat = feature(item_grants=["CompletedItem"])
+    typical = GameState(stage="2-1", item_components=["x", "y", "z"])
+    assert scorer("A", feat, typical).score == pytest.approx(0.5)
+
+
+def test_item_fit_below_neutral_when_richer_than_typical(config) -> None:
+    """Du do hon dien hinh thi tru, nhung toi da nua muc cong (do thua van dung duoc)."""
+    scorer = ItemFitScorer(config)
+    feat = feature(item_grants=["CompletedItem"])
+    rich = scorer("A", feat, GameState(stage="2-1", completed_items=["a", "b", "c", "d", "e"])).score
+    starved = scorer("A", feat, GameState(stage="2-1")).score
+    assert rich < 0.5
+    assert 0.5 - rich == pytest.approx((starved - 0.5) / 2)
+
+
+def test_item_fit_typical_grows_with_stage(config) -> None:
+    """6 manh la dien hinh o 3-2 nhung da du o 2-1."""
+    scorer = ItemFitScorer(config)
+    feat = feature(item_grants=["AnyComponent"])
+    six = ["a", "b", "c", "d", "e", "f"]
+    assert scorer("A", feat, GameState(stage="3-2", item_components=six)).score == pytest.approx(0.5)
+    assert scorer("A", feat, GameState(stage="2-1", item_components=six)).score < 0.5
+
+
+def test_item_fit_neutral_when_items_unread(config) -> None:
+    """Chua doc duoc do khong phai trang tay."""
+    scorer = ItemFitScorer(config)
+    result = scorer("A", feature(item_grants=["CompletedItem"]), GameState(stage="2-1", unread=("items",)))
+    assert result.is_neutral and "Chưa đọc được đồ" in result.reason
 
 
 def test_item_fit_neutral_when_no_grants(config) -> None:
@@ -508,3 +535,16 @@ def test_composite_provider_keeps_first_source() -> None:
     secondary = FakeProvider({"X": AugmentStats("X", 4.4, sample_n=10, source="csv")})
     merged = CompositeProvider([primary, secondary])
     assert merged.get("X").source == "riot"
+
+
+def test_item_fit_flips_for_augments_that_scale_with_items() -> None:
+    """Sweet Treats manh len theo so do dang lap (minh_03 3-2: 3 do + 3 manh o 3-2)."""
+    from pathlib import Path
+
+    config = ScoringConfig.load(Path(__file__).resolve().parent.parent / "config/scoring_weights.yaml")
+    scorer = ItemFitScorer(config)
+    feat = feature(item_grants=["ArtifactAnvil"])
+    rich = GameState(stage="3-2", item_components=["x", "y", "z"], completed_items=["a", "b", "c"])
+    assert scorer("DA_SweetTreats", feat, rich).score > 0.5
+    assert scorer("DA_Other", feat, rich).score < 0.5
+    assert scorer("DA_SweetTreats", feat, GameState(stage="3-2")).score < 0.5

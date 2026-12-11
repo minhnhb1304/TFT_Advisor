@@ -27,7 +27,7 @@ Quy tắc split giữ như cũ: chỉnh ngưỡng chỉ trên development; held-
 | Bộ đồ cuối ván có khớp `ứng_viên(plan.route)` không: ở vòng cuối, có tướng nào cầm đủ một bộ core của ứng viên hướng đã gắn nhãn | báo số | Không cần nhãn mới: dùng nhãn `plan` có sẵn + bộ đọc đồ. Vai chính/phụ lấy từ comp TFT Academy |
 | Tỷ lệ lùi: số màn chọn lõi mà đồ đã ghép không khớp comp TFT Academy nào | báo số | Đo độ phủ của mẫu chuẩn 18.6 trên ván 18.2/18.3 |
 | `item_ms` p50/p95 trong `data/live_logs` | p95 < 200 ms | Đọc ngoài màn chọn lõi nên không cộng vào độ trễ khuyên |
-| Ảnh hưởng lên tư vấn lõi | báo số | Chạy `scripts/eval_plan_advice.py` có/không có đồ trên 15 quyết định dev. Có thể **không đổi** nếu ít lõi tặng đồ được chào — phải báo thật |
+| Ảnh hưởng lên tư vấn lõi | báo số | Chạy `scripts/eval_plan_advice.py` có/không có đồ trên 15 quyết định dev. Có thể **không đổi** nếu ít lõi tặng đồ được chào — phải báo thật. **2026-12-12:** script nay đọc đồ thật mặc định (`--no-items` để tắt); kết quả và sửa ItemFit ở [dev_log §27](../../dev_log.md) |
 
 ## Kết quả dev 2026-11-18 (`scripts/eval_core_fit.py`, chưa có mẫu cắt từ game)
 
