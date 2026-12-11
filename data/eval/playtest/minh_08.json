@@ -10,6 +10,8 @@
   "player_id": null,
   "final_placement": null,
   "capture_profile": null,
+  "plan": null,
+  "encounter": null,
   "screens": [
     {
       "stage": "2-1",
@@ -24,7 +26,17 @@
         "hp": 100,
         "streak": 0
       },
-      "traits": null,
+      "traits": {
+        "DA_18_Summoner": 2,
+        "DA_Juggernaut18": 2,
+        "DA_18_Blackthorn": 1,
+        "DA_18_Fae": 1,
+        "DA_18_Vanguard": 1,
+        "DA_18_Executioner": 1,
+        "DA_18_Blossom": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/minh_08/traits_0120.25_2-1.png",
       "offers": [
         {
           "at_s": 120.25,
@@ -91,9 +103,9 @@
           "snapshot": "data/eval/playtest/snapshots/minh_08/00118_2-1_offer3.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_BodyguardTraining",
       "expert": null,
-      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; đọc 2 lần 2026-12-12: hai lần khớp hết"
     },
     {
       "stage": "3-2",
@@ -108,7 +120,19 @@
         "hp": null,
         "streak": 6
       },
-      "traits": null,
+      "traits": {
+        "DA_18_Rival": 1,
+        "DA_18_Executioner": 3,
+        "DA_18_Summoner": 2,
+        "DA_Juggernaut18": 2,
+        "DA_18_Vanguard": 2,
+        "DA_18_Blossom": 2,
+        "DA_18_Blackthorn": 1,
+        "DA_18_Fae": 1,
+        "DA_18_Coven": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/minh_08/traits_0613.25_3-2.png",
       "offers": [
         {
           "at_s": 613.25,
@@ -196,9 +220,9 @@
           "snapshot": "data/eval/playtest/snapshots/minh_08/00611_3-2_offer4.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_BonusGiftPlus",
       "expert": null,
-      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; đọc 2 lần 2026-12-12: hud.hp: None vs 100 (OCR cùng khung 611s: None) · picked: DA_BonusGiftPlus vs DA_CelestialBlessingII"
     },
     {
       "stage": "4-2",
@@ -213,7 +237,19 @@
         "hp": 100,
         "streak": 11
       },
-      "traits": null,
+      "traits": {
+        "DA_18_Rival": 1,
+        "DA_Juggernaut18": 4,
+        "DA_18_Executioner": 3,
+        "DA_18_Inferno": 2,
+        "DA_18_Summoner": 2,
+        "DA_18_Blackthorn": 1,
+        "DA_Primal18": 1,
+        "DA_18_Spellweaver": 1,
+        "DA_18_Fae": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/minh_08/traits_1070.50_4-2.png",
       "offers": [
         {
           "at_s": 1070.5,
@@ -279,9 +315,9 @@
           "snapshot": "data/eval/playtest/snapshots/minh_08/01066_4-2_offer3.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_NestingAnvilsPlus",
       "expert": null,
-      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; đọc 2 lần 2026-12-12: hud.gold: 51 vs 54 (OCR cùng khung 1060s: 54) · picked: DA_NestingAnvilsPlus vs None"
     }
   ]
 }

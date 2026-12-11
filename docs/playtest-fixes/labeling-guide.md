@@ -50,8 +50,7 @@ Còn lỗi thì **không ghi gì cả** và trang liệt kê lỗi — sửa r�
 mọi quyết định là độc lập, đúng cái bẫy [dev_log §8c](../../dev_log.md) đã sửa. Vì thế cả công
 cụ gắn nhãn và runtime phải dùng **một hàm dẫn xuất duy nhất**.
 
-File nhãn của `minh_01`, `minh_02` vẫn giữ tên gốc `Screen-recorder_09-16-2026_*.json` (khớp
-`original_name` trong `split.json`), không đổi thành `minh_01.json`.
+File nhãn của `minh_01`, `minh_02` đã được đổi tên thành `minh_01.json`, `minh_02.json` (và thư mục snapshot tương ứng) để `development_ids()` tìm thấy; tên gốc vẫn nằm ở `original_name` trong `split.json`.
 
 ### Trường hướng chơi — schema 2, tuỳ chọn
 

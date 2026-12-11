@@ -2,6 +2,7 @@
 
     python scripts/eval_plan_advice.py                    # moi ban development
     python scripts/eval_plan_advice.py data/eval/playtest/minh_05.json ...
+    python scripts/eval_plan_advice.py --heldout [--group A B C] --freeze-ok   # MOT lan, sau 2026-12-21
 
 Moi man verified co `picked` va file co `plan.route`: lay offer CUOI (cai nguoi
 choi chon tu do), cham hai cach roi so voi `picked`:
@@ -18,6 +19,11 @@ duoc do. Moi video cham bang du lieu patch CUA NO (split.json `data_patch`).
 Gioi han phai noi khi bao cao: `picked` la lua chon cua MOT nguoi choi, khong
 phai dap an dung - day la do khop voi chuyen gia, khong phai do chinh xac. Ban
 development chi de chinh; so bao cao lay tu held-out.
+
+Chi so dang ky truoc (src/eval/advice_metrics.py): top-1 / xep bet / hang TB / trong delta
+cho ngau nhien, chi bac, tat, bat; tach vong va nhom (dev, A = minh, B = dat+chien,
+C = maris, held-out gop). Moi lan chay ghi data/eval/runs/advice_<UTC>.json (commit, dirty,
+tham so, tung man, tong hop) de lan cham held-out duy nhat kiem lai duoc.
 """
 
 from __future__ import annotations
@@ -37,8 +43,20 @@ sys.path.insert(0, str(ROOT))
 from src.decision.advisor import Advisor  # noqa: E402
 from src.decision.augment_advisor import AugmentChoice  # noqa: E402
 from src.decision.scoring import PlanSettings  # noqa: E402
+from src.eval.advice_metrics import (  # noqa: E402
+    BAND_KEYS,
+    BAND_LABELS,
+    GROUPS,
+    RANKER_LABELS,
+    RANKERS,
+    breakdown,
+    group_of,
+    random_metrics,
+    screen_metrics,
+)
 from src.eval.playtest_labels import PlaytestLabels, load  # noqa: E402
 from src.game_state.models import GameState  # noqa: E402
+from src.replay.bands import load_thresholds  # noqa: E402
 from src.replay.viewmodel import MARK_PLANS  # noqa: E402
 from src.utils.settings import Settings  # noqa: E402
 
@@ -106,6 +124,15 @@ def data_patch(split_path: Path, video_id: str) -> str | None:
     return None
 
 
+def card_scores(entries, slots: list[int], value) -> list[float]:
+    """Diem moi the theo thu tu `slots`: the nhieu apiName lay diem cao nhat (cai se hien)."""
+    best: dict[int, float] = {}
+    for e in entries:
+        v = float(value(e))
+        best[e.choice_index] = max(best.get(e.choice_index, v), v)
+    return [best[s] for s in slots]
+
+
 def evaluate(labels: PlaytestLabels, advisor: Advisor, items_at=None) -> list[dict[str, object]]:
     """`items_at(screen) -> (da ghep, manh)`: do doc tu video; None = chua doc."""
     engine = advisor.augment_advisor
@@ -123,9 +150,13 @@ def evaluate(labels: PlaytestLabels, advisor: Advisor, items_at=None) -> list[di
         state = state_of(screen, held)
         if items_at is not None:
             with_items(state, *items_at(screen))
-        off = engine.rank(choices, state).top
+        ranking = engine.rank(choices, state)
+        off = ranking.top
         advice = engine.rank_by_plan(choices, state)
         on = advice.top_for(plan.key) if plan else None
+        slots = [c.slot for c in choices]
+        picked_slot = next((c.slot for c in choices if screen.picked in c.api_names), None)
+        on_ranking = advice.rankings.get(plan.key) if plan else None
         rows.append({
             "stage": screen.stage,
             "picked": screen.picked,
@@ -135,9 +166,98 @@ def evaluate(labels: PlaytestLabels, advisor: Advisor, items_at=None) -> list[di
                       for line in advice.lines],
             "cards": [(c.label, c.entry.api_name) for c in advice.cards],
             "agree": len({advice.top_for(k) for k in MARK_PLANS}) == 1,
+            # Chi so theo THE (src/eval/advice_metrics.py): diem the = diem cao nhat trong o.
+            "slot_cards": [list(c.api_names) for c in choices],
+            "picked_card": slots.index(picked_slot) if picked_slot is not None else None,
+            "card_scores": {
+                "tier": card_scores(ranking.entries, slots, lambda e: e.components["base"].score),
+                "off": card_scores(ranking.entries, slots, lambda e: e.total),
+                "on": card_scores(on_ranking.entries, slots, lambda e: e.total) if on_ranking else None,
+            },
         })
         held.append(screen.picked)
     return rows
+
+
+def split_videos(split_path: Path) -> dict[str, dict]:
+    split = json.loads(split_path.read_text(encoding="utf-8"))
+    return {v["video_id"]: v for v in split["videos"]}
+
+
+def heldout_ids(split_path: Path, groups: list[str]) -> list[str]:
+    return [vid for vid, v in split_videos(split_path).items()
+            if v.get("role") != "development" and group_of(v.get("role"), v.get("player_id")) in groups]
+
+
+def metric_row(video: str, group: str | None, row: dict, thresholds) -> dict | None:
+    """Mot dong chi so (JSON duoc) cho mot man; None neu khong cham duoc (the chon khong co
+    tren offer cuoi, hoac khong co xep hang theo huong)."""
+    picked, scores = row["picked_card"], row["card_scores"]
+    if picked is None or scores["on"] is None:
+        return None
+    n = len(scores["off"])
+    metrics: dict[str, dict] = {"random": random_metrics(n),
+                                "tier": screen_metrics(scores["tier"], picked)}
+    for key in ("off", "on"):
+        metrics[key] = screen_metrics(scores[key], picked, close=thresholds.close, far=thresholds.far)
+    return {"video": video, "group": group, "stage": row["stage"], "picked": row["picked"],
+            "cards": row["slot_cards"], "picked_card": picked, "n_cards": n,
+            "top_off": row["off"], "top_on": row["on"], "scores": scores, "metrics": metrics}
+
+
+def git_info() -> dict[str, object]:
+    import subprocess  # noqa: PLC0415
+
+    def run(*cmd: str) -> str:
+        try:
+            return subprocess.run(["git", *cmd], cwd=ROOT, capture_output=True, text=True,
+                                  check=True).stdout.strip()
+        except (OSError, subprocess.CalledProcessError):
+            return ""
+    status = run("status", "--porcelain")
+    return {"commit": run("rev-parse", "HEAD") or None, "dirty": bool(status),
+            "dirty_files": status.splitlines()}
+
+
+def _count(x: float) -> str:
+    return f"{x:.0f}" if abs(x - round(x)) < 1e-9 else f"{x:.1f}"
+
+
+def _prop(p: dict, ci: bool = True) -> str:
+    if not p["n"]:
+        return "—"
+    text = f"{_count(p['sum'])}/{p['n']} {p['rate']:.2f}"
+    return f"{text} [{p['ci_low']:.2f}–{p['ci_high']:.2f}]" if ci else text
+
+
+def print_scope(name: str, scope: dict, thresholds) -> None:
+    allx = scope["all"]
+    print(f"\n== {name} · {allx['n_screens']} màn · {allx['n_games']} ván ==")
+    print(f"  {'':<11}{'top-1':<26}{'xếp bét':<26}{'hạng TB':<9}"
+          f"trong δ<{thresholds.close:g} (ngẫu nhiên chỉnh)")
+    for ranker in RANKERS:
+        agg = allx.get(ranker)
+        if not agg:
+            continue
+        ci = ranker != "random"
+        within = ""
+        if "within" in agg:
+            within = f"{_prop(agg['within'])} ({agg['within_random']['mean']:.2f})"
+        print(f"  {RANKER_LABELS[ranker]:<11}{_prop(agg['top1'], ci):<26}{_prop(agg['last'], ci):<26}"
+              f"{agg['rank']['mean']:<9.2f}{within}")
+    stages = [k for k in scope if k != "all"]
+    if stages:
+        parts = []
+        for st in stages:
+            sub = scope[st]
+            parts.append(f"{st}: " + " ".join(
+                f"{RANKER_LABELS[r]} {_count(sub[r]['top1']['sum'])}/{sub[r]['top1']['n']}"
+                for r in ("tier", "off", "on")))
+        print("  top-1 theo vòng — " + " · ".join(parts))
+    for ranker in ("off", "on"):
+        bands = allx[ranker]["bands"]
+        cells = [f"{BAND_LABELS[b]} {_prop(bands[b])}" for b in BAND_KEYS]
+        print(f"  dải top1−top2 ({RANKER_LABELS[ranker]}): " + " · ".join(cells))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -146,26 +266,51 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--split", default=str(ROOT / "data/eval/split.json"))
     ap.add_argument("--no-items", action="store_true",
                     help="không đọc đồ từ video (nhanh; ItemFit trung tính)")
+    ap.add_argument("--heldout", action="store_true",
+                    help="chấm held-out (cần --freeze-ok; chỉ chạy MỘT lần sau khi đóng băng)")
+    ap.add_argument("--group", nargs="+", choices=["A", "B", "C"], default=["A", "B", "C"],
+                    help="nhóm held-out: A = minh, B = dat/chien, C = maris (VOD giải)")
+    ap.add_argument("--freeze-ok", action="store_true",
+                    help="cho phép chấm held-out (chỉ sau khi số đã đóng băng)")
+    ap.add_argument("--runs-dir", default=str(ROOT / "data/eval/runs"),
+                    help="nơi ghi bản ghi lần chạy advice_<UTC>.json")
     args = ap.parse_args(argv)
+
+    from score_expert_form import FREEZE_DATE, freeze_guard, video_roles  # noqa: PLC0415
+
+    split = Path(args.split)
+    if args.heldout and args.labels:
+        ap.error("--heldout không đi cùng file nhãn chỉ định")
+    if args.heldout:
+        paths = [ROOT / "data/eval/playtest" / f"{vid}.json" for vid in heldout_ids(split, args.group)]
+    else:
+        paths = [Path(p) for p in args.labels] or [
+            ROOT / "data/eval/playtest" / f"{vid}.json" for vid in development_ids(split)
+        ]
+    # Chan held-out TRUOC khi cham bat ky man nao (cung co che voi score_expert_form).
+    freeze_guard([p.stem for p in paths], video_roles(split), args.freeze_ok)
+
     reader = None
     if not args.no_items:
         from src.vision.unit_items import UnitItemReader  # noqa: PLC0415
         reader = UnitItemReader(ROOT / "data/item_icons", ROOT / "data/item_templates")
 
-    split = Path(args.split)
-    paths = [Path(p) for p in args.labels] or [
-        ROOT / "data/eval/playtest" / f"{vid}.json" for vid in development_ids(split)
-    ]
+    videos = split_videos(split)
+    thresholds = load_thresholds()
     base_settings = Settings.load()
+    metric_rows: list[dict] = []
+    skipped: list[str] = []
     total = off_hits = on_hits = main_cover = agree = split_hits = 0
     for path in paths:
         if not path.exists():
             print(f"bỏ qua {path.name}: chưa có nhãn")
+            skipped.append(f"{path.stem}: chưa có nhãn")
             continue
         labels = load(path)
         route = (labels.plan or {}).get("route")
         if not route:
             print(f"bỏ qua {path.name}: chưa có plan.route")
+            skipped.append(f"{path.stem}: chưa có plan.route")
             continue
         advisor = Advisor(settings=base_settings.for_patch(data_patch(split, path.stem)))
         print(f"\n{path.stem} — hướng thật: {route}")
@@ -180,6 +325,8 @@ def main(argv: list[str] | None = None) -> int:
         rows = evaluate(labels, advisor, items_at)
         if cap is not None:
             cap.release()
+        info = videos.get(path.stem, {})
+        group = group_of(info.get("role"), info.get("player_id"))
         for row in rows:
             total += 1
             off_hits += row["off"] == row["picked"]
@@ -197,12 +344,59 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"      {label} → {api}{warn}")
             for label, api in row["cards"]:
                 print(f"      thẻ: {label} → {api}")
+            mrow = metric_row(path.stem, group, row, thresholds)
+            if mrow is None:
+                print("      (không tính chỉ số: lõi đã chọn không có trên offer cuối hoặc thiếu hướng)")
+                skipped.append(f"{path.stem} {row['stage']}: không tính chỉ số")
+            else:
+                metric_rows.append(mrow)
     if total:
         print(f"\nTop-1 khớp lựa chọn người chơi ({total} màn): "
               f"tắt {off_hits}/{total} · bật {on_hits}/{total}")
         print(f"Lõi đã chọn nằm trong các dòng theo hướng: {main_cover}/{total}")
         print(f"Ba hướng F9/F8/R đồng ý (▸Mọi hướng): {agree}/{total}"
               f" · khi tách hướng, lõi đã chọn mang dấu hướng thật: {split_hits}/{total - agree}")
+
+    # Chi so theo the, tach nhom va vong (src/eval/advice_metrics.py).
+    scopes: dict[str, dict] = {}
+    for g in GROUPS:
+        sub = [r for r in metric_rows if r["group"] == g]
+        if sub:
+            scopes[g] = breakdown(sub)
+    held = [r for r in metric_rows if r["group"] in ("A", "B", "C")]
+    if held:
+        scopes["heldout"] = breakdown(held)
+    other = [r for r in metric_rows if r["group"] is None]
+    if other:
+        scopes["khac"] = breakdown(other)
+    if metric_rows:
+        print(f"\nChỉ số theo thẻ (hòa → chia đều; CI Wilson 95%; δ = close {thresholds.close:g}, "
+              f"far {thresholds.far:g})")
+        for name, scope in scopes.items():
+            print_scope({"heldout": "held-out gộp", "khac": "ngoài split"}.get(name, name), scope, thresholds)
+
+    from datetime import datetime, timezone  # noqa: PLC0415
+    now = datetime.now(timezone.utc)
+    record = {
+        "kind": "eval_plan_advice",
+        "created_utc": now.isoformat(timespec="seconds"),
+        "git": git_info(),
+        "args": vars(args),
+        "argv": list(sys.argv[1:] if argv is None else argv),
+        "freeze_date": FREEZE_DATE,
+        "thresholds": {"close": thresholds.close, "far": thresholds.far},
+        "videos": [p.stem for p in paths],
+        "skipped": skipped,
+        "legacy": {"screens": total, "off_hits": off_hits, "on_hits": on_hits,
+                   "main_cover": main_cover, "agree": agree, "split_hits": split_hits},
+        "rows": metric_rows,
+        "summaries": scopes,
+    }
+    runs = Path(args.runs_dir)
+    runs.mkdir(parents=True, exist_ok=True)
+    out = runs / f"advice_{now.strftime('%Y%m%dT%H%M%SZ')}.json"
+    out.write_text(json.dumps(record, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    print(f"\nĐã ghi {out}")
     return 0
 
 

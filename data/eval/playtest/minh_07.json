@@ -10,6 +10,8 @@
   "player_id": null,
   "final_placement": null,
   "capture_profile": null,
+  "plan": null,
+  "encounter": null,
   "screens": [
     {
       "stage": "2-1",
@@ -24,7 +26,17 @@
         "hp": 100,
         "streak": 0
       },
-      "traits": null,
+      "traits": {
+        "DA_Juggernaut18": 2,
+        "DA_18_Fae": 2,
+        "DA_18_Rapidfire": 1,
+        "DA_18_Vanguard": 1,
+        "DA_18_Summoner": 1,
+        "DA_18_Blossom": 1,
+        "DA_18_Elderwood": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/minh_07/traits_0128.50_2-1.png",
       "offers": [
         {
           "at_s": 128.5,
@@ -96,7 +108,7 @@
       ],
       "picked": null,
       "expert": null,
-      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; đọc 2 lần 2026-12-12: hai lần khớp hết"
     },
     {
       "stage": "3-2",
@@ -111,7 +123,19 @@
         "hp": 81,
         "streak": -1
       },
-      "traits": null,
+      "traits": {
+        "DA_18_Blossom": 3,
+        "DA_Juggernaut18": 2,
+        "DA_18_Vanguard": 2,
+        "DA_FloraFatalis18": 1,
+        "DA_18_Lunar": 1,
+        "DA_18_Adaptor": 1,
+        "DA_18_Fae": 1,
+        "DA_18_Summoner": 1,
+        "DA_18_Slayer": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/minh_07/traits_0658.00_3-2.png",
       "offers": [
         {
           "at_s": 658.0,
@@ -178,9 +202,9 @@
           "snapshot": "data/eval/playtest/snapshots/minh_07/00656_3-2_offer3.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_18_WispRebatePlus",
       "expert": null,
-      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; đọc 2 lần 2026-12-12: hud.streak: -1 vs 1 (OCR cùng khung 656s: -1) · picked: DA_18_WispRebatePlus vs None"
     },
     {
       "stage": "4-2",
@@ -195,7 +219,19 @@
         "hp": 69,
         "streak": 4
       },
-      "traits": null,
+      "traits": {
+        "DA_FloraFatalis18": 2,
+        "DA_18_Blossom": 5,
+        "DA_18_Spellweaver": 3,
+        "DA_Juggernaut18": 2,
+        "DA_18_Adaptor": 1,
+        "DA_18_Fae": 1,
+        "DA_18_Vanguard": 1,
+        "DA_18_Summoner": 1,
+        "DA_18_Defender": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/minh_07/traits_1141.75_4-2.png",
       "offers": [
         {
           "at_s": 1141.75,
@@ -282,9 +318,9 @@
           "snapshot": "data/eval/playtest/snapshots/minh_07/01140_4-2_offer4.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_MaxBuild",
       "expert": null,
-      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked"
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; đọc 2 lần 2026-12-12: toc/he: DA_18_Blossom: 5 vs 3 | DA_18_Spellweaver: 3 vs 2 · picked: DA_MaxBuild vs None"
     }
   ]
 }

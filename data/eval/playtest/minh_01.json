@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "video": "Screen recorder_09-16-2026_17-43-52-150-001.mp4",
+  "video": "minh_01.mp4",
   "video_sha256": "66855315bf10f80375b26e3d3a86151c086de2cf6af54cb8767e8d0714266a9e",
   "size": [
     1920,
@@ -41,7 +41,7 @@
             "ô 2: Nhà Máy Tái Ch / Nhn 1 trang b hoàn chinh / ngu nhiên ngay lp tc, và 1 / trang b thành phn sau 8 / vòng giao tranh ngưi chơi. / Bán tưng s tách trang b / hoàn chinh ca tưng đó ra",
             "ô 3: Linh Hồn Chuc Ti / Nhn 1 Giáp Tâm Linh. Mi 5 / giây, Giáp Tâm Linh hồi li / cho các đồng minh trong / phm vi 1 ô 7,5% Máu đã mt / ca ho."
           ],
-          "snapshot": "data/eval/playtest/snapshots/Screen-recorder_09-16-2026_17-43-52-150-001/00111_2-1_offer1.jpg"
+          "snapshot": "data/eval/playtest/snapshots/minh_01/00111_2-1_offer1.jpg"
         },
         {
           "at_s": 132.75,
@@ -62,7 +62,7 @@
             "ô 2: Nhà Máy Tái Ch / Nhn 1 trang b hoàn chinh / ngu nhiên ngay lp tc, và 1 / trang b thành phn sau 8 / vòng giao tranh ngưi chơi. / Bán tưng s tách trang b / hoàn chinh ca tưng đó ra",
             "ô 3: Linh Hồn Chuc Ti / Nhn 1 Giáp Tâm Linh. Mi 5 / giây, Giáp Tâm Linh hồi li / cho các đồng minh trong / phm vi 1 ô 7,5% Máu đã mt / ca ho."
           ],
-          "snapshot": "data/eval/playtest/snapshots/Screen-recorder_09-16-2026_17-43-52-150-001/00111_2-1_offer2.jpg"
+          "snapshot": "data/eval/playtest/snapshots/minh_01/00111_2-1_offer2.jpg"
         },
         {
           "at_s": 135.5,
@@ -83,7 +83,7 @@
             "ô 2: Nhà Máy Tái Ch / Nhn 1 trang b hoàn chinh / ngu nhiên ngay lp tc, và 1 / trang b thành phn sau 8 / vòng giao tranh ngưi chơi. / Bán tưng s tách trang b / hoàn chinh ca tưng đó ra",
             "ô 3: Ch Đi Xng Đáng / Nhn 1 tưng 1 vàng ngu / nhiên. Nhn 1 bn sao nũa / ca tưng đó khi bt đu mi / vòng đu cho đn ht trn."
           ],
-          "snapshot": "data/eval/playtest/snapshots/Screen-recorder_09-16-2026_17-43-52-150-001/00111_2-1_offer3.jpg"
+          "snapshot": "data/eval/playtest/snapshots/minh_01/00111_2-1_offer3.jpg"
         },
         {
           "at_s": 138.0,
@@ -104,7 +104,7 @@
             "ô 2: Gói Tăng Cưng / Nhn các tưng ngu nhiên / có tng giá là 12 vàng. (Đm / bo có ít nht mt tưng 3 / vàng!)",
             "ô 3: Ch Đi Xng Đáng / Nhn 1 tưng 1 vàng ngu / nhiên. Nhn 1 bn sao nũa / ca tưng đó khi bt đu mi / vòng đu cho đn ht trn."
           ],
-          "snapshot": "data/eval/playtest/snapshots/Screen-recorder_09-16-2026_17-43-52-150-001/00111_2-1_offer4.jpg"
+          "snapshot": "data/eval/playtest/snapshots/minh_01/00111_2-1_offer4.jpg"
         }
       ],
       "picked": "DA_WorththeWait",
@@ -145,7 +145,7 @@
             "ô 2: Dư Âm Ma Thut + / Đi ca bn đưc tăng 75 / Máu. Mi khi bn mua mt / Tinh Linh, tăng hiu ng này / thêm 10.",
             "ô 3: Xoay Bài T Đng / Tt c tưng trên sân đu ca / bn s vĩnh vin chuyn / thành tưng ngu nhiên vi / giá cao hơn 1 bc (ti đa 5). / Nhn 2 Nam Châm Ma Thut / và 2 luat di miõn nbí"
           ],
-          "snapshot": "data/eval/playtest/snapshots/Screen-recorder_09-16-2026_17-43-52-150-001/00626_3-2_offer1.jpg"
+          "snapshot": "data/eval/playtest/snapshots/minh_01/00626_3-2_offer1.jpg"
         },
         {
           "at_s": 636.5,
@@ -166,7 +166,7 @@
             "ô 2: Dư Âm Ma Thut + / Đi ca bn đưc tăng 75 / Máu. Mi khi bn mua mt / Tinh Linh, tăng hiu ng này / thêm 10.",
             "ô 3: Nht Thng / Tưng ca bn nhn 1,5% / Sc Mnh Công Kích và 1,5% / Sc Mnh Phép Thut mi / Tc/H không phi duy nht / đưc kích hot trong đi hình."
           ],
-          "snapshot": "data/eval/playtest/snapshots/Screen-recorder_09-16-2026_17-43-52-150-001/00626_3-2_offer2.jpg"
+          "snapshot": "data/eval/playtest/snapshots/minh_01/00626_3-2_offer2.jpg"
         },
         {
           "at_s": 645.25,
@@ -187,7 +187,7 @@
             "ô 2: Dư Âm Ma Thut + / Đi ca bn đưc tăng 75 / Máu. Mi khi bn mua mt / Tinh Linh, tăng hiu ng này / thêm 10.",
             "ô 3: Nht Thng / Tưng ca bn nhn 1,5% Sc / Mnh Công Kích và 1,5% Sc / Mnh Phép Thut mi Tc/H / không phi duy nht đưc kích / hot trong đi hình."
           ],
-          "snapshot": "data/eval/playtest/snapshots/Screen-recorder_09-16-2026_17-43-52-150-001/00626_3-2_offer3.jpg"
+          "snapshot": "data/eval/playtest/snapshots/minh_01/00626_3-2_offer3.jpg"
         }
       ],
       "picked": "DA_18_ResidualMagicPlus",
@@ -228,7 +228,7 @@
             "ô 2: Hào Quang Nhân Vt Chính / Đi ca bn nhn 8 Giáp và / Kháng Phép. Sau khi còn dưi / 50% Máu, tăng hiu ng này / lên thành 40 cho đn ht giao / tranh.",
             "ô 3: Tăng Trưng Bùng N+ / Nhn 10 XP ngay bây gi và / khi bt đu 3 vòng đu tip / theo."
           ],
-          "snapshot": "data/eval/playtest/snapshots/Screen-recorder_09-16-2026_17-43-52-150-001/01091_4-2_offer1.jpg"
+          "snapshot": "data/eval/playtest/snapshots/minh_01/01091_4-2_offer1.jpg"
         },
         {
           "at_s": 1099.0,
@@ -249,7 +249,7 @@
             "ô 2: Hào Quang Nhân Vt Chính / Đi ca bn nhn 8 Giáp và / Kháng Phép. Sau khi còn dưi / 50% Máu, tăng hiu ng này / lên thành 40 cho đn ht giao / tranh.",
             "ô 3: Túi Đ Cõ Đi / Nhn 3 trang b thành phn / ngu nhiên, 2 vàng và 1 Búa / Rèn."
           ],
-          "snapshot": "data/eval/playtest/snapshots/Screen-recorder_09-16-2026_17-43-52-150-001/01091_4-2_offer2.jpg"
+          "snapshot": "data/eval/playtest/snapshots/minh_01/01091_4-2_offer2.jpg"
         },
         {
           "at_s": 1100.5,
@@ -270,7 +270,7 @@
             "ô 2: Arcane Viktor-y / Sau 8 giây giao tranh, làm / choáng đi đch trong 1,5 / giây. Lp li hiu ng này sau / 18 giây giao tranh. / DTCL Masaa Qnan2024",
             "ô 3: Túi Đ Cõ Đi / Nhn 3 trang b thành phn / ngu nhiên, 2 vàng và 1 Búa / Rèn."
           ],
-          "snapshot": "data/eval/playtest/snapshots/Screen-recorder_09-16-2026_17-43-52-150-001/01091_4-2_offer3.jpg"
+          "snapshot": "data/eval/playtest/snapshots/minh_01/01091_4-2_offer3.jpg"
         },
         {
           "at_s": 1101.75,
@@ -292,7 +292,7 @@
             "ô 2: Arcane Viktor-y / Sau 8 giây giao tranh, làm / choáng đi đch trong 1,5 / giây. Lp li hiu ng này sau / 18 giây giao tranh. / DTCL Masaa Qnan2024",
             "ô 3: Túi Đ C Đi / Nhn 3 trang b thành phn / ngu nhiên, 2 vàng và 1 Búa / Rèn."
           ],
-          "snapshot": "data/eval/playtest/snapshots/Screen-recorder_09-16-2026_17-43-52-150-001/01091_4-2_offer4.jpg"
+          "snapshot": "data/eval/playtest/snapshots/minh_01/01091_4-2_offer4.jpg"
         }
       ],
       "picked": "DA_18_BigGrabBag",
