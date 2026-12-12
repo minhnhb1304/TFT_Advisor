@@ -5,6 +5,7 @@
 
 Icon dung de doc do duoi thanh mau tuong (docs/item-reading/unit-items.md).
 Danh sach mon = moi mon ghep + manh trong `data/item_recipes.json` (gom ca an),
+cong moi an cung set chi nhan tu loi (khong co cong thuc, vd Flora Fatalis),
 cung cach resolve duong dan voi `fetch_augment_icons.py`.
 """
 
@@ -13,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import re
 import sys
 import urllib.request
 
@@ -34,6 +36,25 @@ def recipe_items(path: Path) -> set[str]:
     return {r["item"] for r in recipes} | {c for r in recipes for c in r["components"]}
 
 
+EMBLEM_RE = re.compile(r"^(DA_\d+_)Emblem")
+
+
+def emblem_items(locale_path: Path, recipe_names: set[str]) -> set[str]:
+    """Moi an cua set dang co trong bang cong thuc, ke ca an chi nhan tu loi.
+    Hai apiName chung mot icon (vd ...FloraFatalis / ...FloraFatalisAugment) chi giu ten
+    ngan hon: hai mau giong het nhau thi khoang cach top1-top2 = 0, o do khong bao gio doc ra."""
+    prefixes = {m.group(1) for a in recipe_names if (m := EMBLEM_RE.match(a))}
+    data = json.loads(locale_path.read_text(encoding="utf-8"))
+    by_icon: dict[str, str] = {}
+    for it in data.get("items") or []:
+        api, icon = str(it.get("apiName") or ""), it.get("icon")
+        m = EMBLEM_RE.match(api)
+        if m and m.group(1) in prefixes and icon:
+            keep = by_icon.get(icon)
+            by_icon[icon] = api if keep is None or (len(api), api) < (len(keep), keep) else keep
+    return set(by_icon.values())
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--recipes", default=str(ROOT / "data/item_recipes.json"))
@@ -43,6 +64,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     wanted = recipe_items(Path(args.recipes))
+    wanted |= emblem_items(Path(args.locale), wanted)
     fields = icon_fields(Path(args.locale), wanted)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)

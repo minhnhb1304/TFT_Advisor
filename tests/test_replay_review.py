@@ -91,6 +91,14 @@ def test_plan_applies_only_since_stage(label_dir):
     assert label.pick_for(310.0, "3-2").plan_key == "fast9"
 
 
+def test_plan_before_since_uses_before(label_dir):
+    data = {**LABEL, "plan": {"route": "fast8", "since": "3-6", "before": "reroll3"}}  # doi huong o 3-6
+    (label_dir / "pivot.json").write_text(json.dumps({**data, "video": "pivot.mp4"}), encoding="utf-8")
+    label = load_label("pivot.mp4", label_dir)
+    assert label.plan_key_at("3-2") == "reroll"
+    assert label.plan_key_at("4-2") == "fast8"
+
+
 def test_icons_assign_new_held_to_latest_open_screen():
     icons = IconChoices()
     icons.note_screen("2-1")

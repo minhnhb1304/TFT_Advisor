@@ -94,3 +94,31 @@ def test_never_read_marks_items_unread():
     assert "items" not in tracker.apply(GameState()).unread
     tracker.reset()
     assert "items" in tracker.apply(GameState()).unread
+
+
+def test_occluded_later_read_does_not_drop_items():
+    """minh_07 4-1: doc sau giao tranh bi che mat 2 mon; giu lan doc nhieu do hon trong cua so."""
+    full = [unit("DA_InfinityEdge", "DA_KrakensFury"), unit("DA_Component_BFSword")]
+    hidden = [unit("DA_InfinityEdge")]
+    tracker = ItemTracker(FakeReader(full, hidden), every_s=0.0, window_s=60.0)
+    tracker.observe(None, 0.0)
+    tracker.observe(None, 10.0)
+    assert tracker.completed == ["DA_InfinityEdge", "DA_KrakensFury"]
+    assert tracker.components == ["DA_Component_BFSword"]
+
+
+def test_reads_older_than_window_are_dropped():
+    tracker = ItemTracker(FakeReader([unit("DA_InfinityEdge", "DA_KrakensFury")], [unit("DA_InfinityEdge")]),
+                          every_s=0.0, window_s=60.0)
+    tracker.observe(None, 0.0)
+    tracker.observe(None, 100.0)
+    assert tracker.completed == ["DA_InfinityEdge"]
+
+
+def test_crafting_keeps_latest_equal_weight_read():
+    """Ghep 2 manh thanh 1 mon: so manh quy doi khong doi, lay lan doc moi nhat."""
+    tracker = ItemTracker(FakeReader([unit("DA_Component_BFSword", "DA_Component_BFSword")],
+                                     [unit("DA_Deathblade")]), every_s=0.0)
+    tracker.observe(None, 0.0)
+    tracker.observe(None, 5.0)
+    assert tracker.completed == ["DA_Deathblade"] and tracker.components == []

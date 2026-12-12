@@ -10,7 +10,7 @@
       "video_sha256": "66855315bf10f80375b26e3d3a86151c086de2cf6af54cb8767e8d0714266a9e",
       "final_placement": null,
       "capture_profile": {
-        "tool": "windows-screen-recorder",
+        "tool": "outplayed",
         "size": [
           1920,
           1080
@@ -30,7 +30,7 @@
       "video_sha256": "81488b403765b4902e446c2bbd752d8919abfc02641b54cb48d816527a559068",
       "final_placement": null,
       "capture_profile": {
-        "tool": "windows-screen-recorder",
+        "tool": "outplayed",
         "size": [
           1920,
           1080
@@ -50,7 +50,7 @@
       "video_sha256": "d31d53c6d0842c2f95ecdd2956d2db794dfa056b186f6d4024dbcb0cf903c64b",
       "final_placement": 1,
       "capture_profile": {
-        "tool": "windows-screen-recorder",
+        "tool": "outplayed",
         "size": [
           1920,
           1080
@@ -458,7 +458,7 @@
       "video_sha256": "9406c35247e08458e04f3b2e3006341d1a900e58bdfd098f65b689ff9dd3dd8b",
       "final_placement": 8,
       "capture_profile": {
-        "tool": null,
+        "tool": "outplayed",
         "size": [
           1920,
           1080
@@ -478,7 +478,7 @@
       "video_sha256": "cf85442d466a700e32273d9a750f18624a2af9124c4cf6a42ecc04e241a6e620",
       "final_placement": 4,
       "capture_profile": {
-        "tool": null,
+        "tool": "outplayed",
         "size": [
           1920,
           1080
@@ -498,7 +498,7 @@
       "video_sha256": "95d1692d8905510c21c7b020f925a670c0cf735052858f318571b35a5ab003b9",
       "final_placement": 8,
       "capture_profile": {
-        "tool": null,
+        "tool": "outplayed",
         "size": [
           1920,
           1080
@@ -518,7 +518,7 @@
       "video_sha256": "41e8f7cb7fbae7ac88328686d5761242bc1f3505d6e4787f4add44ec1b97fe56",
       "final_placement": 1,
       "capture_profile": {
-        "tool": null,
+        "tool": "outplayed",
         "size": [
           1920,
           1080
@@ -538,7 +538,7 @@
       "video_sha256": "cdcb72aa36ed2de863243a9b6b3c5081af471fac1c4d5381203f60e8b2020efb",
       "final_placement": 4,
       "capture_profile": {
-        "tool": null,
+        "tool": "outplayed",
         "size": [
           1920,
           1080

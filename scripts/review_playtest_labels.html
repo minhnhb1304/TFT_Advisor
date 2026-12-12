@@ -238,6 +238,8 @@ function gameNode() {
       ...STATE.plans.map((p) => [p, p])], plan.route)}</select></span>
     <span><label>Carry</label><input class="carry" style="width:110px" value="${plan.carry || ""}"></span>
     <span><label>Chốt từ</label><input class="since num" placeholder="3-2" value="${plan.since || ""}"></span>
+    <span><label>Hướng trước mốc</label><select class="before">${opts([["", "— không đổi hướng —"],
+      ...STATE.plans.map((p) => [p, p])], plan.before)}</select></span>
     <span><label>Ghi chú hướng</label><input class="pnotes" style="width:200px" value="${(plan.notes || "").replace(/"/g, "&quot;")}"></span>
   </span>`);
   node.addEventListener("change", () => {
@@ -246,7 +248,8 @@ function gameNode() {
     L.final_placement = Number.isNaN(place) ? null : place;
     const route = $(".route", node).value;
     L.plan = route ? { route, carry: $(".carry", node).value.trim() || null,
-      since: $(".since", node).value.trim() || null, notes: $(".pnotes", node).value } : null;
+      since: $(".since", node).value.trim() || null, notes: $(".pnotes", node).value,
+      ...($(".before", node).value ? { before: $(".before", node).value } : {}) } : null;
   });
   return node;
 }

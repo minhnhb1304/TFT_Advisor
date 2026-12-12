@@ -42,7 +42,7 @@ PLACEMENT_RANGE = (1, 8)
 # Huong bai nguoi choi THUC SU di - su that de do bo suy huong (directional),
 # KHONG phai dau vao cua he thong. research/261113-tft-leveling-rules.md
 PLANS = ("reroll1", "reroll2", "reroll3", "standard", "fast8", "fast9")
-PLAN_KEYS = ("route", "carry", "since", "notes")
+PLAN_KEYS = ("route", "carry", "since", "notes", "before")
 # Vong Ky Ngo Khai Cuoc (Opening Encounter) cua van - research/261113-tft-set18-maps.md.
 # Danh sach Set 18 tim duoc chi phu 86% ti le, nen co "other" (ghi ro o plan/notes).
 ENCOUNTERS = {
@@ -152,7 +152,8 @@ class PlaytestLabels:
     final_placement: int | None = None
     capture_profile: dict[str, Any] | None = None
     # Hai truong tuy chon (2026-11-13), khuyet = chua gan, khong phai loi:
-    #   plan       {"route": PLANS, "carry", "since": "3-2", "notes"} - nguoi choi tu khai
+    #   plan       {"route": PLANS, "carry", "since": "3-2", "notes", "before": PLANS} - nguoi choi tu khai;
+    #              "before" = huong TRUOC moc `since` khi doi huong giua van (xem route_at)
     #   encounter  khoa cua ENCOUNTERS
     plan: dict[str, Any] | None = None
     encounter: str | None = None
@@ -320,7 +321,32 @@ def _validate_plan(plan: Any) -> list[str]:
     since = plan.get("since")
     if since is not None and not STAGE_RE.match(str(since)):
         errors.append(f"plan.since '{since}' phải có dạng 'x-y', ví dụ '3-2'")
+    before = plan.get("before")
+    if before is not None:
+        if before not in PLANS:
+            errors.append(f"plan.before '{before}' phải là một trong {PLANS}")
+        if not since:
+            errors.append("plan.before cần plan.since (mốc đổi hướng)")
     return errors
+
+
+def stage_order(stage: str) -> tuple[int, int]:
+    """'3-2' -> (3, 2) de so sanh; khong doc duoc thi (0, 0)."""
+    try:
+        major, minor = str(stage).split("-")
+        return int(major), int(minor)
+    except ValueError:
+        return 0, 0
+
+
+def route_at(plan: dict | None, stage: str) -> str | None:
+    """Huong that cua man `stage`: man truoc `since` dung `before` (doi huong giua van),
+    con lai dung `route`. Khong co `before` thi moi man dung `route` nhu cu."""
+    plan = plan or {}
+    since, before = plan.get("since"), plan.get("before")
+    if before and since and stage_order(stage) < stage_order(since):
+        return before
+    return plan.get("route")
 
 
 def missing_for_correlation(labels: PlaytestLabels) -> list[str]:

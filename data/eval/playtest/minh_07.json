@@ -8,14 +8,19 @@
   ],
   "game_id": null,
   "player_id": null,
-  "final_placement": null,
+  "final_placement": 1,
   "capture_profile": null,
-  "plan": null,
-  "encounter": null,
+  "plan": {
+    "route": "fast9",
+    "carry": "ahri - alune",
+    "since": "4-2",
+    "notes": "chọn ấn thực vật và chốt fast 8 ahri carry. biến số diễn ra ở 4-2 khi các lõi trả về các lõi combat không đủ mạnh cho bài ahri, nhận thấy máu còn và đã có form def với ahri 1 3 đồ, người chơi quyết định lên lv9 đánh bài đấu đắt tiền và tham vọng hơn, đi kèm với rủi ro hơn "
+  },
+  "encounter": "yunara",
   "screens": [
     {
       "stage": "2-1",
-      "status": "draft",
+      "status": "verified",
       "open_s": 122.5,
       "close_s": 135.0,
       "hud": {
@@ -35,7 +40,7 @@
         "DA_18_Blossom": 1,
         "DA_18_Elderwood": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/minh_07/traits_0128.50_2-1.png",
       "offers": [
         {
@@ -106,13 +111,13 @@
           "snapshot": "data/eval/playtest/snapshots/minh_07/00122_2-1_offer3.jpg"
         }
       ],
-      "picked": null,
+      "picked": "DA_18_FloraFatalisAugment",
       "expert": null,
       "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; đọc 2 lần 2026-12-12: hai lần khớp hết"
     },
     {
       "stage": "3-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 656.5,
       "close_s": 667.5,
       "hud": {
@@ -134,7 +139,7 @@
         "DA_18_Summoner": 1,
         "DA_18_Slayer": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/minh_07/traits_0658.00_3-2.png",
       "offers": [
         {
@@ -208,7 +213,7 @@
     },
     {
       "stage": "4-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 1140.25,
       "close_s": 1156.5,
       "hud": {
@@ -230,7 +235,7 @@
         "DA_18_Summoner": 1,
         "DA_18_Defender": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/minh_07/traits_1141.75_4-2.png",
       "offers": [
         {

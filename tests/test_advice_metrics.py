@@ -138,3 +138,40 @@ def test_heldout_refused_without_freeze_ok():
     with pytest.raises(SystemExit) as exc:
         E.main(["--heldout", "--no-items", "--group", "C"])
     assert "TỪ CHỐI" in str(exc.value.code)
+
+
+def test_items_before_takes_frame_with_most_items():
+    """Khung sau giao tranh bi che (it do hon) khong thay khung day du truoc do."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import eval_plan_advice as E  # noqa: PLC0415
+    from src.vision.unit_items import Bar, ItemCell, UnitItems  # noqa: PLC0415
+
+    def unit(*names):
+        return UnitItems(Bar(0, 0, 60, 4), tuple(ItemCell(0, 0, 23, n) for n in names))
+
+    reads = {98.0: [unit("DA_InfinityEdge", "DA_KrakensFury")], 99.0: [unit("DA_InfinityEdge")]}
+
+    class Cap:
+        t = 0.0
+
+        def set(self, _prop, ms):
+            self.t = ms / 1000
+
+        def read(self):
+            return True, self.t
+
+    class Reader:
+        def read(self, frame):
+            return reads.get(frame, [])
+
+    import src.vision.bench_items as bench  # noqa: PLC0415
+    import src.vision.unit_items as ui  # noqa: PLC0415
+    orig = bench.bench_items, ui.find_health_bars
+    bench.bench_items = lambda frame, reader: []
+    ui.find_health_bars = lambda frame, own=True: [1] if frame == 97.0 else []  # 97 s: dang giao tranh
+    reads[97.0] = [unit("DA_ThiefsGloves")] * 3                                  # do tuong dich, phai bo
+    try:
+        t, completed, parts = E.items_before(Cap(), Reader(), 100.0, lookback=5.0, step=1.0)
+    finally:
+        bench.bench_items, ui.find_health_bars = orig
+    assert (t, completed, parts) == (98.0, ["DA_InfinityEdge", "DA_KrakensFury"], [])

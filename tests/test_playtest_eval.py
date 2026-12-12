@@ -15,6 +15,7 @@ from src.eval.playtest_labels import (
     from_dict,
     load,
     missing_for_correlation,
+    route_at,
     save,
     validate,
 )
@@ -127,6 +128,8 @@ def test_four_file_fields_roundtrip(tmp_path):
         ("plan", {"route": "hyperroll"}, "plan.route"),
         ("plan", {"route": "fast8", "since": "stage 3"}, "plan.since"),
         ("plan", {"route": "fast8", "comp": "X"}, "plan.comp"),
+        ("plan", {"route": "fast8", "since": "3-6", "before": "hyperroll"}, "plan.before"),
+        ("plan", {"route": "fast8", "before": "reroll3"}, "plan.before cần plan.since"),
     ],
 )
 def test_file_field_formats_are_checked(field, value, needle):
@@ -135,6 +138,14 @@ def test_file_field_formats_are_checked(field, value, needle):
     data[field] = value
     errors = validate(from_dict(data), KNOWN)
     assert any(needle in e for e in errors), errors
+
+
+def test_route_at_switches_at_since_only_with_before():
+    pivot = {"route": "fast8", "since": "3-6", "before": "reroll3"}
+    assert [route_at(pivot, s) for s in ("2-1", "3-2", "3-6", "4-2")] == ["reroll3", "reroll3", "fast8", "fast8"]
+    locked = {"route": "fast9", "since": "3-2"}                  # khong co before: moi man van la route
+    assert route_at(locked, "2-1") == "fast9"
+    assert route_at(None, "2-1") is None
 
 
 def test_plan_and_encounter_roundtrip_and_stay_optional(tmp_path):

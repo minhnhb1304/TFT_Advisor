@@ -20,6 +20,12 @@ COMPONENT_PREFIX = "DA_Component_"
 THIEFS_GLOVES = "DA_ThiefsGloves"
 
 
+def item_weight(completed: list[str], components: list[str]) -> int:
+    """So manh quy doi: mon ghep = 2 manh. Trong mot vong so nay khong giam (do khong
+    tu mat), nen lan doc it hon la lan doc bi che."""
+    return 2 * len(completed) + len(components)
+
+
 def held_items(units: Any, bench: Any = ()) -> tuple[list[str], list[str]]:
     """(do da ghep, manh) dang cam: tren cac tuong + tren thanh do chua lap.
     Bo do ngau nhien cua Gang Dao Tac."""
@@ -33,6 +39,9 @@ def held_items(units: Any, bench: Any = ()) -> tuple[list[str], list[str]]:
 class ItemTracker:
     reader: Any                                    # UnitItemReader-like: .read(image) -> [UnitItems]
     every_s: float = 5.0
+    # Giu lan doc NHIEU do nhat trong cua so nay (bang nhau: lan muon nhat). Lan doc ngay
+    # sau giao tranh hay bi che mat vai o (minh_07 4-1: 6 thay vi 8 mon ghep quy ra manh).
+    window_s: float = 60.0
     # Co thanh mau do -> giao tranh / dang xem nha khac: khong phai do cua minh luc chuan bi.
     in_combat: Callable[[Any], bool] | None = None
     # Thanh do chua lap o mep trai: image -> [apiName].
@@ -43,11 +52,13 @@ class ItemTracker:
     seen: bool = False                             # da doc duoc it nhat mot lan trong van
     last_ms: float | None = None
     _last_t: float = float("-inf")
+    _reads: list = field(default_factory=list)      # (t, completed, components, uncertain)
 
     def reset(self) -> None:
         self.completed, self.components, self.uncertain = [], [], 0
         self.seen = False
         self._last_t = float("-inf")
+        self._reads = []
 
     def observe(self, image: Any, t: float) -> bool:
         """Doc neu da toi luot. True khi vua cap nhat."""
@@ -68,8 +79,12 @@ class ItemTracker:
             return False
         finally:
             self.last_ms = (time.perf_counter() - t0) * 1000.0
-        self.completed, self.components = held_items(units, bench)
-        self.uncertain = sum(1 for u in units for c in u.cells if c.api_name is None)
+        completed, components = held_items(units, bench)
+        uncertain = sum(1 for u in units for c in u.cells if c.api_name is None)
+        self._reads = [r for r in self._reads if r[0] >= t - self.window_s]
+        self._reads.append((t, completed, components, uncertain))
+        _, self.completed, self.components, self.uncertain = max(
+            self._reads, key=lambda r: (item_weight(r[1], r[2]), r[0]))
         self.seen = True
         return True
 

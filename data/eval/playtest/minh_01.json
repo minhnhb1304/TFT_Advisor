@@ -6,6 +6,17 @@
     1920,
     1080
   ],
+  "game_id": null,
+  "player_id": null,
+  "final_placement": 1,
+  "capture_profile": null,
+  "plan": {
+    "route": "reroll1",
+    "carry": "xayah - kayle",
+    "since": "2-1",
+    "notes": "chọn lõi 1 ra leona, chốt mặt trời reroll"
+  },
+  "encounter": "none",
   "screens": [
     {
       "stage": "2-1",
@@ -21,6 +32,8 @@
         "streak": 0
       },
       "traits": null,
+      "traits_checked": false,
+      "traits_snapshot": null,
       "offers": [
         {
           "at_s": 114.25,
@@ -125,6 +138,8 @@
         "streak": -1
       },
       "traits": null,
+      "traits_checked": false,
+      "traits_snapshot": null,
       "offers": [
         {
           "at_s": 628.25,
@@ -208,6 +223,8 @@
         "streak": 3
       },
       "traits": null,
+      "traits_checked": false,
+      "traits_snapshot": null,
       "offers": [
         {
           "at_s": 1092.5,

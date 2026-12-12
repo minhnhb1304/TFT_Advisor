@@ -54,7 +54,7 @@ from src.eval.advice_metrics import (  # noqa: E402
     random_metrics,
     screen_metrics,
 )
-from src.eval.playtest_labels import PlaytestLabels, load  # noqa: E402
+from src.eval.playtest_labels import PlaytestLabels, load, route_at  # noqa: E402
 from src.game_state.models import GameState  # noqa: E402
 from src.replay.bands import load_thresholds  # noqa: E402
 from src.replay.viewmodel import MARK_PLANS  # noqa: E402
@@ -90,14 +90,21 @@ def with_items(state: GameState, completed: list[str], parts: list[str]) -> Game
 
 
 def items_before(cap, reader, t_open: float, lookback: float = 60.0, step: float = 2.0):
-    """(t, da ghep, manh) o khung chuan bi gan nhat truoc t_open co it nhat mot mon
-    (tren tuong + thanh do chua lap) - giong ItemTracker luc live."""
+    """(t, da ghep, manh) o khung chuan bi (khong co thanh mau do) co NHIEU do nhat (quy ra
+    manh) trong `lookback` giay truoc t_open; bang nhau thi lay khung muon nhat - giong
+    ItemTracker luc live.
+
+    Do khong tu mat trong mot vong: khung it do hon la khung bi che (minh_07 4-1: khung sau
+    giao tranh thieu 2 mon). Khung giao tranh van bo: luc vao tran bo doc co the bat ca do
+    tuong dich (minh_04 4-1 giay 1064: 3 Gang Dao Tac) (2026-12-12)."""
     import cv2  # noqa: PLC0415
 
-    from src.live.item_tracker import held_items  # noqa: PLC0415
+    from src.live.item_tracker import held_items, item_weight  # noqa: PLC0415
     from src.vision.bench_items import bench_items  # noqa: PLC0415
     from src.vision.unit_items import find_health_bars  # noqa: PLC0415
 
+    best = (None, [], [])
+    best_key = (0, float("-inf"))
     t = t_open - 1.0
     while t >= max(0.0, t_open - lookback):
         cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000)
@@ -105,10 +112,11 @@ def items_before(cap, reader, t_open: float, lookback: float = 60.0, step: float
         if ok and not find_health_bars(frame, own=False):
             units = reader.read(frame)
             completed, parts = held_items(units, bench_items(frame, reader))
-            if units and (completed or parts):
-                return t, completed, parts
+            key = (item_weight(completed, parts), t)
+            if units and (completed or parts) and key > best_key:
+                best, best_key = (t, completed, parts), key
         t -= step
-    return None, [], []
+    return best
 
 
 def development_ids(split_path: Path) -> list[str]:
@@ -137,8 +145,6 @@ def evaluate(labels: PlaytestLabels, advisor: Advisor, items_at=None) -> list[di
     """`items_at(screen) -> (da ghep, manh)`: do doc tu video; None = chua doc."""
     engine = advisor.augment_advisor
     settings = PlanSettings.from_config(engine.config)
-    route = (labels.plan or {}).get("route")
-    plan = settings.plan_for_route(route)
     rows: list[dict[str, object]] = []
     held: list[str] = []
     for screen in labels.screens:
@@ -146,6 +152,7 @@ def evaluate(labels: PlaytestLabels, advisor: Advisor, items_at=None) -> list[di
             if screen.picked:
                 held.append(screen.picked)
             continue
+        plan = settings.plan_for_route(route_at(labels.plan, screen.stage))
         choices = [AugmentChoice(list(slot), slot=i) for i, slot in enumerate(screen.offers[-1].cards) if slot]
         state = state_of(screen, held)
         if items_at is not None:
@@ -313,7 +320,9 @@ def main(argv: list[str] | None = None) -> int:
             skipped.append(f"{path.stem}: chưa có plan.route")
             continue
         advisor = Advisor(settings=base_settings.for_patch(data_patch(split, path.stem)))
-        print(f"\n{path.stem} — hướng thật: {route}")
+        before = (labels.plan or {}).get("before")
+        print(f"\n{path.stem} — hướng thật: {route}"
+              + (f" (trước {labels.plan['since']}: {before})" if before else ""))
         cap, items_at = None, None
         video = VIDEO_DIR / f"{path.stem}.mp4"
         if reader is not None and video.exists():

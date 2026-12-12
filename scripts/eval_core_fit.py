@@ -39,7 +39,7 @@ from src.decision.advisor import Advisor  # noqa: E402
 from src.decision.augment_advisor import AugmentAdvisor, AugmentChoice  # noqa: E402
 from src.decision.scoring import PlanSettings  # noqa: E402
 from src.decision.scoring.core_fit import CoreFit, CoreFitSettings  # noqa: E402
-from src.eval.playtest_labels import load  # noqa: E402
+from src.eval.playtest_labels import load, route_at  # noqa: E402
 from src.utils.settings import Settings  # noqa: E402
 from src.vision.unit_items import UnitItemReader  # noqa: E402
 
@@ -85,6 +85,7 @@ def main(argv: list[str] | None = None) -> int:
             state = state_of(screen, held)
             with_items(state, completed, parts)
             choices = [AugmentChoice(list(s), slot=i) for i, s in enumerate(screen.offers[-1].cards) if s]
+            plan = settings.plan_for_route(route_at(labels.plan, screen.stage)) or plan
             off = off_engine.rank_by_plan(choices, state).top_for(plan.key)
             ranking = on_engine.rank_by_plan(choices, state).rankings[plan.key]
             on = ranking.top.api_name if ranking.top else None

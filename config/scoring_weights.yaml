@@ -14,11 +14,16 @@
 # kem tuong cua he, nen ban co chi co ich khi giup len sao cac tuong do hoac
 # day toc he len moc cao hon (vd 2 Fae -> 4 Fae). Dev:
 # tat 6 -> 7/15 (minh_05 3-2 ra Slammin+), bat giu 9/15.
+# 2026-12-12 (nguoi choi): base 0.30 -> 0.35, item_fit 0.30 -> 0.25. Ly do chuyen
+# mon, khong phai chinh theo dev: tier list TFT Academy da goi san suc manh tong
+# quan nen phai la thanh phan lon nhat. Dev 27 man khong doi top-1 man nao (bat
+# 20.5/27, tat 13.5/27); quet item_fit 0.20-0.35 deu bang phang
+# (tools/weight_sensitivity.py).
 weights:
-  base: 0.30       # w1 - so lieu tinh tu StatsProvider
+  base: 0.35       # w1 - so lieu tinh tu StatsProvider
   board_fit: 0.10  # w2 - trung trait / khop carry type
   econ_fit: 0.15   # w3 - gia tri econ x do hop stage
-  item_fit: 0.30   # w4 - component duoc tang vs item dang thieu
+  item_fit: 0.25   # w4 - component duoc tang vs item dang thieu
   tempo_fit: 0.15  # w5 - greed theo HP
 
 # Tham so cua tung thanh phan. Tach khoi `weights` de ablation chi cham vao

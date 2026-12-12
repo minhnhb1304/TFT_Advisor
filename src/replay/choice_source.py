@@ -70,6 +70,7 @@ class ChoiceLabel:
     route: str | None
     since: str | None
     screens: tuple[LabelScreen, ...]
+    before: str | None = None       # huong truoc `since` khi doi huong giua van
 
     def screen_at(self, t: float, stage: str | None = None) -> LabelScreen | None:
         """Man chua thoi diem `t`; neu khong co thi man cung `stage` co `open_s` gan nhat."""
@@ -85,11 +86,11 @@ class ChoiceLabel:
         return min(candidates, key=lambda s: abs(s.open_s - t))
 
     def plan_key_at(self, stage: str) -> str | None:
-        """Huong da khai bao, chi tinh tu man `since` tro di."""
+        """Huong da khai bao, chi tinh tu man `since` tro di; truoc `since` la `before` neu co (doi huong)."""
         if self.route is None:
             return None
         if self.since and _stage_key(stage) < _stage_key(self.since):
-            return None
+            return plan_key_for_route(self.before) if self.before else None
         return plan_key_for_route(self.route)
 
     def pick_for(self, t: float, stage: str | None = None) -> Pick | None:
@@ -116,6 +117,7 @@ def _parse(path: Path) -> ChoiceLabel:
         video=str(data.get("video") or ""),
         route=plan.get("route") or None,
         since=plan.get("since") or None,
+        before=plan.get("before") or None,
         screens=screens,
     )
 

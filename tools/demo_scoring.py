@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import eval_plan_advice as E  # noqa: E402
 from src.decision.advisor import Advisor  # noqa: E402
+from src.eval.playtest_labels import route_at  # noqa: E402
 from src.decision.augment_advisor import AugmentChoice  # noqa: E402
 from src.decision.scoring.core_fit import CoreFitSettings  # noqa: E402
 from src.decision.scoring.plan_fit import PlanSettings  # noqa: E402
@@ -111,13 +112,13 @@ def build(video: str, stage: str) -> dict:
         },
         "held": [{"api": a, "name": name(a), "icon": icon(a)} for a in held],
         "picked": screen.picked,
-        "route": (labels.plan or {}).get("route"),
+        "route": route_at(labels.plan, stage),
         "weights": dict(engine.config.weights),
         "plan_weight": plan_settings.weight,
         "core": {"enabled": core_settings.enabled, "weight": core_settings.weight,
                  "off_factor": core_settings.off_damage_factor},
         "plans": [{"key": p.key, "label": p.label} for p in plan_settings.plans],
-        "true_plan": (plan_settings.plan_for_route((labels.plan or {}).get("route")) or
+        "true_plan": (plan_settings.plan_for_route(route_at(labels.plan, stage)) or
                       type("x", (), {"key": None})).key,
         "cards": cards,
     }

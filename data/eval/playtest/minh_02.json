@@ -6,6 +6,18 @@
     1920,
     1080
   ],
+  "game_id": null,
+  "player_id": null,
+  "final_placement": 1,
+  "capture_profile": null,
+  "plan": {
+    "route": "fast8",
+    "carry": "soraka - ezreal",
+    "since": "3-6",
+    "before": "reroll3",
+    "notes": "hướng đầu tiên của game này là 2-1 lấy ấn thực vật và chọn reroll 3v carry khazix - soraka. biến số diễn ra ở 3-6 khi roll được ezreal 2* ở lv7 (may mắn) nên chuyển hướng sang đánh ezreal soraka flex hướng fast 8."
+  },
+  "encounter": "tristana",
   "screens": [
     {
       "stage": "2-1",
@@ -21,6 +33,8 @@
         "streak": 0
       },
       "traits": null,
+      "traits_checked": false,
+      "traits_snapshot": null,
       "offers": [
         {
           "at_s": 107.25,
@@ -105,6 +119,8 @@
         "streak": 1
       },
       "traits": null,
+      "traits_checked": false,
+      "traits_snapshot": null,
       "offers": [
         {
           "at_s": 674.75,
@@ -207,6 +223,8 @@
         "streak": 6
       },
       "traits": null,
+      "traits_checked": false,
+      "traits_snapshot": null,
       "offers": [
         {
           "at_s": 1130.5,

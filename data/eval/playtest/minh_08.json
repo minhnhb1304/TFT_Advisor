@@ -8,14 +8,19 @@
   ],
   "game_id": null,
   "player_id": null,
-  "final_placement": null,
+  "final_placement": 1,
   "capture_profile": null,
-  "plan": null,
-  "encounter": null,
+  "plan": {
+    "route": "reroll3",
+    "carry": "azir",
+    "since": "2-1",
+    "notes": "quái trả azir - con tướng tier S meta lúc đó nên chốt luôn"
+  },
+  "encounter": "sivir",
   "screens": [
     {
       "stage": "2-1",
-      "status": "draft",
+      "status": "verified",
       "open_s": 118.25,
       "close_s": 129.25,
       "hud": {
@@ -35,7 +40,7 @@
         "DA_18_Executioner": 1,
         "DA_18_Blossom": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/minh_08/traits_0120.25_2-1.png",
       "offers": [
         {
@@ -109,7 +114,7 @@
     },
     {
       "stage": "3-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 611.75,
       "close_s": 636.0,
       "hud": {
@@ -117,7 +122,7 @@
         "level": 6,
         "xp": 2,
         "xp_needed": 36,
-        "hp": null,
+        "hp": 100,
         "streak": 6
       },
       "traits": {
@@ -131,7 +136,7 @@
         "DA_18_Fae": 1,
         "DA_18_Coven": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/minh_08/traits_0613.25_3-2.png",
       "offers": [
         {
@@ -226,7 +231,7 @@
     },
     {
       "stage": "4-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 1066.5,
       "close_s": 1080.25,
       "hud": {
@@ -248,7 +253,7 @@
         "DA_18_Spellweaver": 1,
         "DA_18_Fae": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/minh_08/traits_1070.50_4-2.png",
       "offers": [
         {
