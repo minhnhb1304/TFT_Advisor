@@ -87,6 +87,32 @@ class PlanNeed:
 
 
 @dataclass(frozen=True)
+class PlanShortage:
+    """Huong thieu vang o vong chon loi nay (plan-shortage.md) - de UI canh bao tren dong huong."""
+
+    plan: str
+    stage: str
+    missing: int            # vang thieu = can - dang co
+    gold: int               # vang dang co (HUD)
+    need_gold: int          # vang phai con lai sau khi len cap
+    need_level: int | None  # cap phai len (None = khong doi cap)
+    level_cost: int         # vang de len cap do (tu XP tren HUD)
+
+    @property
+    def goal(self) -> str:
+        return f"lên {self.need_level} + giữ {self.need_gold}" if self.level_cost else f"giữ {self.need_gold}"
+
+    @property
+    def text(self) -> str:
+        return f"thiếu ~{self.missing} vàng cho mốc {self.stage} ({self.goal})"
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"plan": self.plan, "stage": self.stage, "missing": self.missing, "gold": self.gold,
+                "need_gold": self.need_gold, "need_level": self.need_level,
+                "level_cost": self.level_cost, "goal": self.goal, "text": self.text}
+
+
+@dataclass(frozen=True)
 class ShortageRule:
     """He so cong loi kinh te khi thieu tien (plan-shortage.md, bang "Thieu tien thi cong gi").
 
@@ -248,6 +274,13 @@ class PlanSettings:
             return 0, None, 0
         cost = level_cost(state, need.level, self.xp_to_next, self.xp_per_buy, self.gold_per_buy)
         return max(0, cost + need.gold - state.gold), need, cost
+
+    def shortage_of(self, state: GameState, plan: PlanProfile) -> PlanShortage | None:
+        """`shortage` dang doc duoc cho UI; None khi du tien / ngoai bang can / HUD chua doc."""
+        missing, need, cost = self.shortage(state, plan.at_stage(state.stage_number))
+        if missing <= 0 or need is None:
+            return None
+        return PlanShortage(plan.key, state.stage, missing, state.gold, need.gold, need.level, cost)
 
     def plan_for_route(self, route: str | None) -> PlanProfile | None:
         """Huong ung voi nhan `plan.route` (vd `standard` -> fast8)."""

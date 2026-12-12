@@ -69,7 +69,10 @@ chỉ 1 lõi XP chào ở 4-2 nên không thêm luật).
 
 1. Cột "tiền ngay" trên hub + bảng nhãn đọc được → người chơi duyệt.
 2. Điểm: bảng "cần" vào config, tính thiếu từ HUD, cộng theo bảng trên; bỏ hướng `cash`. Chạy dev trước/sau.
-3. UI (cảnh báo thiếu trên dòng hướng đang chọn): làm sau cùng.
+3. UI (cảnh báo thiếu trên dòng hướng đang chọn): **xong 2026-12-12 trên replay web**. `PlanAdvice.shortages`
+   (`PlanSettings.shortage_of`) → `by_plan[k].shortage`; nút hướng đang chọn ghi `F9−24` (rê chuột: lý do đầy đủ),
+   dòng kết luận thêm `⚠ thiếu ~24 vàng cho mốc 4-2 (lên 8 + giữ 40)`. `Mọi hướng` và 2-1 không hiện.
+   Overlay live (PyQt) chưa hiện: không còn test live sau 2026-12-02.
 
 ## Related
 

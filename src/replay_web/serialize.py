@@ -145,6 +145,7 @@ def plan_views(event: Any, rarity_of: RarityOf | None = None) -> dict[str, dict]
     """Overlay video theo tung nut chon huong (`ReplayWindow._overlay_data`): cot, ket luan, chip."""
     out: dict[str, dict] = {}
     cards = build_card_labels(event)
+    shortages = getattr(getattr(getattr(event, "bundle", None), "plans", None), "shortages", None) or {}
     for key, _label, _tip in PLAN_CHOICES:
         _, verdict, slots = build_view(event, rarity_of=rarity_of)
         slots, verdict = apply_plan(slots, verdict, event, key)
@@ -153,6 +154,8 @@ def plan_views(event: Any, rarity_of: RarityOf | None = None) -> dict[str, dict]
             "slots": [slot_json(s) for s in sorted(slots, key=lambda s: s.slot)],
             "verdict": verdict_json(verdict),
             "chips": [chip_json(c) for c in compact_chips(slots, cards, marks)],
+            # Canh bao thieu vang cua huong dang chon (plan-shortage.md); Moi huong khong xet.
+            "shortage": shortages[key].to_dict() if key in shortages else None,
         }
     return out
 

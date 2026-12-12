@@ -228,6 +228,8 @@ class PlanAdvice:
     plan_fits: dict[str, dict[str, ComponentScore]] = field(default_factory=dict)
     lines: list[PlanLine] = field(default_factory=list)
     cards: list[CardLabel] = field(default_factory=list)
+    # Huong dang thieu vang o vong nay (plan-shortage.md): plan key -> PlanShortage. Khong thieu = khong co khoa.
+    shortages: dict[str, Any] = field(default_factory=dict)
 
     def top_for(self, plan_key: str) -> str | None:
         ranking = self.rankings.get(plan_key)
@@ -235,7 +237,8 @@ class PlanAdvice:
 
     def to_dict(self) -> dict[str, Any]:
         return {"lines": [line.to_dict() for line in self.lines],
-                "cards": [card.to_dict() for card in self.cards]}
+                "cards": [card.to_dict() for card in self.cards],
+                "shortages": {k: s.to_dict() for k, s in self.shortages.items()}}
 
 
 class AugmentAdvisor:
@@ -360,6 +363,8 @@ class AugmentAdvisor:
 
         advice = PlanAdvice()
         for plan in plans:
+            if (short := settings.shortage_of(state, plan)) is not None:
+                advice.shortages[plan.key] = short
             fits: dict[str, ComponentScore] = {}
             entries: list[ScoredAugment] = []
             for e in base.entries:

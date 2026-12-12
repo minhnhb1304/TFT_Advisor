@@ -200,3 +200,20 @@ def test_rank_by_plan_adds_the_delta_and_detail_parts_still_sum():
             assert row.parts_sum == pytest.approx(e.total) and abs(row.other) < 1e-9
     nows = {k: next(e for e in r.entries if e.api_name == "NOW") for k, r in advice.rankings.items()}
     assert nows["fast9"].components["plan_fit"].detail["shortage_bonus"] > 0
+
+
+def test_shortage_of_gives_ui_text_only_when_short():
+    s = state(level=7, xp=12, xp_needed=56, gold=60)
+    short = SETTINGS.shortage_of(s, PLANS["fast9"])
+    assert (short.missing, short.need_level, short.need_gold, short.level_cost) == (24, 8, 40, 44)
+    assert short.text == "thiếu ~24 vàng cho mốc 4-2 (lên 8 + giữ 40)"
+    assert SETTINGS.shortage_of(state(stage="3-2", gold=36), PLANS["fast8"]) is None      # du tien
+    assert SETTINGS.shortage_of(state(stage="2-1", gold=0), PLANS["fast9"]) is None       # 2-1 khong xet
+    assert SETTINGS.shortage_of(state(stage="3-2", gold=36, unread=("gold",)), PLANS["fast9"]) is None
+
+
+def test_rank_by_plan_lists_shortages_per_plan():
+    advice = advise(state(stage="3-2", gold=36))
+    assert set(advice.shortages) == {"fast9", "reroll"}                                  # F8 can 30: du
+    assert advice.shortages["fast9"].missing == 14
+    assert advice.to_dict()["shortages"]["reroll"]["text"] == "thiếu ~14 vàng cho mốc 3-2 (giữ 50)"

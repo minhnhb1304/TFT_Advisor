@@ -117,8 +117,10 @@ export function renderPanel(scr, ev, idle, t) {
   const pd = planData(ev);
   put($("head"), ev ? headHtml(scr, ev, idle) : '<span class="muted">Đang phân tích…</span>');
   const edge = ev && pd && pd.verdict && !hidden(scr) ? (pd.verdict.edge || "") : "";
-  put($("why"), esc(edge));
-  $("why").title = hidden(scr) ? "" : [edge, ev && ev.summary].filter(Boolean).join("\n");
+  // Thieu vang theo huong dang chon (plan-shortage.md): chi khi da chon F9/F8/R, Moi huong khong xet.
+  const short = ev && pd && pd.shortage && S.sel !== "all" && !hidden(scr) ? pd.shortage.text : "";
+  put($("why"), esc(edge) + (short ? `${edge ? " · " : ""}<span class="short">⚠ ${esc(short)}</span>` : ""));
+  $("why").title = hidden(scr) ? "" : [edge, short && "⚠ " + short, ev && ev.summary].filter(Boolean).join("\n");
   put($("hud"), ev ? hudHtml(ev.hud, ev.t, scr) : ["Cấp", "Vàng", "Máu", "Chuỗi", "Đổi thẻ", "Thời điểm"].map((l) => `<div><span>${l}</span><b class="num muted">—</b></div>`).join(""));
   const held = ev ? ev.held || [] : [];
   put($("held"), held.length ? held.map((a) => `<span class="it" title="${esc(nameOf(a))}">${iconHtml(a, nameOf(a))}<span class="ell">${esc(nameOf(a))}</span></span>`).join("") : `<span class="none">${ev ? "Chưa có" : "—"}</span>`);
@@ -147,7 +149,16 @@ export function renderCmp(scr, ev, idle) {
   $("labS").textContent = S.detail ? "Gốc" : "Điểm";
   $("labP").textContent = S.detail ? "Hướng" : "Hợp hướng";
   $("labR").textContent = S.detail ? "Lõi · khác" : "Lý do";
-  document.querySelectorAll("#seg button").forEach((b) => { const on = b.dataset.plan === S.sel; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  document.querySelectorAll("#seg button").forEach((b) => {
+    const k = b.dataset.plan, on = k === S.sel;
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    // Nut huong dang chon ghi so vang thieu; ro chuot -> ly do day du
+    const sh = on && k !== "all" && ev && !lock && ev.by_plan[k] ? ev.by_plan[k].shortage : null;
+    const base = k === "all" ? "Mọi" : PLAN_LABEL[k];
+    put(b, sh ? `${esc(base)}<span class="short">−${sh.missing}</span>` : esc(base));
+    b.classList.toggle("has-short", !!sh);
+    b.title = sh ? `${PLAN_LABEL[k]}: ${sh.text} — đang có ${sh.gold} vàng` : PLAN_LABEL[k];
+  });
   const planHit = Object.fromEntries(PLANS.map(([k]) => [k, ev && ev.by_plan[k] ? ev.by_plan[k].verdict : null]));
   for (let j = 0; j < 3; j++) {
     const sl = slots.find((x) => x.slot === j);

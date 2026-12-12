@@ -133,3 +133,15 @@ def test_summary_counts_judged_and_matched_screens():
     assert out["judged"] == 2 and out["matched"] == 1 and out["screens"] == 3
     assert out["text"] == "Khớp 1/2 · 1 màn chưa so được"
     assert [m["stage"] for m in out["mismatches"]] == ["4-2"]
+
+
+def test_by_plan_carries_the_selected_plan_shortage_only():
+    from src.decision.scoring.plan_fit import PlanShortage  # noqa: PLC0415
+
+    event = scored_event()
+    event.bundle.plans.shortages["fast9"] = PlanShortage("fast9", "4-2", 24, 60, 40, 8, 44)
+    out = serialize.event_json(event, None)["by_plan"]
+    assert out["fast9"]["shortage"]["text"] == "thiếu ~24 vàng cho mốc 4-2 (lên 8 + giữ 40)"
+    assert out["fast9"]["shortage"]["missing"] == 24
+    assert out["all"]["shortage"] is None and out["fast8"]["shortage"] is None
+    json.dumps(out)
