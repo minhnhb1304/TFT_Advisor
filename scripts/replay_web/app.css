@@ -94,7 +94,7 @@ button{font:inherit;color:inherit}
 .vbox{flex:none;width:min(calc((100cqh - 30px - 194px - 20px) * 16 / 9), calc(100cqw - 316px))}
 .ctx{flex:1;min-width:300px}
 .video{position:relative;aspect-ratio:16/9;width:100%;background:#000;border-radius:8px;overflow:hidden;transition:filter .2s}
-.video.dim{filter:grayscale(.6) brightness(.7)}
+.video.dim{filter:brightness(.7)}
 .video video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;cursor:pointer}
 .ochip{position:absolute;top:73.2%;transform:translateX(-50%);display:flex;gap:4px;align-items:center;padding:3px 7px 3px 4px;border-radius:6px;background:rgba(10,12,16,.88);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:12px;font-weight:600;white-space:nowrap;pointer-events:none}
 .ochip .t{width:18px;height:18px;border-radius:4px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#111}
@@ -143,7 +143,6 @@ button{font:inherit;color:inherit}
 
 /* bang so sanh: cot va hang co dinh */
 .cmp{display:grid;grid-template-columns:120px repeat(3,minmax(0,1fr));grid-template-rows:48px 36px 54px minmax(54px,1fr);flex:1;min-height:194px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font-size:13px;overflow:hidden;transition:filter .2s}
-.cmp.dim{filter:grayscale(1)}
 .cmp > .row{display:contents}
 .cmp > :where(.row) > div{padding:0 14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;min-width:0}
 .cmp .h{border-top:0}

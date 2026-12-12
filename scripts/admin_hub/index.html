@@ -478,7 +478,8 @@ async function loadReview() {
   }).join("");
   cards.push(`<div class="card"><h3>Nhãn video (playtest)</h3><p class="dim small" style="margin:0">Màn chọn lõi, HUD, tộc/hệ, hướng chơi, hạng của từng video. Ghi đúng file nhãn đã chọn.</p>
     ${files.length ? `<label class="small dim" for="pt-stem">File nhãn</label><select id="pt-stem">${opts}</select>
-      <div class="actions"><a class="btn primary" id="pt-open" href="#">${icon("open")}Mở</a></div>`
+      <div class="actions"><a class="btn primary" id="pt-open" href="#">${icon("open")}Mở</a>
+        <a class="btn" href="/review/playtest-all/">${icon("open")}Duyệt gộp (${files.filter(f => (f.missing || []).length).length} file còn việc)</a></div>`
       : `<div class="empty">Chưa có file nhãn trong data/eval/playtest/.</div>`}</div>`);
   el.innerHTML = cards.join("");
   const sel = $("#pt-stem");

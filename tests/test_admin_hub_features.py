@@ -76,7 +76,23 @@ def test_playtest_state_via_router(playtest_dir):
 
 
 def test_playtest_files_summary(playtest_dir):
-    assert pl.playtest_files() == [{"stem": "vid_01", "done": 1, "total": 3, "unit": "màn đã xác nhận"}]
+    assert pl.playtest_files() == [{"stem": "vid_01", "done": 1, "total": 3, "unit": "màn đã xác nhận",
+                                    "missing": ["màn chưa xác nhận", "hướng bài", "hạng"]}]
+
+
+def test_playtest_files_nothing_missing_when_done(playtest_dir):
+    (playtest_dir / "vid_02.json").write_text(json.dumps({"screens": [{"status": "verified"}],
+                                                          "plan": {"route": "fast8"}, "final_placement": 3}),
+                                              encoding="utf-8")
+    assert pl.playtest_files()[1]["missing"] == []
+
+
+def test_playtest_resolver_attaches_video(playtest_dir, tmp_path, monkeypatch):
+    videos = tmp_path / "videos"
+    videos.mkdir()
+    (videos / "vid_01.mp4").write_bytes(b"")
+    monkeypatch.setattr(pl, "VIDEO_DIR", videos)
+    assert pl.playtest_resolver("/review/playtest/vid_01/")[1].video == str(videos / "vid_01.mp4")
 
 
 def test_item_labels_state_and_save(tmp_path, monkeypatch):

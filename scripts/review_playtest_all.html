@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Duyệt nhãn gộp</title>
+<link rel="stylesheet" href="/_hub/tokens.css">
+<style>
+  body { margin: 0; background: var(--c-bg); color: var(--c-fg); font: 14px/1.5 var(--font); }
+  header { position: sticky; top: 0; z-index: 5; background: var(--c-header); border-bottom: 1px solid var(--c-border);
+           padding: 10px 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  header a { color: var(--c-fg-dim); font-size: 13px; }
+  nav { display: flex; gap: 6px; flex-wrap: wrap; }
+  nav a { padding: 2px 8px; border: 1px solid var(--c-border); border-radius: 4px; text-decoration: none; color: var(--c-fg); }
+  main { padding: 16px; }
+  section { margin-bottom: 24px; }
+  section > h2 { font-size: 14px; margin: 0 0 6px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .dim { color: var(--c-fg-dim); font-weight: 400; font-size: 12px; }
+  .todo { color: #B45309; font-weight: 400; font-size: 12px; }
+  iframe { width: 100%; height: 88vh; border: 1px solid var(--c-border); border-radius: 6px; background: var(--c-surface); }
+  .empty { color: var(--c-fg-dim); }
+</style>
+<header>
+  <h1>Duyệt nhãn gộp</h1>
+  <nav id="nav"></nav>
+  <span id="mode" class="dim"></span>
+  <a href="/">← Admin hub</a>
+</header>
+<main id="main"><p class="empty">Đang tải…</p></main>
+<script>
+/* Moi video mot khung rieng (trang duyet playtest san co), moi khung tu luu file nhan cua no. */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const files = (await (await fetch("/api/review-pages")).json()).playtest || [];
+  const ids = (q.get("ids") || "").split(",").map(s => s.trim()).filter(Boolean);
+  const pick = ids.length ? files.filter(f => ids.includes(f.stem))
+             : q.has("all") ? files : files.filter(f => (f.missing || []).length);
+  document.getElementById("mode").innerHTML = ids.length ? "theo danh sách" : q.has("all")
+    ? `tất cả · <a href="?">chỉ file còn việc</a>` : `chỉ file còn việc · <a href="?all">xem tất cả</a>`;
+  document.getElementById("nav").innerHTML = pick.map(f => `<a href="#v-${esc(f.stem)}">${esc(f.stem)}</a>`).join("");
+  document.getElementById("main").innerHTML = pick.length ? pick.map(f => `
+    <section id="v-${esc(f.stem)}">
+      <h2>${esc(f.stem)} <span class="dim">${f.done}/${f.total} màn đã xác nhận</span>
+        ${(f.missing || []).length ? `<span class="todo">còn: ${f.missing.map(esc).join(", ")}</span>` : ""}</h2>
+      <iframe src="/review/playtest/${encodeURIComponent(f.stem)}/" loading="lazy" title="${esc(f.stem)}"></iframe>
+    </section>`).join("") : `<p class="empty">Không còn file nhãn nào thiếu việc.</p>`;
+})();
+</script>

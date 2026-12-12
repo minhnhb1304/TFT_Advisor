@@ -35,6 +35,7 @@ from src.knowledge.data_freshness import check_all  # noqa: E402
 from src.utils.settings import Settings  # noqa: E402
 
 PAGE = Path(__file__).resolve().parent / "admin_hub" / "index.html"
+PLAYTEST_ALL = Path(__file__).resolve().parent / "review_playtest_all.html"
 FEATURES = ROOT / "data" / "augment_features.json"
 REVIEWS = ROOT / "data" / "eval" / "augment_feature_review.json"
 LOCALE = ROOT / "data" / "cdragon_cache" / "en_us.json"
@@ -98,6 +99,9 @@ def build_router(jobs: JobRunner | None = None) -> Router:
     def page(_path, _query, _payload) -> Reply:
         return Reply(200, PAGE.read_bytes(), "text/html; charset=utf-8")
 
+    def playtest_all(_path, _query, _payload) -> Reply:
+        return Reply(200, PLAYTEST_ALL.read_bytes(), "text/html; charset=utf-8")
+
     def overview(_path, _query, _payload) -> Reply:
         try:
             report = review_report()
@@ -134,6 +138,7 @@ def build_router(jobs: JobRunner | None = None) -> Router:
 
     router.route("GET", "/", page)
     router.route("GET", "/index.html", page)
+    router.route("GET", "/review/playtest-all/", playtest_all)
     router.route("GET", "/api/overview", overview)
     router.route("GET", "/api/review-pages", review_pages)
     router.route("GET", "/api/features", features)

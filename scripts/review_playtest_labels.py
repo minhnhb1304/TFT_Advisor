@@ -36,6 +36,7 @@ from src.knowledge.name_index import NameIndex  # noqa: E402
 
 PAGE = Path(__file__).parent / "review_playtest_labels.html"
 PLAYTEST_DIR = ROOT / "data" / "eval" / "playtest"
+VIDEO_DIR = Path("D:/workspace/tft_record")   # video <stem>.mp4, de trang trong hub chup duoc anh
 HUB_PREFIX = "/review/playtest/"
 RE_STEM = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.\-]*$")
 
@@ -118,6 +119,8 @@ def feature_for(labels_path: Path, video: str | None = None) -> PlaytestFeature:
     key = str(Path(labels_path).resolve())
     if key not in _FEATURES:
         _FEATURES[key] = PlaytestFeature(Path(key), video)
+    elif video and not _FEATURES[key].video:
+        _FEATURES[key].video = video
     return _FEATURES[key]
 
 
@@ -131,17 +134,32 @@ def playtest_resolver(path: str) -> tuple[str, Feature] | None:
     target = PLAYTEST_DIR / f"{stem}.json"
     if not target.is_file() or target.resolve().parent != PLAYTEST_DIR.resolve():
         return None
-    return f"{HUB_PREFIX}{stem}/", feature_for(target)
+    video = VIDEO_DIR / f"{stem}.mp4"
+    return f"{HUB_PREFIX}{stem}/", feature_for(target, str(video) if video.is_file() else None)
+
+
+def _missing(data: dict) -> list[str]:
+    """Viec con thieu cua mot file nhan: man chua verified, chua gan huong bai, chua co hang."""
+    screens = data.get("screens") or []
+    out = []
+    if any(x.get("status") != "verified" for x in screens):
+        out.append("màn chưa xác nhận")
+    if not (data.get("plan") or {}).get("route"):
+        out.append("hướng bài")
+    if data.get("final_placement") is None:
+        out.append("hạng")
+    return out
 
 
 def playtest_files() -> list[dict]:
-    """Moi file nhan trong data/eval/playtest/ kem tien do (man verified / tong man), cho bo chon cua hub."""
+    """Moi file nhan trong data/eval/playtest/ kem tien do (man verified / tong man) va viec con thieu, cho hub."""
     rows = []
     for f in sorted(PLAYTEST_DIR.glob("*.json")):
         try:
-            rows.append({"stem": f.stem, **feature_for(f).summary()})
+            missing = _missing(json.loads(f.read_text(encoding="utf-8")))
+            rows.append({"stem": f.stem, **feature_for(f).summary(), "missing": missing})
         except (OSError, ValueError):
-            rows.append({"stem": f.stem, "done": 0, "total": 0, "unit": "màn đã xác nhận"})
+            rows.append({"stem": f.stem, "done": 0, "total": 0, "unit": "màn đã xác nhận", "missing": ["file lỗi"]})
     return rows
 
 
