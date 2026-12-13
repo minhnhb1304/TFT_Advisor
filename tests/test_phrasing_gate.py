@@ -104,6 +104,23 @@ def test_one_failing_case_per_rule(case, rule):
     assert rule in rules(out), gate.check(out, make_input())
 
 
+def test_a_line_may_merge_at_most_two_ideas():
+    out = good()
+    out["cards"][0]["lines"] = [
+        {"text": "Hợp Fast 8 vì cần sức mạnh giao tranh ngay, dù mới có 1 vàng, tặng " + BF, "ids": ["c0i0", "c0i1", "c0i2"]},
+        {"text": "Còn 88 Máu", "ids": ["c0i3"]}]
+    found = [v for v in gate.check(out, make_input()) if v.where == "c0"]
+    assert any(v.rule == "G1" and "gop 3 y" in v.detail for v in found)
+
+
+def test_length_limit_follows_the_longest_cited_idea_not_the_sum():
+    out = good()
+    line = out["cards"][0]["lines"][0]
+    line["text"] += " rất" * 10                       # ~100 ky tu: ngan hon tong 2 y x 1,15 nhung dai hon 90 va y dai nhat x 1,15
+    found = [v for v in gate.check(out, make_input()) if v.where == "c0"]
+    assert [v.rule for v in found if v.rule == "G8"], found
+
+
 def test_number_matching_ignores_fast_labels_and_names():
     assert gate.numbers("Hợp Fast 9 khi còn 88 Máu, 3,5 vàng") == {"88", "3.5"}
     assert gate.numbers("Số 7 May Mắn") == set()          # so nam trong ten trang bi
@@ -205,20 +222,22 @@ def test_identity_rephrasing_of_dev_screens_passes_the_gate(built):
     checked = 0
     for _, gi in built:
         out: dict = {"cards": []}
+        skipped: set[str] = set()
         for key, block in gi.blocks.items():
             by_line: dict[int, list[Idea]] = {}
             for i in block.ideas:
                 by_line.setdefault(i.line, []).append(i)
             rows = [{"text": ", ".join(i.text for i in its), "ids": [i.id for i in its]}
                     for its in by_line.values() if not any(i.locked for i in its)]
-            if len(rows) != len(by_line):                 # dong co y khoa: lop hien thi lo, khong thuoc ca nay
-                continue
+            if len(rows) != len(by_line) or any(len(r["ids"]) > gate.MAX_MERGE for r in rows):
+                skipped.add(key)
+                continue                              # dong co y khoa / dong goc co > 2 y: khong thuoc ca nay
             if key.startswith("c"):
                 out["cards"].append({"slot": int(key[1:]), "lines": rows})
             elif block.sendable:
                 out[names[key]] = {"lines": rows}
         sub = replace(gi, blocks={k: b for k, b in gi.blocks.items()
-                                  if (k.startswith("c") or names[k] in out) and b.sendable and
+                                  if k not in skipped and (k.startswith("c") or names[k] in out) and b.sendable and
                                   len({i.line for i in b.ideas}) == len({i.line for i in b.sendable})}, edge=None)
         checked += len(sub.blocks)
         bad += [str(v) for v in gate.check(out, sub) if v.where in sub.blocks]

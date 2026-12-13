@@ -37,7 +37,7 @@ DEFAULT_NAME_INDEX = "data/name_index.json"
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 # Khoa free bi 503 (qua tai) va 429 (het han muc) giua van. Han muc free tinh
 # RIENG tung model, nen model ke tiep thuong van con luot.
-DEFAULT_FALLBACK_MODELS = ("gemini-3.1-flash-lite", "gemini-2.5-flash-lite")
+DEFAULT_FALLBACK_MODELS = ("gemini-3.1-flash-lite",)
 RETRYABLE_CODES = (429, 503)
 # Do duoc 3 lan tren may ranh: 3,10 / 3,14 / 3,16 s. 12,0 = ~4x p50, con
 # chua ~18 s trong dong ho ~30 s cua man chon augment. Nguong 6,0 cu da

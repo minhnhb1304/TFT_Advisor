@@ -146,13 +146,13 @@ def panel_view(event: Any, choice: ChoiceVM | None,
     return strip, verdict, sorted(slots, key=lambda s: s.slot), summary
 
 
-def plan_views(event: Any, rarity_of: RarityOf | None = None) -> dict[str, dict]:
+def plan_views(event: Any, rarity_of: RarityOf | None = None, phraser: Any = None) -> dict[str, dict]:
     """Overlay video theo tung nut chon huong (`ReplayWindow._overlay_data`): cot, ket luan, chip."""
     out: dict[str, dict] = {}
     cards = build_card_labels(event)
     shortages = getattr(getattr(getattr(event, "bundle", None), "plans", None), "shortages", None) or {}
     for key, _label, _tip in PLAN_CHOICES:
-        _, verdict, slots = build_view(event, rarity_of=rarity_of)
+        strip, verdict, slots = build_view(event, rarity_of=rarity_of)
         slots, verdict = apply_plan(slots, verdict, event, key)
         marks = plan_marks(event) if key is None else []
         out[plan_key_json(key)] = {
@@ -162,19 +162,21 @@ def plan_views(event: Any, rarity_of: RarityOf | None = None) -> dict[str, dict]
             # Canh bao thieu vang cua huong dang chon (plan-shortage.md); Moi huong khong xet.
             "shortage": shortages[key].to_dict() if key in shortages else None,
         }
+        if phraser is not None:               # cau thay the Gemini (chi doc cache); tat -> JSON y het cu
+            phraser.attach(out[plan_key_json(key)], event, strip, verdict, slots, key)
     return out
 
 
 def event_json(event: Any, choice: ChoiceVM | None, rarity_of: RarityOf | None = None,
-               read_t: dict[str, float] | None = None) -> dict:
+               read_t: dict[str, float] | None = None, phraser: Any = None) -> dict:
     """Mot moc (`AdviceReady`) -> JSON. `choice` = lua chon cua man so voi chinh moc nay.
     `read_t` = giay doc HUD thanh cong gan nhat cua tung truong (de web chi canh bao so that su cu)."""
     strip, verdict, slots, summary = panel_view(event, choice, rarity_of)
     hud = strip_json(strip)
     hud["read_t"] = {f: round(read_t[f], 2) for f in strip.stale if read_t and f in read_t}
-    by_plan = plan_views(event, rarity_of)
+    by_plan = plan_views(event, rarity_of, phraser)
     state = getattr(event, "state", None)
-    return {
+    out = {
         "t": round(float(event.t), 3),
         "stage": str(getattr(event, "stage", "")),
         "hud": hud,
@@ -191,6 +193,12 @@ def event_json(event: Any, choice: ChoiceVM | None, rarity_of: RarityOf | None =
         "state_note": str(getattr(event, "state_note", "") or ""),
         "latency_ms": {k: round(v, 1) for k, v in (getattr(event, "latency_ms", None) or {}).items()},
     }
+    if phraser is not None:
+        out["phrasing"] = phraser.flags
+        econ = (by_plan[ALL].get("strip_alt") or {}).get("gemini", {}).get("econ")
+        if econ is not None:
+            hud["econ_alt"] = {"gemini": econ}
+    return out
 
 
 def guess_json(event: Any, real: ChoiceVM | None) -> list[dict | None]:

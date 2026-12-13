@@ -1,0 +1,93 @@
+"""Client Gemini (P3), offline: `call` duoc tiem. JSON hong -> sua 1 lan; 429 -> model du phong; toi da 1 lan sua."""
+
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from src.phrasing import cache
+from src.phrasing.client import MAX_REPAIRS, Rephraser, build_prompt, parse
+from tests.test_phrasing_gate import good, make_input
+
+
+class Boom(Exception):
+    def __init__(self, code: int) -> None:
+        super().__init__(f"http {code}")
+        self.code = code
+
+
+def scripted(*steps):
+    """call(model, prompt): moi buoc la chuoi tra ve hoac Exception de nem; ghi lai (model, prompt)."""
+    calls: list[tuple[str, str]] = []
+    queue = list(steps)
+
+    def call(model: str, prompt: str) -> str:
+        calls.append((model, prompt))
+        step = queue.pop(0)
+        if isinstance(step, Exception):
+            raise step
+        return step
+    call.calls = calls  # type: ignore[attr-defined]
+    return call
+
+
+def test_first_try_pass_makes_one_call():
+    call = scripted(json.dumps(good()))
+    res = Rephraser("m1", call=call).run(make_input())
+    assert res.passed and res.first_try and not res.repaired and len(call.calls) == 1
+    assert res.output == good() and res.latency_ms >= 0
+
+
+def test_bad_json_is_repaired_once_with_the_violation_list():
+    call = scripted("khong phai json {", json.dumps(good()))
+    res = Rephraser("m1", call=call).run(make_input())
+    assert res.repaired and res.passed and not res.first_try
+    assert len(call.calls) == 2 and "khong phai JSON" in call.calls[1][1] and "khong phai json {" in call.calls[1][1]
+
+
+def test_gate_violation_is_listed_in_the_repair_prompt_then_passes():
+    bad = good()
+    bad["cards"][0]["lines"][0]["text"] = "Hợp Fast 8 vì cần sức mạnh giao tranh ngay, dù mới có 7 vàng"
+    call = scripted(json.dumps(bad), json.dumps(good()))
+    res = Rephraser("m1", call=call).run(make_input())
+    assert res.first_violations and res.first_failed == ["c0"] and res.passed and res.failed == []
+    assert "G2" in call.calls[1][1]
+
+
+def test_at_most_one_repair_then_the_block_is_reported_failed():
+    call = scripted("x", "y", "z")
+    res = Rephraser("m1", call=call).run(make_input())
+    assert MAX_REPAIRS == 1 and len(call.calls) == 2
+    assert not res.passed and res.output is None and "-" in res.failed
+
+
+@pytest.mark.parametrize("code", [429, 503])
+def test_retryable_error_falls_back_to_the_next_model(code):
+    call = scripted(Boom(code), json.dumps(good()))
+    res = Rephraser("m1", ["m2", "m3"], call=call).run(make_input())
+    assert [m for m, _ in call.calls] == ["m1", "m2"] and res.models == ["m2"] and res.passed
+
+
+def test_other_errors_and_exhausted_models_raise():
+    with pytest.raises(Boom):
+        Rephraser("m1", ["m2"], call=scripted(Boom(400))).run(make_input())
+    with pytest.raises(Boom):                       # het model du phong: nem loi cuoi
+        Rephraser("m1", ["m2"], call=scripted(Boom(429), Boom(429))).run(make_input())
+
+
+def test_prompt_carries_payload_and_rules_in_vietnamese():
+    prompt = build_prompt(make_input())
+    assert "c0i0" in prompt and "diễn đạt lại" in prompt.lower() and "Máu" in prompt and "max_line_chars" in prompt
+    assert parse('```json\n{"a": 1}\n```') == {"a": 1} and parse("oops") is None
+
+
+def test_cache_key_depends_on_payload_prompt_version_and_model(tmp_path):
+    p = make_input().payload()
+    base = cache.cache_key(p, "v1", "m")
+    assert base == cache.cache_key(json.loads(json.dumps(p)), "v1", "m")
+    assert len({base, cache.cache_key(p, "v2", "m"), cache.cache_key(p, "v1", "n"),
+                cache.cache_key({**p, "max_line_chars": 10}, "v1", "m")}) == 4
+    cache.save("t", {base: {"output": {}}}, tmp_path)
+    assert cache.load("t", tmp_path) == {base: {"output": {}}} and cache.load("missing", tmp_path) == {}
+    assert not list(tmp_path.glob("*.tmp"))

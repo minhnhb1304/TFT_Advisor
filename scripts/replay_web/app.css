@@ -142,7 +142,7 @@ button{font:inherit;color:inherit}
 .spd{height:24px;min-width:42px;justify-content:center}
 
 /* bang so sanh: cot va hang co dinh */
-.cmp{display:grid;grid-template-columns:120px repeat(3,minmax(0,1fr));grid-template-rows:48px 36px 54px minmax(54px,1fr);flex:1;min-height:194px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font-size:13px;overflow:hidden;transition:filter .2s}
+.cmp{display:grid;grid-template-columns:136px repeat(3,minmax(0,1fr));grid-template-rows:48px 36px 54px minmax(54px,1fr);flex:1;min-height:194px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font-size:13px;overflow:hidden;transition:filter .2s}
 .cmp > .row{display:contents}
 .cmp > :where(.row) > div{padding:0 14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;min-width:0}
 .cmp .h{border-top:0}
@@ -189,6 +189,10 @@ button{font:inherit;color:inherit}
 .short{color:var(--warn);font-weight:600}
 .seg button.on .short{color:inherit}
 .det{line-height:19px;font-size:13px}
+.cmp .phc{flex-direction:column;gap:4px;padding-left:8px;padding-right:8px}
+.cmp .selc .seg button,.cmp .phc .seg button{font-size:11.5px}
+.seg button[disabled]{opacity:.4;cursor:default}
+.chk{font-style:normal;font-weight:700;font-size:11px;color:var(--ok);margin-right:3px}
 
 /* hop thoai */
 dialog{margin:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--t1);padding:18px 20px;width:min(560px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.4)}

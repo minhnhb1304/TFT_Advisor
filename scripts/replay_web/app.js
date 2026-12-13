@@ -172,6 +172,8 @@ function wire() {
     const hd = e.target.closest(".h[data-k]");
     if (hd && $("cmp").classList.contains("lock")) { guessPick(+hd.dataset.k.slice(1)); return; }
     if (e.target.closest("#bDet")) { S.detail = !S.detail; sync(true); return; }
+    const ph = e.target.closest("#phr button");
+    if (ph) { if (!ph.disabled) { lsSet("replay-phrase", ph.dataset.mode); sync(true); } return; }
     const b = e.target.closest("#seg button");
     if (b) { S.sel = b.dataset.plan; lsSet("replay-plan", S.sel); sync(true); }
   });

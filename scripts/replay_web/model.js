@@ -7,6 +7,7 @@ export const S = {
   detail: false,         // "Chi tiet" diem
   guess: { on: false, picks: {} },   // W6 doan truoc: picks[stage] = o (0..2) nguoi xem doan; chi giu trong phien
   overlay: "compact",    // compact | off
+  phr: { on: false, phrasebook: false, mode: "template" },   // nut "Cau": chi hien khi server bat phrasing.replay_rewrite
   names: new Map(),
   status: { phase: "idle", done: 0, total: 0, message: "" },
 };
@@ -18,9 +19,17 @@ export function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /*
 export function setGame(game) {
   S.game = game;
   S.names = new Map();
+  S.phr.on = false;
   for (const sc of game.screens) for (const ev of sc.events) {
+    if (ev.phrasing) { S.phr.on = !!ev.phrasing.toggle; S.phr.phrasebook = !!ev.phrasing.phrasebook; }
     for (const s of ev.slots || []) if (s.api_name && s.name) S.names.set(s.api_name, s.name);
   }
+}
+// che do cau dang xem (template | phrasebook | gemini); so cau chua co -> mau
+export function phrMode() {
+  const m = lsGet("replay-phrase");
+  const mode = S.phr.on && ["phrasebook", "gemini"].includes(m) ? m : "template";
+  return mode === "phrasebook" && !S.phr.phrasebook ? "template" : mode;
 }
 export const nameOf = (api) => S.names.get(api) || prettyApi(api);
 

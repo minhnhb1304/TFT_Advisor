@@ -29,6 +29,7 @@ from ..replay.batch import native_fps, screen_events
 from ..replay.choice_source import DEFAULT_LABEL_DIR, ChoiceSource, plan_key_for_route
 from ..replay.scan import ScreenMarker, find_screens
 from . import serialize
+from .alt import Phraser
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE_DIR = ROOT / ".cache" / "replay_web"
@@ -81,7 +82,7 @@ def inputs_fingerprint(label: Path | None, root: Path = ROOT) -> str:
     """sha1(mtime + kich thuoc) cua moi thu lam doi ket qua ngoai video: code `src/`, `config/`, du lieu
     `data/*` (file cap 1) + `data/patches/`, va file nhan cua video (`picked`). Doi gi cache cung het gia tri."""
     files = [*root.glob("src/**/*.py"), *root.glob("config/*"), *root.glob("data/*"),
-             *root.glob("data/patches/**/*")]
+             *root.glob("data/patches/**/*"), *root.glob("data/reason_llm/*")]
     if label is not None:
         files.append(label)
     h = hashlib.sha1()
@@ -134,6 +135,7 @@ class ReplayService:
         self.patch_mode = patch
         self.cache_dir = Path(cache_dir)
         self._read_ts: dict[int, dict[str, float]] = {}
+        self._phraser: Any = None                   # Phraser (cau Gemini tu cache) khi phrasing.replay_rewrite bat
         self.label_dir = Path(label_dir)
         self.icon_dir = Path(icon_dir)
         self.web_icon_dir = Path(web_icon_dir) if web_icon_dir else None
@@ -345,6 +347,7 @@ class ReplayService:
         session = self._session(info)
         session.set_source(info.path.stem)
         session.force_refresh()
+        self._phraser = Phraser.load(info.path.stem)
         rarity_of = _rarity_of(session)
         choices = ChoiceSource.for_video(info.path, self.label_dir)
         stage_screen: dict[str, int] = {}
@@ -425,7 +428,7 @@ class ReplayService:
         pick = choices.pick_for(events[-1].t, events[-1].stage) if events else None
         reads = self._read_ts
         moc = [serialize.event_json(e, serialize.judge(e, choices.pick_for(e.t, e.stage)), rarity_of,
-                                    reads.get(id(e))) for e in events]
+                                    reads.get(id(e)), self._phraser) for e in events]
         final = moc[-1]["choice"] if moc else None
         guess = serialize.guess_json(events[0], serialize.choice_from_json(final)) if events else None
         screen = {**self._screen_stub(i, marker),

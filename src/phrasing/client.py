@@ -1,0 +1,159 @@
+"""Goi Gemini dien dat lai cac y (tang 2): prompt tieng Viet, thinking tat, temperature 0, JSON; model du phong
+khi 429/503 (nhu `augment_reader`); truot cong -> sua DUNG 1 lan voi danh sach vi pham.
+
+    Rephraser(model, fallbacks, call=None).run(gate_input) -> Result
+
+`call(model, prompt) -> str` tiem duoc (test offline). Day la noi duy nhat trong `src/phrasing` goi mang, va chi
+`scripts/rewrite_reasons.py` dung no - server replay chi doc cache.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import time
+from dataclasses import dataclass, field
+from typing import Any, Callable, Sequence
+
+from . import gate
+from .inputs import GateInput
+
+PROMPT_VERSION = "v2"
+RETRYABLE_CODES = (404, 429, 503)       # 404: model du phong da bi go khoi API
+MAX_REPAIRS = 1
+
+RULES = """Bạn là biên tập viên tiếng Việt cho công cụ gợi ý lõi nâng cấp trong Đấu Trường Chân Lý.
+Nhiệm vụ: DIỄN ĐẠT LẠI các ý bên dưới cho người chơi dễ hiểu. Chỉ diễn đạt lại, KHÔNG thêm ý, KHÔNG bỏ ý, KHÔNG đổi ý.
+
+Luật cứng (một máy kiểm tra sẽ loại cả khối nếu vi phạm):
+1. Mỗi ý có một id. MỌI id phải được trích đúng 1 lần, ở đúng 1 dòng. Một dòng được gộp TỐI ĐA 2 ý (ghi đủ id của nó); không gộp 3 ý trở lên.
+2. Giữ NGUYÊN mọi số và mọi tên (lõi, trang bị, tướng, tộc/hệ, Fast 9, Fast 8, Reroll). Không thêm số hay tên nào khác.
+3. Không nhắc tới tiêu chí nằm ngoài các ý được gộp (kinh tế, trang bị, Máu, tộc/hệ, hướng, cấp, nhịp, sức mạnh...).
+4. Giữ nguyên chiều của ý: ý tiêu cực (kém, thiếu, chậm, không hợp) vẫn phải tiêu cực; ý tích cực không được nghe như chê.
+5. Mỗi khối tối đa max_lines dòng, mỗi dòng tối đa max_line_chars ký tự. Nếu khối có nhiều ý hơn max_lines thì gộp từng cặp 2 ý gần nhau vào chung một dòng (nếu vẫn quá thì giữ ý quan trọng nhất ở dòng riêng, nhưng mỗi id vẫn phải được trích). Câu ngắn, bằng tiếng Việt đời thường.
+6. KHÔNG viết số điểm, dấu +/- trước số thập phân, mã tiếng Anh/camelCase, hay lời khẳng định quá mức ("chắc chắn", "luôn", "tốt nhất", "bắt buộc").
+7. Thuật ngữ theo client tiếng Việt: lõi (không viết augment), trang bị, trang bị thành phần / mảnh, Máu (không viết HP), Vàng, Cấp, Kinh nghiệm, tộc/hệ, Ấn, Búa Rèn, hàng chờ, vòng (không viết stage). Tên hướng giữ Fast 9 / Fast 8 / Reroll.
+8. Khối "edge" (nếu có): code đã viết sẵn phần đầu `head`. Bạn CHỈ viết phần đuôi `tail`, không lặp lại head. Đuôi mở bằng "vì ..." (lý do hơn) và có thể thêm ", dù kém hơn về ..." (đánh đổi). Không dùng từ mức khác như "gần ngang", "hơn hẳn", "vượt trội".
+
+Định dạng trả về: DUY NHẤT một object JSON, không markdown, chỉ gồm các khối có trong đầu vào:
+{"cards":[{"slot":0,"lines":[{"text":"...","ids":["c0i0","c0i1"]}]}],
+ "shared":{"lines":[{"text":"...","ids":["shi0"]}]}, "econ":{"lines":[...]}, "note":{"lines":[...]},
+ "edge":{"tail":"vì ...","ids":["edi0"]}}
+Khối c<N> -> một phần tử trong mảng "cards" với slot N. Khối sh -> khóa "shared", ec -> "econ", nt -> "note", edge -> "edge":
+các khóa này NGANG HÀNG với "cards" ở mức ngoài cùng, KHÔNG nằm trong mảng "cards".
+"""
+
+
+@dataclass
+class Result:
+    raw: list[str] = field(default_factory=list)          # moi lan goi (lan dau, lan sua)
+    output: Any = None                                    # JSON da parse cua lan cuoi (None neu hong)
+    first_violations: list[str] = field(default_factory=list)
+    violations: list[str] = field(default_factory=list)   # sau lan sua (neu co)
+    first_failed: list[str] = field(default_factory=list)  # khoi truot lan dau
+    failed: list[str] = field(default_factory=list)       # khoi truot cuoi cung
+    repaired: bool = False
+    latency_ms: float = 0.0
+    models: list[str] = field(default_factory=list)       # model that su tra loi tung lan
+
+    @property
+    def passed(self) -> bool:
+        return not self.violations
+
+    @property
+    def first_try(self) -> bool:
+        return not self.first_violations
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"raw": self.raw, "output": self.output, "first_violations": self.first_violations,
+                "violations": self.violations, "first_failed": self.first_failed, "failed": self.failed,
+                "passed": self.passed, "first_try": self.first_try, "repaired": self.repaired,
+                "latency_ms": round(self.latency_ms, 1), "models": self.models}
+
+
+def build_prompt(gi: GateInput) -> str:
+    return f"{RULES}\nĐẦU VÀO:\n{json.dumps(gi.payload(), ensure_ascii=False, indent=1)}\n"
+
+
+def repair_prompt(prompt: str, previous: str, violations: list[str]) -> str:
+    lines = "\n".join(f"- {v}" for v in violations[:12])
+    return (f"{prompt}\nKẾT QUẢ LẦN TRƯỚC:\n{previous}\n\nMÁY KIỂM TRA ĐÃ LOẠI VÌ:\n{lines}\n\n"
+            "Sửa đúng các lỗi trên (giữ nguyên phần đã đúng) rồi trả lại JSON đầy đủ.")
+
+
+def parse(raw: str) -> Any:
+    """JSON tu chuoi tra ve (bo hang rao ```); hong -> None."""
+    text = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", raw or "")
+    try:
+        return json.loads(text)
+    except ValueError:
+        return None
+
+
+def default_call(model: str, prompt: str) -> str:
+    """SDK Gemini: temperature 0, JSON, thinking TAT (3.x: thinking_level MINIMAL; 2.x: thinking_budget 0)."""
+    from ..utils.env import load_env  # noqa: PLC0415
+
+    load_env()
+    key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+    if not key:
+        raise RuntimeError("Thiếu GEMINI_API_KEY hoặc GOOGLE_API_KEY")
+    from google import genai  # noqa: PLC0415
+    from google.genai import types  # noqa: PLC0415
+
+    thinking = (types.ThinkingConfig(thinking_level=types.ThinkingLevel.MINIMAL) if re.search(r"gemini-3", model)
+                else types.ThinkingConfig(thinking_budget=0))
+    client = _clients.setdefault(key, genai.Client(api_key=key))
+    resp = client.models.generate_content(
+        model=model, contents=prompt,
+        config=types.GenerateContentConfig(temperature=0, response_mime_type="application/json",
+                                           thinking_config=thinking))
+    return getattr(resp, "text", "") or ""
+
+
+_clients: dict[str, Any] = {}
+
+
+class Rephraser:
+    def __init__(self, model: str, fallback_models: Sequence[str] = (),
+                 call: Callable[[str, str], str] | None = None) -> None:
+        self.models = (model, *fallback_models)
+        self.call = call or default_call
+
+    def _ask(self, prompt: str, res: Result) -> str:
+        """Thu model chinh roi du phong khi 429/503; loi khac / het model -> nem ra."""
+        for i, model in enumerate(self.models):
+            t0 = time.perf_counter()
+            try:
+                raw = self.call(model, prompt)
+            except Exception as exc:
+                res.latency_ms += (time.perf_counter() - t0) * 1000
+                if getattr(exc, "code", None) in RETRYABLE_CODES and i + 1 < len(self.models):
+                    continue
+                raise
+            res.latency_ms += (time.perf_counter() - t0) * 1000
+            res.models.append(model)
+            res.raw.append(raw)
+            return raw
+        raise RuntimeError("không còn model nào để thử")     # khong toi duoc
+
+    def _check(self, raw: str, gi: GateInput) -> tuple[Any, list[gate.Violation]]:
+        out = parse(raw)
+        if out is None:
+            return None, [gate.Violation("G1", "-", "dau ra khong phai JSON")]
+        return out, gate.check(out, gi)
+
+    def run(self, gi: GateInput) -> Result:
+        res = Result()
+        prompt = build_prompt(gi)
+        raw = self._ask(prompt, res)
+        res.output, found = self._check(raw, gi)
+        res.first_violations, res.first_failed = [str(v) for v in found], sorted(gate.failed_blocks(found))
+        res.violations, res.failed = res.first_violations, res.first_failed
+        for _ in range(MAX_REPAIRS if found else 0):
+            raw = self._ask(repair_prompt(prompt, raw, res.first_violations), res)
+            res.repaired = True
+            res.output, found = self._check(raw, gi)
+            res.violations, res.failed = [str(v) for v in found], sorted(gate.failed_blocks(found))
+        return res

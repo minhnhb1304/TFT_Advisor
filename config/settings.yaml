@@ -91,3 +91,16 @@ vision:
   enable_gemini_vision: true
   vote_window: 5
 
+
+phrasing:
+  # Gemini dien dat lai cau ly do sau cong kiem tat dinh (local_docs/plan-reason-phrasing.md).
+  # Mac dinh TAT: diem / thu hang khong bao gio phu thuoc cac co nay.
+  phrasebook: false          # tang 1: so cau duyet tay (chua co)
+  replay_rewrite: false      # tang 2: replay web DOC cache data/reason_llm (khong goi mang)
+  live_rewrite: false        # tang 3: overlay live
+  show_toggle: true          # nut "Cau: Mau / So cau / Gemini" tren replay web
+  model: gemini-3.5-flash-lite
+  fallback_models: [gemini-3.1-flash-lite]
+  live_settle_ms: 600
+  live_swap_window_s: 3.0
+  max_line_chars: 90

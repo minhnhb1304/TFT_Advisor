@@ -1,9 +1,15 @@
 // Ve giao dien tu (man, moc): panel ket luan, bang 3 cot, cot man, chip tren video.
-import { S, nameOf, planData, judged, reScored, bandShown, hidden, guessOf, guessTally } from "./model.js";
+import { S, nameOf, planData, judged, reScored, bandShown, hidden, guessOf, guessTally, phrMode } from "./model.js";
 import { $, esc, fmt, sgn, iconHtml, put, flash, flashState, PLANS, PLAN_LABEL, PLAN_NAME, ROUTE_LABEL, BAND_COLOR } from "./util.js";
 
 const CELLS = ["h", "s", "p", "r"];
 const setq = (el, html) => { if (el.innerHTML !== html) el.innerHTML = html; };
+
+// ---- cau Gemini (chi khi nut "Cau" = Gemini va server co ban da qua cong); thieu -> cau mau ----
+const CHK = '<i class="chk" title="Đã kiểm: qua cổng kiểm tất định">✓</i>';
+const gem = (alt) => (phrMode() === "gemini" && alt && alt.gemini ? alt.gemini : null);
+const linesHtml = (lines, sep = " · ") => lines.map((l) => (l.src === "gemini" ? CHK : "") + esc(l.text)).join(sep);
+const linesText = (lines, sep = " · ") => lines.map((l) => l.text).join(sep);
 
 // ---- khung bang: dung 1 lan, sau do chi doi noi dung tung o (khong xe dich) ----
 export function buildCmp() {
@@ -14,7 +20,9 @@ export function buildCmp() {
   h += '<div class="row" role="row"><div class="lab" role="rowheader" id="labS">Điểm</div>' + cells("s") + "</div>";
   h += '<div class="row" role="row"><div class="lab selc" role="rowheader"><span class="lab" id="labP">Hợp hướng</span><div class="seg" id="seg" role="group" aria-label="Chọn hướng">' +
     ["all", "fast9", "fast8", "reroll"].map((k) => `<button data-plan="${k}" title="${PLAN_LABEL[k]}" aria-pressed="false">${k === "all" ? "Mọi" : PLAN_LABEL[k]}</button>`).join("") + "</div></div>" + cells("p") + "</div>";
-  h += '<div class="row" role="row"><div class="lab rsc" role="rowheader" id="labR">Lý do</div>' + cells("r", "rsc") + "</div>";
+  h += '<div class="row" role="row"><div class="lab rsc phc" role="rowheader"><span id="labR">Lý do</span><div class="seg" id="phr" role="group" aria-label="Kiểu câu" hidden>' +
+    [["template", "Mẫu", "Câu mẫu của engine"], ["phrasebook", "Sổ", "Sổ câu đã duyệt (chưa có)"], ["gemini", "AI", "Gemini diễn đạt lại, đã qua cổng kiểm (✓)"]]
+      .map(([k, t, tip]) => `<button data-mode="${k}" title="${tip}" aria-pressed="false">${t}</button>`).join("") + "</div></div>" + cells("r", "rsc") + "</div>";
   $("cmp").innerHTML = h;
   new ResizeObserver(fitReasons).observe($("cmp"));
 }
@@ -115,18 +123,20 @@ export function renderPanel(scr, ev, idle, t) {
   $("vline").title = $("vline").textContent;
   const pd = planData(ev);
   put($("head"), ev ? headHtml(scr, ev, idle) : '<span class="muted">Đang phân tích…</span>');
-  const edge = ev && pd && pd.verdict && !hidden(scr) ? (pd.verdict.edge || "") : "";
+  const edgeAlt = ev && pd && pd.verdict && !hidden(scr) ? gem(pd.verdict.edge_alt) : null;
+  const edge = edgeAlt ? edgeAlt.text : ev && pd && pd.verdict && !hidden(scr) ? (pd.verdict.edge || "") : "";
   // Thieu vang theo huong dang chon (plan-shortage.md): chi khi da chon F9/F8/R, Moi huong khong xet.
   const short = ev && pd && pd.shortage && S.sel !== "all" && !hidden(scr) ? pd.shortage.text : "";
   // Dong 2 dong: canh bao ngan ("thieu 24 vang") dung TRUOC de khong bi cat; cau day du o tooltip.
   const shortTag = short ? `<span class="short">⚠ thiếu ${esc(pd.shortage.missing)} vàng</span>` : "";
-  put($("why"), shortTag + (shortTag && edge ? " · " : "") + esc(edge));
+  put($("why"), shortTag + (shortTag && edge ? " · " : "") + (edgeAlt ? linesHtml([edgeAlt]) : esc(edge)));
   $("why").title = hidden(scr) ? "" : [edge, short && "⚠ " + short, ev && ev.summary].filter(Boolean).join("\n");
   put($("hud"), ev ? hudHtml(ev.hud, ev.t, scr) : ["Cấp", "Vàng", "Máu", "Chuỗi", "Đổi thẻ", "Thời điểm"].map((l) => `<div><span>${l}</span><b class="num muted">—</b></div>`).join(""));
   const held = ev ? ev.held || [] : [];
   put($("held"), held.length ? held.map((a) => `<span class="it" title="${esc(nameOf(a))}">${iconHtml(a, nameOf(a))}<span class="ell">${esc(nameOf(a))}</span></span>`).join("") : `<span class="none">${ev ? "Chưa có" : "—"}</span>`);
-  const tips = ev && !hidden(scr) ? (ev.hud.econ || ev.state_note || "") : "";
-  put($("tips"), esc(tips));
+  const econAlt = ev && !hidden(scr) ? gem(ev.hud.econ_alt) : null;
+  const tips = econAlt ? linesText(econAlt) : ev && !hidden(scr) ? (ev.hud.econ || ev.state_note || "") : "";
+  put($("tips"), econAlt ? linesHtml(econAlt) : esc(tips));
   $("tips").title = tips;
 }
 const fmtT = (t) => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
@@ -150,6 +160,13 @@ export function renderCmp(scr, ev, idle) {
   $("labS").textContent = S.detail ? "Gốc" : "Điểm";
   $("labP").textContent = S.detail ? "Hướng" : "Hợp hướng";
   $("labR").textContent = S.detail ? "Lõi · khác" : "Lý do";
+  const mode = phrMode();
+  $("phr").hidden = !S.phr.on;
+  document.querySelectorAll("#phr button").forEach((b) => {
+    b.setAttribute("aria-pressed", b.dataset.mode === mode);
+    b.classList.toggle("on", b.dataset.mode === mode);
+    b.disabled = b.dataset.mode === "phrasebook" && !S.phr.phrasebook;
+  });
   document.querySelectorAll("#seg button").forEach((b) => {
     const k = b.dataset.plan, on = k === S.sel;
     b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
@@ -187,8 +204,9 @@ export function renderCmp(scr, ev, idle) {
     } else {
       put(sc, sl.score == null ? '<span class="muted">—</span>' : `<b class="num sc">${fmt(sl.score)}</b><span class="mini"><i style="width:${Math.max(0, Math.min(1, sl.score)) * 100}%"></i></span><span class="muted num rk">#${sl.rank ?? "–"}</span>`);
       put(pc, '<span class="pl">' + PLANS.map(([k, lb]) => { const v = planHit[k]; return `<i class="${v && v.action === "CHỌN" && v.slot === j ? "" : "off"}">${lb}</i>`; }).join("") + "</span>");
-      const why = sl.unread ? `Chưa đọc được${sl.raw_text ? ": “" + sl.raw_text + "”" : ""}` : (sl.reasons || []).join(" · ") || "—";
-      put(rc, `<span class="rs cl2${sl.unread ? " raw" : ""}" title="${esc(why)}">${esc(why)}</span>`);
+      const alt = sl.unread ? null : gem(sl.reasons_alt);
+      const why = sl.unread ? `Chưa đọc được${sl.raw_text ? ": “" + sl.raw_text + "”" : ""}` : alt && alt.length ? linesText(alt) : (sl.reasons || []).join(" · ") || "—";
+      put(rc, `<span class="rs cl2${sl.unread ? " raw" : ""}" title="${esc(why)}">${alt && alt.length ? linesHtml(alt) : esc(why)}</span>`);
     }
   }
 }

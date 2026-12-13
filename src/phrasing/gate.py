@@ -3,7 +3,7 @@
     check(output, inputs) -> list[Violation]        # rong = qua cong; khong goi mang, khong doc file
 
 Dau ra: {"cards":[{"slot":0,"lines":[{"text","ids"}]}], "shared":{"lines":[..]}, "econ":{..}, "note":{..},
-         "edge":{"tail","ids"}}. Moi dong co the nhac NHIEU id (O4) - moi id khong khoa dung 1 lan trong khoi.
+         "edge":{"tail","ids"}}. Moi dong nhac toi da 2 id (O4) - moi id khong khoa dung 1 lan trong khoi.
 G1 luoc do (<= max_lines, id la/khoa/lap/thieu)  G2 so  G3 ten  G4 tieu chi  G5 dau  G6 so sanh (duoi)
 G7 tu cam  G8 do dai. Truot -> thay the CA KHOI do bang cau mau (`failed_blocks`), khong sua mot phan.
 """
@@ -23,6 +23,7 @@ TOP_KEYS = {"shared": "sh", "econ": "ec", "note": "nt"}
 NAME_SLOTS = ("name", "runner", "partner", "trait", "plan")
 NUMBER = re.compile(r"\d+\s?[-–]\s?\d+|\d+(?:[.,]\d+)?")
 FAST = re.compile(r"Fast\s?\d")
+MAX_MERGE = 2                  # mot dong gop toi da 2 y (O4 sua 2026-12-14)
 
 
 @dataclass(frozen=True)
@@ -109,6 +110,8 @@ def _check_lines(where: str, rows: list[tuple[str, Any]], ideas: dict[str, Idea]
             v("G1", "dong rong")
         if not ids:
             v("G1", f"dong khong trich id: {text[:40]!r}")
+        if len(ids) > MAX_MERGE:
+            v("G1", f"dong gop {len(ids)} y > {MAX_MERGE}: {text[:40]!r}")
         for i in ids:
             if not isinstance(i, str) or i not in ideas:
                 v("G1", f"id la: {i!r}")
@@ -131,7 +134,8 @@ def _check_line(where: str, text: str, used: list[Idea], max_chars: int, out: li
     found, clean = scrub(text)
     want_names = set().union(*(names_of(i) for i in used))
     own = " ".join(i.text for i in used)
-    limit = max(max_chars, int(len(own) * 1.15))      # cau mau da dai hon tran thi cho phep ~+15%
+    longest = max(len(i.text) for i in used)
+    limit = max(max_chars, int(longest * 1.15))       # cau mau da dai hon tran thi cho phep ~+15% (theo y DAI NHAT)
     if len(text) > limit:
         v("G8", f"{len(text)} ky tu > {limit}")
     have, want = numbers(text), set().union(*(numbers(i.text) for i in used))

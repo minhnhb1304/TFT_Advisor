@@ -81,6 +81,18 @@ DEFAULTS: dict[str, Any] = {
         "enable_gemini_vision": True,
         "vote_window": 5,
     },
+    # Gemini dien dat lai cau ly do sau cong kiem (plan-reason-phrasing.md). Mac dinh TAT het.
+    "phrasing": {
+        "phrasebook": False,
+        "replay_rewrite": False,
+        "live_rewrite": False,
+        "show_toggle": True,
+        "model": "gemini-3.5-flash-lite",
+        "fallback_models": ["gemini-3.1-flash-lite"],
+        "live_settle_ms": 600,
+        "live_swap_window_s": 3.0,
+        "max_line_chars": 90,
+    },
 }
 
 
@@ -164,6 +176,10 @@ class Settings:
     @property
     def gemini_timeout_s(self) -> float:
         return float(self.get("vision", "gemini_timeout_s", 6.0))
+
+    @property
+    def phrasing(self) -> dict[str, Any]:
+        return {**DEFAULTS["phrasing"], **(self.data.get("phrasing") or {})}
 
     @property
     def vote_window(self) -> int:
