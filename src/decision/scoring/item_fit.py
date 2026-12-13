@@ -20,6 +20,7 @@ from __future__ import annotations
 from collections import Counter
 
 from ...game_state.models import GameState
+from ...knowledge import vi_names
 from ...knowledge.augment_features import GRANT_KIND, AugmentFeature
 from .board_fit import component_key
 from .types import ComponentScore, ScoringConfig, clamp01, neutral
@@ -31,6 +32,9 @@ COMPLETED_GRANTS = {k for k, kind in GRANT_KIND.items() if kind == "completed"}
 
 # Truong `GameState.unread` khi chua doc duoc do: ItemFit trung tinh.
 ITEMS_UNREAD = "items"
+# Doc duoc do nhung con o khong nhan ra (ItemTracker.uncertain > 0): diem giu nguyen,
+# cau chu KHONG ke so mon vi so do co the thieu.
+ITEMS_PARTIAL = "items_partial"
 
 # Do dang cam dien hinh theo stage, tinh bang manh (do da ghep = 2). Trung vi
 # 9 video dev doc bang bo doc that (2026-12-12): 2-1 ~3, 3-2 ~6, 4-2 ~12.
@@ -71,47 +75,49 @@ class ItemFitScorer:
         self, api_name: str, feature: AugmentFeature | None, state: GameState
     ) -> ComponentScore:
         if feature is None:
-            return neutral(NAME, "Không có dữ liệu đặc trưng cho augment này")
+            return neutral(NAME, "Không có dữ liệu về lõi này")
         if not feature.item_grants:
-            return neutral(NAME, "Không tặng trang bị — không tính điểm trang bị")
+            return neutral(NAME, "Không tặng trang bị")
         if ITEMS_UNREAD in state.unread:
-            return neutral(NAME, "Chưa đọc được đồ — không tính điểm trang bị")
+            return neutral(NAME, "Chưa đọc được trang bị")
 
         held = Counter(component_key(c) for c in state.item_components)
         best_value = 0.0
         best_reason = ""
 
         for grant in feature.item_grants:
-            if grant in COMPLETED_GRANTS:
-                value, reason = self.completed, "Tặng item hoàn chỉnh"
-            elif grant in GENERIC_GRANTS:
-                value, reason = self.generic, f"Tặng trang bị dạng {grant}"
+            if grant in COMPLETED_GRANTS or grant in GENERIC_GRANTS:
+                value = self.completed if grant in COMPLETED_GRANTS else self.generic
+                reason = f"Tặng {vi_names.item(grant)}"
             elif held.get(component_key(grant), 0) % 2 == 1:
                 # Dang le loi mot cai - them cai nua la ghep duoc ngay.
                 value = self.exact
-                reason = f"Tặng {grant} — đang lẻ đúng 1 cái, ghép được ngay"
+                reason = f"Tặng {vi_names.item(grant)}, ghép ngay với cái đang lẻ"
             else:
                 value = self.exact * 0.75
-                reason = f"Tặng {grant} — component cụ thể, dùng được"
+                reason = f"Tặng {vi_names.item(grant)}"
 
             if value > best_value:
                 best_value, best_reason = value, reason
 
         deviation = self.deviation(state)
-        if api_name in self.scales_with_items:
+        scales = api_name in self.scales_with_items
+        if scales:
             deviation = max(self.min_deviation, -deviation)
-            best_reason += " — mạnh lên theo số đồ đang cầm"
         score = clamp01(0.5 + 0.5 * best_value * deviation)
 
-        context = (
-            f"đang có {len(state.item_components)} mảnh + "
-            f"{len(state.completed_items)} item hoàn chỉnh, "
-            f"điển hình ở stage {state.stage_number} ~{self.typical(state):g} mảnh"
-        )
+        if scales:
+            best_reason += ", mạnh lên theo số trang bị đang có"
+        elif ITEMS_PARTIAL not in state.unread:
+            # Chi noi so mon khi do doc duoc tron ven; lech dien hinh noi bang chu, khong "~12".
+            done, parts = len(state.completed_items), len(state.item_components)
+            raw = self.deviation(state)
+            word = "đang thiếu" if raw >= 0.25 else ("đã dư" if raw <= -0.25 else "đang đủ")
+            best_reason += f", bạn {word} trang bị ({done} hoàn chỉnh, {parts} thành phần)"
         return ComponentScore(
             NAME,
             score,
-            f"{best_reason} ({context})",
+            best_reason,
             {
                 "grants": feature.item_grants,
                 "deviation": round(deviation, 3),

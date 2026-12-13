@@ -67,7 +67,7 @@ def test_render_text_contains_name_and_score() -> None:
     ranking = _advisor().rank(["A"], GameState(stage="2-1"))
     text = render_text(build_rows(ranking))
     assert "Augment A" in text
-    assert f"{ranking.entries[0].total:.3f}" in text
+    assert f"{ranking.entries[0].total:.3f}".replace(".", ",") in text
 
 
 # --- Dong hanh dong cho khuyen nghi doi the (SPEC 3.5.5) --------------------

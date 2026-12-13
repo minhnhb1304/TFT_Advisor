@@ -49,7 +49,7 @@ OFFER = ["BDAY", "XP", "COMBAT"]
 
 def test_fast9_group_label_plans_and_value():
     table = PlanLabelTable({"labels": {"BDAY": "fast9"}})
-    assert table.group("BDAY", BDAY) == FAST9 and GROUP_LABELS[FAST9] == "Fast9" and GROUP_LABELS[FAST] == "Fast8/9"
+    assert table.group("BDAY", BDAY) == FAST9 and GROUP_LABELS[FAST9] == "Fast 9" and GROUP_LABELS[FAST] == "Fast 8/9"
 
 
 def test_seeded_labels():
@@ -75,7 +75,7 @@ def test_seeded_labels():
 
 def test_fast9_card_shows_only_when_a_card_belongs_to_it():
     got = {c.group: c for c in engine({"labels": {"BDAY": "fast9"}}).rank_by_plan(OFFER, state()).cards}
-    assert got[FAST9].entry.api_name == "BDAY" and got[FAST9].label == "Fast9"
+    assert got[FAST9].entry.api_name == "BDAY" and got[FAST9].label == "Fast 9"
     assert got[FAST].entry.api_name == "XP"
     assert FAST9 not in {c.group for c in engine().rank_by_plan(OFFER, state()).cards}   # khong muon the khac
 

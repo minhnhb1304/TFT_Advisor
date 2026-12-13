@@ -84,10 +84,10 @@ def analyze(comp: MetaComp, state: GameState, enabled: bool = False) -> ContestR
 
     if contesting:
         reason = (
-            f"{len(contesting)} đối thủ đang tranh {comp.name} "
+            f"{len(contesting)} người chơi khác cũng đang đi {comp.name} "
             f"(vị trí {', '.join(str(s) for s in contesting)})"
         )
     else:
-        reason = f"Không ai tranh {comp.name} trong {len(boards)} board đọc được"
+        reason = f"Không ai khác đi {comp.name} trong {len(boards)} bàn cờ đọc được"
 
     return ContestResult(comp.name, contesting, score, confidence, reason)

@@ -202,17 +202,17 @@ def xp_parity_note(state: GameState, target_level: int, economy: Mapping[str, An
     passive = int(economy.get("passive_xp_per_round", 2))
     waste = xp_overshoot(need, economy)
     if waste == 0:
-        return 0, f"XP chẵn — lên {target_level} bây giờ không dư XP"
+        return 0, f"Lên cấp {target_level} bây giờ không dư Kinh nghiệm"
     gold_per_xp = int(economy.get("gold_per_buy", 4)) / int(economy.get("xp_per_buy", 4))
     waste_gold = round(waste * gold_per_xp)
     rolls = waste_gold // int(economy.get("reroll_cost", 2))
-    cost = f"{waste_gold} vàng" + (f" = {rolls} lượt roll" if rolls else "")
+    cost = f"{waste_gold} vàng" + (f", bằng {rolls} lần làm mới" if rolls else "")
     if need > passive and xp_overshoot(need - passive, economy) == 0:
         return waste, (
-            f"XP lẻ — lên {target_level} bây giờ dư {waste} XP ({cost}); "
-            f"vòng sau +{passive} XP sẽ chẵn"
+            f"Lên cấp {target_level} bây giờ dư {waste} Kinh nghiệm, phí {cost}; "
+            f"chờ vòng sau sẽ vừa đủ"
         )
-    return waste, f"XP lẻ — lên {target_level} dư {waste} XP ({cost}), chờ thêm vòng cũng không chẵn"
+    return waste, f"Lên cấp {target_level} dư {waste} Kinh nghiệm, phí {cost}; chờ thêm vòng cũng vẫn dư"
 
 
 def xp_table_mismatch(state: GameState, economy: Mapping[str, Any]) -> str:
@@ -221,8 +221,8 @@ def xp_table_mismatch(state: GameState, economy: Mapping[str, Any]) -> str:
     if not state.xp_needed or expected is None or expected == state.xp_needed:
         return ""
     return (
-        f"Bảng XP lệch client: cấp {state.level}→{state.level + 1} trên màn hình cần "
-        f"{state.xp_needed}, bảng ghi {expected} — đang dùng số trên màn hình"
+        f"Bảng Kinh nghiệm lệch client: cấp {state.level} lên {state.level + 1} trên màn hình cần "
+        f"{state.xp_needed}, bảng ghi {expected}; đang dùng số trên màn hình"
     )
 
 
@@ -265,27 +265,27 @@ def pivot_readiness(
     deadline = stage_index(str(rule["deadline"]))
 
     if state.level >= target:
-        return PivotReadiness(True, 1.0, f"Đã lên cấp {target} — board phải là đội hình thật")
+        return PivotReadiness(True, 1.0, f"Đã lên cấp {target}, giờ phải ra đội hình chính")
     if now >= deadline:
-        return PivotReadiness(True, 1.0, f"Đã tới {rule['deadline']} — muộn nhất phải xoay bài")
+        return PivotReadiness(True, 1.0, f"Đã tới vòng {rule['deadline']}, muộn nhất phải đổi sang đội hình chính")
     if now < start:
         return PivotReadiness(
             False,
             0.0,
-            f"Chưa tới giai đoạn xoay bài ({rule['window_start']}) — "
-            "giữ board mạnh bất kỳ để giữ máu và tích tiền",
+            f"Chưa tới lúc đổi sang đội hình chính (vòng {rule['window_start']}): "
+            "giữ đội hình mạnh bất kỳ để giữ Máu và tích vàng",
         )
 
     level_gold = gold_to_level(state, target, economy)
     unit_gold = sum(unit_costs.get(u, 0) for u in missing_units)
     need = level_gold + unit_gold
     value = 1.0 if need <= 0 else clamp01(state.gold / need)
-    verdict = "đủ tiền xoay bài" if value >= 1.0 else f"thiếu {need - state.gold} vàng"
-    xp_source = "thanh XP" if state.xp_needed else "bảng XP"
+    verdict = "đủ vàng đổi đội hình" if value >= 1.0 else f"thiếu {need - state.gold} vàng"
+    xp_source = "thanh Kinh nghiệm" if state.xp_needed else "bảng Kinh nghiệm"
     reason = (
-        f"Trong giai đoạn xoay bài (muộn nhất {rule['deadline']}): có {state.gold}/{need} vàng, "
-        f"{verdict} (lên {target}: {level_gold} theo {xp_source}, mua tướng: {unit_gold}; "
-        "chưa tính tiền roll)"
+        f"Đang trong lúc đổi sang đội hình chính, muộn nhất vòng {rule['deadline']}: "
+        f"có {state.gold} trên {need} vàng cần, {verdict}. Lên cấp {target} tốn {level_gold} vàng "
+        f"theo {xp_source}, mua tướng {unit_gold} vàng, chưa tính tiền làm mới"
     )
     waste, parity = xp_parity_note(state, target, economy)
     notes = [n for n in (parity, xp_table_mismatch(state, economy)) if n]

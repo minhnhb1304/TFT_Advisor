@@ -67,7 +67,10 @@ def build_rows(ranking: Any, min_confidence: float = 0.75) -> list[PanelRow]:
                 rank=i,
                 name=entry.name,
                 score=entry.total,
-                reasons=list(entry.reasons)[:MAX_REASONS],
+                # Moi y mot dong: reason co the gop hai y bang " · "; gioi han dem theo Y.
+                reasons=list(dict.fromkeys(
+                    i.strip() for r in entry.reasons for i in str(r).split(" · ") if i.strip()
+                ))[:MAX_REASONS],
                 ambiguous=entry.ambiguous,
                 low_confidence=low_conf,
                 badges=badges,
@@ -114,8 +117,8 @@ def build_plan_rows(plan_advice: Any) -> list[PlanRowVM]:
     for line in getattr(plan_advice, "lines", None) or []:
         detail = line.plan_fit.detail or {}
         eco, power = bool(detail.get("eco")), bool(detail.get("power"))
-        cost = "kinh tế · cần full bài" if eco and not power else (
-            "combat · full form là đủ" if power and not eco else "")
+        cost = "lõi kinh tế, cần nâng sao đội hình mới mạnh" if eco and not power else (
+            "lõi sức mạnh, đủ đội hình là mạnh" if power and not eco else "")
         rows.append(PlanRowVM(
             labels=[p.label for p in line.plans], keys=[p.key for p in line.plans],
             name=line.entry.name, cost=cost, warnings=list(line.warnings),
@@ -137,13 +140,12 @@ def build_reroll_line(advice: Any) -> str:
         return ""
     label = ACTION_LABELS.get(advice.action, advice.action)
     mark = "" if advice.evidence == "measured" else " ?"
-    gain = f"  (+{advice.expected_gain:.3f})" if advice.action == "REROLL" else ""
     keep = (
         f", giữ ô {advice.fallback_slot + 1}"
         if advice.action == "REROLL"
         else ""
     )
-    return f"▶ {label} ô {advice.target_slot + 1}{keep}{gain}{mark}"
+    return f"▶ {label} ô {advice.target_slot + 1}{keep}{mark}"
 
 
 def render_text(rows: list[PanelRow], advice: Any = None,
@@ -163,7 +165,7 @@ def render_text(rows: list[PanelRow], advice: Any = None,
         lines.append(f"[{' / '.join(plan.labels)}] → {plan.name}{cost}{warn}")
     for row in rows:
         badge = f"  [{' · '.join(row.badges)}]" if row.badges else ""
-        lines.append(f"{row.rank}. {row.name}  {row.score:.3f}{badge}")
+        lines.append(f"{row.rank}. {row.name}  " + f"{row.score:.3f}".replace(".", ",") + badge)
         lines.extend(f"     - {r}" for r in row.reasons)
     return "\n".join(lines)
 
@@ -311,7 +313,7 @@ def create_panel(parent: Any = None):
             painter.drawText(22, y + 15, f"#{row.rank}  {row.name}")
             painter.drawText(QtCore.QRectF(14, y - 2, width - 8, 24),
                              QtCore.Qt.AlignmentFlag.AlignRight | QtCore.Qt.AlignmentFlag.AlignVCenter,
-                             f"{row.score:.2f}")
+                             f"{row.score:.2f}".replace(".", ","))
             painter.setFont(self.font())
             y += 26
 

@@ -16,6 +16,7 @@ from itertools import permutations
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
+from ...knowledge import vi_names
 from ...knowledge.augment_features import AugmentFeature
 from .plan_fit import DEFAULT_COMBO_STRENGTH, eco_only, is_eco
 
@@ -98,12 +99,12 @@ class ComboTable:
             h = self._partner(rule, cand, held)
             if h is not None:
                 delta += strength[rule["strength"]]
-                reasons.append(f"combo với {h.name or h.api_name}: {rule['reason']}")
+                reasons.append(f"Hợp với {vi_names.augment(h.api_name, h.name)} đã có: {rule['reason']}")
         for rule in self.conflicts:
             h = self._partner(rule, cand, held)
             if h is not None:
                 delta -= strength[rule["strength"]]
-                reasons.append(f"kị {h.name or h.api_name}: {rule['reason']}")
+                reasons.append(f"Kị {vi_names.augment(h.api_name, h.name)} đã có: {rule['reason']}")
 
         rule = self.eco_pair
         if rule and plan_key in rule["avoid_plans"]:
@@ -121,8 +122,11 @@ class ComboTable:
             conditional = {c["api"] for c in rule.get("conditional") or ()}
             covers = [set() if f.api_name in conditional else axes(f)
                       for f in (held[0], held[1], cand)]
-            if any(all(ax in c for ax, c in zip(order, covers))
-                   for order in permutations(TRIAD_AXES)):
+            # 2 loi da cam phu du 3 truc (vd Seraphim's Staff = trang bi + sat thuong, + 1 loi kinh te)
+            # -> bo da du, loi 3 khong lap o nao (nguoi choi 2026-12-13, minh_06 4-2).
+            full = covers[0] | covers[1] >= set(TRIAD_AXES)
+            if not full and any(all(ax in c for ax, c in zip(order, covers))
+                                for order in permutations(TRIAD_AXES)):
                 delta += strength[rule["strength"]]
                 reasons.append(rule["reason"])
 

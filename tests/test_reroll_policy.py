@@ -371,7 +371,7 @@ def test_uncalibrated_pool_still_returns_a_concrete_action() -> None:
     advice = build_advice(views(0.1, 0.4, 0.6), RerollState(), p, RerollTuning(), 2)
     assert advice.action in ("PICK", "REROLL")
     assert advice.evidence == "uncalibrated"
-    assert "chưa quy ra placement" in advice.reason
+    assert "chưa quy ra thứ hạng" in advice.reason
 
 
 def test_uncalibrated_and_measured_pools_agree_on_the_action() -> None:
@@ -417,7 +417,7 @@ def test_ambiguous_slot_straddling_the_threshold_falls_back_to_pick() -> None:
     advice = build_advice(v, RerollState((False, False, True)), p, RerollTuning(), 4)
     assert advice.action == "PICK"
     assert advice.ambiguous
-    assert "KHÔNG PHÂN BIỆT ĐƯỢC" in advice.reason
+    assert "chưa chắc đọc đúng thẻ" in advice.reason
 
 
 def test_ambiguous_slot_that_does_not_change_the_decision_is_acted_on() -> None:

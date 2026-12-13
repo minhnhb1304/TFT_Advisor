@@ -29,6 +29,7 @@ from dataclasses import dataclass, field
 from typing import Any, Mapping
 
 from ..game_state.models import GameState
+from ..knowledge import vi_names
 from ..knowledge.comp_database import CompDatabase, MetaComp
 from .comp_signals import (
     FAST_ARCHETYPES,
@@ -111,12 +112,12 @@ class CompScore:
     def transition_guide(self) -> str:
         """Huong chuyen tiep: giu gi, tim gi, ban bao nhieu."""
         if not self.missing_units:
-            return "Đã đủ đội hình lõi — tập trung nâng sao và trang bị"
+            return "Đã đủ tướng chính của đội hình, giờ nâng sao và lên trang bị"
         need = ", ".join(self.missing_units[:4])
         if self.archetype in FAST_ARCHETYPES and not self.pivoted:
-            return f"Khi xoay bài tìm: {need}"
-        tail = f"; cần bán {self.sell_count} đơn vị" if self.sell_count else ""
-        return f"Cần thêm: {need}{tail}"
+            return f"Khi đổi sang đội hình chính, tìm: {need}"
+        tail = f", phải bán {self.sell_count} tướng" if self.sell_count else ""
+        return f"Cần thêm tướng: {need}{tail}"
 
 
 @dataclass
@@ -206,14 +207,14 @@ class CompSelector:
         target = item_profile(comp.core_items, (), self.recipes, weight)
 
         if target.ap_share is None:
-            type_score, reason = 0.0, "Không có dữ liệu đồ tấn công của đội hình"
+            type_score, reason = 0.0, "Chưa có dữ liệu trang bị của đội hình này"
         elif player.mass == 0:
-            type_score, reason = 0.0, "Chưa có đồ tấn công — đồ chưa nói lên hướng"
+            type_score, reason = 0.0, "Chưa có trang bị sát thương nào nên chưa biết hợp đội hình nào"
         else:
             match = 1.0 - abs(player.ap_share - target.ap_share)
             confidence = clamp01(player.mass / float(tune["full_mass"]))
             type_score = max(0.0, match - 0.5) * 2.0 * confidence
-            reason = f"Đồ đang nghiêng {player.lean}, đội hình cần {target.lean}"
+            reason = f"Trang bị của bạn thiên {player.lean}, đội hình này cần {target.lean}"
 
         exact_weight = float(tune["exact_match_weight"])
         score = (1.0 - exact_weight) * type_score + exact_weight * self.item_score(comp, state)
@@ -234,13 +235,13 @@ class CompSelector:
                 raw = clamp01((float(stats.get("top4_rate", 0.0)) - low) / (high - low))
                 trust = clamp01(count / float(tune["min_sample_n"]))
                 quality = 0.5 + (raw - 0.5) * trust
-                detail = f"top4 {float(stats.get('top4_rate', 0.0)):.0%}, n={count}"
+                detail = f"top 4 {float(stats.get('top4_rate', 0.0)):.0%} qua {count} trận"
             else:
                 quality = 0.5
-                detail = "chưa có số liệu thống kê của ấn"
+                detail = "chưa có thống kê cho Ấn này"
             score = 0.5 + 0.5 * quality
             if score > best:
-                best, best_reason = score, f"Có ấn {item} khớp tộc/hệ của đội hình ({detail})"
+                best, best_reason = score, f"Có {vi_names.item(item, item)} hợp tộc/hệ của đội hình ({detail})"
         return best, best_reason
 
     @staticmethod
@@ -320,11 +321,11 @@ class CompSelector:
                 )
             weights = self._adaptive_weights(archetype, readiness)
 
-            reasons.append(f"Kiểu đội hình: {ARCHETYPE_LABEL[archetype]}")
+            reasons.append(f"Hướng đi: {ARCHETYPE_LABEL[archetype]}")
             if readiness and readiness.reason:
                 reasons.append(readiness.reason)
             if weights.get("unit", 0.0) > 0.0:
-                reasons.append(f"Đã có {round(unit * len(comp.core_units))}/{len(comp.core_units)} đơn vị lõi")
+                reasons.append(f"Đã có {round(unit * len(comp.core_units))}/{len(comp.core_units)} tướng chính")
             reasons.append(item_reason)
             if emblem_reason:
                 reasons.append(emblem_reason)
@@ -334,9 +335,9 @@ class CompSelector:
                 "meta": meta, "augment": augment,
             }
             weights = {k: self.weights.get(k, 0.0) for k in parts}
-            reasons.append(f"Đã có {round(unit * len(comp.core_units))}/{len(comp.core_units)} đơn vị lõi")
+            reasons.append(f"Đã có {round(unit * len(comp.core_units))}/{len(comp.core_units)} tướng chính")
             if parts["item"]:
-                reasons.append(f"Trang bị khớp {parts['item']:.0%} bộ lõi")
+                reasons.append(f"Có {parts['item']:.0%} trang bị chính của đội hình")
 
         total = sum(weights.get(k, 0.0) * v for k, v in parts.items())
         present = {
@@ -354,10 +355,10 @@ class CompSelector:
 
         if comp.sample_n:
             reasons.append(
-                f"Top4 {comp.top4_rate:.0%} (n={comp.sample_n}, nguồn: {comp.source})"
+                f"Vào top 4 {comp.top4_rate:.0%} qua {comp.sample_n} trận (nguồn {comp.source})"
             )
         else:
-            reasons.append(f"Chưa có cỡ mẫu cho comp này (nguồn: {comp.source})")
+            reasons.append(f"Chưa có thống kê cho đội hình này (nguồn {comp.source})")
         if contest.is_contested:
             reasons.append(contest.reason)
 
@@ -365,7 +366,7 @@ class CompSelector:
         sell_count = self._sell_count(comp, state)
         if previous == comp.name and total >= self.stability["same_direction_min_score"]:
             total += self.stability["same_direction_bonus"]
-            reasons.append("Giữ nguyên hướng đang đi — tránh đổi hướng vô cớ")
+            reasons.append("Đang đi đội hình này và nó vẫn ổn, nên giữ")
         elif (
             previous
             and previous != comp.name
@@ -373,7 +374,7 @@ class CompSelector:
             and sell_count > self.stability["pivot_sell_threshold"]
         ):
             total -= self.stability["pivot_penalty"]
-            reasons.append(f"Đổi hướng sẽ phải bán {sell_count} đơn vị")
+            reasons.append(f"Đổi sang đội hình này phải bán {sell_count} tướng")
 
         return CompScore(
             comp=comp,
@@ -403,22 +404,22 @@ class CompSelector:
         tune = self.tune["commitment"]
         best = scored[0]
         if best.evidence < float(tune["min_evidence"]):
-            return COMMIT_NONE, "Tín hiệu trên board còn yếu — thứ hạng mới chỉ dựa vào số liệu meta"
+            return COMMIT_NONE, "Bàn cờ chưa cho thấy rõ hướng nào, thứ hạng mới dựa vào thống kê chung"
         margin = best.total - scored[1].total if len(scored) > 1 else best.total
         if margin >= float(tune["lock_margin"]):
-            return COMMIT_LOCK, f"{best.name} hơn hướng thứ hai {margin:.2f} điểm"
+            return COMMIT_LOCK, f"{best.name} hơn hẳn đội hình đứng sau"
         if margin >= float(tune["lean_margin"]):
-            return COMMIT_LEAN, f"{best.name} nhỉnh hơn hướng thứ hai {margin:.2f} điểm"
+            return COMMIT_LEAN, f"{best.name} nhỉnh hơn đội hình đứng sau"
         second = scored[1] if len(scored) > 1 else None
         if (
             second and best.archetype in FAST_ARCHETYPES
             and best.archetype == second.archetype and not best.pivoted
         ):
             return COMMIT_NONE, (
-                f"Các hướng đầu cùng kiểu {ARCHETYPE_LABEL[best.archetype]} — đồ đã đúng hướng, "
-                "giữ board tạm và chọn đội hình cụ thể khi xoay bài"
+                f"Các đội hình đầu đều đi {ARCHETYPE_LABEL[best.archetype]}, trang bị đã hợp: "
+                "giữ đội hình tạm, chọn đội hình chính khi đổi bài"
             )
-        return COMMIT_NONE, f"Hai hướng đầu sát điểm ({margin:.2f}) — chờ thêm tín hiệu"
+        return COMMIT_NONE, "Hai đội hình đầu gần ngang nhau, chờ thêm vài vòng"
 
     def select(
         self, state: GameState, previous: str | None = None, top_n: int = 3

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from types import SimpleNamespace as NS
 
 from src.replay.viewmodel import ALL_PLANS, MARK, apply_plan, build_view, plan_marks
@@ -76,7 +78,8 @@ def test_reroll_advice_is_kept_whatever_plan_is_selected():
                reroll=NS(action="REROLL", target_slot=2, expected_gain=0.05, reason="đổi ô yếu"))
     _, verdict, slots = build_view(ev)
     _, got = apply_plan(slots, verdict, ev, "reroll")
-    assert got == verdict and got.action == "ĐỔI"
+    assert replace(got, edge=verdict.edge) == verdict and got.action == "ĐỔI"      # giu hanh dong DOI
+    assert got.edge != verdict.edge and got.edge.startswith(next(s.name for s in slots if s.api_name == "C"))
 
 
 def test_unknown_plan_falls_back_to_shared_ranking():

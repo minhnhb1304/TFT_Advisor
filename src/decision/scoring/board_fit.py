@@ -17,6 +17,7 @@ from __future__ import annotations
 import re
 
 from ...game_state.models import GameState
+from ...knowledge import vi_names
 from ...knowledge.augment_features import LEGACY_CARRY_TANK, AugmentFeature
 from .types import ComponentScore, ScoringConfig, clamp01, neutral
 
@@ -43,6 +44,10 @@ COMPLETED_ITEM_HINTS: dict[str, list[str]] = {
     "AP": [r"rabadon", r"archangel", r"jeweled", r"gauntlet", r"phap", r"trung"],
     "tank": [r"warmog", r"bramble", r"dragon", r"sunfire", r"giap", r"khien"],
 }
+
+
+# Loai sat thuong -> chu cho cau ly do (khong dung "AD/AP/carry").
+DAMAGE_WORDS = {"AD": "sát thương vật lý", "AP": "sát thương phép", "tank": "đỡ đòn"}
 
 
 def component_key(component: str) -> str:
@@ -158,7 +163,7 @@ class BoardFitScorer:
         self, api_name: str, feature: AugmentFeature | None, state: GameState
     ) -> ComponentScore:
         if feature is None:
-            return neutral(NAME, "Không có dữ liệu đặc trưng cho augment này")
+            return neutral(NAME, "Không có dữ liệu về lõi này")
 
         trait_score, trait_reason, trait_detail = self._trait_part(feature, state)
         carry_score, carry_reason, carry_detail = self._carry_part(feature, state)
@@ -174,7 +179,7 @@ class BoardFitScorer:
         return ComponentScore(
             NAME,
             clamp01(score),
-            " · ".join(reasons),
+            " · ".join(reasons) or "Lõi không gắn tộc/hệ hay loại sát thương nào",
             {**trait_detail, **carry_detail},
         )
 
@@ -184,7 +189,7 @@ class BoardFitScorer:
         self, feature: AugmentFeature, state: GameState
     ) -> tuple[float, str, dict]:
         if not feature.trait_affinity:
-            return 0.5, "Không gắn tộc/hệ nào — không có tín hiệu trait", {}
+            return 0.5, "", {}
 
         active = {trait_key(k): v for k, v in state.active_traits.items()}
         hits: list[tuple[str, int]] = []
@@ -197,13 +202,13 @@ class BoardFitScorer:
 
         if best_units >= self.min_units:
             score = 1.0
-            reason = f"Khớp tộc/hệ đang chạy: {best_trait} ({best_units} đơn vị trên sân)"
+            reason = f"Hợp tộc/hệ {vi_names.trait(best_trait)} đang có {best_units} tướng trên sân"
         elif best_units == 1:
             score = 0.65
-            reason = f"Mới có 1 đơn vị {best_trait} — cần thêm để phát huy"
+            reason = f"Mới có 1 tướng {vi_names.trait(best_trait)}, cần thêm mới phát huy"
         else:
             score = 0.15
-            reason = f"Board chưa có đơn vị nào thuộc {feature.trait_affinity[0]}"
+            reason = f"Đội hình chưa có tướng {vi_names.trait(feature.trait_affinity[0])} nào"
 
         return score, reason, {"trait_hits": hits}
 
@@ -221,24 +226,24 @@ class BoardFitScorer:
         if board_type == "unknown":
             return (
                 0.5,
-                f"Board chưa đủ trang bị để biết đang theo hướng {carry}",
+                "Chưa rõ đội hình theo sát thương vật lý hay phép",
                 {"board_carry_type": board_type},
             )
         if board_type == carry:
             return (
                 1.0,
-                f"Đúng hướng carry {board_type} của board (căn cứ: {evidence})",
+                f"Hợp loại {DAMAGE_WORDS.get(board_type, board_type)} của tướng chủ lực",
                 {"board_carry_type": board_type, "evidence": evidence},
             )
         if carry == "both" and board_type in ("AD", "AP"):
             return (
                 self.both_match,
-                f"Augment hợp cả AD lẫn AP — khớp hướng {board_type} của board "
-                f"(căn cứ: {evidence})",
+                "Dùng được cho cả sát thương vật lý lẫn phép",
                 {"board_carry_type": board_type, "evidence": evidence},
             )
         return (
             0.2,
-            f"Augment thiên {carry} nhưng board đang đi {board_type}",
+            f"Lõi thiên {DAMAGE_WORDS.get(carry, carry)} nhưng đội hình đang theo "
+            f"{DAMAGE_WORDS.get(board_type, board_type)}",
             {"board_carry_type": board_type, "evidence": evidence},
         )

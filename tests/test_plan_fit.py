@@ -126,13 +126,15 @@ def test_stage_override_switches_weights_but_keeps_label():
     assert scorer("ECO", ECO, early, plan).score > 0.5
     assert scorer("ECO", ECO, late, plan).score < 0.5
     assert scorer("COMBAT", COMBAT, late, plan).score > scorer("COMBAT", COMBAT, early, plan).score
-    assert scorer("ECO", ECO, late, plan).reason.startswith("Reroll:")
+    assert scorer("ECO", ECO, late, plan).reason.startswith("Không hợp Reroll:")
 
 
-def test_cost_note_names_full_bai_vs_full_form():
+def test_reason_says_why_the_card_fits_the_plan():
+    """Y dau noi vi sao the hop / khong hop huong, khong in cau rong."""
     scorer = PlanFitScorer(PlanSettings())
-    assert "full bài" in scorer("ECO", ECO, state(), FAST9).reason
-    assert "full form" in scorer("COMBAT", COMBAT, state(), FAST9).reason
+    assert scorer("ECO", ECO, state(), FAST9).reason.startswith("Hợp Muốn lên 9: lõi cho vàng")
+    assert scorer("COMBAT", COMBAT, state(), FAST9).reason == "Muốn lên 9 ưu tiên lõi kinh tế hơn lõi sức mạnh"
+    assert "ý kiến" not in scorer("COMBAT", COMBAT, state(), FAST9).reason
 
 
 def test_low_hp_warns_without_changing_score():
@@ -140,7 +142,7 @@ def test_low_hp_warns_without_changing_score():
     healthy = scorer("ECO", ECO, state(hp=30), FAST9)
     dying = scorer("ECO", ECO, state(hp=25), FAST9)
     assert dying.score == healthy.score
-    assert dying.detail["warning"] == "còn 25 máu — đẩy nhanh lên 9, thiếu tiền thì lấy tiền"
+    assert dying.detail["warning"] == "Còn 25 Máu: đẩy nhanh lên 9, thiếu tiền thì lấy tiền"
     assert not healthy.detail["warning"]
 
 

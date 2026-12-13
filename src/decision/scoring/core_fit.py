@@ -21,9 +21,10 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from ...game_state.models import GameState
+from ...knowledge import vi_names
 from ...knowledge.augment_features import CHOSEN_COMPONENT_GRANTS, GRANT_KIND, AugmentFeature
 from ...knowledge.core_items import Comp, CoreSet, CoreTable, short_name
-from .board_fit import component_key
+from .board_fit import DAMAGE_WORDS, component_key
 from .types import ComponentScore, ScoringConfig, clamp01, neutral
 
 NAME = "core_fit"
@@ -145,7 +146,8 @@ class CoreFit:
                 continue
             for part in need:
                 acc[part] += core.weight
-                label = f"{'+'.join(short_name(i) for i in core.items)} cho {short_name(comp.carry or '')}"
+                label = (f"{' + '.join(vi_names.item(i) for i in core.items)} cho "
+                         f"{vi_names.champion(comp.carry or '', short_name(comp.carry or ''))}")
                 who.setdefault(part, [])
                 if label not in who[part]:
                     who[part].append(label)
@@ -159,10 +161,10 @@ class CoreFit:
                  plan_key: str, label: str = "") -> ComponentScore:
         label = label or plan_key
         if feature is None:
-            return neutral(NAME, "Không có dữ liệu đặc trưng", plan=plan_key, bonus=0.0)
+            return neutral(NAME, "Không có dữ liệu về lõi này", plan=plan_key, bonus=0.0)
         if not state.completed_items and not state.item_components:
             # Chua doc duoc do nao: khong biet carry thieu gi, khong phat.
-            return neutral(NAME, "Chưa đọc được đồ", plan=plan_key, bonus=0.0)
+            return neutral(NAME, "Chưa đọc được trang bị", plan=plan_key, bonus=0.0)
 
         cands = self.candidates(state, plan_key)
         detail: dict[str, Any] = {
@@ -172,10 +174,11 @@ class CoreFit:
         dmg = cands.damage
         if (dmg and self.held_completed(state) and feature.carry_type in DAMAGE_TYPES
                 and feature.carry_type != dmg):
-            carries = sorted({short_name(c.carry) for c in cands.comps if c.carry})
+            carries = sorted({vi_names.champion(c.carry, short_name(c.carry))
+                              for c in cands.comps if c.carry})
             detail.update(off_damage=True, damage=dmg)
-            reason = (f"{label}: chấp lõi — lõi {feature.carry_type}, đội hình đang theo carry "
-                      f"{dmg} ({'/'.join(carries[:3])})")
+            reason = (f"Không hợp {label}: lõi thiên {DAMAGE_WORDS[feature.carry_type]}, còn "
+                      f"{', '.join(carries[:2])} của bạn dùng {DAMAGE_WORDS[dmg]}")
             return ComponentScore(NAME, 0.0, reason, detail)
 
         bonus_by_part = self.component_bonus(cands, state)
@@ -186,17 +189,18 @@ class CoreFit:
                 value = bonus_by_part[part][0] if part else 0.0
                 if grant in CHOSEN_COMPONENT_GRANTS:
                     value = min(1.0, value + self.settings.anvil_extra)
-                why = f"tự chọn {part}" if part else ""
+                why = f"chọn {vi_names.item(part)}" if part else ""
             else:
                 part = component_key(grant)
                 value = bonus_by_part.get(part, (0.0, []))[0]
-                why = part
+                why = vi_names.item(part)
             if value > best:
                 ghep = bonus_by_part.get(part, (0.0, []))[1] if part else []
                 best = value
-                best_reason = f"{label}: cho {why}" + (
-                    f", đang thiếu để ghép {', '.join(ghep[:3])}" if ghep else "")
+                # Khong mo dau "Hop <huong>:" - y dau cua plan_fit da noi, tranh lap hai lan tren mot the.
+                best_reason = f"Lõi cho {why}" + (
+                    f", đúng mảnh còn thiếu để ghép {ghep[0]}" if ghep else ", tướng chủ lực đang cần")
         detail["bonus"] = round(best, 3)
         if best <= 0:
-            return neutral(NAME, f"{label}: không cho mảnh core đang thiếu", **detail)
+            return neutral(NAME, "Không cho trang bị thành phần mà tướng chủ lực đang thiếu", **detail)
         return ComponentScore(NAME, clamp01(0.5 + 0.5 * best), best_reason, detail)

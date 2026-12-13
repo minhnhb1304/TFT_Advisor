@@ -22,6 +22,7 @@ video no la khac biet giua 12 phut va vai phut cho mot van 36 phut.
 
 from __future__ import annotations
 
+import logging
 import time
 from dataclasses import dataclass, field
 from typing import Any, Sequence
@@ -39,6 +40,8 @@ from .card_reader import SLOTS, CardReader
 from .events import AdviceReady, Cleared, Idle, LiveEvent, Status
 from .item_tracker import ItemTracker, mark_items_unread
 from .screen_tracker import AugmentScreenTracker, thumb_diff
+
+log = logging.getLogger(__name__)
 
 # O HUD dung de nhan ra "khung nay khong co gi moi de doc".
 HUD_SIGNATURE_FIELDS = ("gold", "level", "xp", "hp", "stage")
@@ -170,8 +173,10 @@ class LiveSession:
         t0 = time.perf_counter()
         try:
             reading = self.reroll_reader.read(frame.image)
-        except Exception as exc:                      # noqa: BLE001 - loi doc nut khong duoc giet vong lap
-            return Status(t, f"không đọc được nút đổi thẻ: {exc}")
+        except Exception:                             # noqa: BLE001 - loi doc nut khong duoc giet vong lap
+            # Chi tiet loi vao log; UI chi hien cau ngan (khong in loi Python len overlay).
+            log.warning("doc nut doi the loi", exc_info=True)
+            return Status(t, "không đọc được nút đổi thẻ, đang thử lại")
         latency["gate"] = (time.perf_counter() - t0) * 1000.0
 
         self.screen_visible = bool(reading.screen_present)
@@ -209,8 +214,9 @@ class LiveSession:
                 self._cards[slot] = self.card_reader.read_slot(
                     frame.image, slot, self._screen_stage, self._peers(slot)
                 )
-            except Exception as exc:                  # noqa: BLE001
-                self._cards[slot] = CardRead(slot, "", "", (), 0.0, f"lỗi đọc thẻ: {exc}")
+            except Exception:                         # noqa: BLE001
+                log.warning("doc the o %d loi", slot + 1, exc_info=True)
+                self._cards[slot] = CardRead(slot, "", "", (), 0.0, "lỗi khi đọc thẻ")
             # Tung o rieng: log live cho biet o nao duoc doc lai va ton bao nhieu.
             latency[f"card_{slot}"] = (time.perf_counter() - t_slot) * 1000.0
             self._shown[slot] = self._peeks[slot] if slot in early else tuple(self._cards[slot].api_names)
@@ -308,8 +314,9 @@ class LiveSession:
                 reading = self.hud_reader.read(frame.image)
                 self._detect_new_game(reading)
                 self.game_tracker.update(reading)
-            except Exception as exc:                  # noqa: BLE001
-                return Status(t, f"không đọc được HUD: {exc}")
+            except Exception:                         # noqa: BLE001
+                log.warning("doc HUD loi", exc_info=True)
+                return Status(t, "không đọc được thanh thông tin, đang thử lại")
             latency["hud"] = (time.perf_counter() - t0) * 1000.0
             self.last_hud_ms = latency["hud"]
             if not left_screen:

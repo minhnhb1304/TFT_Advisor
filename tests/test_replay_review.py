@@ -140,7 +140,7 @@ def test_mismatch_line_with_plan_ranking_and_bands():
     vm = build_choice(ev, "DA_B", "fast9")
     assert (vm.plan_key, vm.suggested_slot, vm.picked_slot, vm.source) == ("fast9", 0, 1, "label")
     assert vm.gap == pytest.approx(0.04) and vm.band is OFF
-    assert vm.line == "Bạn chọn ô 2 · gợi ý ô 1 · −0,04 · Lệch (F9)"
+    assert vm.line == "Bạn chọn ô 2 · gợi ý ô 1 · Lệch (F9)"
     assert build_choice(ev, "DA_C", "fast9").band is FAR
     close = _event("2-1", ["DA_A", "DA_B"], [("DA_A", 0.70), ("DA_B", 0.69)])
     assert build_choice(close, "DA_B").band is CLOSE

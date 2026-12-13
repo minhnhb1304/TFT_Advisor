@@ -850,7 +850,7 @@ class ReplayWindow(QtWidgets.QMainWindow):
             self._set_overlay(self._overlay_data(event, slots, verdict))
 
     def _plan_edge(self, event: AdviceReady, brief: bool = False) -> str:
-        """Cau "hon nhu the nao" cua Ranking dang dung (huong da chon), cung so voi "+x so voi ke"; brief = tom tat gon."""
+        """Cau "hon nhu the nao" cua Ranking dang dung (huong da chon), cung muc chu voi hang goi y; brief = tom tat gon."""
         bundle = getattr(event, "bundle", None)
         ranking, used = _ranking(bundle, self._choice.plan_key)
         tag = _plan_tag(bundle, used).strip("()") if used else ""

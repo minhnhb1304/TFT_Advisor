@@ -107,8 +107,8 @@ def test_xp_advice_says_passive_xp_will_level_up() -> None:
 def test_xp_advice_counts_gold_rounds_and_cheaper_wait() -> None:
     """12/56 o cap 7: con 44 XP = 44 vang; cho +2 XP thi 42 XP = 44 vang (khong re hon)."""
     advice = xp_advice(GameState(level=7, xp=12, xp_needed=56, gold=80))
-    assert "Còn 44 XP lên cấp 8: 44 vàng (11 lần mua)" == advice.message
-    assert "22 vòng XP tự nhiên" in advice.reason
+    assert "Còn 44 Kinh nghiệm lên cấp 8: 44 vàng, 11 lần mua" == advice.message
+    assert "tự lên sau 22 vòng" in advice.reason
     assert "chờ" not in advice.reason
     cheaper = xp_advice(GameState(level=5, xp=14, xp_needed=20, gold=80))
     assert "chỉ cần 4 vàng" in cheaper.reason
@@ -129,8 +129,8 @@ def test_economy_rules_include_xp_advice_when_bar_is_read() -> None:
 def test_xp_advice_flags_odd_xp_as_a_lost_reroll() -> None:
     """Con 42 XP: mua 11 goi = 44 XP, du 2 XP = 2 vang = mot luot roll."""
     advice = xp_advice(GameState(level=7, xp=14, xp_needed=56, gold=80))
-    assert "lẻ XP: mua ngay dư 2 XP (2 vàng = 1 lượt roll)" in advice.reason
-    assert "lẻ XP" not in xp_advice(GameState(level=7, xp=16, xp_needed=56, gold=80)).reason
+    assert "mua ngay sẽ dư 2 Kinh nghiệm, phí 2 vàng, bằng 1 lần làm mới" in advice.reason
+    assert "sẽ dư" not in xp_advice(GameState(level=7, xp=16, xp_needed=56, gold=80)).reason
 
 
 # --- Roll odds bi gate -----------------------------------------------------

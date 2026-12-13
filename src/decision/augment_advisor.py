@@ -58,9 +58,11 @@ from .scoring import (
 from .scoring.core_fit import NAME as CORE_FIT
 from .scoring.tempo_fit import tempo_score
 from .scoring.augment_combos import ComboTable
-from .scoring.plan_label import GROUP_LABELS, GROUP_PLANS, GROUPS, OFF_PLAN, PlanLabelTable
+from .scoring.plan_label import FAST, FAST9, GROUP_LABELS, GROUP_PLANS, GROUPS, OFF_PLAN, REROLL, PlanLabelTable
 from .scoring.core_fit import CoreFit, CoreFitSettings
 
+# Nhom nhan cua loi -> ten huong trong cau "Khong hop <huong>: loi nay danh cho ...".
+OFF_PLAN_TARGET = {FAST9: "Fast 9", FAST: "Fast 8 hoặc Fast 9", REROLL: "Reroll"}
 
 @dataclass
 class AugmentChoice:
@@ -390,8 +392,10 @@ class AugmentAdvisor:
                     # Loi lech huong nay: tru `penalty` cua ca tong (sau core_fit), cung dang voi off_damage_factor.
                     keep = 1.0 - penalty
                     total *= keep
+                    group = self.plan_labels.group(e.api_name, feature, state.stage_number)
+                    target = OFF_PLAN_TARGET.get(group or "", "hướng khác")
                     components[OFF_PLAN] = ComponentScore(
-                        OFF_PLAN, keep, f"lệch hướng lõi: điểm hướng {plan.token} bị trừ {penalty:.0%}",
+                        OFF_PLAN, keep, f"Không hợp {plan.label}: lõi này dành cho {target}",
                         {"penalty": penalty, "plan": plan.key})
                 entries.append(
                     ScoredAugment(
@@ -677,7 +681,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         print(json.dumps(ranking.to_dict(), indent=2, ensure_ascii=False))
     else:
-        print(f"Tình huống: {state.stage}, HP {state.hp}, {state.gold} vàng, "
+        print(f"Tình huống: {state.stage}, Máu {state.hp}, {state.gold} vàng, "
               f"tộc/hệ {state.active_traits}")
         print(advisor.explain(ranking))
     return 0

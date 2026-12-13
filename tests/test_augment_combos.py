@@ -52,7 +52,7 @@ def test_unknown_group_fails_loudly():
 def test_orb_payer_after_bonus_gift(table, features):
     e = effect(table, features, "DA_BoosterPackPlusPlus", ["DA_BonusGiftPlus"])
     assert e.delta == STRENGTH["strong"]
-    assert "combo với" in e.reasons[0]
+    assert "Hợp với" in e.reasons[0]
 
 
 def test_bonus_gift_after_orb_payer_gains_nothing(table, features):
@@ -83,7 +83,7 @@ def test_lotus_with_thieves_gloves(table, features):
 ])
 def test_conflicts_cost_score(table, features, cand, held):
     e = effect(table, features, cand, held)
-    assert e.delta < 0 and e.reasons[0].startswith("kị")
+    assert e.delta < 0 and e.reasons[0].startswith("Kị")
 
 
 def test_second_gold_xp_augment_warns_reroll_only(table, features):
@@ -107,12 +107,18 @@ def test_birthday_reunion_only_fits_fast9(table, features):
 
 def test_risky_augment_only_warns(table, features):
     e = effect(table, features, "DA_Warpath", [])
-    assert e.delta == 0 and "Warpath" in e.warnings[0]
+    assert e.delta == 0 and "Đường Ra Trận" in e.warnings[0]
 
 
 def test_easy_triad_scores_light(table, features):
     e = effect(table, features, "DA_GlassCannon_Gold", ["DA_PandorasItemsI", "DA_SlamminPlus"])
-    assert e.delta == STRENGTH["light"] and any("1 eco – 1 item – 1 combat" in r for r in e.reasons)
+    assert e.delta == STRENGTH["light"] and any("1 lõi kinh tế, 1 lõi trang bị, 1 lõi sức mạnh" in r for r in e.reasons)
+
+
+def test_triad_already_full_does_not_lift_a_third_combat_augment(table, features):
+    # minh_06 4-2: Seraphim's Staff (trang bi + sat thuong) + Bonus Gifts+ da du 3 truc
+    # -> Glass Cannon II khong duoc cong bo 3 (nguoi choi 2026-12-13).
+    assert effect(table, features, "DA_GlassCannon_Gold", ["DA_SeraphimsStaff", "DA_BonusGiftPlus"]).delta == 0
 
 
 def test_warpath_reward_is_conditional_so_it_does_not_fill_the_triad(table, features):
@@ -142,7 +148,7 @@ def test_combo_lifts_booster_pack_for_minh_06():
             entry = next(e for e in advice.rankings["fast8"].entries
                          if e.api_name == "DA_BoosterPackPlusPlus")
             assert entry.components["plan_fit"].detail["combo_delta"] == pytest.approx(0.08)
-            assert "Bonus Gifts+" in entry.components["plan_fit"].reason
+            assert "Quà Tặng Thêm+" in entry.components["plan_fit"].reason
             return
         held.append(screen.picked)
     pytest.fail("không thấy màn 4-2")
@@ -193,6 +199,6 @@ def test_two_components_beat_one_completed_item_only_with_crafted_crafting():
 def test_spatula_users_pair_with_spatula_givers(table, features):
     """Cooking Pot / URF / Legion of Threes manh theo so an/Xeng/Chao, khong theo tong do."""
     e = effect(table, features, "DA_CookingPot", ["DA_LegionOfThrees"])
-    assert any("Xẻng/Chảo" in r for r in e.reasons)
+    assert any("Xẻng Vàng hoặc Chảo Vàng" in r for r in e.reasons)
     other = effect(table, features, "DA_CookingPot", ["DA_SweetTreats"])
-    assert not any("Xẻng/Chảo" in r for r in other.reasons)
+    assert not any("Xẻng Vàng hoặc Chảo Vàng" in r for r in other.reasons)

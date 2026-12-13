@@ -111,6 +111,10 @@ tuning:
     # co lo combat lam ban dap -> lo eco +debt_bonus x lech ("3 eco phai full
     # bai moi manh, combat chi can full form").
     debt_bonus: 0.05
+    # Nhip kinh te (nguoi choi 2026-12-13): thieu < shortage_min vang so voi `need` = van dung nhip ->
+    # khong cong "thieu tien", khong tat cu day combat, van tinh la "du vang" cho luat 2 loi combat.
+    # Moi huong; cung moc voi `pace.slow_from` cua Fast 9.
+    shortage_min: 10
     # Luat combo lo cua nguoi choi (data/augment_combos.json): nhe/vua/manh
     # cong (tru neu ki nhau) THANG vao tong diem huong, khong nhan weight.
     # ~1/2, 1, 2 lan khoang cach top-1/top-2 trung vi tren dev (0.039).
@@ -132,21 +136,32 @@ tuning:
     life_hp: 10        # thua sat o stage 4 ~ 8 + 1/tuong dich con song ~ 9-11 mau = 1 mang
     plans:
       fast9:
-        label: "Muốn lên 9"
+        label: "Fast 9"
         token: "F9"   # chip ngan tren overlay (docs/ui-overhaul, Q3)
         routes: [fast9]
         eco: 0.20
         power: 0.0
         econ_type: {gold: 0.10, xp: 0.10, reroll: 0.02}
+        # Nguoi choi 2026-12-13: Fast 9 can IT NHAT 1 loi kinh te de len 9 (`eco_min`, chi doi cau chu);
+        # da cam >= `eco_cap` loi kinh te, hoac o vong `hp_stage` con > `hp_above` Mau -> nen lay loi
+        # combat (giu Mau luc do + manh hon khi du doi hinh): bo `eco`/`econ_type`, loi combat +`power`.
+        # Dem loi kinh te THUAN (eco_only), nhu luat "no suc manh". `power` la GIA DINH, chua fit.
+        # Phan thieu vang (`shortage`) van tinh rieng.
+        # Nhip kinh te (`pace`, vang thieu so voi `need`): moi o cua bang tren xet theo nhip. Thieu <= slow_from
+        # = dung nhip, >= slow_full = cham nhip, o giua tang dan (nguoi choi phan van 10/15/20, danh theo cam
+        # giac + lobby). Cham nhip: van uu tien loi kinh te, ke ca khi da du loi kinh te / nhieu Mau.
+        eco_min: 1
+        pace: {slow_from: 10, slow_full: 20}
+        combat_turn: {eco_cap: 2, hp_above: 70, hp_stage: 4, power: 0.20}
         need: {3: {gold: 50}, 4: {level: 8, gold: 40}}
         # Duoi push_hp: het mang du -> phai day nhanh len 9 (khong phai bo Fast 9).
         push_hp: 30
-        push_hint: "đẩy nhanh lên 9, thiếu tiền thì lấy tiền"
+        push_hint: "lên cấp 9 sớm, thiếu vàng thì ưu tiên lõi cho vàng"
         # Thieu, it mau: cong manh nhat, uu tien tien ngay; nhieu mau: cong vua (ngay + tich luy).
         # Thieu thi tat cu day combat cua tempo_fit ("form def lom chua chac thang ai").
         shortage: {k_now: 0.08, k_acc: 0.03, low_hp_boost: 0.5, calm_tempo: true}
       fast8:
-        label: "Mạnh ngay, chơi ở 8"
+        label: "Fast 8"
         token: "F8"   # chip ngan tren overlay (docs/ui-overhaul, Q3)
         routes: [fast8, standard]
         eco: -0.10

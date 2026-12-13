@@ -107,7 +107,7 @@ def badge_text(slot: SlotVM) -> str:
         return "?"
     rank = f"#{slot.rank}  " if slot.rank else ""
     mark = "  ~" if slot.ambiguous or slot.low_confidence else ""
-    return f"{rank}{slot.score_text}{mark}"
+    return f"{rank}{slot.score_text.replace('.', ',')}{mark}"
 
 
 def plan_pills(cards: Sequence[CardLabelVM]) -> dict[int, list[tuple[str, str]]]:

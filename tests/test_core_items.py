@@ -192,7 +192,7 @@ def test_off_damage_augment_is_penalised_only_when_locked():
     wand = feat("WAND", ["NeedlesslyLargeRod"], carry_type="AP")
     locked = fit("WAND", wand, GameState(completed_items=[GUINSOO, IE]), "fast8")
     mixed = fit("WAND", wand, GameState(completed_items=[GUINSOO]), "fast8")
-    assert locked.detail["off_damage"] and locked.score == 0.0 and "chấp lõi" in locked.reason
+    assert locked.detail["off_damage"] and locked.score == 0.0 and "Không hợp" in locked.reason
     assert not mixed.detail["off_damage"]
 
 

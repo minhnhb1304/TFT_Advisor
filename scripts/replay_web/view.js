@@ -1,6 +1,6 @@
 // Ve giao dien tu (man, moc): panel ket luan, bang 3 cot, cot man, chip tren video.
 import { S, nameOf, planData, judged, reScored, bandShown, hidden, guessOf, guessTally } from "./model.js";
-import { $, esc, fmt, sgn, iconHtml, put, flash, flashState, PLANS, PLAN_LABEL, ROUTE_LABEL, BAND_COLOR } from "./util.js";
+import { $, esc, fmt, sgn, iconHtml, put, flash, flashState, PLANS, PLAN_LABEL, PLAN_NAME, ROUTE_LABEL, BAND_COLOR } from "./util.js";
 
 const CELLS = ["h", "s", "p", "r"];
 const setq = (el, html) => { if (el.innerHTML !== html) el.innerHTML = html; };
@@ -59,18 +59,17 @@ function vlineHtml(scr, ev, idle) {
     return `<span style="color:${g.band ? BAND_COLOR[g.band.key] : "var(--t2)"}" title="${esc(g.line)}">${g.band ? esc(g.band.mark) + " " : ""}${esc(line)}</span>`;
   }
   const j = judged(scr, ev);
-  if (!scr.picked || !j.c) return `<span class="muted">Chưa rõ lõi bạn chọn · gợi ý theo ${esc(PLAN_LABEL[S.sel])}</span>`;
+  if (!scr.picked || !j.c) return `<span class="muted">Chưa rõ lõi bạn chọn · gợi ý theo ${esc(PLAN_NAME[S.sel])}</span>`;
   const same = (j.c.plan_key || "all") === S.sel;
   if (same) {
     const b = j.c.band;
     if (!b) return '<span class="muted">Lõi bạn chọn không nằm trong 3 ô lúc này</span>';
-    const gap = b.key !== "match" && j.c.gap >= 0.005 ? " · −" + fmt(j.c.gap) : "";
-    return `<span style="color:${BAND_COLOR[b.key]}">${esc(b.mark)} ${esc(b.label)}${gap} theo ${esc(PLAN_LABEL[S.sel])}</span>`;
+    return `<span style="color:${BAND_COLOR[b.key]}">${esc(b.mark)} ${esc(b.label)} theo ${esc(PLAN_NAME[S.sel])}</span>`;
   }
   const r = reScored(scr, ev);
-  if (!r) return `<span class="muted">Lõi bạn chọn không có trong 3 ô lúc này · theo ${esc(PLAN_LABEL[S.sel])}</span>`;
-  return r.same ? `<span style="color:var(--ok)">✓ Khớp gợi ý theo ${esc(PLAN_LABEL[S.sel])}</span>`
-    : `<span style="color:var(--t2)">Khác gợi ý · −${fmt(r.gap)} theo ${esc(PLAN_LABEL[S.sel])}</span>`;
+  if (!r) return `<span class="muted">Lõi bạn chọn không có trong 3 ô lúc này · theo ${esc(PLAN_NAME[S.sel])}</span>`;
+  return r.same ? `<span style="color:var(--ok)">✓ Khớp gợi ý theo ${esc(PLAN_NAME[S.sel])}</span>`
+    : `<span style="color:var(--t2)">Khác gợi ý theo ${esc(PLAN_NAME[S.sel])}</span>`;
 }
 
 function headHtml(scr, ev, idle) {
@@ -119,7 +118,9 @@ export function renderPanel(scr, ev, idle, t) {
   const edge = ev && pd && pd.verdict && !hidden(scr) ? (pd.verdict.edge || "") : "";
   // Thieu vang theo huong dang chon (plan-shortage.md): chi khi da chon F9/F8/R, Moi huong khong xet.
   const short = ev && pd && pd.shortage && S.sel !== "all" && !hidden(scr) ? pd.shortage.text : "";
-  put($("why"), esc(edge) + (short ? `${edge ? " · " : ""}<span class="short">⚠ ${esc(short)}</span>` : ""));
+  // Dong 2 dong: canh bao ngan ("thieu 24 vang") dung TRUOC de khong bi cat; cau day du o tooltip.
+  const shortTag = short ? `<span class="short">⚠ thiếu ${esc(pd.shortage.missing)} vàng</span>` : "";
+  put($("why"), shortTag + (shortTag && edge ? " · " : "") + esc(edge));
   $("why").title = hidden(scr) ? "" : [edge, short && "⚠ " + short, ev && ev.summary].filter(Boolean).join("\n");
   put($("hud"), ev ? hudHtml(ev.hud, ev.t, scr) : ["Cấp", "Vàng", "Máu", "Chuỗi", "Đổi thẻ", "Thời điểm"].map((l) => `<div><span>${l}</span><b class="num muted">—</b></div>`).join(""));
   const held = ev ? ev.held || [] : [];
@@ -157,7 +158,7 @@ export function renderCmp(scr, ev, idle) {
     const base = k === "all" ? "Mọi" : PLAN_LABEL[k];
     put(b, sh ? `${esc(base)}<span class="short">−${sh.missing}</span>` : esc(base));
     b.classList.toggle("has-short", !!sh);
-    b.title = sh ? `${PLAN_LABEL[k]}: ${sh.text} — đang có ${sh.gold} vàng` : PLAN_LABEL[k];
+    b.title = sh ? `${ROUTE_LABEL[k]}: ${sh.text}, đang có ${sh.gold} vàng` : ROUTE_LABEL[k];
   });
   const planHit = Object.fromEntries(PLANS.map(([k]) => [k, ev && ev.by_plan[k] ? ev.by_plan[k].verdict : null]));
   for (let j = 0; j < 3; j++) {

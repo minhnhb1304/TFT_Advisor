@@ -67,7 +67,7 @@ def test_base_is_penalized_without_stats(config) -> None:
     result = scorer("DA_Test", feature(), GameState())
     assert result.score == 0.35
     assert not result.is_neutral
-    assert "Chưa có bậc trong bảng tier" in result.reason
+    assert "Chưa có trong bảng xếp hạng chuyên gia" in result.reason
     assert result.detail["is_unknown"] is True
 
 
@@ -303,7 +303,7 @@ def test_item_fit_prefers_completing_an_odd_component(config) -> None:
     has_one = scorer("A", feat, GameState(item_components=["BFSword"]))
     has_none = scorer("A", feat, GameState(item_components=["ChainVest"]))
     assert has_one.score > has_none.score
-    assert "ghép được ngay" in has_one.reason
+    assert "ghép ngay với cái đang lẻ" in has_one.reason
 
 
 def test_item_fit_matches_cdragon_api_names(config) -> None:
@@ -311,7 +311,7 @@ def test_item_fit_matches_cdragon_api_names(config) -> None:
     scorer = ItemFitScorer(config)
     feat = feature(item_grants=["BFSword"])
     read = scorer("A", feat, GameState(item_components=["DA_Component_BFSword"]))
-    assert "ghép được ngay" in read.reason
+    assert "ghép ngay với cái đang lẻ" in read.reason
 
 
 def test_infer_carry_type_reads_cdragon_api_names() -> None:
@@ -361,7 +361,21 @@ def test_item_fit_neutral_when_items_unread(config) -> None:
     """Chua doc duoc do khong phai trang tay."""
     scorer = ItemFitScorer(config)
     result = scorer("A", feature(item_grants=["CompletedItem"]), GameState(stage="2-1", unread=("items",)))
-    assert result.is_neutral and "Chưa đọc được đồ" in result.reason
+    assert result.is_neutral and "Chưa đọc được trang bị" in result.reason
+
+
+def test_item_fit_names_items_in_vietnamese_and_counts_only_full_reads(config) -> None:
+    """Cau ly do dung ten client VN; doc do mot phan thi khong ke so mon (diem giu nguyen)."""
+    scorer = ItemFitScorer(config)
+    feat = feature(item_grants=["TearOfTheGoddess"])
+    full = scorer("A", feat, GameState(stage="3-2", item_components=["BFSword"]))
+    partial = scorer("A", feat, GameState(stage="3-2", item_components=["BFSword"],
+                                          unread=("items_partial",)))
+    assert "Nước Mắt Nữ Thần" in full.reason and "TearOfTheGoddess" not in full.reason
+    assert "1 thành phần" in full.reason
+    assert "thành phần" not in partial.reason and partial.score == full.score
+    generic = scorer("A", feature(item_grants=["AnyComponent"]), GameState(stage="3-2"))
+    assert "AnyComponent" not in generic.reason and "trang bị thành phần" in generic.reason
 
 
 def test_item_fit_neutral_when_no_grants(config) -> None:
@@ -385,6 +399,17 @@ def test_tempo_fit_rewards_immediate_at_low_hp(config) -> None:
     scorer = TempoFitScorer(config)
     feat = feature(tempo="immediate")
     assert scorer("A", feat, GameState(hp=15)).score > scorer("A", feat, GameState(hp=90)).score
+
+
+def test_tempo_fit_does_not_claim_hp_when_hp_unread(config) -> None:
+    """HP chua doc (mac dinh 100) -> khong noi "Con 100 Mau"; diem giu nguyen."""
+    scorer = TempoFitScorer(config)
+    feat = feature(tempo="scaling")
+    read = scorer("A", feat, GameState(stage="3-2", level=6, hp=100))
+    unread = scorer("A", feat, GameState(stage="3-2", level=6, hp=100, unread=("hp",)))
+    assert "100 Máu" in read.reason
+    assert "Máu" not in unread.reason and "đủ thời gian" not in unread.reason
+    assert unread.score == read.score
 
 
 def test_tempo_penalty_is_asymmetric(config) -> None:
@@ -508,7 +533,7 @@ def test_advisor_handles_augment_missing_from_feature_table(advisor) -> None:
     assert len(ranking) == 1
     # Base component bi phat xuong 0.35 do khong co stats trong NullProvider
     assert ranking.entries[0].components["base"].score == 0.35
-    assert "Chưa có bậc trong bảng tier" in ranking.entries[0].components["base"].reason
+    assert "Chưa có trong bảng xếp hạng chuyên gia" in ranking.entries[0].components["base"].reason
     # Cac thanh phan khac deu trung tinh vi khong co feature
     for name, c in ranking.entries[0].components.items():
         if name != "base":

@@ -30,7 +30,7 @@ FAST = "fast89"
 REROLL = "reroll"
 GROUPS = (FAST9, FAST, REROLL)
 # Nhan tren the, viet du chu (khong dung token ngan F9/F8/R).
-GROUP_LABELS = {FAST9: "Fast9", FAST: "Fast8/9", REROLL: "Reroll"}
+GROUP_LABELS = {FAST9: "Fast 9", FAST: "Fast 8/9", REROLL: "Reroll"}
 # Huong nao cho diem cua nhom: tong cua nhom = tong cao nhat trong cac huong nay.
 # Fast9 chi thuoc huong fast9 (loi ep len cap 9); Fast8/9 gom ca fast9 va fast8.
 GROUP_PLANS = {FAST9: ("fast9",), FAST: ("fast9", "fast8"), REROLL: ("reroll",)}

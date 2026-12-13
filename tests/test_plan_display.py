@@ -57,15 +57,15 @@ def test_video_pills_follow_card_labels():
     pills = plan_pills(cards)
     assert sum(len(v) for v in pills.values()) == len(cards)
     for slot, items in pills.items():
-        assert all(label in ("Fast8/9", "Reroll") and key for label, key in items)
+        assert all(label in ("Fast 8/9", "Reroll") and key for label, key in items)
 
 
 def test_low_hp_warning_reaches_every_surface():
     bundle = advise(hp=25)
     rows = build_plan_rows(bundle.plans)
     text = render_text(build_rows(bundle.ranking), bundle.reroll, rows)
-    assert "25 máu" in text
-    assert any("25 máu" in w for line in build_plans(event_for(bundle)) for w in line.warnings)
+    assert "25 Máu" in text
+    assert any("25 Máu" in w for line in build_plans(event_for(bundle)) for w in line.warnings)
 
 
 def test_panel_without_plans_renders_as_before():
@@ -78,7 +78,7 @@ def test_card_labels_reach_every_surface_in_full_words():
     bundle = advise()
     assert bundle.plans.cards and bundle.to_dict()["plans"]["cards"]
     cards = build_card_labels(event_for(bundle))
-    assert {c.text for c in cards} <= {"Fast8/9", "Reroll"} and len(cards) == len(bundle.plans.cards)
+    assert {c.text for c in cards} <= {"Fast 8/9", "Reroll"} and len(cards) == len(bundle.plans.cards)
     slot = cards[0].slot
     assert plan_pills(cards)[slot][0] == (cards[0].text, cards[0].group)
     assert cards[0].text in {c.text for c in compact_chips([SlotVM(slot, "x")], cards)[0:1]} | {

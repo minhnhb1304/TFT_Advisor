@@ -31,6 +31,19 @@ def full_reason(component: ComponentScore) -> str:
     return f"{component.reason} ({caveat})" if caveat else component.reason
 
 
+# Bac -> cau ngan: the bac thap noi no YEU O DAU, khong chi ghi bac.
+TIER_WORDS = {
+    "S": "Bậc S theo chuyên gia, lõi rất mạnh",
+    "A": "Bậc A theo chuyên gia, lõi mạnh",
+    "B": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A",
+    "C": "Chỉ bậc C theo chuyên gia, lõi yếu",
+}
+
+
+def tier_reason(tier: str) -> str:
+    return TIER_WORDS.get(str(tier).upper(), f"Bậc {tier} theo chuyên gia")
+
+
 class BaseScorer:
     """Chuan hoa avg placement thanh diem [0, 1], co xet co mau."""
 
@@ -57,7 +70,7 @@ class BaseScorer:
             return ComponentScore(
                 NAME,
                 self.unknown_score,
-                f"Chưa có bậc trong bảng tier — hạ điểm xuống {self.unknown_score:.2f}",
+                "Chưa có trong bảng xếp hạng chuyên gia nên bị tính thấp",
                 {
                     "avg_place": None,
                     "top4_rate": 0.0,
@@ -85,17 +98,17 @@ class BaseScorer:
             # trong `reason` la tu tay tao ra cau lap: do duoc 10/33 o tren
             # nhan playtest (A3). No di sang `caveat` de cac tang hien chi noi
             # MOT lan - bo di thi khong duoc, day la rao chan trung thuc.
-            reason = f"Bậc {stats.tier} theo bảng tier chuyên gia"
+            reason = tier_reason(stats.tier)
             caveat = f"bậc lấy từ {stats.source} — xếp hạng chủ quan, KHÔNG phải số đo"
         else:
             # Co mau nho thi keo diem ve trung tinh thay vi tin han vao no. Day la
             # shrinkage co chu y: mot augment 12 tran khong duoc phep dieu khien
             # xep hang chi vi tinh co dep so.
             trust = clamp01(stats.sample_n / self.min_sample_n) if self.min_sample_n else 1.0
-            evidence = "" if stats.is_evidence else " ⚠ cỡ mẫu nhỏ"
+            evidence = "" if stats.is_evidence else ", ít ván nên chưa chắc"
             # Con so o day KHAC nhau tung augment nen `reason` khong lap; chi
             # ten nguon la chung, va no di theo `caveat` nhu nhanh tren.
-            reason = f"Vị trí trung bình {stats.avg_place:.2f} (n={stats.sample_n}){evidence}"
+            reason = f"Hạng trung bình {stats.avg_place:.2f}".replace(".", ",") + f" qua {stats.sample_n} ván" + evidence
             caveat = f"số đo lấy từ {stats.source}"
 
         score = 0.5 + (raw - 0.5) * trust

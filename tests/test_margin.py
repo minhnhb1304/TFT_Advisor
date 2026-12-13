@@ -103,8 +103,9 @@ def test_cau_neu_ten_thanh_phan_va_so():
                    reasons={"board_fit": "Khớp tộc/hệ đang chạy: Ravager (3 đơn vị trên sân)"})
     text = margin.explain(margin.compare(ranking), ranking)
 
-    assert "khớp bàn cờ" in text
-    assert "+0.20" in text
+    # Khong so diem trong cau; ly do chinh la cau cua thanh phan dan.
+    assert text.startswith("Hơn hẳn B vì")
+    assert "+0" not in text and "0,20" not in text
     assert "Ravager" in text
 
 
@@ -115,7 +116,7 @@ def test_cau_noi_ca_chieu_thua_thiet():
                             {"base": 0.3, "tempo_fit": 0.8})
     text = margin.explain(margin.compare(ranking), ranking)
 
-    assert "dù kém nhịp độ" in text
+    assert "dù kém hơn về nhịp độ" in text
 
 
 def test_khong_kem_o_dau_thi_khong_them_menh_de_thua():
@@ -127,13 +128,15 @@ def test_khong_kem_o_dau_thi_khong_them_menh_de_thua():
     assert "dù kém" not in text
 
 
-def test_sat_nhau_thi_im_lang():
-    """Không thành phần nào vượt ngưỡng → không cố tỏ ra biết vì sao."""
+def test_sat_nhau_thi_noi_gan_ngang():
+    """Sát nút → dòng đầu nói rõ là gần ngang, không cố tỏ ra biết vì sao."""
     weights = {"base": 0.5, "board_fit": 0.5}
     ranking = fake(weights, {"base": 0.500, "board_fit": 0.502},
                             {"base": 0.501, "board_fit": 0.500})
 
-    assert margin.explain(margin.compare(ranking), ranking) == ""
+    text = margin.explain(margin.compare(ranking), ranking)
+    assert text.startswith("Gần ngang B")
+    assert " vì " not in text
 
 
 def test_thanh_phan_trung_tinh_khong_gop_chi_tiet():
@@ -146,7 +149,6 @@ def test_thanh_phan_trung_tinh_khong_gop_chi_tiet():
     )
     m = margin.compare(ranking)
 
-    assert margin._detail(ranking, "A", "base") == ""
     assert "Không có dữ liệu" not in margin.explain(m, ranking)
 
 

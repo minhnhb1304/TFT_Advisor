@@ -41,18 +41,18 @@ def intersects(a, b) -> bool:
 # -- L2: compact_chips ----------------------------------------------------
 
 def test_chip_is_tier_plus_label_and_never_invents_a_tier():
-    chips = compact_chips(slots(), [card(0, "fast89", "Fast8/9"), card(2, "reroll", "Reroll")])
+    chips = compact_chips(slots(), [card(0, "fast89", "Fast 8/9"), card(2, "reroll", "Reroll")])
     by_slot = {c.slot: c for c in chips}
-    assert by_slot[0].text == "A · Fast8/9"
+    assert by_slot[0].text == "A · Fast 8/9"
     assert by_slot[1].text == "B"                       # khong co nhan -> chi bac
     assert by_slot[2].text == "Reroll" and by_slot[2].tier == ""   # khong co bac -> chi nhan
 
 
 def test_at_most_one_chip_per_card_and_none_for_empty_cards():
-    labels = [card(0, "fast89", "Fast8/9"), card(0, "fast89", "Fast8/9"), card(0, "reroll", "Reroll")]
+    labels = [card(0, "fast89", "Fast 8/9"), card(0, "fast89", "Fast 8/9"), card(0, "reroll", "Reroll")]
     chips = compact_chips(slots(tiers=("A", "", "")), labels)
     assert [c.slot for c in chips] == [0]               # o 1, 2 khong bac/nhan -> khong chip
-    assert chips[0].tokens == ("Fast8/9", "Reroll")     # gop, khong lap nhan
+    assert chips[0].tokens == ("Fast 8/9", "Reroll")     # gop, khong lap nhan
     assert chips[0].plans == ("fast89", "reroll")       # khoa mau theo nhom
 
 
@@ -64,13 +64,13 @@ NUMERIC = re.compile(r"\d+[.,]\d+|#\d|[+\-−]\d|\d+\s*%")
 @pytest.mark.parametrize("action,delta", [("CHỌN", 0.30), ("ĐỔI", 0.04)])
 def test_compact_labels_carry_no_scores_or_deltas(action, delta):
     verdict = VerdictVM(action, 0, "Lõi", delta, note="ngưỡng 0.540", edge="hơn 0.12")
-    labels = compact_labels(slots(), verdict, [card(0, "fast89", "Fast8/9")])
+    labels = compact_labels(slots(), verdict, [card(0, "fast89", "Fast 8/9")])
     assert labels and not [t for t in labels if NUMERIC.search(t)]
     assert not any(s.score_text in t for t in labels for s in slots())
 
 
 def test_full_mode_still_has_the_numbers():
-    assert overlay.badge_text(SlotVM(0, "x", score=0.5, rank=1)) == "#1  0.50"
+    assert overlay.badge_text(SlotVM(0, "x", score=0.5, rank=1)) == "#1  0,50"
     assert VerdictVM("CHỌN", 0, "x", 0.3).delta_text
 
 
@@ -165,22 +165,22 @@ def test_run_live_mode_flag():
 
 # -- dau huong (plan-selector phase 3) -------------------------------------
 
-WORST = ChipVM(0, "A", ("fast89",), ("Fast8/9",), PlanMarkVM(0, ("fast9", "fast8"), ("F9", "F8")))
+WORST = ChipVM(0, "A", ("fast89",), ("Fast 8/9",), PlanMarkVM(0, ("fast9", "fast8"), ("F9", "F8")))
 AGREE = ChipVM(0, "A", ("reroll",), ("Reroll",), PlanMarkVM(0, ("fast9", "fast8", "reroll"), ("F9", "F8", "R"), True))
 
 
 def test_chip_text_packs_tier_label_and_mark():
-    assert WORST.text == "A · Fast8/9 · ▸F9 F8"
+    assert WORST.text == "A · Fast 8/9 · ▸F9 F8"
     assert AGREE.text == "A · Reroll · ▸Mọi hướng"
     head, mark = overlay.chip_parts(WORST)
-    assert "".join(t for t, _ in head) == "A · Fast8/9" and "".join(t for t, _ in mark) == "▸F9 F8"
+    assert "".join(t for t, _ in head) == "A · Fast 8/9" and "".join(t for t, _ in mark) == "▸F9 F8"
 
 
 def test_chip_wraps_to_two_rows_instead_of_cutting_text():
     width = len                                       # 1 ky tu = 1 don vi
     assert len(overlay.chip_rows(WORST, width, 100)) == 1
     rows = overlay.chip_rows(WORST, width, 10)
-    assert len(rows) == 2 and "".join(t for r in rows for t, _ in r) == "A · Fast8/9▸F9 F8"
+    assert len(rows) == 2 and "".join(t for r in rows for t, _ in r) == "A · Fast 8/9▸F9 F8"
     only_mark = ChipVM(0, "", (), (), WORST.mark)
     assert len(overlay.chip_rows(only_mark, width, 1)) == 1   # mot phan thi khong tach
 

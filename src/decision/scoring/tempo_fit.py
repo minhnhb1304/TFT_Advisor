@@ -58,7 +58,7 @@ class TempoFitScorer:
         if gap <= 0:
             return 0.0, ""
         steps = min(gap, MAX_PACE_STEPS)
-        return self.pace_weight * steps, f"cấp {state.level} ở {state.stage} — chậm nhịp {gap} cấp"
+        return self.pace_weight * steps, f"đang chậm {gap} cấp"
 
     def urgency(self, state: GameState) -> float:
         """Do cap bach: 1.0 khi HP <= low_hp, 0.0 khi HP >= high_hp."""
@@ -71,28 +71,35 @@ class TempoFitScorer:
         self, api_name: str, feature: AugmentFeature | None, state: GameState
     ) -> ComponentScore:
         if feature is None:
-            return neutral(NAME, "Không có dữ liệu đặc trưng cho augment này")
+            return neutral(NAME, "Không có dữ liệu về lõi này")
 
         urgency = self.urgency(state)
         pace_delta, pace_reason = self.pace_urgency(state)
         urgency = clamp01(urgency + pace_delta)
 
         score = tempo_score(feature.tempo, urgency)
+        # Mau chua doc duoc thi GameState giu mac dinh 100: khong duoc noi "con nhieu Mau".
+        # Diem van tinh nhu cu; chi cau chu bo ve Mau.
+        hp = f"Còn {state.hp} Máu" if "hp" not in state.unread else ""
         if feature.tempo == "immediate":
             if urgency >= 0.6:
-                reason = f"HP {state.hp} — cần sức mạnh ngay, augment này cho ngay"
+                tail = "cần sức mạnh ngay và lõi này cho ngay"
             else:
-                reason = f"HP {state.hp} còn thoải mái — sức mạnh tức thì là an toàn"
+                tail = "lõi cho sức mạnh ngay là lựa chọn an toàn" if hp else "lõi cho sức mạnh ngay"
         else:
             if urgency >= 0.6:
-                reason = f"HP {state.hp} — augment cộng dồn khó kịp phát huy"
+                tail = "lõi tích lũy dần khó kịp phát huy"
             else:
-                reason = f"HP {state.hp} còn thoải mái — đủ thời gian để cộng dồn"
+                # Khong biet Mau thi khong ket luan "du thoi gian": chi ta loai loi.
+                tail = ("đủ thời gian để lõi tích lũy dần phát huy" if hp
+                        else "lõi tích lũy dần cần thời gian để phát huy")
+        reason = ", ".join(x for x in (hp, pace_reason, tail) if x)
+        reason = reason[0].upper() + reason[1:]
 
         return ComponentScore(
             NAME,
             clamp01(score),
-            f"{reason} · {pace_reason}" if pace_reason else reason,
+            reason,
             {
                 "tempo": feature.tempo,
                 "hp": state.hp,

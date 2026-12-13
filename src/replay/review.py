@@ -25,10 +25,6 @@ class ChoiceVM:
     line: str
 
 
-def _num(value: float) -> str:
-    return f"{value:.2f}".replace(".", ",")
-
-
 def _ranking(bundle: Any, plan_key: str | None) -> tuple[Any, str | None]:
     plans = getattr(bundle, "plans", None)
     ranking = (getattr(plans, "rankings", None) or {}).get(plan_key) if plan_key else None
@@ -42,8 +38,8 @@ def _plan_tag(bundle: Any, plan_key: str | None) -> str:
         return "(chung)"
     for line in getattr(getattr(bundle, "plans", None), "lines", None) or []:
         for plan in line.plans:
-            if plan.key == plan_key and plan.token:
-                return f"({plan.token})"
+            if plan.key == plan_key and (getattr(plan, "label", "") or plan.token):
+                return f"({getattr(plan, 'label', '') or plan.token})"
     return f"({plan_key})"
 
 
@@ -80,8 +76,7 @@ def build_choice(event: Any, picked_api: str | None, plan_key: str | None = None
     if same:
         line = f"{MATCH.mark} {MATCH.label} gợi ý {tag}"
     else:
-        shown = f"−{_num(gap)}" if round(gap, 2) > 0 else _num(0.0)
-        line = f"Bạn chọn ô {picked.slot + 1} · gợi ý ô {suggested_slot + 1} · {shown} · {band.label} {tag}"
+        line = f"Bạn chọn ô {picked.slot + 1} · gợi ý ô {suggested_slot + 1} · {band.label} {tag}"
     return vm(picked_slot=picked.slot, gap=gap, band=band, line=line)
 
 

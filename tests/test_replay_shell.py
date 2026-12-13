@@ -101,7 +101,7 @@ def test_overlay_badge_text_flags_unread_and_uncertain_cards():
     from src.replay.viewmodel import SlotVM
 
     assert badge_text(SlotVM(0, "x", unread=True)) == "chưa đọc được"
-    assert badge_text(SlotVM(0, "x", score=6.1, rank=2)) == "#2  6.10"
+    assert badge_text(SlotVM(0, "x", score=6.1, rank=2)) == "#2  6,10"
     assert badge_text(SlotVM(0, "x", score=6.1, rank=2, low_confidence=True)).endswith("~")
 
 
@@ -149,7 +149,7 @@ def test_reroll_verdict_labels_its_number_as_expected_gain():
         reroll=NS(action="REROLL", target_slot=1, expected_gain=0.012, reason=""),
     )
     _, verdict, _ = build_view(event)
-    assert verdict.delta_text == "lợi kỳ vọng +0.01"
+    assert verdict.delta_text == "đổi có lợi"
 
 
 def test_a_near_free_reroll_says_so_instead_of_plus_zero():
@@ -163,7 +163,7 @@ def test_a_near_free_reroll_says_so_instead_of_plus_zero():
         reroll=NS(action="REROLL", target_slot=1, expected_gain=0.004, reason=""),
     )
     _, verdict, _ = build_view(event)
-    assert verdict.delta_text == "không mất gì · lợi kỳ vọng +0.004"
+    assert verdict.delta_text == "đổi gần như không mất gì"
 
 
 def _hud_state(**kw):

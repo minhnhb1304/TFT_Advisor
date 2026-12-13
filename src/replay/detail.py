@@ -20,6 +20,7 @@ from typing import Any
 from ..decision import margin
 from ..decision.scoring.core_fit import NAME as CORE_FIT
 from ..decision.scoring.plan_label import OFF_PLAN
+from .bands import thresholds
 from .review import _plan_tag, _ranking
 from .viewmodel import build_plans
 
@@ -48,7 +49,7 @@ class DetailRow:
 @dataclass(frozen=True)
 class DetailVM:
     plan_key: str | None
-    plan_tag: str                # "(F8)" hoac "(chung)"
+    plan_tag: str                # "(Fast 8)" hoac "(chung)"
     rows: tuple[DetailRow, ...]
     sentence: str = ""           # margin.explain cua Ranking nay
     borrowed: str = ""           # dong du phong huong khac, vd "R → ô 2"
@@ -83,8 +84,8 @@ def _fmt(value: float) -> str:
     return f"{value:.2f}".replace(".", ",")
 
 
-def plan_parts(ranking: Any, with_plan: bool, plan_token: str = "") -> dict[str, float]:
-    """Chenh lech #1 - #2 tach theo phan (cung cach tach voi `_row`), cong lai = chenh tong. Rong neu < 2 the."""
+def _part_keys(ranking: Any, with_plan: bool) -> dict[str, float]:
+    """Chenh lech #1 - #2 theo KHOA (thanh phan / plan / core / off_damage / off_plan / other)."""
     entries = list(getattr(ranking, "entries", None) or [])
     if len(entries) < 2:
         return {}
@@ -95,33 +96,34 @@ def plan_parts(ranking: Any, with_plan: bool, plan_token: str = "") -> dict[str,
     parts: dict[str, float] = {}
     for key in {*first.components, *second.components} - {PLAN_FIT, CORE_FIT, OFF_PLAN}:
         c1, c2 = first.components.get(key), second.components.get(key)
-        delta = weights.get(key, 0.0) * ((c1.score if c1 else 0.0) - (c2.score if c2 else 0.0))
-        parts[margin.LABELS.get(key, key)] = delta
-    parts[f"hợp hướng {plan_token}".strip()] = r1.plan - r2.plan
-    parts["lõi lệch sát thương" if r1.off_damage or r2.off_damage else "lõi"] = r1.core - r2.core
+        parts[key] = weights.get(key, 0.0) * ((c1.score if c1 else 0.0) - (c2.score if c2 else 0.0))
+    parts["plan"] = r1.plan - r2.plan
+    parts["off_damage" if r1.off_damage or r2.off_damage else "core"] = r1.core - r2.core
     if r1.off_plan or r2.off_plan:
-        parts["lệch hướng lõi"] = r1.off_plan - r2.off_plan
-    parts["khác"] = r1.other - r2.other
+        parts["off_plan"] = r1.off_plan - r2.off_plan
+    parts["other"] = r1.other - r2.other
     return parts
 
 
-def plan_sentence(ranking: Any, with_plan: bool, plan_token: str = "") -> str:
-    """Giong `margin.explain` nhung giai thich DUNG chenh lech cua Ranking dang dung (goc + huong + loi), dau phay."""
-    parts = plan_parts(ranking, with_plan, plan_token)
-    gains = {k: v for k, v in parts.items() if v >= margin.MIN_PART}
-    if not gains:
+def plan_parts(ranking: Any, with_plan: bool, plan_token: str = "") -> dict[str, float]:
+    """Chenh lech #1 - #2 tach theo phan (cung cach tach voi `_row`), cong lai = chenh tong. Rong neu < 2 the."""
+    names = {"plan": f"hợp hướng {plan_token}".strip(), "core": "lõi", "off_damage": "lõi lệch sát thương",
+             "off_plan": "lệch hướng lõi", "other": "khác"}
+    return {names.get(k, margin.LABELS.get(k, k)): v for k, v in _part_keys(ranking, with_plan).items()}
+
+
+def plan_sentence(ranking: Any, with_plan: bool, plan_token: str = "", plan_label: str = "") -> str:
+    """Cau "vi sao" cua Ranking dang dung (goc + huong + loi): bang chu theo dai, khong so diem.
+
+    Sat nut (< close cua config/ui_bands.yaml) -> "Gan ngang <the kia> — chon theo doi hinh cua ban".
+    """
+    parts = _part_keys(ranking, with_plan)
+    if not parts:
         return ""
-    lead = max(gains, key=lambda k: gains[k])
-    text = f"Hơn lựa chọn kế chủ yếu nhờ {lead} (+{_fmt(gains[lead])})"
-    label_to_key = {margin.LABELS.get(k, k): k for k in ranking.entries[0].components}
-    if lead in label_to_key:
-        detail = margin._detail(ranking, ranking.entries[0].api_name, label_to_key[lead])
-        if detail:
-            text += f": {detail}"
-    losses = sorted(((k, v) for k, v in parts.items() if v <= -margin.MIN_PART), key=lambda kv: kv[1])
-    if losses:
-        text += " — dù kém " + ", ".join(f"{k} ({_fmt(abs(v))})" for k, v in losses)
-    return text
+    entries = ranking.entries
+    t = thresholds()
+    return margin.compare_sentence(ranking, entries[0].total - entries[1].total, parts,
+                                   plan_label=plan_label or plan_token, close=t.close, far=t.far)
 
 
 def plan_summary(ranking: Any, with_plan: bool, plan_token: str = "", limit: int = 4) -> str:

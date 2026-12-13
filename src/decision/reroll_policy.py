@@ -474,18 +474,37 @@ def decide(
 
 
 def _evidence_note(pool: PoolDistribution) -> str:
-    """Cau noi ro dieu gi KHONG duoc tuyen bo. Khong bao gio chan hanh dong."""
+    """Cau noi ro dieu gi KHONG duoc tuyen bo. Khong bao gio chan hanh dong.
+
+    Ten nguon van ghi trong cau (bat bien xuat xu), da bo tien to/patch cho de doc.
+    """
+    source = _pretty_source(pool.source)
     if pool.evidence == "measured":
-        return f"nguồn {pool.source}, cỡ mẫu {pool.sample_n}"
+        return f"theo số liệu {source}, {pool.sample_n} ván"
     if pool.evidence == "ordinal":
-        return (
-            f"⚠ nền phân bố dựa trên bảng xếp hạng chủ quan ({pool.source}), "
-            "KHÔNG phải số đo"
-        )
-    return (
-        f"⚠ thứ tự tương đối trong mô hình, chưa quy ra placement "
-        f"(nguồn {pool.source}, cỡ mẫu {pool.sample_n})"
-    )
+        return f"⚠ dựa trên bảng xếp hạng chuyên gia {source}, không phải số liệu đo"
+    return f"⚠ chỉ là thứ tự tương đối trong mô hình, chưa quy ra thứ hạng (nguồn {source})"
+
+
+def _pretty_source(source: str) -> str:
+    """`expert-tierlist:TFT Academy (...)/patch=18.6,...` -> `TFT Academy (...)`: van neu nguon
+    (bat bien xuat xu) nhung bo tien to/patch va nguon lap."""
+    import re  # noqa: PLC0415
+    names: list[str] = []
+    for part in str(source).split(","):
+        name = re.sub(r"^[\w-]+:", "", part.strip())
+        name = re.sub(r"/patch=[\w.]+.*$", "", name).strip()
+        if name and name not in names:
+            names.append(name)
+    return ", ".join(names) or str(source)
+
+
+def _slot_name(view: "SlotView | None") -> str:
+    if view is None:
+        return "?"
+    from ..knowledge import vi_names      # import tre: chi can khi viet cau
+    api = view.api_names[0] if view.api_names else ""
+    return vi_names.augment(api, view.name) if api else view.name
 
 
 def build_advice(
@@ -515,8 +534,7 @@ def build_advice(
     by_index = {v.index: v for v in views}
     t_view = by_index.get(target)
     f_view = by_index.get(fallback)
-    t_name = t_view.name if t_view else "?"
-    t_val = t_view.lo if t_view else 0.0
+    t_name = _slot_name(t_view)
     note = _evidence_note(pool)
 
     if has_ambiguous and not invariant:
@@ -530,8 +548,7 @@ def build_advice(
             fallback_slot=fb,
             expected_gain=0.0,
             reason=(
-                f"Chọn ô {pick.index + 1} ({pick.name}). Có cặp KHÔNG PHÂN BIỆT ĐƯỢC "
-                f"và quyết định đổi/chọn lật theo cách đọc — không đổi khi chưa chắc. "
+                f"Chọn ô {pick.index + 1} ({_slot_name(pick)}): chưa chắc đọc đúng thẻ nên không đổi. "
                 f"[{note}]"
             ),
             threshold=threshold,
@@ -545,24 +562,15 @@ def build_advice(
 
     if action == "REROLL":
         reason = (
-            f"Đổi ô {target + 1} ({t_name}, {t_val:.3f}) — dưới ngưỡng {threshold:.3f}. "
-            f"Giữ ô {fallback + 1} ({f_view.name if f_view else '?'}) làm lưới an toàn; "
-            f"đổi ô kém nhất không thể làm hỏng nó. Lợi kỳ vọng +{gain:.3f}. [{note}]"
+            f"Đổi ô {target + 1} ({t_name}): lõi này yếu hơn mặt bằng lõi có thể ra. "
+            f"Vẫn giữ được ô {fallback + 1} ({_slot_name(f_view)}) vì chỉ đổi ô yếu nhất. [{note}]"
         )
     elif rerolls.n_available == 0:
-        reason = (
-            f"Chọn ô {target + 1} ({t_name}, {t_val:.3f}) — đã hết lượt đổi. [{note}]"
-        )
+        reason = f"Chọn ô {target + 1} ({t_name}): đã hết lượt đổi thẻ. [{note}]"
     else:
-        reason = (
-            f"Chọn ô {target + 1} ({t_name}, {t_val:.3f}) — đạt ngưỡng {threshold:.3f}, "
-            f"đổi thêm lỗ {-gain:.3f}. [{note}]"
-        )
+        reason = f"Chọn ô {target + 1} ({t_name}): đủ tốt, đổi thêm khó ra lõi tốt hơn. [{note}]"
         if cost > 0:
-            reason += (
-                f" c={cost:.3f} (bậc {TIER_NAMES.get(pool.tier, pool.tier)}, "
-                f"chặng {stage_number}): lộ thêm thẻ là đốt pool của chặng sau."
-            )
+            reason += " Đổi thêm còn làm lộ và mất bớt lõi cùng bậc ở lượt chọn sau."
 
     return RerollAdvice(
         action=action,

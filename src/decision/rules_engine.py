@@ -98,11 +98,11 @@ def xp_advice(state: GameState) -> Advice | None:
         return None
     remaining = state.xp_needed - state.xp
     nxt = state.level + 1
-    bar = f"thanh XP {state.xp}/{state.xp_needed}"
+    bar = f"thanh Kinh nghiệm {state.xp}/{state.xp_needed}"
     if remaining <= PASSIVE_XP_PER_ROUND:
         return Advice(
             "xp",
-            f"Vòng sau tự lên cấp {nxt} nhờ +{PASSIVE_XP_PER_ROUND} XP — không cần mua XP",
+            f"Vòng sau tự lên cấp {nxt} nhờ {PASSIVE_XP_PER_ROUND} Kinh nghiệm mỗi vòng, không cần mua",
             bar,
             confidence="đo được",
             priority=5,
@@ -111,18 +111,19 @@ def xp_advice(state: GameState) -> Advice | None:
     gold = gold_for_xp(remaining)
     reasons = [
         bar,
-        f"hoặc {math.ceil(remaining / PASSIVE_XP_PER_ROUND)} vòng XP tự nhiên",
+        f"hoặc tự lên sau {math.ceil(remaining / PASSIVE_XP_PER_ROUND)} vòng",
     ]
     # "Le XP": goi 4 XP vuot qua so can -> vang du, 2 vang = 1 luot roll.
     waste = gold - remaining
     if waste:
         rolls = waste // REROLL_COST
         reasons.append(
-            f"lẻ XP: mua ngay dư {waste} XP ({waste} vàng" + (f" = {rolls} lượt roll)" if rolls else ")")
+            f"mua ngay sẽ dư {waste} Kinh nghiệm, phí {waste} vàng"
+            + (f", bằng {rolls} lần làm mới" if rolls else "")
         )
     after_passive = gold_for_xp(remaining - PASSIVE_XP_PER_ROUND)
     if after_passive < gold:
-        reasons.append(f"chờ +{PASSIVE_XP_PER_ROUND} XP vòng sau thì chỉ cần {after_passive} vàng")
+        reasons.append(f"chờ qua vòng sau thì chỉ cần {after_passive} vàng")
     if gold > state.gold:
         reasons.append(f"đang có {state.gold} vàng, thiếu {gold - state.gold}")
     else:
@@ -131,7 +132,7 @@ def xp_advice(state: GameState) -> Advice | None:
             reasons.append(f"mua ngay sẽ mất {lost} vàng lãi vòng tới")
     return Advice(
         "xp",
-        f"Còn {remaining} XP lên cấp {nxt}: {gold} vàng ({gold // GOLD_PER_BUY} lần mua)",
+        f"Còn {remaining} Kinh nghiệm lên cấp {nxt}: {gold} vàng, {gold // GOLD_PER_BUY} lần mua",
         " · ".join(reasons),
         confidence="đo được",
         priority=5,
@@ -159,7 +160,7 @@ class EconomyRules:
                 "income",
                 f"Vòng tới dự kiến +{projected_income(state)} vàng",
                 f"cơ bản {base_income(state.stage)} + lãi {interest_income(state.gold)} + "
-                f"chuỗi {streak_income(state.streak)} (+{PVP_WIN_GOLD} nếu thắng vòng PvP)",
+                f"chuỗi {streak_income(state.streak)}, thêm {PVP_WIN_GOLD} nếu thắng giao tranh",
                 confidence="đo được",
                 priority=6,
             )
@@ -170,7 +171,7 @@ class EconomyRules:
                 Advice(
                     "tempo",
                     "Dồn toàn bộ vàng để mạnh ngay vòng này",
-                    f"HP {state.hp} — giữ vàng lúc này là giữ cho ván sau không tồn tại",
+                    f"còn {state.hp} Máu, giữ vàng lúc này dễ bị loại trước khi kịp dùng",
                     priority=1,
                 )
             )
@@ -178,8 +179,8 @@ class EconomyRules:
             advice.append(
                 Advice(
                     "tempo",
-                    "Cân nhắc roll xuống để ổn định đội hình",
-                    f"HP {state.hp} ở màn {stage} — mất máu nhanh hơn tốc độ tích lũy",
+                    "Cân nhắc dùng vàng làm mới để ổn định đội hình",
+                    f"còn {state.hp} Máu ở giai đoạn {stage}, mất Máu nhanh hơn tốc độ tích lũy",
                     priority=2,
                 )
             )
@@ -188,7 +189,7 @@ class EconomyRules:
                 Advice(
                     "econ",
                     f"Giữ vàng tới mốc {self.econ_target} để ăn đủ lãi",
-                    f"đang có {state.gold} — còn thiếu {self.econ_target - state.gold}",
+                    f"đang có {state.gold} vàng, còn thiếu {self.econ_target - state.gold}",
                     priority=4,
                 )
             )
@@ -196,8 +197,8 @@ class EconomyRules:
             advice.append(
                 Advice(
                     "econ",
-                    "Đã đủ mốc lãi tối đa — vàng dư nên dùng để lên cấp hoặc roll",
-                    f"đang có {state.gold} vàng, lãi đã kịch trần",
+                    "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới",
+                    f"đang có {state.gold} vàng, lãi đã tối đa",
                     priority=4,
                 )
             )
@@ -217,21 +218,21 @@ class EconomyRules:
         if not target:
             return Advice(
                 "level",
-                "Chưa tới mốc lên cấp cố định",
-                f"đang ở {state.stage}",
+                "Chưa tới vòng lên cấp quy ước",
+                f"đang ở vòng {state.stage}",
                 priority=7,
             )
         level, moment = target
         if state.level < level:
             return Advice(
                 "level",
-                f"Nên lên cấp {level} quanh {moment}",
-                f"đang cấp {state.level} ở {state.stage}",
+                f"Nên lên cấp {level} quanh vòng {moment}",
+                f"đang cấp {state.level} ở vòng {state.stage}",
                 priority=3,
             )
         return Advice(
             "level",
-            f"Cấp {state.level} đang đúng hoặc vượt mốc {moment}",
-            f"mốc quy ước cho màn {stage} là cấp {level}",
+            f"Cấp {state.level} đã đúng hoặc nhanh hơn nhịp vòng {moment}",
+            f"nhịp thường ở giai đoạn {stage} là cấp {level}",
             priority=6,
         )

@@ -86,7 +86,7 @@ def test_fast8_holding_board_is_not_penalised_for_missing_core_units() -> None:
     some = sel.select(GameState(stage="3-2", board=units("A", "B"))).best
     assert none.weights["unit"] == 0.0
     assert none.total == pytest.approx(some.total)
-    assert "Khi xoay bài tìm" in none.transition_guide()
+    assert "Khi đổi sang đội hình chính, tìm" in none.transition_guide()
 
 
 def test_reroll_core_units_are_a_real_signal_from_the_start() -> None:
@@ -137,7 +137,7 @@ def test_pivot_readiness_follows_gold_but_ignores_roll_money() -> None:
     early = pivot_readiness("fast8", GameState(stage="3-5", level=7, gold=90), missing, COSTS, pivot, economy)
     assert rich.value == 1.0
     assert half.value == pytest.approx(0.5)
-    assert "chưa tính tiền roll" in half.reason
+    assert "chưa tính tiền làm mới" in half.reason
     assert early.value == 0.0
 
 
@@ -255,7 +255,7 @@ def test_same_fast_archetype_at_the_top_says_wait_for_the_pivot() -> None:
     state = GameState(stage="3-2", completed_items=["DA_RabadonsDeathcap"])
     advice = selector(fast8("F1"), fast8("F2")).select(state)
     assert advice.commitment == COMMIT_NONE
-    assert "khi xoay bài" in advice.commitment_reason
+    assert "khi đổi bài" in advice.commitment_reason
 
 
 def test_clear_board_signal_locks_the_comp() -> None:
@@ -320,8 +320,8 @@ def test_pivot_reason_names_the_xp_source() -> None:
     from_bar = pivot_readiness("fast8", GameState(stage="4-2", level=7, xp=10, xp_needed=60, gold=30),
                                [], COSTS, pivot, economy)
     from_table = pivot_readiness("fast8", GameState(stage="4-2", level=7, gold=30), [], COSTS, pivot, economy)
-    assert "theo thanh XP" in from_bar.reason and "lệch client" in from_bar.reason
-    assert "theo bảng XP" in from_table.reason
+    assert "theo thanh Kinh nghiệm" in from_bar.reason and "lệch client" in from_bar.reason
+    assert "theo bảng Kinh nghiệm" in from_table.reason
 
 
 # --- chan / le XP khi xoay bai ---------------------------------------------------
@@ -335,21 +335,21 @@ def test_even_xp_bar_means_no_wasted_xp_on_pivot() -> None:
     """16/56 o cap 7: con 40 XP = 10 goi, khong du XP nao."""
     r = _pivot(GameState(stage="4-2", level=7, xp=16, xp_needed=56, gold=60))
     assert r.xp_waste == 0
-    assert "XP chẵn" in r.reason
+    assert "không dư Kinh nghiệm" in r.reason
 
 
 def test_odd_by_two_says_wait_one_round_for_even() -> None:
     """14/56: con 42 XP -> du 2 XP = 2 vang = 1 luot roll; vong sau +2 XP la chan."""
     r = _pivot(GameState(stage="4-1", level=7, xp=14, xp_needed=56, gold=60))
     assert r.xp_waste == 2
-    assert "1 lượt roll" in r.reason
-    assert "vòng sau +2 XP sẽ chẵn" in r.reason
+    assert "1 lần làm mới" in r.reason
+    assert "chờ vòng sau sẽ vừa đủ" in r.reason
 
 
 def test_odd_xp_that_passive_cannot_fix_is_reported_as_such() -> None:
     r = _pivot(GameState(stage="4-1", level=7, xp=13, xp_needed=56, gold=60))
     assert r.xp_waste == 1
-    assert "chờ thêm vòng cũng không chẵn" in r.reason
+    assert "chờ thêm vòng cũng vẫn dư" in r.reason
 
 
 def test_parity_counts_xp_across_levels_for_fast9() -> None:

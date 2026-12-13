@@ -150,7 +150,9 @@ def test_sentence_parts_sum_with_combo_and_off_damage():
     assert abs(sum(parts.values()) - (a.total - b.total)) < 1e-9
     assert "lõi lệch sát thương" in parts and "hợp hướng F8" in parts
     sentence = plan_sentence(ranking, True, "F8")
-    assert sentence.startswith("Hơn lựa chọn kế chủ yếu nhờ ") and "," in sentence and "." not in sentence
+    # Cau bang chu theo dai, ten the kia, khong so diem.
+    assert sentence.startswith("Hơn hẳn B vì B không hợp loại sát thương") and "." not in sentence
+    assert not any(ch.isdigit() for ch in sentence)
     assert plan_sentence(NS(entries=[a], weights=weights), True) == ""
     assert plan_summary(NS(entries=[a], weights=weights), True) == ""
 
@@ -165,9 +167,9 @@ def test_summary_lists_gap_then_wins_then_losses_by_size():
     ranking = NS(entries=[a, b], weights=weights)
     text = plan_summary(ranking, True, "F9")
     gap = a.total - b.total
-    assert text == "+0,06: nhờ trang bị +0,10 · nhờ bảng tier +0,05 · kém nhịp độ 0,05 · kém hợp hướng F9 0,04"
+    assert text == "+0,06: nhờ trang bị +0,10 · nhờ bậc +0,05 · kém nhịp độ 0,05 · kém hợp hướng F9 0,04"
     assert abs(gap - 0.06) < 1e-9 and "." not in text
-    assert plan_sentence(ranking, True, "F9").endswith("dù kém nhịp độ (0,05), hợp hướng F9 (0,04)")
+    assert plan_sentence(ranking, True, "F9").endswith(", dù kém hơn về nhịp độ")
 
 
 def test_detail_borrowed_line_lists_other_plans_with_their_slot():
@@ -326,8 +328,8 @@ def test_only_the_suggested_row_expands_with_reason_and_delta(win):
     from src.replay.widgets import suggestion_extra
 
     assert suggestion_extra(VerdictVM("CHỌN", 1, "A", 0.04, edge="phần thưởng vòng 3-2 [nguồn]")) == (
-        "phần thưởng vòng 3-2", "+0,04 so với kế")
-    assert suggestion_extra(VerdictVM("ĐỔI", 0, "A", 0.01, note="đổi để tìm lõi tốt hơn"))[1] == "ĐỔI · lợi kỳ vọng +0,01"
+        "phần thưởng vòng 3-2", "hơn rõ lõi đứng sau")
+    assert suggestion_extra(VerdictVM("ĐỔI", 0, "A", 0.01, note="đổi để tìm lõi tốt hơn"))[1] == "ĐỔI · đổi có lợi"
     _feed(win, picked="XP")
     shown = [c.extra_reason.isVisibleTo(win) for c in win.columns]
     assert shown.count(True) == 1 and win.columns[shown.index(True)]._vm.recommended
@@ -609,3 +611,20 @@ def test_panel_chips_spell_out_plan_names(app):
                             plans=["fast9", "fast8", "reroll"], api_name="X", name="X",
                             tokens=["F9", "F8", "R"]))
     assert [c.text() for c in row.chips] == ["Fast 9", "Fast 8", "Reroll"]
+
+
+def test_plan_reasons_put_plan_fit_first_and_never_contradict():
+    """Da chon huong: y dau noi hop / khong hop huong; "Khong hop" thi bo cau "Hop" cung the; <= 3 y."""
+    from src.replay.viewmodel import MAX_REASONS, SlotVM, with_plan_reasons
+
+    comp = lambda name, score, reason, **d: ComponentScore(name, score, reason, d)    # noqa: E731
+    off = NS(api_name="A", components={
+        "off_plan": comp("off_plan", 0.7, "Không hợp Reroll: lõi này dành cho Fast 9"),
+        "plan_fit": comp("plan_fit", 0.6, "Hợp Reroll: lõi cho vàng, đúng thứ hướng này cần")})
+    fits = NS(api_name="B", components={
+        "plan_fit": comp("plan_fit", 0.6, "Hợp Reroll: lõi cho vàng, đúng thứ hướng này cần · Đã có 2 lõi sức mạnh")})
+    slots = [SlotVM(0, "A", api_name="A", reasons=["Bậc S theo chuyên gia, lõi rất mạnh"]),
+             SlotVM(1, "B", api_name="B", reasons=["x", "y", "z"])]
+    a, b = with_plan_reasons(slots, NS(entries=[off, fits]))
+    assert a.reasons == ["Không hợp Reroll: lõi này dành cho Fast 9", "Bậc S theo chuyên gia, lõi rất mạnh"]
+    assert b.reasons[0].startswith("Hợp Reroll") and len(b.reasons) == MAX_REASONS

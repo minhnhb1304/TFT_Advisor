@@ -179,7 +179,9 @@ def test_accum_strength_prior():
 
 def test_reason_names_the_gap_and_the_bonus():
     reason = fit("NOW", NOW, state(level=7, xp=12, xp_needed=56, gold=60), "fast9").reason
-    assert "thiếu ~24 vàng cho mốc 4-2 (lên 8 + giữ 40): lõi cho 32 vàng ngay +0,04" in reason
+    # So vang co nghia voi nguoi choi; khong in diem (+0,04).
+    assert "đang thiếu 24 vàng, lõi này bù ngay 24 vàng" in reason
+    assert "+0," not in reason
 
 
 def test_rank_by_plan_adds_the_delta_and_detail_parts_still_sum():
@@ -206,7 +208,7 @@ def test_shortage_of_gives_ui_text_only_when_short():
     s = state(level=7, xp=12, xp_needed=56, gold=60)
     short = SETTINGS.shortage_of(s, PLANS["fast9"])
     assert (short.missing, short.need_level, short.need_gold, short.level_cost) == (24, 8, 40, 44)
-    assert short.text == "thiếu ~24 vàng cho mốc 4-2 (lên 8 + giữ 40)"
+    assert short.text == "thiếu 24 vàng ở vòng 4-2 để lên cấp 8 và còn 40 vàng"
     assert SETTINGS.shortage_of(state(stage="3-2", gold=36), PLANS["fast8"]) is None      # du tien
     assert SETTINGS.shortage_of(state(stage="2-1", gold=0), PLANS["fast9"]) is None       # 2-1 khong xet
     assert SETTINGS.shortage_of(state(stage="3-2", gold=36, unread=("gold",)), PLANS["fast9"]) is None
@@ -216,4 +218,4 @@ def test_rank_by_plan_lists_shortages_per_plan():
     advice = advise(state(stage="3-2", gold=36))
     assert set(advice.shortages) == {"fast9", "reroll"}                                  # F8 can 30: du
     assert advice.shortages["fast9"].missing == 14
-    assert advice.to_dict()["shortages"]["reroll"]["text"] == "thiếu ~14 vàng cho mốc 3-2 (giữ 50)"
+    assert advice.to_dict()["shortages"]["reroll"]["text"] == "thiếu 14 vàng ở vòng 3-2 để còn 50 vàng"

@@ -122,3 +122,15 @@ def test_crafting_keeps_latest_equal_weight_read():
     tracker.observe(None, 0.0)
     tracker.observe(None, 5.0)
     assert tracker.completed == ["DA_Deathblade"] and tracker.components == []
+
+
+def test_partial_read_is_marked_so_reasons_skip_item_counts():
+    """Con o khong nhan ra -> `items_partial`: diem van dung so da doc, cau khong ke so mon."""
+    from src.game_state.models import GameState
+
+    partial = ItemTracker(FakeReader([unit("DA_GuinsoosRageblade", None)]))
+    partial.observe(None, 0.0)
+    assert "items_partial" in partial.apply(GameState()).unread
+    full = ItemTracker(FakeReader([unit("DA_GuinsoosRageblade")]))
+    full.observe(None, 0.0)
+    assert "items_partial" not in full.apply(GameState()).unread

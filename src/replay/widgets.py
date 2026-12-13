@@ -418,14 +418,15 @@ def brief(text: str, limit: int = 140) -> str:
 
 
 def suggestion_extra(verdict: VerdictVM) -> tuple[str, str]:
-    """(ly do, chenh lech) cho hang goi y: "+0,04 so với kế" khi CHON, "ĐỔI · lợi kỳ vọng +0,01" khi DOI."""
+    """(ly do, chenh lech) cho hang goi y: "hơn rõ lõi đứng sau" khi CHON, "ĐỔI · đổi có lợi" khi DOI (chu, khong so)."""
     reroll = verdict.action == "ĐỔI"
     reason = nb(brief((verdict.note or verdict.edge) if reroll else (verdict.edge or verdict.note), 110))
     if verdict.delta is None:
         return reason, ""
     if reroll:
         return reason, "ĐỔI · " + verdict.delta_text.replace(".", ",")
-    return reason, f"{'+' if verdict.delta >= 0 else '−'}{_plain(abs(verdict.delta))} so với kế"
+    text = verdict.delta_text
+    return reason, (f"{text} với lõi đứng sau" if text == "sát nút" else f"{text} lõi đứng sau")
 
 
 class ScoreBar(QtWidgets.QWidget):
@@ -800,7 +801,7 @@ class SlotRow(SlotColumn):
         outer.addLayout(col, stretch=1)
 
     def set_extra(self, reason: str, delta: str) -> None:
-        """Hang the duoc goi y mo rong: ly do toi da 2 dong va "+0,04 so với kế". Rong = thu lai."""
+        """Hang the duoc goi y mo rong: ly do toi da 2 dong va "hơn rõ lõi đứng sau". Rong = thu lai."""
         self._extra = (reason, delta)
         self.extra_reason.set_full(reason)
         self.extra_reason.setVisible(bool(reason))
@@ -1073,7 +1074,7 @@ def _plain(value: float) -> str:
 
 
 class ChoiceBubble(QtWidgets.QLabel):
-    """Ket luan: "Bạn chọn ô 2 · gợi ý ô 1 · −0,04 · Lệch (F8)" - 16px/600, nen nhat theo dai, kem dau, <= 2 dong."""
+    """Ket luan: "Bạn chọn ô 2 · gợi ý ô 1 · Lệch (Fast 8)" - 16px/600, nen nhat theo dai, kem dau, <= 2 dong."""
 
     IDLE = "Chưa tới màn chọn lõi — bấm N để nhảy tới màn kế"
 

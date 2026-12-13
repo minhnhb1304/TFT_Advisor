@@ -1,6 +1,8 @@
 // Tien ich dung chung: dinh dang so, thoat HTML, icon loi, set + nhay o doi.
 export const PLANS = [["fast9", "F9"], ["fast8", "F8"], ["reroll", "R"]];
 export const PLAN_LABEL = { all: "Mọi hướng", fast9: "F9", fast8: "F8", reroll: "R" };
+// Ten day du trong cau (nut chon huong van dung token ngan PLAN_LABEL).
+export const PLAN_NAME = { all: "mọi hướng", fast9: "Fast 9", fast8: "Fast 8", reroll: "Reroll" };
 export const ROUTE_LABEL = { fast9: "Fast 9", fast8: "Fast 8", reroll: "Reroll", all: "Mọi hướng" };
 export const BAND_COLOR = { match: "var(--ok)", close: "var(--close)", off: "var(--off)", far: "var(--off)" };
 

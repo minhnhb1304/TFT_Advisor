@@ -446,15 +446,19 @@ def test_set_source_resets_the_game_counter():
     assert s.advisor.game_ids[-1] == "nam_01#1"
 
 
-def test_reader_failure_becomes_status_not_crash():
+def test_reader_failure_becomes_status_not_crash(caplog):
     class Boom:
         def read(self, image):
             raise RuntimeError("template hỏng")
 
     s, reroll, cards, hud = session()
     s.reroll_reader = Boom()
-    ev = s.step(frame(0.0))
-    assert isinstance(ev, Status) and "template hỏng" in ev.message
+    with caplog.at_level("WARNING"):
+        ev = s.step(frame(0.0))
+    # UI chi hien cau ngan tieng Viet; loi Python vao log.
+    assert isinstance(ev, Status) and "nút đổi thẻ" in ev.message
+    assert "template hỏng" not in ev.message
+    assert "template hỏng" in caplog.text
 
 
 def test_live_core_never_imports_qt():

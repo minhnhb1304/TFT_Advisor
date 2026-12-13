@@ -16,7 +16,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Sequence
 
-from .bands import CLOSE, Band, is_clear_lead
+from ..knowledge import vi_names
+from .bands import CLOSE, Band, is_clear_lead, thresholds
 
 MAX_REASONS = 3
 LOW_CONFIDENCE = 0.75
@@ -71,15 +72,18 @@ class VerdictVM:
 
     @property
     def delta_text(self) -> str:
+        """Muc chenh bang CHU (khong so diem - so chi o cot Diem / tab Chi tiet)."""
         if self.delta is None:
             return ""
         if self.action == "ĐỔI":         # `expected_gain` cua chinh sach, khong phai chenh lech xep hang
             if abs(self.delta) < 0.01:
-                # Doi o kem nhat khi gan nhu mien phi: loi nho nhung khong am
-                # (dominance-theorem.md). '+0.00' doc nhu vo nghia - noi ro ra.
-                return f"không mất gì · lợi kỳ vọng {self.delta:+.3f}"
-            return f"lợi kỳ vọng {self.delta:+.2f}"
-        return f"hơn lựa chọn kế +{self.delta:.2f}" if self.delta >= 0 else f"kém {abs(self.delta):.2f}"
+                # Doi o kem nhat khi gan nhu mien phi: loi nho nhung khong am (dominance-theorem.md).
+                return "đổi gần như không mất gì"
+            return "đổi có lợi" if self.delta > 0 else "đổi bị thiệt"
+        if self.delta < 0:
+            return "kém hơn"
+        t = thresholds()
+        return "sát nút" if self.delta < t.close else ("hơn rõ" if self.delta < t.far else "hơn hẳn")
 
 
 def compact_verdict(verdict: VerdictVM) -> str:
@@ -123,7 +127,7 @@ class StripVM:
     @property
     def line(self) -> str:
         return (f"{self.stage}  ·  Cấp {self.level} ({self.xp} XP)  ·  {self.gold} vàng  "
-                f"·  HP {self.hp}  ·  chuỗi {self.streak}")
+                f"·  Máu {self.hp}  ·  chuỗi {self.streak}")
 
 
 @dataclass
@@ -142,7 +146,7 @@ class PlanLineVM:
 
     @property
     def cost(self) -> str:
-        return {"eco": "cần full bài", "combat": "full form là đủ"}.get(self.kind, "")
+        return {"eco": "cần nâng sao đội hình mới mạnh", "combat": "đủ đội hình là mạnh"}.get(self.kind, "")
 
 
 @dataclass(frozen=True)
@@ -204,8 +208,8 @@ MARK = "▸"
 PANEL_NAMES = {"fast9": "Fast 9", "fast8": "Fast 8", "reroll": "Reroll"}
 # Nut chon huong (replay + live) (docs/directional-augment/plan-selector.md): None = Moi huong (mac dinh, D2).
 PLAN_CHOICES = ((None, "Mọi hướng", "Mỗi thẻ ghi hướng nào chọn nó"),
-                ("fast9", "F9", "Muốn lên 9: viền và điểm theo hướng Fast9"),
-                ("fast8", "F8", "Mạnh ngay, chơi ở 8: viền và điểm theo hướng Fast8"),
+                ("fast9", "F9", "Fast 9: viền và điểm theo hướng Fast 9"),
+                ("fast8", "F8", "Fast 8: viền và điểm theo hướng Fast 8"),
                 ("reroll", "R", "Reroll: viền và điểm theo hướng Reroll"))
 
 
@@ -258,11 +262,16 @@ def apply_plan(slots: Sequence[SlotVM], verdict: VerdictVM, event: Any,
     ranking, used = _ranking(bundle, plan_key)
     if used is None:                       # khong co xep hang theo huong nay -> giu xep hang chung
         return list(slots), verdict
-    out = with_plan_totals(slots, event, plan_key)
-    if verdict.action != "CHỌN":
-        return out, verdict
+    out = with_plan_reasons(with_plan_totals(slots, event, plan_key), ranking)
     top = getattr(ranking, "top", None)
     best = next((s for s in out if top is not None and s.api_name == top.api_name), None)
+    edge = plan_sentence(ranking, True, _plan_tag(bundle, used).strip("()"), PANEL_NAMES.get(used, ""))
+    if verdict.action != "CHỌN":
+        # Giu hanh dong DOI, nhung cau "vi sao" phai noi ve xep hang CUA HUONG DANG CHON (khong phai
+        # bang chung): ghi ten the dung dau huong vi o tieu de la o se doi.
+        if best is not None and edge:
+            edge = f"{best.name} {edge[:1].lower()}{edge[1:]}"
+        return out, replace(verdict, edge=edge if best is not None else verdict.edge)
     if best is None:
         return out, verdict
     scores = sorted((s.score for s in out if s.score is not None), reverse=True)
@@ -274,8 +283,7 @@ def apply_plan(slots: Sequence[SlotVM], verdict: VerdictVM, event: Any,
         close_slots = tuple(sorted((best.slot, runner.slot)))
     out = [replace(s, recommended=s.slot == best.slot) for s in out]
     return out, replace(verdict, slot=best.slot, name=best.name, delta=delta, band=band,
-                        close_slots=close_slots,
-                        edge=plan_sentence(ranking, True, _plan_tag(bundle, used).strip("()")))
+                        close_slots=close_slots, edge=edge)
 
 
 def build_plans(event: Any) -> list[PlanLineVM]:
@@ -293,7 +301,7 @@ def build_plans(event: Any) -> list[PlanLineVM]:
             label=line.label,
             plans=[p.key for p in line.plans],
             api_name=api,
-            name=(card.title if card and card.title else line.entry.name),
+            name=(card.title if card and card.title else vi_names.augment(api, line.entry.name)),
             token=line.plans[0].token if line.plans else "",
             tokens=[p.token for p in line.plans],
             slot=card.slot if card else None,
@@ -349,7 +357,7 @@ def _slots(event, entries, rarity_of) -> list[SlotVM]:
             slot=card.slot,
             # Ten tren the (tieng client) truoc: `entry.name` la ten CDragon en_us,
             # lech voi chu nguoi choi dang nhin.
-            name=card.title or (entry.name if entry else "") or "chưa đọc được",
+            name=card.title or (vi_names.augment(api, entry.name) if entry else "") or "chưa đọc được",
             api_name=api,
             unread=not card.api_names,
             ambiguous=len(card.api_names) > 1,
@@ -362,7 +370,7 @@ def _slots(event, entries, rarity_of) -> list[SlotVM]:
             vm.score = entry.total
             vm.tier = str((entry.components.get("base").detail or {}).get("tier") or "") \
                 if entry.components.get("base") else ""
-            vm.reasons = list(entry.reasons)
+            vm.reasons = ideas(entry.reasons)
         out.append(vm)
     # Hang tinh trong CAC O, khong trong `ranking`: the doc ra hai ung vien
     # (Nidalee/Sivir) them mot dong vao ranking va day o cuoi thanh "#4".
@@ -370,6 +378,61 @@ def _slots(event, entries, rarity_of) -> list[SlotVM]:
         if vm.score is not None:
             vm.rank = 1 + sum(1 for o in out if o.score is not None and o.score > vm.score)
     return sorted(out, key=lambda s: s.slot)
+
+
+def ideas(reasons: Sequence[str]) -> list[str]:
+    """Moi y mot dong: mot `reason` co the gop hai y bang " · " (vd tộc/hệ · sát thương).
+    Tach ra de gioi han MAX_REASONS dem theo Y, khong theo thanh phan; bo y trung."""
+    out: list[str] = []
+    for reason in reasons:
+        for idea in str(reason).split(" · "):
+            idea = idea.strip()
+            if idea and idea not in out:
+                out.append(idea)
+    return out
+
+
+# Thanh phan noi "hop / khong hop huong" - dung dau cot khi da chon huong. Khong hop truoc.
+PLAN_IDEA_KEYS = ("off_plan", "core_fit", "plan_fit")
+
+
+def plan_ideas(entry: Any) -> list[str]:
+    """Y theo huong cua MOT the: lech huong / lech sat thuong truoc, roi hop huong, roi trang bi chu luc."""
+    comps = getattr(entry, "components", None) or {}
+    first: list[str] = []
+    rest: list[str] = []
+    for key in PLAN_IDEA_KEYS:
+        comp = comps.get(key)
+        # plan_fit trung tinh van co the noi "huong nay uu tien loai kia" - y co ich cho the kem.
+        if comp is None or not comp.reason or (comp.is_neutral and key != "plan_fit"):
+            continue
+        bad = key == "off_plan" or bool((comp.detail or {}).get("off_damage"))
+        (first if bad else rest).append(comp.reason)
+    # core_fit thuong (cho manh con thieu) dung sau plan_fit: plan_fit noi ve loai loi truoc.
+    rest.sort(key=lambda r: r.startswith("Hợp ") and ": cho " in r)
+    out = ideas(first + rest)
+    if first:
+        # Da "Khong hop" thi bo cau "Hop <huong>: ..." cung the, tranh noi nguoc nhau.
+        out = [i for i in out if not i.startswith("Hợp ")]
+    return out
+
+
+def with_plan_reasons(slots: Sequence[SlotVM], ranking: Any) -> list[SlotVM]:
+    """Cot theo huong dang chon: y dau noi vi sao the HOP / KHONG HOP huong, roi toi y chung.
+
+    Chi doi chu; diem, hang, o goi y khong doi. Van cat MAX_REASONS y.
+    """
+    entries = {e.api_name: e for e in getattr(ranking, "entries", None) or []}
+    out: list[SlotVM] = []
+    for s in slots:
+        entry = entries.get(s.api_name)
+        lead = plan_ideas(entry) if entry is not None else []
+        if not lead:
+            out.append(s)
+            continue
+        merged = ideas([*lead, *s.reasons])[:MAX_REASONS]
+        out.append(replace(s, reasons=merged))
+    return out
 
 
 def with_plan_totals(slots: Sequence[SlotVM], event: Any, plan_key: str | None) -> list[SlotVM]:
@@ -453,6 +516,9 @@ def _verdict(bundle, slots: Sequence[SlotVM], ranking=None) -> VerdictVM:
     slot = int(getattr(advice, "target_slot", 0))
     target = next((s for s in slots if s.slot == slot), None)
     action = "ĐỔI" if getattr(advice, "action", "PICK") == "REROLL" else "CHỌN"
+    if edge and (target is None or not ranked or target.slot != ranked[0].slot) and ranked:
+        # Cau so sanh noi ve the DUNG DAU, khac o tieu de: ghi ten the do de khong doc nham.
+        edge = f"{ranked[0].name} {edge[:1].lower()}{edge[1:]}"
     if action == "ĐỔI":
         gain = getattr(advice, "expected_gain", None)
         delta = float(gain) if gain is not None else None

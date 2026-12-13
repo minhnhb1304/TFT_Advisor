@@ -141,7 +141,7 @@ def test_by_plan_carries_the_selected_plan_shortage_only():
     event = scored_event()
     event.bundle.plans.shortages["fast9"] = PlanShortage("fast9", "4-2", 24, 60, 40, 8, 44)
     out = serialize.event_json(event, None)["by_plan"]
-    assert out["fast9"]["shortage"]["text"] == "thiếu ~24 vàng cho mốc 4-2 (lên 8 + giữ 40)"
+    assert out["fast9"]["shortage"]["text"] == "thiếu 24 vàng ở vòng 4-2 để lên cấp 8 và còn 40 vàng"
     assert out["fast9"]["shortage"]["missing"] == 24
     assert out["all"]["shortage"] is None and out["fast8"]["shortage"] is None
     json.dumps(out)

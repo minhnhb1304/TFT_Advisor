@@ -95,7 +95,7 @@ def labels_of(advice):
 
 def test_two_cards_of_different_groups_show_both():
     advice = engine(XP, ROLL, COMBAT).rank_by_plan(["XP", "ROLL", "COMBAT"], state())
-    assert labels_of(advice) == {FAST: ("XP", "Fast8/9"), REROLL: ("ROLL", "Reroll")}
+    assert labels_of(advice) == {FAST: ("XP", "Fast 8/9"), REROLL: ("ROLL", "Reroll")}
 
 
 def test_same_group_shows_only_the_higher_total():
@@ -109,7 +109,7 @@ def test_same_group_shows_only_the_higher_total():
 
 def test_group_without_a_card_shows_no_label():
     advice = engine(XP, COMBAT, COMBAT2).rank_by_plan(["XP", "COMBAT", "COMBAT2"], state())
-    assert labels_of(advice) == {FAST: ("XP", "Fast8/9")}        # khong muon the cho Reroll
+    assert labels_of(advice) == {FAST: ("XP", "Fast 8/9")}        # khong muon the cho Reroll
 
 
 def test_pure_combat_offer_shows_no_label():

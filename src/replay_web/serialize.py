@@ -16,9 +16,9 @@ from typing import Any, Callable, Sequence
 from ..replay.bands import BANDS, Band
 from ..replay.detail import build_detail, plan_sentence, plan_summary
 from ..replay.review import ChoiceVM, GameReviewVM, _plan_tag, _ranking, build_choice, build_guess
-from ..replay.viewmodel import (PLAN_CHOICES, ChipVM, PlanLineVM, SlotVM, StripVM, VerdictVM, apply_plan,
+from ..replay.viewmodel import (PANEL_NAMES, PLAN_CHOICES, ChipVM, PlanLineVM, SlotVM, StripVM, VerdictVM, apply_plan,
                                 build_card_labels, build_plans, build_view, compact_chips, compact_verdict,
-                                plan_marks, with_plan_totals)
+                                plan_marks, with_plan_reasons, with_plan_totals)
 
 ALL = "all"
 BAND_BY_KEY = {b.key: b for b in BANDS}
@@ -119,7 +119,9 @@ def _plan_edge(event: Any, choice: ChoiceVM, brief: bool) -> str:
     tag = _plan_tag(bundle, used).strip("()") if used else ""
     if ranking is None:
         return ""
-    return (plan_summary if brief else plan_sentence)(ranking, used is not None, tag)
+    if brief:
+        return plan_summary(ranking, used is not None, tag)
+    return plan_sentence(ranking, used is not None, tag, PANEL_NAMES.get(used, "") if used else "")
 
 
 def panel_view(event: Any, choice: ChoiceVM | None,
@@ -131,6 +133,9 @@ def panel_view(event: Any, choice: ChoiceVM | None,
     summary = ""
     if choice is not None:
         slots = with_plan_totals(slots, event, choice.plan_key)
+        ranking, used = _ranking(getattr(event, "bundle", None), choice.plan_key)
+        if used is not None:
+            slots = with_plan_reasons(slots, ranking)
         if verdict.action == "CHỌN" and verdict.slot == suggested:
             top = sorted((s.score for s in slots if s.score is not None), reverse=True)
             if len(top) >= 2:

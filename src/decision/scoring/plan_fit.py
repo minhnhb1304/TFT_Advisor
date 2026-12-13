@@ -100,11 +100,11 @@ class PlanShortage:
 
     @property
     def goal(self) -> str:
-        return f"lên {self.need_level} + giữ {self.need_gold}" if self.level_cost else f"giữ {self.need_gold}"
+        return goal_text(self.need_gold, self.need_level if self.level_cost else None)
 
     @property
     def text(self) -> str:
-        return f"thiếu ~{self.missing} vàng cho mốc {self.stage} ({self.goal})"
+        return f"thiếu {self.missing} vàng ở vòng {self.stage} để {self.goal}"
 
     def to_dict(self) -> dict[str, Any]:
         return {"plan": self.plan, "stage": self.stage, "missing": self.missing, "gold": self.gold,
@@ -131,6 +131,98 @@ class ShortageRule:
         data = data or {}
         return cls(float(data.get("k_now", 0.0)), float(data.get("k_acc", 0.0)),
                    float(data.get("low_hp_boost", 0.0)), bool(data.get("calm_tempo", False)))
+
+
+@dataclass(frozen=True)
+class CombatTurn:
+    """Luc huong nay nen chuyen sang loi combat (nguoi choi 2026-12-13, Fast 9):
+    da cam >= `eco_cap` loi kinh te thuan, hoac tu vong `hp_stage` con > `hp_above` Mau.
+    Khi do bo phan `eco`/`econ_type`, loi combat duoc +`power`. 0 = tat dieu kien do.
+    """
+
+    eco_cap: int = 0
+    hp_above: int = 0
+    hp_stage: int = 0
+    power: float = 0.0
+
+    @classmethod
+    def from_config(cls, data: dict[str, Any] | None) -> "CombatTurn":
+        data = data or {}
+        return cls(int(data.get("eco_cap", 0)), int(data.get("hp_above", 0)),
+                   int(data.get("hp_stage", 0)), float(data.get("power", 0.0)))
+
+    def reason(self, eco_held: int, state: GameState) -> str:
+        """"cap" (du loi kinh te) / "hp" (nhieu Mau o vong hp_stage) / "" (chua toi luc)."""
+        if self.eco_cap and eco_held >= self.eco_cap:
+            return "cap"
+        if (self.hp_above and "hp" not in state.unread and state.stage_number >= self.hp_stage
+                and state.hp > self.hp_above):
+            return "hp"
+        return ""
+
+
+def goal_text(need_gold: int, need_level: int | None) -> str:
+    """Muc tieu cua bang "can" bang chu: "lên cấp 8 và còn 40 vàng" / "còn 50 vàng"."""
+    return f"lên cấp {need_level} và còn {need_gold} vàng" if need_level else f"còn {need_gold} vàng"
+
+
+# Hinh thai kinh te -> chu theo client VN (cau "loi cho ...").
+ECON_WORDS = {"gold": "vàng", "xp": "Kinh nghiệm", "reroll": "lượt làm mới cửa hàng",
+              "interest": "lãi", "dupe_lesser": "bản sao tướng"}
+# Duoi nguong nay phan huong (eco/power) khong du de noi "hop/khong hop" (don vi plan_fit.score - 0.5).
+FIT_WORDS_MIN = 0.02
+
+
+def _econ_what(types: Sequence[str]) -> str:
+    words = [ECON_WORDS[t] for t in types if t in ECON_WORDS]
+    return " và ".join(dict.fromkeys(words)) or "kinh tế"
+
+
+def fit_sentence(label: str, feature: AugmentFeature, plan: "PlanProfile", eco_part: float,
+                 power_part: float, eco_held: int = 0, turn: str = "", hp: int = 0,
+                 slow: float = 1.0) -> str:
+    """Y dau khi da chon huong: vi sao loi HOP / KHONG HOP huong nay, bang chu (khong so).
+
+    `eco_part`, `power_part`: phan diem huong do loai loi (chinh cac so da cong vao delta).
+    `eco_held`: so loi kinh te thuan dang cam (`eco_min`: con thieu thi noi); `turn`: ly do `CombatTurn`.
+    Trung tinh (|tong| < FIT_WORDS_MIN) -> "" de khong in cau rong kieu "khong co y kien".
+    """
+    total = eco_part + power_part
+    eco, power = is_eco(feature), is_power(feature)
+    on_pace = slow < 0.5
+    if turn and on_pace:
+        why = (f"Đã có {eco_held} lõi kinh tế" if turn == "cap" else f"Còn {hp} Máu")
+        if power:
+            return f"{why}, {label} nên thêm sức mạnh: giữ Máu và mạnh hơn khi đủ đội hình"
+        return f"{why}, {label} không cần thêm lõi kinh tế" if eco else ""
+    if plan.eco_min and eco_held >= plan.eco_min and on_pace and eco and not power:
+        return f"Đã có lõi kinh tế và đủ vàng theo mốc, {label} không cần thêm"
+    if plan.eco_min and eco_held < plan.eco_min and power and not eco:
+        return f"{label} cần ít nhất {plan.eco_min} lõi kinh tế để lên cấp 9, lõi này không cho vàng"
+    if plan.eco_min and power and not eco and abs(total) < FIT_WORDS_MIN:
+        return ""            # da du loi kinh te toi thieu: khong lap cau "uu tien kinh te" tren moi the combat
+    if abs(total) < FIT_WORDS_MIN:
+        # Huong khong cong/tru loai loi nay, nhung uu tien loai kia: noi ro the nay thieu gi.
+        if power and not eco and plan.eco >= FIT_WORDS_MIN:
+            return f"{label} ưu tiên lõi kinh tế hơn lõi sức mạnh"
+        if eco and not power and plan.power >= FIT_WORDS_MIN:
+            return f"{label} ưu tiên lõi sức mạnh hơn lõi kinh tế"
+        return ""
+    # Chi ke loai tai nguyen huong nay CAN (vd Reroll can luot lam moi, khong can Kinh nghiem).
+    wanted = [t for t in feature.econ_type if plan.econ_type.get(t, 0.0) > 0]
+    types = wanted or list(feature.econ_type)
+    if total > 0:
+        if eco_part >= power_part:
+            if not types:
+                return f"Hợp {label}: hướng này cần lõi kinh tế"
+            return f"Hợp {label}: lõi cho {_econ_what(types)}, đúng thứ hướng này cần"
+        return f"Hợp {label}: hướng này cần sức mạnh giao tranh ngay"
+    unwanted = [t for t in feature.econ_type if plan.econ_type.get(t, 0.0) < 0]
+    if unwanted:
+        return f"Không hợp {label}: hướng này không cần {_econ_what(unwanted)}"
+    if eco_part < 0:
+        return f"Không hợp {label}: hướng này cần sức mạnh hơn kinh tế"
+    return f"Không hợp {label}: hướng này cần kinh tế hơn sức mạnh"
 
 
 def level_cost(state: GameState, target: int | None, xp_to_next: dict[int, int],
@@ -169,6 +261,12 @@ class PlanProfile:
     eco: float = 0.0
     power: float = 0.0
     econ_type: dict[str, float] = field(default_factory=dict)
+    # Huong can it nhat bay nhieu loi kinh te (chi doi cau chu); 0 = khong xet.
+    eco_min: int = 0
+    # Luc nen chuyen sang loi combat (Fast 9): du loi kinh te / nhieu Mau o 4-2.
+    combat_turn: CombatTurn = CombatTurn()
+    # Nhip kinh te: vang thieu (slow_from, slow_full) -> do cham 0..1; (0, 0) = khong xet nhip.
+    pace: tuple[int, int] = (0, 0)
     # Nhan `plan.route` trong file nhan playtest anh xa vao huong nay.
     routes: tuple[str, ...] = ()
     # Bang "can" theo stage (chi 3, 4): {stage: PlanNeed}. Rong = huong nay khong xet thieu tien.
@@ -208,6 +306,10 @@ class PlanProfile:
             eco=float(data.get("eco", 0.0)),
             power=float(data.get("power", 0.0)),
             econ_type=econ_type,
+            eco_min=int(data.get("eco_min", 0)),
+            combat_turn=CombatTurn.from_config(data.get("combat_turn")),
+            pace=(int((data.get("pace") or {}).get("slow_from", 0)),
+                  int((data.get("pace") or {}).get("slow_full", 0))),
             routes=tuple(str(r) for r in data.get("routes") or ()),
             need=need,
             push_hp=int(data.get("push_hp", DEFAULT_PUSH_HP)),
@@ -222,6 +324,7 @@ class PlanProfile:
                 "econ_type": dict(base.econ_type), **(override or {}),
             }
             stage_profile = replace(cls.from_config(key, merged), need=base.need, push_hp=base.push_hp,
+                                    eco_min=base.eco_min, combat_turn=base.combat_turn, pace=base.pace,
                                     push_hint=base.push_hint, shortage=base.shortage)
             stages.append((int(start), stage_profile))
         return replace(base, by_stage=tuple(stages))
@@ -242,6 +345,8 @@ class PlanSettings:
     xp_to_next: dict[int, int] = field(default_factory=dict)
     xp_per_buy: int = 4
     gold_per_buy: int = 4
+    # Thieu < so vang nay = van dung nhip: khong cong thieu tien (nhip kinh te, 2026-12-13).
+    shortage_min: int = 0
 
     @classmethod
     def from_config(cls, config: ScoringConfig) -> "PlanSettings":
@@ -255,6 +360,7 @@ class PlanSettings:
             enabled=bool(tune.get("enabled", False)),
             weight=float(tune.get("weight", DEFAULT_WEIGHT)),
             debt_bonus=float(tune.get("debt_bonus", DEFAULT_DEBT_BONUS)),
+            shortage_min=int(tune.get("shortage_min", 0)),
             plans=plans,
             combo_strength={str(k): float(v) for k, v in (tune.get("combo_strength") or {}).items()},
             life_hp=float(tune.get("life_hp", DEFAULT_LIFE_HP)),
@@ -274,6 +380,21 @@ class PlanSettings:
             return 0, None, 0
         cost = level_cost(state, need.level, self.xp_to_next, self.xp_per_buy, self.gold_per_buy)
         return max(0, cost + need.gold - state.gold), need, cost
+
+    def slowness(self, state: GameState, plan: PlanProfile) -> float:
+        """Do cham nhip 0..1 theo `plan.pace`: 0 = dung nhip, 1 = cham. Huong khong xet nhip -> 1 (giu cach cu);
+        ngoai vong co bang can -> 0; vang/cap chua doc -> 0.5 (khong ket luan)."""
+        start, full = plan.pace
+        if full <= 0:
+            return 1.0
+        if plan.need_at(state.stage_number) is None:
+            return 0.0
+        missing, need, _ = self.shortage(state, plan)
+        if need is None:
+            return 0.5
+        if full <= start:
+            return 1.0 if missing >= full else 0.0
+        return clamp01((missing - start) / (full - start))
 
     def shortage_of(self, state: GameState, plan: PlanProfile) -> PlanShortage | None:
         """`shortage` dang doc duoc cho UI; None khi du tien / ngoai bang can / HUD chua doc."""
@@ -313,21 +434,34 @@ class PlanFitScorer:
         (w_tempo * (tempo(u) - tempo(u=0))) - huong `calm_tempo` bo no khi thieu tien ("bo cu day combat khi mau thap").
         """
         if feature is None:
-            return neutral(NAME, "Không có dữ liệu đặc trưng cho augment này", plan=plan.key)
+            return neutral(NAME, "Không có dữ liệu về lõi này", plan=plan.key)
 
         label = plan.label
         plan = plan.at_stage(state.stage_number)
         delta = 0.0
         parts: list[str] = []
         eco, power = is_eco(feature), is_power(feature)
+        eco_part = power_part = 0.0
+        eco_held = sum(1 for h in held if eco_only(h))
+        turn = plan.combat_turn.reason(eco_held, state)
+        # Nhip kinh te (nguoi choi 2026-12-13): da du loi kinh te toi thieu thi loi kinh te chi con gia
+        # khi cham nhip; luc nen lay combat (`turn`) cung chi khi dung nhip.
+        slow = self.settings.slowness(state, plan)
+        eco_scale = slow if plan.eco_min and eco_held >= plan.eco_min else 1.0
         if eco:
             # Strength theo econ_value; loi eco khong ghi econ_value (vd chi co
             # nhan `reroll`) van tinh nhu muc thap nhat, khong phai bang 0.
             strength = max(feature.econ_value, 1) / 3.0
-            delta += plan.eco * strength
-            delta += sum(plan.econ_type.get(t, 0.0) for t in feature.econ_type) * strength
+            eco_part = plan.eco * strength
+            eco_part += sum(plan.econ_type.get(t, 0.0) for t in feature.econ_type) * strength
+            eco_part *= eco_scale
+            delta += eco_part
         if power:
-            delta += plan.power
+            power_part = plan.power + (plan.combat_turn.power * (1.0 - slow) if turn else 0.0)
+            delta += power_part
+        fit = fit_sentence(label, feature, plan, eco_part, power_part, eco_held, turn, state.hp, slow)
+        if fit:
+            parts.append(fit)
 
         # Can bang HAI chieu: cam eco -> thieu suc manh, loi combat dang gia;
         # cam combat lam ban dap -> can tien de len full bai, loi eco dang gia
@@ -338,17 +472,22 @@ class PlanFitScorer:
         hp_unread = "hp" in state.unread
         combat_held = sum(1 for h in held if power_only(h))
         debt = sum(1 for h in held if eco_only(h)) - combat_held
-        stack_combat = combat_held >= COMBAT_STACK and not shortage
+        behind = shortage > 0 and shortage >= self.settings.shortage_min   # cham nhip: thieu tu `shortage_min`
+        stack_combat = combat_held >= COMBAT_STACK and not behind
         debt_delta = 0.0
+        # Cau "nen them suc manh" cua `CombatTurn` da noi y nay -> diem giu, khong lap cau.
+        said = bool(turn) and slow < 0.5
         if debt > 0 and power_only(feature):
             debt_delta = self.settings.debt_bonus * debt
-            parts.append(f"đã nặng kinh tế ({debt} lõi) — cần lõi combat bù sức mạnh")
+            if not said:
+                parts.append(f"Đã có {debt} lõi kinh tế, cần thêm sức mạnh giao tranh")
         elif debt < 0 and stack_combat and power_only(feature):
             debt_delta = self.settings.debt_bonus * -debt
-            parts.append(f"đã {combat_held} lõi combat, đủ kinh tế — thêm combat")
+            if not said:
+                parts.append(f"Đã có {combat_held} lõi sức mạnh và đủ vàng, thêm sức mạnh là hợp")
         elif debt < 0 and not stack_combat and eco_only(feature):
             debt_delta = self.settings.debt_bonus * -debt
-            parts.append(f"đã có {-debt} lõi combat làm bàn đạp — cần tiền lên full bài")
+            parts.append(f"Đã có {-debt} lõi sức mạnh, giờ cần vàng để nâng sao đội hình")
         delta += debt_delta
 
         warnings: list[str] = []
@@ -364,7 +503,7 @@ class PlanFitScorer:
 
         # Thieu tien: cong thang vao tong (khong vao `delta`, khong nhan weight), nhu combo.
         shortage_bonus = tempo_calm = 0.0
-        if shortage > 0:
+        if behind:
             rule = plan.shortage
             # HP chua doc duoc (gia tri mac dinh 100) -> khong suy ra "du mau": low trung tinh.
             low = (NEUTRAL_LOW if hp_unread
@@ -375,27 +514,23 @@ class PlanFitScorer:
                               + rule.k_acc * accum * (1.0 - low))
             if rule.calm_tempo:
                 tempo_calm = -tempo_delta
-            goal = f"lên {need.level} + giữ {need.gold}" if cost else f"giữ {need.gold}"
-            said: list[str] = []
-            if shortage_bonus >= 0.005:
-                what = f"lõi cho {gold_now} vàng ngay" if fill > 0 else "lõi tích lũy"
-                said.append(f"{what} +{_fmt(shortage_bonus)}")
-            if abs(tempo_calm) >= 0.005:
-                said.append(f"bỏ cú đẩy combat theo máu {_signed(tempo_calm)}")
-            if said:
-                parts.append(f"thiếu ~{shortage} vàng cho mốc {state.stage} ({goal}): " + ", ".join(said))
+            # Cau chu khong mang diem (+0,05...): chi noi loi bu duoc bao nhieu vang dang thieu.
+            if shortage_bonus >= 0.005 and fill > 0:
+                parts.append(f"{label} đang thiếu {shortage} vàng, lõi này bù ngay "
+                             f"{min(gold_now, shortage)} vàng")
+            elif shortage_bonus >= 0.005:
+                parts.append(f"{label} đang thiếu {shortage} vàng, lõi này giúp tích lũy thêm")
+            elif abs(tempo_calm) >= 0.005:
+                parts.append(f"{label} đang thiếu {shortage} vàng nên ưu tiên vàng hơn sức mạnh")
         shortage_delta = shortage_bonus + tempo_calm
 
-        if eco_only(feature):
-            parts.append("lõi kinh tế: phải lên full bài mới mạnh")
-        elif power_only(feature):
-            parts.append("lõi combat: full form là đủ")
-
         if plan.push_hint and not hp_unread and state.hp < plan.push_hp:
-            warnings.insert(0, f"còn {state.hp} máu — {plan.push_hint}")
+            warnings.insert(0, f"Còn {state.hp} Máu: {plan.push_hint}")
         warning = " · ".join(warnings)
 
-        reason = f"{label}: " + (" · ".join(parts) if parts else "không có ý kiến riêng")
+        # Moi y mot menh de; y dau (neu co) la "hop / khong hop huong". Khong co y nao -> rong,
+        # khong in cau kieu "khong co y kien rieng".
+        reason = " · ".join(parts)
         return ComponentScore(
             NAME,
             clamp01(0.5 + delta),
@@ -417,10 +552,3 @@ class PlanFitScorer:
             },
         )
 
-
-def _fmt(value: float) -> str:
-    return f"{value:.2f}".replace(".", ",")
-
-
-def _signed(value: float) -> str:
-    return f"{'+' if value >= 0 else '−'}{_fmt(abs(value))}"

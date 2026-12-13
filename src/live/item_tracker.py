@@ -95,6 +95,9 @@ class ItemTracker:
         state.item_components = list(self.components)
         if not self.seen:
             state.unread = mark_items_unread(state.unread)
+        elif self.uncertain and "items_partial" not in state.unread:
+            # Con o khong nhan ra: diem van dung so da doc, cau ly do khong ke so mon.
+            state.unread = (*state.unread, "items_partial")
         return state
 
 

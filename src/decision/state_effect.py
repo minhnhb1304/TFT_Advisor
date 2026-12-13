@@ -100,17 +100,18 @@ def explain(effect: StateEffect, state: GameState, ranking: Any, min_delta: floa
     if abs(delta) < min_delta and not effect.order_changed:
         return ""
 
+    from ..knowledge import vi_names      # import tre: chi can khi viet cau
     names = {e.api_name: e.name for e in getattr(ranking, "entries", [])}
-    name = names.get(api, api)
+    name = vi_names.augment(api, names.get(api, api))
     context = ", ".join(_context(state))
-    moved = ""
+    # Khong in so diem (+0,06): noi bang thu hang neu doi, khong thi bang chu.
     if api in effect.real_order and api in effect.neutral_order:
         before = effect.neutral_order.index(api) + 1
         after = effect.real_order.index(api) + 1
         if before != after:
-            moved = f" (từ #{before} lên #{after})" if after < before else f" (từ #{before} xuống #{after})"
-    sign = "+" if delta >= 0 else "−"
-    return f"Vì {context}: {name} {sign}{abs(delta):.2f}{moved}"
+            way = "lên" if after < before else "xuống"
+            return f"Vì {context}, {name} {way} từ hạng {before} {way} hạng {after}"
+    return f"Vì {context}, {name} được đánh giá {'cao' if delta >= 0 else 'thấp'} hơn"
 
 
 def _context(state: GameState) -> list[str]:
@@ -119,13 +120,13 @@ def _context(state: GameState) -> list[str]:
     if state.gold >= NEUTRAL_GOLD + 15 or state.gold <= NEUTRAL_GOLD - 15:
         out.append(f"{state.gold} vàng")
     if state.streak <= -2:
-        out.append(f"thua {abs(state.streak)}")
+        out.append(f"thua {abs(state.streak)} trận")
     elif state.streak >= 2:
-        out.append(f"thắng {state.streak}")
+        out.append(f"thắng {state.streak} trận")
     if state.hp <= NEUTRAL_HP - 20:
-        out.append(f"HP {state.hp}")
+        out.append(f"còn {state.hp} Máu")
     index = min(max(state.stage_number - 1, 0), len(NEUTRAL_LEVEL_PACE) - 1)
     gap = NEUTRAL_LEVEL_PACE[index] - state.level
     if gap > 0:
-        out.append(f"chậm nhịp {gap} cấp")
+        out.append(f"chậm {gap} cấp")
     return out or ["trạng thái hiện tại"]
