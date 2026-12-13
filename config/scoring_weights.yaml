@@ -19,6 +19,8 @@
 # quan nen phai la thanh phan lon nhat. Dev 27 man khong doi top-1 man nao (bat
 # 20.5/27, tat 13.5/27); quet item_fit 0.20-0.35 deu bang phang
 # (tools/weight_sensitivity.py).
+# 2026-12-13 (minh_07 plan.before fast8): bat 19.5/27, tat 13.5/27; quet item_fit
+# 0-0.40 deu 19.5, rieng 0.20 dat 20.5 -> giu 0.25 (dinh mot diem tren dev de qua khop).
 weights:
   base: 0.35       # w1 - so lieu tinh tu StatsProvider
   board_fit: 0.10  # w2 - trung trait / khop carry type
