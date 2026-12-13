@@ -19,6 +19,7 @@ KHONG bao gio dat verified; ban may khong phai dap an.
 from __future__ import annotations
 
 import argparse
+from datetime import date
 import json
 from pathlib import Path
 import sys
@@ -286,7 +287,7 @@ def process(path: Path, rows: list[dict]) -> dict:
 
         base = screen.notes.split("; đọc 2 lần")[0].split("đọc 2 lần 2026")[0].rstrip("; ")   # chay lai khong chong ghi chu
         screen.notes = (base + "; " if base else "") + (
-            "đọc 2 lần 2026-12-12: " + (" · ".join(flags) if flags else "hai lần khớp hết"))
+            f"đọc 2 lần {date.today().isoformat()}: " + (" · ".join(flags) if flags else "hai lần khớp hết"))
         print(f"{vid} {screen.stage}: {len(flags)} chỗ lệch", flush=True)
 
     save(labels, path)
@@ -294,7 +295,8 @@ def process(path: Path, rows: list[dict]) -> dict:
 
 
 def write_report(rows: list[dict], summaries: list[dict], out: Path) -> None:
-    lines = ["# Duyệt nhãn minh_07, minh_08 (đọc 2 lần)", "",
+    names = ", ".join(s["video"] for s in summaries)
+    lines = [f"# Duyệt nhãn {names} (đọc 2 lần, {date.today().isoformat()})", "",
              "Mỗi trường đọc hai lần độc lập (OCR/dải icon vs Gemini; picked: icon cắt từ thẻ vs icon CDragon). "
              "Bảng chỉ liệt kê chỗ **lệch**; chỗ khớp coi như đọc đúng nhưng vẫn phải đối chiếu ảnh. "
              "Bản máy điền sẵn KHÔNG phải đáp án (verified vẫn false).", ""]

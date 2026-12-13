@@ -1,0 +1,317 @@
+{
+  "schema": 2,
+  "video": "minh_10.mp4",
+  "video_sha256": "6b44d9239331299ec2e1eb3ca10786f6acc03d504d523808c06bf687cfc4aa63",
+  "size": [
+    1920,
+    1080
+  ],
+  "game_id": null,
+  "player_id": null,
+  "final_placement": null,
+  "capture_profile": null,
+  "plan": null,
+  "encounter": null,
+  "screens": [
+    {
+      "stage": "2-1",
+      "status": "draft",
+      "open_s": 118.0,
+      "close_s": 154.5,
+      "hud": {
+        "gold": 1,
+        "level": 3,
+        "xp": 0,
+        "xp_needed": 6,
+        "hp": 100,
+        "streak": 0
+      },
+      "traits": {
+        "DA_Riftbeast18": 2,
+        "DA_18_Invoker": 1,
+        "DA_18_Hunter": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/minh_10/traits_0118.75_2-1.png",
+      "offers": [
+        {
+          "at_s": 118.75,
+          "cards": [
+            [
+              "DA_BonusGift"
+            ],
+            [
+              "DA_18_SolarTraitAugment"
+            ],
+            [
+              "DA_ClearMind"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Quà Tng Thêm / Bt c khi nào bn m hp / vt phm, bn có 25% cơ hi / nhn đưc 1 hp vt phm / xám. Nhn 1 hp vt phm / xám.",
+            "ô 2: S La Chn ca Mt Tri / Nhn 1 Leona, 1 Kayle và 1 / Sejuani. Leona nhn đưc 70 / Máu ti đa vĩnh vin mi / vòng, tăng thêm 10 vi mồi / tưng 3 sao khác nhau đưc / trin lhai",
+            "ô 3: Thông Thoáng / Nu không có tưng trong / hàng chò khi kt thúc giao / tranh ngưi chơi, nhn 3 XP."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_10/00118_2-1_offer1.jpg"
+        },
+        {
+          "at_s": 124.25,
+          "cards": [
+            [
+              "DA_BonusGift"
+            ],
+            [
+              "DA_Warpath"
+            ],
+            [
+              "DA_ClearMind"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Quà Tng Thêm / Bt c khi nào bn m hp / vt phm, bn có 25% cơ hi / nhn đưc 1 hp vt phm / xám. Nhn 1 hp vt phm / xám.",
+            "ô 2: Đưng Ra Trn / Nhn 1 tưng 2 vàng 2 sao. / Sau khi gây 80 sát thương / lên ngưi chơi, nhn 1 rương / cha các trang b và tưng / bc cao.",
+            "ô 3: Thông Thoáng / Nu không có tưng trong / hàng chò khi kt thúc giao / tranh ngưi chơi, nhn 3 XP."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_10/00118_2-1_offer2.jpg"
+        },
+        {
+          "at_s": 135.0,
+          "cards": [
+            [
+              "DA_SpreadingRoots"
+            ],
+            [
+              "DA_Warpath"
+            ],
+            [
+              "DA_ClearMind"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Cm R Phân Tán / Nhn 1 n ngu nhiên. Sa 3 / giao tranh, nhn thêm 1 n / na.",
+            "ô 2: Đưng Ra Trn / Nhn 1 tưng 2 vàng 2 sao. / Sau khi gây 80 sát thương lên / ngưi chơi, nhn 1 rương / cha các trang b và tưng / bc cao.",
+            "ô 3: Thông Thoáng / Nu không có tưng trong / hàng chò khi kt thúc giao / tranh ngưi chơi, nhn 3 XP."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_10/00118_2-1_offer3.jpg"
+        },
+        {
+          "at_s": 153.75,
+          "cards": [
+            [
+              "DA_SpreadingRoots"
+            ],
+            [
+              "DA_Warpath"
+            ],
+            [
+              "DA_SoloPlate"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Cm R Phân Tán / Nhn 1 n ngu nhiên. Sa 3 / giao tranh, nhn thêm 1 n / na.",
+            "ô 2: Đưng Ra Trn / Nhn 1 tưng 2 vàng 2 sao. / Sau khi gây 80 sát thương lên / ngưi chơi, nhn 1 rương / cha các trang b và tưng / bc cao.",
+            "ô 3: Khiên Đơn Đu / Nhn 1 Thú Tưng Thch / Giáp. Các đồng minh mang / Thú Tưng Thch Giáp nhn / 17% Máu ti đa nu h / đng mt mình mt hàng / khi bát đáu aiae tranh"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_10/00118_2-1_offer4.jpg"
+        }
+      ],
+      "picked": "DA_Warpath",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; đọc 2 lần 2026-12-14: hai lần khớp hết"
+    },
+    {
+      "stage": "3-2",
+      "status": "draft",
+      "open_s": 646.75,
+      "close_s": 662.5,
+      "hud": {
+        "gold": 34,
+        "level": 5,
+        "xp": 6,
+        "xp_needed": 20,
+        "hp": 92,
+        "streak": 3
+      },
+      "traits": {
+        "DA_Juggernaut18": 2,
+        "DA_18_Fae": 2,
+        "DA_18_Vanguard": 2,
+        "DA_18_Rapidfire": 1,
+        "DA_18_Hunter": 1,
+        "DA_18_Solar": 1,
+        "DA_Riftbeast18": 1,
+        "DA_18_Elderwood": 1,
+        "DA_18_Coven": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/minh_10/traits_0648.25_3-2.png",
+      "offers": [
+        {
+          "at_s": 648.25,
+          "cards": [
+            [
+              "DA_18_FOURcing"
+            ],
+            [
+              "DA_Pilfer"
+            ],
+            [
+              "DA_URF"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Ép Bn / Nhn 1 tưng 4 vàng ngu / nhiên. Vi mði trang b đưc / gn trên tưng đó, đi ca / bn nhn 100 máu.",
+            "ô 2: Ån Trm / Mői vòng đu, nhn 1 bn / sao 1 sao ca tưng đu tiên / bn tiêu dit  giao tranh / trưc. Ln đu tiên bn nhn / đưc s lưng tưng tr giá / 21 vàng theo cách này, nhân",
+            "ô 3: U.R.F / Nhn 1 Xng Vàng. Các tưng / mang Xng Vàng hoc Cho / Vàng nhn thêm 20% Tc Đ / Đánh và 3 Hi Năng Lưng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_10/00646_3-2_offer1.jpg"
+        },
+        {
+          "at_s": 659.0,
+          "cards": [
+            [
+              "DA_18_FOURcing"
+            ],
+            [
+              "DA_Pilfer"
+            ],
+            [
+              "DA_BronzeForLifeI"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Ép Bn / Nhn 1 tưng 4 vàng ngu / nhiên. Vi mði trang b đưc / gn trên tưng đó, đi ca / bn nhn 100 máu.",
+            "ô 2: Ån Trm / Mői vòng đu, nhn 1 bn / sao 1 sao ca tưng đu tiên / bn tiêu dit  giao tranh / trưc. Ln đu tiên bn nhn / đưc s lưng tưng tr giá / 21 vàng theo cách này, nhân",
+            "ô 3: Tt Tay Bc Đồng I / Đi ca bn nhn 2,5% / Khuch Đi Sát Thương cho / mồi tc/h bc Đồng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_10/00646_3-2_offer2.jpg"
+        },
+        {
+          "at_s": 659.75,
+          "cards": [
+            [
+              "DA_18_FOURcing"
+            ],
+            [
+              "DA_PlotArmor"
+            ],
+            [
+              "DA_BronzeForLifeI"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Ép Bn / Nhn 1 tưng 4 vàng ngu / nhiên. Vi mði trang b đưc / gn trên tưng đó, đi ca / bn nhn 100 máu.",
+            "ô 2: Hào Quang Nhân Vt Chính / Đi ca bn nhn 8 Giáp và / Kháng Phép. Sau khi còn dưi / 50% Máu, tăng hiu ng này / lên thành 40 cho đn ht / giao tranh.",
+            "ô 3: Tt Tay Bc Đồng I / Đi ca bn nhn 2,5% / Khuch Đi Sát Thương cho / mồi tc/h bc Đồng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_10/00646_3-2_offer3.jpg"
+        }
+      ],
+      "picked": "DA_18_FOURcing",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; đọc 2 lần 2026-12-14: offer1 ô3: DA_URF vs ? · o reroll offer 2: 2 vs None · picked: DA_18_FOURcing vs None"
+    },
+    {
+      "stage": "4-2",
+      "status": "draft",
+      "open_s": 1116.75,
+      "close_s": 1129.5,
+      "hud": {
+        "gold": 53,
+        "level": 7,
+        "xp": 10,
+        "xp_needed": 56,
+        "hp": 84,
+        "streak": 4
+      },
+      "traits": {
+        "DA_18_Rapidfire": 4,
+        "DA_Juggernaut18": 2,
+        "DA_18_Fae": 2,
+        "DA_18_Vanguard": 2,
+        "DA_Riftbeast18": 2,
+        "DA_18_Inferno": 1,
+        "DA_18_Lunar": 1,
+        "DA_18_Invoker": 1,
+        "DA_18_Summoner": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/minh_10/traits_1119.00_4-2.png",
+      "offers": [
+        {
+          "at_s": 1119.0,
+          "cards": [
+            [
+              "DA_ExplosiveGrowthPlus"
+            ],
+            [
+              "DA_PandorasItemsIIMinus"
+            ],
+            [
+              "DA_SalvageBinPlus"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Tăng Trưng Bùng N+ / Nhn 10 XP ngay bây gi và / khi bt đu 3 vòng đu tip / theo.",
+            "ô 2: Hp Pandora II / Bt đu vòng đu: Các trang / b trên hàng d b đưc đánh / tráo ngu nhiên. / Nhn 2 trang b thành phn / naãunbiôn",
+            "ô 3: Nhà Máy Tái Ch+ / Nhn 1 trang b hoàn chinh / ngu nhiên ngay lp tc, và 1 / trang b thành phn sau 4 / vòng giao tranh ngưi chơi. / Bán tưng s tách trang b / hoàn chinh ca tưng đó ra"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_10/01116_4-2_offer1.jpg"
+        },
+        {
+          "at_s": 1120.25,
+          "cards": [
+            [
+              "DA_ExplosiveGrowthPlus"
+            ],
+            [
+              "DA_GroupHugII"
+            ],
+            [
+              "DA_SalvageBinPlus"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Tăng Trưng Bùng N+ / Nhn 10 XP ngay bây gi và / khi bt đu 3 vòng đu tip / theo.",
+            "ô 2: Ôm Tp Th II / Bt đu giao tranh: Các / tưng s tăng cho các tưng / lin k khác 10 Giáp và / Kháng Phép. Hiu ng này có / th cng dồn.",
+            "ô 3: Nhà Máy Tái Ch+ / Nhn 1 trang b hoàn chinh / ngu nhiên ngay lp tc, và 1 / trang b thành phn sau 4 / vòng giao tranh ngưi chơi. / Bán tưng s tách trang b / hoàn chinh ca tưng đó ra"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_10/01116_4-2_offer2.jpg"
+        },
+        {
+          "at_s": 1128.25,
+          "cards": [
+            [
+              "DA_BoosterPackPlusPlus"
+            ],
+            [
+              "DA_GroupHugII"
+            ],
+            [
+              "DA_SalvageBinPlus"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Gói Tăng Cưng++ / Nhn các tưng ngu nhiên / có tng giá là 26 vàng. / (Đm bào có ít nht mt / tưng 5 vàng!)",
+            "ô 2: Ôm Tp Th II / Bt đu giao tranh: Các / tưng s tăng cho các tưng / lin k khác 10 Giáp và / Kháng Phép. Hiu ng này có / th cng dồn.",
+            "ô 3: Nhà Máy Tái Ch+ / Nhn 1 trang b hoàn chīnh / ngu nhiên ngay lp tc, và 1 / trang b thành phn sau 4 / vòng giao tranh ngưi chơi. / Bán tưng ách trang b / k-àn-k² / t éu a té r"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/minh_10/01116_4-2_offer3.jpg"
+        }
+      ],
+      "picked": "DA_SalvageBinPlus",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked; đọc 2 lần 2026-12-14: hai lần khớp hết"
+    }
+  ]
+}

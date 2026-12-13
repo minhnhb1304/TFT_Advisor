@@ -1,0 +1,365 @@
+{
+  "schema": 2,
+  "video": "dat_04.mp4",
+  "video_sha256": "517327e648e391ca52918c0002a206ce67ba1bc92e5055037dd692ec829baee0",
+  "size": [
+    1728,
+    1080
+  ],
+  "game_id": null,
+  "player_id": null,
+  "final_placement": null,
+  "capture_profile": null,
+  "plan": null,
+  "encounter": null,
+  "screens": [
+    {
+      "stage": "2-1",
+      "status": "draft",
+      "open_s": 121.25,
+      "close_s": 141.0,
+      "hud": {
+        "gold": 10,
+        "level": 3,
+        "xp": 0,
+        "xp_needed": 6,
+        "hp": null,
+        "streak": 0
+      },
+      "traits": {
+        "DA_18_Coven": 3,
+        "DA_18_Hunter": 1,
+        "DA_18_Vanguard": 1,
+        "DA_18_Slayer": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/dat_04/traits_0122.00_2-1.png",
+      "offers": [
+        {
+          "at_s": 122.0,
+          "cards": [
+            [
+              "DA_RadiantRelic"
+            ],
+            [
+              "DA_BuriedTreasuresIII"
+            ],
+            [
+              "DA_UpwardMobility"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Kho Thn Tich / Chn 1 trong 5 Trang B Ánh / Sáng. Nhn 1 Nam Châm Ma / Thut.",
+            "ô 2: Kho Báu Chôn Giu III / Nhn 1 trang b thành phn / ngu nhiên ngay bây gi và / khi bt đu 6 vòng tip",
+            "ô 3: Đy Nhanh Tin Đ / Gim 1 vàng khi mua XP. / Nhn 2 Máu và 1 lưt đi / min phí mi khi bn thăng / cp."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_04/00121_x-x_offer1.jpg"
+        },
+        {
+          "at_s": 124.5,
+          "cards": [
+            [
+              "DA_RadiantRelic"
+            ],
+            [
+              "DA_ComebackStory"
+            ],
+            [
+              "DA_UpwardMobility"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Kho Thn Tich / Chn 1 trong 5 Trang B Ánh / Sáng. Nhn 1 Nam Châm Ma / Thut.",
+            "ô 2: C Gng Lt Kèo / Đi ca bn nhn 4 Máu và / 0,3% Tc Đ Đánh vi mi / Máu ngưi chơi đã mt.",
+            "ô 3: Đy Nhanh Tin Đ / Gim 1 vàng khi mua XP. / Nhn 2 Máu và 1 lưt đi / min phí mõi khi bn thăng / cp."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_04/00121_x-x_offer2.jpg"
+        },
+        {
+          "at_s": 134.0,
+          "cards": [
+            [
+              "DA_LevelUp"
+            ],
+            [
+              "DA_ComebackStory"
+            ],
+            [
+              "DA_UpwardMobility"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Thăng Cp! / Khi bn mua XP, nhn thêm / 2 XP. Ngay lp tc nhn 6 XP.",
+            "ô 2: C Gng Lt Kèo / Đi ca bn nhn 4 Máu và / 0,3% Tc Đ Đánh vi mi / Máu ngưi chơi đã mt.",
+            "ô 3: Đy Nhanh Tin Đ / Gim 1 vàng khi mua XP. / Nhn 2 Máu và 1 lưt đi / min phí mõi khi bn thăng / cp."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_04/00121_x-x_offer3.jpg"
+        },
+        {
+          "at_s": 136.25,
+          "cards": [
+            [
+              "DA_LevelUp"
+            ],
+            [
+              "DA_ComebackStory"
+            ],
+            [
+              "DA_BirthdayPresent"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Thăng Cp! / Khi bn mua XP, nhn thêm / 2 XP. Ngay lp tc nhn 6 XP.",
+            "ô 2: C Gng Lt Kèo / Đi ca bn nhn 4 Máu và / 0,3% Tc Đ Đánh vi mi / Máu ngưi chơi đã mt.",
+            "ô 3: Quà Sinh Nht / Nhn mt tưng 2 sao và 1 / vàng mi ln bn lên cp. / Bc ca tưng s là cp ca / bn trù 4 (ti đa: 5 vàng)."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_04/00121_x-x_offer4.jpg"
+        }
+      ],
+      "picked": "DA_ComebackStory",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked | vòng đọc ra \"\" (HUD 16:10), gán 2-1 theo thứ tự màn; đọc 2 lần 2026-12-14: hud.hp: None vs 100 (OCR cùng khung 120s: None)"
+    },
+    {
+      "stage": "3-2",
+      "status": "draft",
+      "open_s": 684.5,
+      "close_s": 700.25,
+      "hud": {
+        "gold": 50,
+        "level": 5,
+        "xp": 13,
+        "xp_needed": 20,
+        "hp": 81,
+        "streak": null
+      },
+      "traits": {
+        "DA_18_Coven": 3,
+        "DA_18_Vanguard": 2,
+        "DA_18_Slayer": 2,
+        "DA_FloraFatalis18": 1,
+        "DA_18_Lunar": 1,
+        "DA_18_Spellweaver": 1,
+        "DA_18_Hunter": 1,
+        "DA_18_Defender": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/dat_04/traits_0685.25_3-2.png",
+      "offers": [
+        {
+          "at_s": 685.25,
+          "cards": [
+            [
+              "DA_GoldDestinyPlus"
+            ],
+            [
+              "DA_18_FOURcing"
+            ],
+            [
+              "DA_18_FloraFatalisAugment",
+              "DA_18_FloraFatalisAugmentPlus"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Vn Mnh Vàng+ / Nhn 1 Nâng Cp Vàng ngu / nhiên và 5 vàng.",
+            "ô 2: Ép Bn / Nhn 1 tưng 4 vàng ngu / nhiên. Vi mi trang b đưc / gn trên tưng đó, đi ca / bn nhn 100 máu.",
+            "ô 3: Thc Vt Hp Th / Nhn 1 n Thc Vt. Tưng / mang n s đưc tăng 50% / hiu ng t tc/h Thc Vt. / Nhn 3 vàng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_04/00684_x-x_offer1.jpg"
+        },
+        {
+          "at_s": 688.75,
+          "cards": [
+            [
+              "DA_GoldDestinyPlus"
+            ],
+            [
+              "DA_BronzeForLifeI"
+            ],
+            [
+              "DA_18_FloraFatalisAugment",
+              "DA_18_FloraFatalisAugmentPlus"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Vn Mnh Vàng+ / Nhn 1 Nâng Cp Vàng ngu / nhiên và 5 vàng.",
+            "ô 2: Tt Tay Bc Đồng I / Đi ca bn nhn 2,5% / Khuch Đi Sát Thương cho / mi tc/h bc Đng.",
+            "ô 3: Thc Vt Hp Th / Nhn 1 n Thc Vt. Tưng / mang n s đưc tăng 50% / hiu ng tù tc/h Thc Vt. / Nhn 3 vàng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_04/00684_x-x_offer2.jpg"
+        },
+        {
+          "at_s": 699.25,
+          "cards": [
+            [
+              "DA_PandorasItemsIIMinus"
+            ],
+            [
+              "DA_BronzeForLifeI"
+            ],
+            [
+              "DA_18_FloraFatalisAugment",
+              "DA_18_FloraFatalisAugmentPlus"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Hp Pandora II / Bt đu vòng đu: Các trang / b trên hàng d b đưc đánh / tráo ngãu nhiên. / Nhn 2 trang b thành phn / ngãu nhiên",
+            "ô 2: Tt Tay Bc Đồng I / Đi ca bn nhn 2,5% / Khuch Đi Sát Thương cho / mi tc/h bc Đồng.",
+            "ô 3: Thc Vt Hp Th / Nhn 1 n Thc Vt. Tưng / mang n s đưc tăng 50% / hiu ng tù tc/h Thc Vt. / Nhn 3 vàng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_04/00684_x-x_offer3.jpg"
+        },
+        {
+          "at_s": 700.25,
+          "cards": [
+            [
+              "DA_PandorasItemsIIMinus"
+            ],
+            [
+              "DA_BronzeForLifeI"
+            ],
+            [
+              "DA_CryMeARiver"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "CHƯA ỔN ĐỊNH — thẻ chưa kịp đứng yên, kiểm kỹ ảnh",
+            "ô 1: Hp Pandora II / Bt đu vòng đu: Các trang / b trên hàng d b đưc đánh / tráo ngãu nhiên. / Nhn 2 trang b thành phn / ngãu nhiên",
+            "ô 2: Tt Tay Bc Đồng I / Đi ca bn nhn 2,5% / Khuch Đi Sát Thương cho / mồi tc/h bc Đng.",
+            "ô 3: Git L Bi Ai / Nhn 1 Nưc Mt N Thn. / Đi ca bn nhn 1 Hi / Năng Lưng. Sau 12 giây / giao tranh, tăng hiu ng / này lên thành 4."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_04/00684_x-x_offer4.jpg"
+        }
+      ],
+      "picked": "DA_BronzeForLifeI",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked | vòng đọc ra \"\" (HUD 16:10), gán 3-2 theo thứ tự màn; đọc 2 lần 2026-12-14: hud.streak: None vs 1 (OCR cùng khung 684s: None) · picked: DA_BronzeForLifeI vs None"
+    },
+    {
+      "stage": "4-2",
+      "status": "draft",
+      "open_s": 1173.75,
+      "close_s": 1178.5,
+      "hud": {
+        "gold": 51,
+        "level": 7,
+        "xp": 29,
+        "xp_needed": 56,
+        "hp": 2,
+        "streak": 0
+      },
+      "traits": {
+        "DA_18_Coven": 4,
+        "DA_18_Vanguard": 3,
+        "DA_18_Slayer": 2,
+        "DA_18_Inferno": 1,
+        "DA_18_Lunar": 1,
+        "DA_18_Invoker": 1,
+        "DA_18_Spellweaver": 1,
+        "DA_18_Hunter": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/dat_04/traits_1174.75_4-2.png",
+      "offers": [
+        {
+          "at_s": 1174.75,
+          "cards": [
+            [
+              "DA_ChallengersGrace"
+            ],
+            [
+              "DA_BoosterPackPlusPlus"
+            ],
+            [
+              "DA_TonsOfStatsI",
+              "DA_TonsOfStatsII"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Ân Hu Thách Đu /  đu giao tranh, đng minh / tăng 25% Tc Đ Đánh trong 3 / giây. Khi tham gia h gc, / đng minh lưt ti mc tiêu / tip theo và nhn li hiu ng / này.",
+            "ô 2: Gói Tăng Cưng++ / Nhn các tưng ngu nhiên / có tng giá là 26 vàng. (Đm / bo có ít nht mt tưng 5 / vàng!)",
+            "ô 3: Cng Mt Nghi! / Đi ca bn nhn thêm 44 / Máu, 4% Sc Mnh Công / Kích, 4% Súc Mnh Phép / Thut, 4 Giáp, 4 Kháng Phép, / 4% Tc Đ Đánh và 4 Năng / Lugna"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_04/01173_4-1_offer1.jpg"
+        },
+        {
+          "at_s": 1176.0,
+          "cards": [
+            [
+              "DA_Swordsmith"
+            ],
+            [
+              "DA_BoosterPackPlusPlus"
+            ],
+            [
+              "DA_TonsOfStatsI",
+              "DA_TonsOfStatsII"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Th Rèn Kim / Nhn 2 trang b hoàn chīnh / ngu nhiên đưc ghép t Kim / B.F.",
+            "ô 2: Gói Tăng Cưng++ / Nhn các tưng ngu nhiên / có tng giá là 26 vàng. (Đm / bo có ít nht mt tưng 5 / vàng!)",
+            "ô 3: Cng Mt Nghi! / Đi ca bn nhn thêm 44 / Máu, 4% Sc Mnh Công / Kích, 4% Sc Mnh Phép / Thut, 4 Giáp, 4 Kháng Phép, / 4% Tc Đ Đánh và 4 Năng / Lugna"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_04/01173_4-1_offer2.jpg"
+        },
+        {
+          "at_s": 1176.5,
+          "cards": [
+            [
+              "DA_Swordsmith"
+            ],
+            [
+              "DA_GlassCannon_Gold"
+            ],
+            [
+              "DA_TonsOfStatsI",
+              "DA_TonsOfStatsII"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Th Rèn Kim / Nhn 2 trang b hoàn chīnh / ngu nhiên đưc ghép t Kim / B.F.",
+            "ô 2: Ly Công Bù Th II / Đồng minh bt đu giao / tranh  hàng sau s khi đu / vi 80% Máu nhưng đưc / tăng 25% Khuch Đi Sát / Thương.",
+            "ô 3: Cng Mt Nghi! / Đi ca bn nhn thêm 44 / Máu, 4% Sc Mnh Công / Kích, 4% Sc Mnh Phép / Thut, 4 Giáp, 4 Kháng Phép, / 4% Tc Đ Đánh và 4 Năng / Lugna"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_04/01173_4-1_offer3.jpg"
+        },
+        {
+          "at_s": 1178.25,
+          "cards": [
+            [
+              "DA_Swordsmith"
+            ],
+            [
+              "DA_GlassCannon_Gold"
+            ],
+            [
+              "DA_CelestialBlessingII"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Th Rèn Kim / Nhn 2 trang b hoàn chinh / ngu nhiên đưc ghép tù Kim / B.F.",
+            "ô 2: Ly Công Bù Th II / Đồng minh bt đu giao / tranh  hàng sau s khi đu / vi 80% Máu nhưng đưc / tăng 25% Khuch Đi Sát / Thương.",
+            "ô 3: Phưc Lành Vū Tr II / Đi ca bn nhn 18% Hút / Máu Toàn Phn. Lưng hi / máu ph tri s đưc chuyn / thành lá chn, ti đa 400 / Máu."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_04/01173_4-1_offer4.jpg"
+        }
+      ],
+      "picked": "DA_Swordsmith",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked | vòng đọc ra \"4-1\" (HUD 16:10), gán 4-2 theo thứ tự màn; đọc 2 lần 2026-12-14: offer2 ô3: DA_TonsOfStatsI+DA_TonsOfStatsII vs ? · hud.hp: 2 vs 47 (OCR cùng khung 1159s: 2) · hud.streak: 0 vs 3 (OCR cùng khung 1159s: None)"
+    }
+  ]
+}

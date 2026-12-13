@@ -1,0 +1,322 @@
+{
+  "schema": 2,
+  "video": "dat_05.mp4",
+  "video_sha256": "fa759dbac03c1412cb24ccda9870535b8cdfe79d4bb9529f280949ed5dd1d70b",
+  "size": [
+    1728,
+    1080
+  ],
+  "game_id": null,
+  "player_id": null,
+  "final_placement": null,
+  "capture_profile": null,
+  "plan": null,
+  "encounter": null,
+  "screens": [
+    {
+      "stage": "2-1",
+      "status": "draft",
+      "open_s": 120.25,
+      "close_s": 129.5,
+      "hud": {
+        "gold": 0,
+        "level": 3,
+        "xp": 0,
+        "xp_needed": 6,
+        "hp": 100,
+        "streak": 0
+      },
+      "traits": {
+        "DA_18_Brawler": 2,
+        "DA_Juggernaut18": 1,
+        "DA_18_Spellweaver": 1,
+        "DA_18_Blossom": 1,
+        "DA_Riftbeast18": 1,
+        "DA_18_Sprykin": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/dat_05/traits_0121.25_2-1.png",
+      "offers": [
+        {
+          "at_s": 121.25,
+          "cards": [
+            [
+              "DA_Epoch"
+            ],
+            [
+              "DA_BlackthornTraitAugment"
+            ],
+            [
+              "DA_SoloLeveling"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: K Nguyn / Ngay lp tc, và khi bt đu / mi giai đon, nhn 4 XP và 2 / lưt đi min phí.",
+            "ô 2: Chit Xut Trang B / Trong 4 ln đu tiên bn hin / t tưng trên ô Gai Đen, / nhn 1 bn sao ca mt / trang b thành phn ngu / nhiên mà tưng đó đang",
+            "ô 3: Tôi Thăng Cp Mt Minh / Trong 5 giao tranh tip theo, / bn chi đưc trin khai 1 / tưng, nhưng tưáng đó së / đưc tăng mnh chi s. Nhn / 1 XP vi mi mng h gc / turáng đó đat đurgc, Sau đó"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_05/00120_x-x_offer1.jpg"
+        },
+        {
+          "at_s": 124.0,
+          "cards": [
+            [
+              "DA_Epoch"
+            ],
+            [
+              "DA_WovenMagic"
+            ],
+            [
+              "DA_SoloLeveling"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: K Nguyn / Ngay lp tc, và khi bt đu / mi giai đon, nhn 4 XP và 2 / lưt đi min phí.",
+            "ô 2: Ma Thut Đan Kt / Nhn 1 trang b thành phn / ngu nhiên. Mi 2.200 Năng / Lưng tưng ca bn tiêu / hao s trao thêm 1 trang bi / thành phn (ti đa: 0/3).",
+            "ô 3: Tôi Thăng Cp Mt Mình / Trong 5 giao tranh tip theo, / bn chi đưc trin khai 1 / tưng, nhưng tưáng đó së / đưc tăng mnh chi s. Nhn / 1 XP vi mi mng h gc / turáng đó đat đurgc, Sau đó"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_05/00120_x-x_offer2.jpg"
+        },
+        {
+          "at_s": 125.0,
+          "cards": [
+            [
+              "DA_Epoch"
+            ],
+            [
+              "DA_WovenMagic"
+            ],
+            [
+              "DA_WorththeWait"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: K Nguyên / Ngay lp tc, và khi bt đu / mi giai đon, nhn 4 XP và 2 / lưt đi min phí.",
+            "ô 2: Ma Thut Đan Kt / Nhn 1 trang b thành phn / ngu nhiên. Mi 2.200 Năng / Lưng tưng ca bn tiêu / hao s trao thêm 1 trang bi / thành phn (ti đa: 0/3).",
+            "ô 3: Ch Đi Xng Đáng / Nhn 1 tưng 1 vàng ngu / nhiên. Nhn 1 bn sao nũa / ca tưng đó khi bt đu mi / vòng đu cho đn ht trn."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_05/00120_x-x_offer3.jpg"
+        },
+        {
+          "at_s": 126.75,
+          "cards": [
+            [
+              "DA_TimeSkip"
+            ],
+            [
+              "DA_WovenMagic"
+            ],
+            [
+              "DA_WorththeWait"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Vưt Thi Gian / Vô hiu hóa ca hàng ca bn / trong 3 vòng tip theo. Sau đó / nhn 32 XP.",
+            "ô 2: Ma Thut Đan Kt / Nhn 1 trang b thành phn / ngu nhiên. Mi 2.200 Năng / Lưng tưng ca bn tiêu / hao s trao thêm 1 trang bi / thành phn (ti đa: 0/3).",
+            "ô 3: Ch Đi Xng Đáng / Nhn 1 tưng 1 vàng ngu / nhiên. Nhn 1 bn sao nũa / ca tưng đó khi bt đu mõi / vòng đu cho đn ht trn."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_05/00120_x-x_offer4.jpg"
+        }
+      ],
+      "picked": "DA_TimeSkip",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked | vòng đọc ra \"\" (HUD 16:10), gán 2-1 theo thứ tự màn; đọc 2 lần 2026-12-14: hai lần khớp hết"
+    },
+    {
+      "stage": "3-2",
+      "status": "draft",
+      "open_s": 659.0,
+      "close_s": 671.0,
+      "hud": {
+        "gold": 50,
+        "level": 6,
+        "xp": 12,
+        "xp_needed": 36,
+        "hp": 79,
+        "streak": 0
+      },
+      "traits": {
+        "DA_18_Blossom": 3,
+        "DA_18_Sprykin": 3,
+        "DA_Juggernaut18": 2,
+        "DA_18_Spellweaver": 2,
+        "DA_18_Brawler": 2,
+        "DA_18_Hunter": 1,
+        "DA_18_Fae": 1,
+        "DA_18_Summoner": 1,
+        "DA_Riftbeast18": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/dat_05/traits_0659.75_3-2.png",
+      "offers": [
+        {
+          "at_s": 659.75,
+          "cards": [
+            [
+              "DA_ChampDeliveryPlus"
+            ],
+            [
+              "DA_Dummify"
+            ],
+            [
+              "DA_SilverDestinyPlus"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Phân Phi Tưng+ / Nhn 3 tưng 3 vàng. Sau 6 / vòng, nhn thêm 3 tưng / cùng bc.",
+            "ô 2: Hinh Nhân Hóa / Mt đi tt cà tưng trên bàn / đu và hàng ch ca bn. / Nhn 1 Hình Nhân mang 60% / tng máu ca tt cà các tưng / đó. Hình Nhân nhn thêm / 1.150 Máu mi giai đoan.",
+            "ô 3: Vn Mnh Bc+ / Nhn 1 Nâng Cp Bc và 4 / vàng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_05/00659_x-x_offer1.jpg"
+        },
+        {
+          "at_s": 666.75,
+          "cards": [
+            [
+              "DA_ChampDeliveryPlus"
+            ],
+            [
+              "DA_18_WispRebatePlus"
+            ],
+            [
+              "DA_SilverDestinyPlus"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Phân Phi Tưng+ / Nhn 3 tưng 3 vàng. Sau 6 / vòng, nhn thêm 3 tưng / cùng bc.",
+            "ô 2: Tinh Linh Hoàn Tin / Mõi ln bn mua mt Tinh / Linh, nhn đưc 2 vàng. Nhn / ngay 4 vàng.",
+            "ô 3: Vn Mnh Bc+ / Nhn 1 Nâng Cp Bc và 4 / vàng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_05/00659_x-x_offer2.jpg"
+        },
+        {
+          "at_s": 669.75,
+          "cards": [
+            [
+              "DA_BoxingLessons"
+            ],
+            [
+              "DA_18_WispRebatePlus"
+            ],
+            [
+              "DA_SilverDestinyPlus"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Tp Chu Đòn / Đi ca bn nhn 30 Máu / vi mồi tưng bt đu giao / tranh  hàng đu.",
+            "ô 2: Tinh Linh Hoàn Tin / Mõi ln bn mua mt Tinh / Linh, nhn đưc 2 vàng. Nhn / ngay 4 vàng.",
+            "ô 3: Vn Mnh Bc+ / Nhn 1 Nâng Cp Bc và 4 / vàng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_05/00659_x-x_offer3.jpg"
+        },
+        {
+          "at_s": 671.0,
+          "cards": [
+            [
+              "DA_BoxingLessons"
+            ],
+            [
+              "DA_18_WispRebatePlus"
+            ],
+            [
+              "DA_ElectrochargeI"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "CHƯA ỔN ĐỊNH — thẻ chưa kịp đứng yên, kiểm kỹ ảnh",
+            "ô 1: Tp Chu Đòn / Đi ca bn nhn 30 Máu / vi mồi tưng bt đu giao / tranh  hàng đu.",
+            "ô 2: Tinh Linh Hoàn Tin / Mồi ln bn mua mt Tinh / Linh, nhn đưc vàng. Nhn / ngay 4ng.",
+            "ô 3: T Đin I / Mõi khi đng minh nhn 4 / đòn đánh, h s gây 30 - / 90 (da trên Giai Đon / hin ti) sát thương phép / lên k đch gn đó (1 giây / hi chiêu)"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_05/00659_x-x_offer4.jpg"
+        }
+      ],
+      "picked": "DA_18_WispRebatePlus",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked | vòng đọc ra \"\" (HUD 16:10), gán 3-2 theo thứ tự màn; đọc 2 lần 2026-12-14: hud.streak: 0 vs 1 (OCR cùng khung 658s: 0) · picked: DA_18_WispRebatePlus vs None"
+    },
+    {
+      "stage": "4-2",
+      "status": "draft",
+      "open_s": 1133.0,
+      "close_s": 1141.5,
+      "hud": {
+        "gold": 21,
+        "level": 8,
+        "xp": 0,
+        "xp_needed": 64,
+        "hp": 68,
+        "streak": null
+      },
+      "traits": {
+        "DA_18_ZyraUniqueTrait": 1,
+        "DA_18_Blossom": 6,
+        "DA_18_Summoner": 2,
+        "DA_Juggernaut18": 2,
+        "DA_Primal18": 2,
+        "DA_18_Spellweaver": 2,
+        "DA_18_Brawler": 2,
+        "DA_18_Hunter": 1,
+        "DA_18_Executioner": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/dat_05/traits_1133.75_4-2.png",
+      "offers": [
+        {
+          "at_s": 1133.75,
+          "cards": [
+            [
+              "DA_ElectrochargeII"
+            ],
+            [
+              "DA_18_BlossomTraitAugment"
+            ],
+            [
+              "DA_CyberneticImplants_Gold"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: T Đin II / Mồi khi đồng minh nhn 4 / đòn đánh, h s gây 50 - 140 / (da trên Giai Đon hin ti) / sát thương phép lên kė đch / gn đó (1 giây hi chiêu).",
+            "ô 2: Ting Gi Hoa N / Khi bn mua 1 Tinh Linh, / nhn 1 tưng Hoa Linh ngu / nhiên da trên giá ca Tinh / Linh. Nhn 1 Yunara, 1 Yorick / và 1 Karma.",
+            "ô 3: Cy Ghép Siêu Công Ngh / Tưng có s hũu trang b / nhn 100 Máu và 15% Sc / Mnh Công Kích. Nhn 1 / Kim B.F."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_05/01133_4-1_offer1.jpg"
+        },
+        {
+          "at_s": 1141.5,
+          "cards": [
+            [
+              "DA_Staffsmith"
+            ],
+            [
+              "DA_18_BlossomTraitAugment"
+            ],
+            [
+              "DA_BronzeForLifeI"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "CHƯA ỔN ĐỊNH — thẻ chưa kịp đứng yên, kiểm kỹ ảnh",
+            "ô 1: Th Rèn Gy / Nhn 2 trang b hoàn chĩnh / ngu nhiên đưc ghép t Gy / Quá Kh.",
+            "ô 2: Ting Gi Hoa N / Khi bn mua 1 Tinh Linh, / nhn 1 tưng Hoa Linh ngãu / nhiên da trên giá ca Tinh / Linh. Nhn 1 Yunara, 1 Yorick / vàKarma.",
+            "ô 3: Tt Tay Bc Đồng I / Đi ca bn nhn 2,5% / Khuch Đi Sát Thương / cho mồi tc/h bc Đồng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_05/01133_4-1_offer2.jpg"
+        }
+      ],
+      "picked": "DA_18_BlossomTraitAugment",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked | vòng đọc ra \"4-1\" (HUD 16:10), gán 4-2 theo thứ tự màn; đọc 2 lần 2026-12-14: hud.streak: None vs 4 (OCR cùng khung 1128s: None) · picked: DA_18_BlossomTraitAugment vs None"
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "schema": 2,
+  "video": "dat_02.mp4",
+  "video_sha256": "1078be4ef1add1d0be0ced926035a16aa7de1ba41b708a536719e021cb940e48",
+  "size": [
+    1728,
+    1080
+  ],
+  "game_id": null,
+  "player_id": null,
+  "final_placement": null,
+  "capture_profile": null,
+  "plan": null,
+  "encounter": null,
+  "screens": [
+    {
+      "stage": "2-1",
+      "status": "draft",
+      "open_s": 123.5,
+      "close_s": 132.25,
+      "hud": {
+        "gold": 1,
+        "level": 3,
+        "xp": 0,
+        "xp_needed": 6,
+        "hp": null,
+        "streak": 0
+      },
+      "traits": {
+        "DA_18_Slayer": 2,
+        "DA_18_Inferno": 1,
+        "DA_18_Adaptor": 1,
+        "DA_18_Coven": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/dat_02/traits_0124.25_2-1.png",
+      "offers": [
+        {
+          "at_s": 124.25,
+          "cards": [
+            [
+              "DA_CalledShot"
+            ],
+            [],
+            [
+              "DA_CapitalGainsI"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Đòn Quyt Đnh / Đt chui thng ca bn / thành +4. Nhn 4 vàng.",
+            "ô 2: MLi / Nhn 1 Kim B.F. Sau khi các / tung ca bây 65.000 sát / thương vt ly, nhn thêm 2 / Kim B.F.",
+            "ô 3: Tăng Vőn I / Tích tr vàng bng vi lưng / li tc bn kim đưc.  / vòng 3-3, nhn lưng vàng / bng 100% s vàng đã tích / tr. Nhn ngay 1 vàng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_02/00123_x-x_offer1.jpg"
+        },
+        {
+          "at_s": 125.25,
+          "cards": [
+            [
+              "DA_CalledShot"
+            ],
+            [],
+            [
+              "DA_CapitalGainsI"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: Đòn Quyt Đnh / Đt chui thng ca bn / thành +4. Nhn 4 vàng.",
+            "ô 2: MLi / Nhn 1 Kim B.F. Sau khi các / tưng ca bn gây 65.000 sát / thương vt lý, nhn thêm 2 / Kim B.F.",
+            "ô 3: Tăng Vőn I / Tích tr vàng bng vi lưng / li tc bn kim đưc.  / vòng 3-3, nhn lưng vàng / bng 100% s vàng đã tích / tr. Nhn ngay 1 vàng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_02/00123_x-x_offer2.jpg"
+        },
+        {
+          "at_s": 127.25,
+          "cards": [
+            [
+              "DA_CalledShot"
+            ],
+            [],
+            [
+              "DA_MakeshiftArmorI"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Đòn Quyt Đnh / Đt chui thng ca bn / thành +4. Nhn 4 vàng.",
+            "ô 2: MLi / Nhn 1 Kim B.F. Sau khi các / tưng ca bn gây 65.000 sát / thương vt lý, nhn thêm 2 / Kim B.F.",
+            "ô 3: Giáp T Ch I / Các tưng không mang / trang b nhn 30 Giáp và / Kháng Phép."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_02/00123_x-x_offer3.jpg"
+        },
+        {
+          "at_s": 129.0,
+          "cards": [
+            [
+              "DA_SliceOfLife"
+            ],
+            [],
+            [
+              "DA_MakeshiftArmorI"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Chuyn Đi Thưng / Hai ln mi giai đon, / nhn 1 tưng ngu / nhiên. Giá ca tưng / tăng theo Giai Đon. / Hiu ng này kt thúc / sau khi nhân đưc 1",
+            "ô 2: MLi / Nhn 1 Kim B.F. Sau khi các / tưng ca bn gây 65.000 sát / thương vt lý, nhn thêm 2 / Kim B.F.",
+            "ô 3: Giáp T Ch I / Các tưng không mang / trang b nhn 30 Giáp và / Kháng Phép."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_02/00123_x-x_offer4.jpg"
+        },
+        {
+          "at_s": 130.25,
+          "cards": [
+            [
+              "DA_SliceOfLife"
+            ],
+            [
+              "DA_PandorasBench"
+            ],
+            [
+              "DA_MakeshiftArmorI"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Chuyn Đi Thưng / Hai ln mi giai đon, / nhn 1 tưng ngu / nhiên. Giá ca tưng / tăng theo Giai Đon. / Hiu ng này kt thúc / sau khi nhân đươc 1",
+            "ô 2: Hàng Ch Pandora /  đu mi vòng đu, các / tưng  3 ô ngoài cùng bên / phi hàng ch s đưc chuyn / đi thành tưng ngu nhiên / cùng giá tin. Nhn 4 vàng.",
+            "ô 3: Giáp T Ch I / Các tưng không mang / trang b nhn 30 Giáp và / Kháng Phép."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_02/00123_x-x_offer5.jpg"
+        }
+      ],
+      "picked": "DA_SliceOfLife",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked | vòng đọc ra \"\" (HUD 16:10), gán 2-1 theo thứ tự màn; đọc 2 lần 2026-12-14: offer1 ô2: ? vs DA_CarveAPath · offer2 ô2: ? vs DA_CarveAPath · offer3 ô2: ? vs DA_CarveAPath · offer4 ô2: ? vs DA_CarveAPath · hud.hp: None vs 100 (OCR cùng khung 122s: None)"
+    },
+    {
+      "stage": "3-2",
+      "status": "draft",
+      "open_s": 653.25,
+      "close_s": 659.75,
+      "hud": {
+        "gold": 52,
+        "level": 5,
+        "xp": 8,
+        "xp_needed": 20,
+        "hp": null,
+        "streak": 0
+      },
+      "traits": {
+        "DA_18_Rival": 1,
+        "DA_18_Slayer": 2,
+        "DA_18_Brawler": 2,
+        "DA_18_Blackthorn": 1,
+        "DA_18_Inferno": 1,
+        "DA_18_Adaptor": 1,
+        "DA_18_Sprykin": 1,
+        "DA_18_Coven": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/dat_02/traits_0654.00_3-2.png",
+      "offers": [
+        {
+          "at_s": 654.0,
+          "cards": [
+            [
+              "DA_URF"
+            ],
+            [
+              "DA_MagicRoll"
+            ],
+            [
+              "DA_CognitiveOverload"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "ô 1: U.R.F / Nhn 1 Xêng Vàng. Các tưng / mang Xėng Vàng hoc Chão / Vàng nhn thêm 20% Tc Đ / Đánh và 3 Hi Năng Lưng.",
+            "ô 2: Xúc Xc Ma Pháp / Đ 3 xúc xc. Nhn nhiu loi / phn thưng da trên tng s / đã đ đưc.",
+            "ô 3: Quá Ti Tư Duy / Nhn 7 vàng, 1 tưng 1 vàng / 2 sao, 1 tung 2 vàng, 2 / tưng 3 vàng, 1 XP và 1 lưt / đi Ca Hàng."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_02/00653_3-1_offer1.jpg"
+        },
+        {
+          "at_s": 655.25,
+          "cards": [
+            [
+              "DA_URF"
+            ],
+            [
+              "DA_MagicRoll"
+            ],
+            [
+              "DA_AdvancedLoanPlus"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: U.R.F / Nhn 1 Xêng Vàng. Các tưng / mang Xėng Vàng hoc Chão / Vàng nhn thêm 20% Tc Đ / Đánh và 3 Hi Năng Lưng.",
+            "ô 2: Xúc Xc Ma Pháp / Đ 3 xúc xc. Nhn nhiu loi / phn thưng da trên tng s / đã đ đưc.",
+            "ô 3: Vay Tm Ú'ng+ / Nhn 33 Vàng. Nâng cp tip / theo ca bn b gim 1 bc."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_02/00653_3-1_offer2.jpg"
+        },
+        {
+          "at_s": 656.0,
+          "cards": [
+            [
+              "DA_PlotArmor"
+            ],
+            [
+              "DA_MagicRoll"
+            ],
+            [
+              "DA_AdvancedLoanPlus"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Hào Quang Nhân Vt Chính / Đi ca bn nhn 8 Giáp và / Kháng Phép. Sau khi còn dưi / 50% Máu, tăng hiu úng này / lên thành 40 cho đn ht giao / tranh.",
+            "ô 2: Xúc Xc Ma Pháp / Đ 3 xúc xc. Nhn nhiu loi / phn thưng da trên tng s / đã đ đưc.",
+            "ô 3: Vay Tm Ú'ng+ / Nhn 33 Vàng. Nâng cp tip / theo ca bn b gim 1 bc."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_02/00653_3-1_offer3.jpg"
+        }
+      ],
+      "picked": "DA_MagicRoll",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked | vòng đọc ra \"3-1\" (HUD 16:10), gán 3-2 theo thứ tự màn; đọc 2 lần 2026-12-14: offer1 ô1: DA_URF vs ? · offer2 ô1: DA_URF vs ? · o reroll offer 3: 0 vs None · hud.hp: None vs 96 (OCR cùng khung 652s: None) · hud.streak: 0 vs 2 (OCR cùng khung 652s: 0)"
+    },
+    {
+      "stage": "4-2",
+      "status": "draft",
+      "open_s": 1112.0,
+      "close_s": 1116.75,
+      "hud": {
+        "gold": 53,
+        "level": 7,
+        "xp": 48,
+        "xp_needed": 56,
+        "hp": 86,
+        "streak": 0
+      },
+      "traits": {
+        "DA_Juggernaut18": 3,
+        "DA_Primal18": 3,
+        "DA_18_Hunter": 2,
+        "DA_18_Sprykin": 2,
+        "DA_18_Invoker": 1,
+        "DA_18_Adaptor": 1,
+        "DA_18_Fae": 1,
+        "DA_18_Summoner": 1,
+        "DA_18_Blossom": 1
+      },
+      "traits_checked": false,
+      "traits_snapshot": "data/eval/playtest/snapshots/dat_02/traits_1113.00_4-2.png",
+      "offers": [
+        {
+          "at_s": 1113.0,
+          "cards": [
+            [
+              "DA_GiantAndMighty"
+            ],
+            [
+              "DA_SoulAwakening"
+            ],
+            [
+              "DA_JeweledLotus_II"
+            ]
+          ],
+          "rerolled_slot": null,
+          "ocr_raw": [
+            "CHƯA ỔN ĐỊNH — thẻ chưa kịp đứng yên, kiểm kỹ ảnh",
+            "ô 1: To Ln & Mnh Mē / Đi ca bn hóa ln, đưc tăng / 200 Máu và 10% Máu ti đa.",
+            "ô 2: Thc Tinh Linh Hồn / Bt đu giao tranh: Đi ca / bn nhn 1,5% Sc Mnh / Công Kích và Sc Mnh Phép / Thut mõi giây trong 10 giây. / Khi đt cng dn ti đa, gây",
+            "ô 3: Khm Bào Thch II / Đi ca bn nhn 25% T L / Chí Mng, 10% Sát Thương / Chí Mng và Chun Xác. / Chun Xác: Sát thương k / năng có th chí mang, Chi s"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_02/01112_4-1_offer1.jpg"
+        },
+        {
+          "at_s": 1113.75,
+          "cards": [
+            [
+              "DA_Retribution"
+            ],
+            [
+              "DA_SoulAwakening"
+            ],
+            [
+              "DA_JeweledLotus_II"
+            ]
+          ],
+          "rerolled_slot": 0,
+          "ocr_raw": [
+            "ô 1: Báo Oán / Nhn 2 Bàn Tay Công Lý. Đng / minh đưc trang b Bàn Tay / Công Lý nhn Chun Xác và / 25% Ti L Chí Mng. / Chun Xác: Sát thương k",
+            "ô 2: Thc Tinh Linh Hồn / Bt đu giao tranh: Đi ca / bn nhn 1,5% Sc Mnh / Công Kích và Sc Mnh Phép / Thut mồi giây trong 10 giây. / Khi đt cng dồn ti đa, gây / thêm 12% sát thugng chun",
+            "ô 3: Khm Bào Thch II / Đi ca bn nhn 25% T L / Chí Mng, 10% Sát Thương / Chí Mng và Chun Xác. / Chun Xác: Sát thương k / năng có th chí mang, Chi s"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_02/01112_4-1_offer2.jpg"
+        },
+        {
+          "at_s": 1114.75,
+          "cards": [
+            [
+              "DA_Retribution"
+            ],
+            [
+              "DA_HoldTheLine"
+            ],
+            [
+              "DA_JeweledLotus_II"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "ô 1: Báo Oán / Nhn 2 Bàn Tay Công Lý. Đng / minh đưc trang b Bàn Tay / Công Lý nhn Chun Xác và / 25% Ti L Chí Mng. / Chun Xác: Sát thương k",
+            "ô 2: Gi Vng Hàng Ngũ / Các tưng  2 hàng sau nhn / 10% Sc Mnh Phép Thut và / 9% Sc Mnh Công Kích vi / mi tưng bt đu giao tranh /  hàng trên.",
+            "ô 3: Khm Bào Thch II / Đi ca bn nhn 25% T L / Chí Mng, 10% Sát Thương / Chí Mng và Chun Xác. / Chun Xác: Sát thương k / năng có th chí mang, Chi s"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_02/01112_4-1_offer3.jpg"
+        },
+        {
+          "at_s": 1115.25,
+          "cards": [
+            [
+              "DA_Retribution"
+            ],
+            [
+              "DA_HoldTheLine"
+            ],
+            [
+              "DA_SwordOverflow"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "ô 1: Báo Oán / Nhn 2 Bàn Tay Công Lý. Đng / minh đưc trang b Bàn Tay / Công Lý nhn Chun Xác và / 25% Ti L Chí Mng. / Chun Xác: Sát thương k",
+            "ô 2: Gi Vng Hàng Ngũ / Các tưng  2 hàng sau nhn / 10% Sc Mnh Phép Thut và / 9% Sc Mnh Công Kích vi / mi tưng bt đu giao tranh /  hàng trên.",
+            "ô 3: Đam Mê Kim / Nhn 4 Kim BF. Kim BF ca / bn s cho +4% Tc Đ / Đánh."
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_02/01112_4-1_offer4.jpg"
+        }
+      ],
+      "picked": "DA_SwordOverflow",
+      "expert": null,
+      "notes": "nháp tự động — kiểm ảnh snapshot rồi sửa; điền streak, traits, picked | vòng đọc ra \"4-1\" (HUD 16:10), gán 4-2 theo thứ tự màn; đọc 2 lần 2026-12-14: hud.streak: 0 vs 1 (OCR cùng khung 1111s: 0)"
+    }
+  ]
+}
