@@ -31,6 +31,7 @@ from ..knowledge.augment_catalog import MatchResult
 from ..knowledge.augment_features import AugmentFeature, FeatureTable
 from ..knowledge.core_items import CoreTable
 from ..knowledge.stats_provider import AugmentStatsProvider, NullProvider
+from .ideas import part
 from .reroll_policy import (
     EvidenceLevel,
     PoolDistribution,
@@ -105,9 +106,6 @@ class ScoredAugment:
     ambiguous: bool = False
     choice_index: int = 0
     confidence: float = 1.0
-    # Cau giai thich do LLM viet lai (vai tro B, SPEC 3.5.3). Chi la CAU CHU:
-    # no khong bao gio duoc phep dong den `total` hay thu tu xep hang.
-    refined_reason: str | None = None
 
     @property
     def reasons(self) -> list[str]:
@@ -119,7 +117,7 @@ class ScoredAugment:
         informative = [c for c in self.components.values() if not c.is_neutral and c.reason]
         informative.sort(key=lambda c: abs(c.score - 0.5), reverse=True)
         out = [c.reason for c in informative]
-        return [self.refined_reason] + out if self.refined_reason else out
+        return out
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -154,7 +152,7 @@ class Ranking:
 
     @property
     def order(self) -> list[str]:
-        """Thu tu apiName - thu ma llm_reasoner KHONG duoc phep thay doi."""
+        """Thu tu apiName."""
         return [e.api_name for e in self.entries]
 
     def component_scores(self) -> dict[str, dict[str, float]]:
@@ -395,7 +393,8 @@ class AugmentAdvisor:
                     group = self.plan_labels.group(e.api_name, feature, state.stage_number)
                     target = OFF_PLAN_TARGET.get(group or "", "hướng khác")
                     components[OFF_PLAN] = ComponentScore(
-                        OFF_PLAN, keep, f"Không hợp {plan.label}: lõi này dành cho {target}",
+                        OFF_PLAN, keep, part("off_plan", f"Không hợp {plan.label}: lõi này dành cho {target}",
+                                             plan=plan.label, target=target),
                         {"penalty": penalty, "plan": plan.key})
                 entries.append(
                     ScoredAugment(

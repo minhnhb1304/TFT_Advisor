@@ -95,3 +95,10 @@ def item(key: str, fallback: str = "") -> str:
         if cand in table:
             return table[cand]
     return fallback or short
+
+
+def all_names() -> frozenset[str]:
+    """Moi ten hien thi tieng Viet (loi, tuong, toc/he, trang bi): cong kiem cua src/phrasing dung de bat ten bia."""
+    out = {n["vi"] for table in _display().values() for n in table.values() if (n or {}).get("vi")}
+    out.update(v for v in _items().values() if v)
+    return frozenset(out)

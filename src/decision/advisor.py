@@ -28,7 +28,6 @@ from .augment_advisor import AugmentAdvisor, AugmentChoice, PlanAdvice, Ranking
 from .comp_selector import CompAdvice, CompSelector
 from .comp_signals import load_item_stats, load_unit_costs
 from .item_advisor import ItemAdvice, ItemAdvisor, ItemRecipes
-from .llm_reasoner import LlmReasoner
 from .position_advisor import PositionAdvice, PositionAdvisor
 from .reroll_policy import RerollAdvice, RerollState
 from .rules_engine import Advice, EconomyRules
@@ -131,11 +130,6 @@ class Advisor:
         self.item_advisor = ItemAdvisor(recipes)
         self.position_advisor = PositionAdvisor()
         self.economy = EconomyRules()
-        self.reasoner = LlmReasoner(
-            enabled=s.enable_llm_refinement,
-            model=str(s.get("features", "llm_model", "gemini-3.5-flash-lite")),
-            timeout_s=float(s.get("features", "llm_hard_timeout_s", 2.0)),
-        )
         self.logger = logger or ScenarioLogger(s.path("scenarios"), enabled=s.log_scenarios)
         # Kiem mot lan luc khoi dong: file khong doi giua cac chu ky tu van.
         self.stale_data = stale_warnings(s)
@@ -175,7 +169,6 @@ class Advisor:
         #    that bai o day la that bai cua chinh do an, phai no ra chu khong nuot.
         if choices:
             bundle.ranking = self.augment_advisor.rank(choices, state)
-            bundle.ranking = self.reasoner.refine(bundle.ranking, state)
             # Dong theo huong la PHAN THEM: hong thi xep hang van phai hien.
             if self.plan_settings.enabled:
                 bundle.plans = self._safe(

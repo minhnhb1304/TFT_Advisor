@@ -11,6 +11,7 @@ from __future__ import annotations
 from ...game_state.models import GameState
 from ...knowledge.augment_features import AugmentFeature
 from ...knowledge.stats_provider import AugmentStatsProvider
+from ..ideas import part
 from .types import ComponentScore, ScoringConfig, clamp01, neutral
 
 NAME = "base"
@@ -41,7 +42,10 @@ TIER_WORDS = {
 
 
 def tier_reason(tier: str) -> str:
-    return TIER_WORDS.get(str(tier).upper(), f"Bậc {tier} theo chuyên gia")
+    text = TIER_WORDS.get(str(tier).upper())
+    if text:
+        return part(f"base_tier_{str(tier).lower()}", text)
+    return part("base_tier_other", f"Bậc {tier} theo chuyên gia", tier=str(tier))
 
 
 class BaseScorer:
@@ -70,7 +74,7 @@ class BaseScorer:
             return ComponentScore(
                 NAME,
                 self.unknown_score,
-                "Chưa có trong bảng xếp hạng chuyên gia nên bị tính thấp",
+                part("base_unknown", "Chưa có trong bảng xếp hạng chuyên gia nên bị tính thấp"),
                 {
                     "avg_place": None,
                     "top4_rate": 0.0,
@@ -108,7 +112,10 @@ class BaseScorer:
             evidence = "" if stats.is_evidence else ", ít ván nên chưa chắc"
             # Con so o day KHAC nhau tung augment nen `reason` khong lap; chi
             # ten nguon la chung, va no di theo `caveat` nhu nhanh tren.
-            reason = f"Hạng trung bình {stats.avg_place:.2f}".replace(".", ",") + f" qua {stats.sample_n} ván" + evidence
+            reason = part(
+                "base_measured" if stats.is_evidence else "base_measured_thin",
+                f"Hạng trung bình {stats.avg_place:.2f}".replace(".", ",") + f" qua {stats.sample_n} ván" + evidence,
+                avg_place=round(stats.avg_place, 2), sample_n=stats.sample_n)
             caveat = f"số đo lấy từ {stats.source}"
 
         score = 0.5 + (raw - 0.5) * trust

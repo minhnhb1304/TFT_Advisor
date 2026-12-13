@@ -19,6 +19,7 @@ import re
 from ...game_state.models import GameState
 from ...knowledge import vi_names
 from ...knowledge.augment_features import LEGACY_CARRY_TANK, AugmentFeature
+from ..ideas import line, part
 from .types import ComponentScore, ScoringConfig, clamp01, neutral
 
 NAME = "board_fit"
@@ -163,7 +164,7 @@ class BoardFitScorer:
         self, api_name: str, feature: AugmentFeature | None, state: GameState
     ) -> ComponentScore:
         if feature is None:
-            return neutral(NAME, "Không có dữ liệu về lõi này")
+            return neutral(NAME, part("no_feature", "Không có dữ liệu về lõi này"))
 
         trait_score, trait_reason, trait_detail = self._trait_part(feature, state)
         carry_score, carry_reason, carry_detail = self._carry_part(feature, state)
@@ -175,11 +176,11 @@ class BoardFitScorer:
             else 0.5
         )
 
-        reasons = [r for r in (trait_reason, carry_reason) if r]
         return ComponentScore(
             NAME,
             clamp01(score),
-            " · ".join(reasons) or "Lõi không gắn tộc/hệ hay loại sát thương nào",
+            line(trait_reason, carry_reason)
+            or part("board_no_axis", "Lõi không gắn tộc/hệ hay loại sát thương nào"),
             {**trait_detail, **carry_detail},
         )
 
@@ -202,13 +203,16 @@ class BoardFitScorer:
 
         if best_units >= self.min_units:
             score = 1.0
-            reason = f"Hợp tộc/hệ {vi_names.trait(best_trait)} đang có {best_units} tướng trên sân"
+            reason = part("board_trait_match", f"Hợp tộc/hệ {vi_names.trait(best_trait)} đang có {best_units} tướng trên sân",
+                          trait=vi_names.trait(best_trait), units=best_units)
         elif best_units == 1:
             score = 0.65
-            reason = f"Mới có 1 tướng {vi_names.trait(best_trait)}, cần thêm mới phát huy"
+            reason = part("board_trait_one", f"Mới có 1 tướng {vi_names.trait(best_trait)}, cần thêm mới phát huy",
+                          trait=vi_names.trait(best_trait))
         else:
             score = 0.15
-            reason = f"Đội hình chưa có tướng {vi_names.trait(feature.trait_affinity[0])} nào"
+            reason = part("board_trait_none", f"Đội hình chưa có tướng {vi_names.trait(feature.trait_affinity[0])} nào",
+                          trait=vi_names.trait(feature.trait_affinity[0]))
 
         return score, reason, {"trait_hits": hits}
 
@@ -226,24 +230,26 @@ class BoardFitScorer:
         if board_type == "unknown":
             return (
                 0.5,
-                "Chưa rõ đội hình theo sát thương vật lý hay phép",
+                part("board_damage_unknown", "Chưa rõ đội hình theo sát thương vật lý hay phép"),
                 {"board_carry_type": board_type},
             )
         if board_type == carry:
             return (
                 1.0,
-                f"Hợp loại {DAMAGE_WORDS.get(board_type, board_type)} của tướng chủ lực",
+                part("board_damage_match", f"Hợp loại {DAMAGE_WORDS.get(board_type, board_type)} của tướng chủ lực",
+                     damage=board_type),
                 {"board_carry_type": board_type, "evidence": evidence},
             )
         if carry == "both" and board_type in ("AD", "AP"):
             return (
                 self.both_match,
-                "Dùng được cho cả sát thương vật lý lẫn phép",
+                part("board_damage_both", "Dùng được cho cả sát thương vật lý lẫn phép"),
                 {"board_carry_type": board_type, "evidence": evidence},
             )
         return (
             0.2,
-            f"Lõi thiên {DAMAGE_WORDS.get(carry, carry)} nhưng đội hình đang theo "
-            f"{DAMAGE_WORDS.get(board_type, board_type)}",
+            part("board_damage_mismatch",
+                 f"Lõi thiên {DAMAGE_WORDS.get(carry, carry)} nhưng đội hình đang theo "
+                 f"{DAMAGE_WORDS.get(board_type, board_type)}", augment_damage=carry, board_damage=board_type),
             {"board_carry_type": board_type, "evidence": evidence},
         )

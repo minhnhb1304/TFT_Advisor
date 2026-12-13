@@ -22,6 +22,7 @@ from collections import Counter
 from ...game_state.models import GameState
 from ...knowledge import vi_names
 from ...knowledge.augment_features import GRANT_KIND, AugmentFeature
+from ..ideas import line, part
 from .board_fit import component_key
 from .types import ComponentScore, ScoringConfig, clamp01, neutral
 
@@ -75,11 +76,11 @@ class ItemFitScorer:
         self, api_name: str, feature: AugmentFeature | None, state: GameState
     ) -> ComponentScore:
         if feature is None:
-            return neutral(NAME, "Không có dữ liệu về lõi này")
+            return neutral(NAME, part("no_feature", "Không có dữ liệu về lõi này"))
         if not feature.item_grants:
-            return neutral(NAME, "Không tặng trang bị")
+            return neutral(NAME, part("item_no_grant", "Không tặng trang bị"))
         if ITEMS_UNREAD in state.unread:
-            return neutral(NAME, "Chưa đọc được trang bị")
+            return neutral(NAME, part("items_unread", "Chưa đọc được trang bị"))
 
         held = Counter(component_key(c) for c in state.item_components)
         best_value = 0.0
@@ -88,14 +89,15 @@ class ItemFitScorer:
         for grant in feature.item_grants:
             if grant in COMPLETED_GRANTS or grant in GENERIC_GRANTS:
                 value = self.completed if grant in COMPLETED_GRANTS else self.generic
-                reason = f"Tặng {vi_names.item(grant)}"
+                reason = part("item_grant", f"Tặng {vi_names.item(grant)}", item=vi_names.item(grant))
             elif held.get(component_key(grant), 0) % 2 == 1:
                 # Dang le loi mot cai - them cai nua la ghep duoc ngay.
                 value = self.exact
-                reason = f"Tặng {vi_names.item(grant)}, ghép ngay với cái đang lẻ"
+                reason = part("item_grant_pairs", f"Tặng {vi_names.item(grant)}, ghép ngay với cái đang lẻ",
+                              item=vi_names.item(grant))
             else:
                 value = self.exact * 0.75
-                reason = f"Tặng {vi_names.item(grant)}"
+                reason = part("item_grant", f"Tặng {vi_names.item(grant)}", item=vi_names.item(grant))
 
             if value > best_value:
                 best_value, best_reason = value, reason
@@ -107,13 +109,16 @@ class ItemFitScorer:
         score = clamp01(0.5 + 0.5 * best_value * deviation)
 
         if scales:
-            best_reason += ", mạnh lên theo số trang bị đang có"
+            best_reason = line(best_reason, part("item_scales", "mạnh lên theo số trang bị đang có"), sep=", ")
         elif ITEMS_PARTIAL not in state.unread:
             # Chi noi so mon khi do doc duoc tron ven; lech dien hinh noi bang chu, khong "~12".
             done, parts = len(state.completed_items), len(state.item_components)
             raw = self.deviation(state)
-            word = "đang thiếu" if raw >= 0.25 else ("đã dư" if raw <= -0.25 else "đang đủ")
-            best_reason += f", bạn {word} trang bị ({done} hoàn chỉnh, {parts} thành phần)"
+            word, have = ("đang thiếu", "short") if raw >= 0.25 else (
+                ("đã dư", "surplus") if raw <= -0.25 else ("đang đủ", "enough"))
+            best_reason = line(best_reason, part(
+                f"item_have_{have}", f"bạn {word} trang bị ({done} hoàn chỉnh, {parts} thành phần)",
+                completed=done, components=parts), sep=", ")
         return ComponentScore(
             NAME,
             score,

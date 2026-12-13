@@ -57,10 +57,10 @@ trên, chi tiết đẩy xuống progressive disclosure.
 Linguistics*: post-hoc rationalization của LLM *"ưu tiên plausibility hơn faithfulness"*, và **có
 thể bịa dữ kiện hỗ trợ** để biện minh cho một kết luận đã đạt được bằng cách khác.
 
-Bản đầu gợi ý dùng `LlmReasoner` cho việc này. Nếu làm, phải giới hạn ở **điền template trên dữ
+Bản đầu gợi ý dùng `LlmReasoner` cho việc này (đã xoá, thay bằng `src/phrasing`, xem `local_docs/plan-reason-phrasing.md`). Nếu làm, phải giới hạn ở **điền template trên dữ
 kiện đã tính sẵn** (comp, cấp, margin), **không sinh văn tự do**.
 
-> Kiến trúc hiện tại đã cấm LLM đổi thứ hạng (`assert_order_preserved`). Cảnh báo này nói về **nội
+> Kiến trúc hiện tại đã cấm LLM đổi thứ hạng (LLM không nằm trên đường quyết định). Cảnh báo này nói về **nội
 > dung câu chữ** — một lớp khác, hiện chưa có rào nào.
 
 ## Khung trung thực hơn cho ca hoà

@@ -7,7 +7,7 @@ MODULE STYLE & HOUSE RULES:
 - Dataclass bat bien (frozen=True), ngoai le cuc bo AugmentReadError(RuntimeError).
 
 SPEC TENSION & INVARIANT:
-`src/decision/llm_reasoner.py` quy dinh LLM khong bao gio nam tren duong quyet dinh
+Kien truc quy dinh LLM khong bao gio nam tren duong quyet dinh
 co han gio. Quy tac do chi phoi tang SUY LUAN (reasoning). SPEC 9.3 neu ro bo nhan dang
 chi tra ve `apiName` + do tin cay va KHONG BAO GIO cham diem - nho do xep hang van
 hoan toan xac dinh, closed-form va khong dung LLM. Nhan dang tat yeu phai dien ra truoc
@@ -373,7 +373,7 @@ class AugmentReader:
 
     @staticmethod
     def _parse(raw: str) -> dict[str, Any] | None:
-        """Tach JSON bang brace scan + json.loads, giong llm_reasoner._parse."""
+        """Tach JSON bang brace scan + json.loads."""
         start, end = raw.find("{"), raw.rfind("}")
         if start < 0 or end <= start:
             return None

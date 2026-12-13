@@ -16,6 +16,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Sequence
 
+from ..decision.ideas import line as idea_line
+from ..decision.margin import with_subject
 from ..knowledge import vi_names
 from .bands import CLOSE, Band, is_clear_lead, thresholds
 
@@ -270,7 +272,7 @@ def apply_plan(slots: Sequence[SlotVM], verdict: VerdictVM, event: Any,
         # Giu hanh dong DOI, nhung cau "vi sao" phai noi ve xep hang CUA HUONG DANG CHON (khong phai
         # bang chung): ghi ten the dung dau huong vi o tieu de la o se doi.
         if best is not None and edge:
-            edge = f"{best.name} {edge[:1].lower()}{edge[1:]}"
+            edge = with_subject(best.name, edge)
         return out, replace(verdict, edge=edge if best is not None else verdict.edge)
     if best is None:
         return out, verdict
@@ -518,7 +520,7 @@ def _verdict(bundle, slots: Sequence[SlotVM], ranking=None) -> VerdictVM:
     action = "ĐỔI" if getattr(advice, "action", "PICK") == "REROLL" else "CHỌN"
     if edge and (target is None or not ranked or target.slot != ranked[0].slot) and ranked:
         # Cau so sanh noi ve the DUNG DAU, khac o tieu de: ghi ten the do de khong doc nham.
-        edge = f"{ranked[0].name} {edge[:1].lower()}{edge[1:]}"
+        edge = with_subject(ranked[0].name, edge)
     if action == "ĐỔI":
         gain = getattr(advice, "expected_gain", None)
         delta = float(gain) if gain is not None else None
@@ -568,7 +570,7 @@ def _strip(event, bundle, shared: list[str]) -> StripVM:
         shared=shared,
     )
     economy = list(getattr(bundle, "economy", None) or [])
-    strip.econ = " · ".join(str(getattr(a, "message", a)) for a in economy[:2])
+    strip.econ = idea_line(*(getattr(a, "message", a) for a in economy[:2]))
     note = str(getattr(event, "state_note", "") or "")
     if note:
         strip.shared = [note] + list(strip.shared)

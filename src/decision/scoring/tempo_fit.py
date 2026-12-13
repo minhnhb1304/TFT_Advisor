@@ -19,6 +19,7 @@ from __future__ import annotations
 
 from ...game_state.models import GameState
 from ...knowledge.augment_features import AugmentFeature
+from ..ideas import Part, line, part
 from .types import ComponentScore, ScoringConfig, clamp01, neutral
 
 NAME = "tempo_fit"
@@ -58,7 +59,7 @@ class TempoFitScorer:
         if gap <= 0:
             return 0.0, ""
         steps = min(gap, MAX_PACE_STEPS)
-        return self.pace_weight * steps, f"đang chậm {gap} cấp"
+        return self.pace_weight * steps, part("tempo_pace", f"đang chậm {gap} cấp", gap=gap)
 
     def urgency(self, state: GameState) -> float:
         """Do cap bach: 1.0 khi HP <= low_hp, 0.0 khi HP >= high_hp."""
@@ -71,7 +72,7 @@ class TempoFitScorer:
         self, api_name: str, feature: AugmentFeature | None, state: GameState
     ) -> ComponentScore:
         if feature is None:
-            return neutral(NAME, "Không có dữ liệu về lõi này")
+            return neutral(NAME, part("no_feature", "Không có dữ liệu về lõi này"))
 
         urgency = self.urgency(state)
         pace_delta, pace_reason = self.pace_urgency(state)
@@ -80,21 +81,26 @@ class TempoFitScorer:
         score = tempo_score(feature.tempo, urgency)
         # Mau chua doc duoc thi GameState giu mac dinh 100: khong duoc noi "con nhieu Mau".
         # Diem van tinh nhu cu; chi cau chu bo ve Mau.
-        hp = f"Còn {state.hp} Máu" if "hp" not in state.unread else ""
+        hp = part("tempo_hp", f"Còn {state.hp} Máu", hp=state.hp) if "hp" not in state.unread else ""
         if feature.tempo == "immediate":
             if urgency >= 0.6:
-                tail = "cần sức mạnh ngay và lõi này cho ngay"
+                tail = part("tempo_now_urgent", "cần sức mạnh ngay và lõi này cho ngay")
+            elif hp:
+                tail = part("tempo_now_safe", "lõi cho sức mạnh ngay là lựa chọn an toàn")
             else:
-                tail = "lõi cho sức mạnh ngay là lựa chọn an toàn" if hp else "lõi cho sức mạnh ngay"
+                tail = part("tempo_now_nohp", "lõi cho sức mạnh ngay")
         else:
             if urgency >= 0.6:
-                tail = "lõi tích lũy dần khó kịp phát huy"
-            else:
+                tail = part("tempo_stack_urgent", "lõi tích lũy dần khó kịp phát huy")
+            elif hp:
                 # Khong biet Mau thi khong ket luan "du thoi gian": chi ta loai loi.
-                tail = ("đủ thời gian để lõi tích lũy dần phát huy" if hp
-                        else "lõi tích lũy dần cần thời gian để phát huy")
-        reason = ", ".join(x for x in (hp, pace_reason, tail) if x)
-        reason = reason[0].upper() + reason[1:]
+                tail = part("tempo_stack_time", "đủ thời gian để lõi tích lũy dần phát huy")
+            else:
+                tail = part("tempo_stack_nohp", "lõi tích lũy dần cần thời gian để phát huy")
+        reason = line(hp, pace_reason, tail, sep=", ")
+        first = reason.parts[0]      # viet hoa chu dau cau (y dau giu nguyen kind + slot)
+        reason = line(*([Part(first.kind, first[:1].upper() + first[1:], first.slots)] + list(reason.items[1:])),
+                      sep=", ")
 
         return ComponentScore(
             NAME,

@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 from typing import Any, Sequence
 
 from ..game_state.models import GameState
+from .ideas import line, part
 
 # Trang thai doi chieu. KHONG phai "trang thai dung" - chi la mot moc co dinh
 # de do lech. Doi cac so nay thi moi so do cu deu phai do lai.
@@ -103,30 +104,35 @@ def explain(effect: StateEffect, state: GameState, ranking: Any, min_delta: floa
     from ..knowledge import vi_names      # import tre: chi can khi viet cau
     names = {e.api_name: e.name for e in getattr(ranking, "entries", [])}
     name = vi_names.augment(api, names.get(api, api))
-    context = ", ".join(_context(state))
+    ctx = _context(state)
+    context = line(*ctx, sep=", ")
+    slots = {"context": str(context), **{k: v for p in context.parts for k, v in p.slots.items()}}
     # Khong in so diem (+0,06): noi bang thu hang neu doi, khong thi bang chu.
     if api in effect.real_order and api in effect.neutral_order:
         before = effect.neutral_order.index(api) + 1
         after = effect.real_order.index(api) + 1
         if before != after:
             way = "lên" if after < before else "xuống"
-            return f"Vì {context}, {name} {way} từ hạng {before} {way} hạng {after}"
-    return f"Vì {context}, {name} được đánh giá {'cao' if delta >= 0 else 'thấp'} hơn"
+            return part(f"state_note_{'up' if after < before else 'down'}",
+                        f"Vì {context}, {name} {way} từ hạng {before} {way} hạng {after}",
+                        name=name, before=before, after=after, **slots)
+    return part(f"state_note_{'higher' if delta >= 0 else 'lower'}",
+                f"Vì {context}, {name} được đánh giá {'cao' if delta >= 0 else 'thấp'} hơn", name=name, **slots)
 
 
 def _context(state: GameState) -> list[str]:
     """Nhung truong that su lech khoi moc trung tinh - chi ke nhung cai do."""
     out: list[str] = []
     if state.gold >= NEUTRAL_GOLD + 15 or state.gold <= NEUTRAL_GOLD - 15:
-        out.append(f"{state.gold} vàng")
+        out.append(part("state_gold", f"{state.gold} vàng", gold=state.gold))
     if state.streak <= -2:
-        out.append(f"thua {abs(state.streak)} trận")
+        out.append(part("state_lose_streak", f"thua {abs(state.streak)} trận", streak=abs(state.streak)))
     elif state.streak >= 2:
-        out.append(f"thắng {state.streak} trận")
+        out.append(part("state_win_streak", f"thắng {state.streak} trận", streak=state.streak))
     if state.hp <= NEUTRAL_HP - 20:
-        out.append(f"còn {state.hp} Máu")
+        out.append(part("state_low_hp", f"còn {state.hp} Máu", hp=state.hp))
     index = min(max(state.stage_number - 1, 0), len(NEUTRAL_LEVEL_PACE) - 1)
     gap = NEUTRAL_LEVEL_PACE[index] - state.level
     if gap > 0:
-        out.append(f"chậm {gap} cấp")
-    return out or ["trạng thái hiện tại"]
+        out.append(part("state_slow_level", f"chậm {gap} cấp", level_gap=gap))
+    return out or [part("state_current", "trạng thái hiện tại")]

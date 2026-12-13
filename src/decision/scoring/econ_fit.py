@@ -20,6 +20,7 @@ from __future__ import annotations
 
 from ...game_state.models import GameState
 from ...knowledge.augment_features import AugmentFeature
+from ..ideas import line, part
 from .types import ComponentScore, ScoringConfig, clamp01, neutral
 
 NAME = "econ_fit"
@@ -54,9 +55,10 @@ class EconFitScorer:
         if self.gold_swing <= 0:
             return 0.0, ""
         if state.gold >= self.interest_cap:
-            return -self.gold_swing, f"nhưng {state.gold} vàng đã đủ lãi tối đa"
+            return -self.gold_swing, part("econ_gold_capped", f"nhưng {state.gold} vàng đã đủ lãi tối đa",
+                                          gold=state.gold)
         if state.gold <= self.poor_gold:
-            return self.gold_swing, f"lại đang chỉ có {state.gold} vàng"
+            return self.gold_swing, part("econ_gold_poor", f"lại đang chỉ có {state.gold} vàng", gold=state.gold)
         return 0.0, ""
 
     def streak_adjustment(self, state: GameState) -> tuple[float, str]:
@@ -65,7 +67,8 @@ class EconFitScorer:
             return 0.0, ""
         if state.hp < self.streak_min_hp:
             return 0.0, ""
-        return self.streak_bonus, f"đang thua {abs(state.streak)} trận mà còn đủ Máu để gom vàng"
+        return self.streak_bonus, part("econ_loss_streak", f"đang thua {abs(state.streak)} trận mà còn đủ Máu để gom vàng",
+                                       streak=abs(state.streak))
 
     def stage_coefficient(self, state: GameState) -> float:
         """He so thoi diem: 1.0 o dau van, tien ve 0 khi van dau sap ket thuc."""
@@ -76,12 +79,12 @@ class EconFitScorer:
         self, api_name: str, feature: AugmentFeature | None, state: GameState
     ) -> ComponentScore:
         if feature is None:
-            return neutral(NAME, "Không có dữ liệu về lõi này")
+            return neutral(NAME, part("no_feature", "Không có dữ liệu về lõi này"))
 
         if feature.econ_value <= 0:
             return neutral(
                 NAME,
-                "Không phải lõi kinh tế",
+                part("econ_not_eco", "Không phải lõi kinh tế"),
                 econ_value=0,
             )
 
@@ -97,11 +100,11 @@ class EconFitScorer:
         score = clamp01(score + gold_delta + streak_delta)
 
         if coeff >= 0.8:
-            verdict = "còn sớm nên kịp hoàn vốn"
+            when, verdict = "early", "còn sớm nên kịp hoàn vốn"
         elif coeff >= 0.5:
-            verdict = "giữa ván nên hoàn vốn vừa đủ"
+            when, verdict = "mid", "giữa ván nên hoàn vốn vừa đủ"
         else:
-            verdict = "đã muộn nên khó hoàn vốn"
+            when, verdict = "late", "đã muộn nên khó hoàn vốn"
 
         # Muc manh bang chu thay cho "1/3", "3/3".
         level = ECON_WORDS.get(feature.econ_value, "")
@@ -110,7 +113,7 @@ class EconFitScorer:
         if "gold" in state.unread:
             gold_reason = ""
         extra = [x for x in (gold_reason, streak_reason) if x]
-        reason = ", ".join([f"{head}, {verdict}", *extra])
+        reason = line(part(f"econ_{when}", f"{head}, {verdict}", strength=feature.econ_value, stage=state.stage), *extra, sep=", ")
         return ComponentScore(
             NAME,
             score,

@@ -18,6 +18,7 @@ from typing import Any, Mapping, Sequence
 
 from ...knowledge import vi_names
 from ...knowledge.augment_features import AugmentFeature
+from ..ideas import part
 from .plan_fit import DEFAULT_COMBO_STRENGTH, eco_only, is_eco
 
 TRIAD_AXES = ("eco", "item", "combat")
@@ -99,12 +100,14 @@ class ComboTable:
             h = self._partner(rule, cand, held)
             if h is not None:
                 delta += strength[rule["strength"]]
-                reasons.append(f"Hợp với {vi_names.augment(h.api_name, h.name)} đã có: {rule['reason']}")
+                reasons.append(part("combo_pair", f"Hợp với {vi_names.augment(h.api_name, h.name)} đã có: {rule['reason']}",
+                                    rule=rule["id"], partner=vi_names.augment(h.api_name, h.name), note=rule["reason"]))
         for rule in self.conflicts:
             h = self._partner(rule, cand, held)
             if h is not None:
                 delta -= strength[rule["strength"]]
-                reasons.append(f"Kị {vi_names.augment(h.api_name, h.name)} đã có: {rule['reason']}")
+                reasons.append(part("combo_conflict", f"Kị {vi_names.augment(h.api_name, h.name)} đã có: {rule['reason']}",
+                                    rule=rule["id"], partner=vi_names.augment(h.api_name, h.name), note=rule["reason"]))
 
         rule = self.eco_pair
         if rule and plan_key in rule["avoid_plans"]:
@@ -128,7 +131,7 @@ class ComboTable:
             if not full and any(all(ax in c for ax, c in zip(order, covers))
                                 for order in permutations(TRIAD_AXES)):
                 delta += strength[rule["strength"]]
-                reasons.append(rule["reason"])
+                reasons.append(part("combo_triad", rule["reason"], note=rule["reason"]))
 
         rule = self.risky.get(cand.api_name)
         if rule:

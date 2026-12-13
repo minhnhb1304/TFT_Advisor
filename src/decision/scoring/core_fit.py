@@ -24,6 +24,7 @@ from ...game_state.models import GameState
 from ...knowledge import vi_names
 from ...knowledge.augment_features import CHOSEN_COMPONENT_GRANTS, GRANT_KIND, AugmentFeature
 from ...knowledge.core_items import Comp, CoreSet, CoreTable, short_name
+from ..ideas import part as idea      # `part` la ten bien cuc bo o day (manh trang bi)
 from .board_fit import DAMAGE_WORDS, component_key
 from .types import ComponentScore, ScoringConfig, clamp01, neutral
 
@@ -161,10 +162,10 @@ class CoreFit:
                  plan_key: str, label: str = "") -> ComponentScore:
         label = label or plan_key
         if feature is None:
-            return neutral(NAME, "Không có dữ liệu về lõi này", plan=plan_key, bonus=0.0)
+            return neutral(NAME, idea("no_feature", "Không có dữ liệu về lõi này"), plan=plan_key, bonus=0.0)
         if not state.completed_items and not state.item_components:
             # Chua doc duoc do nao: khong biet carry thieu gi, khong phat.
-            return neutral(NAME, "Chưa đọc được trang bị", plan=plan_key, bonus=0.0)
+            return neutral(NAME, idea("items_unread", "Chưa đọc được trang bị"), plan=plan_key, bonus=0.0)
 
         cands = self.candidates(state, plan_key)
         detail: dict[str, Any] = {
@@ -177,8 +178,10 @@ class CoreFit:
             carries = sorted({vi_names.champion(c.carry, short_name(c.carry))
                               for c in cands.comps if c.carry})
             detail.update(off_damage=True, damage=dmg)
-            reason = (f"Không hợp {label}: lõi thiên {DAMAGE_WORDS[feature.carry_type]}, còn "
-                      f"{', '.join(carries[:2])} của bạn dùng {DAMAGE_WORDS[dmg]}")
+            reason = idea("core_off_damage",
+                          f"Không hợp {label}: lõi thiên {DAMAGE_WORDS[feature.carry_type]}, còn "
+                          f"{', '.join(carries[:2])} của bạn dùng {DAMAGE_WORDS[dmg]}",
+                          plan=label, augment_damage=feature.carry_type, carries=carries[:2], damage=dmg)
             return ComponentScore(NAME, 0.0, reason, detail)
 
         bonus_by_part = self.component_bonus(cands, state)
@@ -198,9 +201,13 @@ class CoreFit:
                 ghep = bonus_by_part.get(part, (0.0, []))[1] if part else []
                 best = value
                 # Khong mo dau "Hop <huong>:" - y dau cua plan_fit da noi, tranh lap hai lan tren mot the.
-                best_reason = f"Lõi cho {why}" + (
-                    f", đúng mảnh còn thiếu để ghép {ghep[0]}" if ghep else ", tướng chủ lực đang cần")
+                best_reason = idea(
+                    "core_missing_piece" if ghep else "core_main_carry_needs",
+                    f"Lõi cho {why}" + (
+                        f", đúng mảnh còn thiếu để ghép {ghep[0]}" if ghep else ", tướng chủ lực đang cần"),
+                    item=why, **({"build": ghep[0]} if ghep else {}))
         detail["bonus"] = round(best, 3)
         if best <= 0:
-            return neutral(NAME, "Không cho trang bị thành phần mà tướng chủ lực đang thiếu", **detail)
+            return neutral(NAME, idea("core_no_piece", "Không cho trang bị thành phần mà tướng chủ lực đang thiếu"),
+                           **detail)
         return ComponentScore(NAME, clamp01(0.5 + 0.5 * best), best_reason, detail)

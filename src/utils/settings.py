@@ -72,9 +72,6 @@ DEFAULTS: dict[str, Any] = {
     },
     "features": {
         "enable_scouting": False,
-        "enable_llm_refinement": False,
-        "llm_model": "gemini-3.5-flash-lite",
-        "llm_hard_timeout_s": 2.0,
         "allow_unverified_roll_odds": False,
     },
     "logging": {"log_scenarios": True, "save_frames": False},
@@ -147,10 +144,6 @@ class Settings:
     @property
     def enable_scouting(self) -> bool:
         return bool(self.get("features", "enable_scouting", False))
-
-    @property
-    def enable_llm_refinement(self) -> bool:
-        return bool(self.get("features", "enable_llm_refinement", False))
 
     @property
     def allow_unverified_roll_odds(self) -> bool:

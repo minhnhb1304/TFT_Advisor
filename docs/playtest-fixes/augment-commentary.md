@@ -7,7 +7,7 @@ Hạng mục C — mức A thuộc mốc **M4**, mức B/C thuộc **M6** của 
 - Câu mẫu cố định: `tempo_fit` 4 câu (chỉ về HP), `econ_fit` 1 câu, `board_fit` vài câu.
 - Câu giống hệt lặp trên cả 3 thẻ ("Bậc S theo bảng tier…", "HP 64 còn thoải mái").
 - Không có: lý do so sánh (#1 hơn #2 vì sao), tác dụng của lõi, liên hệ đội hình.
-- `llm_reasoner` tắt mặc định, timeout 2 s quá ngắn.
+- `llm_reasoner` (đã xoá, thay bằng `src/phrasing`) tắt mặc định, timeout 2 s quá ngắn.
 
 ## Mức A — tất định, rẻ (hoàn thành 2026-09-19)
 

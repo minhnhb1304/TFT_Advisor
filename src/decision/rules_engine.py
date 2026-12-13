@@ -18,6 +18,7 @@ import math
 from dataclasses import dataclass, field
 
 from ..game_state.models import GameState
+from .ideas import part
 
 # Nguong interest: moi 10 gold duoc +1, toi da +5.
 INTEREST_STEP = 10
@@ -102,7 +103,9 @@ def xp_advice(state: GameState) -> Advice | None:
     if remaining <= PASSIVE_XP_PER_ROUND:
         return Advice(
             "xp",
-            f"Vòng sau tự lên cấp {nxt} nhờ {PASSIVE_XP_PER_ROUND} Kinh nghiệm mỗi vòng, không cần mua",
+            part("advice_xp_passive",
+                 f"Vòng sau tự lên cấp {nxt} nhờ {PASSIVE_XP_PER_ROUND} Kinh nghiệm mỗi vòng, không cần mua",
+                 level=nxt, xp=PASSIVE_XP_PER_ROUND),
             bar,
             confidence="đo được",
             priority=5,
@@ -132,7 +135,9 @@ def xp_advice(state: GameState) -> Advice | None:
             reasons.append(f"mua ngay sẽ mất {lost} vàng lãi vòng tới")
     return Advice(
         "xp",
-        f"Còn {remaining} Kinh nghiệm lên cấp {nxt}: {gold} vàng, {gold // GOLD_PER_BUY} lần mua",
+        part("advice_xp_buy",
+             f"Còn {remaining} Kinh nghiệm lên cấp {nxt}: {gold} vàng, {gold // GOLD_PER_BUY} lần mua",
+             xp=remaining, level=nxt, gold=gold, buys=gold // GOLD_PER_BUY),
         " · ".join(reasons),
         confidence="đo được",
         priority=5,
@@ -158,7 +163,8 @@ class EconomyRules:
         advice.append(
             Advice(
                 "income",
-                f"Vòng tới dự kiến +{projected_income(state)} vàng",
+                part("advice_income", f"Vòng tới dự kiến +{projected_income(state)} vàng",
+                     gold=projected_income(state)),
                 f"cơ bản {base_income(state.stage)} + lãi {interest_income(state.gold)} + "
                 f"chuỗi {streak_income(state.streak)}, thêm {PVP_WIN_GOLD} nếu thắng giao tranh",
                 confidence="đo được",
@@ -170,7 +176,7 @@ class EconomyRules:
             advice.append(
                 Advice(
                     "tempo",
-                    "Dồn toàn bộ vàng để mạnh ngay vòng này",
+                    part("advice_tempo_all_in", "Dồn toàn bộ vàng để mạnh ngay vòng này"),
                     f"còn {state.hp} Máu, giữ vàng lúc này dễ bị loại trước khi kịp dùng",
                     priority=1,
                 )
@@ -179,7 +185,7 @@ class EconomyRules:
             advice.append(
                 Advice(
                     "tempo",
-                    "Cân nhắc dùng vàng làm mới để ổn định đội hình",
+                    part("advice_tempo_stabilize", "Cân nhắc dùng vàng làm mới để ổn định đội hình"),
                     f"còn {state.hp} Máu ở giai đoạn {stage}, mất Máu nhanh hơn tốc độ tích lũy",
                     priority=2,
                 )
@@ -188,7 +194,8 @@ class EconomyRules:
             advice.append(
                 Advice(
                     "econ",
-                    f"Giữ vàng tới mốc {self.econ_target} để ăn đủ lãi",
+                    part("advice_econ_hold", f"Giữ vàng tới mốc {self.econ_target} để ăn đủ lãi",
+                         gold=self.econ_target),
                     f"đang có {state.gold} vàng, còn thiếu {self.econ_target - state.gold}",
                     priority=4,
                 )
@@ -197,7 +204,7 @@ class EconomyRules:
             advice.append(
                 Advice(
                     "econ",
-                    "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới",
+                    part("advice_econ_capped", "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"),
                     f"đang có {state.gold} vàng, lãi đã tối đa",
                     priority=4,
                 )
@@ -218,7 +225,7 @@ class EconomyRules:
         if not target:
             return Advice(
                 "level",
-                "Chưa tới vòng lên cấp quy ước",
+                part("advice_level_none", "Chưa tới vòng lên cấp quy ước"),
                 f"đang ở vòng {state.stage}",
                 priority=7,
             )
@@ -226,13 +233,15 @@ class EconomyRules:
         if state.level < level:
             return Advice(
                 "level",
-                f"Nên lên cấp {level} quanh vòng {moment}",
+                part("advice_level_target", f"Nên lên cấp {level} quanh vòng {moment}",
+                     level=level, moment=moment),
                 f"đang cấp {state.level} ở vòng {state.stage}",
                 priority=3,
             )
         return Advice(
             "level",
-            f"Cấp {state.level} đã đúng hoặc nhanh hơn nhịp vòng {moment}",
+            part("advice_level_ok", f"Cấp {state.level} đã đúng hoặc nhanh hơn nhịp vòng {moment}",
+                 level=state.level, moment=moment),
             f"nhịp thường ở giai đoạn {stage} là cấp {level}",
             priority=6,
         )

@@ -1,0 +1,145 @@
+"""Dau vao cua cong kiem: cac y (id + kind + chu mau + slot) cua tung the / dai chung / ghi chu / cau so sanh.
+
+`build_input` dung tu mot man replay da qua `build_view` + `apply_plan` (dung nhu nguoi choi thay): moi dong
+hien thi -> `ideas.lookup*` -> cac `Part`; moi Part la mot y co id. Id: `c<o>i<n>` (the o), `shi<n>` (dai chung),
+`eci<n>` (kinh te tren dai), `nti<n>` (ghi chu doi/chon), `edi<n>` (duoi cau so sanh).
+
+QUYET DINH khoa (documented): y khoa (catalogue.locked / kind la / raw / slot `note`/`idea`) KHONG gui cho LLM.
+Lop hien thi chen nguyen van; cong kiem coi viec LLM nhac id khoa la loi. Cau so sanh: phan dau (ten the +
+"hơn/hơn hẳn X" hoac ca cau "gần ngang") do code viet; LLM chi viet DUOI (ly do + "dù kém hơn về ..."); duoi chi
+duoc gui khi moi y cua no deu khong khoa va muc khong phai `close`.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any
+
+from ..decision import ideas
+from .catalogue import spec
+
+MAX_LINES = 3
+MAX_LINE_CHARS = 90
+HEAD_KINDS = {"edge_subject", "edge_lead_near", "edge_lead_far", "edge_close"}
+LEVELS = {"edge_close": "close", "edge_lead_near": "near", "edge_lead_far": "far"}
+
+
+@dataclass(frozen=True)
+class Idea:
+    id: str
+    kind: str
+    text: str
+    slots: dict[str, Any] = field(default_factory=dict)
+    line: int = 0                 # chi so dong hien thi goc trong khoi
+    prefix: str = ""              # "Ô 1, Ô 3" cua dong chung cua dai (lop hien thi tu ghep lai)
+
+    @property
+    def locked(self) -> bool:
+        return spec(self.kind).locked or any(k in ideas.LOCKED_SLOTS for k in self.slots)
+
+
+@dataclass(frozen=True)
+class Block:
+    key: str                      # c0 / c1 / c2 / sh / ec / nt
+    ideas: tuple[Idea, ...]
+    max_lines: int = MAX_LINES
+
+    @property
+    def sendable(self) -> tuple[Idea, ...]:
+        return tuple(i for i in self.ideas if not i.locked)
+
+
+@dataclass(frozen=True)
+class Edge:
+    level: str                    # close | near | far
+    head: str                     # do code viet: "<ten the> hơn <X>" / ca cau "gần ngang"
+    ideas: tuple[Idea, ...]       # cac y cua duoi (ly do + danh doi)
+
+    @property
+    def sendable(self) -> bool:
+        return self.level != "close" and bool(self.ideas) and not any(i.locked for i in self.ideas)
+
+
+@dataclass(frozen=True)
+class GateInput:
+    blocks: dict[str, Block]
+    edge: Edge | None = None
+    max_line_chars: int = MAX_LINE_CHARS
+
+    def payload(self) -> dict[str, Any]:
+        """Phan gui cho LLM: chi cac y KHONG khoa (id, kind, chu mau) + so dong toi da."""
+        def row(i: Idea) -> dict[str, str]:
+            return {"id": i.id, "kind": i.kind, "text": i.text}
+
+        out: dict[str, Any] = {"max_line_chars": self.max_line_chars, "blocks": {}}
+        for key, b in self.blocks.items():
+            if b.sendable:
+                out["blocks"][key] = {"max_lines": b.max_lines, "ideas": [row(i) for i in b.sendable]}
+        if self.edge and self.edge.sendable:
+            out["edge"] = {"level": self.edge.level, "head": self.edge.head, "ideas": [row(i) for i in self.edge.ideas]}
+        return out
+
+
+def _idea_rows(prefix: str, found: list[tuple[str, ideas.Line, str]]) -> tuple[Idea, ...]:
+    out: list[Idea] = []
+    for li, (shown, line, owner) in enumerate(found):
+        parts = line.parts if str(line) == shown else (ideas.Part(ideas.RAW, shown),)   # chu lech -> khoa
+        out.extend(Idea(f"{prefix}i{len(out)}", p.kind, str(p), dict(p.slots), li, owner) for p in parts)
+    return tuple(out)
+
+
+def _block(key: str, found: list[tuple[str, ideas.Line, str]]) -> Block:
+    rows = _idea_rows(key, found)
+    locked_lines = len({i.line for i in rows if i.locked})
+    return Block(key, rows, max(1, max(MAX_LINES, len(found)) - locked_lines))
+
+
+def _owner(text: str) -> tuple[str, str]:
+    m = ideas.OWNER_PREFIX.match(text)
+    return (m.group(1), text[m.end():]) if m else ("", text)
+
+
+def _edge(verdict: Any) -> Edge | None:
+    edge = getattr(verdict, "edge", "")
+    parts = edge.parts if isinstance(edge, ideas.Line) else ()
+    head = [p for p in parts if p.kind in HEAD_KINDS]
+    level = next((LEVELS[p.kind] for p in head if p.kind in LEVELS), "")
+    if not level:
+        return None
+    tail = [p for p in parts if p.kind not in HEAD_KINDS]
+    rows = tuple(Idea(f"edi{n}", p.kind, str(p), dict(p.slots)) for n, p in enumerate(tail))
+    return Edge(level, " ".join(str(p) for p in head), rows)
+
+
+def build_input(event: Any, strip: Any, verdict: Any, slots: list[Any], plan_key: str | None,
+                max_line_chars: int = MAX_LINE_CHARS) -> GateInput:
+    """Man replay (event + strip/verdict/slots sau `apply_plan(.., plan_key)`) -> `GateInput`."""
+    from ..replay.review import _ranking  # noqa: PLC0415 - tang hien thi, import tre cho nhe
+
+    def entries(key: str | None) -> dict[str, Any]:
+        ranking, _ = _ranking(getattr(event, "bundle", None), key)
+        return {e.api_name: e for e in getattr(ranking, "entries", None) or []}
+
+    blocks: dict[str, Block] = {}
+    for s in slots:
+        entry = entries(plan_key).get(s.api_name)
+        found = [(t, ideas.lookup(entry, t), "") for t in s.reasons]
+        if found:
+            blocks[f"c{s.slot}"] = _block(f"c{s.slot}", found)
+    general = list(entries(None).values())
+    note_part = getattr(event, "state_note", "")
+    shared = []
+    for text in strip.shared:
+        owner, body = _owner(text)
+        line = (ideas.chunks(note_part)[0] if text == note_part and isinstance(note_part, ideas.Part)
+                else ideas.lookup_any(general, text))
+        shared.append((body, line, owner))
+    if shared:
+        blocks["sh"] = _block("sh", shared)
+    if strip.econ:
+        blocks["ec"] = _block("ec", [(str(c), c, "") for c in ideas.chunks(strip.econ)])
+    if verdict.note:
+        reroll = getattr(getattr(event, "bundle", None), "reroll", None)
+        note = ideas.lookup_note(reroll, verdict.note)
+        blocks["nt"] = _block("nt", [(str(verdict.note), note, "")])
+    return GateInput(blocks, _edge(verdict), max_line_chars)

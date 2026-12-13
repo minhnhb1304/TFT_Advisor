@@ -18,6 +18,8 @@ from typing import Any
 
 import yaml
 
+from ..ideas import attach
+
 NEUTRAL = 0.5
 
 
@@ -40,6 +42,12 @@ class ComponentScore:
     score: float
     reason: str
     detail: dict[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        # Y (kind + slot) cua `reason` di theo `detail["ideas"]` - xem decision/ideas.py.
+        detail = attach(self.reason, self.detail)
+        if detail is not self.detail:
+            object.__setattr__(self, "detail", detail)
 
     @property
     def is_neutral(self) -> bool:

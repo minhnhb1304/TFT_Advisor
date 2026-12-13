@@ -73,11 +73,6 @@ features:
   # va no khong duoc phep an vao thoi gian cua Augment Advisor (SPEC 3.3).
   enable_scouting: false
 
-  # Vai tro B cua LLM (SPEC 3.5.3): chi lam muot cau chu, KHONG duoc doi thu hang.
-  enable_llm_refinement: false
-  llm_model: gemini-3.5-flash-lite
-  llm_hard_timeout_s: 2.0
-
   # Roll odds Set 18 chua public (SPEC 3.4.2). Bat co nay = chap nhan hien so
   # cua cac set truoc kem nhan "chua xac minh".
   allow_unverified_roll_odds: false

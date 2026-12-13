@@ -51,6 +51,7 @@ from typing import Any, Literal, Sequence
 
 from ..knowledge.augment_features import OFFER_ROUNDS
 from ..knowledge.stats_provider import is_fabricated  # noqa: F401 - tai xuat
+from .ideas import line, part
 from .scoring.types import ScoringConfig
 
 # Bac augment -> ten trong cost_matrix. Khop voi `AugmentFeature.tier` (1..3).
@@ -480,10 +481,12 @@ def _evidence_note(pool: PoolDistribution) -> str:
     """
     source = _pretty_source(pool.source)
     if pool.evidence == "measured":
-        return f"theo số liệu {source}, {pool.sample_n} ván"
+        return part("evidence_measured", f"theo số liệu {source}, {pool.sample_n} ván", source=source, n=pool.sample_n)
     if pool.evidence == "ordinal":
-        return f"⚠ dựa trên bảng xếp hạng chuyên gia {source}, không phải số liệu đo"
-    return f"⚠ chỉ là thứ tự tương đối trong mô hình, chưa quy ra thứ hạng (nguồn {source})"
+        return part("evidence_ordinal", f"⚠ dựa trên bảng xếp hạng chuyên gia {source}, không phải số liệu đo",
+                    source=source)
+    return part("evidence_relative", f"⚠ chỉ là thứ tự tương đối trong mô hình, chưa quy ra thứ hạng (nguồn {source})",
+                source=source)
 
 
 def _pretty_source(source: str) -> str:
@@ -536,6 +539,8 @@ def build_advice(
     f_view = by_index.get(fallback)
     t_name = _slot_name(t_view)
     note = _evidence_note(pool)
+    # Dau ngoac vuong la cua cau, khong phai cua y: ghi chu bang chung la mot y rieng co kind `evidence_*`.
+    shown = part(note.kind, f"[{note}]", **note.slots)
 
     if has_ambiguous and not invariant:
         # Quyet dinh lat khi doi dau khoang -> khong du can cu de doi the.
@@ -547,10 +552,9 @@ def build_advice(
             target_slot=pick.index,
             fallback_slot=fb,
             expected_gain=0.0,
-            reason=(
-                f"Chọn ô {pick.index + 1} ({_slot_name(pick)}): chưa chắc đọc đúng thẻ nên không đổi. "
-                f"[{note}]"
-            ),
+            reason=line(part("verdict_pick_ambiguous",
+                             f"Chọn ô {pick.index + 1} ({_slot_name(pick)}): chưa chắc đọc đúng thẻ nên không đổi.",
+                             slot=pick.index + 1, name=_slot_name(pick)), shown, sep=" "),
             threshold=threshold,
             depletion_cost=cost,
             pool_source=pool.source,
@@ -561,16 +565,21 @@ def build_advice(
         )
 
     if action == "REROLL":
-        reason = (
-            f"Đổi ô {target + 1} ({t_name}): lõi này yếu hơn mặt bằng lõi có thể ra. "
-            f"Vẫn giữ được ô {fallback + 1} ({_slot_name(f_view)}) vì chỉ đổi ô yếu nhất. [{note}]"
-        )
+        reason = line(
+            part("verdict_reroll", f"Đổi ô {target + 1} ({t_name}): lõi này yếu hơn mặt bằng lõi có thể ra.",
+                 slot=target + 1, name=t_name),
+            part("verdict_reroll_fallback",
+                 f"Vẫn giữ được ô {fallback + 1} ({_slot_name(f_view)}) vì chỉ đổi ô yếu nhất.",
+                 slot=fallback + 1, name=_slot_name(f_view)),
+            shown, sep=" ")
     elif rerolls.n_available == 0:
-        reason = f"Chọn ô {target + 1} ({t_name}): đã hết lượt đổi thẻ. [{note}]"
+        reason = line(part("verdict_pick_no_rerolls", f"Chọn ô {target + 1} ({t_name}): đã hết lượt đổi thẻ.",
+                           slot=target + 1, name=t_name), shown, sep=" ")
     else:
-        reason = f"Chọn ô {target + 1} ({t_name}): đủ tốt, đổi thêm khó ra lõi tốt hơn. [{note}]"
-        if cost > 0:
-            reason += " Đổi thêm còn làm lộ và mất bớt lõi cùng bậc ở lượt chọn sau."
+        reason = line(part("verdict_pick_good", f"Chọn ô {target + 1} ({t_name}): đủ tốt, đổi thêm khó ra lõi tốt hơn.",
+                           slot=target + 1, name=t_name), shown,
+                      part("verdict_depletion", "Đổi thêm còn làm lộ và mất bớt lõi cùng bậc ở lượt chọn sau.")
+                      if cost > 0 else "", sep=" ")
 
     return RerollAdvice(
         action=action,

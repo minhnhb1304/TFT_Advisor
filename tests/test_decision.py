@@ -19,7 +19,6 @@ from src.decision.augment_advisor import AugmentAdvisor, Ranking
 from src.decision.comp_selector import CompSelector
 from src.decision.contest_analyzer import analyze as analyze_contest
 from src.decision.item_advisor import ItemAdvisor, ItemRecipes, Recipe, build_recipes_from_locale
-from src.decision.llm_reasoner import LlmReasoner, RankingMutationError, assert_order_preserved
 from src.decision.position_advisor import PositionAdvisor
 from src.decision.rules_engine import (
     EconomyRules,
@@ -365,73 +364,6 @@ def test_position_advisor_admits_it_ignores_opponents() -> None:
 
 def test_empty_board_is_not_an_error() -> None:
     assert PositionAdvisor().evaluate(GameState()).issues == []
-
-
-# --- LLM reasoner (SPEC 3.5.3) ---------------------------------------------
-
-
-def _ranking() -> Ranking:
-    table = FeatureTable({
-        "A": AugmentFeature(api_name="A", name="A", econ_value=3),
-        "B": AugmentFeature(api_name="B", name="B"),
-    })
-    return AugmentAdvisor(table).rank(["A", "B"], GameState(stage="2-1"))
-
-
-def test_llm_disabled_returns_ranking_untouched() -> None:
-    ranking = _ranking()
-    before = list(ranking.order)
-    after = LlmReasoner(enabled=False).refine(ranking, GameState())
-    assert after.order == before
-    assert all(e.refined_reason is None for e in after.entries)
-
-
-def test_llm_refinement_only_rewrites_text() -> None:
-    ranking = _ranking()
-    before = list(ranking.order)
-    reasoner = LlmReasoner(
-        enabled=True,
-        call=lambda prompt: '{"A": "Câu văn mượt hơn", "B": "Câu khác"}',
-    )
-    after = reasoner.refine(ranking, GameState())
-    assert after.order == before, "LLM khong duoc phep doi thu hang"
-    assert after.entries[0].refined_reason == "Câu văn mượt hơn"
-
-
-def test_llm_timeout_falls_back_to_original() -> None:
-    """Het hard timeout -> tra nguyen ket qua da tinh, khong doi."""
-    import time
-
-    def slow(prompt: str) -> str:
-        time.sleep(0.5)
-        return "{}"
-
-    ranking = _ranking()
-    before = list(ranking.order)
-    after = LlmReasoner(enabled=True, timeout_s=0.05, call=slow).refine(ranking, GameState())
-    assert after.order == before
-    assert all(e.refined_reason is None for e in after.entries)
-
-
-def test_llm_error_is_swallowed_not_propagated() -> None:
-    def boom(prompt: str) -> str:
-        raise RuntimeError("mang hong")
-
-    ranking = _ranking()
-    assert LlmReasoner(enabled=True, call=boom).refine(ranking, GameState()).order == ranking.order
-
-
-def test_malformed_llm_output_is_ignored() -> None:
-    ranking = _ranking()
-    after = LlmReasoner(enabled=True, call=lambda p: "khong phai JSON").refine(ranking, GameState())
-    assert all(e.refined_reason is None for e in after.entries)
-
-
-def test_order_invariant_is_enforced_not_just_documented() -> None:
-    """Bat bien kien truc phai la mot phep kiem tra chay duoc."""
-    ranking = _ranking()
-    with pytest.raises(RankingMutationError):
-        assert_order_preserved(["Z", "Y"], ranking)
 
 
 # --- Advisor (dieu phoi) ---------------------------------------------------

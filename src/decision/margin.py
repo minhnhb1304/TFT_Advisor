@@ -24,6 +24,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
+from .ideas import Line, Part, part
+
 # Ten hien cho nguoi choi doc. Khoa trung voi `ScoringConfig.COMPONENTS`;
 # thanh phan la nao khong co trong day thi dung nguyen khoa - thieu mot dong
 # o day khong duoc phep lam mat mot cau giai thich.
@@ -141,25 +143,52 @@ def compare_sentence(ranking: Any, gap: float, parts: dict[str, float], *, plan_
                      far: float = FAR_GAP) -> str:
     """Cau so sanh #1 voi #2 tu cac phan chenh lech (khoa: thanh phan / plan / core /
     off_damage / off_plan / other). Dung chung cho xep hang chung va xep hang theo huong."""
+    return join_compare(compare_parts(ranking, gap, parts, plan_label=plan_label, min_trade=min_trade,
+                                      close=close, far=far))
+
+
+def join_compare(parts: list[Part]) -> Line:
+    """Ghep cac y cua cau so sanh: "Hơn X" + " vì <ly do>" + ", dù kém hơn về <phan>"."""
+    text = "".join((" vì " if p.kind.startswith("edge_why") else
+                    ", dù kém hơn về " if p.kind.startswith("edge_trade") else "") + p for p in parts)
+    return Line(parts, " ", text)
+
+
+def compare_parts(ranking: Any, gap: float, parts: dict[str, float], *, plan_label: str = "",
+                  min_trade: float = MIN_TRADE, close: float = CLOSE_GAP,
+                  far: float = FAR_GAP) -> list[Part]:
+    """Cac y cua cau so sanh (kind `edge_*`); `join_compare` ghep lai dung chu cu. Rong khi chua du hai the."""
     entries = list(getattr(ranking, "entries", []) or [])
     if len(entries) < 2:
-        return ""
+        return []
     first, second = entries[0], entries[1]
     runner = display_name(second)
     if gap < close:
-        return f"Gần ngang {runner} — chọn theo đội hình của bạn"
-    head = "Hơn hẳn" if gap >= far else "Hơn"
+        return [part("edge_close", f"Gần ngang {runner} — chọn theo đội hình của bạn", runner=runner)]
+    far_lead = gap >= far
+    out = [part("edge_lead_far" if far_lead else "edge_lead_near", f"{'Hơn hẳn' if far_lead else 'Hơn'} {runner}",
+                runner=runner)]
     gains = {k: v for k, v in parts.items() if v >= MIN_PART}
-    why = ""
     if gains:
         lead = max(gains, key=lambda k: gains[k])
         why = _lead_reason(lead, first, second, runner, plan_label)
-    text = f"{head} {runner}" + (f" vì {why}" if why else "")
+        if why:
+            out.append(why)
     losses = [(k, v) for k, v in parts.items() if v <= -min_trade and k in TRADE_WORDS]
     if losses:
         worst = min(losses, key=lambda kv: kv[1])[0]
-        text += f", dù kém hơn về {TRADE_WORDS[worst]}"
-    return text
+        out.append(part(f"edge_trade_{worst}", TRADE_WORDS[worst]))
+    return out
+
+
+def with_subject(name: str, edge: str) -> str:
+    """"<ten the dung dau> <cau so sanh viet thuong chu dau>"; giu cac y neu `edge` co y."""
+    low = f"{edge[:1].lower()}{edge[1:]}"
+    if not isinstance(edge, Line) or not edge.parts:
+        return f"{name} {low}"
+    first = edge.parts[0]
+    body = Line([Part(first.kind, first[:1].lower() + first[1:], first.slots), *edge.parts[1:]], " ", low)
+    return Line([part("edge_subject", name, name=name), body], " ", f"{name} {low}")
 
 
 def _lower_first(text: str) -> str:
@@ -182,21 +211,30 @@ def _strip_plan(text: str) -> str:
     return f"lõi {rest}" if rest.startswith("cho ") else rest
 
 
-def _lead_reason(lead: str, first: Any, second: Any, runner: str, plan_label: str) -> str:
+def _lead_reason(lead: str, first: Any, second: Any, runner: str, plan_label: str) -> Part | None:
+    """Ly do chinh #1 dan: cau cua chinh the (`*_idea`, slot `idea` chep nguyen) hoac cau chung theo phan."""
     if lead == "base":
         t1 = str((first.components.get("base").detail or {}).get("tier") or "")             if first.components.get("base") else ""
         t2 = str((second.components.get("base").detail or {}).get("tier") or "")             if second.components.get("base") else ""
         if t1 and t2 and t1 != t2:
-            return f"bậc cao hơn ({t1} so với {t2})"
-        return LEAD_FALLBACK["base"]
+            return part("edge_why_base_tier", f"bậc cao hơn ({t1} so với {t2})", tier=t1, other_tier=t2)
+        return part("edge_why_base", LEAD_FALLBACK["base"])
     if lead == "off_damage":
-        return f"{runner} không hợp loại sát thương của đội hình"
+        return part("edge_why_off_damage", f"{runner} không hợp loại sát thương của đội hình", runner=runner)
     if lead == "off_plan":
-        return f"{runner} dành cho hướng khác"
+        return part("edge_why_off_plan", f"{runner} dành cho hướng khác", runner=runner)
     if lead == "plan":
         idea = _strip_plan(_first_idea(first, "plan_fit"))
-        return idea or (f"hợp {plan_label} hơn" if plan_label else LEAD_FALLBACK["plan"])
+        if idea:
+            return part("edge_why_plan_idea", idea, idea=idea)
+        if plan_label:
+            return part("edge_why_plan_label", f"hợp {plan_label} hơn", plan=plan_label)
+        return part("edge_why_plan", LEAD_FALLBACK["plan"])
     if lead == "core":
-        return _strip_plan(_first_idea(first, "core_fit")) or LEAD_FALLBACK["core"]
+        idea = _strip_plan(_first_idea(first, "core_fit"))
+        return part("edge_why_core_idea", idea, idea=idea) if idea else part("edge_why_core", LEAD_FALLBACK["core"])
     idea = _first_idea(first, lead)
-    return _lower_first(idea) if idea else LEAD_FALLBACK.get(lead, LEAD_FALLBACK["other"])
+    if idea:
+        return part(f"edge_why_{lead}_idea", _lower_first(idea), idea=_lower_first(idea))
+    fallback = LEAD_FALLBACK.get(lead)
+    return part(f"edge_why_{lead}" if fallback else "edge_why_other", fallback or LEAD_FALLBACK["other"])
