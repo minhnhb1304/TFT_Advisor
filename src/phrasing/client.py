@@ -98,23 +98,50 @@ def default_call(model: str, prompt: str) -> str:
     from ..utils.env import load_env  # noqa: PLC0415
 
     load_env()
-    key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
-    if not key:
-        raise RuntimeError("Thiếu GEMINI_API_KEY hoặc GOOGLE_API_KEY")
     from google import genai  # noqa: PLC0415
     from google.genai import types  # noqa: PLC0415
 
     thinking = (types.ThinkingConfig(thinking_level=types.ThinkingLevel.MINIMAL) if re.search(r"gemini-3", model)
                 else types.ThinkingConfig(thinking_budget=0))
-    client = _clients.setdefault(key, genai.Client(api_key=key))
-    resp = client.models.generate_content(
-        model=model, contents=prompt,
-        config=types.GenerateContentConfig(temperature=0, response_mime_type="application/json",
-                                           thinking_config=thinking))
-    return getattr(resp, "text", "") or ""
+
+    def ask(key: str) -> str:
+        client = _clients.setdefault(key, genai.Client(api_key=key))
+        resp = client.models.generate_content(
+            model=model, contents=prompt,
+            config=types.GenerateContentConfig(temperature=0, response_mime_type="application/json",
+                                               thinking_config=thinking))
+        return getattr(resp, "text", "") or ""
+    return with_keys(api_keys(), model, ask)
 
 
 _clients: dict[str, Any] = {}
+_spent: set[tuple[str, str]] = set()     # (key, model) da het han muc NGAY trong phien nay
+
+
+def api_keys() -> list[str]:
+    """GEMINI_API_KEYS (phay ngan cach, moi key 1 project rieng) roi GEMINI_API_KEY / GOOGLE_API_KEY."""
+    keys = [k.strip() for k in os.environ.get("GEMINI_API_KEYS", "").split(",")]
+    keys += [os.environ.get("GEMINI_API_KEY", ""), os.environ.get("GOOGLE_API_KEY", "")]
+    out = list(dict.fromkeys(k for k in keys if k))
+    if not out:
+        raise RuntimeError("Thiếu GEMINI_API_KEYS, GEMINI_API_KEY hoặc GOOGLE_API_KEY")
+    return out
+
+
+def with_keys(keys: Sequence[str], model: str, ask: Callable[[str], str]) -> str:
+    """Het han muc NGAY (429 PerDay) o key nay -> sang key ke; loi khac / het key -> nem ra."""
+    last: Exception | None = None
+    for key in keys:
+        if (key, model) in _spent:
+            continue
+        try:
+            return ask(key)
+        except Exception as exc:
+            if getattr(exc, "code", None) != 429 or "PerDay" not in str(exc):
+                raise
+            _spent.add((key, model))
+            last = exc
+    raise last or RuntimeError("mọi key đã hết hạn mức ngày (PerDay)")
 
 
 class Rephraser:

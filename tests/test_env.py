@@ -148,6 +148,6 @@ def test_example_file_lists_the_keys_the_project_uses() -> None:
     if not example.exists():
         pytest.skip("chua co .env.example")
     parsed = parse_env(example.read_text(encoding="utf-8"))
-    assert set(parsed) == {"GEMINI_API_KEY", "RIOT_API_KEY"}
+    assert set(parsed) == {"GEMINI_API_KEY", "GEMINI_API_KEYS", "RIOT_API_KEY"}
     # Mau phai TRONG - dien key vao roi commit la kieu ro ri kinh dien.
     assert all(v == "" for v in parsed.values())

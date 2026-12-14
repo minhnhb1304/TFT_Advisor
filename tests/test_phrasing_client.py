@@ -109,3 +109,47 @@ def test_default_max_repairs_is_one_and_settings_expose_live_options():
 def test_prompt_is_v3_and_tells_the_model_to_copy_numbers():
     from src.phrasing.client import PROMPT_VERSION
     assert PROMPT_VERSION == "v3" and "NGUYÊN VĂN" in build_prompt(make_input())
+
+
+# --- nhieu key (moi key 1 project, han muc ngay rieng) ------------------------
+
+
+class _Quota(Exception):
+    def __init__(self, msg: str) -> None:
+        super().__init__(msg)
+        self.code = 429
+
+
+def test_daily_quota_moves_to_next_key_and_remembers_it(monkeypatch):
+    from src.phrasing import client
+    monkeypatch.setattr(client, "_spent", set())
+    calls = []
+
+    def ask(key):
+        calls.append(key)
+        if key == "k1":
+            raise _Quota("429 RESOURCE_EXHAUSTED GenerateRequestsPerDayPerProjectPerModel-FreeTier")
+        return "ok"
+
+    assert client.with_keys(["k1", "k2"], "m", ask) == "ok"
+    assert client.with_keys(["k1", "k2"], "m", ask) == "ok"
+    assert calls == ["k1", "k2", "k2"]
+
+
+def test_per_minute_quota_is_not_a_key_switch(monkeypatch):
+    from src.phrasing import client
+    monkeypatch.setattr(client, "_spent", set())
+
+    def ask(key):
+        raise _Quota("429 RESOURCE_EXHAUSTED GenerateRequestsPerMinutePerProjectPerModel")
+
+    with pytest.raises(_Quota):
+        client.with_keys(["k1", "k2"], "m", ask)
+
+
+def test_keys_from_env_list_then_single(monkeypatch):
+    from src.phrasing import client
+    monkeypatch.setenv("GEMINI_API_KEYS", "a, b,,a")
+    monkeypatch.setenv("GEMINI_API_KEY", "c")
+    monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
+    assert client.api_keys() == ["a", "b", "c"]
