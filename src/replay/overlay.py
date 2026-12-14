@@ -135,15 +135,40 @@ def mark_parts(mark: PlanMarkVM) -> list[Part]:
     return out
 
 
-def chip_parts(chip: ChipVM) -> tuple[list[Part], list[Part]]:
-    """(phan bac + nhan ban chat, phan dau huong) cua mot chip - thuan, test duoc khong can Qt."""
+def score_label(slot: SlotVM) -> str:
+    """`0,58 · #2` cua mot the; rong khi the chua doc/chua co diem. Cung so voi web replay."""
+    if slot.unread or slot.score is None:
+        return ""
+    rank = f" · #{slot.rank}" if slot.rank else ""
+    return f"{slot.score_text.replace('.', ',')}{rank}"
+
+
+def scored_chips(slots: Sequence[SlotVM], plans: Sequence[CardLabelVM],
+                 marks: Sequence[PlanMarkVM]) -> list[tuple[ChipVM, str]]:
+    """(chip, diem) moi the: the chi co diem van co chip. Thuan, test duoc khong can Qt."""
+    chips = {c.slot: c for c in compact_chips(slots, plans, marks)}
+    out = []
+    for slot in slots:
+        label = score_label(slot)
+        chip = chips.get(slot.slot) or (ChipVM(slot.slot) if label else None)
+        if chip is not None:
+            out.append((chip, label))
+    return out
+
+
+def chip_parts(chip: ChipVM, score: str = "") -> tuple[list[Part], list[Part]]:
+    """(diem + bac + nhan ban chat, phan dau huong) cua mot chip - thuan, test duoc khong can Qt."""
     from . import theme
 
     head: list[Part] = []
+    if score:
+        head.append((score, (rgb_css(COMPACT_TEXT),)))
     if chip.tier:
+        if score:
+            head.append((" · ", (COMPACT_DIM,)))
         head.append((chip.tier, (tier_text_color(chip.tier),)))
     for i, (key, token) in enumerate(zip(chip.plans, chip.tokens)):
-        if i == 0 and chip.tier:
+        if i == 0 and (chip.tier or score):
             head.append((" · ", (COMPACT_DIM,)))
         elif i:
             head.append((" ", (COMPACT_DIM,)))
@@ -151,9 +176,9 @@ def chip_parts(chip: ChipVM) -> tuple[list[Part], list[Part]]:
     return head, mark_parts(chip.mark) if chip.mark else []
 
 
-def chip_rows(chip: ChipVM, width_of, max_width: float) -> list[list[Part]]:
+def chip_rows(chip: ChipVM, width_of, max_width: float, score: str = "") -> list[list[Part]]:
     """Mot dong neu vua be ngang the, khong thi hai dong (bac + nhan | dau huong). Khong bao gio cat chu (D3)."""
-    head, mark = chip_parts(chip)
+    head, mark = chip_parts(chip, score)
     one = head + ([(" · ", (COMPACT_DIM,))] if head and mark else []) + mark
     if not (head and mark) or sum(width_of(t) for t, _ in one) <= max_width:
         return [one]
@@ -340,12 +365,12 @@ def _paint_compact(painter, lay: Layout, slots: Sequence[SlotVM], verdict: Verdi
                              QtCore.Qt.AlignmentFlag.AlignVCenter | QtCore.Qt.AlignmentFlag.AlignLeft, text)
             x += w
 
-    for chip in compact_chips(slots, plans, marks):
+    for chip, score in scored_chips(slots, plans, marks):
         if chip.slot >= len(lay.chips):
             continue
         left, top, right, bottom = lay.chips[chip.slot]
         pad = (bottom - top) // 2
-        rows = chip_rows(chip, metrics.horizontalAdvance, right - left - 2 * pad)
+        rows = chip_rows(chip, metrics.horizontalAdvance, right - left - 2 * pad, score)
         # Hai dong: dong tren (bac + nhan) dat ngay tren dong duoi, van trong khe o chu -> nut doi.
         for row_index, parts in enumerate(rows):
             shift = (len(rows) - 1 - row_index) * (bottom - top + CHIP_ROW_GAP)

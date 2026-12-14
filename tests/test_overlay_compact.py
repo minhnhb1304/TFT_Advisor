@@ -56,7 +56,7 @@ def test_at_most_one_chip_per_card_and_none_for_empty_cards():
     assert chips[0].plans == ("fast89", "reroll")       # khoa mau theo nhom
 
 
-# -- L1: khong so trong nhan ve -------------------------------------------
+# -- L1: nhan ve (chip) khong so; diem tung loi di rieng (yeu cau 2026-12-14) ---
 
 NUMERIC = re.compile(r"\d+[.,]\d+|#\d|[+\-−]\d|\d+\s*%")
 
@@ -67,6 +67,20 @@ def test_compact_labels_carry_no_scores_or_deltas(action, delta):
     labels = compact_labels(slots(), verdict, [card(0, "fast89", "Fast 8/9")])
     assert labels and not [t for t in labels if NUMERIC.search(t)]
     assert not any(s.score_text in t for t in labels for s in slots())
+
+
+def test_compact_chip_shows_score_and_rank_for_scored_cards_only():
+    cards = [card(0, "fast89", "Fast 8/9")]
+    vm = slots(scores=(0.58, 0.46, 0.40), tiers=("A", "", ""))
+    vm[2] = SlotVM(2, "Lõi 2", unread=True)                   # chua doc: khong diem
+    by_slot = {c.slot: (c, s) for c, s in overlay.scored_chips(vm, cards, [])}
+    assert by_slot[0][1] == "0,58 · #1" and by_slot[1][1] == "0,46 · #2"
+    assert 2 not in by_slot                                   # khong bac/nhan/diem -> khong chip
+    head, _ = overlay.chip_parts(*by_slot[0])
+    assert "".join(t for t, _ in head) == "0,58 · #1 · A · Fast 8/9"
+    head, _ = overlay.chip_parts(*by_slot[1])
+    assert "".join(t for t, _ in head) == "0,46 · #2"
+    assert overlay.score_label(SlotVM(0, "x")) == ""
 
 
 def test_full_mode_still_has_the_numbers():

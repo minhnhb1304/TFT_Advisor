@@ -91,3 +91,18 @@ def test_live_overlay_follows_the_selected_plan_across_screens(app):
     assert view.plan_choice == "reroll" and view._advice[3] == []
     view.set_plan(None)
     assert view._advice[3][0].agree
+
+
+def test_live_overlay_chips_carry_score_of_selected_plan(app):
+    from src.overlay.live_window import LiveOverlay
+    from src.replay.overlay import scored_chips
+
+    view = LiveOverlay(regions=None, preview=True)
+    view.on_event(advice(SPLIT), visible=True)
+    for plan in (None, "reroll"):
+        view.set_plan(plan)
+        slots, _, cards, marks = view._advice
+        shown = {c.slot: s for c, s in scored_chips(slots, cards, marks)}
+        for slot in slots:
+            assert shown.get(slot.slot, "") == (f"{slot.score:.2f}".replace(".", ",") + f" · #{slot.rank}"
+                                                 if slot.score is not None else "")
