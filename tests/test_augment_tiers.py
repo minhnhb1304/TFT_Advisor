@@ -183,7 +183,7 @@ def test_ordinal_trust_replaces_the_sample_size_shrinkage() -> None:
     """sample_n = 0 -> cong thuc theo co mau se cho trust 0 va tin hieu bien
     mat hoan toan. Nhanh ordinal phai thay bang tran co dinh tu config."""
     result = score(provider(), "DA_18_Best")
-    assert result.detail["trust"] == pytest.approx(0.65)
+    assert result.detail["trust"] == pytest.approx(0.8)
     assert result.score > 0.5, "bac S phai keo diem len, khong duoc trung tinh"
 
 

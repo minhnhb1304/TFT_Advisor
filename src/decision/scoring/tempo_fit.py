@@ -21,14 +21,12 @@ from ...game_state.models import GameState
 from ...knowledge import augment_phrasing
 from ...knowledge.augment_features import AugmentFeature
 from ..ideas import Part, line, part
-from ..rules_engine import level_milestone
+from ..level_pace import level_milestone, parse, shipped_milestones
 from .types import ComponentScore, ScoringConfig, clamp01, neutral
 
 NAME = "tempo_fit"
 
-# Cap "dung nhip" theo stage, chi so 0 la stage 1. Day la nhip pho thong, KHONG
-# phai so do: no la mot lua chon co the ablation.
-DEFAULT_LEVEL_PACE = [3, 5, 6, 7, 8, 9]
+# Nhip len cap "dung nhip" doc tu MOT nguon (config tuning.tempo_fit.level_milestones, level_pace.py).
 DEFAULT_PACE_WEIGHT = 0.15
 MAX_PACE_STEPS = 2
 # Loi co nhan chinh nay la loi suc manh: "cho suc manh ngay". Con lai (kinh te, reroll, tien ich): "tra ngay".
@@ -47,13 +45,12 @@ class TempoFitScorer:
         tune = config.tune(NAME)
         self.low_hp = float(tune.get("low_hp", 35))
         self.high_hp = float(tune.get("high_hp", 70))
-        pace = tune.get("level_pace") or DEFAULT_LEVEL_PACE
-        self.level_pace = [int(x) for x in pace]
+        raw = tune.get("level_milestones")
+        self.milestones = parse(raw) if raw else shipped_milestones()
         self.pace_weight = float(tune.get("pace_weight", DEFAULT_PACE_WEIGHT))
 
     def expected_level(self, state: GameState) -> int:
-        idx = min(max(state.stage_number - 1, 0), len(self.level_pace) - 1)
-        return self.level_pace[idx]
+        return level_milestone(state.stage_number, state.round_number, self.milestones)
 
     def pace_urgency(self, state: GameState) -> tuple[float, str]:
         """Cham nhip len cap -> cap bach hon. Tra ve (do lech, ly do)."""
@@ -63,12 +60,8 @@ class TempoFitScorer:
         if gap <= 0:
             return 0.0, ""
         steps = min(gap, MAX_PACE_STEPS)
-        # Diem theo bang `level_pace` (doi moc la dot 2). CHU thi so voi moc theo vong (rules_engine):
-        # 2-1 cap 3 la dung nhip, khong duoc noi "cham 2 cap" (audit-reason-text #1).
-        said = level_milestone(state.stage_number, state.round_number) - state.level
-        if said <= 0:
-            return self.pace_weight * steps, ""
-        return self.pace_weight * steps, part("tempo_pace", f"đang chậm {said} cấp", gap=said)
+        # Diem va chu cung dung mot moc (level_pace.py): chu noi dung so cap ma diem da tinh.
+        return self.pace_weight * steps, part("tempo_pace", f"đang chậm {gap} cấp", gap=gap)
 
     @staticmethod
     def tail(api_name: str, feature: AugmentFeature, urgency: float, hp_known: bool) -> Part:
@@ -119,13 +112,14 @@ class TempoFitScorer:
         return clamp01((self.high_hp - state.hp) / span)
 
     def __call__(
-        self, api_name: str, feature: AugmentFeature | None, state: GameState
+        self, api_name: str, feature: AugmentFeature | None, state: GameState, ignore_pace: bool = False
     ) -> ComponentScore:
+        """`ignore_pace`: bo phan cham nhip len cap (huong Reroll giu cap thap co y, khong phai cham)."""
         if feature is None:
             return neutral(NAME, part("no_feature", "Không có dữ liệu về lõi này"))
 
         urgency = self.urgency(state)
-        pace_delta, pace_reason = self.pace_urgency(state)
+        pace_delta, pace_reason = (0.0, "") if ignore_pace else self.pace_urgency(state)
         urgency = clamp01(urgency + pace_delta)
 
         score = tempo_score(feature.tempo, urgency)

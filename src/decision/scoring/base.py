@@ -61,7 +61,7 @@ class BaseScorer:
         # Khong the suy tu co mau vi bang tier khong co co mau - day la mot
         # phan xet doan, va no phai nam trong file config de ablation thay
         # duoc no dang dong gop bao nhieu.
-        self.ordinal_trust = clamp01(float(tune.get("ordinal_trust", 0.65)))
+        self.ordinal_trust = clamp01(float(tune.get("ordinal_trust", 0.8)))
         # Diem cho loi chua biet / chua co data/tier list chinh xac.
         # Dat 0.35 (duoi bac B = 0.370) de phat rui ro thieu thong tin, tao dong co reroll.
         self.unknown_score = clamp01(float(tune.get("unknown_score", 0.35)))

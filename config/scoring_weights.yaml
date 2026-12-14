@@ -21,6 +21,13 @@
 # (tools/weight_sensitivity.py).
 # 2026-12-13 (minh_07 plan.before fast8): bat 19.5/27, tat 13.5/27; quet item_fit
 # 0-0.40 deu 19.5, rieng 0.20 dat 20.5 -> giu 0.25 (dinh mot diem tren dev de qua khop).
+# 2026-12-14 (nguoi choi, audit-reason-text dot 2): (a) nhip len cap MOT nguon, theo so do van that:
+# 2-1 cap 4 (chi ton 4 vang; o cap 3 la co y giu vang/Reroll), 3-2 cap 5, 4-2 cap 7 (5-1 cap 8, 6-1 cap 9
+# giu nhu cu); thay cho 3 ban chep lech nhau. (b) base.ordinal_trust 0.65 -> 0.8: bac la tin hieu chuyen
+# gia manh nhat, chenh bac S/A so voi B/C phai hien ra; khong len 1.0 vi bang bac van la y kien; 0.8 la
+# muc thap nhat de bac S/A thang B/C o minh_03 2-1 (Seraphim's Staff, tier 0.63 -> 0.66). Dev (eval_plan_advice):
+# bat 19.5/27 -> 20.5/27, tat 13.5/27 giu nguyen; minh_07 3-2 thanh dung (Wisp Rebate+), khong man nao thanh sai.
+# Huong Reroll khong bi tinh cham nhip len cap trong diem (giu cap thap la co y).
 weights:
   base: 0.35       # w1 - so lieu tinh tu StatsProvider
   board_fit: 0.10  # w2 - trung trait / khop carry type
@@ -51,7 +58,8 @@ tuning:
     #
     # 0.65 la mot lua chon, chua fit tren du lieu nao. No la mot truc ablation:
     # do do nhay cua xep hang theo {0.2, 0.35, 0.65, 1.0} roi bao cao.
-    ordinal_trust: 0.65
+    # 0.65 -> 0.8 (2026-12-14): xem lich su dau file.
+    ordinal_trust: 0.8
     # Diem cho loi chua biet / chua co data/tier list chinh xac.
     # Dat 0.35 (duoi bac B = 0.370) de phat rui ro thieu thong tin, tao dong co reroll.
     unknown_score: 0.35
@@ -97,8 +105,10 @@ tuning:
     # Duoi nguong HP nay thi scaling bi phat nang - khong con thoi gian de no lon.
     low_hp: 35
     high_hp: 70
-    # M3: cap "dung nhip" theo stage (chi so 0 = stage 1). `pace_weight: 0` de tat.
-    level_pace: [3, 5, 6, 7, 8, 9]
+    # Nhip len cap chuan, MOT nguon (src/decision/level_pace.py): [giai doan, vong, cap], tu vong do tro di.
+    # Diem pace_urgency, chu "dang cham N cap", state_effect va loi khuyen len cap deu doc bang nay.
+    # `pace_weight: 0` de tat.
+    level_milestones: [[1, 1, 3], [2, 1, 4], [3, 2, 5], [4, 2, 7], [5, 1, 8], [6, 1, 9]]
     pace_weight: 0.15
   # Goi y THEO HUONG (directional augment) - docs/directional-augment/
   # plan-conditioned-advice.md. KHONG nam trong `weights`: rank() khong doi,

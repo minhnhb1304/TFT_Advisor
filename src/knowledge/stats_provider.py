@@ -201,6 +201,8 @@ class ExpertTierListProvider:
     #      giu don dieu S < A < B < C < D cho cac bang tier khac.
     # Diem w1 tuong ung (ordinal_trust = 0.65): S 0.630 > A 0.500 > B 0.370
     # > C 0.218 > D 0.197.
+    # (Cac so tren tinh luc ordinal_trust = 0.65; tu 2026-12-14 la 0.8 nen diem tung bac xa 0.5 hon.
+    # Xem lich su dau config/scoring_weights.yaml.)
     TIER_PLACEMENT: dict[str, float] = {
         "S": 3.95,
         "A": 4.25,

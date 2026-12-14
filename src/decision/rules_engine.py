@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 
 from ..game_state.models import GameState
 from .ideas import part
+from .level_pace import shipped_milestones
 
 # Nguong interest: moi 10 gold duoc +1, toi da +5.
 INTEREST_STEP = 10
@@ -45,20 +46,9 @@ REROLL_COST = 2
 # Nguong gold nen giu de an du interest.
 ECON_TARGET = 50
 
-# Moc len cap theo VONG (quy uoc nhieu set): giai doan -> (cap, vong). Mot nguon cho loi khuyen
-# len cap va cho chu "dang cham N cap" (tempo_fit, state_effect). Truoc moc dau (2-1..2-4) chuan la cap 3.
-LEVEL_TARGETS = {2: (5, "2-5"), 3: (6, "3-2"), 4: (7, "4-1"), 5: (8, "5-1")}
-BASE_LEVEL = 3
-
-
-def level_milestone(stage_number: int, round_number: int) -> int:
-    """Cap chuan da phai dat o vong nay theo LEVEL_TARGETS (moc da qua lon nhat); truoc moc dau -> BASE_LEVEL."""
-    level = BASE_LEVEL
-    for stage, (target, moment) in sorted(LEVEL_TARGETS.items()):
-        at = (stage, int(moment.split("-")[1]))
-        if (stage_number, round_number) >= at:
-            level = target
-    return level
+# Moc len cap: MOT nguon o config (tempo_fit.level_milestones, xem level_pace.py). Loi khuyen len cap chi
+# nhac tu giai doan 2 den 5 (giai doan 6 chua co loi khuyen): giai doan -> (cap, vong).
+LEVEL_TARGETS = {stage: (level, f"{stage}-{rnd}") for stage, rnd, level in shipped_milestones() if 2 <= stage <= 5}
 
 
 # HP duoi muc nay thi phai uu tien suc manh ngay thay vi tich luy.

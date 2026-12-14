@@ -114,7 +114,7 @@ placement_stats:
 # khong con so do nao ton tai (xem `placement_stats` o tren, tat ca deu dead).
 #
 # Chi dung duoc lam TIEN NGHIEM THU TU. `sample_n` luon = 0, `is_ordinal` luon
-# True, nen `AugmentStats.is_evidence` luon False. `ordinal_trust: 0.65` trong
+# True, nen `AugmentStats.is_evidence` luon False. `ordinal_trust` (0.8 tu 2026-12-14) trong
 # config/scoring_weights.yaml quyet dinh no keo diem duoc bao nhieu.
 # Xem docs/expert-prior/overview.md.
 expert_tier_lists:

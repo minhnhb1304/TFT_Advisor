@@ -20,22 +20,20 @@ from typing import Any, Sequence
 
 from ..game_state.models import GameState
 from .ideas import line, part
-from .rules_engine import level_milestone
+from .level_pace import level_milestone
 
 # Trang thai doi chieu. KHONG phai "trang thai dung" - chi la mot moc co dinh
 # de do lech. Doi cac so nay thi moi so do cu deu phai do lai.
 NEUTRAL_GOLD = 30
 NEUTRAL_HP = 70
 NEUTRAL_STREAK = 0
-NEUTRAL_LEVEL_PACE = [3, 5, 6, 7, 8, 9]
 
 
 def neutral_state(state: GameState) -> GameState:
     """Ban sao cua `state` voi tien/cap/mau/chuoi dat ve muc trung binh."""
-    index = min(max(state.stage_number - 1, 0), len(NEUTRAL_LEVEL_PACE) - 1)
     return GameState(
         gold=NEUTRAL_GOLD,
-        level=NEUTRAL_LEVEL_PACE[index],
+        level=level_milestone(state.stage_number, state.round_number),
         hp=NEUTRAL_HP,
         xp=0,
         xp_needed=None,
@@ -63,8 +61,7 @@ def neutral_field(state: GameState, name: str) -> GameState:
         return replace(state, streak=NEUTRAL_STREAK)
     if name == "hp":
         return replace(state, hp=NEUTRAL_HP)
-    index = min(max(state.stage_number - 1, 0), len(NEUTRAL_LEVEL_PACE) - 1)
-    return replace(state, level=NEUTRAL_LEVEL_PACE[index], xp=0, xp_needed=None,
+    return replace(state, level=level_milestone(state.stage_number, state.round_number), xp=0, xp_needed=None,
                    unread=tuple(dict.fromkeys((*state.unread, "level", "xp"))))
 
 
@@ -157,13 +154,9 @@ def _notable(state: GameState) -> dict[str, str]:
         out["streak"] = part("state_win_streak", f"thắng {state.streak} trận", streak=state.streak)
     if state.hp <= NEUTRAL_HP - 20:
         out["hp"] = part("state_low_hp", f"còn {state.hp} Máu", hp=state.hp)
-    index = min(max(state.stage_number - 1, 0), len(NEUTRAL_LEVEL_PACE) - 1)
-    if NEUTRAL_LEVEL_PACE[index] - state.level > 0:
-        # Chu so voi moc theo vong (rules_engine): 2-1 cap 3 khong phai "cham" (#1); diem van theo bang cu.
-        said = level_milestone(state.stage_number, state.round_number) - state.level
-        out["level"] = (part("state_slow_level", f"chậm {said} cấp", level_gap=said) if said > 0 else
-                        part("state_level_now", f"đang cấp {state.level} ở vòng {state.stage}",
-                             level=state.level, stage=state.stage))
+    said = level_milestone(state.stage_number, state.round_number) - state.level
+    if said > 0:
+        out["level"] = part("state_slow_level", f"chậm {said} cấp", level_gap=said)
     return out
 
 

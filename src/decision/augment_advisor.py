@@ -371,13 +371,23 @@ class AugmentAdvisor:
                 feature = self.features.get(e.api_name)
                 rule = off_plan.get(e.api_name)
                 tempo_delta = tempo_deltas.get(e.api_name, 0.0)
+                components = dict(e.components)
+                tempo_shift = 0.0
+                tempo = components.get("tempo_fit")
+                if plan.key == "reroll" and tempo is not None and tempo.detail.get("pace_delta"):
+                    # Reroll giu cap thap co y (nguoi choi 2026-12-14): DIEM khong tinh cham nhip len cap.
+                    # Chu cua the van la chu chung (viewmodel lay ly do tu xep hang chung), nen khong thay component.
+                    calm = self.scorers["tempo_fit"](e.api_name, feature, state, ignore_pace=True)
+                    tempo_shift = self.config.weight("tempo_fit") * (calm.score - tempo.score)
+                    if e.api_name in tempo_deltas:
+                        tempo_delta = self.config.weight("tempo_fit") * (calm.score - tempo_score(feature.tempo, 0.0))
                 fit = scorer(e.api_name, feature, state, plan, held, skip_only_plans=rule is not None,
                              gold_now=self.plan_labels.gold_now(e.api_name), tempo_delta=tempo_delta)
                 fits[e.api_name] = fit
-                total = (e.total + settings.weight * (fit.score - 0.5)
+                total = (e.total + tempo_shift + settings.weight * (fit.score - 0.5)
                          + float(fit.detail.get("combo_delta") or 0.0)
                          + float(fit.detail.get("shortage_delta") or 0.0))
-                components = {**e.components, fit.name: fit}
+                components[fit.name] = fit
                 if core is not None:
                     cf = core(e.api_name, feature, state, plan.key, plan.label)
                     components[cf.name] = cf
