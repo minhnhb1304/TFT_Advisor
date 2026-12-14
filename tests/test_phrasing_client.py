@@ -150,6 +150,6 @@ def test_per_minute_quota_is_not_a_key_switch(monkeypatch):
 def test_keys_from_env_list_then_single(monkeypatch):
     from src.phrasing import client
     monkeypatch.setenv("GEMINI_API_KEYS", "a, b,,a")
-    monkeypatch.setenv("GEMINI_API_KEY", "c")
+    monkeypatch.setenv("GEMINI_API_KEY", "c, d")
     monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
-    assert client.api_keys() == ["a", "b", "c"]
+    assert client.api_keys() == ["a", "b", "c", "d"]

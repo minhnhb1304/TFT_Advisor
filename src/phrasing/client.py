@@ -119,9 +119,9 @@ _spent: set[tuple[str, str]] = set()     # (key, model) da het han muc NGAY tron
 
 
 def api_keys() -> list[str]:
-    """GEMINI_API_KEYS (phay ngan cach, moi key 1 project rieng) roi GEMINI_API_KEY / GOOGLE_API_KEY."""
-    keys = [k.strip() for k in os.environ.get("GEMINI_API_KEYS", "").split(",")]
-    keys += [os.environ.get("GEMINI_API_KEY", ""), os.environ.get("GOOGLE_API_KEY", "")]
+    """GEMINI_API_KEYS roi GEMINI_API_KEY / GOOGLE_API_KEY (phay ngan cach, moi key 1 project rieng)."""
+    names = ("GEMINI_API_KEYS", "GEMINI_API_KEY", "GOOGLE_API_KEY")   # ca 3 deu nhan danh sach phay
+    keys = [k.strip() for n in names for k in os.environ.get(n, "").split(",")]
     out = list(dict.fromkeys(k for k in keys if k))
     if not out:
         raise RuntimeError("Thiếu GEMINI_API_KEYS, GEMINI_API_KEY hoặc GOOGLE_API_KEY")
