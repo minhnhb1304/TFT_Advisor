@@ -104,3 +104,5 @@ phrasing:
   live_settle_ms: 600
   live_swap_window_s: 3.0
   max_line_chars: 90
+  live_max_repairs: 0        # live: khong goi sua, khoi truot giu cau mau (replay van sua 1 lan)
+  live_cards: top            # live: top = chi the dung dau + cau so sanh; all = moi the (replay luon all)

@@ -19,7 +19,7 @@ from typing import Any, Callable, Sequence
 from . import gate
 from .inputs import GateInput
 
-PROMPT_VERSION = "v2"
+PROMPT_VERSION = "v3"
 RETRYABLE_CODES = (404, 429, 503)       # 404: model du phong da bi go khoi API
 MAX_REPAIRS = 1
 
@@ -27,14 +27,16 @@ RULES = """Bạn là biên tập viên tiếng Việt cho công cụ gợi ý l�
 Nhiệm vụ: DIỄN ĐẠT LẠI các ý bên dưới cho người chơi dễ hiểu. Chỉ diễn đạt lại, KHÔNG thêm ý, KHÔNG bỏ ý, KHÔNG đổi ý.
 
 Luật cứng (một máy kiểm tra sẽ loại cả khối nếu vi phạm):
-1. Mỗi ý có một id. MỌI id phải được trích đúng 1 lần, ở đúng 1 dòng. Một dòng được gộp TỐI ĐA 2 ý (ghi đủ id của nó); không gộp 3 ý trở lên.
-2. Giữ NGUYÊN mọi số và mọi tên (lõi, trang bị, tướng, tộc/hệ, Fast 9, Fast 8, Reroll). Không thêm số hay tên nào khác.
+1. Mỗi ý có một id. MỌI id phải được trích đúng 1 lần, ở đúng 1 dòng; chỉ dùng id có trong đúng khối đó (c1i0 chỉ thuộc khối c1). Một dòng gộp TỐI ĐA 2 ý (ghi đủ id của nó), KHÔNG BAO GIỜ 3 ý; nhiều ý hơn thì tách dòng.
+2. Chép NGUYÊN VĂN từng con số trong ý, kể cả số nhỏ (0, 1, 2) và số đi kèm đơn vị hay chữ ("ô 2", "cấp 9", "ít nhất 1", "0 vàng", "52 vàng", "13 lần"). Gộp 2 ý thì số của CẢ HAI ý đều phải còn. Tuyệt đối không thêm, bớt, đổi số. Giữ NGUYÊN mọi tên (lõi, trang bị, tướng, tộc/hệ, Fast 9, Fast 8, Reroll); không thêm tên nào khác.
 3. Không nhắc tới tiêu chí nằm ngoài các ý được gộp (kinh tế, trang bị, Máu, tộc/hệ, hướng, cấp, nhịp, sức mạnh...).
 4. Giữ nguyên chiều của ý: ý tiêu cực (kém, thiếu, chậm, không hợp) vẫn phải tiêu cực; ý tích cực không được nghe như chê.
 5. Mỗi khối tối đa max_lines dòng, mỗi dòng tối đa max_line_chars ký tự. Nếu khối có nhiều ý hơn max_lines thì gộp từng cặp 2 ý gần nhau vào chung một dòng (nếu vẫn quá thì giữ ý quan trọng nhất ở dòng riêng, nhưng mỗi id vẫn phải được trích). Câu ngắn, bằng tiếng Việt đời thường.
 6. KHÔNG viết số điểm, dấu +/- trước số thập phân, mã tiếng Anh/camelCase, hay lời khẳng định quá mức ("chắc chắn", "luôn", "tốt nhất", "bắt buộc").
 7. Thuật ngữ theo client tiếng Việt: lõi (không viết augment), trang bị, trang bị thành phần / mảnh, Máu (không viết HP), Vàng, Cấp, Kinh nghiệm, tộc/hệ, Ấn, Búa Rèn, hàng chờ, vòng (không viết stage). Tên hướng giữ Fast 9 / Fast 8 / Reroll.
 8. Khối "edge" (nếu có): code đã viết sẵn phần đầu `head`. Bạn CHỈ viết phần đuôi `tail`, không lặp lại head. Đuôi mở bằng "vì ..." (lý do hơn) và có thể thêm ", dù kém hơn về ..." (đánh đổi). Không dùng từ mức khác như "gần ngang", "hơn hẳn", "vượt trội".
+
+Ví dụ gộp: ý c0i0 "Fast 9 cần ít nhất 1 lõi kinh tế để lên cấp 9" + c0i1 "đang thiếu 10 vàng" -> {"text":"Fast 9 cần ít nhất 1 lõi kinh tế để lên cấp 9, mà đang thiếu 10 vàng","ids":["c0i0","c0i1"]} (còn đủ 1, 9, 10).
 
 Định dạng trả về: DUY NHẤT một object JSON, không markdown, chỉ gồm các khối có trong đầu vào:
 {"cards":[{"slot":0,"lines":[{"text":"...","ids":["c0i0","c0i1"]}]}],
@@ -117,8 +119,9 @@ _clients: dict[str, Any] = {}
 
 class Rephraser:
     def __init__(self, model: str, fallback_models: Sequence[str] = (),
-                 call: Callable[[str, str], str] | None = None) -> None:
+                 call: Callable[[str, str], str] | None = None, max_repairs: int = MAX_REPAIRS) -> None:
         self.models = (model, *fallback_models)
+        self.max_repairs = max(0, max_repairs)        # 0 = live: khoi truot giu cau mau, khong goi sua
         self.call = call or default_call
 
     def _ask(self, prompt: str, res: Result) -> str:
@@ -151,7 +154,7 @@ class Rephraser:
         res.output, found = self._check(raw, gi)
         res.first_violations, res.first_failed = [str(v) for v in found], sorted(gate.failed_blocks(found))
         res.violations, res.failed = res.first_violations, res.first_failed
-        for _ in range(MAX_REPAIRS if found else 0):
+        for _ in range(self.max_repairs if found else 0):
             raw = self._ask(repair_prompt(prompt, raw, res.first_violations), res)
             res.repaired = True
             res.output, found = self._check(raw, gi)

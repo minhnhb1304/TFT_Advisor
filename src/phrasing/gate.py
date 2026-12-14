@@ -134,8 +134,9 @@ def _check_line(where: str, text: str, used: list[Idea], max_chars: int, out: li
     found, clean = scrub(text)
     want_names = set().union(*(names_of(i) for i in used))
     own = " ".join(i.text for i in used)
-    longest = max(len(i.text) for i in used)
-    limit = max(max_chars, int(longest * 1.15))       # cau mau da dai hon tran thi cho phep ~+15% (theo y DAI NHAT)
+    lens = sorted((len(i.text) for i in used), reverse=True)
+    # cau mau da dai hon tran thi cho phep ~+15% theo y DAI NHAT; gop 2 y thi cong them nua y ngan hon
+    limit = max(max_chars, int(lens[0] * 1.15 + (0.5 * lens[1] if len(lens) > 1 else 0)))
     if len(text) > limit:
         v("G8", f"{len(text)} ky tu > {limit}")
     have, want = numbers(text), set().union(*(numbers(i.text) for i in used))

@@ -111,9 +111,17 @@ def _edge(verdict: Any) -> Edge | None:
     return Edge(level, " ".join(str(p) for p in head), rows)
 
 
+def top_slot(slots: list[Any]) -> int | None:
+    """O duoc khuyen (recommended), khong co thi o hang 1, khong co nua thi o dau tien."""
+    pick = next((s for s in slots if getattr(s, "recommended", False)), None)         or next((s for s in slots if getattr(s, "rank", None) == 1), None) or next(iter(slots), None)
+    return None if pick is None else pick.slot
+
+
 def build_input(event: Any, strip: Any, verdict: Any, slots: list[Any], plan_key: str | None,
-                max_line_chars: int = MAX_LINE_CHARS) -> GateInput:
-    """Man replay (event + strip/verdict/slots sau `apply_plan(.., plan_key)`) -> `GateInput`."""
+                max_line_chars: int = MAX_LINE_CHARS, cards: str = "all") -> GateInput:
+    """Man replay (event + strip/verdict/slots sau `apply_plan(.., plan_key)`) -> `GateInput`.
+
+    cards="top" (live): chi gui the dung dau + cau so sanh; khoi khac giu cau mau, cong kiem khong doi id cua chung."""
     from ..replay.review import _ranking  # noqa: PLC0415 - tang hien thi, import tre cho nhe
 
     def entries(key: str | None) -> dict[str, Any]:
@@ -142,4 +150,8 @@ def build_input(event: Any, strip: Any, verdict: Any, slots: list[Any], plan_key
         reroll = getattr(getattr(event, "bundle", None), "reroll", None)
         note = ideas.lookup_note(reroll, verdict.note)
         blocks["nt"] = _block("nt", [(str(verdict.note), note, "")])
-    return GateInput(blocks, _edge(verdict), max_line_chars)
+    edge = _edge(verdict)
+    if cards == "top":
+        top = top_slot(slots)
+        blocks = {k: b for k, b in blocks.items() if k == f"c{top}"}
+    return GateInput(blocks, edge, max_line_chars)

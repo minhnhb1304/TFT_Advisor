@@ -91,3 +91,21 @@ def test_cache_key_depends_on_payload_prompt_version_and_model(tmp_path):
     cache.save("t", {base: {"output": {}}}, tmp_path)
     assert cache.load("t", tmp_path) == {base: {"output": {}}} and cache.load("missing", tmp_path) == {}
     assert not list(tmp_path.glob("*.tmp"))
+
+
+def test_max_repairs_zero_makes_one_call_and_keeps_failed_blocks_failed():
+    call = scripted(json.dumps({"cards": []}))
+    res = Rephraser("m1", call=call, max_repairs=0).run(make_input())
+    assert len(call.calls) == 1 and not res.repaired and not res.passed and res.failed
+
+
+def test_default_max_repairs_is_one_and_settings_expose_live_options():
+    from src.utils.settings import Settings
+    assert Rephraser("m1").max_repairs == MAX_REPAIRS == 1
+    cfg = Settings.load().phrasing
+    assert cfg["live_max_repairs"] == 0 and cfg["live_cards"] == "top"
+
+
+def test_prompt_is_v3_and_tells_the_model_to_copy_numbers():
+    from src.phrasing.client import PROMPT_VERSION
+    assert PROMPT_VERSION == "v3" and "NGUYÊN VĂN" in build_prompt(make_input())

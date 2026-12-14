@@ -121,6 +121,32 @@ def test_length_limit_follows_the_longest_cited_idea_not_the_sum():
     assert [v.rule for v in found if v.rule == "G8"], found
 
 
+def _long_pair_input() -> GateInput:
+    a = "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A, nên cần nhiều điều kiện khác đi kèm mới đáng chọn"   # ~100
+    b = "Hạng trung bình 3,45 qua 120 ván, thấp hơn mặt bằng chung của các lõi cùng bậc"                       # ~80
+    return GateInput({"c1": Block("c1", (Idea("c1i0", "base_tier_b", a), Idea("c1i1", "base_measured", b)))})
+
+
+def test_merged_line_limit_adds_half_of_the_shorter_idea():
+    inp = _long_pair_input()
+    a, b = (i.text for i in inp.blocks["c1"].ideas)
+    limit = int(len(a) * 1.15 + 0.5 * len(b))
+    assert limit > int(len(a) * 1.15) and limit > 90
+    text = (a + ", " + b)[:limit].replace("3,45", "3.45")
+    out = {"cards": [{"slot": 1, "lines": [{"text": text, "ids": ["c1i0", "c1i1"]}]}]}
+    assert "G8" not in {v.rule for v in gate.check(out, inp)}
+    out["cards"][0]["lines"][0]["text"] = text + "x" * (limit - len(text) + 1)
+    assert "G8" in {v.rule for v in gate.check(out, inp)}
+
+
+def test_single_idea_line_keeps_plain_limit():
+    inp = _long_pair_input()
+    a = inp.blocks["c1"].ideas[0].text
+    out = {"cards": [{"slot": 1, "lines": [{"text": a + "x" * 40, "ids": ["c1i0"]},
+                                           {"text": "Hạng trung bình 3.45 qua 120 ván", "ids": ["c1i1"]}]}]}
+    assert any(v.rule == "G8" for v in gate.check(out, inp))
+
+
 def test_number_matching_ignores_fast_labels_and_names():
     assert gate.numbers("Hợp Fast 9 khi còn 88 Máu, 3,5 vàng") == {"88", "3.5"}
     assert gate.numbers("Số 7 May Mắn") == set()          # so nam trong ten trang bi
@@ -261,3 +287,34 @@ def test_decision_and_eval_never_import_phrasing():
             if any("phrasing" in m.split(".") for m in mods):
                 offenders.append(f"{path.name}:{node.lineno}")
     assert not offenders, offenders
+
+
+def test_live_top_only_input_sends_just_the_recommended_card_and_gate_ignores_the_rest():
+    cache: dict = {}
+    checked = 0
+    for spec in GOLDEN[:12]:
+        inp = {k: v for k, v in spec.items() if k != "out"}
+        event = reason_golden.event_of(reason_golden.make_advisor(inp["video"], cache), inp)
+        strip, verdict, slots = build_view(event)
+        full = inputs.build_input(event, strip, verdict, slots, None)
+        top = inputs.build_input(event, strip, verdict, slots, None, cards="top")
+        want = f"c{inputs.top_slot(slots)}"
+        assert set(top.blocks) <= {want} and top.edge == full.edge
+        assert set(top.payload()["blocks"]) <= {want}
+        if want in full.blocks:
+            assert top.blocks[want] == full.blocks[want]
+            checked += 1
+        assert not set(top.payload()["blocks"]) & {"sh", "ec", "nt"}
+    assert checked
+    # cong kiem khong doi id cua khoi khong gui: dau ra chi co the top + edge van qua
+    gi = GateInput({"c0": make_input().blocks["c0"]}, make_input().edge)
+    out = good()
+    out["cards"] = out["cards"][:1]
+    assert gate.check(out, gi) == []
+
+
+def test_top_slot_prefers_recommended_then_rank_one_then_first():
+    from types import SimpleNamespace as S
+    assert inputs.top_slot([S(slot=0, recommended=False, rank=2), S(slot=1, recommended=True, rank=3)]) == 1
+    assert inputs.top_slot([S(slot=0, recommended=False, rank=2), S(slot=2, recommended=False, rank=1)]) == 2
+    assert inputs.top_slot([S(slot=1), S(slot=2)]) == 1 and inputs.top_slot([]) is None
