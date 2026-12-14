@@ -13,6 +13,7 @@ Hai quy tac trinh bay nam o day, khong nam trong widget:
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Sequence
 
@@ -394,6 +395,9 @@ def ideas(reasons: Sequence[str]) -> list[str]:
     return out
 
 
+SLOW_LEVEL = re.compile(r"chậm \d+ cấp")
+
+
 # Thanh phan noi "hop / khong hop huong" - dung dau cot khi da chon huong. Khong hop truoc.
 PLAN_IDEA_KEYS = ("off_plan", "core_fit", "plan_fit")
 
@@ -419,6 +423,22 @@ def plan_ideas(entry: Any) -> list[str]:
     return out
 
 
+def _without_pace(reasons: Sequence[str], entry: Any) -> list[str]:
+    """Huong Reroll: cau tempo chung co "dang cham N cap" -> doi bang cau tempo khong chua y cham cap."""
+    comp = (getattr(entry, "components", None) or {}).get("tempo_fit")
+    general = str((comp.detail or {}).get("general_reason") or "") if comp is not None else ""
+    if not general:
+        return list(reasons)
+    return [comp.reason if str(r).strip() == general else r for r in reasons]
+
+
+def plan_strip(strip: StripVM, plan_key: str | None) -> StripVM:
+    """Huong Reroll giu cap thap co y: bo cau trang thai "Vi chậm N cấp, ..." khoi dai trang thai."""
+    if plan_key != "reroll":
+        return strip
+    return replace(strip, shared=[t for t in strip.shared if not SLOW_LEVEL.search(str(t))])
+
+
 def with_plan_reasons(slots: Sequence[SlotVM], ranking: Any) -> list[SlotVM]:
     """Cot theo huong dang chon: y dau noi vi sao the HOP / KHONG HOP huong, roi toi y chung.
 
@@ -432,7 +452,7 @@ def with_plan_reasons(slots: Sequence[SlotVM], ranking: Any) -> list[SlotVM]:
         if not lead:
             out.append(s)
             continue
-        merged = ideas([*lead, *s.reasons])[:MAX_REASONS]
+        merged = ideas([*lead, *_without_pace(s.reasons, entry)])[:MAX_REASONS]
         out.append(replace(s, reasons=merged))
     return out
 

@@ -38,3 +38,16 @@ def level_milestone(stage_number: int, round_number: int,
         if (stage_number, round_number) >= (stage, rnd):
             level = target
     return level
+
+
+# Vong 2-1: cap 3 la co y giu vang / Reroll, khong phai cham (nguoi choi 2026-12-15). Moc 2-1 cap 4 van giu
+# cho loi khuyen len cap (rules_engine); chi bo chuyen "cham cap" (diem + chu) o dung vong nay.
+HOLD_ROUND = (2, 1)
+
+
+def pace_gap(stage_number: int, round_number: int, level: int,
+             milestones: Sequence[tuple[int, int, int]] | None = None) -> int:
+    """So cap dang cham so voi cap chuan (0 neu khong cham, hoac dang o vong giu vang 2-1)."""
+    if (stage_number, round_number) == HOLD_ROUND:
+        return 0
+    return max(0, level_milestone(stage_number, round_number, milestones) - level)

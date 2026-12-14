@@ -31,7 +31,7 @@ from .review import ChoiceVM, GameReviewVM, _plan_tag, _ranking, build_choice, b
 from .scan import ScreenMarker
 from .session_factory import build_session
 from .viewmodel import (CardLabelVM, PlanMarkVM, SlotVM, VerdictVM, apply_plan, build_card_labels, build_plans,
-                        build_view, hud_only, plan_marks, with_hud, with_plan_totals)
+                        build_view, hud_only, plan_marks, plan_strip, with_hud, with_plan_totals)
 from .worker import AnalysisWorker, ScanWorker
 
 # Du lieu overlay video: (cot, ket luan, nhan ban chat, dau huong).
@@ -800,6 +800,7 @@ class ReplayWindow(QtWidgets.QMainWindow):
         """Do ket qua mot man vao cac panel. Tra ve du lieu overlay video: (cot, ket luan, nhan, dau huong)
         theo thanh chon huong - KHONG theo huong trong nhan review (D1)."""
         strip, verdict, slots = build_view(event, rarity_of=self._rarity_of)
+        strip = plan_strip(strip, self.plan_choice)
         shown = self._overlay_data(event, slots, verdict)
         self._current_event = event
         self._last_strip = strip

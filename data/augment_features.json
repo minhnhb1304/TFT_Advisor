@@ -4101,7 +4101,7 @@
       "categories": [
         "combat"
       ],
-      "carry_type": "AP",
+      "carry_type": "both",
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,

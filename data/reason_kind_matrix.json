@@ -2085,7 +2085,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 1280,
+   "rows": 1344,
    "augments": [
     {
      "api": "DA_18_ElderwoodTraitAugment",
@@ -2135,6 +2135,11 @@
     {
      "api": "DA_JeweledLotus_I",
      "name": "Khảm Bảo Thạch I",
+     "n": 64
+    },
+    {
+     "api": "DA_JeweledLotus_II",
+     "name": "Khảm Bảo Thạch II",
      "n": 64
     },
     {
@@ -2270,7 +2275,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 544,
+   "rows": 512,
    "augments": [
     {
      "api": "DA_18_CovenTraitAugment_LootToAP",
@@ -2325,11 +2330,6 @@
     {
      "api": "DA_FocusedFire",
      "name": "Tập Trung Hỏa Lực",
-     "n": 32
-    },
-    {
-     "api": "DA_JeweledLotus_II",
-     "name": "Khảm Bảo Thạch II",
      "n": 32
     },
     {
@@ -2440,7 +2440,7 @@
    ],
    "polarity": "neg",
    "locked": false,
-   "rows": 544,
+   "rows": 512,
    "augments": [
     {
      "api": "DA_18_CovenTraitAugment_LootToAP",
@@ -2495,11 +2495,6 @@
     {
      "api": "DA_FocusedFire",
      "name": "Tập Trung Hỏa Lực",
-     "n": 32
-    },
-    {
-     "api": "DA_JeweledLotus_II",
-     "name": "Khảm Bảo Thạch II",
      "n": 32
     },
     {
@@ -4971,7 +4966,7 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 31224,
+   "rows": 31268,
    "augments": [
     {
      "api": "DA_18_BlossomTraitAugment",
@@ -5584,6 +5579,11 @@
      "n": 144
     },
     {
+     "api": "DA_JeweledLotus_II",
+     "name": "Khảm Bảo Thạch II",
+     "n": 144
+    },
+    {
      "api": "DA_KickStart",
      "name": "Khởi Động Nhanh",
      "n": 144
@@ -6034,11 +6034,6 @@
      "n": 100
     },
     {
-     "api": "DA_JeweledLotus_II",
-     "name": "Khảm Bảo Thạch II",
-     "n": 100
-    },
-    {
      "api": "DA_SeraphimsStaff",
      "name": "Trượng Đại Thiên Sứ",
      "n": 100
@@ -6277,7 +6272,7 @@
    ],
    "polarity": "neg",
    "locked": false,
-   "rows": 389,
+   "rows": 344,
    "augments": [
     {
      "api": "DA_18_CovenTraitAugment_LootToAP",
@@ -6297,11 +6292,6 @@
     {
      "api": "DA_FlowingTears",
      "name": "Lệ Lưu Ly",
-     "n": 44
-    },
-    {
-     "api": "DA_JeweledLotus_II",
-     "name": "Khảm Bảo Thạch II",
      "n": 44
     },
     {
@@ -6365,7 +6355,7 @@
      "n": 4
     }
    ],
-   "texts": 5,
+   "texts": 4,
    "samples": [
     {
      "id": "core_off_damage|DA_18_CovenTraitAugment_LootToAP|3-2|fast9|chuan|none",
@@ -12012,7 +12002,7 @@
    "criteria": [],
    "polarity": "neu",
    "locked": true,
-   "rows": 26,
+   "rows": 27,
    "augments": [],
    "texts": 20,
    "samples": [
@@ -12094,9 +12084,9 @@
    "criteria": [],
    "polarity": "neu",
    "locked": true,
-   "rows": 21,
+   "rows": 20,
    "augments": [],
-   "texts": 12,
+   "texts": 11,
    "samples": [
     {
      "id": "edge_lead_far||4-2|fast9|minh_01 4-2|edge",
@@ -12147,18 +12137,6 @@
      "hash": "20868fc9600e"
     },
     {
-     "id": "edge_lead_far||4-2|reroll|minh_05 4-2|edge",
-     "kind": "edge_lead_far",
-     "api": "",
-     "stage": "4-2",
-     "plan": "reroll",
-     "profile": "minh_05 4-2",
-     "held": "edge",
-     "text": "hơn hẳn Đầu Tư++",
-     "name": "",
-     "hash": "fa29a7a4b9f0"
-    },
-    {
      "id": "edge_lead_far||2-1|none|minh_06 2-1|edge",
      "kind": "edge_lead_far",
      "api": "",
@@ -12169,6 +12147,18 @@
      "text": "Hơn hẳn Sống Vội",
      "name": "",
      "hash": "fda007a80bbd"
+    },
+    {
+     "id": "edge_lead_far||2-1|none|minh_07 2-1|edge",
+     "kind": "edge_lead_far",
+     "api": "",
+     "stage": "2-1",
+     "plan": "none",
+     "profile": "minh_07 2-1",
+     "held": "edge",
+     "text": "hơn hẳn Quà Tặng Thêm",
+     "name": "",
+     "hash": "005a8d05a66a"
     }
    ]
   },
@@ -12801,7 +12791,7 @@
    "criteria": [],
    "polarity": "neu",
    "locked": true,
-   "rows": 8,
+   "rows": 7,
    "augments": [],
    "texts": 6,
    "samples": [
@@ -12909,7 +12899,7 @@
    "locked": true,
    "rows": 20,
    "augments": [],
-   "texts": 9,
+   "texts": 10,
    "samples": [
     {
      "id": "edge_why_tempo_fit_idea||3-2|none|minh_01 3-2|edge",
@@ -12922,6 +12912,18 @@
      "text": "còn 88 Máu, đủ thời gian để lõi tích lũy dần phát huy, dù đang chậm 1 cấp",
      "name": "",
      "hash": "79d28432e921"
+    },
+    {
+     "id": "edge_why_tempo_fit_idea||3-2|reroll|minh_01 3-2|edge",
+     "kind": "edge_why_tempo_fit_idea",
+     "api": "",
+     "stage": "3-2",
+     "plan": "reroll",
+     "profile": "minh_01 3-2",
+     "held": "edge",
+     "text": "còn 88 Máu, đủ thời gian để lõi tích lũy dần phát huy",
+     "name": "",
+     "hash": "8da82dd00d25"
     },
     {
      "id": "edge_why_tempo_fit_idea||4-2|none|minh_02 4-2|edge",
@@ -12970,18 +12972,6 @@
      "text": "lõi trả đều trong 3 vòng tới",
      "name": "",
      "hash": "659e1c292f94"
-    },
-    {
-     "id": "edge_why_tempo_fit_idea||2-1|fast8|minh_07 2-1|edge",
-     "kind": "edge_why_tempo_fit_idea",
-     "api": "",
-     "stage": "2-1",
-     "plan": "fast8",
-     "profile": "minh_07 2-1",
-     "held": "edge",
-     "text": "còn 100 Máu, lõi trả đều sau mỗi trận nếu hàng chờ không có trang bị, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp",
-     "name": "",
-     "hash": "4e3f3761f978"
     }
    ]
   },
@@ -19283,7 +19273,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 9569,
+   "rows": 9570,
    "augments": [
     {
      "api": "DA_18_BranchingOut",
@@ -31728,7 +31718,7 @@
      "n": 48
     }
    ],
-   "texts": 2,
+   "texts": 1,
    "samples": [
     {
      "id": "tempo_now_nohp|DA_18_BigGrabBag|2-1|none|chua_doc|none",
@@ -31738,9 +31728,9 @@
      "plan": "none",
      "profile": "chua_doc",
      "held": "none",
-     "text": "lõi cho sức mạnh ngay",
+     "text": "Lõi cho sức mạnh ngay",
      "name": "Túi Đồ Cỡ Đại",
-     "hash": "c573dcf22889"
+     "hash": "90f80148f3f4"
     },
     {
      "id": "tempo_now_nohp|DA_18_BranchingOut|2-1|none|chua_doc|none",
@@ -31750,9 +31740,9 @@
      "plan": "none",
      "profile": "chua_doc",
      "held": "none",
-     "text": "lõi cho sức mạnh ngay",
+     "text": "Lõi cho sức mạnh ngay",
      "name": "Phân Nhánh",
-     "hash": "c573dcf22889"
+     "hash": "90f80148f3f4"
     },
     {
      "id": "tempo_now_nohp|DA_18_ElderwoodTraitAugment|2-1|none|chua_doc|none",
@@ -31762,9 +31752,9 @@
      "plan": "none",
      "profile": "chua_doc",
      "held": "none",
-     "text": "lõi cho sức mạnh ngay",
+     "text": "Lõi cho sức mạnh ngay",
      "name": "Thiên Nhiên Che Chở",
-     "hash": "c573dcf22889"
+     "hash": "90f80148f3f4"
     },
     {
      "id": "tempo_now_nohp|DA_18_BranchingOutPlus|2-1|none|chua_doc|none",
@@ -31774,9 +31764,9 @@
      "plan": "none",
      "profile": "chua_doc",
      "held": "none",
-     "text": "lõi cho sức mạnh ngay",
+     "text": "Lõi cho sức mạnh ngay",
      "name": "Phân Nhánh+",
-     "hash": "c573dcf22889"
+     "hash": "90f80148f3f4"
     },
     {
      "id": "tempo_now_nohp|DA_18_CovenTraitAugment_LootToAP|2-1|none|chua_doc|none",
@@ -31786,9 +31776,9 @@
      "plan": "none",
      "profile": "chua_doc",
      "held": "none",
-     "text": "lõi cho sức mạnh ngay",
+     "text": "Lõi cho sức mạnh ngay",
      "name": "Tà Thuật",
-     "hash": "c573dcf22889"
+     "hash": "90f80148f3f4"
     },
     {
      "id": "tempo_now_nohp|DA_18_FOURcing|2-1|none|chua_doc|none",
@@ -31798,9 +31788,9 @@
      "plan": "none",
      "profile": "chua_doc",
      "held": "none",
-     "text": "lõi cho sức mạnh ngay",
+     "text": "Lõi cho sức mạnh ngay",
      "name": "Ép Bốn",
-     "hash": "c573dcf22889"
+     "hash": "90f80148f3f4"
     }
    ]
   },
@@ -33203,1337 +33193,1337 @@
    ],
    "polarity": "neg",
    "locked": false,
-   "rows": 16150,
+   "rows": 3026,
    "augments": [
     {
      "api": "DA_18_BigGrabBag",
      "name": "Túi Đồ Cỡ Đại",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_BlossomTraitAugment",
      "name": "Tiếng Gọi Hoa Nở",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_BranchingOut",
      "name": "Phân Nhánh",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_BranchingOutPlus",
      "name": "Phân Nhánh+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_CaretakersAlly",
      "name": "Đồng Minh Của Bụt",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_CovenTraitAugment",
      "name": "Tín Đồ Tiên Hắc Ám",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_CovenTraitAugment_LootToAP",
      "name": "Tà Thuật",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_DuoQueue",
      "name": "Hàng Chờ Đấu Đôi",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_ElderwoodTraitAugment",
      "name": "Thiên Nhiên Che Chở",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_FOURcing",
      "name": "Ép Bốn",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_FaeTraitAugment",
      "name": "Phình Đại",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_FloraFatalisAugment",
      "name": "Thực Vật Hấp Thụ",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_GoodForSomethingI",
      "name": "Được Cái Này Mất Cái Kia I",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_InfernoTraitAugment",
      "name": "Bùng Cháy",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_LunarTraitAugment",
      "name": "Mặt Trời và Mặt Trăng",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_LunarTraitAugmentPlus",
      "name": "Mặt Trời và Mặt Trăng+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_LuxAugmentII",
      "name": "Tinh Thông Mọi Tộc",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_OneTwoFive",
      "name": "Một, Hai, Năm!",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_OnesTwosThree",
      "name": "Một, Hai, Ba",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_PrimalAugmentPlus_Nidalee",
      "name": "Quái Thú Bên Trong+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_PrimalAugmentPlus_Sivir",
      "name": "Quái Thú Bên Trong+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_PrimalAugment_Nidalee",
      "name": "Quái Thú Bên Trong",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_PrimalAugment_Sivir",
      "name": "Quái Thú Bên Trong",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_ResidualMagic",
      "name": "Dư Âm Ma Thuật",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_ResidualMagicPlus",
      "name": "Dư Âm Ma Thuật +",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_ResidualMagicPlusPlus",
      "name": "Dư Âm Ma Thuật ++",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_RiftbeastTraitAugment",
      "name": "Quái Rừng Omega",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_RivalsAugment",
      "name": "Không Đối Thủ",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_SolarTraitAugment",
      "name": "Sự Lựa Chọn của Mặt Trời",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_SprykinAugment",
      "name": "Lông Xù Bé Nhỏ",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_WispRebatePlus",
      "name": "Tinh Linh Hoàn Tiền",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_18_WispRebatePlusPlus",
      "name": "Tinh Linh Hoàn Tiền+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_AdvancedLoan",
      "name": "Vay Tạm Ứng",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_AdvancedLoanPlus",
      "name": "Vay Tạm Ứng+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ArcaneViktory",
      "name": "Arcane Viktor-y",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_Ascension",
      "name": "Thăng Hoa",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_AugmentedPower",
      "name": "Nâng Tầm Uy Lực",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_BacklineBlueprint",
      "name": "Sơ Đồ Tuyến Sau",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_BackupBows",
      "name": "Cung Dự Phòng",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_BandOfThieves",
      "name": "Băng Trộm",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_BandOfThievesII",
      "name": "Băng Trộm II",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_BandOfThievesIIPlus",
      "name": "Băng Trộm II+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_BandOfThievesIIPlusPlus",
      "name": "Băng Trộm II++",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_BaronsLair",
      "name": "Hang Ổ Baron",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_BeltOverflow",
      "name": "Đam Mê Đai Lưng",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_BirthdayPresent",
      "name": "Quà Sinh Nhật",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_BirthdayReunion",
      "name": "Sinh Nhật Đoàn Tụ",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_BlackthornTraitAugment",
      "name": "Chiết Xuất Trang Bị",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_BodyguardTraining",
      "name": "Huấn Luyện Cận Vệ",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_BonusGift",
      "name": "Quà Tặng Thêm",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_BonusGiftPlus",
      "name": "Quà Tặng Thêm+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_BoosterPack",
      "name": "Gói Tăng Cường",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_BoosterPackPlus",
      "name": "Gói Tăng Cường+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_BoosterPackPlusPlus",
      "name": "Gói Tăng Cường++",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_BoxingLessons",
      "name": "Tập Chịu Đòn",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_BronzeForLifeI",
      "name": "Tất Tay Bậc Đồng I",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_BronzeForLifeII",
      "name": "Tất Tay Bậc Đồng II",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_BuildABud",
      "name": "Tự Lập Đội",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_BuriedTreasuresIII",
      "name": "Kho Báu Chôn Giấu III",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_CalculatedLoss",
      "name": "Thua Có Tính Toán",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_CallToChaos",
      "name": "Triệu Gọi Hỗn Mang",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_CalledShot",
      "name": "Đòn Quyết Định",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_CapitalGainsI",
      "name": "Tăng Vốn I",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_CapitalGainsII",
      "name": "Tăng Vốn II",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_CaretakersFavor",
      "name": "Chúc Phúc Của Bụt",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_CarveAPath",
      "name": "Mở Lối",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_CelestialBlessingI",
      "name": "Phước Lành Vũ Trụ I",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_CelestialBlessingII",
      "name": "Phước Lành Vũ Trụ II",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_CelestialBlessingIII",
      "name": "Phước Lành Vũ Trụ III",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ChallengersGrace",
      "name": "Ân Huệ Thách Đấu",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ChampDelivery",
      "name": "Phân Phối Tướng",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ChampDeliveryPlus",
      "name": "Phân Phối Tướng+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ChampDeliveryPlusPlus",
      "name": "Phân Phối Tướng++",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ClearMind",
      "name": "Thông Thoáng",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ClockworkAccelerator",
      "name": "Động Cơ Tăng Tốc",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ClutteredMind",
      "name": "Bừa Bộn",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_CognitiveOverload",
      "name": "Quá Tải Tư Duy",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_CognitiveTax",
      "name": "Thuế Nhận Thức",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_CognitiveTaxPlus",
      "name": "Thuế Nhận Thức+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ComebackStory",
      "name": "Cố Gắng Lật Kèo",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_CommerceCore",
      "name": "Trung Tâm Thương Mại",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ComponentBuffet",
      "name": "Đại Tiệc Trang Bị",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ComponentQuest",
      "name": "Nhiệm Vụ Trang Bị",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ConstructACompanion",
      "name": "Người Bạn Vàng",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_CookingPot",
      "name": "Nồi Nấu Ăn",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_Coronation",
      "name": "Lên Ngôi Vương",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_Corrosion",
      "name": "Ăn Mòn",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_CraftedCrafting",
      "name": "Khéo Tay Hay Làm",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_CryMeARiver",
      "name": "Giọt Lệ Bi Ai",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_CursedCrown",
      "name": "Vương Miện Hắc Hóa",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_CyberneticImplants_Gold",
      "name": "Cấy Ghép Siêu Công Nghệ",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_CyberneticUplink_Gold",
      "name": "Trí Tuệ Siêu Công Nghệ",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_DeadlierBlades",
      "name": "Kiếm Tử Thần",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_DeadlierCaps",
      "name": "Mũ Tử Thần",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_Dummify",
      "name": "Hình Nhân Hóa",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_EarlyLearnings",
      "name": "Bài Học Sơ Khai",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ElectrochargeI",
      "name": "Tụ Điện I",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ElectrochargeII",
      "name": "Tụ Điện II",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_EpicRolldown",
      "name": "Xúc Xắc Hoành Tráng",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_Epoch",
      "name": "Kỷ Nguyên",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_EpochPlus",
      "name": "Kỷ Nguyên+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ExclusiveCustomization",
      "name": "Lựa Chọn Độc Quyền",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ExpectedUnexpectedness",
      "name": "Kỳ Vọng Bất Ngờ",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_Expedition",
      "name": "Cuộc Viễn Chinh",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ExplosiveGrowth",
      "name": "Tăng Trưởng Bùng Nổ",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ExplosiveGrowthPlus",
      "name": "Tăng Trưởng Bùng Nổ+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ExtraBuckles",
      "name": "Khóa Dự Phòng",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_FeelingLucky",
      "name": "Cảm Thấy May Mắn",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_FindYourCenter",
      "name": "Tiền Vệ Trung Tâm",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_Flexible",
      "name": "Linh Hoạt",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_FlowingTears",
      "name": "Lệ Lưu Ly",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_FocusedFire",
      "name": "Tập Trung Hỏa Lực",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ForgeAFriend",
      "name": "Chế Tạo Bằng Hữu",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ForgedInStrength",
      "name": "Tôi Luyện Sức Mạnh",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_FrontlineFoundation",
      "name": "Củng Cố Tuyến Trước",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_FutureFocused",
      "name": "Định Hướng Tương Lai",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_GainGold",
      "name": "Nhận 21 Vàng",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_GiantAndMighty",
      "name": "To Lớn & Mạnh Mẽ",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_GildedSteel",
      "name": "Thép Mạ Vàng",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_GlassCannon_Gold",
      "name": "Lấy Công Bù Thủ II",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_GlassCannon_Silver",
      "name": "Lấy Công Bù Thủ I",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_GoingLong",
      "name": "Thích Mở Rộng",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_GoldDestiny",
      "name": "Vận Mệnh Vàng",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_GoldDestinyPlus",
      "name": "Vận Mệnh Vàng+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_GoldenEgg",
      "name": "Rồng Đẻ Trứng Vàng",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_GoldenGamble",
      "name": "Ván Cược Hoàng Kim",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_GoldenGamblePlus",
      "name": "Ván Cược Hoàng Kim+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_GoldenGamblePlusPlus",
      "name": "Ván Cược Hoàng Kim++",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_GroupHugI",
      "name": "Ôm Tập Thể I",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_GroupHugII",
      "name": "Ôm Tập Thể II",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_HardBargain",
      "name": "Thương Vụ Khó Xơi",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_HardCommit",
      "name": "Chỉ Một Con Đường",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_HealingOrbsI",
      "name": "Cầu Hồi Phục I",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_HealingOrbsII",
      "name": "Cầu Hồi Phục II",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_HedgeFund",
      "name": "Quỹ Phòng Hộ",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_HeroicGrabBag",
      "name": "Túi Đồ Siêu Hùng",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_HeroicGrabBagPlus",
      "name": "Túi Đồ Siêu Hùng+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_HeroicGrabBagPlusPlus",
      "name": "Túi Đồ Siêu Hùng++",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_HoldTheLine",
      "name": "Giữ Vững Hàng Ngũ",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_Hustler",
      "name": "Sống Vội",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_InfinityProtection",
      "name": "Bảo Hộ Vô Tận",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_InvestedPlus",
      "name": "Đầu Tư+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_InvestedPlusPlus",
      "name": "Đầu Tư++",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_InvestmentStrategy",
      "name": "Chiến Thuật Đầu Tư II",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_InvestmentStrategyI",
      "name": "Chiến Thuật Đầu Tư I",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_IronAssets",
      "name": "Kho Báu Sắt",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ItemGrabBag",
      "name": "Tiếp Tế Trang Bị I",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ItsMeBaby",
      "name": "Là Ta Đây",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_JeweledLotus_I",
      "name": "Khảm Bảo Thạch I",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_JeweledLotus_II",
      "name": "Khảm Bảo Thạch II",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_KickStart",
      "name": "Khởi Động Nhanh",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_Kingslayer",
      "name": "Đồ Vương",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_LateGameScaling",
      "name": "Thăng Tiến Cuối Trận",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_LateGameSpecialist",
      "name": "Hướng Đến Hồi Kết",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_LatentForge",
      "name": "Lò Rèn Tiềm Ẩn",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_LegionOfThrees",
      "name": "Quân Đoàn 3 Sao",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_LevelUp",
      "name": "Thăng Cấp!",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_LivingForge",
      "name": "Chế Tạo Tại Chỗ",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_LoadedDice",
      "name": "Gian Lận",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_LuckyGloves",
      "name": "Đo Ni Đóng Giày",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_LuckyGlovesPlus",
      "name": "Đo Ni Đóng Giày+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_LuxurySubscription",
      "name": "Gói Đăng Ký Hạng Sang",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_MagicRoll",
      "name": "Xúc Xắc Ma Pháp",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_MakeshiftArmorI",
      "name": "Giáp Tự Chế I",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_MakeshiftArmorII",
      "name": "Giáp Tự Chế II",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_MaliciousMonetization",
      "name": "Dòng Tiền Mờ Ám",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_MaxBuild",
      "name": "Đội Hình Tối Ưu",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_Min_Max",
      "name": "Tối Đa Hóa",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_MissedConnections",
      "name": "Kết Nối Gián Đoạn",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_MoneyHungryPlus",
      "name": "Cơn Khát Vàng+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_MoneyHungry_NotBroken",
      "name": "Cơn Khát Vàng",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_MoneyMonsoon",
      "name": "Bão Vàng",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_NestingAnvils",
      "name": "Gói Trang Bị Bất Ngờ",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_NestingAnvilsPlus",
      "name": "Gói Trang Bị Bất Ngờ+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_NoScoutNoPivot",
      "name": "NHẮM MẮT CHƠI BỪA",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_OneBuffTwoBuff",
      "name": "Một Bùa, Hai Bùa",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_PandorasBench",
      "name": "Hàng Chờ Pandora",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_PandorasItemsI",
      "name": "Hộp Pandora I",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_PandorasItemsIII",
      "name": "Hộp Pandora III",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_PandorasItemsIIMinus",
      "name": "Hộp Pandora II",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_PandorasItemsIIPlus",
      "name": "Hộp Pandora II+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_PandorasItemsIIPlusPlus",
      "name": "Hộp Pandora II++",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_PartialAscension",
      "name": "Bán Thăng Hoa",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_PatienceIsAVirtue",
      "name": "Kiên Nhẫn Là Một Đức Tính",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_PatientStudy",
      "name": "Kiên Nhẫn Học Tập",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_Pilfer",
      "name": "Ăn Trộm",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_PlotArmor",
      "name": "Hào Quang Nhân Vật Chính",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_PortableForge",
      "name": "Lò Rèn Thần Thoại",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_PrismaticDestiny",
      "name": "Vận Mệnh Kim Cương",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_PrismaticDestinyPlus",
      "name": "Vận Mệnh Kim Cương+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_PrismaticTicket",
      "name": "Vé Kim Cương",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_PromisedProtection",
      "name": "Thệ Ước Bảo Hộ",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_QuickStreaks",
      "name": "Tích Chuỗi Nhanh",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_RadiantRascal",
      "name": "Quang Lân Tiểu Yêu",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_RadiantRelic",
      "name": "Kho Thần Tích",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_Recombobulator",
      "name": "Xoay Bài Tự Động",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_Replication",
      "name": "Nhân Bản",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_Retribution",
      "name": "Báo Oán",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_RollingForDays",
      "name": "Xúc Xắc Vô Tận",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_SalvageBin",
      "name": "Nhà Máy Tái Chế",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_SalvageBinPlus",
      "name": "Nhà Máy Tái Chế+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_SeraphimsStaff",
      "name": "Trượng Đại Thiên Sứ",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ShimmerscaleEssence",
      "name": "Tinh Túy Kim Long",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_ShoppingSpree",
      "name": "Tín Đồ Mua Sắm",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_SilverDestiny",
      "name": "Vận Mệnh Bạc",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_SilverDestinyPlus",
      "name": "Vận Mệnh Bạc+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_SilverDestinyPlusPlus",
      "name": "Vận Mệnh Bạc++",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_SilverSpoon",
      "name": "Đặc Quyền Phú Gia",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_Slammin",
      "name": "Hạ Đo Ván",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_SlamminPlus",
      "name": "Hạ Đo Ván+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_SliceOfLife",
      "name": "Chuyện Đời Thường",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_SlightlyMagicRoll",
      "name": "Quay Trúng Thưởng",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_SmallGrabBag",
      "name": "Túi Đồ Cỡ Nhỏ",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_SoloLeveling",
      "name": "Tôi Thăng Cấp Một Mình",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_SoloPlate",
      "name": "Khiên Đơn Đấu",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_SoulAwakening",
      "name": "Thức Tỉnh Linh Hồn",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_SpeedyDoubleKill",
      "name": "Song Sát Tốc Hành",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_SpiritOfRedemption",
      "name": "Linh Hồn Chuộc Tội",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_SpreadingRoots",
      "name": "Cắm Rễ Phân Tán",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_SpreadingRootsPlus",
      "name": "Cắm Rễ Phân Tán+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_Staffsmith",
      "name": "Thợ Rèn Gậy",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_StandUnited",
      "name": "Nhất Thống",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_SweetTreats",
      "name": "Món Quà Ngọt Ngào",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_SwordOverflow",
      "name": "Đam Mê Kiếm",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_Swordsmith",
      "name": "Thợ Rèn Kiếm",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_TacticiansKitchen",
      "name": "Linh Thú Vào Bếp",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_TeamBuilding",
      "name": "Xây Dựng Đội Hình",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_TheGoldenDragon",
      "name": "Kim Long",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_TheTower",
      "name": "Tòa Tháp",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_TheTraitTree",
      "name": "Cây Tộc/Hệ",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_TheTraitTreePlus",
      "name": "Cây Tộc/Hệ+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_TimeSkip",
      "name": "Vượt Thời Gian",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_TonsOfStatsI",
      "name": "Cộng Mệt Nghỉ!",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_TonsOfStatsII",
      "name": "Cộng Mệt Nghỉ!",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_TradeSector",
      "name": "Khu Giao Dịch",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_TradeSectorPlus",
      "name": "Khu Giao Dịch+",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_TraitLadder",
      "name": "Thứ Hạng Tộc Hệ",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_TwinGuardians",
      "name": "Song Vệ",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_URF",
      "name": "U.R.F.",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_UpwardMobility",
      "name": "Đẩy Nhanh Tiến Độ",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_UrfsGrabBag",
      "name": "Túi Đồ Urf",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_VerticalityI",
      "name": "Chỉ Một Con Đường I",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_VerticalityII",
      "name": "Chỉ Một Con Đường II",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_VerticalityIII",
      "name": "Chỉ Một Con Đường III",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_WandOverflow",
      "name": "Đam Mê Gậy",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_Warpath",
      "name": "Đường Ra Trận",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_WeStickTogether",
      "name": "Kề Vai Sát Cánh",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_WorththeWait",
      "name": "Chờ Đợi Xứng Đáng",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_WorththeWaitII",
      "name": "Chờ Đợi Xứng Đáng II",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_WovenMagic",
      "name": "Ma Thuật Đan Kết",
-     "n": 64
+     "n": 12
     },
     {
      "api": "DA_YoungAndWildAndFree",
      "name": "Trẻ, Khỏe & Tự Do",
-     "n": 64
+     "n": 12
     }
    ],
-   "texts": 3,
+   "texts": 2,
    "samples": [
     {
-     "id": "tempo_pace|DA_18_BigGrabBag|2-1|none|chuan|none",
+     "id": "tempo_pace|DA_18_BigGrabBag|4-2|none|ngheo|none",
      "kind": "tempo_pace",
      "api": "DA_18_BigGrabBag",
-     "stage": "2-1",
+     "stage": "4-2",
      "plan": "none",
-     "profile": "chuan",
+     "profile": "ngheo",
      "held": "none",
      "text": "đang chậm 1 cấp",
      "name": "Túi Đồ Cỡ Đại",
      "hash": "46fb3da45b3b"
     },
     {
-     "id": "tempo_pace|DA_18_BlossomTraitAugment|2-1|none|chuan|none",
+     "id": "tempo_pace|DA_18_BlossomTraitAugment|4-2|none|ngheo|none",
      "kind": "tempo_pace",
      "api": "DA_18_BlossomTraitAugment",
-     "stage": "2-1",
+     "stage": "4-2",
      "plan": "none",
-     "profile": "chuan",
+     "profile": "ngheo",
      "held": "none",
-     "text": "dù đang chậm 1 cấp",
+     "text": "đang chậm 1 cấp",
      "name": "Tiếng Gọi Hoa Nở",
-     "hash": "76a867d3d387"
+     "hash": "46fb3da45b3b"
     },
     {
-     "id": "tempo_pace|DA_18_BranchingOut|2-1|none|chuan|none",
+     "id": "tempo_pace|DA_18_BranchingOut|4-2|none|ngheo|none",
      "kind": "tempo_pace",
      "api": "DA_18_BranchingOut",
-     "stage": "2-1",
+     "stage": "4-2",
      "plan": "none",
-     "profile": "chuan",
+     "profile": "ngheo",
      "held": "none",
      "text": "đang chậm 1 cấp",
      "name": "Phân Nhánh",
      "hash": "46fb3da45b3b"
     },
     {
-     "id": "tempo_pace|DA_18_CovenTraitAugment|2-1|none|chuan|none",
+     "id": "tempo_pace|DA_18_CovenTraitAugment|4-2|none|ngheo|none",
      "kind": "tempo_pace",
      "api": "DA_18_CovenTraitAugment",
-     "stage": "2-1",
+     "stage": "4-2",
      "plan": "none",
-     "profile": "chuan",
+     "profile": "ngheo",
      "held": "none",
-     "text": "dù đang chậm 1 cấp",
+     "text": "đang chậm 1 cấp",
      "name": "Tín Đồ Tiên Hắc Ám",
-     "hash": "76a867d3d387"
+     "hash": "46fb3da45b3b"
     },
     {
-     "id": "tempo_pace|DA_18_ElderwoodTraitAugment|2-1|none|chuan|none",
+     "id": "tempo_pace|DA_18_ElderwoodTraitAugment|4-2|none|ngheo|none",
      "kind": "tempo_pace",
      "api": "DA_18_ElderwoodTraitAugment",
-     "stage": "2-1",
+     "stage": "4-2",
      "plan": "none",
-     "profile": "chuan",
+     "profile": "ngheo",
      "held": "none",
      "text": "đang chậm 1 cấp",
      "name": "Thiên Nhiên Che Chở",
      "hash": "46fb3da45b3b"
     },
     {
-     "id": "tempo_pace|DA_CraftedCrafting|2-1|none|chuan|none",
+     "id": "tempo_pace|DA_CraftedCrafting|4-2|none|ngheo|none",
      "kind": "tempo_pace",
      "api": "DA_CraftedCrafting",
-     "stage": "2-1",
+     "stage": "4-2",
      "plan": "none",
-     "profile": "chuan",
+     "profile": "ngheo",
      "held": "none",
-     "text": "dù đang chậm 1 cấp",
+     "text": "đang chậm 1 cấp",
      "name": "Khéo Tay Hay Làm",
-     "hash": "76a867d3d387"
+     "hash": "46fb3da45b3b"
     }
    ]
   },
@@ -34791,7 +34781,7 @@
      "n": 48
     }
    ],
-   "texts": 2,
+   "texts": 1,
    "samples": [
     {
      "id": "tempo_pay_now_nohp|DA_18_DuoQueue|2-1|none|chua_doc|none",
@@ -34801,9 +34791,9 @@
      "plan": "none",
      "profile": "chua_doc",
      "held": "none",
-     "text": "lõi trả ngay",
+     "text": "Lõi trả ngay",
      "name": "Hàng Chờ Đấu Đôi",
-     "hash": "33ecac601a63"
+     "hash": "07e3e5dd8570"
     },
     {
      "id": "tempo_pay_now_nohp|DA_ConstructACompanion|2-1|none|chua_doc|none",
@@ -34813,9 +34803,9 @@
      "plan": "none",
      "profile": "chua_doc",
      "held": "none",
-     "text": "lõi trả ngay",
+     "text": "Lõi trả ngay",
      "name": "Người Bạn Vàng",
-     "hash": "33ecac601a63"
+     "hash": "07e3e5dd8570"
     },
     {
      "id": "tempo_pay_now_nohp|DA_PrismaticTicket|2-1|none|chua_doc|none",
@@ -34825,9 +34815,9 @@
      "plan": "none",
      "profile": "chua_doc",
      "held": "none",
-     "text": "lõi trả ngay",
+     "text": "Lõi trả ngay",
      "name": "Vé Kim Cương",
-     "hash": "33ecac601a63"
+     "hash": "07e3e5dd8570"
     },
     {
      "id": "tempo_pay_now_nohp|DA_18_OneTwoFive|2-1|none|chua_doc|none",
@@ -34837,9 +34827,9 @@
      "plan": "none",
      "profile": "chua_doc",
      "held": "none",
-     "text": "lõi trả ngay",
+     "text": "Lõi trả ngay",
      "name": "Một, Hai, Năm!",
-     "hash": "33ecac601a63"
+     "hash": "07e3e5dd8570"
     },
     {
      "id": "tempo_pay_now_nohp|DA_AdvancedLoan|2-1|none|chua_doc|none",
@@ -34849,9 +34839,9 @@
      "plan": "none",
      "profile": "chua_doc",
      "held": "none",
-     "text": "lõi trả ngay",
+     "text": "Lõi trả ngay",
      "name": "Vay Tạm Ứng",
-     "hash": "33ecac601a63"
+     "hash": "07e3e5dd8570"
     },
     {
      "id": "tempo_pay_now_nohp|DA_AdvancedLoanPlus|2-1|none|chua_doc|none",
@@ -34861,9 +34851,9 @@
      "plan": "none",
      "profile": "chua_doc",
      "held": "none",
-     "text": "lõi trả ngay",
+     "text": "Lõi trả ngay",
      "name": "Vay Tạm Ứng+",
-     "hash": "33ecac601a63"
+     "hash": "07e3e5dd8570"
     }
    ]
   },

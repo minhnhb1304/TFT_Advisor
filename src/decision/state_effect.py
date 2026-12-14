@@ -20,7 +20,7 @@ from typing import Any, Sequence
 
 from ..game_state.models import GameState
 from .ideas import line, part
-from .level_pace import level_milestone
+from .level_pace import level_milestone, pace_gap
 
 # Trang thai doi chieu. KHONG phai "trang thai dung" - chi la mot moc co dinh
 # de do lech. Doi cac so nay thi moi so do cu deu phai do lai.
@@ -154,7 +154,7 @@ def _notable(state: GameState) -> dict[str, str]:
         out["streak"] = part("state_win_streak", f"thắng {state.streak} trận", streak=state.streak)
     if state.hp <= NEUTRAL_HP - 20:
         out["hp"] = part("state_low_hp", f"còn {state.hp} Máu", hp=state.hp)
-    said = level_milestone(state.stage_number, state.round_number) - state.level
+    said = pace_gap(state.stage_number, state.round_number, state.level)
     if said > 0:
         out["level"] = part("state_slow_level", f"chậm {said} cấp", level_gap=said)
     return out

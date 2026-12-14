@@ -21,7 +21,7 @@ from ...game_state.models import GameState
 from ...knowledge import augment_phrasing
 from ...knowledge.augment_features import AugmentFeature
 from ..ideas import Part, line, part
-from ..level_pace import level_milestone, parse, shipped_milestones
+from ..level_pace import level_milestone, pace_gap, parse, shipped_milestones
 from .types import ComponentScore, ScoringConfig, clamp01, neutral
 
 NAME = "tempo_fit"
@@ -49,19 +49,19 @@ class TempoFitScorer:
         self.milestones = parse(raw) if raw else shipped_milestones()
         self.pace_weight = float(tune.get("pace_weight", DEFAULT_PACE_WEIGHT))
 
-    def expected_level(self, state: GameState) -> int:
-        return level_milestone(state.stage_number, state.round_number, self.milestones)
-
     def pace_urgency(self, state: GameState) -> tuple[float, str]:
         """Cham nhip len cap -> cap bach hon. Tra ve (do lech, ly do)."""
         if self.pace_weight <= 0 or not state.level:
             return 0.0, ""
-        gap = self.expected_level(state) - state.level
-        if gap <= 0:
+        raw = level_milestone(state.stage_number, state.round_number, self.milestones) - state.level
+        if raw <= 0:
             return 0.0, ""
-        steps = min(gap, MAX_PACE_STEPS)
-        # Diem va chu cung dung mot moc (level_pace.py): chu noi dung so cap ma diem da tinh.
-        return self.pace_weight * steps, part("tempo_pace", f"đang chậm {gap} cấp", gap=gap)
+        steps = min(raw, MAX_PACE_STEPS)
+        # Diem va chu cung dung mot moc (level_pace.py). Rieng 2-1 (cap 3 la co y giu vang): diem giu nguyen,
+        # nhung KHONG noi "cham cap" (pace_gap = 0 o do).
+        gap = pace_gap(state.stage_number, state.round_number, state.level, self.milestones)
+        reason = part("tempo_pace", f"đang chậm {gap} cấp", gap=gap) if gap > 0 else ""
+        return self.pace_weight * steps, reason
 
     @staticmethod
     def tail(api_name: str, feature: AugmentFeature, urgency: float, hp_known: bool) -> Part:

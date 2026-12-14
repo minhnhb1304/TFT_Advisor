@@ -18,7 +18,7 @@ from ..replay.detail import build_detail, plan_sentence, plan_summary
 from ..replay.review import ChoiceVM, GameReviewVM, _plan_tag, _ranking, build_choice, build_guess
 from ..replay.viewmodel import (PANEL_NAMES, PLAN_CHOICES, ChipVM, PlanLineVM, SlotVM, StripVM, VerdictVM, apply_plan,
                                 build_card_labels, build_plans, build_view, compact_chips, compact_verdict,
-                                plan_marks, with_plan_reasons, with_plan_totals)
+                                plan_marks, plan_strip, with_plan_reasons, with_plan_totals)
 
 ALL = "all"
 BAND_BY_KEY = {b.key: b for b in BANDS}
@@ -129,6 +129,7 @@ def panel_view(event: Any, choice: ChoiceVM | None,
     """Bang 3 cot + ket luan nhu panel PyQt (`ReplayWindow._present`): diem theo huong cua `choice`,
     o noi bat = o goi y cua `choice`. Tra them `summary` (tom tat gon cua hang goi y)."""
     strip, verdict, slots = build_view(event, rarity_of=rarity_of)
+    strip = plan_strip(strip, choice.plan_key if choice else None)
     suggested = choice.suggested_slot if choice else None
     summary = ""
     if choice is not None:
@@ -154,6 +155,7 @@ def plan_views(event: Any, rarity_of: RarityOf | None = None, phraser: Any = Non
     for key, _label, _tip in PLAN_CHOICES:
         strip, verdict, slots = build_view(event, rarity_of=rarity_of)
         slots, verdict = apply_plan(slots, verdict, event, key)
+        strip = plan_strip(strip, key)
         marks = plan_marks(event) if key is None else []
         out[plan_key_json(key)] = {
             "slots": [slot_json(s) for s in sorted(slots, key=lambda s: s.slot)],

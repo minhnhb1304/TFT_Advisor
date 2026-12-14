@@ -196,6 +196,17 @@ def test_off_damage_augment_is_penalised_only_when_locked():
     assert not mixed.detail["off_damage"]
 
 
+def test_jeweled_lotus_is_both_so_never_off_damage():
+    """Kham Bao Thach (I, II): ky nang chi mang cung gia tri cho tuong vat ly -> carry_type both, khong chap loi."""
+    table_ = FeatureTable.load(ROOT / "data/augment_features.json")
+    t = table(comp("ad", "fast8", "X", "AD", [GUINSOO, IE]), champions=CHAMPS)
+    fit = CoreFit(t, SETTINGS)
+    for api in ("DA_JeweledLotus_I", "DA_JeweledLotus_II"):
+        feature = table_.get(api)
+        assert feature.carry_type == "both"
+        assert not fit(api, feature, GameState(completed_items=[GUINSOO, IE]), "fast8").detail["off_damage"]
+
+
 def test_no_items_read_is_neutral():
     fit = CoreFit(table(comp("a", "reroll", "X", "AD", [GUINSOO]), champions=CHAMPS), SETTINGS)
     out = fit("ROD", feat("ROD", ["NeedlesslyLargeRod"], carry_type="AP"), GameState(), "reroll")

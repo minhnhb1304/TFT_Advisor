@@ -376,8 +376,11 @@ class AugmentAdvisor:
                 tempo = components.get("tempo_fit")
                 if plan.key == "reroll" and tempo is not None and tempo.detail.get("pace_delta"):
                     # Reroll giu cap thap co y (nguoi choi 2026-12-14): DIEM khong tinh cham nhip len cap.
-                    # Chu cua the van la chu chung (viewmodel lay ly do tu xep hang chung), nen khong thay component.
+                    # Viewmodel lay ly do tu xep hang chung: component cua huong mang chu khong cham cap, kem chu
+                    # chung (`general_reason`) de viewmodel thay dung cau do tren the.
                     calm = self.scorers["tempo_fit"](e.api_name, feature, state, ignore_pace=True)
+                    components["tempo_fit"] = ComponentScore(
+                        calm.name, calm.score, calm.reason, {**calm.detail, "general_reason": str(tempo.reason)})
                     tempo_shift = self.config.weight("tempo_fit") * (calm.score - tempo.score)
                     if e.api_name in tempo_deltas:
                         tempo_delta = self.config.weight("tempo_fit") * (calm.score - tempo_score(feature.tempo, 0.0))

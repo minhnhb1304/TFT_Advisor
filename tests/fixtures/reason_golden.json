@@ -36,7 +36,7 @@
         "slot": 0,
         "name": "Bài Học Sơ Khai",
         "reasons": [
-         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy, dù đang chậm 1 cấp",
+         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy",
          "Bậc S theo chuyên gia, lõi rất mạnh"
         ]
        },
@@ -46,7 +46,7 @@
         "reasons": [
          "Lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi, đang chỉ 1 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
          "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A",
-         "Còn 100 Máu, đang chậm 1 cấp, lõi trả ngay, không phải chờ"
+         "Còn 100 Máu, lõi trả ngay, không phải chờ"
         ]
        },
        {
@@ -54,7 +54,7 @@
         "name": "Chờ Đợi Xứng Đáng",
         "reasons": [
          "Lõi kinh tế mạnh, trả tướng mỗi vòng, còn sớm nên nhận được nhiều lần, đang chỉ 1 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều mỗi vòng, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp"
+         "Còn 100 Máu, lõi trả đều mỗi vòng, lấy sớm thì nhận được nhiều lần hơn"
         ]
        }
       ]
@@ -70,7 +70,7 @@
         "name": "Bài Học Sơ Khai",
         "reasons": [
          "Fast 9 cần ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng",
-         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy, dù đang chậm 1 cấp",
+         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy",
          "Bậc S theo chuyên gia, lõi rất mạnh"
         ]
        },
@@ -89,7 +89,7 @@
         "reasons": [
          "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế",
          "Lõi kinh tế mạnh, trả tướng mỗi vòng, còn sớm nên nhận được nhiều lần, đang chỉ 1 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều mỗi vòng, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp"
+         "Còn 100 Máu, lõi trả đều mỗi vòng, lấy sớm thì nhận được nhiều lần hơn"
         ]
        }
       ]
@@ -105,7 +105,7 @@
         "name": "Bài Học Sơ Khai",
         "reasons": [
          "Hợp Fast 8: lõi cho sức mạnh giao tranh, hướng này ưu tiên sức mạnh",
-         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy, dù đang chậm 1 cấp",
+         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy",
          "Bậc S theo chuyên gia, lõi rất mạnh"
         ]
        },
@@ -124,7 +124,7 @@
         "reasons": [
          "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế",
          "Lõi kinh tế mạnh, trả tướng mỗi vòng, còn sớm nên nhận được nhiều lần, đang chỉ 1 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều mỗi vòng, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp"
+         "Còn 100 Máu, lõi trả đều mỗi vòng, lấy sớm thì nhận được nhiều lần hơn"
         ]
        }
       ]
@@ -140,7 +140,7 @@
         "name": "Bài Học Sơ Khai",
         "reasons": [
          "Hợp Reroll: lõi cho sức mạnh giao tranh, hướng này ưu tiên sức mạnh",
-         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy, dù đang chậm 1 cấp",
+         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy",
          "Bậc S theo chuyên gia, lõi rất mạnh"
         ]
        },
@@ -159,7 +159,7 @@
         "reasons": [
          "Hợp Reroll: hướng này được chấm ưu tiên lõi kinh tế",
          "Lõi kinh tế mạnh, trả tướng mỗi vòng, còn sớm nên nhận được nhiều lần, đang chỉ 1 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều mỗi vòng, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp"
+         "Còn 100 Máu, lõi trả đều mỗi vòng, lấy sớm thì nhận được nhiều lần hơn"
         ]
        }
       ]
@@ -295,7 +295,7 @@
      "reroll": {
       "action": "ĐỔI",
       "slot": 2,
-      "edge": "Dư Âm Ma Thuật + hơn Chỉ Một Con Đường I vì còn 88 Máu, đủ thời gian để lõi tích lũy dần phát huy, dù đang chậm 1 cấp",
+      "edge": "Dư Âm Ma Thuật + hơn Chỉ Một Con Đường I vì còn 88 Máu, đủ thời gian để lõi tích lũy dần phát huy",
       "note": "Đổi ô 3 (Nhất Thống): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Dư Âm Ma Thuật +) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
@@ -312,7 +312,7 @@
         "reasons": [
          "Hợp Reroll: lõi cho sức mạnh giao tranh, hướng này ưu tiên sức mạnh",
          "Đã có 1 lõi kinh tế, cần thêm sức mạnh giao tranh",
-         "Còn 88 Máu, đủ thời gian để lõi tích lũy dần phát huy, dù đang chậm 1 cấp"
+         "Còn 88 Máu, đủ thời gian để lõi tích lũy dần phát huy"
         ]
        },
        {
@@ -503,7 +503,7 @@
      "shared": [
       "Vì 10 vàng, Thực Vật Hấp Thụ được đánh giá cao hơn so với khi không xét trạng thái trận",
       "Ô 1, Ô 3: Tặng Ấn, bạn đang thiếu trang bị (0 hoàn chỉnh, 2 thành phần)",
-      "Ô 1, Ô 3: Còn 100 Máu, đang chậm 1 cấp, lõi cho sức mạnh ngay là lựa chọn an toàn"
+      "Ô 1, Ô 3: Còn 100 Máu, lõi cho sức mạnh ngay là lựa chọn an toàn"
      ],
      "econ": "Nên lên cấp 4 quanh vòng 2-1 · Giữ vàng tới mốc 50 để ăn đủ lãi",
      "sources": [
@@ -534,7 +534,7 @@
         "reasons": [
          "Lõi kinh tế mạnh, lấy sớm thì dùng được nhiều vòng hơn, đang chỉ 10 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
          "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A",
-         "Còn 100 Máu, đang chậm 1 cấp, lõi trả ngay, không phải chờ"
+         "Còn 100 Máu, lõi trả ngay, không phải chờ"
         ]
        },
        {
@@ -1016,7 +1016,7 @@
         "name": "Thông Thoáng",
         "reasons": [
          "Lõi kinh tế mạnh, trả Kinh nghiệm sau mỗi trận nếu hàng chờ trống, còn sớm nên nhận được nhiều lần, đang chỉ 13 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều sau mỗi trận nếu hàng chờ trống, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp",
+         "Còn 100 Máu, lõi trả đều sau mỗi trận nếu hàng chờ trống, lấy sớm thì nhận được nhiều lần hơn",
          "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
         ]
        },
@@ -1026,14 +1026,14 @@
         "reasons": [
          "Tặng Quyền Trượng Thiên Thần, bạn đang thiếu trang bị (0 hoàn chỉnh, 1 thành phần)",
          "Bậc S theo chuyên gia, lõi rất mạnh",
-         "Còn 100 Máu, đang chậm 1 cấp, lõi cho sức mạnh ngay là lựa chọn an toàn"
+         "Còn 100 Máu, lõi cho sức mạnh ngay là lựa chọn an toàn"
         ]
        },
        {
         "slot": 2,
         "name": "Tín Đồ Tiên Hắc Ám",
         "reasons": [
-         "Còn 100 Máu, lõi trả đều mỗi lần chọn gom tiếp tinh chất, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp",
+         "Còn 100 Máu, lõi trả đều mỗi lần chọn gom tiếp tinh chất, lấy sớm thì nhận được nhiều lần hơn",
          "Chủ yếu cho 3 tướng và phần thưởng gom tinh chất, chỉ kèm ít lợi kinh tế, đang chỉ 13 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
          "Mới có 1 tướng Tiên Hắc Ám, cần thêm mới phát huy"
         ]
@@ -1052,7 +1052,7 @@
         "reasons": [
          "Hợp Fast 9: lõi cho Kinh nghiệm, đúng thứ hướng này cần",
          "Lõi kinh tế mạnh, trả Kinh nghiệm sau mỗi trận nếu hàng chờ trống, còn sớm nên nhận được nhiều lần, đang chỉ 13 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều sau mỗi trận nếu hàng chờ trống, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp"
+         "Còn 100 Máu, lõi trả đều sau mỗi trận nếu hàng chờ trống, lấy sớm thì nhận được nhiều lần hơn"
         ]
        },
        {
@@ -1069,7 +1069,7 @@
         "name": "Tín Đồ Tiên Hắc Ám",
         "reasons": [
          "Hợp Fast 9 một phần: chủ yếu cho 3 tướng và phần thưởng gom tinh chất, chỉ kèm ít lợi kinh tế",
-         "Còn 100 Máu, lõi trả đều mỗi lần chọn gom tiếp tinh chất, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp",
+         "Còn 100 Máu, lõi trả đều mỗi lần chọn gom tiếp tinh chất, lấy sớm thì nhận được nhiều lần hơn",
          "Chủ yếu cho 3 tướng và phần thưởng gom tinh chất, chỉ kèm ít lợi kinh tế, đang chỉ 13 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
         ]
        }
@@ -1087,7 +1087,7 @@
         "reasons": [
          "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế",
          "Lõi kinh tế mạnh, trả Kinh nghiệm sau mỗi trận nếu hàng chờ trống, còn sớm nên nhận được nhiều lần, đang chỉ 13 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều sau mỗi trận nếu hàng chờ trống, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp"
+         "Còn 100 Máu, lõi trả đều sau mỗi trận nếu hàng chờ trống, lấy sớm thì nhận được nhiều lần hơn"
         ]
        },
        {
@@ -1104,7 +1104,7 @@
         "name": "Tín Đồ Tiên Hắc Ám",
         "reasons": [
          "Hợp Fast 8: lõi cho 3 tướng và phần thưởng gom tinh chất, hướng này ưu tiên sức mạnh",
-         "Còn 100 Máu, lõi trả đều mỗi lần chọn gom tiếp tinh chất, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp",
+         "Còn 100 Máu, lõi trả đều mỗi lần chọn gom tiếp tinh chất, lấy sớm thì nhận được nhiều lần hơn",
          "Chủ yếu cho 3 tướng và phần thưởng gom tinh chất, chỉ kèm ít lợi kinh tế, đang chỉ 13 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
         ]
        }
@@ -1139,7 +1139,7 @@
         "name": "Tín Đồ Tiên Hắc Ám",
         "reasons": [
          "Hợp Reroll: lõi cho 3 tướng và phần thưởng gom tinh chất, hướng này ưu tiên sức mạnh",
-         "Còn 100 Máu, lõi trả đều mỗi lần chọn gom tiếp tinh chất, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp",
+         "Còn 100 Máu, lõi trả đều mỗi lần chọn gom tiếp tinh chất, lấy sớm thì nhận được nhiều lần hơn",
          "Chủ yếu cho 3 tướng và phần thưởng gom tinh chất, chỉ kèm ít lợi kinh tế, đang chỉ 13 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
         ]
        }
@@ -1505,7 +1505,7 @@
         "slot": 0,
         "name": "Kỳ Vọng Bất Ngờ",
         "reasons": [
-         "Còn 100 Máu, lõi trả đều đầu 2 giai đoạn tới, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp",
+         "Còn 100 Máu, lõi trả đều đầu 2 giai đoạn tới, lấy sớm thì nhận được nhiều lần hơn",
          "Lõi kinh tế nhẹ, trả đều đầu 2 giai đoạn tới, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
          "Chuyên gia chưa xếp bậc lõi này, công cụ đánh giá thận trọng"
         ]
@@ -1515,7 +1515,7 @@
         "name": "Thích Mở Rộng",
         "reasons": [
          "Lõi kinh tế mạnh, trả vàng và Kinh nghiệm sau mỗi trận, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều sau mỗi trận, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp",
+         "Còn 100 Máu, lõi trả đều sau mỗi trận, lấy sớm thì nhận được nhiều lần hơn",
          "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
         ]
        },
@@ -1524,7 +1524,7 @@
         "name": "Tinh Túy Kim Long",
         "reasons": [
          "Lõi kinh tế vừa, nhưng phần lớn giá trị đến sau 6 trận, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, phần nhận ngay ít, phần thưởng chính đến sau 6 trận, dù đang chậm 1 cấp",
+         "Còn 100 Máu, phần nhận ngay ít, phần thưởng chính đến sau 6 trận",
          "Chỉ bậc C theo chuyên gia, lõi yếu"
         ]
        }
@@ -1541,7 +1541,7 @@
         "name": "Kỳ Vọng Bất Ngờ",
         "reasons": [
          "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế",
-         "Còn 100 Máu, lõi trả đều đầu 2 giai đoạn tới, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp",
+         "Còn 100 Máu, lõi trả đều đầu 2 giai đoạn tới, lấy sớm thì nhận được nhiều lần hơn",
          "Lõi kinh tế nhẹ, trả đều đầu 2 giai đoạn tới, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
         ]
        },
@@ -1551,7 +1551,7 @@
         "reasons": [
          "Hợp Fast 9: lõi cho vàng và Kinh nghiệm, đúng thứ hướng này cần",
          "Lõi kinh tế mạnh, trả vàng và Kinh nghiệm sau mỗi trận, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều sau mỗi trận, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp"
+         "Còn 100 Máu, lõi trả đều sau mỗi trận, lấy sớm thì nhận được nhiều lần hơn"
         ]
        },
        {
@@ -1560,7 +1560,7 @@
         "reasons": [
          "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế",
          "Lõi kinh tế vừa, nhưng phần lớn giá trị đến sau 6 trận, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, phần nhận ngay ít, phần thưởng chính đến sau 6 trận, dù đang chậm 1 cấp"
+         "Còn 100 Máu, phần nhận ngay ít, phần thưởng chính đến sau 6 trận"
         ]
        }
       ]
@@ -1576,7 +1576,7 @@
         "name": "Kỳ Vọng Bất Ngờ",
         "reasons": [
          "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế",
-         "Còn 100 Máu, lõi trả đều đầu 2 giai đoạn tới, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp",
+         "Còn 100 Máu, lõi trả đều đầu 2 giai đoạn tới, lấy sớm thì nhận được nhiều lần hơn",
          "Lõi kinh tế nhẹ, trả đều đầu 2 giai đoạn tới, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
         ]
        },
@@ -1586,7 +1586,7 @@
         "reasons": [
          "Hợp Fast 8: lõi cho vàng và Kinh nghiệm, đúng thứ hướng này cần",
          "Lõi kinh tế mạnh, trả vàng và Kinh nghiệm sau mỗi trận, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều sau mỗi trận, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp"
+         "Còn 100 Máu, lõi trả đều sau mỗi trận, lấy sớm thì nhận được nhiều lần hơn"
         ]
        },
        {
@@ -1595,7 +1595,7 @@
         "reasons": [
          "Hợp Fast 8: lõi cho trang bị Tạo Tác, hướng này ưu tiên sức mạnh",
          "Lõi kinh tế vừa, nhưng phần lớn giá trị đến sau 6 trận, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, phần nhận ngay ít, phần thưởng chính đến sau 6 trận, dù đang chậm 1 cấp"
+         "Còn 100 Máu, phần nhận ngay ít, phần thưởng chính đến sau 6 trận"
         ]
        }
       ]
@@ -1611,7 +1611,7 @@
         "name": "Kỳ Vọng Bất Ngờ",
         "reasons": [
          "Reroll ưu tiên lõi sức mạnh hơn lõi kinh tế",
-         "Còn 100 Máu, lõi trả đều đầu 2 giai đoạn tới, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp",
+         "Còn 100 Máu, lõi trả đều đầu 2 giai đoạn tới, lấy sớm thì nhận được nhiều lần hơn",
          "Lõi kinh tế nhẹ, trả đều đầu 2 giai đoạn tới, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
         ]
        },
@@ -1630,7 +1630,7 @@
         "reasons": [
          "Hợp Reroll: lõi cho trang bị Tạo Tác, hướng này ưu tiên sức mạnh",
          "Lõi kinh tế vừa, nhưng phần lớn giá trị đến sau 6 trận, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, phần nhận ngay ít, phần thưởng chính đến sau 6 trận, dù đang chậm 1 cấp"
+         "Còn 100 Máu, phần nhận ngay ít, phần thưởng chính đến sau 6 trận"
         ]
        }
       ]
@@ -1778,7 +1778,7 @@
         "name": "Hàng Chờ Pandora",
         "reasons": [
          "Hợp Reroll một phần: chủ yếu cho đổi tướng ở hàng chờ mỗi vòng, chỉ kèm ít vàng",
-         "Còn 73 Máu, lõi tiện ích dùng mỗi vòng, lấy sớm thì dùng được lâu hơn, dù đang chậm 1 cấp"
+         "Còn 73 Máu, lõi tiện ích dùng mỗi vòng, lấy sớm thì dùng được lâu hơn"
         ]
        },
        {
@@ -1787,7 +1787,7 @@
         "reasons": [
          "Hợp Reroll: hướng này cần sức mạnh giao tranh ngay",
          "Đã có 1 lõi kinh tế, cần thêm sức mạnh giao tranh",
-         "Còn 73 Máu, đang chậm 1 cấp, lõi cho sức mạnh ngay là lựa chọn an toàn"
+         "Còn 73 Máu, lõi cho sức mạnh ngay là lựa chọn an toàn"
         ]
        },
        {
@@ -1796,7 +1796,7 @@
         "reasons": [
          "Hợp Reroll: hướng này được chấm ưu tiên lõi kinh tế",
          "Lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi, nhưng đang 55 vàng, đã đủ 5 lãi",
-         "Còn 73 Máu, đang chậm 1 cấp, lõi trả ngay, không phải chờ"
+         "Còn 73 Máu, lõi trả ngay, không phải chờ"
         ]
        }
       ]
@@ -2006,14 +2006,14 @@
         "slot": 0,
         "name": "NHẮM MẮT CHƠI BỪA",
         "reasons": [
-         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy, dù đang chậm 1 cấp"
+         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy"
         ]
        },
        {
         "slot": 1,
         "name": "Đường Ra Trận",
         "reasons": [
-         "Còn 100 Máu, phần nhận ngay ít, phần thưởng chính đến sau khi gây đủ sát thương lên người chơi, dù đang chậm 1 cấp",
+         "Còn 100 Máu, phần nhận ngay ít, phần thưởng chính đến sau khi gây đủ sát thương lên người chơi",
          "Chủ yếu cho 1 tướng 2 sao và rương tướng, trang bị về sau, chỉ kèm ít lợi kinh tế, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
         ]
        },
@@ -2022,7 +2022,7 @@
         "name": "Thương Vụ Khó Xơi",
         "reasons": [
          "Lõi kinh tế mạnh, trả vàng mỗi vòng chọn tướng chung, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều mỗi vòng chọn tướng chung, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp"
+         "Còn 100 Máu, lõi trả đều mỗi vòng chọn tướng chung, lấy sớm thì nhận được nhiều lần hơn"
         ]
        }
       ]
@@ -2038,7 +2038,7 @@
         "name": "NHẮM MẮT CHƠI BỪA",
         "reasons": [
          "Fast 9 cần ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng",
-         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy, dù đang chậm 1 cấp"
+         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy"
         ]
        },
        {
@@ -2046,7 +2046,7 @@
         "name": "Đường Ra Trận",
         "reasons": [
          "Hợp Fast 9 một phần: chủ yếu cho 1 tướng 2 sao và rương tướng, trang bị về sau, chỉ kèm ít lợi kinh tế",
-         "Còn 100 Máu, phần nhận ngay ít, phần thưởng chính đến sau khi gây đủ sát thương lên người chơi, dù đang chậm 1 cấp",
+         "Còn 100 Máu, phần nhận ngay ít, phần thưởng chính đến sau khi gây đủ sát thương lên người chơi",
          "Chủ yếu cho 1 tướng 2 sao và rương tướng, trang bị về sau, chỉ kèm ít lợi kinh tế, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
         ]
        },
@@ -2056,7 +2056,7 @@
         "reasons": [
          "Hợp Fast 9: lõi cho vàng, đúng thứ hướng này cần",
          "Lõi kinh tế mạnh, trả vàng mỗi vòng chọn tướng chung, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều mỗi vòng chọn tướng chung, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp"
+         "Còn 100 Máu, lõi trả đều mỗi vòng chọn tướng chung, lấy sớm thì nhận được nhiều lần hơn"
         ]
        }
       ]
@@ -2072,7 +2072,7 @@
         "name": "NHẮM MẮT CHƠI BỪA",
         "reasons": [
          "Hợp Fast 8: lõi cho sức mạnh giao tranh, hướng này ưu tiên sức mạnh",
-         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy, dù đang chậm 1 cấp"
+         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy"
         ]
        },
        {
@@ -2080,7 +2080,7 @@
         "name": "Đường Ra Trận",
         "reasons": [
          "Hợp Fast 8: lõi cho 1 tướng 2 sao và rương tướng, trang bị về sau, hướng này ưu tiên sức mạnh",
-         "Còn 100 Máu, phần nhận ngay ít, phần thưởng chính đến sau khi gây đủ sát thương lên người chơi, dù đang chậm 1 cấp",
+         "Còn 100 Máu, phần nhận ngay ít, phần thưởng chính đến sau khi gây đủ sát thương lên người chơi",
          "Chủ yếu cho 1 tướng 2 sao và rương tướng, trang bị về sau, chỉ kèm ít lợi kinh tế, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
         ]
        },
@@ -2090,7 +2090,7 @@
         "reasons": [
          "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế",
          "Lõi kinh tế mạnh, trả vàng mỗi vòng chọn tướng chung, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều mỗi vòng chọn tướng chung, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp"
+         "Còn 100 Máu, lõi trả đều mỗi vòng chọn tướng chung, lấy sớm thì nhận được nhiều lần hơn"
         ]
        }
       ]
@@ -2106,7 +2106,7 @@
         "name": "NHẮM MẮT CHƠI BỪA",
         "reasons": [
          "Hợp Reroll: lõi cho sức mạnh giao tranh, hướng này ưu tiên sức mạnh",
-         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy, dù đang chậm 1 cấp"
+         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy"
         ]
        },
        {
@@ -2114,7 +2114,7 @@
         "name": "Đường Ra Trận",
         "reasons": [
          "Hợp Reroll: lõi cho 1 tướng 2 sao và rương tướng, trang bị về sau, hướng này ưu tiên sức mạnh",
-         "Còn 100 Máu, phần nhận ngay ít, phần thưởng chính đến sau khi gây đủ sát thương lên người chơi, dù đang chậm 1 cấp",
+         "Còn 100 Máu, phần nhận ngay ít, phần thưởng chính đến sau khi gây đủ sát thương lên người chơi",
          "Chủ yếu cho 1 tướng 2 sao và rương tướng, trang bị về sau, chỉ kèm ít lợi kinh tế, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
         ]
        },
@@ -2124,7 +2124,7 @@
         "reasons": [
          "Hợp Reroll: lõi cho vàng, đúng thứ hướng này cần",
          "Lõi kinh tế mạnh, trả vàng mỗi vòng chọn tướng chung, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều mỗi vòng chọn tướng chung, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp"
+         "Còn 100 Máu, lõi trả đều mỗi vòng chọn tướng chung, lấy sớm thì nhận được nhiều lần hơn"
         ]
        }
       ]
@@ -2415,7 +2415,7 @@
      "reroll": {
       "action": "ĐỔI",
       "slot": 0,
-      "edge": "Giữ Vững Hàng Ngũ hơn hẳn Đầu Tư++ vì hướng này cần sức mạnh giao tranh ngay",
+      "edge": "Giữ Vững Hàng Ngũ gần ngang Khảm Bảo Thạch II — chọn theo đội hình của bạn",
       "note": "Đổi ô 1 (Đầu Tư++): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Giữ Vững Hàng Ngũ) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
@@ -2439,7 +2439,7 @@
         "slot": 2,
         "name": "Khảm Bảo Thạch II",
         "reasons": [
-         "Không hợp Reroll: lõi thiên sát thương phép, còn Xayah của bạn dùng sát thương vật lý",
+         "Hợp Reroll: hướng này cần sức mạnh giao tranh ngay",
          "Đã có 1 lõi kinh tế, cần thêm sức mạnh giao tranh"
         ]
        }
@@ -2464,7 +2464,7 @@
    "out": {
     "strip": {
      "shared": [
-      "Ô 1, Ô 3: Còn 100 Máu, lõi trả đều mỗi vòng, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp",
+      "Ô 1, Ô 3: Còn 100 Máu, lõi trả đều mỗi vòng, lấy sớm thì nhận được nhiều lần hơn",
       "Ô 1, Ô 2: Bậc S theo chuyên gia, lõi rất mạnh"
      ],
      "econ": "Nên lên cấp 4 quanh vòng 2-1 · Giữ vàng tới mốc 50 để ăn đủ lãi",
@@ -2493,7 +2493,7 @@
         "slot": 1,
         "name": "Trượng Đại Thiên Sứ",
         "reasons": [
-         "Còn 100 Máu, đang chậm 1 cấp, lõi cho sức mạnh ngay là lựa chọn an toàn"
+         "Còn 100 Máu, lõi cho sức mạnh ngay là lựa chọn an toàn"
         ]
        },
        {
@@ -2525,7 +2525,7 @@
         "name": "Trượng Đại Thiên Sứ",
         "reasons": [
          "Fast 9 cần ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng",
-         "Còn 100 Máu, đang chậm 1 cấp, lõi cho sức mạnh ngay là lựa chọn an toàn"
+         "Còn 100 Máu, lõi cho sức mạnh ngay là lựa chọn an toàn"
         ]
        },
        {
@@ -2559,7 +2559,7 @@
         "name": "Trượng Đại Thiên Sứ",
         "reasons": [
          "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay",
-         "Còn 100 Máu, đang chậm 1 cấp, lõi cho sức mạnh ngay là lựa chọn an toàn"
+         "Còn 100 Máu, lõi cho sức mạnh ngay là lựa chọn an toàn"
         ]
        },
        {
@@ -2592,7 +2592,7 @@
         "name": "Trượng Đại Thiên Sứ",
         "reasons": [
          "Hợp Reroll: hướng này cần sức mạnh giao tranh ngay",
-         "Còn 100 Máu, đang chậm 1 cấp, lõi cho sức mạnh ngay là lựa chọn an toàn"
+         "Còn 100 Máu, lõi cho sức mạnh ngay là lựa chọn an toàn"
         ]
        },
        {
@@ -2981,7 +2981,7 @@
         "reasons": [
          "Lõi kinh tế mạnh, lấy sớm thì dùng được nhiều vòng hơn, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
          "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A",
-         "Còn 100 Máu, đang chậm 1 cấp, lõi trả ngay, không phải chờ"
+         "Còn 100 Máu, lõi trả ngay, không phải chờ"
         ]
        },
        {
@@ -2989,7 +2989,7 @@
         "name": "Hạ Đo Ván",
         "reasons": [
          "Lõi kinh tế mạnh, trả vàng và Kinh nghiệm sau mỗi trận nếu hàng chờ không có trang bị, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều sau mỗi trận nếu hàng chờ không có trang bị, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp"
+         "Còn 100 Máu, lõi trả đều sau mỗi trận nếu hàng chờ không có trang bị, lấy sớm thì nhận được nhiều lần hơn"
         ]
        },
        {
@@ -3024,7 +3024,7 @@
         "reasons": [
          "Hợp Fast 9: lõi cho vàng và Kinh nghiệm, đúng thứ hướng này cần",
          "Lõi kinh tế mạnh, trả vàng và Kinh nghiệm sau mỗi trận nếu hàng chờ không có trang bị, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều sau mỗi trận nếu hàng chờ không có trang bị, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp"
+         "Còn 100 Máu, lõi trả đều sau mỗi trận nếu hàng chờ không có trang bị, lấy sớm thì nhận được nhiều lần hơn"
         ]
        },
        {
@@ -3041,7 +3041,7 @@
      "fast8": {
       "action": "ĐỔI",
       "slot": 2,
-      "edge": "Hạ Đo Ván hơn hẳn Thực Vật Hấp Thụ vì còn 100 Máu, lõi trả đều sau mỗi trận nếu hàng chờ không có trang bị, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp, dù kém hơn về độ hợp hướng",
+      "edge": "Hạ Đo Ván hơn hẳn Thực Vật Hấp Thụ vì còn 100 Máu, lõi trả đều sau mỗi trận nếu hàng chờ không có trang bị, lấy sớm thì nhận được nhiều lần hơn, dù kém hơn về độ hợp hướng",
       "note": "Đổi ô 3 (Thực Vật Hấp Thụ): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Hạ Đo Ván) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
@@ -3059,7 +3059,7 @@
         "reasons": [
          "Hợp Fast 8: lõi cho vàng và Kinh nghiệm, đúng thứ hướng này cần",
          "Lõi kinh tế mạnh, trả vàng và Kinh nghiệm sau mỗi trận nếu hàng chờ không có trang bị, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều sau mỗi trận nếu hàng chờ không có trang bị, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp"
+         "Còn 100 Máu, lõi trả đều sau mỗi trận nếu hàng chờ không có trang bị, lấy sớm thì nhận được nhiều lần hơn"
         ]
        },
        {
@@ -3485,7 +3485,7 @@
         "slot": 0,
         "name": "Huấn Luyện Cận Vệ",
         "reasons": [
-         "Còn 100 Máu, đang chậm 1 cấp, lõi cho sức mạnh ngay là lựa chọn an toàn"
+         "Còn 100 Máu, lõi cho sức mạnh ngay là lựa chọn an toàn"
         ]
        },
        {
@@ -3493,7 +3493,7 @@
         "name": "Khu Giao Dịch",
         "reasons": [
          "Lõi kinh tế mạnh, trả vàng và lượt làm mới cửa hàng mỗi vòng, còn sớm nên nhận được nhiều lần, đang chỉ 2 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều mỗi vòng, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp",
+         "Còn 100 Máu, lõi trả đều mỗi vòng, lấy sớm thì nhận được nhiều lần hơn",
          "Bậc S theo chuyên gia, lõi rất mạnh"
         ]
        },
@@ -3503,7 +3503,7 @@
         "reasons": [
          "Lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi, đang chỉ 2 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
          "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A",
-         "Còn 100 Máu, đang chậm 1 cấp, lõi trả ngay, không phải chờ"
+         "Còn 100 Máu, lõi trả ngay, không phải chờ"
         ]
        }
       ]
@@ -3519,7 +3519,7 @@
         "name": "Huấn Luyện Cận Vệ",
         "reasons": [
          "Fast 9 cần ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng",
-         "Còn 100 Máu, đang chậm 1 cấp, lõi cho sức mạnh ngay là lựa chọn an toàn"
+         "Còn 100 Máu, lõi cho sức mạnh ngay là lựa chọn an toàn"
         ]
        },
        {
@@ -3528,7 +3528,7 @@
         "reasons": [
          "Không hợp Fast 9: lõi này dành cho Reroll",
          "Lõi kinh tế mạnh, trả vàng và lượt làm mới cửa hàng mỗi vòng, còn sớm nên nhận được nhiều lần, đang chỉ 2 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều mỗi vòng, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp"
+         "Còn 100 Máu, lõi trả đều mỗi vòng, lấy sớm thì nhận được nhiều lần hơn"
         ]
        },
        {
@@ -3553,7 +3553,7 @@
         "name": "Huấn Luyện Cận Vệ",
         "reasons": [
          "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay",
-         "Còn 100 Máu, đang chậm 1 cấp, lõi cho sức mạnh ngay là lựa chọn an toàn"
+         "Còn 100 Máu, lõi cho sức mạnh ngay là lựa chọn an toàn"
         ]
        },
        {
@@ -3587,7 +3587,7 @@
         "name": "Huấn Luyện Cận Vệ",
         "reasons": [
          "Hợp Reroll: hướng này cần sức mạnh giao tranh ngay",
-         "Còn 100 Máu, đang chậm 1 cấp, lõi cho sức mạnh ngay là lựa chọn an toàn"
+         "Còn 100 Máu, lõi cho sức mạnh ngay là lựa chọn an toàn"
         ]
        },
        {
@@ -3596,7 +3596,7 @@
         "reasons": [
          "Hợp Reroll: lõi cho vàng và lượt làm mới cửa hàng, đúng thứ hướng này cần",
          "Lõi kinh tế mạnh, trả vàng và lượt làm mới cửa hàng mỗi vòng, còn sớm nên nhận được nhiều lần, đang chỉ 2 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều mỗi vòng, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp"
+         "Còn 100 Máu, lõi trả đều mỗi vòng, lấy sớm thì nhận được nhiều lần hơn"
         ]
        },
        {
@@ -3970,14 +3970,14 @@
         "name": "Sinh Nhật Đoàn Tụ",
         "reasons": [
          "Lõi kinh tế mạnh, nhưng phần lớn giá trị đến khi lên cấp 9, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, phần nhận ngay ít, phần thưởng chính đến khi lên cấp 9, dù đang chậm 1 cấp"
+         "Còn 100 Máu, phần nhận ngay ít, phần thưởng chính đến khi lên cấp 9"
         ]
        },
        {
         "slot": 1,
         "name": "Bài Học Sơ Khai",
         "reasons": [
-         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy, dù đang chậm 1 cấp",
+         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy",
          "Bậc S theo chuyên gia, lõi rất mạnh"
         ]
        },
@@ -3986,7 +3986,7 @@
         "name": "Cơn Khát Vàng",
         "reasons": [
          "Lõi kinh tế mạnh, trả vàng đầu mỗi giai đoạn, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều đầu mỗi giai đoạn, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp"
+         "Còn 100 Máu, lõi trả đều đầu mỗi giai đoạn, lấy sớm thì nhận được nhiều lần hơn"
         ]
        }
       ]
@@ -4011,7 +4011,7 @@
         "name": "Bài Học Sơ Khai",
         "reasons": [
          "Fast 9 cần ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng",
-         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy, dù đang chậm 1 cấp",
+         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy",
          "Bậc S theo chuyên gia, lõi rất mạnh"
         ]
        },
@@ -4021,7 +4021,7 @@
         "reasons": [
          "Hợp Fast 9: lõi cho vàng, đúng thứ hướng này cần",
          "Lõi kinh tế mạnh, trả vàng đầu mỗi giai đoạn, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều đầu mỗi giai đoạn, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp"
+         "Còn 100 Máu, lõi trả đều đầu mỗi giai đoạn, lấy sớm thì nhận được nhiều lần hơn"
         ]
        }
       ]
@@ -4046,7 +4046,7 @@
         "name": "Bài Học Sơ Khai",
         "reasons": [
          "Hợp Fast 8: lõi cho sức mạnh giao tranh, hướng này ưu tiên sức mạnh",
-         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy, dù đang chậm 1 cấp",
+         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy",
          "Bậc S theo chuyên gia, lõi rất mạnh"
         ]
        },
@@ -4056,7 +4056,7 @@
         "reasons": [
          "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế",
          "Lõi kinh tế mạnh, trả vàng đầu mỗi giai đoạn, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều đầu mỗi giai đoạn, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp"
+         "Còn 100 Máu, lõi trả đều đầu mỗi giai đoạn, lấy sớm thì nhận được nhiều lần hơn"
         ]
        }
       ]
@@ -4081,7 +4081,7 @@
         "name": "Bài Học Sơ Khai",
         "reasons": [
          "Hợp Reroll: lõi cho sức mạnh giao tranh, hướng này ưu tiên sức mạnh",
-         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy, dù đang chậm 1 cấp",
+         "Còn 100 Máu, đủ thời gian để lõi tích lũy dần phát huy",
          "Bậc S theo chuyên gia, lõi rất mạnh"
         ]
        },
@@ -4091,7 +4091,7 @@
         "reasons": [
          "Hợp Reroll: lõi cho vàng, đúng thứ hướng này cần",
          "Lõi kinh tế mạnh, trả vàng đầu mỗi giai đoạn, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Còn 100 Máu, lõi trả đều đầu mỗi giai đoạn, lấy sớm thì nhận được nhiều lần hơn, dù đang chậm 1 cấp"
+         "Còn 100 Máu, lõi trả đều đầu mỗi giai đoạn, lấy sớm thì nhận được nhiều lần hơn"
         ]
        }
       ]

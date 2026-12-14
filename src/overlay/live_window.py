@@ -19,7 +19,7 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 
 from ..replay import overlay, theme
 from ..replay.overlay import OverlayMode
-from ..replay.viewmodel import apply_plan, build_card_labels, build_view, plan_marks
+from ..replay.viewmodel import apply_plan, build_card_labels, build_view, plan_marks, plan_strip
 
 
 class LiveOverlay(QtWidgets.QWidget):
@@ -82,7 +82,7 @@ class LiveOverlay(QtWidgets.QWidget):
         slots, verdict = apply_plan(slots, verdict, self._event, self.plan_choice)
         marks = plan_marks(self._event) if self.plan_choice is None else []
         self._advice = (slots, verdict, build_card_labels(self._event), marks)
-        return strip
+        return plan_strip(strip, self.plan_choice)
 
     def set_plan(self, plan_key: str | None) -> None:
         """Tu cum nut: doi huong, giu qua cac man sau toi khi bam doi."""
