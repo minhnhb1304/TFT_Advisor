@@ -2,10 +2,11 @@
 
     check(output, inputs) -> list[Violation]        # rong = qua cong; khong goi mang, khong doc file
 
-Dau ra: {"cards":[{"slot":0,"lines":[{"text","ids"}]}], "shared":{"lines":[..]}, "econ":{..}, "note":{..},
-         "edge":{"tail","ids"}}. Moi dong nhac toi da 2 id (O4) - moi id khong khoa dung 1 lan trong khoi.
-G1 luoc do (<= max_lines, id la/khoa/lap/thieu)  G2 so  G3 ten  G4 tieu chi  G5 dau  G6 so sanh (duoi)
-G7 tu cam  G8 do dai. Truot -> thay the CA KHOI do bang cau mau (`failed_blocks`), khong sua mot phan.
+Dau ra v4: {"context":{"text","ids"}, "cards":[{"slot":0,"text","ids"}], "edge":{"tail","ids"}} - moi khoi MOT cau
+trich MOI id khong khoa dung 1 lan.
+G1 luoc do (id la/khoa/lap/thieu, o chung phai noi ro)  G2 so  G3 ten  G4 tieu chi  G5 dau  G6 so sanh (duoi)
+G7 tu cam  G8 do dai theo SO TIENG (inputs.Block.max_words / EDGE_WORDS). Truot -> thay the CA KHOI do bang cau mau
+(`failed_blocks`), khong sua mot phan.
 """
 
 from __future__ import annotations
@@ -17,13 +18,12 @@ from typing import Any
 
 from ..knowledge import vi_names
 from .catalogue import AMBIGUOUS_NAMES, BANNED, CRITERIA, LEVEL_WORDS, NEGATION, NEGATIVE_PHRASES, PLAN_NAMES, spec
-from .inputs import GateInput, Idea
+from .inputs import CONTEXT, EDGE_WORDS, GateInput, Idea, words
 
-TOP_KEYS = {"shared": "sh", "econ": "ec", "note": "nt"}
 NAME_SLOTS = ("name", "runner", "partner", "trait", "plan")
 NUMBER = re.compile(r"\d+\s?[-–]\s?\d+|\d+(?:[.,]\d+)?")
 FAST = re.compile(r"Fast\s?\d")
-MAX_MERGE = 2                  # mot dong gop toi da 2 y (O4 sua 2026-12-14)
+OWNER_WORD = re.compile(r"\bô\b", re.IGNORECASE)      # cau boi canh ghi o nao: "Ô 1, Ô 2"
 
 
 @dataclass(frozen=True)
@@ -71,75 +71,68 @@ def names_of(idea: Idea) -> set[str]:
     return found
 
 
-def _read(output: Any, inp: GateInput, out: list[Violation]) -> dict[str, list[tuple[str, Any]]]:
-    """Doc luoc do -> {khoi: [(text, ids)]}; sai luoc do -> G1."""
-    lines: dict[str, list[tuple[str, Any]]] = {}
+def _read(output: Any, inp: GateInput, out: list[Violation]) -> dict[str, tuple[str, Any]]:
+    """Doc luoc do -> {khoi: (text, ids)}; sai luoc do -> G1."""
+    sentences: dict[str, tuple[str, Any]] = {}
 
-    def lines_of(where: str, rows: Any) -> None:
-        if not isinstance(rows, list) or not all(isinstance(r, dict) and isinstance(r.get("text"), str)
-                                                 and isinstance(r.get("ids"), list) for r in rows):
-            out.append(Violation("G1", where, "lines phai la [{text, ids}]"))
+    def sentence(where: str, item: Any, field: str) -> None:
+        if not isinstance(item, dict) or not isinstance(item.get(field), str) or not isinstance(item.get("ids"), list):
+            out.append(Violation("G1", where, f"phai la {{{field}, ids}}"))
             return
-        lines[where] = [(r["text"].strip(), r["ids"]) for r in rows]
+        sentences[where] = (item[field].strip(), item["ids"])
 
     if not isinstance(output, dict):
         out.append(Violation("G1", "-", "dau ra khong phai object JSON"))
-        return lines
-    for key in output.keys() - {"cards", "edge", *TOP_KEYS}:
+        return sentences
+    for key in output.keys() - {"cards", "edge", "context"}:
         out.append(Violation("G1", "-", f"khoa la: {key}"))
     for item in output.get("cards") or []:
         if not isinstance(item, dict) or f"c{item.get('slot')}" not in inp.blocks:
             out.append(Violation("G1", "-", f"the la: {item!r:.60}"))
             continue
-        lines_of(f"c{item['slot']}", item.get("lines"))
-    for name, key in TOP_KEYS.items():
-        if name in output:
-            lines_of(key, (output[name] or {}).get("lines") if isinstance(output[name], dict) else None)
-    return lines
+        sentence(f"c{item['slot']}", item, "text")
+    if "context" in output:
+        sentence(CONTEXT, output["context"], "text")
+    return sentences
 
 
-def _check_lines(where: str, rows: list[tuple[str, Any]], ideas: dict[str, Idea], sendable: tuple[Idea, ...],
-                 max_lines: int, max_chars: int, out: list[Violation], *, extra_names: set[str] = frozenset(),
-                 level: str = "") -> None:
+def _check_sentence(where: str, text: str, ids: list[Any], ideas: dict[str, Idea], sendable: tuple[Idea, ...],
+                    max_words: int, out: list[Violation], *, extra_names: set[str] = frozenset(),
+                    level: str = "") -> None:
     v = lambda rule, msg: out.append(Violation(rule, where, msg))  # noqa: E731
-    if len(rows) > max_lines:
-        v("G1", f"{len(rows)} dong > {max_lines}")
+    if not text:
+        v("G1", "cau rong")
+    if not ids:
+        v("G1", f"cau khong trich id: {text[:40]!r}")
     cited: dict[str, int] = {}
-    for text, ids in rows:
-        if not text:
-            v("G1", "dong rong")
-        if not ids:
-            v("G1", f"dong khong trich id: {text[:40]!r}")
-        if len(ids) > MAX_MERGE:
-            v("G1", f"dong gop {len(ids)} y > {MAX_MERGE}: {text[:40]!r}")
-        for i in ids:
-            if not isinstance(i, str) or i not in ideas:
-                v("G1", f"id la: {i!r}")
-            elif ideas[i].locked:
-                v("G1", f"id khoa: {i}")
-            else:
-                cited[i] = cited.get(i, 0) + 1
+    for i in ids:
+        if not isinstance(i, str) or i not in ideas:
+            v("G1", f"id la: {i!r}")
+        elif ideas[i].locked:
+            v("G1", f"id khoa: {i}")
+        else:
+            cited[i] = cited.get(i, 0) + 1
     for i in sendable:
         if cited.get(i.id, 0) != 1:
             v("G1", f"{i.id} duoc nhac {cited.get(i.id, 0)} lan (can dung 1)")
-    for text, ids in rows:
-        used = [ideas[i] for i in ids if isinstance(i, str) and i in ideas and not ideas[i].locked]
-        if used:
-            _check_line(where, text, used, max_chars, out, extra_names, level)
+    used = [ideas[i] for i in ids if isinstance(i, str) and i in ideas and not ideas[i].locked]
+    if used:
+        _check_text(where, text, used, max_words, out, extra_names, level)
 
 
-def _check_line(where: str, text: str, used: list[Idea], max_chars: int, out: list[Violation],
+def _check_text(where: str, text: str, used: list[Idea], max_words: int, out: list[Violation],
                 extra_names: set[str], level: str) -> None:
     v = lambda rule, msg: out.append(Violation(rule, where, f"{msg} | {text[:60]}"))  # noqa: E731
     found, clean = scrub(text)
     want_names = set().union(*(names_of(i) for i in used))
     own = " ".join(i.text for i in used)
-    lens = sorted((len(i.text) for i in used), reverse=True)
-    # cau mau da dai hon tran thi cho phep ~+15% theo y DAI NHAT; gop 2 y thi cong them nua y ngan hon
-    limit = max(max_chars, int(lens[0] * 1.15 + (0.5 * lens[1] if len(lens) > 1 else 0)))
-    if len(text) > limit:
-        v("G8", f"{len(text)} ky tu > {limit}")
-    have, want = numbers(text), set().union(*(numbers(i.text) for i in used))
+    if words(text) > max_words:
+        v("G8", f"{words(text)} tieng > {max_words}: cat it nhat {words(text) - max_words} tieng, nhung giu moi so va ten")
+    prefixes = [i.prefix for i in used if i.prefix]
+    if prefixes and not OWNER_WORD.search(clean):
+        v("G1", f"y chi dung cho mot so o ({prefixes[0]}) nhung cau khong noi ro o nao")
+    have = numbers(text)
+    want = set().union(*(numbers(i.text) for i in used)) | set().union(*(numbers(p) for p in prefixes))
     if have - want:
         v("G2", f"so khong co trong y: {sorted(have - want)}")
     if want - have:
@@ -168,17 +161,18 @@ def _check_line(where: str, text: str, used: list[Idea], max_chars: int, out: li
 
 def check(output: Any, inp: GateInput) -> list[Violation]:
     out: list[Violation] = []
-    lines = _read(output, inp, out)
+    sentences = _read(output, inp, out)
     for key, block in inp.blocks.items():
         if not block.sendable:
-            if key in lines:
+            if key in sentences:
                 out.append(Violation("G1", key, "khoi chi co y khoa, khong duoc viet lai"))
             continue
-        if key not in lines:
-            out.append(Violation("G1", key, "thieu khoi"))
+        if key not in sentences:
+            if not any(v.where == key for v in out):
+                out.append(Violation("G1", key, "thieu khoi"))
             continue
-        _check_lines(key, lines[key], {i.id: i for i in block.ideas}, block.sendable, block.max_lines,
-                     inp.max_line_chars, out)
+        text, ids = sentences[key]
+        _check_sentence(key, text, ids, {i.id: i for i in block.ideas}, block.sendable, block.max_words, out)
     edge, got = inp.edge, output.get("edge") if isinstance(output, dict) else None
     if edge is None or not edge.sendable:
         if got is not None:
@@ -187,6 +181,6 @@ def check(output: Any, inp: GateInput) -> list[Violation]:
         out.append(Violation("G1", "edge", "can {tail, ids}"))
     else:
         head_names = scrub(edge.head)[0]
-        _check_lines("edge", [(got["tail"].strip(), got["ids"])], {i.id: i for i in edge.ideas}, edge.ideas, 1,
-                     inp.max_line_chars, out, extra_names=head_names, level=edge.level)
+        _check_sentence("edge", got["tail"].strip(), got["ids"], {i.id: i for i in edge.ideas}, edge.ideas, EDGE_WORDS,
+                        out, extra_names=head_names, level=edge.level)
     return out

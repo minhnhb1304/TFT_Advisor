@@ -48,7 +48,7 @@ def test_bad_json_is_repaired_once_with_the_violation_list():
 
 def test_gate_violation_is_listed_in_the_repair_prompt_then_passes():
     bad = good()
-    bad["cards"][0]["lines"][0]["text"] = "Hợp Fast 8 vì cần sức mạnh giao tranh ngay, dù mới có 7 vàng"
+    bad["cards"][0]["text"] = bad["cards"][0]["text"].replace("1 vàng", "7 vàng")
     call = scripted(json.dumps(bad), json.dumps(good()))
     res = Rephraser("m1", call=call).run(make_input())
     assert res.first_violations and res.first_failed == ["c0"] and res.passed and res.failed == []
@@ -78,7 +78,7 @@ def test_other_errors_and_exhausted_models_raise():
 
 def test_prompt_carries_payload_and_rules_in_vietnamese():
     prompt = build_prompt(make_input())
-    assert "c0i0" in prompt and "diễn đạt lại" in prompt.lower() and "Máu" in prompt and "max_line_chars" in prompt
+    assert "c0i0" in prompt and "diễn đạt lại" in prompt.lower() and "Máu" in prompt and "max_words" in prompt
     assert parse('```json\n{"a": 1}\n```') == {"a": 1} and parse("oops") is None
 
 
@@ -87,7 +87,7 @@ def test_cache_key_depends_on_payload_prompt_version_and_model(tmp_path):
     base = cache.cache_key(p, "v1", "m")
     assert base == cache.cache_key(json.loads(json.dumps(p)), "v1", "m")
     assert len({base, cache.cache_key(p, "v2", "m"), cache.cache_key(p, "v1", "n"),
-                cache.cache_key({**p, "max_line_chars": 10}, "v1", "m")}) == 4
+                cache.cache_key({**p, "extra": 10}, "v1", "m")}) == 4
     cache.save("t", {base: {"output": {}}}, tmp_path)
     assert cache.load("t", tmp_path) == {base: {"output": {}}} and cache.load("missing", tmp_path) == {}
     assert not list(tmp_path.glob("*.tmp"))
@@ -106,9 +106,11 @@ def test_default_max_repairs_is_one_and_settings_expose_live_options():
     assert cfg["live_max_repairs"] == 0 and cfg["live_cards"] == "top"
 
 
-def test_prompt_is_v3_and_tells_the_model_to_copy_numbers():
+def test_prompt_is_v4_one_sentence_per_block_and_tells_the_model_to_copy_numbers():
     from src.phrasing.client import PROMPT_VERSION
-    assert PROMPT_VERSION == "v3" and "NGUYÊN VĂN" in build_prompt(make_input())
+    prompt = build_prompt(make_input())
+    assert PROMPT_VERSION == "v4" and "NGUYÊN VĂN" in prompt and "MỘT câu" in prompt
+    assert "TỐI ĐA 2 ý" not in prompt and "max_lines" not in prompt
 
 
 # --- nhieu key (moi key 1 project, han muc ngay rieng) ------------------------

@@ -2,7 +2,8 @@
 
 `build_input` dung tu mot man replay da qua `build_view` + `apply_plan` (dung nhu nguoi choi thay): moi dong
 hien thi -> `ideas.lookup*` -> cac `Part`; moi Part la mot y co id. Id: `c<o>i<n>` (the o), `shi<n>` (dai chung),
-`eci<n>` (kinh te tren dai), `nti<n>` (ghi chu doi/chon), `edi<n>` (duoi cau so sanh).
+`eci<n>` (kinh te tren dai), `edi<n>` (duoi cau so sanh). Cau truc v4: khoi `cx` (boi canh) GOP dai chung + kinh
+te thanh MOT cau; moi the MOT cau; ghi chu doi/chon (`nt`) khong con gui - hien nguyen van.
 
 QUYET DINH khoa (documented): y khoa (catalogue.locked / kind la / raw / slot `note`/`idea`) KHONG gui cho LLM.
 Lop hien thi chen nguyen van; cong kiem coi viec LLM nhac id khoa la loi. Cau so sanh: phan dau (ten the +
@@ -18,10 +19,18 @@ from typing import Any
 from ..decision import ideas
 from .catalogue import spec
 
-MAX_LINES = 3
-MAX_LINE_CHARS = 90
+CONTEXT = "cx"                # khoi boi canh: y chung (sh) + kinh te (ec) cua dai trang thai
+CONTEXT_WORDS = 25            # tran so tieng (tu cach nhau bang khoang trang) cua cau boi canh
+CARD_WORDS = 35               # tran cua cau mot the
+CARD_SLACK = 2                # the: <= tong so tieng cac y duoc trich + SLACK, khong qua CARD_WORDS
+EDGE_WORDS = 12               # tran cua duoi cau so sanh
 HEAD_KINDS = {"edge_subject", "edge_lead_near", "edge_lead_far", "edge_close"}
 LEVELS = {"edge_close": "close", "edge_lead_near": "near", "edge_lead_far": "far"}
+
+
+def words(text: str) -> int:
+    """So tieng (am tiet) tieng Viet = so tu cach nhau bang khoang trang."""
+    return len(text.split())
 
 
 @dataclass(frozen=True)
@@ -31,7 +40,7 @@ class Idea:
     text: str
     slots: dict[str, Any] = field(default_factory=dict)
     line: int = 0                 # chi so dong hien thi goc trong khoi
-    prefix: str = ""              # "Ô 1, Ô 3" cua dong chung cua dai (lop hien thi tu ghep lai)
+    prefix: str = ""              # "Ô 1, Ô 3" cua dong chung cua dai: cau boi canh phai noi ro cac o nay
 
     @property
     def locked(self) -> bool:
@@ -40,13 +49,19 @@ class Idea:
 
 @dataclass(frozen=True)
 class Block:
-    key: str                      # c0 / c1 / c2 / sh / ec / nt
+    key: str                      # c0 / c1 / c2 / cx
     ideas: tuple[Idea, ...]
-    max_lines: int = MAX_LINES
 
     @property
     def sendable(self) -> tuple[Idea, ...]:
         return tuple(i for i in self.ideas if not i.locked)
+
+    @property
+    def max_words(self) -> int:
+        """Tran so tieng cua MOT cau cua khoi: boi canh co dinh; the = tong tieng cac y duoc trich + SLACK, toi da CARD_WORDS."""
+        if self.key == CONTEXT:
+            return CONTEXT_WORDS
+        return min(CARD_WORDS, sum(words(i.text) for i in self.sendable) + CARD_SLACK)
 
 
 @dataclass(frozen=True)
@@ -64,34 +79,29 @@ class Edge:
 class GateInput:
     blocks: dict[str, Block]
     edge: Edge | None = None
-    max_line_chars: int = MAX_LINE_CHARS
 
     def payload(self) -> dict[str, Any]:
-        """Phan gui cho LLM: chi cac y KHONG khoa (id, kind, chu mau) + so dong toi da."""
+        """Phan gui cho LLM: chi cac y KHONG khoa (id, kind, chu mau; `slots` neu y chi dung cho mot so o) + tran so tieng."""
         def row(i: Idea) -> dict[str, str]:
-            return {"id": i.id, "kind": i.kind, "text": i.text}
+            return {"id": i.id, "kind": i.kind, "text": i.text, **({"slots": i.prefix} if i.prefix else {})}
 
-        out: dict[str, Any] = {"max_line_chars": self.max_line_chars, "blocks": {}}
+        out: dict[str, Any] = {"blocks": {}}
         for key, b in self.blocks.items():
             if b.sendable:
-                out["blocks"][key] = {"max_lines": b.max_lines, "ideas": [row(i) for i in b.sendable]}
+                out["blocks"][key] = {"max_words": b.max_words, "input_words": sum(words(i.text) for i in b.sendable),
+                                      "ideas": [row(i) for i in b.sendable]}
         if self.edge and self.edge.sendable:
-            out["edge"] = {"level": self.edge.level, "head": self.edge.head, "ideas": [row(i) for i in self.edge.ideas]}
+            out["edge"] = {"level": self.edge.level, "head": self.edge.head, "max_words": EDGE_WORDS,
+                           "ideas": [row(i) for i in self.edge.ideas]}
         return out
 
 
-def _idea_rows(prefix: str, found: list[tuple[str, ideas.Line, str]]) -> tuple[Idea, ...]:
+def _idea_rows(prefix: str, found: list[tuple[str, ideas.Line, str]], first_line: int = 0) -> tuple[Idea, ...]:
     out: list[Idea] = []
-    for li, (shown, line, owner) in enumerate(found):
+    for li, (shown, line, owner) in enumerate(found, first_line):
         parts = line.parts if str(line) == shown else (ideas.Part(ideas.RAW, shown),)   # chu lech -> khoa
         out.extend(Idea(f"{prefix}i{len(out)}", p.kind, str(p), dict(p.slots), li, owner) for p in parts)
     return tuple(out)
-
-
-def _block(key: str, found: list[tuple[str, ideas.Line, str]]) -> Block:
-    rows = _idea_rows(key, found)
-    locked_lines = len({i.line for i in rows if i.locked})
-    return Block(key, rows, max(1, max(MAX_LINES, len(found)) - locked_lines))
 
 
 def _owner(text: str) -> tuple[str, str]:
@@ -118,10 +128,11 @@ def top_slot(slots: list[Any]) -> int | None:
 
 
 def build_input(event: Any, strip: Any, verdict: Any, slots: list[Any], plan_key: str | None,
-                max_line_chars: int = MAX_LINE_CHARS, cards: str = "all") -> GateInput:
+                cards: str = "all") -> GateInput:
     """Man replay (event + strip/verdict/slots sau `apply_plan(.., plan_key)`) -> `GateInput`.
 
-    cards="top" (live): chi gui the dung dau + cau so sanh; khoi khac giu cau mau, cong kiem khong doi id cua chung."""
+    cards="top" (live): chi gui the dung dau + cau so sanh; khoi khac (ke ca boi canh) giu cau mau.
+    Ghi chu doi/chon (`verdict.note`) va canh bao khong bao gio gui: hien nguyen van."""
     from ..replay.review import _ranking  # noqa: PLC0415 - tang hien thi, import tre cho nhe
 
     def entries(key: str | None) -> dict[str, Any]:
@@ -133,7 +144,7 @@ def build_input(event: Any, strip: Any, verdict: Any, slots: list[Any], plan_key
         entry = entries(plan_key).get(s.api_name)
         found = [(t, ideas.lookup(entry, t), "") for t in s.reasons]
         if found:
-            blocks[f"c{s.slot}"] = _block(f"c{s.slot}", found)
+            blocks[f"c{s.slot}"] = Block(f"c{s.slot}", _idea_rows(f"c{s.slot}", found))
     general = list(entries(None).values())
     note_part = getattr(event, "state_note", "")
     shared = []
@@ -142,16 +153,11 @@ def build_input(event: Any, strip: Any, verdict: Any, slots: list[Any], plan_key
         line = (ideas.chunks(note_part)[0] if text == note_part and isinstance(note_part, ideas.Part)
                 else ideas.lookup_any(general, text))
         shared.append((body, line, owner))
-    if shared:
-        blocks["sh"] = _block("sh", shared)
-    if strip.econ:
-        blocks["ec"] = _block("ec", [(str(c), c, "") for c in ideas.chunks(strip.econ)])
-    if verdict.note:
-        reroll = getattr(getattr(event, "bundle", None), "reroll", None)
-        note = ideas.lookup_note(reroll, verdict.note)
-        blocks["nt"] = _block("nt", [(str(verdict.note), note, "")])
+    econ = [(str(c), c, "") for c in ideas.chunks(strip.econ)] if strip.econ else []
+    if shared or econ:                              # boi canh = y chung + kinh te, mot cau
+        blocks[CONTEXT] = Block(CONTEXT, _idea_rows("sh", shared) + _idea_rows("ec", econ, len(shared)))
     edge = _edge(verdict)
     if cards == "top":
         top = top_slot(slots)
         blocks = {k: b for k, b in blocks.items() if k == f"c{top}"}
-    return GateInput(blocks, edge, max_line_chars)
+    return GateInput(blocks, edge)

@@ -36,22 +36,26 @@ def make_input() -> GateInput:
     ))
     weak = Block("c1", (Idea("c1i0", "base_tier_b", "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"),
                         Idea("c1i1", "base_measured", "Hạng trung bình 3,45 qua 120 ván", {})))
+    context = Block("cx", (
+        Idea("shi0", "tempo_hp", "Còn 88 Máu", {"hp": 88}),
+        Idea("shi1", "base_tier_a", "Bậc A theo chuyên gia", {}, 1, "Ô 1, Ô 3"),
+        Idea("eci0", "advice_level_target", "Nên lên cấp 6 quanh vòng 3-2", {}, 2)))
     edge = Edge("far", "Chờ Đợi Xứng Đáng hơn hẳn Bài Học Sơ Khai", (
         Idea("edi0", "edge_why_base_tier", "bậc cao hơn (A so với B)"),
         Idea("edi1", "edge_trade_econ_fit", "kinh tế")))
-    return GateInput({"c0": card, "c1": weak}, edge)
+    return GateInput({"c0": card, "c1": weak, "cx": context}, edge)
 
 
 def good() -> dict:
     return {
+        "context": {"text": "Còn 88 Máu, chỉ ô 1 và ô 3 có bậc A theo chuyên gia, nên lên cấp 6 quanh vòng 3-2",
+                    "ids": ["shi0", "shi1", "eci0"]},
         "cards": [
-            {"slot": 0, "lines": [
-                {"text": "Hợp Fast 8 vì cần sức mạnh giao tranh ngay, dù mới có 1 vàng", "ids": ["c0i0", "c0i1"]},
-                {"text": f"Tặng {BF}, đội còn 88 Máu", "ids": ["c0i2", "c0i3"]}]},
-            {"slot": 1, "lines": [
-                {"text": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A", "ids": ["c1i0"]},
-                {"text": "Hạng trung bình 3.45 qua 120 ván", "ids": ["c1i1"]}]}],
-        "edge": {"tail": "vì bậc cao hơn (A so với B), dù kém hơn về kinh tế", "ids": ["edi0", "edi1"]},
+            {"slot": 0, "text": f"Hợp Fast 8 vì cần sức mạnh giao tranh ngay, dù mới có 1 vàng, tặng {BF}, còn 88 Máu",
+             "ids": ["c0i0", "c0i1", "c0i2", "c0i3"]},
+            {"slot": 1, "text": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A, hạng trung bình 3.45 qua 120 ván",
+             "ids": ["c1i0", "c1i1"]}],
+        "edge": {"tail": "vì bậc cao hơn (A so với B), dù kém kinh tế", "ids": ["edi0", "edi1"]},
     }
 
 
@@ -65,86 +69,76 @@ def mutated(fn) -> dict:
     return out
 
 
-def test_valid_merged_output_passes_incl_decimal_comma_vs_dot():
+def test_valid_one_sentence_per_block_passes_incl_decimal_comma_vs_dot():
     assert gate.check(good(), make_input()) == []
 
 
 @pytest.mark.parametrize("case, rule", [
     ("wrong_number", "G2"), ("missing_gold", "G2"), ("mangled_name", "G3"), ("invented_champion", "G3"),
-    ("econ_word_on_item_line", "G4"), ("polarity_flip_pos", "G5"), ("polarity_flip_neg", "G5"),
+    ("econ_word_on_tier_card", "G4"), ("polarity_flip_pos", "G5"), ("polarity_flip_neg", "G5"),
     ("close_word_in_far_tail", "G6"), ("jargon", "G7"), ("camelcase", "G7"), ("overclaim", "G7"),
-    ("too_long", "G8"), ("missing_id", "G1"), ("duplicated_id", "G1"), ("unknown_id", "G1"),
-    ("locked_id", "G1"), ("too_many_lines", "G1"), ("not_json_object", "G1"),
+    ("card_too_long", "G8"), ("context_too_long", "G8"), ("tail_too_long", "G8"),
+    ("missing_id", "G1"), ("duplicated_id", "G1"), ("unknown_id", "G1"), ("locked_id", "G1"),
+    ("old_lines_schema", "G1"), ("context_missing_owner", "G1"), ("context_owner_number_lost", "G2"),
+    ("not_json_object", "G1"),
 ])
 def test_one_failing_case_per_rule(case, rule):
-    def c0(out):
-        return out["cards"][0]["lines"]
-
     def change(out):
+        c0, c1, ctx = out["cards"][0], out["cards"][1], out["context"]
         match case:
-            case "wrong_number": c0(out)[0]["text"] = c0(out)[0]["text"].replace("1 vàng", "2 vàng")
-            case "missing_gold": c0(out)[0]["text"] = "Hợp Fast 8 vì cần sức mạnh giao tranh ngay, dù đang ít vàng"
-            case "mangled_name": c0(out)[1]["text"] = "Tặng Kiếm BF, đội còn 88 Máu"
-            case "invented_champion": c0(out)[1]["text"] += ", hợp Draven"
-            case "econ_word_on_item_line": c0(out)[1]["text"] = f"Tặng {BF} giúp kinh tế, còn 88 Máu"
-            case "polarity_flip_pos": c0(out)[0]["text"] = ("Không hợp Fast 8 vì cần sức mạnh giao tranh ngay, "
-                                                          "dù mới có 1 vàng")
-            case "polarity_flip_neg": out["cards"][1]["lines"][0]["text"] = "Bậc B theo chuyên gia, lõi mạnh bậc S và A"
+            case "wrong_number": c0["text"] = c0["text"].replace("1 vàng", "2 vàng")
+            case "missing_gold": c0["text"] = c0["text"].replace("dù mới có 1 vàng", "dù đang ít vàng")
+            case "mangled_name": c0["text"] = c0["text"].replace(BF, "Kiếm BF")
+            case "invented_champion": c0["text"] += ", hợp Draven"
+            case "econ_word_on_tier_card": c1["text"] += " giúp kinh tế"
+            case "polarity_flip_pos": c0["text"] = "Không hợp " + c0["text"]
+            case "polarity_flip_neg": c1["text"] = "Bậc B theo chuyên gia, lõi mạnh bậc S và A, hạng trung bình 3.45 qua 120 ván"
             case "close_word_in_far_tail": out["edge"]["tail"] += ", gần ngang nhau"
-            case "jargon": c0(out)[1]["text"] = f"Tặng {BF}, HP còn 88 Máu"
-            case "camelcase": c0(out)[1]["text"] = f"Tặng {BF} (AnyComponent), còn 88 Máu"
-            case "overclaim": c0(out)[1]["text"] = f"Tặng {BF}, chắc chắn còn 88 Máu"
-            case "too_long": c0(out)[1]["text"] += " " + "rất " * 40
-            case "missing_id": c0(out)[1]["ids"] = ["c0i2"]
-            case "duplicated_id": c0(out)[1]["ids"] = ["c0i2", "c0i3", "c0i1"]
-            case "unknown_id": c0(out)[1]["ids"] = ["c0i2", "c0i3", "zzz"]
-            case "locked_id": c0(out)[1]["ids"] = ["c0i2", "c0i3", "c0i4"]
-            case "too_many_lines": c0(out).extend({"text": "x", "ids": ["c0i3"]} for _ in range(2))
+            case "jargon": c0["text"] = c0["text"].replace("Máu", "Máu HP")
+            case "camelcase": c0["text"] += " (AnyComponent)"
+            case "overclaim": c0["text"] = "Chắc chắn " + c0["text"]
+            case "card_too_long": c0["text"] += " rất" * 12
+            case "context_too_long": ctx["text"] += " rất" * 12
+            case "tail_too_long": out["edge"]["tail"] += " rất" * 8
+            case "missing_id": c0["ids"] = ["c0i0", "c0i1", "c0i2"]
+            case "duplicated_id": c0["ids"] = ["c0i0", "c0i1", "c0i2", "c0i3", "c0i1"]
+            case "unknown_id": c0["ids"] = [*c0["ids"], "zzz"]
+            case "locked_id": c0["ids"] = [*c0["ids"], "c0i4"]
+            case "old_lines_schema":
+                c0["lines"] = [{"text": c0.pop("text"), "ids": c0.pop("ids")}]
+            case "context_missing_owner": ctx["text"] = ctx["text"].replace("chỉ ô 1 và ô 3 có", "có")
+            case "context_owner_number_lost": ctx["text"] = ctx["text"].replace("ô 1 và ô 3", "ô 1 và ô")
     out = mutated(change) if case != "not_json_object" else ["x"]
     assert rule in rules(out), gate.check(out, make_input())
 
 
-def test_a_line_may_merge_at_most_two_ideas():
+def test_word_limits_card_is_cited_sum_plus_slack_capped_context_and_tail_are_fixed():
+    inp = make_input()
+    c0, c1, cx = (inp.blocks[k] for k in ("c0", "c1", "cx"))
+    cited = sum(len(i.text.split()) for i in c0.sendable)            # y khoa (c0i4) khong tinh
+    assert c0.max_words == cited + inputs.CARD_SLACK and c1.max_words == 13 + 7 + inputs.CARD_SLACK
+    assert cx.max_words == inputs.CONTEXT_WORDS == 25 and inputs.EDGE_WORDS == 12
+    big = Block("c2", tuple(Idea(f"c2i{n}", "base_measured", "một hai ba bốn năm sáu bảy tám chín mười") for n in range(5)))
+    assert big.max_words == inputs.CARD_WORDS == 35
+    payload = inp.payload()
+    assert payload["blocks"]["c0"]["max_words"] == c0.max_words and payload["edge"]["max_words"] == 12
+    assert "max_line_chars" not in payload
+
+
+def test_card_at_exact_word_limit_passes_and_one_more_fails():
+    inp = make_input()
     out = good()
-    out["cards"][0]["lines"] = [
-        {"text": "Hợp Fast 8 vì cần sức mạnh giao tranh ngay, dù mới có 1 vàng, tặng " + BF, "ids": ["c0i0", "c0i1", "c0i2"]},
-        {"text": "Còn 88 Máu", "ids": ["c0i3"]}]
-    found = [v for v in gate.check(out, make_input()) if v.where == "c0"]
-    assert any(v.rule == "G1" and "gop 3 y" in v.detail for v in found)
+    text = out["cards"][1]["text"]
+    out["cards"][1]["text"] = text + " rồi" * (inp.blocks["c1"].max_words - len(text.split()))
+    assert not [v for v in gate.check(out, inp) if v.rule == "G8"]
+    out["cards"][1]["text"] += " rồi"
+    assert [v for v in gate.check(out, inp) if v.rule == "G8" and v.where == "c1"]
 
 
-def test_length_limit_follows_the_longest_cited_idea_not_the_sum():
-    out = good()
-    line = out["cards"][0]["lines"][0]
-    line["text"] += " rất" * 10                       # ~100 ky tu: ngan hon tong 2 y x 1,15 nhung dai hon 90 va y dai nhat x 1,15
-    found = [v for v in gate.check(out, make_input()) if v.where == "c0"]
-    assert [v.rule for v in found if v.rule == "G8"], found
-
-
-def _long_pair_input() -> GateInput:
-    a = "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A, nên cần nhiều điều kiện khác đi kèm mới đáng chọn"   # ~100
-    b = "Hạng trung bình 3,45 qua 120 ván, thấp hơn mặt bằng chung của các lõi cùng bậc"                       # ~80
-    return GateInput({"c1": Block("c1", (Idea("c1i0", "base_tier_b", a), Idea("c1i1", "base_measured", b)))})
-
-
-def test_merged_line_limit_adds_half_of_the_shorter_idea():
-    inp = _long_pair_input()
-    a, b = (i.text for i in inp.blocks["c1"].ideas)
-    limit = int(len(a) * 1.15 + 0.5 * len(b))
-    assert limit > int(len(a) * 1.15) and limit > 90
-    text = (a + ", " + b)[:limit].replace("3,45", "3.45")
-    out = {"cards": [{"slot": 1, "lines": [{"text": text, "ids": ["c1i0", "c1i1"]}]}]}
-    assert "G8" not in {v.rule for v in gate.check(out, inp)}
-    out["cards"][0]["lines"][0]["text"] = text + "x" * (limit - len(text) + 1)
-    assert "G8" in {v.rule for v in gate.check(out, inp)}
-
-
-def test_single_idea_line_keeps_plain_limit():
-    inp = _long_pair_input()
-    a = inp.blocks["c1"].ideas[0].text
-    out = {"cards": [{"slot": 1, "lines": [{"text": a + "x" * 40, "ids": ["c1i0"]},
-                                           {"text": "Hạng trung bình 3.45 qua 120 ván", "ids": ["c1i1"]}]}]}
-    assert any(v.rule == "G8" for v in gate.check(out, inp))
+def test_context_idea_with_slot_prefix_goes_into_payload_for_the_model():
+    row = next(i for i in make_input().payload()["blocks"]["cx"]["ideas"] if i["id"] == "shi1")
+    assert row["slots"] == "Ô 1, Ô 3"
+    assert "slots" not in make_input().payload()["blocks"]["c0"]["ideas"][0]
 
 
 def test_number_matching_ignores_fast_labels_and_names():
@@ -165,9 +159,9 @@ def test_locked_ideas_are_not_in_payload_and_locked_only_block_is_not_rewritable
     payload = make_input().payload()
     ids = [i["id"] for b in payload["blocks"].values() for i in b["ideas"]]
     assert "c0i4" not in ids and "c0i0" in ids
-    only = GateInput({"nt": Block("nt", (Idea("nti0", "evidence_ordinal", "[⚠ nguồn]"),))})
+    only = GateInput({"c2": Block("c2", (Idea("c2i0", "evidence_ordinal", "[⚠ nguồn]"),))})
     assert only.payload()["blocks"] == {}
-    assert "G1" in rules({"note": {"lines": [{"text": "x", "ids": ["nti0"]}]}}, only)
+    assert "G1" in rules({"cards": [{"slot": 2, "text": "x", "ids": ["c2i0"]}]}, only)
     assert gate.check({}, only) == []
 
 
@@ -177,6 +171,7 @@ def test_missing_block_and_unknown_key_are_schema_violations():
     out["bonus"] = 1
     assert {v.where for v in gate.check(out, make_input())} >= {"c1", "-"}
     assert gate.failed_blocks(gate.check(out, make_input())) >= {"c1"}
+    assert any("shared" in v.detail for v in gate.check({"shared": {}}, make_input()))     # khoa v3 khong con
 
 
 # -- catalogue ------------------------------------------------------------------------------
@@ -234,39 +229,33 @@ def test_build_input_has_ids_kinds_and_json_payload(built):
         edges.add(gi.edge.level if gi.edge else None)
         for key, block in gi.blocks.items():
             ids = [i.id for i in block.ideas]
-            assert len(ids) == len(set(ids)) and all(re.fullmatch(rf"{key}i\d+", i) for i in ids)
+            pattern = r"(?:sh|ec)i\d+" if key == "cx" else rf"{key}i\d+"
+            assert len(ids) == len(set(ids)) and all(re.fullmatch(pattern, i) for i in ids)
             assert all(i.kind != ideas.RAW or i.locked for i in block.ideas)
         for s in slots:
             assert f"c{s.slot}" in gi.blocks or not s.reasons
-    assert {"c0", "sh", "ec", "nt"} <= seen_blocks and edges >= {"near", "far", "close"}
+    assert {"c0", "cx"} <= seen_blocks and edges >= {"near", "far", "close"}
+    assert not seen_blocks & {"sh", "ec", "nt"}                      # v4: ghi chu doi/chon khong con gui
 
 
-def test_identity_rephrasing_of_dev_screens_passes_the_gate(built):
-    """Mot dong hien thi = mot dong dau ra, y nguyen chu: cong khong duoc bat nham chu that cua engine."""
-    names = {"sh": "shared", "ec": "econ", "nt": "note"}
+def test_identity_one_sentence_per_block_of_dev_screens_passes_the_gate(built):
+    """Mot khoi = mot cau noi cac y nguyen chu: cong khong duoc bat nham chu that cua engine (tru tran tieng: nhieu y gop co the vuot)."""
     bad: list[str] = []
     checked = 0
     for _, gi in built:
         out: dict = {"cards": []}
-        skipped: set[str] = set()
         for key, block in gi.blocks.items():
-            by_line: dict[int, list[Idea]] = {}
-            for i in block.ideas:
-                by_line.setdefault(i.line, []).append(i)
-            rows = [{"text": ", ".join(i.text for i in its), "ids": [i.id for i in its]}
-                    for its in by_line.values() if not any(i.locked for i in its)]
-            if len(rows) != len(by_line) or any(len(r["ids"]) > gate.MAX_MERGE for r in rows):
-                skipped.add(key)
-                continue                              # dong co y khoa / dong goc co > 2 y: khong thuoc ca nay
-            if key.startswith("c"):
-                out["cards"].append({"slot": int(key[1:]), "lines": rows})
-            elif block.sendable:
-                out[names[key]] = {"lines": rows}
-        sub = replace(gi, blocks={k: b for k, b in gi.blocks.items()
-                                  if k not in skipped and (k.startswith("c") or names[k] in out) and b.sendable and
-                                  len({i.line for i in b.ideas}) == len({i.line for i in b.sendable})}, edge=None)
-        checked += len(sub.blocks)
-        bad += [str(v) for v in gate.check(out, sub) if v.where in sub.blocks]
+            if not block.sendable:
+                continue
+            text = ", ".join(f"{i.prefix}: {i.text}" if i.prefix else i.text for i in block.sendable)
+            row = {"text": text, "ids": [i.id for i in block.sendable]}
+            if key == "cx":
+                out["context"] = row
+            else:
+                out["cards"].append({"slot": int(key[1:]), **row})
+        sub = replace(gi, edge=None)
+        checked += len([b for b in sub.blocks.values() if b.sendable])
+        bad += [str(v) for v in gate.check(out, sub) if v.rule != "G8"]
     assert not bad, bad[:5]
     assert checked > 200, checked
 
@@ -304,12 +293,11 @@ def test_live_top_only_input_sends_just_the_recommended_card_and_gate_ignores_th
         if want in full.blocks:
             assert top.blocks[want] == full.blocks[want]
             checked += 1
-        assert not set(top.payload()["blocks"]) & {"sh", "ec", "nt"}
+        assert not set(top.payload()["blocks"]) & {"cx"}
     assert checked
     # cong kiem khong doi id cua khoi khong gui: dau ra chi co the top + edge van qua
     gi = GateInput({"c0": make_input().blocks["c0"]}, make_input().edge)
-    out = good()
-    out["cards"] = out["cards"][:1]
+    out = {"cards": good()["cards"][:1], "edge": good()["edge"]}
     assert gate.check(out, gi) == []
 
 

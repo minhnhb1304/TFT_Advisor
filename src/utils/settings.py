@@ -91,7 +91,6 @@ DEFAULTS: dict[str, Any] = {
         "fallback_models": ["gemini-3.1-flash-lite"],
         "live_settle_ms": 600,
         "live_swap_window_s": 3.0,
-        "max_line_chars": 90,
         "live_max_repairs": 0,     # live: khong goi sua, khoi truot giu cau mau
         "live_cards": "top",       # live: top = chi the dung dau + cau so sanh; all = moi the
     },

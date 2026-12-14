@@ -134,7 +134,7 @@ export function renderPanel(scr, ev, idle, t) {
   put($("hud"), ev ? hudHtml(ev.hud, ev.t, scr) : ["Cấp", "Vàng", "Máu", "Chuỗi", "Đổi thẻ", "Thời điểm"].map((l) => `<div><span>${l}</span><b class="num muted">—</b></div>`).join(""));
   const held = ev ? ev.held || [] : [];
   put($("held"), held.length ? held.map((a) => `<span class="it" title="${esc(nameOf(a))}">${iconHtml(a, nameOf(a))}<span class="ell">${esc(nameOf(a))}</span></span>`).join("") : `<span class="none">${ev ? "Chưa có" : "—"}</span>`);
-  const econAlt = ev && !hidden(scr) ? gem(ev.hud.econ_alt) : null;
+  const econAlt = ev && !hidden(scr) ? gem(ev.hud.ctx_alt) : null;
   const tips = econAlt ? linesText(econAlt) : ev && !hidden(scr) ? (ev.hud.econ || ev.state_note || "") : "";
   put($("tips"), econAlt ? linesHtml(econAlt) : esc(tips));
   $("tips").title = tips;

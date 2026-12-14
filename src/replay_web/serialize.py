@@ -195,9 +195,9 @@ def event_json(event: Any, choice: ChoiceVM | None, rarity_of: RarityOf | None =
     }
     if phraser is not None:
         out["phrasing"] = phraser.flags
-        econ = (by_plan[ALL].get("strip_alt") or {}).get("gemini", {}).get("econ")
-        if econ is not None:
-            hud["econ_alt"] = {"gemini": econ}
+        ctx = (by_plan[ALL].get("strip_alt") or {}).get("gemini", {}).get("context")
+        if ctx is not None:
+            hud["ctx_alt"] = {"gemini": ctx}
     return out
 
 

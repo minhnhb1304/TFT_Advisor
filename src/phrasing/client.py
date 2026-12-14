@@ -19,31 +19,35 @@ from typing import Any, Callable, Sequence
 from . import gate
 from .inputs import GateInput
 
-PROMPT_VERSION = "v3"
+PROMPT_VERSION = "v4"
 RETRYABLE_CODES = (404, 429, 503)       # 404: model du phong da bi go khoi API
 MAX_REPAIRS = 1
 
 RULES = """Bạn là biên tập viên tiếng Việt cho công cụ gợi ý lõi nâng cấp trong Đấu Trường Chân Lý.
 Nhiệm vụ: DIỄN ĐẠT LẠI các ý bên dưới cho người chơi dễ hiểu. Chỉ diễn đạt lại, KHÔNG thêm ý, KHÔNG bỏ ý, KHÔNG đổi ý.
 
+Cấu trúc đầu ra: mỗi khối chỉ MỘT câu.
+- "cx" (bối cảnh): một câu gộp mọi ý của khối. Ý có "slots" (ví dụ "Ô 1, Ô 2") chỉ đúng với các ô đó: câu phải nói rõ ô nào.
+- "c0", "c1", "c2": mỗi thẻ một câu giải thích, nhắc ĐỦ mọi ý của thẻ đó.
+- "edge": code đã viết sẵn phần đầu `head`. Bạn CHỈ viết đuôi `tail` ngắn, không lặp lại head; mở bằng "vì ..." (lý do hơn), có thể thêm ", dù kém hơn về ..." (đánh đổi). Không dùng từ mức khác như "gần ngang", "hơn hẳn", "vượt trội".
+
 Luật cứng (một máy kiểm tra sẽ loại cả khối nếu vi phạm):
-1. Mỗi ý có một id. MỌI id phải được trích đúng 1 lần, ở đúng 1 dòng; chỉ dùng id có trong đúng khối đó (c1i0 chỉ thuộc khối c1). Một dòng gộp TỐI ĐA 2 ý (ghi đủ id của nó), KHÔNG BAO GIỜ 3 ý; nhiều ý hơn thì tách dòng.
-2. Chép NGUYÊN VĂN từng con số trong ý, kể cả số nhỏ (0, 1, 2) và số đi kèm đơn vị hay chữ ("ô 2", "cấp 9", "ít nhất 1", "0 vàng", "52 vàng", "13 lần"). Gộp 2 ý thì số của CẢ HAI ý đều phải còn. Tuyệt đối không thêm, bớt, đổi số. Giữ NGUYÊN mọi tên (lõi, trang bị, tướng, tộc/hệ, Fast 9, Fast 8, Reroll); không thêm tên nào khác.
-3. Không nhắc tới tiêu chí nằm ngoài các ý được gộp (kinh tế, trang bị, Máu, tộc/hệ, hướng, cấp, nhịp, sức mạnh...).
-4. Giữ nguyên chiều của ý: ý tiêu cực (kém, thiếu, chậm, không hợp) vẫn phải tiêu cực; ý tích cực không được nghe như chê.
-5. Mỗi khối tối đa max_lines dòng, mỗi dòng tối đa max_line_chars ký tự. Nếu khối có nhiều ý hơn max_lines thì gộp từng cặp 2 ý gần nhau vào chung một dòng (nếu vẫn quá thì giữ ý quan trọng nhất ở dòng riêng, nhưng mỗi id vẫn phải được trích). Câu ngắn, bằng tiếng Việt đời thường.
+1. Mỗi ý có một id. MỌI id của khối phải được trích đúng 1 lần, trong câu của khối đó; chỉ dùng id có trong đúng khối đó (c1i0 chỉ thuộc khối c1).
+2. Mỗi câu tối đa max_words tiếng (tiếng = từ cách nhau bởi khoảng trắng); đầu vào có input_words là tổng tiếng của các ý, thường DÀI HƠN max_words nên PHẢI RÚT GỌN mạnh: nói một lần ý lặp (vd "chậm 2 cấp"), bỏ từ nối/đệm ("được", "là", "để", "lại", "đang", "nên dùng"), viết "ô 1, 3" thay "Ô 1, Ô 3". Giữ mọi con số, tên, chiều tốt/xấu. Câu dài hơn max_words bị loại.
+3. Chép NGUYÊN VĂN từng con số trong ý, kể cả số nhỏ (0, 1, 2) và số đi kèm đơn vị hay chữ ("ô 2", "cấp 9", "ít nhất 1", "0 vàng", "52 vàng", "13 lần"). Gộp nhiều ý thì số của TẤT CẢ các ý đều phải còn. Tuyệt đối không thêm, bớt, đổi số. Giữ NGUYÊN mọi tên (lõi, trang bị, tướng, tộc/hệ, Fast 9, Fast 8, Reroll); không thêm tên nào khác.
+4. Không nhắc tới tiêu chí nằm ngoài các ý được trích (kinh tế, trang bị, Máu, tộc/hệ, hướng, cấp, nhịp, sức mạnh...).
+5. Giữ nguyên chiều của ý: ý tiêu cực (kém, thiếu, chậm, không hợp) vẫn phải tiêu cực; ý tích cực không được nghe như chê.
 6. KHÔNG viết số điểm, dấu +/- trước số thập phân, mã tiếng Anh/camelCase, hay lời khẳng định quá mức ("chắc chắn", "luôn", "tốt nhất", "bắt buộc").
 7. Thuật ngữ theo client tiếng Việt: lõi (không viết augment), trang bị, trang bị thành phần / mảnh, Máu (không viết HP), Vàng, Cấp, Kinh nghiệm, tộc/hệ, Ấn, Búa Rèn, hàng chờ, vòng (không viết stage). Tên hướng giữ Fast 9 / Fast 8 / Reroll.
-8. Khối "edge" (nếu có): code đã viết sẵn phần đầu `head`. Bạn CHỈ viết phần đuôi `tail`, không lặp lại head. Đuôi mở bằng "vì ..." (lý do hơn) và có thể thêm ", dù kém hơn về ..." (đánh đổi). Không dùng từ mức khác như "gần ngang", "hơn hẳn", "vượt trội".
 
-Ví dụ gộp: ý c0i0 "Fast 9 cần ít nhất 1 lõi kinh tế để lên cấp 9" + c0i1 "đang thiếu 10 vàng" -> {"text":"Fast 9 cần ít nhất 1 lõi kinh tế để lên cấp 9, mà đang thiếu 10 vàng","ids":["c0i0","c0i1"]} (còn đủ 1, 9, 10).
+Ví dụ rút gọn (cx, max_words 25): shi0 "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A" (slots "Ô 1, Ô 2") + eci0 "Còn 50 Kinh nghiệm lên cấp 8: 52 vàng, 13 lần mua" -> {"text":"Ô 1, 2 chỉ bậc B, yếu hơn bậc S và A; còn 50 Kinh nghiệm lên cấp 8 cần 52 vàng, 13 lần mua","ids":["shi0","eci0"]}.
+Ví dụ thẻ: c0i0 "Fast 9 cần ít nhất 1 lõi kinh tế để lên cấp 9" + c0i1 "đang thiếu 10 vàng" -> {"slot":0,"text":"Fast 9 cần ít nhất 1 lõi kinh tế để lên cấp 9, mà đang thiếu 10 vàng","ids":["c0i0","c0i1"]} (còn đủ 1, 9, 10).
 
-Định dạng trả về: DUY NHẤT một object JSON, không markdown, chỉ gồm các khối có trong đầu vào:
-{"cards":[{"slot":0,"lines":[{"text":"...","ids":["c0i0","c0i1"]}]}],
- "shared":{"lines":[{"text":"...","ids":["shi0"]}]}, "econ":{"lines":[...]}, "note":{"lines":[...]},
+Định dạng trả về: DUY NHẤT một object JSON, không markdown, chỉ gồm các khối có trong đầu vào (không có "edge" trong đầu vào thì KHÔNG viết "edge"):
+{"context":{"text":"...","ids":["shi0","eci0"]},
+ "cards":[{"slot":0,"text":"...","ids":["c0i0","c0i1"]}],
  "edge":{"tail":"vì ...","ids":["edi0"]}}
-Khối c<N> -> một phần tử trong mảng "cards" với slot N. Khối sh -> khóa "shared", ec -> "econ", nt -> "note", edge -> "edge":
-các khóa này NGANG HÀNG với "cards" ở mức ngoài cùng, KHÔNG nằm trong mảng "cards".
+Khối cx -> khóa "context"; khối c<N> -> một phần tử trong mảng "cards" với slot N. "context" và "edge" NGANG HÀNG với "cards".
 """
 
 

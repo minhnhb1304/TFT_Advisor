@@ -5,9 +5,10 @@
     python scripts/rewrite_reasons.py --video minh_07 --fill # phan tich video that qua ReplayService (cung cau cua web)
     python scripts/rewrite_reasons.py --dev --fill --force   # goi lai ca muc da co
     python scripts/rewrite_reasons.py --video minh_07 --events all --fill --prune   # moi moc; bo muc cache khong con dung
+    python scripts/rewrite_reasons.py --video minh_07 --events all --stage 2-1 --fill   # chi man 2-1 (de thu / chup man hinh)
 
 Moi man x moi huong (Moi huong / F9 / F8 / Reroll): dung `GateInput` nhu replay web -> payload -> Gemini ->
-cong kiem -> sua 1 lan -> ghi cache. `--dev` dung dau vao da cap dong trong tests/fixtures/reason_golden.json
+cong kiem -> sua 1 lan -> ghi cache. Cau truc v4: 1 cau boi canh + 1 cau moi the + duoi so sanh. `--dev` dung dau vao da cap dong trong tests/fixtures/reason_golden.json
 (loi da cam + do tu video, moc cuoi cua man); `--video` lay moc that cua video (`--events all`: moi moc).
 Khoa cache = sha1(payload + prompt_version + model): khong doi chu mau thi khong ton goi them.
 """
@@ -80,13 +81,13 @@ def video_targets(video: str, every_event: bool) -> list[Target]:
     return out
 
 
-def inputs_of(target: Target, max_chars: int):
+def inputs_of(target: Target):
     """Moi huong -> (key huong, GateInput) nhu `serialize.plan_views`."""
     _, _, event, rarity_of = target
     for key in PLAN_KEYS:
         strip, verdict, slots = build_view(event, rarity_of=rarity_of)
         slots, verdict = apply_plan(slots, verdict, event, key)
-        yield key, build_input(event, strip, verdict, slots, key, max_chars)
+        yield key, build_input(event, strip, verdict, slots, key)
 
 
 def run_with_backoff(rephraser: Rephraser, gi, tries: int = 4, wait_s: float = 25.0):
@@ -138,12 +139,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--force", action="store_true", help="goi lai ca muc da co (kem --fill)")
     ap.add_argument("--prune", action="store_true", help="bo muc cache cua video nay khong con payload nao tro toi")
     ap.add_argument("--events", choices=("last", "all"), default="last", help="--video: moc cuoi man / moi moc")
+    ap.add_argument("--stage", help="chi man nay (vd 2-1); khong dung chung --prune")
     args = ap.parse_args(argv)
 
     cfg = Settings.load().phrasing
     model = str(cfg["model"])
     rephraser = Rephraser(model, cfg["fallback_models"])
     targets = dev_targets() if args.dev else video_targets(args.video, args.events == "all")
+    if args.stage:
+        if args.prune:
+            raise SystemExit("--stage chi la mot phan cua video: khong dung chung --prune")
+        targets = [t for t in targets if t[1] == args.stage]
     todo: dict[str, tuple[str, dict, Any, str, str]] = {}      # key -> (video, payload, gate_input, man, huong)
     have = empty = 0
     entries: dict[str, dict] = {}
@@ -151,7 +157,7 @@ def main(argv: list[str] | None = None) -> int:
     for target in targets:
         video = target[0]
         entries.setdefault(video, dict(cache.load(video)))
-        for plan_key, gi in inputs_of(target, int(cfg["max_line_chars"])):
+        for plan_key, gi in inputs_of(target):
             payload = gi.payload()
             if not payload["blocks"] and "edge" not in payload:
                 empty += 1

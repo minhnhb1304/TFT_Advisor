@@ -1,0 +1,442 @@
+{
+ "3bbc14c0814863fe20a1847899cd5867dfac9174": {
+  "screen": [
+   "minh_07",
+   "3-2",
+   null
+  ],
+  "v2": {
+   "first_try": true,
+   "passed": true,
+   "latency_ms": 2493.2,
+   "calls": 1,
+   "first_violations": []
+  }
+ },
+ "b2ffe35f0dcdd54b88547767a9a24facef86099b": {
+  "screen": [
+   "minh_07",
+   "3-2",
+   "fast9"
+  ],
+  "v2": {
+   "first_try": false,
+   "passed": false,
+   "latency_ms": 4242.9,
+   "calls": 2,
+   "first_violations": [
+    "G2 c0: thieu so: ['1', '9'] | Fast 9 cần lõi kinh tế nhưng lõi này không cho vàng, chỉ ở b",
+    "G2 c1: thieu so: ['1', '9'] | Fast 9 cần lõi kinh tế nhưng lõi này không cho vàng, đây là ",
+    "G1 c2: dong gop 3 y > 2: 'Hợp Fast 9 vì cho vàng, còn 81 Máu và đa'",
+    "G1 c2: dong gop 3 y > 2: 'Đủ thời gian tích lũy và hoàn vốn, dù 50'",
+    "G1 sh: dong gop 3 y > 2: 'Còn 81 Máu và chậm 1 cấp, lõi cho sức mạ'",
+    "G2 nt: thieu so: ['3'] | Chọn Tinh Linh Hoàn Tiền vì đủ tốt, đổi thêm khó ra lõi tốt "
+   ]
+  }
+ },
+ "9599e3b1807872004673f16ac878e1c8a69eab94": {
+  "screen": [
+   "minh_04",
+   "3-2",
+   "fast8"
+  ],
+  "v2": {
+   "first_try": true,
+   "passed": true,
+   "latency_ms": 2445.5,
+   "calls": 1,
+   "first_violations": []
+  }
+ },
+ "c10d64e7ea1997126fd7f9206f7f4afda3510688": {
+  "screen": [
+   "minh_04",
+   "3-2",
+   "reroll"
+  ],
+  "v2": {
+   "first_try": true,
+   "passed": true,
+   "latency_ms": 1972.4,
+   "calls": 1,
+   "first_violations": []
+  }
+ },
+ "c3f9453bb5a354ac53f3f39736e850d40a6f3a62": {
+  "screen": [
+   "minh_07",
+   "3-2",
+   "fast8"
+  ],
+  "v2": {
+   "first_try": false,
+   "passed": true,
+   "latency_ms": 11648.2,
+   "calls": 2,
+   "first_violations": [
+    "G1 c2: dong gop 3 y > 2: 'Không hợp Fast 8 vì cần sức mạnh hơn kin'",
+    "G5 c2: y am nhung cau khong co tu phu dinh | Tuy nhiên 50 vàng đã đủ lãi tối đa.",
+    "G1 sh: dong gop 3 y > 2: 'Với 81 Máu và đang chậm 1 cấp, lõi cho s'"
+   ]
+  }
+ },
+ "e44b971ab8d9d76101ab17cbc74c588995f522c7": {
+  "screen": [
+   "minh_06",
+   "4-2",
+   null
+  ],
+  "v2": {
+   "first_try": true,
+   "passed": true,
+   "latency_ms": 2840.9,
+   "calls": 1,
+   "first_violations": []
+  }
+ },
+ "7b4f4da7d25a82e44fda2298decb5fb9714e805d": {
+  "screen": [
+   "minh_06",
+   "3-2",
+   "fast9"
+  ],
+  "v2": {
+   "first_try": false,
+   "passed": false,
+   "latency_ms": 5959.4,
+   "calls": 2,
+   "first_violations": [
+    "G8 c1: 113 ky tu > 90 | Đã có 1 lõi sức mạnh, giờ cần vàng để nâng sao đội hình và F",
+    "G8 c2: 117 ky tu > 90 | Đã có 1 lõi sức mạnh, giờ cần vàng để nâng sao đội hình, đồn"
+   ]
+  }
+ },
+ "3f894a180422d40b90c1e008244415be8912617b": {
+  "screen": [
+   "minh_06",
+   "3-2",
+   "fast8"
+  ],
+  "v2": {
+   "first_try": false,
+   "passed": false,
+   "latency_ms": 4679.0,
+   "calls": 2,
+   "first_violations": [
+    "G8 c1: 109 ky tu > 90 | Không hợp Fast 8: hướng này cần sức mạnh hơn kinh tế, đã có ",
+    "G8 c2: 109 ky tu > 90 | Không hợp Fast 8: hướng này cần sức mạnh hơn kinh tế, đã có "
+   ]
+  }
+ },
+ "5bd06c000fa0c8cdd6436b4b2e6cc9e872d52639": {
+  "screen": [
+   "minh_04",
+   "3-2",
+   "fast9"
+  ],
+  "v2": {
+   "first_try": true,
+   "passed": true,
+   "latency_ms": 1875.0,
+   "calls": 1,
+   "first_violations": []
+  }
+ },
+ "9c16f7be1d43492a87e7d7ec23f4a612b44b0a38": {
+  "screen": [
+   "minh_03",
+   "3-2",
+   "fast8"
+  ],
+  "v2": {
+   "first_try": true,
+   "passed": true,
+   "latency_ms": 1711.0,
+   "calls": 1,
+   "first_violations": []
+  }
+ },
+ "747a8a2777bf9b4a69ea9458ab79ebd50bd1aa47": {
+  "screen": [
+   "minh_06",
+   "2-1",
+   "reroll"
+  ],
+  "v2": {
+   "first_try": true,
+   "passed": true,
+   "latency_ms": 1282.3,
+   "calls": 1,
+   "first_violations": []
+  }
+ },
+ "714501c50de7301c9d9f2576d074e16ad0fb51db": {
+  "screen": [
+   "minh_03",
+   "3-2",
+   "reroll"
+  ],
+  "v2": {
+   "first_try": true,
+   "passed": true,
+   "latency_ms": 2755.3,
+   "calls": 1,
+   "first_violations": []
+  }
+ },
+ "78596c5e71908283b078643be64e723b355610f7": {
+  "screen": [
+   "minh_07",
+   "2-1",
+   "fast9"
+  ],
+  "v2": {
+   "first_try": false,
+   "passed": false,
+   "latency_ms": 4276.1,
+   "calls": 2,
+   "first_violations": [
+    "G1 sh: dong gop 3 y > 2: 'Còn 100 Máu, đang chậm 2 cấp, lõi cho sứ'"
+   ]
+  }
+ },
+ "b12f748aa7e55a8c4d29df0d46aa66e191076149": {
+  "screen": [
+   "minh_06",
+   "2-1",
+   "fast9"
+  ],
+  "v2": {
+   "first_try": false,
+   "passed": false,
+   "latency_ms": 7159.8,
+   "calls": 2,
+   "first_violations": [
+    "G1 sh: 5 dong > 4"
+   ]
+  }
+ },
+ "9cc4fe6adebeef4b277468e18bb6ca16ba6d9ad2": {
+  "screen": [
+   "minh_06",
+   "3-2",
+   "reroll"
+  ],
+  "v2": {
+   "first_try": false,
+   "passed": false,
+   "latency_ms": 4245.6,
+   "calls": 2,
+   "first_violations": [
+    "G1 -: dau ra khong phai JSON"
+   ]
+  }
+ },
+ "3310abde1213f73227aa610899b23d0c6effaac5": {
+  "screen": [
+   "minh_06",
+   "4-2",
+   "fast9"
+  ],
+  "v2": {
+   "first_try": false,
+   "passed": true,
+   "latency_ms": 3365.1,
+   "calls": 2,
+   "first_violations": [
+    "G2 c2: thieu so: ['15'] | Hợp Fast 9: lõi cho Kinh nghiệm, bù ngay 8 Vàng đang thiếu."
+   ]
+  }
+ },
+ "10660852b6200470564eb2bb4e4adef512dc38a5": {
+  "screen": [
+   "minh_03",
+   "3-2",
+   null
+  ],
+  "v2": {
+   "first_try": false,
+   "passed": true,
+   "latency_ms": 2989.1,
+   "calls": 2,
+   "first_violations": [
+    "G1 -: dau ra khong phai JSON"
+   ]
+  }
+ },
+ "dd1b350a7582f27e7df38a8a032ea298a3c0df14": {
+  "screen": [
+   "minh_06",
+   "2-1",
+   "fast8"
+  ],
+  "v2": {
+   "first_try": false,
+   "passed": false,
+   "latency_ms": 3537.5,
+   "calls": 2,
+   "first_violations": [
+    "G1 -: dau ra khong phai JSON"
+   ]
+  }
+ },
+ "9c94fe3e4413a2d2304f6c192b6aba56a4cc24d0": {
+  "screen": [
+   "minh_04",
+   "3-2",
+   null
+  ],
+  "v2": {
+   "first_try": true,
+   "passed": true,
+   "latency_ms": 1600.9,
+   "calls": 1,
+   "first_violations": []
+  }
+ },
+ "e7765731939cfb0fdbbd522e139894b9ed7419c0": {
+  "screen": [
+   "minh_06",
+   "2-1",
+   null
+  ],
+  "v2": {
+   "first_try": false,
+   "passed": true,
+   "latency_ms": 9304.5,
+   "calls": 2,
+   "first_violations": [
+    "G1 sh: 6 dong > 4"
+   ]
+  }
+ },
+ "de0aceff2d9a1150b272974a853c485de90e0a74": {
+  "screen": [
+   "minh_06",
+   "4-2",
+   "fast8"
+  ],
+  "v2": {
+   "first_try": true,
+   "passed": true,
+   "latency_ms": 1822.1,
+   "calls": 1,
+   "first_violations": []
+  }
+ },
+ "3c51c89b0a9668af6df9d81c3c0e02fc8b1cbf9e": {
+  "screen": [
+   "minh_06",
+   "3-2",
+   null
+  ],
+  "v2": {
+   "first_try": true,
+   "passed": true,
+   "latency_ms": 1488.9,
+   "calls": 1,
+   "first_violations": []
+  }
+ },
+ "40526d3a7910caba77391a99f3d99bdb6bd06f4a": {
+  "screen": [
+   "minh_06",
+   "4-2",
+   "reroll"
+  ],
+  "v2": {
+   "first_try": false,
+   "passed": true,
+   "latency_ms": 4124.9,
+   "calls": 2,
+   "first_violations": [
+    "G8 c2: 96 ky tu > 90 | Không hợp Reroll: hướng này cần sức mạnh hơn kinh tế; lõi tí"
+   ]
+  }
+ },
+ "1b363741a30d7b9fd433b9293d91c5d1f024b6f3": {
+  "screen": [
+   "minh_07",
+   "2-1",
+   "fast8"
+  ],
+  "v2": {
+   "first_try": false,
+   "passed": false,
+   "latency_ms": 16395.1,
+   "calls": 2,
+   "first_violations": [
+    "G1 sh: dong gop 3 y > 2: 'Còn 100 Máu, đang chậm 2 cấp, lõi cho sứ'"
+   ]
+  }
+ },
+ "e810242bd5e0d4a1b25b7a277dcee8e6d4885873": {
+  "screen": [
+   "minh_07",
+   "2-1",
+   null
+  ],
+  "v2": {
+   "first_try": false,
+   "passed": false,
+   "latency_ms": 10607.8,
+   "calls": 2,
+   "first_violations": [
+    "G1 sh: dong gop 3 y > 2: 'Còn 100 Máu, đang chậm 2 cấp, lõi cho sứ'"
+   ]
+  }
+ },
+ "6e07c5eec3f7c875079bc44f7a76ddb4119f4a82": {
+  "screen": [
+   "minh_03",
+   "3-2",
+   "fast9"
+  ],
+  "v2": {
+   "first_try": false,
+   "passed": true,
+   "latency_ms": 3282.9,
+   "calls": 2,
+   "first_violations": [
+    "G2 c0: thieu so: ['9'] | Fast 9 cần ít nhất 1 lõi kinh tế, lõi này không cho Vàng.",
+    "G2 c1: thieu so: ['9'] | Fast 9 cần ít nhất 1 lõi kinh tế, lõi này không cho Vàng.",
+    "G2 c2: thieu so: ['9'] | Fast 9 cần ít nhất 1 lõi kinh tế, lõi này không cho Vàng."
+   ]
+  }
+ },
+ "5ddf6dfbf4692a7301405012ffeb56f34e2d802d": {
+  "screen": [
+   "minh_07",
+   "2-1",
+   "reroll"
+  ],
+  "v2": {
+   "first_try": false,
+   "passed": false,
+   "latency_ms": 11604.5,
+   "calls": 2,
+   "first_violations": [
+    "G1 c1: dong gop 3 y > 2: 'Đang có 100 Máu và chậm 2 cấp, đủ thời g'",
+    "G1 sh: dong gop 3 y > 2: 'Với 100 Máu và chậm 2 cấp, lõi cho sức m'"
+   ]
+  }
+ },
+ "2b5df1b81e7cf97c0896b11ea09ec901768b1138": {
+  "screen": [
+   "minh_07",
+   "3-2",
+   "reroll"
+  ],
+  "v2": {
+   "first_try": false,
+   "passed": true,
+   "latency_ms": 10889.1,
+   "calls": 2,
+   "first_violations": [
+    "G1 c2: dong gop 3 y > 2: 'Hợp Reroll cần vàng, còn 81 Máu và đang '",
+    "G1 c2: dong gop 3 y > 2: 'Đủ thời gian tích lũy, lõi kinh tế mạnh '",
+    "G1 sh: dong gop 3 y > 2: 'Còn 81 Máu, chậm 1 cấp, lõi cho sức mạnh'"
+   ]
+  }
+ }
+}
