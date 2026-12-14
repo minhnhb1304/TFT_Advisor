@@ -5,7 +5,7 @@
 Dau ra v4: {"context":{"text","ids"}, "cards":[{"slot":0,"text","ids"}], "edge":{"tail","ids"}} - moi khoi MOT cau
 trich MOI id khong khoa dung 1 lan.
 G1 luoc do (id la/khoa/lap/thieu, o chung phai noi ro)  G2 so  G3 ten  G4 tieu chi  G5 dau  G6 so sanh (duoi)
-G7 tu cam  G8 do dai theo SO TIENG (inputs.Block.max_words / EDGE_WORDS). Truot -> thay the CA KHOI do bang cau mau
+G7 tu cam  G8 do dai theo SO TIENG (inputs.word_limit: max(mau + 5, ceil(1,3 x mau)), chi la chan lan man). Truot -> thay the CA KHOI do bang cau mau
 (`failed_blocks`), khong sua mot phan.
 """
 
@@ -18,7 +18,7 @@ from typing import Any
 
 from ..knowledge import vi_names
 from .catalogue import AMBIGUOUS_NAMES, BANNED, CRITERIA, LEVEL_WORDS, NEGATION, NEGATIVE_PHRASES, PLAN_NAMES, spec
-from .inputs import CONTEXT, EDGE_WORDS, GateInput, Idea, words
+from .inputs import CONTEXT, GateInput, Idea, words
 
 NAME_SLOTS = ("name", "runner", "partner", "trait", "plan")
 NUMBER = re.compile(r"\d+\s?[-–]\s?\d+|\d+(?:[.,]\d+)?")
@@ -127,7 +127,7 @@ def _check_text(where: str, text: str, used: list[Idea], max_words: int, out: li
     want_names = set().union(*(names_of(i) for i in used))
     own = " ".join(i.text for i in used)
     if words(text) > max_words:
-        v("G8", f"{words(text)} tieng > {max_words}: cat it nhat {words(text) - max_words} tieng, nhung giu moi so va ten")
+        v("G8", f"{words(text)} tieng > {max_words} (lan man): viet gon lai, giu moi so va ten")
     prefixes = [i.prefix for i in used if i.prefix]
     if prefixes and not OWNER_WORD.search(clean):
         v("G1", f"y chi dung cho mot so o ({prefixes[0]}) nhung cau khong noi ro o nao")
@@ -181,6 +181,6 @@ def check(output: Any, inp: GateInput) -> list[Violation]:
         out.append(Violation("G1", "edge", "can {tail, ids}"))
     else:
         head_names = scrub(edge.head)[0]
-        _check_sentence("edge", got["tail"].strip(), got["ids"], {i.id: i for i in edge.ideas}, edge.ideas, EDGE_WORDS,
+        _check_sentence("edge", got["tail"].strip(), got["ids"], {i.id: i for i in edge.ideas}, edge.ideas, edge.max_words,
                         out, extra_names=head_names, level=edge.level)
     return out

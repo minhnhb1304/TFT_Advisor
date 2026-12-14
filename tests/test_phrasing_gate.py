@@ -97,9 +97,9 @@ def test_one_failing_case_per_rule(case, rule):
             case "jargon": c0["text"] = c0["text"].replace("Máu", "Máu HP")
             case "camelcase": c0["text"] += " (AnyComponent)"
             case "overclaim": c0["text"] = "Chắc chắn " + c0["text"]
-            case "card_too_long": c0["text"] += " rất" * 12
-            case "context_too_long": ctx["text"] += " rất" * 12
-            case "tail_too_long": out["edge"]["tail"] += " rất" * 8
+            case "card_too_long": c0["text"] += " rất" * 15
+            case "context_too_long": ctx["text"] += " rất" * 15
+            case "tail_too_long": out["edge"]["tail"] += " rất" * 10
             case "missing_id": c0["ids"] = ["c0i0", "c0i1", "c0i2"]
             case "duplicated_id": c0["ids"] = ["c0i0", "c0i1", "c0i2", "c0i3", "c0i1"]
             case "unknown_id": c0["ids"] = [*c0["ids"], "zzz"]
@@ -112,20 +112,24 @@ def test_one_failing_case_per_rule(case, rule):
     assert rule in rules(out), gate.check(out, make_input())
 
 
-def test_word_limits_card_is_cited_sum_plus_slack_capped_context_and_tail_are_fixed():
+def test_word_limit_is_one_sanity_rule_for_every_block_template_plus_5_or_130_percent():
+    import math
+    assert [inputs.word_limit(n) for n in (3, 10, 20, 40, 60)] == [8, 15, 26, 52, 78]
+    assert all(inputs.word_limit(n) == max(n + 5, math.ceil(1.3 * n)) for n in range(1, 80))
     inp = make_input()
     c0, c1, cx = (inp.blocks[k] for k in ("c0", "c1", "cx"))
-    cited = sum(len(i.text.split()) for i in c0.sendable)            # y khoa (c0i4) khong tinh
-    assert c0.max_words == cited + inputs.CARD_SLACK and c1.max_words == 13 + 7 + inputs.CARD_SLACK
-    assert cx.max_words == inputs.CONTEXT_WORDS == 25 and inputs.EDGE_WORDS == 12
+    for block in (c0, c1, cx):                       # cung mot luat cho the va boi canh; y khoa khong tinh
+        assert block.max_words == inputs.word_limit(sum(i.shown_words for i in block.sendable))
+    assert c0.max_words > sum(i.shown_words for i in c0.sendable)       # khong ep ngan hon mau
+    assert inp.edge.max_words == inputs.word_limit(sum(i.shown_words for i in inp.edge.ideas))
     big = Block("c2", tuple(Idea(f"c2i{n}", "base_measured", "một hai ba bốn năm sáu bảy tám chín mười") for n in range(5)))
-    assert big.max_words == inputs.CARD_WORDS == 35
+    assert big.max_words == 65                       # khong con tran co dinh 35
     payload = inp.payload()
-    assert payload["blocks"]["c0"]["max_words"] == c0.max_words and payload["edge"]["max_words"] == 12
+    assert payload["blocks"]["c0"]["max_words"] == c0.max_words and payload["edge"]["max_words"] == inp.edge.max_words
     assert "max_line_chars" not in payload
 
 
-def test_card_at_exact_word_limit_passes_and_one_more_fails():
+def test_sentence_at_exact_word_limit_passes_and_one_more_fails():
     inp = make_input()
     out = good()
     text = out["cards"][1]["text"]
@@ -133,6 +137,12 @@ def test_card_at_exact_word_limit_passes_and_one_more_fails():
     assert not [v for v in gate.check(out, inp) if v.rule == "G8"]
     out["cards"][1]["text"] += " rồi"
     assert [v for v in gate.check(out, inp) if v.rule == "G8" and v.where == "c1"]
+
+
+def test_a_card_sentence_as_long_as_the_template_is_fine():
+    out = good()
+    out["cards"][1]["text"] = "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A. Hạng trung bình 3,45 qua 120 ván"
+    assert gate.check(out, make_input()) == []
 
 
 def test_context_idea_with_slot_prefix_goes_into_payload_for_the_model():

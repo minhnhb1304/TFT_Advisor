@@ -111,6 +111,7 @@ def test_prompt_is_v4_one_sentence_per_block_and_tells_the_model_to_copy_numbers
     prompt = build_prompt(make_input())
     assert PROMPT_VERSION == "v4" and "NGUYÊN VĂN" in prompt and "MỘT câu" in prompt
     assert "TỐI ĐA 2 ý" not in prompt and "max_lines" not in prompt
+    assert "RÚT GỌN" not in prompt and "TRÔI CHẢY" in prompt
 
 
 # --- nhieu key (moi key 1 project, han muc ngay rieng) ------------------------

@@ -16,7 +16,6 @@ import reason_golden  # noqa: E402
 from src.phrasing import cache  # noqa: E402
 from src.phrasing.apply import GEMINI, TEMPLATE, phrase_view  # noqa: E402
 from src.phrasing.client import PROMPT_VERSION  # noqa: E402
-from src.phrasing import inputs  # noqa: E402
 from src.phrasing.inputs import build_input  # noqa: E402
 from src.replay.review import build_choice  # noqa: E402
 from src.replay.viewmodel import apply_plan, build_view  # noqa: E402
@@ -107,7 +106,7 @@ def test_gemini_with_cache_tags_lines_and_inserts_locked_ideas_verbatim(event):
     for key, block in gi.blocks.items():
         shown = ph.context if key == "cx" else ph.cards.get(int(key[1:]), [])
         gem = [x for x in shown if x.src == GEMINI]
-        fits = len(", ".join(i.text for i in block.sendable).split()) <= block.max_words    # cau noi nguyen chu co qua tran khong
+        fits = len(", ".join(f"{i.prefix}: {i.text}" if i.prefix else i.text for i in block.sendable).split()) <= block.max_words
         assert len(gem) == (1 if block.sendable and fits else 0)      # MOT cau Gemini; qua tran -> cau mau
         if not gem:
             continue
@@ -157,8 +156,7 @@ def test_ranking_scores_and_recommended_never_change_in_any_mode(event, key):
             [(s.slot, s.score, s.rank, s.recommended) for s in before[2]]
 
 
-def test_serialize_alt_fields_only_when_phraser_is_on(event, tmp_path, monkeypatch):
-    monkeypatch.setattr(inputs, "CONTEXT_WORDS", 200)      # cau noi nguyen chu cua boi canh phai lot tran de thanh cau Gemini
+def test_serialize_alt_fields_only_when_phraser_is_on(event, tmp_path):
     off = serialize.plan_views(event)
     assert not any("reasons_alt" in s for v in off.values() for s in v["slots"])
     assert not any("strip_alt" in v or "edge_alt" in v["verdict"] for v in off.values())
@@ -176,8 +174,11 @@ def test_serialize_alt_fields_only_when_phraser_is_on(event, tmp_path, monkeypat
 
 
 def test_failed_context_sentence_adds_no_strip_alt_so_the_web_keeps_the_template(event, tmp_path):
-    """Gioi han 25 tieng: cau boi canh noi nguyen chu (dai hon) truot G8 -> khong co strip_alt, the van co cau Gemini."""
-    cache.save("vid", entries_for(event), tmp_path)
+    """Cau boi canh lan man (qua tran G8) -> khong co strip_alt / ctx_alt, the van co cau Gemini."""
+    def ramble(out):
+        out["context"]["text"] += " rất" * 200
+
+    cache.save("vid", entries_for(event, corrupt=ramble), tmp_path)
     on = serialize.plan_views(event, None, Phraser("vid", CFG, tmp_path))
     assert not any("strip_alt" in v for v in on.values())
     assert any(x["src"] == GEMINI for s in on["fast9"]["slots"] for x in s["reasons_alt"][GEMINI])

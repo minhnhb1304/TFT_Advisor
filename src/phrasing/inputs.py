@@ -13,6 +13,7 @@ duoc gui khi moi y cua no deu khong khoa va muc khong phai `close`.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -20,10 +21,8 @@ from ..decision import ideas
 from .catalogue import spec
 
 CONTEXT = "cx"                # khoi boi canh: y chung (sh) + kinh te (ec) cua dai trang thai
-CONTEXT_WORDS = 25            # tran so tieng (tu cach nhau bang khoang trang) cua cau boi canh
-CARD_WORDS = 35               # tran cua cau mot the
-CARD_SLACK = 2                # the: <= tong so tieng cac y duoc trich + SLACK, khong qua CARD_WORDS
-EDGE_WORDS = 12               # tran cua duoi cau so sanh
+WORDS_SLACK = 5               # G8 chi la chan "lan man": <= max(mau + 5, ceil(1,3 x mau)) tieng, cung luat moi khoi
+WORDS_RATIO = 1.3
 HEAD_KINDS = {"edge_subject", "edge_lead_near", "edge_lead_far", "edge_close"}
 LEVELS = {"edge_close": "close", "edge_lead_near": "near", "edge_lead_far": "far"}
 
@@ -31,6 +30,11 @@ LEVELS = {"edge_close": "close", "edge_lead_near": "near", "edge_lead_far": "far
 def words(text: str) -> int:
     """So tieng (am tiet) tieng Viet = so tu cach nhau bang khoang trang."""
     return len(text.split())
+
+
+def word_limit(template_words: int) -> int:
+    """Tran G8 cua mot cau: max(mau + 5, ceil(1,3 x mau)); mau = tong tieng cac y duoc trich (khong ep ngan hon)."""
+    return max(template_words + WORDS_SLACK, math.ceil(WORDS_RATIO * template_words))
 
 
 @dataclass(frozen=True)
@@ -41,6 +45,11 @@ class Idea:
     slots: dict[str, Any] = field(default_factory=dict)
     line: int = 0                 # chi so dong hien thi goc trong khoi
     prefix: str = ""              # "Ô 1, Ô 3" cua dong chung cua dai: cau boi canh phai noi ro cac o nay
+
+    @property
+    def shown_words(self) -> int:
+        """Tieng cua y nhu cau mau hien (tien to "Ô 1, Ô 3" tinh cung)."""
+        return words(f"{self.prefix} {self.text}")
 
     @property
     def locked(self) -> bool:
@@ -58,10 +67,8 @@ class Block:
 
     @property
     def max_words(self) -> int:
-        """Tran so tieng cua MOT cau cua khoi: boi canh co dinh; the = tong tieng cac y duoc trich + SLACK, toi da CARD_WORDS."""
-        if self.key == CONTEXT:
-            return CONTEXT_WORDS
-        return min(CARD_WORDS, sum(words(i.text) for i in self.sendable) + CARD_SLACK)
+        """Tran so tieng cua MOT cau cua khoi (boi canh / the): `word_limit` cua tong tieng cac y gui di."""
+        return word_limit(sum(i.shown_words for i in self.sendable))
 
 
 @dataclass(frozen=True)
@@ -69,6 +76,10 @@ class Edge:
     level: str                    # close | near | far
     head: str                     # do code viet: "<ten the> hơn <X>" / ca cau "gần ngang"
     ideas: tuple[Idea, ...]       # cac y cua duoi (ly do + danh doi)
+
+    @property
+    def max_words(self) -> int:
+        return word_limit(sum(i.shown_words for i in self.ideas))
 
     @property
     def sendable(self) -> bool:
@@ -91,7 +102,7 @@ class GateInput:
                 out["blocks"][key] = {"max_words": b.max_words, "input_words": sum(words(i.text) for i in b.sendable),
                                       "ideas": [row(i) for i in b.sendable]}
         if self.edge and self.edge.sendable:
-            out["edge"] = {"level": self.edge.level, "head": self.edge.head, "max_words": EDGE_WORDS,
+            out["edge"] = {"level": self.edge.level, "head": self.edge.head, "max_words": self.edge.max_words,
                            "ideas": [row(i) for i in self.edge.ideas]}
         return out
 
