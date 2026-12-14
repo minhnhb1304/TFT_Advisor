@@ -21,6 +21,7 @@ from __future__ import annotations
 from ...game_state.models import GameState
 from ...knowledge.augment_features import AugmentFeature
 from ..ideas import line, part
+from .plan_fit import minor_eco, minor_econ_what
 from .types import ComponentScore, ScoringConfig, clamp01, neutral
 
 NAME = "econ_fit"
@@ -113,7 +114,14 @@ class EconFitScorer:
         if "gold" in state.unread:
             gold_reason = ""
         extra = [x for x in (gold_reason, streak_reason) if x]
-        reason = line(part(f"econ_{when}", f"{head}, {verdict}", strength=feature.econ_value, stage=state.stage), *extra, sep=", ")
+        if minor_eco(feature):
+            # Loi suc manh chi kem it vang: noi suc manh truoc, khong goi la "loi kinh te".
+            what = minor_econ_what(feature.econ_type)
+            first = part(f"econ_minor_{when}", f"Chủ yếu là lõi sức mạnh, chỉ kèm ít {what}, {verdict}",
+                         what=what, stage=state.stage)
+        else:
+            first = part(f"econ_{when}", f"{head}, {verdict}", strength=feature.econ_value, stage=state.stage)
+        reason = line(first, *extra, sep=", ")
         return ComponentScore(
             NAME,
             score,

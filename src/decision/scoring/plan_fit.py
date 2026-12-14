@@ -35,6 +35,7 @@ from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING, Any, Sequence
 
 from ...game_state.models import GameState
+from ...knowledge import vi_names
 from ...knowledge.augment_features import ECON_TYPES, AugmentFeature
 from ..ideas import line, part
 from .types import ComponentScore, ScoringConfig, clamp01, neutral
@@ -69,6 +70,27 @@ def is_eco(feature: AugmentFeature) -> bool:
 def is_power(feature: AugmentFeature) -> bool:
     """Augment cho suc manh truc tiep (chi so, trang bi, toc he)."""
     return bool(POWER_CATEGORIES & set(feature.categories))
+
+
+def minor_eco(feature: AugmentFeature) -> bool:
+    """Loi suc manh chi KEM it kinh te (vd Thuc Vat Hap Thu: Ấn + 3 vang): chi doi CHU, khong doi diem.
+
+    Nhan chinh thuoc POWER_CATEGORIES va econ_value <= 1. econ_value >= 2 van noi nhu loi kinh te.
+    """
+    return feature.category in POWER_CATEGORIES and is_eco(feature) and feature.econ_value <= 1
+
+
+def main_value(feature: AugmentFeature) -> str:
+    """Gia tri chinh cua loi suc manh bang chu client VN: Ấn <toc/he>, trang bi, hoac suc manh giao tranh."""
+    if feature.category == "trait":
+        if "Emblem" in feature.item_grants:
+            traits = [vi_names.trait(t) for t in feature.trait_affinity[:1]]
+            return f"{vi_names.item('Emblem')} {traits[0]}" if traits else f"{vi_names.item('Emblem')} tộc/hệ"
+        return "sức mạnh tộc/hệ"
+    if feature.category == "item":
+        names = list(dict.fromkeys(vi_names.item(g) for g in feature.item_grants[:2]))
+        return " và ".join(names) or "trang bị"
+    return "sức mạnh giao tranh"
 
 
 def eco_only(feature: AugmentFeature) -> bool:
@@ -179,6 +201,11 @@ def _econ_what(types: Sequence[str]) -> str:
     return " và ".join(dict.fromkeys(words)) or "kinh tế"
 
 
+def minor_econ_what(types: Sequence[str]) -> str:
+    """Phan kinh te kem theo cua loi suc manh: "vàng" / "Kinh nghiệm" / "lợi kinh tế" (khong biet loai)."""
+    return _econ_what(types) if any(t in ECON_WORDS for t in types) else "lợi kinh tế"
+
+
 def fit_sentence(label: str, feature: AugmentFeature, plan: "PlanProfile", eco_part: float,
                  power_part: float, eco_held: int = 0, turn: str = "", hp: int = 0,
                  slow: float = 1.0) -> str:
@@ -215,14 +242,23 @@ def fit_sentence(label: str, feature: AugmentFeature, plan: "PlanProfile", eco_p
     # Chi ke loai tai nguyen huong nay CAN (vd Reroll can luot lam moi, khong can Kinh nghiem).
     wanted = [t for t in feature.econ_type if plan.econ_type.get(t, 0.0) > 0]
     types = wanted or list(feature.econ_type)
+    minor = minor_eco(feature)
     if total > 0:
         if eco_part >= power_part:
+            if minor:
+                what, main = minor_econ_what(types), main_value(feature)
+                return part("fit_yes_minor_eco", f"Hợp {label} một phần: chủ yếu cho {main}, chỉ kèm ít {what}",
+                            plan=label, main=main, what=what)
             if not types:
                 return part("fit_yes_eco", f"Hợp {label}: hướng này cần lõi kinh tế", plan=label)
             return part("fit_yes_eco_types", f"Hợp {label}: lõi cho {_econ_what(types)}, đúng thứ hướng này cần",
                         plan=label, what=_econ_what(types))
         return part("fit_yes_power", f"Hợp {label}: hướng này cần sức mạnh giao tranh ngay", plan=label)
     unwanted = [t for t in feature.econ_type if plan.econ_type.get(t, 0.0) < 0]
+    if minor and (unwanted or eco_part < 0):
+        what, main = minor_econ_what(unwanted or types), main_value(feature)
+        return part("fit_no_minor_eco", f"Không hợp {label}: hướng này không cần phần {what} kèm theo (lõi chủ yếu cho {main})",
+                    plan=label, main=main, what=what)
     if unwanted:
         return part("fit_no_unwanted", f"Không hợp {label}: hướng này không cần {_econ_what(unwanted)}",
                     plan=label, what=_econ_what(unwanted))

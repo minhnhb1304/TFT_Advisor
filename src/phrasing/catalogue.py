@@ -49,6 +49,9 @@ econ_not_eco econ neu
 econ_early econ,tempo pos
 econ_mid econ,tempo pos
 econ_late econ,tempo neg
+econ_minor_early econ,tempo,power pos
+econ_minor_mid econ,tempo,power pos
+econ_minor_late econ,tempo,power neg
 econ_gold_capped econ neg
 econ_gold_poor econ pos
 econ_loss_streak econ,streak,hp pos
@@ -70,8 +73,10 @@ fit_prefers_eco plan,econ,power neu
 fit_prefers_power plan,econ,power neu
 fit_yes_eco plan,econ pos
 fit_yes_eco_types plan,econ,level pos
+fit_yes_minor_eco plan,econ,power,level pos
 fit_yes_power plan,power pos
 fit_no_unwanted plan,econ,level neg
+fit_no_minor_eco plan,econ,power,level neg
 fit_no_needs_power plan,econ,power neg
 fit_no_needs_eco plan,econ,power neg
 plan_debt_eco plan,econ,power neu

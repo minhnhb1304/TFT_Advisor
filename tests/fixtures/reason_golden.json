@@ -375,7 +375,7 @@
         "name": "Túi Đồ Cỡ Đại",
         "reasons": [
          "Bậc S theo chuyên gia, lõi rất mạnh",
-         "Lõi kinh tế nhẹ, giữa ván nên hoàn vốn vừa đủ, nhưng 62 vàng đã đủ lãi tối đa",
+         "Chủ yếu là lõi sức mạnh, chỉ kèm ít vàng, giữa ván nên hoàn vốn vừa đủ, nhưng 62 vàng đã đủ lãi tối đa",
          "Tặng trang bị thành phần, bạn đang đủ trang bị (7 hoàn chỉnh, 0 thành phần)"
         ]
        }
@@ -406,7 +406,7 @@
         "name": "Túi Đồ Cỡ Đại",
         "reasons": [
          "Lõi cho chọn Áo Choàng Bạc, đúng mảnh còn thiếu để ghép Cuồng Đao Guinsoo + Thịnh Nộ Thủy Quái cho Draven",
-         "Hợp Fast 9: lõi cho vàng, đúng thứ hướng này cần",
+         "Hợp Fast 9 một phần: chủ yếu cho trang bị thành phần, chỉ kèm ít vàng",
          "Đủ bộ dễ chơi: 1 lõi kinh tế, 1 lõi trang bị, 1 lõi sức mạnh"
         ]
        }
@@ -531,7 +531,7 @@
         "slot": 2,
         "name": "Thực Vật Hấp Thụ",
         "reasons": [
-         "Lõi kinh tế nhẹ, còn sớm nên kịp hoàn vốn, lại đang chỉ có 10 vàng",
+         "Chủ yếu là lõi sức mạnh, chỉ kèm ít vàng, còn sớm nên kịp hoàn vốn, lại đang chỉ có 10 vàng",
          "Đội hình chưa có tướng Thực Vật nào"
         ]
        }
@@ -564,8 +564,8 @@
         "slot": 2,
         "name": "Thực Vật Hấp Thụ",
         "reasons": [
-         "Hợp Fast 9: lõi cho vàng, đúng thứ hướng này cần",
-         "Lõi kinh tế nhẹ, còn sớm nên kịp hoàn vốn, lại đang chỉ có 10 vàng",
+         "Hợp Fast 9 một phần: chủ yếu cho Ấn Thực Vật, chỉ kèm ít vàng",
+         "Chủ yếu là lõi sức mạnh, chỉ kèm ít vàng, còn sớm nên kịp hoàn vốn, lại đang chỉ có 10 vàng",
          "Đội hình chưa có tướng Thực Vật nào"
         ]
        }
@@ -599,7 +599,7 @@
         "name": "Thực Vật Hấp Thụ",
         "reasons": [
          "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay",
-         "Lõi kinh tế nhẹ, còn sớm nên kịp hoàn vốn, lại đang chỉ có 10 vàng",
+         "Chủ yếu là lõi sức mạnh, chỉ kèm ít vàng, còn sớm nên kịp hoàn vốn, lại đang chỉ có 10 vàng",
          "Đội hình chưa có tướng Thực Vật nào"
         ]
        }
@@ -633,7 +633,7 @@
         "name": "Thực Vật Hấp Thụ",
         "reasons": [
          "Hợp Reroll: hướng này cần sức mạnh giao tranh ngay",
-         "Lõi kinh tế nhẹ, còn sớm nên kịp hoàn vốn, lại đang chỉ có 10 vàng",
+         "Chủ yếu là lõi sức mạnh, chỉ kèm ít vàng, còn sớm nên kịp hoàn vốn, lại đang chỉ có 10 vàng",
          "Đội hình chưa có tướng Thực Vật nào"
         ]
        }
@@ -2954,7 +2954,7 @@
         "slot": 2,
         "name": "Thực Vật Hấp Thụ",
         "reasons": [
-         "Lõi kinh tế nhẹ, còn sớm nên kịp hoàn vốn, lại đang chỉ có 0 vàng",
+         "Chủ yếu là lõi sức mạnh, chỉ kèm ít vàng, còn sớm nên kịp hoàn vốn, lại đang chỉ có 0 vàng",
          "Đội hình chưa có tướng Thực Vật nào",
          "Tặng Ấn, bạn đã dư trang bị (0 hoàn chỉnh, 5 thành phần)"
         ]
@@ -2987,8 +2987,8 @@
         "slot": 2,
         "name": "Thực Vật Hấp Thụ",
         "reasons": [
-         "Hợp Fast 9: lõi cho vàng, đúng thứ hướng này cần",
-         "Lõi kinh tế nhẹ, còn sớm nên kịp hoàn vốn, lại đang chỉ có 0 vàng",
+         "Hợp Fast 9 một phần: chủ yếu cho Ấn Thực Vật, chỉ kèm ít vàng",
+         "Chủ yếu là lõi sức mạnh, chỉ kèm ít vàng, còn sớm nên kịp hoàn vốn, lại đang chỉ có 0 vàng",
          "Đội hình chưa có tướng Thực Vật nào"
         ]
        }
@@ -3021,7 +3021,7 @@
         "name": "Thực Vật Hấp Thụ",
         "reasons": [
          "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay",
-         "Lõi kinh tế nhẹ, còn sớm nên kịp hoàn vốn, lại đang chỉ có 0 vàng",
+         "Chủ yếu là lõi sức mạnh, chỉ kèm ít vàng, còn sớm nên kịp hoàn vốn, lại đang chỉ có 0 vàng",
          "Đội hình chưa có tướng Thực Vật nào"
         ]
        }
@@ -3055,7 +3055,7 @@
         "name": "Thực Vật Hấp Thụ",
         "reasons": [
          "Hợp Reroll: hướng này cần sức mạnh giao tranh ngay",
-         "Lõi kinh tế nhẹ, còn sớm nên kịp hoàn vốn, lại đang chỉ có 0 vàng",
+         "Chủ yếu là lõi sức mạnh, chỉ kèm ít vàng, còn sớm nên kịp hoàn vốn, lại đang chỉ có 0 vàng",
          "Đội hình chưa có tướng Thực Vật nào"
         ]
        }
@@ -3290,7 +3290,7 @@
         "slot": 1,
         "name": "Là Ta Đây",
         "reasons": [
-         "Lõi kinh tế nhẹ, giữa ván nên hoàn vốn vừa đủ, nhưng 56 vàng đã đủ lãi tối đa"
+         "Chủ yếu là lõi sức mạnh, chỉ kèm ít vàng, giữa ván nên hoàn vốn vừa đủ, nhưng 56 vàng đã đủ lãi tối đa"
         ]
        },
        {
@@ -3321,9 +3321,9 @@
         "slot": 1,
         "name": "Là Ta Đây",
         "reasons": [
-         "Hợp Fast 9: lõi cho vàng, đúng thứ hướng này cần",
+         "Hợp Fast 9 một phần: chủ yếu cho sức mạnh giao tranh, chỉ kèm ít vàng",
          "Fast 9 đang thiếu 24 vàng, lõi này giúp tích lũy thêm",
-         "Lõi kinh tế nhẹ, giữa ván nên hoàn vốn vừa đủ, nhưng 56 vàng đã đủ lãi tối đa"
+         "Chủ yếu là lõi sức mạnh, chỉ kèm ít vàng, giữa ván nên hoàn vốn vừa đủ, nhưng 56 vàng đã đủ lãi tối đa"
         ]
        },
        {
@@ -3356,7 +3356,7 @@
         "name": "Là Ta Đây",
         "reasons": [
          "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay",
-         "Lõi kinh tế nhẹ, giữa ván nên hoàn vốn vừa đủ, nhưng 56 vàng đã đủ lãi tối đa"
+         "Chủ yếu là lõi sức mạnh, chỉ kèm ít vàng, giữa ván nên hoàn vốn vừa đủ, nhưng 56 vàng đã đủ lãi tối đa"
         ]
        },
        {
@@ -3390,7 +3390,7 @@
         "name": "Là Ta Đây",
         "reasons": [
          "Hợp Reroll: hướng này cần sức mạnh giao tranh ngay",
-         "Lõi kinh tế nhẹ, giữa ván nên hoàn vốn vừa đủ, nhưng 56 vàng đã đủ lãi tối đa"
+         "Chủ yếu là lõi sức mạnh, chỉ kèm ít vàng, giữa ván nên hoàn vốn vừa đủ, nhưng 56 vàng đã đủ lãi tối đa"
         ]
        },
        {
