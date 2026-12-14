@@ -127,7 +127,7 @@
    ]
   },
   "augments_live": 251,
-  "kinds_sendable": 142,
+  "kinds_sendable": 144,
   "kinds_without_sample": [
    "advice_income",
    "advice_level_none",
@@ -2440,7 +2440,7 @@
    ],
    "polarity": "neg",
    "locked": false,
-   "rows": 512,
+   "rows": 480,
    "augments": [
     {
      "api": "DA_18_CovenTraitAugment_LootToAP",
@@ -2485,11 +2485,6 @@
     {
      "api": "DA_DeadlierCaps",
      "name": "Mũ Tử Thần",
-     "n": 32
-    },
-    {
-     "api": "DA_FlowingTears",
-     "name": "Lệ Lưu Ly",
      "n": 32
     },
     {
@@ -2596,6 +2591,36 @@
      "text": "Lõi thiên sát thương phép nhưng đội hình đang theo sát thương vật lý",
      "name": "Trượng Đại Thiên Sứ",
      "hash": "b92fed5e2480"
+    }
+   ]
+  },
+  "board_damage_mismatch_mild": {
+   "criteria": [
+    "damage"
+   ],
+   "polarity": "neg",
+   "locked": false,
+   "rows": 32,
+   "augments": [
+    {
+     "api": "DA_FlowingTears",
+     "name": "Lệ Lưu Ly",
+     "n": 32
+    }
+   ],
+   "texts": 1,
+   "samples": [
+    {
+     "id": "board_damage_mismatch_mild|DA_FlowingTears|3-2|none|chuan|none",
+     "kind": "board_damage_mismatch_mild",
+     "api": "DA_FlowingTears",
+     "stage": "3-2",
+     "plan": "none",
+     "profile": "chuan",
+     "held": "none",
+     "text": "Lõi hơi thiên sát thương phép nhưng đội hình đang theo sát thương vật lý",
+     "name": "Lệ Lưu Ly",
+     "hash": "c59b2dd17e5a"
     }
    ]
   },
@@ -6272,7 +6297,7 @@
    ],
    "polarity": "neg",
    "locked": false,
-   "rows": 344,
+   "rows": 300,
    "augments": [
     {
      "api": "DA_18_CovenTraitAugment_LootToAP",
@@ -6287,11 +6312,6 @@
     {
      "api": "DA_DeadlierCaps",
      "name": "Mũ Tử Thần",
-     "n": 44
-    },
-    {
-     "api": "DA_FlowingTears",
-     "name": "Lệ Lưu Ly",
      "n": 44
     },
     {
@@ -6428,6 +6448,37 @@
      "text": "Không hợp Fast 8: lõi thiên sát thương vật lý, còn Azir, Zyra của bạn dùng sát thương phép",
      "name": "Kiếm Tử Thần",
      "hash": "a5907a94c23b"
+    }
+   ]
+  },
+  "core_off_damage_mild": {
+   "criteria": [
+    "damage",
+    "plan"
+   ],
+   "polarity": "neg",
+   "locked": false,
+   "rows": 44,
+   "augments": [
+    {
+     "api": "DA_FlowingTears",
+     "name": "Lệ Lưu Ly",
+     "n": 44
+    }
+   ],
+   "texts": 3,
+   "samples": [
+    {
+     "id": "core_off_damage_mild|DA_FlowingTears|3-2|fast9|chuan|none",
+     "kind": "core_off_damage_mild",
+     "api": "DA_FlowingTears",
+     "stage": "3-2",
+     "plan": "fast9",
+     "profile": "chuan",
+     "held": "none",
+     "text": "Kém hợp Fast 9: lõi hơi thiên sát thương phép, còn Draven của bạn dùng sát thương vật lý",
+     "name": "Lệ Lưu Ly",
+     "hash": "10f94bad7f46"
     }
    ]
   },

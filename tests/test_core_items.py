@@ -207,6 +207,42 @@ def test_jeweled_lotus_is_both_so_never_off_damage():
         assert not fit(api, feature, GameState(completed_items=[GUINSOO, IE]), "fast8").detail["off_damage"]
 
 
+def test_flowing_tears_lean_is_penalised_lighter_than_full_ap_augment(advisor):
+    """Le Luu Ly (carry_lean 0.6, s = 0.2) gap doi vat ly bi tru NHE hon loi AP lech han (s = 1.0)."""
+    flowing = advisor.features.get("DA_FlowingTears")
+    assert flowing.carry_type == "AP" and flowing.carry_lean == 0.6
+    assert flowing.carry_strength == pytest.approx(0.2)
+    t = table(comp("ad", "fast8", "X", "AD", [GUINSOO, IE]), champions=CHAMPS)
+    fit = CoreFit(t, SETTINGS)
+    state = GameState(completed_items=[GUINSOO, IE])
+    hard = fit("WAND", feat("WAND", carry_type="AP"), state, "fast8")
+    mild = fit("DA_FlowingTears", flowing, state, "fast8")
+    assert hard.detail["off_damage_strength"] == 1.0 and "Không hợp" in hard.reason
+    assert mild.detail["off_damage"] and mild.detail["off_damage_strength"] == pytest.approx(0.2)
+    assert "Không hợp" not in mild.reason and "hơi thiên" in mild.reason
+
+    ranked = advisor.rank_by_plan(["DA_FlowingTears", "DA_WandOverflow", *NEUTRAL_AUGS], state)
+    by_api = {e.api_name: e for e in ranked.rankings["fast8"].entries}
+    assert by_api["DA_FlowingTears"].total > by_api["DA_WandOverflow"].total
+
+
+def test_lean_one_keeps_exact_old_numbers(advisor):
+    """carry_lean mac dinh 1.0: off_damage_factor ap nguyen, diem board_fit lech van 0.2."""
+    from src.decision.scoring.board_fit import BoardFitScorer
+    assert AugmentFeature(api_name="A").carry_lean == 1.0 and AugmentFeature(api_name="A").carry_strength == 1.0
+    assert sum(1 for f in advisor.features.features.values() if f.carry_lean != 1.0) == 1
+    from src.game_state.models import Champion
+    board = GameState(board=[Champion(name="X", cost=4, items=["BFSword"], position=(1, 1))])
+    scorer = BoardFitScorer(advisor.config)
+    old = scorer("A", AugmentFeature(api_name="A", carry_type="AP"), board)
+    soft = scorer("A", AugmentFeature(api_name="A", carry_type="AP", carry_lean=0.6), board)
+    assert soft.score > old.score
+    # Diem lech: lean 1.0 = 0.2 (y het cu); lean 0.6 -> 0.5 - 0.2 * (0.5 - 0.2) = 0.44.
+    only = scorer
+    assert only._carry_part(AugmentFeature(api_name="A", carry_type="AP"), board)[0] == 0.2
+    assert only._carry_part(AugmentFeature(api_name="A", carry_type="AP", carry_lean=0.6), board)[0] == pytest.approx(0.44)
+
+
 def test_no_items_read_is_neutral():
     fit = CoreFit(table(comp("a", "reroll", "X", "AD", [GUINSOO]), champions=CHAMPS), SETTINGS)
     out = fit("ROD", feat("ROD", ["NeedlesslyLargeRod"], carry_type="AP"), GameState(), "reroll")

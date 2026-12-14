@@ -45,6 +45,7 @@ board_damage_unknown damage neu
 board_damage_match damage pos
 board_damage_both damage pos
 board_damage_mismatch damage neg
+board_damage_mismatch_mild damage neg
 econ_not_eco econ neu
 econ_early econ,tempo pos
 econ_early_gold econ,tempo pos
@@ -113,6 +114,7 @@ plan_short_gives plan,econ,tempo pos
 plan_short_accum plan,econ,tempo pos
 plan_short_gold_first plan,econ,power neu
 core_off_damage damage,plan neg
+core_off_damage_mild damage,plan neg
 core_missing_piece item pos
 core_main_carry_needs item pos
 core_no_piece item neu

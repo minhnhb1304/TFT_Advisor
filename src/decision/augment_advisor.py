@@ -395,7 +395,10 @@ class AugmentAdvisor:
                     cf = core(e.api_name, feature, state, plan.key, plan.label)
                     components[cf.name] = cf
                     if cf.detail.get("off_damage"):
-                        total *= core_settings.off_damage_factor
+                        # Loi chi hoi nghieng (carry_lean < 1): tru nhe, 1 - s*(1 - factor); s = 1 -> factor.
+                        s = float(cf.detail.get("off_damage_strength", 1.0))
+                        total *= (core_settings.off_damage_factor if s >= 1.0
+                                  else 1.0 - s * (1.0 - core_settings.off_damage_factor))
                     else:
                         total += core_settings.weight * float(cf.detail.get("bonus") or 0.0)
                 penalty = rule.get(plan.key) if rule is not None else None

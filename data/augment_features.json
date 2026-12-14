@@ -21,6 +21,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -51,6 +52,7 @@
         "trait"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [
         "DA_18_Blossom"
@@ -78,6 +80,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -105,6 +108,7 @@
         "trait"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -131,6 +135,7 @@
         "utility"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -157,6 +162,7 @@
         "trait"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [
         "DA_18_Coven"
@@ -184,6 +190,7 @@
         "combat"
       ],
       "carry_type": "AP",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [
         "DA_18_Coven"
@@ -212,6 +219,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -239,6 +247,7 @@
         "trait"
       ],
       "carry_type": "both",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [
         "DA_18_Elderwood"
@@ -268,6 +277,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 1,
@@ -293,6 +303,7 @@
         "combat"
       ],
       "carry_type": "both",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [
         "DA_18_Fae"
@@ -323,6 +334,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [
         "DA_FloraFatalis18"
@@ -356,6 +368,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [
         "DA_FloraFatalis18"
@@ -384,6 +397,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -411,6 +425,7 @@
         "trait"
       ],
       "carry_type": "both",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [
         "DA_18_Inferno"
@@ -439,6 +454,7 @@
         "trait"
       ],
       "carry_type": "both",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [
         "DA_18_Lunar",
@@ -468,6 +484,7 @@
         "trait"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [
         "DA_18_Lunar",
@@ -496,6 +513,7 @@
         "item"
       ],
       "carry_type": "AP",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [
         "DA_18_LuxUniqueTrait"
@@ -525,6 +543,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -553,6 +572,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -578,6 +598,7 @@
         "trait"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [
         "DA_Primal18"
@@ -605,6 +626,7 @@
         "trait"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [
         "DA_Primal18"
@@ -632,6 +654,7 @@
         "trait"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [
         "DA_Primal18"
@@ -659,6 +682,7 @@
         "trait"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [
         "DA_Primal18"
@@ -685,6 +709,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -709,6 +734,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -733,6 +759,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -759,6 +786,7 @@
         "trait"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [
         "DA_Riftbeast18"
@@ -788,6 +816,7 @@
         "combat"
       ],
       "carry_type": "both",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [
         "DA_18_Rival"
@@ -816,6 +845,7 @@
         "trait"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [
         "DA_18_Solar"
@@ -843,6 +873,7 @@
         "trait"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [
         "DA_18_Sprykin"
@@ -871,6 +902,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -897,6 +929,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -923,6 +956,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -950,6 +984,7 @@
         "utility"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -977,6 +1012,7 @@
         "utility"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -1003,6 +1039,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1028,6 +1065,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1053,6 +1091,7 @@
         "utility"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1078,6 +1117,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1104,6 +1144,7 @@
         "item"
       ],
       "carry_type": "AD",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1130,6 +1171,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1158,6 +1200,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1184,6 +1227,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1210,6 +1254,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1237,6 +1282,7 @@
         "item"
       ],
       "carry_type": "both",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1265,6 +1311,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1292,6 +1339,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -1319,6 +1367,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -1346,6 +1395,7 @@
         "trait"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [
         "DA_18_Blackthorn"
@@ -1375,6 +1425,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1400,6 +1451,7 @@
         "utility"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -1424,6 +1476,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -1448,6 +1501,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -1474,6 +1528,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -1500,6 +1555,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -1526,6 +1582,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1552,6 +1609,7 @@
         "trait"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1578,6 +1636,7 @@
         "trait"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1604,6 +1663,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -1630,6 +1690,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1657,6 +1718,7 @@
         "reroll"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -1684,6 +1746,7 @@
         "utility"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1708,6 +1771,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -1734,6 +1798,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -1760,6 +1825,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -1786,6 +1852,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1812,6 +1879,7 @@
         "item"
       ],
       "carry_type": "AD",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1838,6 +1906,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1863,6 +1932,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1888,6 +1958,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1913,6 +1984,7 @@
         "combat"
       ],
       "carry_type": "AD",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -1938,6 +2010,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -1962,6 +2035,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -1986,6 +2060,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -2010,6 +2085,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -2036,6 +2112,7 @@
         "combat"
       ],
       "carry_type": "AD",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -2061,6 +2138,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -2088,6 +2166,7 @@
         "reroll"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -2116,6 +2195,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -2143,6 +2223,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -2170,6 +2251,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -2195,6 +2277,7 @@
         "reroll"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -2221,6 +2304,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -2249,6 +2333,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -2278,6 +2363,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -2305,6 +2391,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -2332,6 +2419,7 @@
         "item"
       ],
       "carry_type": "both",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -2359,6 +2447,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -2385,6 +2474,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -2412,6 +2502,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -2440,6 +2531,7 @@
         "utility"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -2466,6 +2558,7 @@
         "item"
       ],
       "carry_type": "AD",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -2494,6 +2587,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -2522,6 +2616,7 @@
         "combat"
       ],
       "carry_type": "AD",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -2549,6 +2644,7 @@
         "combat"
       ],
       "carry_type": "AP",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -2575,6 +2671,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -2601,6 +2698,7 @@
         "utility"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -2626,6 +2724,7 @@
         "utility"
       ],
       "carry_type": "both",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -2650,6 +2749,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -2676,6 +2776,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -2703,6 +2804,7 @@
         "reroll"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -2730,6 +2832,7 @@
         "reroll"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -2758,6 +2861,7 @@
         "reroll"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -2786,6 +2890,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -2816,6 +2921,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -2842,6 +2948,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -2871,6 +2978,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -2897,6 +3005,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -2923,6 +3032,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -2949,6 +3059,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -2975,6 +3086,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -3002,6 +3114,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -3028,6 +3141,7 @@
         "item"
       ],
       "carry_type": "AP",
+      "carry_lean": 0.6,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -3042,7 +3156,7 @@
         "2-1"
       ],
       "live": true,
-      "extraction_method": "manual-audit:tempo (from deterministic-v2)",
+      "extraction_method": "manual-audit:tempo,carry_lean (from deterministic-v2)",
       "confidence": 0.6
     },
     "DA_FocusedFire": {
@@ -3054,6 +3168,7 @@
         "combat"
       ],
       "carry_type": "AD",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -3080,6 +3195,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -3107,6 +3223,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -3137,6 +3254,7 @@
         "trait"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -3164,6 +3282,7 @@
         "utility"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -3190,6 +3309,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -3216,6 +3336,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -3242,6 +3363,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 1,
@@ -3266,6 +3388,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -3291,6 +3414,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -3317,6 +3441,7 @@
         "utility"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -3344,6 +3469,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -3370,6 +3496,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -3397,6 +3524,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -3422,6 +3550,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -3452,6 +3581,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -3482,6 +3612,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -3511,6 +3642,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -3536,6 +3668,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -3561,6 +3694,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -3589,6 +3723,7 @@
         "trait"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -3617,6 +3752,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -3642,6 +3778,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -3668,6 +3805,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -3694,6 +3832,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -3720,6 +3859,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -3747,6 +3887,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -3774,6 +3915,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -3801,6 +3943,7 @@
         "combat"
       ],
       "carry_type": "both",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -3826,6 +3969,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -3854,6 +3998,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 1,
@@ -3883,6 +4028,7 @@
         "reroll"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -3911,6 +4057,7 @@
         "reroll"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -3939,6 +4086,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -3966,6 +4114,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 1,
@@ -3993,6 +4142,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -4021,6 +4171,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -4050,6 +4201,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -4077,6 +4229,7 @@
         "combat"
       ],
       "carry_type": "both",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -4102,6 +4255,7 @@
         "combat"
       ],
       "carry_type": "both",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -4127,6 +4281,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -4153,6 +4308,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -4180,6 +4336,7 @@
         "utility"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -4203,6 +4360,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -4229,6 +4387,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -4255,6 +4414,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -4283,6 +4443,7 @@
         "trait"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -4309,6 +4470,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -4335,6 +4497,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -4362,6 +4525,7 @@
         "utility"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -4389,6 +4553,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -4417,6 +4582,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -4445,6 +4611,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -4471,6 +4638,7 @@
         "utility"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -4495,6 +4663,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -4520,6 +4689,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -4545,6 +4715,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -4572,6 +4743,7 @@
         "reroll"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -4600,6 +4772,7 @@
         "utility"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -4628,6 +4801,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -4653,6 +4827,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -4679,6 +4854,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -4705,6 +4881,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -4732,6 +4909,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -4762,6 +4940,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -4793,6 +4972,7 @@
         "reroll"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -4821,6 +5001,7 @@
         "reroll"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -4848,6 +5029,7 @@
         "utility"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -4872,6 +5054,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -4898,6 +5081,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -4926,6 +5110,7 @@
         "utility"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -4954,6 +5139,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -4981,6 +5167,7 @@
         "utility"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -5011,6 +5198,7 @@
         "utility"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -5041,6 +5229,7 @@
         "utility"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -5069,6 +5258,7 @@
         "combat"
       ],
       "carry_type": "both",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -5095,6 +5285,7 @@
         "reroll"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -5121,6 +5312,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -5148,6 +5340,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -5176,6 +5369,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -5201,6 +5395,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -5229,6 +5424,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -5255,6 +5451,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -5282,6 +5479,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -5310,6 +5508,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -5337,6 +5536,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -5363,6 +5563,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -5390,6 +5591,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -5419,6 +5621,7 @@
         "utility"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -5445,6 +5648,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -5473,6 +5677,7 @@
         "combat"
       ],
       "carry_type": "both",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -5501,6 +5706,7 @@
         "reroll"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -5528,6 +5734,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -5555,6 +5762,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -5584,6 +5792,7 @@
         "combat"
       ],
       "carry_type": "AP",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -5612,6 +5821,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -5639,6 +5849,7 @@
         "reroll"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -5666,6 +5877,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -5692,6 +5904,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -5718,6 +5931,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -5744,6 +5958,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -5770,6 +5985,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -5797,6 +6013,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -5824,6 +6041,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -5848,6 +6066,7 @@
         "utility"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -5872,6 +6091,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -5901,6 +6121,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -5930,6 +6151,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -5957,6 +6179,7 @@
         "combat"
       ],
       "carry_type": "both",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -5983,6 +6206,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -6012,6 +6236,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -6040,6 +6265,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -6068,6 +6294,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -6096,6 +6323,7 @@
         "item"
       ],
       "carry_type": "AP",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -6123,6 +6351,7 @@
         "trait"
       ],
       "carry_type": "both",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -6149,6 +6378,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -6176,6 +6406,7 @@
         "item"
       ],
       "carry_type": "AD",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -6203,6 +6434,7 @@
         "item"
       ],
       "carry_type": "AD",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -6230,6 +6462,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -6256,6 +6489,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,
@@ -6285,6 +6519,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 1,
@@ -6313,6 +6548,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -6341,6 +6577,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -6371,6 +6608,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -6399,6 +6637,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -6425,6 +6664,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -6450,6 +6690,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -6476,6 +6717,7 @@
         "reroll"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -6504,6 +6746,7 @@
         "reroll"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -6532,6 +6775,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -6558,6 +6802,7 @@
         "combat"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": true,
       "trait_affinity": [],
       "econ_value": 0,
@@ -6584,6 +6829,7 @@
         "combat"
       ],
       "carry_type": "both",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -6614,6 +6860,7 @@
         "reroll"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -6643,6 +6890,7 @@
         "trait"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -6674,6 +6922,7 @@
         "trait"
       ],
       "carry_type": "both",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -6700,6 +6949,7 @@
         "trait"
       ],
       "carry_type": "both",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -6726,6 +6976,7 @@
         "trait"
       ],
       "carry_type": "both",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -6751,6 +7002,7 @@
         "item"
       ],
       "carry_type": "AP",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -6780,6 +7032,7 @@
         "item"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 1,
@@ -6806,6 +7059,7 @@
         "trait"
       ],
       "carry_type": "both",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -6833,6 +7087,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -6857,6 +7112,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
@@ -6881,6 +7137,7 @@
         "item"
       ],
       "carry_type": "both",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 0,
@@ -6908,6 +7165,7 @@
         "econ"
       ],
       "carry_type": "none",
+      "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 2,

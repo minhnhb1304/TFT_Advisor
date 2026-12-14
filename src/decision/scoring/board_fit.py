@@ -246,10 +246,15 @@ class BoardFitScorer:
                 part("board_damage_both", "Dùng được cho cả sát thương vật lý lẫn phép"),
                 {"board_carry_type": board_type, "evidence": evidence},
             )
+        # s = do manh lech (carry_lean). Doi xung quanh 0.5: lech 0.2 -> 0.5 - s*(0.5 - 0.2); lean 1.0 giu 0.2.
+        s = feature.carry_strength if carry in ("AD", "AP") else 1.0
+        words = DAMAGE_WORDS.get(carry, carry)
+        board_words = DAMAGE_WORDS.get(board_type, board_type)
+        kind, lead = (("board_damage_mismatch", f"Lõi thiên {words}") if s >= 1.0
+                      else ("board_damage_mismatch_mild", f"Lõi hơi thiên {words}"))
         return (
-            0.2,
-            part("board_damage_mismatch",
-                 f"Lõi thiên {DAMAGE_WORDS.get(carry, carry)} nhưng đội hình đang theo "
-                 f"{DAMAGE_WORDS.get(board_type, board_type)}", augment_damage=carry, board_damage=board_type),
+            0.2 if s >= 1.0 else 0.5 - s * (0.5 - 0.2),
+            part(kind, f"{lead} nhưng đội hình đang theo {board_words}",
+                 augment_damage=carry, board_damage=board_type),
             {"board_carry_type": board_type, "evidence": evidence},
         )

@@ -43,7 +43,7 @@ EXTRACTOR_VERSION = "deterministic-v2"
 # nhan nguoi duyet thang (2026-11-21). Script build ap lai cac dong nay khi sinh lai
 # bang, nen quyet dinh audit khong bi xoa am tham.
 MANUAL_AUDIT_PREFIX = "manual-audit:"
-MANUAL_AUDITABLE = ("category", "categories", "carry_type", "frontline", "tempo", "econ_value",
+MANUAL_AUDITABLE = ("category", "categories", "carry_type", "carry_lean", "frontline", "tempo", "econ_value",
                     "item_grants",
                     "board_condition", "offer_rounds")
 RE_MANUAL_AUDIT = re.compile(r"^manual-audit:([a-z_,]+) \(from ([^()]+)\)$")
@@ -210,6 +210,9 @@ class AugmentFeature:
     category: str = "utility"     # = categories[0], giu cho cac cho doc cu
     categories: list[str] = field(default_factory=list)
     carry_type: str = "none"
+    # Ti le loi nghieng ve carry_type: 1.0 = lech han (mac dinh), 0.6 = chi nghieng ~60/40 nen khi gap doi
+    # sai loai sat thuong chi bi tru NHE. Chi co nghia voi carry_type AD/AP (kiem trong check_feature).
+    carry_lean: float = 1.0
     frontline: bool = False       # loi chu yeu cho chi so/hieu ung chong chiu
     trait_affinity: list[str] = field(default_factory=list)
     econ_value: int = 0           # 0-3, CHI vang/XP/reroll - item nam o item_grants
@@ -237,6 +240,11 @@ class AugmentFeature:
             self.categories = [self.category]
         else:
             self.category = self.categories[0]
+
+    @property
+    def carry_strength(self) -> float:
+        """Do manh s cua su lech loai sat thuong: (lean - 0.5) / 0.5. 1.0 = lech han, 0.2 = lean 0.6."""
+        return min(1.0, max(0.0, (self.carry_lean - 0.5) / 0.5))
 
     def offered_at(self, stage: str) -> bool:
         """Loi co the duoc chao o `stage` khong. Thieu du lieu -> True: khong
@@ -300,6 +308,8 @@ def check_feature(f: AugmentFeature) -> list[str]:
         errs.append(f"econ_type sai: {f.econ_type}")
     if f.carry_type not in CARRY_TYPES:
         errs.append(f"carry_type la: {f.carry_type!r}")
+    if not 0.5 <= f.carry_lean <= 1.0:
+        errs.append(f"carry_lean ngoai [0.5, 1.0]: {f.carry_lean}")
     bad_rounds = [r for r in f.offer_rounds if r not in OFFER_ROUNDS]
     if bad_rounds or len(set(f.offer_rounds)) != len(f.offer_rounds):
         errs.append(f"offer_rounds sai: {f.offer_rounds}")

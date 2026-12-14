@@ -177,12 +177,18 @@ class CoreFit:
                 and feature.carry_type != dmg):
             carries = sorted({vi_names.champion(c.carry, short_name(c.carry))
                               for c in cands.comps if c.carry})
-            detail.update(off_damage=True, damage=dmg)
-            reason = idea("core_off_damage",
-                          f"Không hợp {label}: lõi thiên {DAMAGE_WORDS[feature.carry_type]}, còn "
-                          f"{', '.join(carries[:2])} của bạn dùng {DAMAGE_WORDS[dmg]}",
+            # s = do manh cua su lech (carry_lean; 1.0 = lech han). s < 1: loi chi hoi nghieng -> tru nhe
+            # (advisor dung `off_damage_strength`) va noi nhe.
+            s = feature.carry_strength
+            detail.update(off_damage=True, damage=dmg, off_damage_strength=round(s, 3))
+            tail = f"{', '.join(carries[:2])} của bạn dùng {DAMAGE_WORDS[dmg]}"
+            kind, head = (("core_off_damage", f"Không hợp {label}: lõi thiên {DAMAGE_WORDS[feature.carry_type]}")
+                          if s >= 1.0 else
+                          ("core_off_damage_mild",
+                           f"Kém hợp {label}: lõi hơi thiên {DAMAGE_WORDS[feature.carry_type]}"))
+            reason = idea(kind, f"{head}, còn {tail}",
                           plan=label, augment_damage=feature.carry_type, carries=carries[:2], damage=dmg)
-            return ComponentScore(NAME, 0.0, reason, detail)
+            return ComponentScore(NAME, 0.0 if s >= 1.0 else clamp01(1.0 - s), reason, detail)
 
         bonus_by_part = self.component_bonus(cands, state)
         best, best_reason = 0.0, ""
