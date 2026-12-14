@@ -20,7 +20,7 @@ from __future__ import annotations
 from collections import Counter
 
 from ...game_state.models import GameState
-from ...knowledge import vi_names
+from ...knowledge import augment_phrasing, vi_names
 from ...knowledge.augment_features import GRANT_KIND, AugmentFeature
 from ..ideas import line, part
 from .board_fit import component_key
@@ -86,10 +86,13 @@ class ItemFitScorer:
         best_value = 0.0
         best_reason = ""
 
+        # Ten cu the thay cho loai mon chung (#15, #16): chi doi chu, item_grants giu nguyen cho diem.
+        named = augment_phrasing.of(api_name).grant
         for grant in feature.item_grants:
             if grant in COMPLETED_GRANTS or grant in GENERIC_GRANTS:
                 value = self.completed if grant in COMPLETED_GRANTS else self.generic
-                reason = part("item_grant", f"Tặng {vi_names.item(grant)}", item=vi_names.item(grant))
+                shown = named or vi_names.item(grant)
+                reason = part("item_grant", f"Tặng {shown}", item=shown)
             elif held.get(component_key(grant), 0) % 2 == 1:
                 # Dang le loi mot cai - them cai nua la ghep duoc ngay.
                 value = self.exact
@@ -114,10 +117,11 @@ class ItemFitScorer:
             # Chi noi so mon khi do doc duoc tron ven; lech dien hinh noi bang chu, khong "~12".
             done, parts = len(state.completed_items), len(state.item_components)
             raw = self.deviation(state)
-            word, have = ("đang thiếu", "short") if raw >= 0.25 else (
-                ("đã dư", "surplus") if raw <= -0.25 else ("đang đủ", "enough"))
+            # "đã dư" nghe nhu lang phi (#13): noi "nhiều hơn thường lệ".
+            word, have = ("đang thiếu trang bị", "short") if raw >= 0.25 else (
+                ("đang nhiều trang bị hơn thường lệ", "surplus") if raw <= -0.25 else ("đang đủ trang bị", "enough"))
             best_reason = line(best_reason, part(
-                f"item_have_{have}", f"bạn {word} trang bị ({done} hoàn chỉnh, {parts} thành phần)",
+                f"item_have_{have}", f"bạn {word} ({done} hoàn chỉnh, {parts} thành phần)",
                 completed=done, components=parts), sep=", ")
         return ComponentScore(
             NAME,

@@ -15,11 +15,12 @@ Dung cho ca hai muc dich:
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Sequence
 
 from ..game_state.models import GameState
 from .ideas import line, part
+from .rules_engine import level_milestone
 
 # Trang thai doi chieu. KHONG phai "trang thai dung" - chi la mot moc co dinh
 # de do lech. Doi cac so nay thi moi so do cu deu phai do lai.
@@ -51,6 +52,22 @@ def neutral_state(state: GameState) -> GameState:
     )
 
 
+FIELDS = ("gold", "streak", "hp", "level")
+
+
+def neutral_field(state: GameState, name: str) -> GameState:
+    """Ban sao cua `state` chi dat MOT truong ve muc trung tinh (de tach phan dong gop cua tung truong)."""
+    if name == "gold":
+        return replace(state, gold=NEUTRAL_GOLD, unread=tuple(dict.fromkeys((*state.unread, "gold"))))
+    if name == "streak":
+        return replace(state, streak=NEUTRAL_STREAK)
+    if name == "hp":
+        return replace(state, hp=NEUTRAL_HP)
+    index = min(max(state.stage_number - 1, 0), len(NEUTRAL_LEVEL_PACE) - 1)
+    return replace(state, level=NEUTRAL_LEVEL_PACE[index], xp=0, xp_needed=None,
+                   unread=tuple(dict.fromkeys((*state.unread, "level", "xp"))))
+
+
 @dataclass
 class StateEffect:
     """Phan dong gop cua trang thai tran vao mot xep hang."""
@@ -60,6 +77,8 @@ class StateEffect:
     top_changed: bool = False
     real_order: list[str] = field(default_factory=list)
     neutral_order: list[str] = field(default_factory=list)
+    # truong -> apiName -> phan dong gop (diem that - diem khi CHI truong do ve trung tinh)
+    by_field: dict[str, dict[str, float]] = field(default_factory=dict)
 
     @property
     def biggest(self) -> tuple[str, float] | None:
@@ -79,7 +98,13 @@ def measure(advisor: Any, choices: Sequence[Any], state: GameState) -> StateEffe
         e.api_name: round(e.total - neutral_totals.get(e.api_name, e.total), 4)
         for e in real.entries
     }
+    # Cau giai thich chi neu truong dong gop nhieu nhat (audit-reason-text #10), khong ke moi truong lech moc.
+    by_field = {}
+    for name in FIELDS:
+        alone = {e.api_name: e.total for e in advisor.rank(choices, neutral_field(state, name)).entries}
+        by_field[name] = {e.api_name: round(e.total - alone.get(e.api_name, e.total), 4) for e in real.entries}
     return StateEffect(
+        by_field=by_field,
         deltas=deltas,
         order_changed=real.order != neutral.order,
         top_changed=bool(real.order) and bool(neutral.order) and real.order[0] != neutral.order[0],
@@ -104,7 +129,7 @@ def explain(effect: StateEffect, state: GameState, ranking: Any, min_delta: floa
     from ..knowledge import vi_names      # import tre: chi can khi viet cau
     names = {e.api_name: e.name for e in getattr(ranking, "entries", [])}
     name = vi_names.augment(api, names.get(api, api))
-    ctx = _context(state)
+    ctx = _context(state, effect, api, delta)
     context = line(*ctx, sep=", ")
     slots = {"context": str(context), **{k: v for p in context.parts for k, v in p.slots.items()}}
     # Khong in so diem (+0,06): noi bang thu hang neu doi, khong thi bang chu.
@@ -117,22 +142,42 @@ def explain(effect: StateEffect, state: GameState, ranking: Any, min_delta: floa
                         f"Vì {context}, {name} {way} từ hạng {before} {way} hạng {after}",
                         name=name, before=before, after=after, **slots)
     return part(f"state_note_{'higher' if delta >= 0 else 'lower'}",
-                f"Vì {context}, {name} được đánh giá {'cao' if delta >= 0 else 'thấp'} hơn", name=name, **slots)
+                f"Vì {context}, {name} được đánh giá {'cao' if delta >= 0 else 'thấp'} hơn so với khi không xét "
+                f"trạng thái trận", name=name, **slots)
 
 
-def _context(state: GameState) -> list[str]:
-    """Nhung truong that su lech khoi moc trung tinh - chi ke nhung cai do."""
-    out: list[str] = []
+def _notable(state: GameState) -> dict[str, str]:
+    """Nhung truong that su lech khoi moc trung tinh -> chu cua truong do."""
+    out: dict[str, str] = {}
     if state.gold >= NEUTRAL_GOLD + 15 or state.gold <= NEUTRAL_GOLD - 15:
-        out.append(part("state_gold", f"{state.gold} vàng", gold=state.gold))
+        out["gold"] = part("state_gold", f"{state.gold} vàng", gold=state.gold)
     if state.streak <= -2:
-        out.append(part("state_lose_streak", f"thua {abs(state.streak)} trận", streak=abs(state.streak)))
+        out["streak"] = part("state_lose_streak", f"thua {abs(state.streak)} trận", streak=abs(state.streak))
     elif state.streak >= 2:
-        out.append(part("state_win_streak", f"thắng {state.streak} trận", streak=state.streak))
+        out["streak"] = part("state_win_streak", f"thắng {state.streak} trận", streak=state.streak)
     if state.hp <= NEUTRAL_HP - 20:
-        out.append(part("state_low_hp", f"còn {state.hp} Máu", hp=state.hp))
+        out["hp"] = part("state_low_hp", f"còn {state.hp} Máu", hp=state.hp)
     index = min(max(state.stage_number - 1, 0), len(NEUTRAL_LEVEL_PACE) - 1)
-    gap = NEUTRAL_LEVEL_PACE[index] - state.level
-    if gap > 0:
-        out.append(part("state_slow_level", f"chậm {gap} cấp", level_gap=gap))
-    return out or [part("state_current", "trạng thái hiện tại")]
+    if NEUTRAL_LEVEL_PACE[index] - state.level > 0:
+        # Chu so voi moc theo vong (rules_engine): 2-1 cap 3 khong phai "cham" (#1); diem van theo bang cu.
+        said = level_milestone(state.stage_number, state.round_number) - state.level
+        out["level"] = (part("state_slow_level", f"chậm {said} cấp", level_gap=said) if said > 0 else
+                        part("state_level_now", f"đang cấp {state.level} ở vòng {state.stage}",
+                             level=state.level, stage=state.stage))
+    return out
+
+
+def _context(state: GameState, effect: StateEffect | None = None, api: str = "", delta: float = 0.0) -> list[str]:
+    """Truong dong gop nhieu nhat CUNG CHIEU voi `delta` cua `api` (trong cac truong lech moc).
+
+    Khong co so lieu tung truong (StateEffect cu) -> ke moi truong lech moc nhu truoc.
+    """
+    notable = _notable(state)
+    if effect is not None and effect.by_field and api:
+        sign = 1.0 if delta >= 0 else -1.0
+        scored = [(sign * effect.by_field.get(k, {}).get(api, 0.0), k) for k in notable]
+        scored = [(v, k) for v, k in scored if v > 0]
+        if scored:
+            return [notable[max(scored)[1]]]
+        return [part("state_current", "trạng thái hiện tại")]
+    return list(notable.values()) or [part("state_current", "trạng thái hiện tại")]

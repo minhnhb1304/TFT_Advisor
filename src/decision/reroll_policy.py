@@ -578,7 +578,9 @@ def build_advice(
     else:
         reason = line(part("verdict_pick_good", f"Chọn ô {target + 1} ({t_name}): đủ tốt, đổi thêm khó ra lõi tốt hơn.",
                            slot=target + 1, name=t_name), shown,
-                      part("verdict_depletion", "Đổi thêm còn làm lộ và mất bớt lõi cùng bậc ở lượt chọn sau.")
+                      # Nguoi dung 2026-12-14 (#22): loi da hien khong ra lai, nhung ban +/++ hay I/II/III van co the ra.
+                      part("verdict_depletion", "Đổi thêm còn làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra "
+                           "lại, chỉ bản +/++ hay I/II/III của nó còn có thể ra.")
                       if cost > 0 else "", sep=" ")
 
     return RerollAdvice(

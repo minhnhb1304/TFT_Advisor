@@ -45,6 +45,22 @@ REROLL_COST = 2
 # Nguong gold nen giu de an du interest.
 ECON_TARGET = 50
 
+# Moc len cap theo VONG (quy uoc nhieu set): giai doan -> (cap, vong). Mot nguon cho loi khuyen
+# len cap va cho chu "dang cham N cap" (tempo_fit, state_effect). Truoc moc dau (2-1..2-4) chuan la cap 3.
+LEVEL_TARGETS = {2: (5, "2-5"), 3: (6, "3-2"), 4: (7, "4-1"), 5: (8, "5-1")}
+BASE_LEVEL = 3
+
+
+def level_milestone(stage_number: int, round_number: int) -> int:
+    """Cap chuan da phai dat o vong nay theo LEVEL_TARGETS (moc da qua lon nhat); truoc moc dau -> BASE_LEVEL."""
+    level = BASE_LEVEL
+    for stage, (target, moment) in sorted(LEVEL_TARGETS.items()):
+        at = (stage, int(moment.split("-")[1]))
+        if (stage_number, round_number) >= at:
+            level = target
+    return level
+
+
 # HP duoi muc nay thi phai uu tien suc manh ngay thay vi tich luy.
 DANGER_HP = 50
 CRITICAL_HP = 30
@@ -220,8 +236,7 @@ class EconomyRules:
     def _level_advice(state: GameState) -> Advice:
         """Moc len cap theo stage - quy uoc nhieu set, chua verify 18.1."""
         stage, rnd = state.stage_number, state.round_number
-        targets = {2: (5, "2-5"), 3: (6, "3-2"), 4: (7, "4-1"), 5: (8, "5-1")}
-        target = targets.get(stage)
+        target = LEVEL_TARGETS.get(stage)
         if not target:
             return Advice(
                 "level",

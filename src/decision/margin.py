@@ -46,20 +46,18 @@ MIN_TRADE = 0.02
 CLOSE_GAP = 0.02
 FAR_GAP = 0.10
 
-# Khi #1 dan nho mot phan ma khong co cau cua chinh the do: cau chung theo phan.
+# Khi #1 dan nho mot phan ma khong co cau cua chinh the do: cau chung theo phan. Phan khong co cau co
+# noi dung (tempo_fit / plan khong nhan / other: "hợp nhịp độ", "nhỉnh hơn ở nhiều mặt nhỏ") -> bo ve "vì".
 LEAD_FALLBACK = {
     "base": "được chuyên gia xếp bậc cao hơn",
     "board_fit": "hợp đội hình hơn",
     "econ_fit": "lợi kinh tế hơn",
     "item_fit": "trang bị có lợi hơn",
-    "tempo_fit": "hợp nhịp độ ván đấu hơn",
-    "plan": "hợp hướng đang chọn hơn",
     "core": "hợp trang bị của tướng chủ lực hơn",
-    "other": "nhỉnh hơn ở nhiều mặt nhỏ",
 }
-# Ten ngan cua phan khi noi "du kem hon ve ...".
-TRADE_WORDS = {**LABELS, "plan": "độ hợp hướng", "core": "trang bị cho tướng chủ lực",
-               "off_damage": "loại sát thương", "off_plan": "hướng"}
+# Ten ngan cua phan khi noi "du kem hon ve ...". "nhịp độ" la ten thanh phan cham diem, nguoi choi khong hieu.
+TRADE_WORDS = {**LABELS, "tempo_fit": "độ hợp với Máu và cấp hiện tại", "plan": "độ hợp hướng",
+               "core": "trang bị cho tướng chủ lực", "off_damage": "loại sát thương", "off_plan": "hướng"}
 
 
 @dataclass
@@ -229,7 +227,7 @@ def _lead_reason(lead: str, first: Any, second: Any, runner: str, plan_label: st
             return part("edge_why_plan_idea", idea, idea=idea)
         if plan_label:
             return part("edge_why_plan_label", f"hợp {plan_label} hơn", plan=plan_label)
-        return part("edge_why_plan", LEAD_FALLBACK["plan"])
+        return None
     if lead == "core":
         idea = _strip_plan(_first_idea(first, "core_fit"))
         return part("edge_why_core_idea", idea, idea=idea) if idea else part("edge_why_core", LEAD_FALLBACK["core"])
@@ -237,4 +235,4 @@ def _lead_reason(lead: str, first: Any, second: Any, runner: str, plan_label: st
     if idea:
         return part(f"edge_why_{lead}_idea", _lower_first(idea), idea=_lower_first(idea))
     fallback = LEAD_FALLBACK.get(lead)
-    return part(f"edge_why_{lead}" if fallback else "edge_why_other", fallback or LEAD_FALLBACK["other"])
+    return part(f"edge_why_{lead}", fallback) if fallback else None

@@ -197,7 +197,8 @@ def test_catalogue_covers_every_kind_in_source_and_on_dev_screens():
     kinds |= {f"state_note_{w}" for w in ("up", "down", "higher", "lower")}
     kinds |= {f"edge_trade_{k}" for k in ("base", "board_fit", "econ_fit", "item_fit", "tempo_fit", "plan", "core",
                                           "off_damage", "off_plan")}
-    kinds |= {f"edge_why_{k}" for k in ("board_fit", "econ_fit", "item_fit", "tempo_fit")}
+    # tempo_fit khong co cau du phong (audit-reason-text: "hợp nhịp độ" khong noi vi sao) -> bo ve "vì".
+    kinds |= {f"edge_why_{k}" for k in ("board_fit", "econ_fit", "item_fit")}
     kinds |= {f"edge_why_{k}_idea" for k in ("board_fit", "econ_fit", "item_fit", "tempo_fit")}
     missing = sorted(k for k in kinds if k not in catalogue.CATALOGUE and k != "raw")
     assert not missing, missing

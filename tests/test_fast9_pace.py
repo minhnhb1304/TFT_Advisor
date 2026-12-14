@@ -64,7 +64,7 @@ def test_no_eco_held_keeps_eco_priority_even_on_pace():
 def test_one_eco_held_eco_counts_only_when_behind():
     on, mid, behind = (fit(ECO, state(g), held=1).score for g in (38, 25, 15))
     assert on == pytest.approx(0.5) and on < mid < behind
-    assert "không cần thêm" in fit(ECO, state(38), held=1).reason
+    assert "giờ ưu tiên sức mạnh hơn" in fit(ECO, state(38), held=1).reason
 
 
 def test_two_eco_held_turns_to_combat_only_on_pace():

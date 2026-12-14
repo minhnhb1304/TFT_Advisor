@@ -63,14 +63,16 @@ def test_negative_sentence_does_not_claim_an_eco_augment():
 
 def test_econ_criterion_says_power_first():
     reason = econ_fit(FLORA).reason
-    assert reason == "Chủ yếu là lõi sức mạnh, chỉ kèm ít vàng, còn sớm nên kịp hoàn vốn"
-    assert reason.parts[0].kind == "econ_minor_early"
-    assert econ_fit(COMBAT_HYBRID).reason.startswith("Chủ yếu là lõi sức mạnh, chỉ kèm ít lợi kinh tế")
+    # Noi gia tri chinh (Ấn), khong noi "hoàn vốn" (audit-econ-fit.md); 30 vang -> chua du 5 lai.
+    assert reason == "Chủ yếu cho Ấn Thực Vật, chỉ kèm ít vàng, có ích nhất khi vàng đang sát mốc lãi, đang 30 vàng, chưa đủ 5 lãi"
+    assert reason.parts[0].kind == "econ_minor_early" and "hoàn vốn" not in reason
+    assert econ_fit(COMBAT_HYBRID).reason.startswith("Chủ yếu cho sức mạnh giao tranh, chỉ kèm ít lợi kinh tế")
 
 
 def test_value_two_hybrid_keeps_current_wording():
     assert plan_fit(STRONG_HYBRID).reason == "Hợp Fast 9: lõi cho vàng, đúng thứ hướng này cần"
-    assert econ_fit(STRONG_HYBRID).reason == "Lõi kinh tế vừa, còn sớm nên kịp hoàn vốn"
+    # Vang ve ngay -> ly do lay som la som cham 50 de an du 5 lai.
+    assert econ_fit(STRONG_HYBRID).reason == "Lõi kinh tế vừa, vàng về ngay giúp sớm chạm 50 để ăn đủ 5 lãi, đang 30 vàng"
 
 
 def test_scores_are_unchanged():

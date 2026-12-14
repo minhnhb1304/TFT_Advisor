@@ -116,7 +116,7 @@ def test_cau_noi_ca_chieu_thua_thiet():
                             {"base": 0.3, "tempo_fit": 0.8})
     text = margin.explain(margin.compare(ranking), ranking)
 
-    assert "dù kém hơn về nhịp độ" in text
+    assert "dù kém hơn về độ hợp với Máu và cấp hiện tại" in text
 
 
 def test_khong_kem_o_dau_thi_khong_them_menh_de_thua():

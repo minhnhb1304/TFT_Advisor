@@ -74,7 +74,7 @@ class BaseScorer:
             return ComponentScore(
                 NAME,
                 self.unknown_score,
-                part("base_unknown", "Chưa có trong bảng xếp hạng chuyên gia nên bị tính thấp"),
+                part("base_unknown", "Chuyên gia chưa xếp bậc lõi này, công cụ đánh giá thận trọng"),
                 {
                     "avg_place": None,
                     "top4_rate": 0.0,

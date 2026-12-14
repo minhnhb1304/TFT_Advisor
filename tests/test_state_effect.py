@@ -119,7 +119,9 @@ def test_explain_names_the_reason_and_the_augment():
     st = state(gold=5, streak=-4, hp=80)
     text = explain(measure(adv, [ECON, COMBAT], st), st, adv.rank([ECON, COMBAT], st))
     assert "Lõi Tiền" in text
-    assert "5 vàng" in text and "thua 4" in text
+    # Chi neu truong dong gop nhieu nhat (audit-reason-text #10) va noi ro so voi gi.
+    assert "5 vàng" in text and "thua 4" not in text
+    assert text.endswith("so với khi không xét trạng thái trận")
 
 
 @pytest.mark.parametrize("field,value", [("gold", 60), ("streak", -4), ("level", 4)])

@@ -169,7 +169,7 @@ def test_summary_lists_gap_then_wins_then_losses_by_size():
     gap = a.total - b.total
     assert text == "+0,06: nhờ trang bị +0,10 · nhờ bậc +0,05 · kém nhịp độ 0,05 · kém hợp hướng F9 0,04"
     assert abs(gap - 0.06) < 1e-9 and "." not in text
-    assert plan_sentence(ranking, True, "F9").endswith(", dù kém hơn về nhịp độ")
+    assert plan_sentence(ranking, True, "F9").endswith(", dù kém hơn về độ hợp với Máu và cấp hiện tại")
 
 
 def test_detail_borrowed_line_lists_other_plans_with_their_slot():
