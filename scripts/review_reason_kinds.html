@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duyệt chữ lý do</title>
+<link rel="stylesheet" href="/_hub/tokens.css">
+<script>if (location.pathname.startsWith("/review/")) document.documentElement.classList.add("in-hub");</script>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 var(--font); }
+  header { position:sticky; top:0; z-index:5; background:var(--c-header); border-bottom:1px solid var(--line);
+           padding:10px 16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  header b { font-size:16px; }
+  button, select { background:var(--c-muted); color:var(--text); border:1px solid var(--line); border-radius:6px;
+           padding:4px 10px; font:inherit; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--c-primary-strong); border-color:var(--c-primary-strong); color:#fff; }
+  button.pick { padding:2px 8px; font-size:12px; }
+  button.pick.on.ok { background:var(--ok); border-color:var(--ok); color:#fff; }
+  button.pick.on.wrong { background:var(--bad); border-color:var(--bad); color:#fff; }
+  button.pick.on.edit { background:var(--warn); border-color:var(--warn); color:#fff; }
+  main { padding:16px; max-width:1200px; margin:0 auto; }
+  .help { color:var(--dim); font-size:13px; margin:0 0 12px; }
+  .tabs { display:flex; gap:6px; }
+  .tabs button.on { border-color:var(--accent); color:var(--accent); font-weight:600; }
+  .kind { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; margin-bottom:12px; }
+  .kind h3 { margin:0 0 6px; font-size:15px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .flag { font-size:11px; padding:1px 6px; border-radius:10px; border:1px solid var(--warn); color:var(--warn); font-weight:normal; }
+  .flag.pol { border-color:var(--line); color:var(--dim); }
+  .augs { color:var(--dim); font-size:12px; margin:0 0 8px; }
+  .s { border-top:1px dashed var(--line); padding:6px 0; display:grid; grid-template-columns: 1fr auto; gap:6px 12px; }
+  .s .where { color:var(--dim); font-size:12px; }
+  .s .text { font-size:14px; }
+  .s .acts { display:flex; gap:4px; align-items:flex-start; }
+  .s.stale .text::after { content:"  (câu đã đổi, duyệt lại)"; color:var(--warn); font-size:12px; }
+  .s .more { grid-column: 1 / -1; display:none; gap:6px; }
+  .s.open .more { display:flex; flex-wrap:wrap; }
+  textarea, input[type=text] { flex:1 1 320px; background:var(--c-header); color:var(--text); border:1px solid var(--line);
+           border-radius:4px; padding:4px 6px; font:inherit; font-size:13px; }
+  table { border-collapse:collapse; width:100%; background:var(--card); }
+  td, th { border-bottom:1px solid var(--line); padding:6px; vertical-align:top; text-align:left; font-size:13px; }
+  .dim { color:var(--dim); font-size:12px; }
+  .err { color:var(--bad); }
+</style>
+</head>
+<body>
+<nav class="hub-back" aria-label="Admin hub"><a href="/#review">← Về Admin Hub</a></nav>
+<header>
+  <b>Duyệt chữ lý do theo kind</b>
+  <span id="progress" class="dim"></span>
+  <div class="tabs" role="tablist">
+    <button id="tab-kinds" class="on" role="tab">Câu theo kind</button>
+    <button id="tab-payoff" role="tab">Bảng lõi trả dần</button>
+  </div>
+  <select id="filter" aria-label="Lọc">
+    <option value="todo">Chưa duyệt / câu đã đổi</option>
+    <option value="xn">Cần xác nhận [XN]</option>
+    <option value="all">Tất cả</option>
+  </select>
+  <button class="primary" id="save">Lưu (Ctrl+S)</button>
+  <span id="msg" class="dim"></span>
+</header>
+<main>
+  <p class="help">Mỗi kind là một mẫu câu; dưới đây là 3–6 lõi thật rơi vào nhánh đó (ưu tiên lõi lai), ở vòng / hướng /
+    trạng thái ghi bên trái. Bấm <b>Đúng</b> nếu câu đúng với lõi đó, <b>Sai</b> nếu sai cơ chế, <b>Sửa câu</b> để ghi câu
+    đề xuất. Câu đổi sau này thì mẫu tự về "chưa duyệt". Ghi vào <span id="path" class="mono"></span>.</p>
+  <div id="kinds"></div>
+  <div id="payoff" hidden>
+    <p class="help">Lõi <code>tempo=scaling</code> trả giá trị theo kiểu nào (chỉ để chọn câu, không đổi điểm):
+      <b>stack</b> cộng dồn · <b>per_round</b> trả đều mỗi vòng / mỗi lần · <b>later</b> phần thưởng chính đến một lần, khi
+      đạt mốc · <b>utility</b> tiện ích. Cột "khi" là cụm từ xuất hiện trong câu.</p>
+    <table><thead><tr><th>Lõi</th><th>Mô tả</th><th>Nháp</th><th>Duyệt</th></tr></thead><tbody id="ptable"></tbody></table>
+  </div>
+</main>
+<script>
+let state = null;
+const edits = {reviews: {}, payoff: {}};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const LABEL = {ok: "Đúng", wrong: "Sai", edit: "Sửa câu"};
+
+async function load() {
+  const res = await fetch("api/state");
+  state = await res.json();
+  $("path").textContent = state.path;
+  render();
+}
+
+function current(s) {
+  const e = edits.reviews[s.id];
+  return e ? e : {status: s.status === "stale" ? "" : s.status, suggestion: s.suggestion, note: s.note};
+}
+
+function render() {
+  const mode = $("filter").value;
+  let done = 0, total = 0;
+  const out = [];
+  for (const k of state.kinds) {
+    for (const s of k.samples) { total++; if (["ok", "wrong", "edit"].includes(current(s).status)) done++; }
+    const todo = k.samples.some((s) => !current(s).status);
+    if (mode === "todo" && !todo) continue;
+    if (mode === "xn" && !k.xn) continue;
+    const rows = k.samples.map((s) => {
+      const c = current(s);
+      const where = s.api ? `${esc(s.name)} · ${s.stage} · ${s.plan} · ${s.profile} · đã cầm: ${s.held}`
+                          : `${esc(s.profile)} · ${s.plan} · ${s.held}`;
+      const btn = (st) => `<button class="pick ${st} ${c.status === st ? "on" : ""}" data-id="${esc(s.id)}" data-st="${st}">${LABEL[st]}</button>`;
+      return `<div class="s ${s.status === "stale" && !edits.reviews[s.id] ? "stale" : ""} ${c.status === "edit" || c.status === "wrong" ? "open" : ""}" data-sid="${esc(s.id)}">
+        <div><div class="where">${where}</div><div class="text">${esc(s.text)}</div></div>
+        <div class="acts">${btn("ok")}${btn("wrong")}${btn("edit")}</div>
+        <div class="more"><input type="text" placeholder="Câu đề xuất" data-f="suggestion" value="${esc(c.suggestion)}">
+          <input type="text" placeholder="Ghi chú (vì sao sai)" data-f="note" value="${esc(c.note)}"></div></div>`;
+    }).join("");
+    out.push(`<section class="kind"><h3><span class="mono">${esc(k.kind)}</span>
+      ${k.xn ? `<span class="flag">[XN] ${esc(k.xn)}</span>` : ""}
+      <span class="flag pol">${esc(k.polarity)} · ${esc(k.criteria.join(", ") || "-")}</span>
+      <span class="dim">${k.n_aug} lõi · ${k.texts} câu khác nhau</span></h3>
+      ${k.augments.length ? `<p class="augs">Lõi rơi vào nhánh: ${esc(k.augments.join(", "))}${k.n_aug > k.augments.length ? " …" : ""}</p>` : ""}
+      ${rows || '<p class="dim">Chưa có mẫu (nhánh không xuất hiện trên lõi live / màn dev).</p>'}</section>`);
+  }
+  if (state.missing.length) out.push(`<p class="dim">Kind không khóa chưa có mẫu: ${esc(state.missing.join(", "))}</p>`);
+  $("kinds").innerHTML = out.join("") || '<p class="dim">Không còn mẫu nào theo bộ lọc này.</p>';
+  $("progress").textContent = `${done}/${total} mẫu đã duyệt`;
+  renderPayoff();
+}
+
+function renderPayoff() {
+  const opts = (sel) => ['<option value="">(giữ nháp)</option>', ...state.payoffs.map((p) => `<option ${p === sel ? "selected" : ""}>${p}</option>`)].join("");
+  $("ptable").innerHTML = state.payoff.map((r) => {
+    const e = edits.payoff[r.api] || {status: r.status, payoff: r.fix_payoff, when: r.fix_when, note: r.note};
+    return `<tr data-api="${esc(r.api)}"><td class="mono">${esc(r.api)}</td>
+      <td>${esc(r.desc_vi)}<div class="dim">${esc(r.desc_en)}</div></td>
+      <td><b>${esc(r.payoff)}</b><div class="dim">${esc(r.when)}</div></td>
+      <td><select data-p="status"><option value="">chưa duyệt</option><option value="ok" ${e.status === "ok" ? "selected" : ""}>Đúng</option>
+        <option value="wrong" ${e.status === "wrong" ? "selected" : ""}>Sai</option></select>
+        <select data-p="payoff">${opts(e.payoff)}</select>
+        <input type="text" data-p="when" placeholder="khi … (sửa)" value="${esc(e.when)}">
+        <input type="text" data-p="note" placeholder="ghi chú" value="${esc(e.note)}"></td></tr>`;
+  }).join("");
+}
+
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("button.pick");
+  if (!b) return;
+  const s = state.kinds.flatMap((k) => k.samples).find((x) => x.id === b.dataset.id);
+  const c = {...current(s)};
+  c.status = c.status === b.dataset.st ? "" : b.dataset.st;
+  edits.reviews[s.id] = c;
+  render();
+});
+function onEdit(ev) {
+  if (!(ev.target instanceof Element)) return;
+  const row = ev.target.closest("[data-sid]");
+  if (row && ev.target.dataset.f) {
+    const s = state.kinds.flatMap((k) => k.samples).find((x) => x.id === row.dataset.sid);
+    edits.reviews[s.id] = {...current(s), [ev.target.dataset.f]: ev.target.value};
+    return;
+  }
+  const tr = ev.target.closest("tr[data-api]");
+  if (tr && ev.target.dataset.p) {
+    const r = state.payoff.find((x) => x.api === tr.dataset.api);
+    const e = edits.payoff[r.api] || {status: r.status, payoff: r.fix_payoff, when: r.fix_when, note: r.note};
+    edits.payoff[r.api] = {...e, [ev.target.dataset.p]: ev.target.value};
+  }
+}
+document.addEventListener("input", onEdit);
+document.addEventListener("change", onEdit);
+$("filter").addEventListener("change", render);
+$("tab-kinds").onclick = () => { $("kinds").hidden = false; $("payoff").hidden = true; $("tab-kinds").classList.add("on"); $("tab-payoff").classList.remove("on"); };
+$("tab-payoff").onclick = () => { $("kinds").hidden = true; $("payoff").hidden = false; $("tab-payoff").classList.add("on"); $("tab-kinds").classList.remove("on"); };
+
+async function save() {
+  $("msg").textContent = "đang lưu…";
+  const res = await fetch("api/save", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(edits)});
+  const out = await res.json();
+  if (out.ok) {
+    edits.reviews = {}; edits.payoff = {};
+    $("msg").textContent = out.message;
+    await load();
+  } else {
+    $("msg").innerHTML = `<span class="err">${esc(out.errors.join(" · "))}</span>`;
+  }
+}
+$("save").onclick = save;
+document.addEventListener("keydown", (ev) => { if ((ev.ctrlKey || ev.metaKey) && ev.key === "s") { ev.preventDefault(); save(); } });
+load();
+</script>
+</body>
+</html>

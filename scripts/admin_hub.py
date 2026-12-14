@@ -1,4 +1,4 @@
-"""Admin hub: mot trang cuc bo gom 4 trang duyet, tong quan du lieu, bang dac trung va danh gia.
+"""Admin hub: mot trang cuc bo gom 5 trang duyet, tong quan du lieu, bang dac trung va danh gia.
 
     .venv\\Scripts\\python scripts\\admin_hub.py            # mo http://127.0.0.1:8770
 
@@ -26,6 +26,7 @@ import review_core_items  # noqa: E402
 import review_item_labels  # noqa: E402
 import review_plan_labels  # noqa: E402
 import review_playtest_labels  # noqa: E402
+import review_reason_kinds  # noqa: E402
 from src.admin_hub.features_table import build_feature_rows  # noqa: E402
 from src.admin_hub.guard import git_dirty  # noqa: E402
 from src.admin_hub.jobs import EVAL_JOBS, JobRunner  # noqa: E402
@@ -80,6 +81,7 @@ def build_router(jobs: JobRunner | None = None) -> Router:
         "core-items": review_core_items.CoreItemsFeature(),
         "item-labels": review_item_labels.ItemLabelsFeature(),
         "plan-labels": review_plan_labels.make_feature(),
+        "reason-kinds": review_reason_kinds.make_feature(),
     }
     for name, feature in pages.items():
         router.mount(f"/review/{name}/", feature)
