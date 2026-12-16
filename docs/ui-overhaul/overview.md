@@ -1,6 +1,6 @@
 # UI Overhaul
 
-Kế hoạch 2026-12-03, áp [research/261121-overlay-replay-ui.md](../../research/261121-overlay-replay-ui.md)
+Kế hoạch 2026-12-03, áp [local_docs/research/261121-overlay-replay-ui.md](../../local_docs/research/261121-overlay-replay-ui.md)
 vào code. **Xong P0–P5** (2026-12-03, chưa merge) trên nhánh `feat/ui-overhaul`. Mốc cứng: tuần 12 (từ **2026-12-21**) đóng băng số; ngưỡng dải chỉnh trên
 dev nên phải chốt trước mốc này.
 
@@ -67,4 +67,4 @@ Nếu trễ: cắt P4, rồi tab "Toàn ván" của P3; không cắt P0/P2.
 ## Related
 
 - [shared-semantics.md](shared-semantics.md) · [live-overlay.md](live-overlay.md) · [replay.md](replay.md)
-- [Research](../../research/261121-overlay-replay-ui.md) · [Plan labels](../directional-augment/plan-labels.md) · [Next steps](../../local_docs/next-steps.md)
+- [Research](../../local_docs/research/261121-overlay-replay-ui.md) · [Plan labels](../directional-augment/plan-labels.md) · [Next steps](../../local_docs/next-steps.md)

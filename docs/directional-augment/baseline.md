@@ -32,7 +32,7 @@ Audit 2026-10-05 co nhóm này 75 → 56 nhưng **không** hạ hoà điểm —
 
 Chỉ số trên đo trên ba thẻ **thực sự được chào**. Phép đo dưới đây rộng hơn: tỉ lệ lõi **cùng
 bậc** nằm trong một nhóm hoà điểm chính xác, ở một trạng thái cho trước
-([synthesis](../../research/260930-directional-augment/synthesis.md) §2.2).
+([synthesis](../../local_docs/research/260930-directional-augment/synthesis.md) §2.2).
 
 | Trạng thái | tier 1 | tier 2 | tier 3 | nhóm lớn nhất |
 |---|---|---|---|---|
@@ -101,4 +101,4 @@ khỏi mẫu thay vì tính là "không hoà".
 ## Related
 
 - [Overview](overview.md) · [Blind spots](blind-spots.md) · [Architecture](architecture.md)
-- [Research synthesis](../../research/260930-directional-augment/synthesis.md) §2
+- [Research synthesis](../../local_docs/research/260930-directional-augment/synthesis.md) §2

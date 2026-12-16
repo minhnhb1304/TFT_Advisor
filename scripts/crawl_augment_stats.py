@@ -187,7 +187,7 @@ def main(argv: list[str] | None = None) -> int:
             "level, placement, gold_left...\n"
             "\n"
             "Nghia la Riot API HIEN KHONG CAP duoc so lieu augment. Xem\n"
-            "research/open-questions.md. Cac lua chon:\n"
+            "local_docs/research/open-questions.md. Cac lua chon:\n"
             "  - giu data/augment_stats.csv gia lap (MOCK-NOT-REAL, tu khai bao)\n"
             "  - dung scripts/crawl_meta_comps.py: units/traits/placement VAN co,\n"
             "    nen doi hinh meta thi crawl duoc that\n"

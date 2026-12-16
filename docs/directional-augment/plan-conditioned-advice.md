@@ -38,7 +38,7 @@ Nếu nhiều hướng cùng ra một lõi thì gộp dòng: *"Lấy A — hợp
 ## Danh sách hướng (đã chốt trong `tuning.plan_fit.plans`: fast9 / fast8 / reroll / cash)
 
 Bạn nói có thêm "vài hướng điển hình, không quá nhiều". Nháp dựa trên `PLANS` của nhãn và
-[luật nhịp cấp](../../research/261113-tft-leveling-rules.md):
+[luật nhịp cấp](../../local_docs/research/261113-tft-leveling-rules.md):
 
 | Hướng | Ưu tiên khi chấm | Nhãn `plan.route` ánh xạ vào |
 |---|---|---|
@@ -98,4 +98,4 @@ phải trả bằng bàn cờ.
 ## Related
 
 - [Overview](overview.md) · [Architecture](architecture.md) · [Explainability](explainability.md)
-- [Luật nhịp cấp](../../research/261113-tft-leveling-rules.md) · [Encounter](../../research/261113-tft-set18-maps.md)
+- [Luật nhịp cấp](../../local_docs/research/261113-tft-leveling-rules.md) · [Encounter](../../local_docs/research/261113-tft-set18-maps.md)

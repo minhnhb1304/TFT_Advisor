@@ -1,7 +1,7 @@
 # Plan Shortage
 
 "Thiếu tài nguyên" theo hướng đã chốt, thay dòng `$` "Thiếu kinh tế". Chốt với người chơi
-(Challenger) 2026-12-06; research: [plan-econ-needs](../../research/261206-plan-econ-needs.md).
+(Challenger) 2026-12-06; research: [plan-econ-needs](../../local_docs/research/261206-plan-econ-needs.md).
 
 ## Nguyên tắc
 

@@ -174,7 +174,7 @@ giới hạn `getattr` động giờ được ghi thành test tài liệu hoá t
 
 ### 7. Vanguard không phải mối lo chính — nhưng lý do thì đã đổi
 
-Đánh giá lại toàn diện (8 agent, EN+ZH+RU): [`research/vanguard/`](research/vanguard/overview.md).
+Đánh giá lại toàn diện (8 agent, EN+ZH+RU): [`local_docs/research/vanguard/`](local_docs/research/vanguard/overview.md).
 Ba điều làm đổi thiết kế:
 
 - **Nguồn Riot chính chủ mà pass trước bỏ sót.** [Vanguard FAQ for Third Party
@@ -189,7 +189,7 @@ Ba điều làm đổi thiết kế:
   trong đúng vùng đó. Đây là vector rủi ro trực tiếp nhất tìm được — và nó không nằm ở nội tại driver
   mà ở một câu Riot nói công khai.
 
-Hai hàng trong `research/vanguard-risk.md` bị **nói quá** và đã sửa: overlay style và DXGI đều từng ghi
+Hai hàng trong `local_docs/research/vanguard-risk.md` bị **nói quá** và đã sửa: overlay style và DXGI đều từng ghi
 "Confirmed" trong khi thực tế chỉ là *chưa có bằng chứng*, và pass trước tìm nhầm loại tài liệu —
 tìm **blocking list** trong khi thứ cần tìm là **enumeration heuristic**.
 
@@ -250,7 +250,7 @@ Test: 341 → **353** (12 test mới, trong đó có test hồi quy cho đúng b
 Ngày 2026-09-06 nhận được VOD 5h03 của YBY1 (RRQ) đánh 6 ván giải APAC TPC 1, stream cá nhân,
 1920×1080@60, H.264 Main 3,74 Mbps. Đây là **frame Set 18 thật đầu tiên** dự án có.
 
-**Vai trò: tập PHÁT TRIỂN, không phải tập đánh giá.** [`research/vanguard/testing-protocol.md`](research/vanguard/testing-protocol.md)
+**Vai trò: tập PHÁT TRIỂN, không phải tập đánh giá.** [`local_docs/research/vanguard/testing-protocol.md`](local_docs/research/vanguard/testing-protocol.md)
 bước 3 đã chốt tập cho §12.1 là bản ghi **tự quay**. Lấy chính VOD này vừa để đo ROI, chỉnh
 ngưỡng, vừa để báo cáo P/R/F1 thì con số đó đo "đã vặn bao nhiêu núm", không đo độ chính xác
 nhận diện — và giữ lại một ván làm held-out **không** cứu được, vì cả 6 ván dùng chung một bộ
@@ -329,7 +329,7 @@ chứa ít nhất một ký tự như vậy (`data/name_index.json`).
 **Hệ quả với SPEC.**
 - §9.3 chọn Gemini Vision làm **primary** cho augment: quyết định này giờ có bằng chứng định
   lượng, không chỉ là lập luận về sprite trùng.
-- `research/vision-stack/ocr.md` chọn PP-OCRv6 vì *"model duy nhất có `vi` trong danh sách ngôn
+- `local_docs/research/vision-stack/ocr.md` chọn PP-OCRv6 vì *"model duy nhất có `vi` trong danh sách ngôn
   ngữ"*. Có `vi` trong danh sách **không đồng nghĩa** với đọc được dấu tiếng Việt. RapidOCR
   **không phải fallback** cho tên augment — nó là **không dùng được** cho việc đó.
 - RapidOCR vẫn tốt cho `gold`/`xp`/`stage`/`level` (chữ số). Giữ lại đúng phạm vi đó.
@@ -721,13 +721,13 @@ Bộ ghi giờ **luôn quan sát** dải khi còn một lần chọn đang chờ
 
 **`run_live.py` mặc định `--card-reader hybrid`**, giống replay (`f369e00`). Lý do: chạy thử ở chế độ OCR trên `minh_06` 4-2 thì sót thẻ "Là Ta Đây". Theo lần đo 2026-11-07, OCR cộng khớp danh mục đọc đúng 107/111 thẻ development, sai 0, sót 4. Hybrid gọi Gemini cho đúng những ô OCR không chắc. Máy không có khoá Gemini vẫn chạy được: lỗi gọi Gemini bị bắt và kết quả OCR được giữ lại (`test_gemini_error_keeps_ocr_result`).
 
-**Chandra và indra-ocr chưa từng được đo.** Báo cáo `research/261107-chandra-modal.md` kết luận "không nên", nhưng chỉ dựa trên tài liệu: bảng điểm tiếng Việt của Datalab đo trên trang tài liệu, các issue GitHub, giá Modal. Chính báo cáo ghi "chưa chạy thử", và còn ghi indra-ocr là "đáng thử". Sau đó kết luận này bị nhắc lại như một quyết định loại. Người chơi chỉ ra điều này. Đang làm:
+**Chandra và indra-ocr chưa từng được đo.** Báo cáo `local_docs/research/261107-chandra-modal.md` kết luận "không nên", nhưng chỉ dựa trên tài liệu: bảng điểm tiếng Việt của Datalab đo trên trang tài liệu, các issue GitHub, giá Modal. Chính báo cáo ghi "chưa chạy thử", và còn ghi indra-ocr là "đáng thử". Sau đó kết luận này bị nhắc lại như một quyết định loại. Người chơi chỉ ra điều này. Đang làm:
 - dựng `scripts/bench_card_titles.py`, chạy RapidOCR, indra-ocr (ONNX, CPU) và chandra-ocr-2 (transformers, CPU, môi trường riêng `.venv-bench`) trên cùng các thẻ development, dùng chung hàm khớp tên;
-- ghi kết quả vào `research/261115-ocr-bench.md`.
+- ghi kết quả vào `local_docs/research/261115-ocr-bench.md`.
 
 Máy đo có Ryzen 9 8945H, 28 GB RAM, không có GPU NVIDIA.
 
-**Kết quả** (`research/261115-ocr-bench.md`, `scripts/bench_card_titles.py`).
+**Kết quả** (`local_docs/research/261115-ocr-bench.md`, `scripts/bench_card_titles.py`).
 - Tập đo: mọi offer verified có snapshot của 7 video development, gồm 225 lượt đọc, 117 ô khác nhau, 94 lõi khác nhau.
 - Mọi cách đọc dùng chung `resolve_name`, ngưỡng 0,82.
 
@@ -888,7 +888,7 @@ chưa có ghi nhận.)*
 
 | # | Việc | Chi phí | Quyết định điều gì |
 |---|---|---|---|
-| **0** | **Kiểm tra đủ điều kiện Vanguard On-Demand** — Win11 25H2+, Secure Boot, TPM 2.0, IOMMU, VBS, HVCI | 10', **không cần mở game** | Nếu đủ → driver chỉ nạp lúc chơi, không nằm thường trú từ lúc boot. Là biện pháp giảm phơi nhiễm duy nhất có sẵn, và Riot chính chủ cho phép. Chỉ ~35% máy đủ điều kiện. **Làm trước mọi thứ khác** ([testing-protocol](research/vanguard/testing-protocol.md)) |
+| **0** | **Kiểm tra đủ điều kiện Vanguard On-Demand** — Win11 25H2+, Secure Boot, TPM 2.0, IOMMU, VBS, HVCI | 10', **không cần mở game** | Nếu đủ → driver chỉ nạp lúc chơi, không nằm thường trú từ lúc boot. Là biện pháp giảm phơi nhiễm duy nhất có sẵn, và Riot chính chủ cho phép. Chỉ ~35% máy đủ điều kiện. **Làm trước mọi thứ khác** ([testing-protocol](local_docs/research/vanguard/testing-protocol.md)) |
 | 1 | `tools/probe_environment.py` — build Windows, process/window class, borderless | 30' viết + 10' chạy | Mốc so sánh cho client 2026-10-09. **Không ghi bây giờ thì mất vĩnh viễn**. Chạy lúc game ĐÓNG trước, mở sau |
 | 2 | Chụp 1 frame → assert không đen | 10' | Riot có bật capture protection không. Chưa ai chạy trên 18.1 |
 | 3 | Benchmark RapidOCR khi game đang chạy | 30' | Mọi số latency hiện có đều đo trên máy rảnh |
@@ -935,7 +935,7 @@ owner-window. PBE báo cáo ~09-09. **Đây là lý do việc #1 ở trên phả
 | Riot Personal Key hết hạn 24h | Mỗi lần crawl phải lấy key mới |
 | `roll_odds.py` chưa có importer nào | Đã gắn nhãn `Unverified Data (Set 18.1)` nhưng chưa nối vào `rules_engine` |
 | `styles.py` không ai import | `augment_panel` hardcode lại cùng giá trị — theme bị nhân đôi |
-| `role` tướng CDragon Set 18 bị rỗng 63/65 tướng | **Đã tìm được nguồn thay thế (2026-09-18):** datatft.com công bố đủ 12 role cho cả 65 tướng. Chưa nạp — xem [`research/unit-roles.md`](research/unit-roles.md) để biết cách crawl và ba việc cần làm |
+| `role` tướng CDragon Set 18 bị rỗng 63/65 tướng | **Đã tìm được nguồn thay thế (2026-09-18):** datatft.com công bố đủ 12 role cho cả 65 tướng. Chưa nạp — xem [`local_docs/research/unit-roles.md`](local_docs/research/unit-roles.md) để biết cách crawl và ba việc cần làm |
 | Checkbox SPEC §7 lỗi thời | Nhiều mục Phase 1–3 đã xong nhưng chưa tick |
 
 ---
@@ -943,6 +943,6 @@ owner-window. PBE báo cáo ~09-09. **Đây là lý do việc #1 ở trên phả
 ## Liên quan
 
 [`SPEC.md`](SPEC.md) — đặc tả v4 · [`README.md`](README.md) — cài đặt & cảnh báo dữ liệu ·
-[`research/`](research/overview.md) — báo cáo nghiên cứu ·
-[`research/vanguard/`](research/vanguard/overview.md) — đánh giá rủi ro Vanguard + quy trình test ·
+[`local_docs/research/`](local_docs/research/overview.md) — báo cáo nghiên cứu ·
+[`local_docs/research/vanguard/`](local_docs/research/vanguard/overview.md) — đánh giá rủi ro Vanguard + quy trình test ·
 [`local_docs/claude_feedback.md`](local_docs/claude_feedback.md) — quyết định Tier 1–5

@@ -263,11 +263,11 @@
     },
     "DA_BonusGiftPlus": {
       "gold_now": 6,
-      "note": "2 cầu xám ngay x 3 vàng (stage 3+, tướng tính theo giá bán như Quá Tải Tư Duy; người chơi 2026-12-17; research/261216-tft-orb-value.md)"
+      "note": "2 cầu xám ngay x 3 vàng (stage 3+, tướng tính theo giá bán như Quá Tải Tư Duy; người chơi 2026-12-17; local_docs/research/261216-tft-orb-value.md)"
     },
     "DA_BonusGift": {
       "gold_now": 2,
-      "note": "1 cầu xám ngay x 2 vàng (chào 2-1, bảng stage 1–2; người chơi 2026-12-17; research/261216-tft-orb-value.md)"
+      "note": "1 cầu xám ngay x 2 vàng (chào 2-1, bảng stage 1–2; người chơi 2026-12-17; local_docs/research/261216-tft-orb-value.md)"
     }
   }
 }

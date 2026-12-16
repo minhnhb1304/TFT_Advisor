@@ -1,7 +1,7 @@
 # Visual Polish
 
-Pha P6 của [UI overhaul](overview.md), 2026-12-03, **xong** 2026-12-03 (chưa commit). Áp [research 261203](../../research/261203-replay-visual.md)
-và [audit uupm](../../research/261203-replay-visual/audit-uupm.md) cho cửa sổ replay. Không đổi
+Pha P6 của [UI overhaul](overview.md), 2026-12-03, **xong** 2026-12-03 (chưa commit). Áp [research 261203](../../local_docs/research/261203-replay-visual.md)
+và [audit uupm](../../local_docs/research/261203-replay-visual/audit-uupm.md) cho cửa sổ replay. Không đổi
 logic, dải, số; overlay live giữ nguyên (chỉ dùng token tối như hiện nay).
 
 ## V1 Token và theme

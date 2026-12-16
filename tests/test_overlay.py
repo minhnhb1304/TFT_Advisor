@@ -52,5 +52,5 @@ def test_capture_protection_is_off_by_default() -> None:
     default = inspect.signature(create_windows).parameters["capture_protection"].default
     assert default is False, (
         "capture_protection phai mac dinh False - xem docstring overlay_window "
-        "va research/vanguard/ truoc khi doi"
+        "va local_docs/research/vanguard/ truoc khi doi"
     )

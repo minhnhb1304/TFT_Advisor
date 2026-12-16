@@ -13,7 +13,7 @@
     MOCK-NOT-REAL.
 
 VI SAO FILE NAY TON TAI
-    Khong co nguon meta comp Set 18 nao da xac minh (research/prior-art.md:
+    Khong co nguon meta comp Set 18 nao da xac minh (local_docs/research/prior-art.md:
     OP.GG MCP vuong ToS va chua smoke-test; cac trang stats con cold-start).
     Khong co file nay thi CompDatabase rong, va CompSelector khong co gi de
     xep hang - ca nhanh SPEC 3.5.2 nam im.

@@ -2,7 +2,7 @@
 
 VI SAO LA NGUON HOP LE CHO DO AN, KHONG PHAI DUONG TAT
 
-`research/vanguard/testing-protocol.md` buoc 3 - "Record once, develop offline
+`local_docs/research/vanguard/testing-protocol.md` buoc 3 - "Record once, develop offline
 forever" - da chot: quay lai vai van roi dung ban ghi do de dung toan bo tang
 vision va gan nhan 200-500 frame cho SPEC 12.1. Doc mot file video CHINH LA
 buoc do. Khong co gi chay luc game dang mo, khong chup man hinh, khong overlay,

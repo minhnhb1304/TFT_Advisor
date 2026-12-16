@@ -1,7 +1,7 @@
 # Architecture
 
 Ba giải pháp sau khi thẩm định bằng research
-([synthesis](../../research/260930-directional-augment/synthesis.md) §4). Vấn đề:
+([synthesis](../../local_docs/research/260930-directional-augment/synthesis.md) §4). Vấn đề:
 [blind-spots.md](blind-spots.md).
 
 > **Lịch sử (2026-09-30).** Bước 1 đã xong ([centering-fix](centering-fix.md), sàn = 0). Bước 2–3
@@ -118,4 +118,4 @@ hai cảnh báo bắt buộc.
 
 - [Overview](overview.md) · [Blind spots](blind-spots.md) · [Baseline](baseline.md)
 - [Explainability](explainability.md) · [Contribution](contribution.md)
-- [Research synthesis](../../research/260930-directional-augment/synthesis.md) §4
+- [Research synthesis](../../local_docs/research/260930-directional-augment/synthesis.md) §4

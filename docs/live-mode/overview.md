@@ -40,7 +40,7 @@ VOD. Three pieces are missing for live play:
 
 | Decision | Choice | Why |
 |---|---|---|
-| Capture API | `windows-capture` 2.0.1 (WGC, window-scoped) | Already decided in [research/overview.md](../../research/overview.md); overlay can't enter the frame; avoids the DXGI syscall `vgk.sys` hooks. abi3 wheel installs on Python 3.14 (checked) |
+| Capture API | `windows-capture` 2.0.1 (WGC, window-scoped) | Already decided in [local_docs/research/overview.md](../../local_docs/research/overview.md); overlay can't enter the frame; avoids the DXGI syscall `vgk.sys` hooks. abi3 wheel installs on Python 3.14 (checked) |
 | Fallback | `mss` cropped to client rect | Installed; only if the Phase 0 spike fails. Requires ROI/overlay disjointness check |
 | Frame size | Resize client area to 1920×1080 before reading | Reroll thresholds were measured only at 1080p; ROIs are fractions but templates are not |
 | Screen gate | `RerollButtonReader` `screen_present` + `settled` | Local, cheap. `FrameReader.read` does not gate and would call Gemini on every frame |
@@ -63,6 +63,6 @@ Phases 1 and 2 are independent and can run in parallel after Phase 0.
 ## Related
 
 - [Risks](risks.md)
-- [Capture design decision](../../research/vanguard/capture-design.md)
-- [Testing protocol](../../research/vanguard/testing-protocol.md) — Normal games, timeboxed sessions
+- [Capture design decision](../../local_docs/research/vanguard/capture-design.md)
+- [Testing protocol](../../local_docs/research/vanguard/testing-protocol.md) — Normal games, timeboxed sessions
 - [Next steps §7](../../local_docs/next-steps.md) — latency and ROI items this plan closes

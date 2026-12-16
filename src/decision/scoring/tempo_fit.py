@@ -36,7 +36,7 @@ POWER_MAIN = frozenset({"combat", "item", "trait"})
 def tempo_score(tempo: str, urgency: float) -> float:
     """Diem tempo theo do cap bach: immediate 0.5 -> 1.0, cong don 0.5 -> 0.3.
 
-    Nhieu Mau (urgency 0) thi TRUNG TINH cho moi loi (nguoi choi 2026-12-16, research/261216-tft-tempo.md):
+    Nhieu Mau (urgency 0) thi TRUNG TINH cho moi loi (nguoi choi 2026-12-16, local_docs/research/261216-tft-tempo.md):
     Mau la ngan sach / quyen phu quyet, nhieu Mau thi kinh te hay suc manh deu khong sai, tuy huong nguoi
     choi chon. Truoc day loi cong don duoc 1.0 luc nhieu Mau ("nhieu Mau thi tham") - khong nguon nao noi vay.
     """

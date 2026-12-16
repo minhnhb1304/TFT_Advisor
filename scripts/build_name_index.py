@@ -3,7 +3,7 @@
 VI SAO PHAI SINH TU LOCALE DAY DU
     Bang nay khong the viet tay: 254 augment x 2 ngon ngu, 36 trait, 65
     champion, va moi set lai doi het. Per-set churn la thu da giet moi TFT
-    overlay open-source (research/prior-art.md) - bang nao curate tay thi
+    overlay open-source (local_docs/research/prior-art.md) - bang nao curate tay thi
     chet theo cach y het.
 
     Fixture trimmed trong tests/ KHONG dung duoc: no co 0 champion. Phai chay
@@ -75,7 +75,7 @@ def champion_pairs(locale: dict[str, Any], roster_ids: set[str]) -> list[tuple[s
 
     setData cua Set 18 liet ke 91 champion, gom ca don vi PvE va trieu hoi
     khong mua duoc trong shop. Loc theo roster tu tftchampions-teamplanner
-    (nguon authoritative, 65/65 - xem research/set-data.md).
+    (nguon authoritative, 65/65 - xem local_docs/research/set-data.md).
     """
     return [
         (str(c["apiName"]), str(c.get("name", "")))

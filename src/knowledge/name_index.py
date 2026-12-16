@@ -18,7 +18,7 @@ TRA VE DANH SACH, KHONG PHAI MOT GIA TRI
 
     Ep ve mot gia tri la DOAN BUA. SPEC 3.5.4 quy dinh ro: gap cap map mo thi
     cham diem va hien THI CA HAI, gan nhan, khong doan. Xem
-    research/vision-stack/augments.md.
+    local_docs/research/vision-stack/augments.md.
 
 TIE-BREAK PHAN BIET HOA THUONG
     "Tons of Stats!" va "TONS of Stats!" chi khac nhau o chu hoa. Quy tac

@@ -1,6 +1,6 @@
 """Overlay ve THANG len khung video - thu kieu Blitz truoc khi dua vao game.
 
-Hai mau lay tu research/261007-blitz-overlay.md:
+Hai mau lay tu local_docs/research/261007-blitz-overlay.md:
   1. Thong tin neo vao thu no giai thich: moi the loi mang mot huy hieu
      (bac, thu hang, diem) ngay tren canh tren cua o chu, khong gom ve panel.
   2. Mot widget kinh mo nho cho dong CHON/DOI - chi ket luan, khong danh sach.

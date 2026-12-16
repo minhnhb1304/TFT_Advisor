@@ -137,7 +137,7 @@ RE_GOLD_AMOUNT = re.compile(r"(\d+)\s*(?:@\w+@\s*)?gold", re.I)
 RE_GOLD_PLACEHOLDER = re.compile(r"@[\w.*]+@\s*gold", re.I)
 ECON_KEYWORDS = {
     "interest": r"\binterest\b",
-    # Cau xam (Silver Orb) ~3 vang tu stage 3 (research/261216-tft-orb-value.md): loi Qua Tang Them.
+    # Cau xam (Silver Orb) ~3 vang tu stage 3 (local_docs/research/261216-tft-orb-value.md): loi Qua Tang Them.
     "gold": r"\bgold\b|\bgr[ae]y loot orbs?\b",
     "xp": r"\bxp\b|\bexperience\b",
     "reroll": r"\brerolls?\b|\brefresh(es|ed)?\b",

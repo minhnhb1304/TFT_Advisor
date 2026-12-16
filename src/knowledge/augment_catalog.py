@@ -1,6 +1,6 @@
 """Catalog augment Set 18 - giai tier, chuan hoa ten, khop ket qua OCR.
 
-Day la noi research/vision-stack/augments.md tro thanh code. Moi con so trong
+Day la noi local_docs/research/vision-stack/augments.md tro thanh code. Moi con so trong
 module nay deu do duoc tu du lieu that ngay 2026-08-28 va duoc test khoa lai.
 
 HAI QUY TAC QUAN TRONG NHAT

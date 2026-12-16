@@ -40,7 +40,7 @@ Tuần 7 = 2026-11-16. **Tuần 12 (từ 2026-12-21) đóng băng số**: mọi 
 - **Không repo nào công bố độ chính xác trên ván thật.** Số đo trên client VN sẽ là đóng góp riêng.
 - Băng ghế đồ trên client này là các ô 3D trong sàn đấu, khác hẳn mô tả của các repo khác. Phải tự đo.
 - Nguồn đồ core 18.6: TFT Academy comps (đồ từng tướng theo hướng) là nguồn chính; tactics.tools (thống kê theo tướng) để đối chiếu. `mainChampion` không phải lúc nào cũng là carry.
-- Chi tiết: [research/261117-tft-item-recognition/](../../research/261117-tft-item-recognition/en-recognition.md).
+- Chi tiết: [local_docs/research/261117-tft-item-recognition/](../../local_docs/research/261117-tft-item-recognition/en-recognition.md).
 
 ## Quyết định cần bạn chốt
 

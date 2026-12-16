@@ -6,7 +6,7 @@ Bước I1: đọc đồ trên tướng (3 icon dưới thanh máu). Thuộc [it
 
 - Icon là ô phẳng, nền tối, **khoảng 23 px**, 3 ô liền nhau ngay dưới thanh máu. Đọc rõ ở cả lúc giao tranh (khung giây 1085, vòng 4-1).
 - Tướng mình có thanh máu **xanh**, tướng địch có thanh **đỏ**. Chỉ đọc thanh xanh.
-- Khớp với số đo của hai repo Set 18 độc lập (TFT-Copilot, Agente-TFT): icon 23×23, bước 25–26 px, góc trên trái hàng icon lệch khoảng (−5, +11) so với góc trên trái thanh máu. Nguồn: [en-recognition](../../research/261117-tft-item-recognition/en-recognition.md).
+- Khớp với số đo của hai repo Set 18 độc lập (TFT-Copilot, Agente-TFT): icon 23×23, bước 25–26 px, góc trên trái hàng icon lệch khoảng (−5, +11) so với góc trên trái thanh máu. Nguồn: [en-recognition](../../local_docs/research/261117-tft-item-recognition/en-recognition.md).
 
 ## Cách làm
 

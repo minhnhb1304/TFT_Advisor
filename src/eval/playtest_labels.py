@@ -40,10 +40,10 @@ STAGE_RE = re.compile(r"^\d-\d$")
 CAPTURE_KEYS = ("tool", "size", "lang", "fps", "original_name")
 PLACEMENT_RANGE = (1, 8)
 # Huong bai nguoi choi THUC SU di - su that de do bo suy huong (directional),
-# KHONG phai dau vao cua he thong. research/261113-tft-leveling-rules.md
+# KHONG phai dau vao cua he thong. local_docs/research/261113-tft-leveling-rules.md
 PLANS = ("reroll1", "reroll2", "reroll3", "standard", "fast8", "fast9")
 PLAN_KEYS = ("route", "carry", "since", "notes", "before")
-# Vong Ky Ngo Khai Cuoc (Opening Encounter) cua van - research/261113-tft-set18-maps.md.
+# Vong Ky Ngo Khai Cuoc (Opening Encounter) cua van - local_docs/research/261113-tft-set18-maps.md.
 # Danh sach Set 18 tim duoc chi phu 86% ti le, nen co "other" (ghi ro o plan/notes).
 ENCOUNTERS = {
     "none": "Không có Kỳ Ngộ",

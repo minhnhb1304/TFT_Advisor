@@ -1,8 +1,8 @@
 """Dung data/patches/<patch>/ tu ban luu Wayback Machine cua API bang tier.
 
     python scripts/build_patch_from_wayback.py --patch 18.3 \
-        --academy research/261217-tft-patch-sources/wayback/tftacademy_augments_20260926155327.json \
-        --metatft research/261217-tft-patch-sources/wayback/metatft_augments_tiers_20260926171746.json \
+        --academy data/patches/18.3/wayback/tftacademy_augments_20260926155327.json \
+        --metatft data/patches/18.3/wayback/metatft_augments_tiers_20260926171746.json \
         --released-at 2026-09-23 --overwrite
 
 VI SAO

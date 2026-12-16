@@ -31,7 +31,7 @@ AUGMENT THI VAN KHONG CO
     Payload cua ho co san bon truong augment va ca bon deu RONG - script in
     ro dieu nay sau moi lan chay. Nghia la khong lay duoc so lieu augment
     KHONG phai gioi han cua du an nay: trang stats lon nhat cong khai cung
-    khong co. Xem research/open-questions.md.
+    khong co. Xem local_docs/research/open-questions.md.
 """
 
 from __future__ import annotations
@@ -185,7 +185,7 @@ def main(argv: list[str] | None = None) -> int:
             "  -> Van bang 0: tactics.tools cung KHONG co so lieu augment cho Set 18.\n"
             "     data/augment_stats.csv phai giu nhan MOCK-NOT-REAL."
             if n_augment_rows == 0
-            else "  -> KHAC 0! Nguon augment da mo lai - doc lai research/open-questions.md\n"
+            else "  -> KHAC 0! Nguon augment da mo lai - doc lai local_docs/research/open-questions.md\n"
             "     va cap nhat data/augment_stats.csv."
         )
     )

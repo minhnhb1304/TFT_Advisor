@@ -170,7 +170,7 @@ def test_set_data_is_selected_by_mutator_not_position() -> None:
 def test_set_data_never_keys_on_display_name() -> None:
     """Khoi cua Set 18 co `name` la "Set10" - loc theo name cung sai im lang.
 
-    Set 18 dung lai ten asset cua Set 10 (bay so 4, research/set-data.md).
+    Set 18 dung lai ten asset cua Set 10 (bay so 4, local_docs/research/set-data.md).
     """
     locale = {
         "setData": [

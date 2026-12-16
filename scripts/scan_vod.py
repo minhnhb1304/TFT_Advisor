@@ -12,7 +12,7 @@
 
 VAI TRO CUA VOD NAY: TAP PHAT TRIEN, KHONG PHAI TAP DANH GIA
 
-`research/vanguard/testing-protocol.md` buoc 3 da chot tap danh gia cho SPEC
+`local_docs/research/vanguard/testing-protocol.md` buoc 3 da chot tap danh gia cho SPEC
 12.1 la ban ghi TU QUAY tren may cua tac gia. Neu lay chinh VOD nay vua de do
 toa do ROI, chinh nguong, va vua de bao cao P/R/F1 thi con so do do "da van
 bao nhieu num", khong do do chinh xac nhan dien. Giu ranh gioi do la viec cua

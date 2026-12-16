@@ -107,4 +107,4 @@ comp, và nó còn **lệch sẵn theo archetype** với chênh lệch sàn đi�
 ## Related
 
 - [Overview](overview.md) · [Baseline](baseline.md) · [Architecture](architecture.md)
-- [Research synthesis](../../research/260930-directional-augment/synthesis.md) §2
+- [Research synthesis](../../local_docs/research/260930-directional-augment/synthesis.md) §2

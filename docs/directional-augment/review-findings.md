@@ -1,6 +1,6 @@
 # Review Findings
 
-Mười một chỗ mà [research synthesis](../../research/260930-directional-augment/synthesis.md) §3 yêu
+Mười một chỗ mà [research synthesis](../../local_docs/research/260930-directional-augment/synthesis.md) §3 yêu
 cầu sửa so với bản đầu của tài liệu (`docs/directional-augment-evaluation.md`, 2026-09-30; đã xoá 2026-11-16, xem git `46d2a92`), kèm
 trạng thái.
 
@@ -45,4 +45,4 @@ Ba chỗ research nêu nhưng thuộc phần lập luận của người viết 
 ## Related
 
 - [Overview](overview.md) · [Architecture](architecture.md) · [Contribution](contribution.md)
-- [Research synthesis](../../research/260930-directional-augment/synthesis.md)
+- [Research synthesis](../../local_docs/research/260930-directional-augment/synthesis.md)

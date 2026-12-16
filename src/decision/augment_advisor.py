@@ -12,7 +12,7 @@ Ba rang buoc kien truc, khong duoc pha:
    hop den thi khong tu van duoc cho ai, va cung khong ablation duoc.
 
 3. KHONG BAO GIO DOAN CAP MAP MO. Bon cap augment trung ca ten lan icon
-   (research/vision-stack/augments.md). Gap chung thi cham diem CA HAI va
+   (local_docs/research/vision-stack/augments.md). Gap chung thi cham diem CA HAI va
    gan nhan - vi day la gioi han cua du lieu, va giau no di thi bao cao do
    an mat trung thuc.
 """

@@ -82,7 +82,7 @@ hoặc đổi giao diện thì phải chạy lại `scripts/build_reroll_templat
 
 Và 255 khung này thuộc **tập phát triển** (`manifest.json` ghi `role: development`) — cùng
 bộ khung dùng để chỉnh ngưỡng. Con số P/R/F1 cho SPEC 12.1 phải đo trên bản ghi tự quay,
-theo `research/vanguard/testing-protocol.md` bước 3.
+theo `local_docs/research/vanguard/testing-protocol.md` bước 3.
 
 ## Related
 

@@ -82,4 +82,4 @@ Carry chính và carry phụ xác định từ comp mẫu TFT Academy (bước 2
 ## Related
 
 - [overview](overview.md) · [plan-item-fit](plan-item-fit.md) · [unit-items](unit-items.md) · [evaluation](evaluation.md)
-- [Phân tích TFT Academy](../../research/261117-tftacademy-comp-items.md) · [Nguồn đồ core](../../research/261117-tft-item-recognition/en-core-items.md)
+- [Phân tích TFT Academy](../../local_docs/research/261117-tftacademy-comp-items.md) · [Nguồn đồ core](../../local_docs/research/261117-tft-item-recognition/en-core-items.md)

@@ -1,7 +1,7 @@
 # Phase 4 — Live Validation
 
 The only phase that needs real matches. Timeboxed: one Normal game, run-and-exit, per the
-[testing protocol](../../research/vanguard/testing-protocol.md).
+[testing protocol](../../local_docs/research/vanguard/testing-protocol.md).
 
 ## Before the match
 
@@ -34,7 +34,7 @@ mỗi sự kiện kèm latency từng khâu. Tổng hợp p50/p95: `tools/live_l
 - [ ] Latency p50/p95 into `local_docs/next-steps.md` §7.2 (replaces idle-machine numbers)
 - [ ] Wrong reads → label those frames, add to eval set (next-steps §7.1 held-out set)
 - [ ] ROI misses (hp §7.3, stage §7.4) → fix `config/screen_regions.yaml`, re-run replay tests
-- [ ] Note any WGC border / consent behaviour in `research/open-questions.md` (closes line 78)
+- [ ] Note any WGC border / consent behaviour in `local_docs/research/open-questions.md` (closes line 78)
 
 ## Done when
 

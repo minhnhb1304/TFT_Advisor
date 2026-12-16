@@ -1,5 +1,133 @@
 {
  "entries": {
+  "01af084974630367c46b3a749d2982b8f3bc833f": {
+   "blocks_total": [
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c2": [
+     "base_tier_s",
+     "econ_gold_capped",
+     "econ_mid",
+     "tempo_hp",
+     "tempo_round_time"
+    ],
+    "cx": [
+     "advice_econ_capped",
+     "state_note_up",
+     "tempo_hp",
+     "tempo_now_safe"
+    ],
+    "edge": []
+   },
+   "latency_ms": 1156.7,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2",
+       "c2i3",
+       "c2i4"
+      ],
+      "slot": 2,
+      "text": "Bậc S theo chuyên gia, lõi rất mạnh là lõi kinh tế mạnh, giữa ván vàng thêm chủ yếu dùng để lên cấp và làm mới cửa hàng, nhưng đang 62 vàng, đã đủ 5 lãi nên vàng thêm không sinh thêm lãi, dù còn 53 Máu và lõi trả đều mỗi vòng, lấy sớm thì nhận được nhiều lần hơn"
+     }
+    ],
+    "context": {
+     "ids": [
+      "shi0",
+      "shi1",
+      "shi2",
+      "eci1"
+     ],
+     "text": "Vì trạng thái hiện tại, Hang Ổ Baron lên từ hạng 2 lên hạng 1; còn Ô 1, Ô 2 còn 53 Máu, mà lõi cho sức mạnh ngay là lựa chọn an toàn, cùng với đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "base_tier_s",
+        "text": "Bậc S theo chuyên gia, lõi rất mạnh"
+       },
+       {
+        "id": "c2i1",
+        "kind": "econ_mid",
+        "text": "Lõi kinh tế mạnh, giữa ván vàng thêm chủ yếu dùng để lên cấp và làm mới cửa hàng"
+       },
+       {
+        "id": "c2i2",
+        "kind": "econ_gold_capped",
+        "text": "nhưng đang 62 vàng, đã đủ 5 lãi nên vàng thêm không sinh thêm lãi"
+       },
+       {
+        "id": "c2i3",
+        "kind": "tempo_hp",
+        "text": "Còn 53 Máu"
+       },
+       {
+        "id": "c2i4",
+        "kind": "tempo_round_time",
+        "text": "lõi trả đều mỗi vòng, lấy sớm thì nhận được nhiều lần hơn"
+       }
+      ],
+      "input_words": 58,
+      "max_words": 76
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "shi0",
+        "kind": "state_note_up",
+        "text": "Vì trạng thái hiện tại, Hang Ổ Baron lên từ hạng 2 lên hạng 1"
+       },
+       {
+        "id": "shi1",
+        "kind": "tempo_hp",
+        "slots": "Ô 1, Ô 2",
+        "text": "Còn 53 Máu"
+       },
+       {
+        "id": "shi2",
+        "kind": "tempo_now_safe",
+        "slots": "Ô 1, Ô 2",
+        "text": "lõi cho sức mạnh ngay là lựa chọn an toàn"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_econ_capped",
+        "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+       }
+      ],
+      "input_words": 43,
+      "max_words": 67
+     }
+    }
+   },
+   "plan": "all",
+   "prompt_version": "v4",
+   "raw": [
+    "{\"context\":{\"text\":\"Vì trạng thái hiện tại, Hang Ổ Baron lên từ hạng 2 lên hạng 1; còn Ô 1, Ô 2 còn 53 Máu, mà lõi cho sức mạnh ngay là lựa chọn an toàn, cùng với đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới\",\"ids\":[\"shi0\",\"shi1\",\"shi2\",\"eci1\"]},\"cards\":[{\"slot\":2,\"text\":\"Bậc S theo chuyên gia, lõi rất mạnh là lõi kinh tế mạnh, giữa ván vàng thêm chủ yếu dùng để lên cấp và làm mới cửa hàng, nhưng đang 62 vàng, đã đủ 5 lãi nên vàng thêm không sinh thêm lãi, dù còn 53 Máu và lõi trả đều mỗi vòng, lấy sớm thì nhận được nhiều lần hơn\",\"ids\":[\"c2i0\",\"c2i1\",\"c2i2\",\"c2i3\",\"c2i4\"]}]}"
+   ],
+   "repaired": false,
+   "stage": "4-2",
+   "video": "minh_04",
+   "violations": []
+  },
   "066777aa32c486188ce8dc268a3d5e698798d54f": {
    "blocks_total": [
     "c0",
@@ -571,6 +699,164 @@
    "video": "minh_04",
    "violations": []
   },
+  "0e976cbb16dd39925425c4e6fb06db3d67dc4ee4": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "fit_yes_power"
+    ],
+    "c1": [
+     "fit_yes_power"
+    ],
+    "c2": [
+     "base_tier_s",
+     "fit_no_needs_power",
+     "plan_short_fill"
+    ],
+    "cx": [
+     "advice_econ_capped",
+     "state_note_up",
+     "tempo_hp",
+     "tempo_now_safe"
+    ],
+    "edge": []
+   },
+   "latency_ms": 1211.1,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0"
+      ],
+      "slot": 0,
+      "text": "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay"
+     },
+     {
+      "ids": [
+       "c1i0"
+      ],
+      "slot": 1,
+      "text": "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay"
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2"
+      ],
+      "slot": 2,
+      "text": "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế, nhưng Fast 8 đang thiếu 24 vàng, lõi này bù ngay 7 vàng, bậc S theo chuyên gia, lõi rất mạnh"
+     }
+    ],
+    "context": {
+     "ids": [
+      "shi0",
+      "shi1",
+      "shi2",
+      "eci1"
+     ],
+     "text": "Ô 1 và Ô 2 còn 53 Máu và lõi cho sức mạnh ngay là lựa chọn an toàn; vì trạng thái hiện tại, Hang Ổ Baron lên từ hạng 2 lên hạng 1; đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_yes_power",
+        "text": "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay"
+       }
+      ],
+      "input_words": 11,
+      "max_words": 16
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "fit_yes_power",
+        "text": "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay"
+       }
+      ],
+      "input_words": 11,
+      "max_words": 16
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_no_needs_power",
+        "text": "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế"
+       },
+       {
+        "id": "c2i1",
+        "kind": "plan_short_fill",
+        "text": "Fast 8 đang thiếu 24 vàng, lõi này bù ngay 7 vàng"
+       },
+       {
+        "id": "c2i2",
+        "kind": "base_tier_s",
+        "text": "Bậc S theo chuyên gia, lõi rất mạnh"
+       }
+      ],
+      "input_words": 35,
+      "max_words": 46
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "shi0",
+        "kind": "state_note_up",
+        "text": "Vì trạng thái hiện tại, Hang Ổ Baron lên từ hạng 2 lên hạng 1"
+       },
+       {
+        "id": "shi1",
+        "kind": "tempo_hp",
+        "slots": "Ô 1, Ô 2",
+        "text": "Còn 53 Máu"
+       },
+       {
+        "id": "shi2",
+        "kind": "tempo_now_safe",
+        "slots": "Ô 1, Ô 2",
+        "text": "lõi cho sức mạnh ngay là lựa chọn an toàn"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_econ_capped",
+        "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+       }
+      ],
+      "input_words": 43,
+      "max_words": 67
+     }
+    }
+   },
+   "plan": "fast8",
+   "prompt_version": "v4",
+   "raw": [
+    "{\"context\":{\"text\":\"Ô 1 và Ô 2 còn 53 Máu và lõi cho sức mạnh ngay là lựa chọn an toàn; vì trạng thái hiện tại, Hang Ổ Baron lên từ hạng 2 lên hạng 1; đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới\",\"ids\":[\"shi0\",\"shi1\",\"shi2\",\"eci1\"]},\"cards\":[{\"slot\":0,\"text\":\"Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay\",\"ids\":[\"c0i0\"]},{\"slot\":1,\"text\":\"Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay\",\"ids\":[\"c1i0\"]},{\"slot\":2,\"text\":\"Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế, nhưng Fast 8 đang thiếu 24 vàng, lõi này bù ngay 7 vàng, bậc S theo chuyên gia, lõi rất mạnh\",\"ids\":[\"c2i0\",\"c2i1\",\"c2i2\"]}]}"
+   ],
+   "repaired": false,
+   "stage": "4-2",
+   "video": "minh_04",
+   "violations": []
+  },
   "10c9c679cd05eb120f61744e382cc1a2777af676": {
    "blocks_total": [
     "c0",
@@ -777,6 +1063,193 @@
    "prompt_version": "v4",
    "raw": [
     "{\"context\":{\"text\":\"Ô 2 và Ô 3 đều là lõi bậc S theo chuyên gia, lõi rất mạnh mà lõi cho sức mạnh ngay là lựa chọn an toàn dù đang còn 73 Máu và đang chậm 2 cấp; riêng Hàng Chờ Pandora xuống từ hạng 2 xuống hạng 3 vì 55 vàng, chậm 2 cấp; ngoài ra nên lên cấp 6 quanh vòng 3-2 vì đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới\",\"ids\":[\"shi0\",\"shi1\",\"shi2\",\"shi3\",\"shi4\",\"eci0\",\"eci1\"]},\"cards\":[{\"slot\":0,\"text\":\"Fast 8 ưu tiên lõi sức mạnh hơn lõi kinh tế, nhưng đang còn 73 Máu và đang chậm 2 cấp nên vẫn đủ thời gian để lõi tích lũy dần phát huy\",\"ids\":[\"c0i0\",\"c0i1\",\"c0i2\",\"c0i3\"]},{\"slot\":1,\"text\":\"Hợp Fast 8 vì hướng này cần sức mạnh giao tranh ngay, dù đã có 1 lõi kinh tế, cần thêm sức mạnh giao tranh\",\"ids\":[\"c1i0\",\"c1i1\"]},{\"slot\":2,\"text\":\"Không hợp Fast 8 vì hướng này cần sức mạnh hơn kinh tế, dẫu lõi kinh tế mạnh, còn sớm nên kịp hoàn vốn nhưng 55 vàng đã đủ lãi tối đa\",\"ids\":[\"c2i0\",\"c2i1\",\"c2i2\"]}]}"
+   ],
+   "repaired": false,
+   "stage": "3-2",
+   "video": "minh_04",
+   "violations": []
+  },
+  "1547b0ef566594d63f287d982fceb3949440d910": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "tempo_hp",
+     "tempo_pace",
+     "tempo_utility_time"
+    ],
+    "c1": [
+     "tempo_hp",
+     "tempo_now_safe",
+     "tempo_pace"
+    ],
+    "c2": [
+     "econ_early_free",
+     "econ_gold_capped",
+     "tempo_hp",
+     "tempo_pace",
+     "tempo_pay_now_safe"
+    ],
+    "cx": [
+     "advice_econ_capped",
+     "base_tier_s"
+    ],
+    "edge": [
+     "edge_why_econ_fit_idea"
+    ]
+   },
+   "latency_ms": 1694.9,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0",
+       "c0i2",
+       "c0i1"
+      ],
+      "slot": 0,
+      "text": "Đang còn 73 Máu dù đang chậm 1 cấp, hợp với lõi tiện ích dùng mỗi vòng, lấy sớm thì dùng được lâu hơn"
+     },
+     {
+      "ids": [
+       "c1i1",
+       "c1i0",
+       "c1i2"
+      ],
+      "slot": 1,
+      "text": "Đang chậm 1 cấp và còn 73 Máu, nên lõi cho sức mạnh ngay là lựa chọn an toàn"
+     },
+     {
+      "ids": [
+       "c2i3",
+       "c2i2",
+       "c2i4",
+       "c2i0",
+       "c2i1"
+      ],
+      "slot": 2,
+      "text": "Đang chậm 1 cấp và còn 73 Máu, kết hợp lõi trả ngay, không phải chờ cùng lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi, nhưng đang 55 vàng, đã đủ 5 lãi"
+     }
+    ],
+    "context": {
+     "ids": [
+      "shi0",
+      "eci1"
+     ],
+     "text": "Ô 2 và Ô 3 là bậc S theo chuyên gia, lõi rất mạnh, mà đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "tempo_hp",
+        "text": "Còn 73 Máu"
+       },
+       {
+        "id": "c0i1",
+        "kind": "tempo_utility_time",
+        "text": "lõi tiện ích dùng mỗi vòng, lấy sớm thì dùng được lâu hơn"
+       },
+       {
+        "id": "c0i2",
+        "kind": "tempo_pace",
+        "text": "dù đang chậm 1 cấp"
+       }
+      ],
+      "input_words": 21,
+      "max_words": 28
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "tempo_hp",
+        "text": "Còn 73 Máu"
+       },
+       {
+        "id": "c1i1",
+        "kind": "tempo_pace",
+        "text": "đang chậm 1 cấp"
+       },
+       {
+        "id": "c1i2",
+        "kind": "tempo_now_safe",
+        "text": "lõi cho sức mạnh ngay là lựa chọn an toàn"
+       }
+      ],
+      "input_words": 17,
+      "max_words": 23
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "econ_early_free",
+        "text": "Lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi"
+       },
+       {
+        "id": "c2i1",
+        "kind": "econ_gold_capped",
+        "text": "nhưng đang 55 vàng, đã đủ 5 lãi"
+       },
+       {
+        "id": "c2i2",
+        "kind": "tempo_hp",
+        "text": "Còn 73 Máu"
+       },
+       {
+        "id": "c2i3",
+        "kind": "tempo_pace",
+        "text": "đang chậm 1 cấp"
+       },
+       {
+        "id": "c2i4",
+        "kind": "tempo_pay_now_safe",
+        "text": "lõi trả ngay, không phải chờ"
+       }
+      ],
+      "input_words": 35,
+      "max_words": 46
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "shi0",
+        "kind": "base_tier_s",
+        "slots": "Ô 2, Ô 3",
+        "text": "Bậc S theo chuyên gia, lõi rất mạnh"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_econ_capped",
+        "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+       }
+      ],
+      "input_words": 23,
+      "max_words": 36
+     }
+    }
+   },
+   "plan": "all",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n \"context\": {\n  \"text\": \"Ô 2 và Ô 3 là bậc S theo chuyên gia, lõi rất mạnh, mà đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới\",\n  \"ids\": [\n   \"shi0\",\n   \"eci1\"\n  ]\n },\n \"cards\": [\n  {\n   \"slot\": 0,\n   \"text\": \"Đang còn 73 Máu dù đang chậm 1 cấp, hợp với lõi tiện ích dùng mỗi vòng, lấy sớm thì dùng được lâu hơn\",\n   \"ids\": [\n    \"c0i0\",\n    \"c0i2\",\n    \"c0i1\"\n   ]\n  },\n  {\n   \"slot\": 1,\n   \"text\": \"Đang chậm 1 cấp và còn 73 Máu, nên lõi cho sức mạnh ngay là lựa chọn an toàn\",\n   \"ids\": [\n    \"c1i1\",\n    \"c1i0\",\n    \"c1i2\"\n   ]\n  },\n  {\n   \"slot\": 2,\n   \"text\": \"Đang chậm 1 cấp và còn 73 Máu, kết hợp lõi trả ngay, không phải chờ cùng lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi, nhưng đang 55 vàng, đã đủ 5 lãi\",\n   \"ids\": [\n    \"c2i3\",\n    \"c2i2\",\n    \"c2i4\",\n    \"c2i0\",\n    \"c2i1\"\n   ]\n  }\n ]\n}"
    ],
    "repaired": false,
    "stage": "3-2",
@@ -3011,6 +3484,171 @@
     "G3 cx: thieu/sai ten: ['Dư Âm Ma Thuật +'] | Ô 2 và Ô 3 là bậc S theo chuyên gia, lõi rất mạnh mà lõi cho"
    ]
   },
+  "3ff909824d90a669588a71945978c7c16afb3eba": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "fit_yes_power"
+    ],
+    "c1": [
+     "fit_yes_power"
+    ],
+    "c2": [
+     "base_tier_s",
+     "econ_gold_capped",
+     "econ_mid",
+     "fit_no_power_since"
+    ],
+    "cx": [
+     "advice_econ_capped",
+     "state_note_up",
+     "tempo_hp",
+     "tempo_now_safe"
+    ],
+    "edge": []
+   },
+   "latency_ms": 3089.6,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.1-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0"
+      ],
+      "slot": 0,
+      "text": "Hợp Reroll vì hướng này cần sức mạnh giao tranh ngay."
+     },
+     {
+      "ids": [
+       "c1i0"
+      ],
+      "slot": 1,
+      "text": "Hợp Reroll vì hướng này cần sức mạnh giao tranh ngay."
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2",
+       "c2i3"
+      ],
+      "slot": 2,
+      "text": "Không hợp Reroll vì từ giai đoạn 4 đã roll xong nên ưu tiên sức mạnh hơn kinh tế, dù đây là lõi bậc S rất mạnh và cung cấp kinh tế tốt để lên cấp hoặc làm mới cửa hàng, nhưng vì đang 62 vàng đã đủ 5 lãi nên vàng thêm không sinh thêm lãi."
+     }
+    ],
+    "context": {
+     "ids": [
+      "shi0",
+      "shi1",
+      "shi2",
+      "eci1"
+     ],
+     "text": "Vì trạng thái hiện tại, Hang Ổ Baron lên từ hạng 2 lên hạng 1; ở Ô 1 và Ô 2, bạn còn 53 Máu nên lõi cho sức mạnh ngay là lựa chọn an toàn, đồng thời đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới."
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_yes_power",
+        "text": "Hợp Reroll: hướng này cần sức mạnh giao tranh ngay"
+       }
+      ],
+      "input_words": 10,
+      "max_words": 15
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "fit_yes_power",
+        "text": "Hợp Reroll: hướng này cần sức mạnh giao tranh ngay"
+       }
+      ],
+      "input_words": 10,
+      "max_words": 15
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_no_power_since",
+        "text": "Không hợp Reroll: từ giai đoạn 4 Reroll đã roll xong, giờ ưu tiên sức mạnh hơn kinh tế"
+       },
+       {
+        "id": "c2i1",
+        "kind": "base_tier_s",
+        "text": "Bậc S theo chuyên gia, lõi rất mạnh"
+       },
+       {
+        "id": "c2i2",
+        "kind": "econ_mid",
+        "text": "Lõi kinh tế mạnh, giữa ván vàng thêm chủ yếu dùng để lên cấp và làm mới cửa hàng"
+       },
+       {
+        "id": "c2i3",
+        "kind": "econ_gold_capped",
+        "text": "nhưng đang 62 vàng, đã đủ 5 lãi nên vàng thêm không sinh thêm lãi"
+       }
+      ],
+      "input_words": 61,
+      "max_words": 80
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "shi0",
+        "kind": "state_note_up",
+        "text": "Vì trạng thái hiện tại, Hang Ổ Baron lên từ hạng 2 lên hạng 1"
+       },
+       {
+        "id": "shi1",
+        "kind": "tempo_hp",
+        "slots": "Ô 1, Ô 2",
+        "text": "Còn 53 Máu"
+       },
+       {
+        "id": "shi2",
+        "kind": "tempo_now_safe",
+        "slots": "Ô 1, Ô 2",
+        "text": "lõi cho sức mạnh ngay là lựa chọn an toàn"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_econ_capped",
+        "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+       }
+      ],
+      "input_words": 43,
+      "max_words": 67
+     }
+    }
+   },
+   "plan": "reroll",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n  \"context\": {\n    \"text\": \"Vì trạng thái hiện tại, Hang Ổ Baron lên từ hạng 2 lên hạng 1; ở Ô 1 và Ô 2, bạn còn 53 Máu nên lõi cho sức mạnh ngay là lựa chọn an toàn, đồng thời đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới.\",\n    \"ids\": [\"shi0\", \"shi1\", \"shi2\", \"eci1\"]\n  },\n  \"cards\": [\n    {\n      \"slot\": 0,\n      \"text\": \"Hợp Reroll vì hướng này cần sức mạnh giao tranh ngay.\",\n      \"ids\": [\"c0i0\"]\n    },\n    {\n      \"slot\": 1,\n      \"text\": \"Hợp Reroll vì hướng này cần sức mạnh giao tranh ngay.\",\n      \"ids\": [\"c1i0\"]\n    },\n    {\n      \"slot\": 2,\n      \"text\": \"Không hợp Reroll vì từ giai đoạn 4 đã roll xong nên ưu tiên sức mạnh hơn kinh tế, dù đây là lõi bậc S rất mạnh và cung cấp kinh tế tốt để lên cấp hoặc làm mới cửa hàng, nhưng vì đang 62 vàng đã đủ 5 lãi nên vàng thêm không sinh thêm lãi.\",\n      \"ids\": [\"c2i0\", \"c2i1\", \"c2i2\", \"c2i3\"]\n    }\n  ]\n}"
+   ],
+   "repaired": false,
+   "stage": "4-2",
+   "video": "minh_04",
+   "violations": []
+  },
   "44a1d71997dc0dc2a6890b78350de7a2015803a1": {
    "blocks_total": [
     "c0",
@@ -5132,6 +5770,193 @@
    "video": "minh_04",
    "violations": []
   },
+  "751cdc649a95bb38d9f17ec023e09a50ca56f2d2": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "base_unknown",
+     "econ_early_round",
+     "econ_gold_poor",
+     "fit_prefers_power"
+    ],
+    "c1": [
+     "econ_early_round",
+     "econ_gold_poor",
+     "fit_no_unwanted_xp",
+     "off_plan"
+    ],
+    "c2": [
+     "econ_early_later",
+     "econ_gold_poor",
+     "fit_yes_power_main"
+    ],
+    "cx": [
+     "advice_econ_hold",
+     "base_tier_b"
+    ],
+    "edge": [
+     "edge_why_econ_fit_idea"
+    ]
+   },
+   "latency_ms": 14181.9,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.1-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0",
+       "c0i1",
+       "c0i2",
+       "c0i3"
+      ],
+      "slot": 0,
+      "text": "Reroll ưu tiên lõi sức mạnh hơn lõi kinh tế, mà lõi kinh tế này nhẹ, trả đều đầu 2 giai đoạn tới, còn sớm nên nhận được nhiều lần, dù đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất, và chuyên gia chưa xếp bậc lõi này nên công cụ đánh giá thận trọng."
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2",
+       "c1i3"
+      ],
+      "slot": 1,
+      "text": "Lõi này không hợp Reroll vì dành cho Fast 8 hoặc Fast 9, hơn nữa Reroll giữ cấp thấp để roll nên Kinh nghiệm ít giá trị, dù đây là lõi kinh tế mạnh trả vàng và Kinh nghiệm sau mỗi trận, còn sớm nên nhận được nhiều lần, giúp ích khi đang chỉ 0 vàng vì mỗi vàng thêm đẩy lãi lên nhanh nhất."
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2"
+      ],
+      "slot": 2,
+      "text": "Hợp Reroll vì lõi cho trang bị Tạo Tác, hướng này ưu tiên sức mạnh, dù là lõi kinh tế vừa và phần lớn giá trị đến sau 6 trận, nhưng khi đang chỉ 0 vàng thì việc giữ được vàng đẩy lãi lên nhanh nhất."
+     }
+    ],
+    "context": {
+     "ids": [
+      "shi0",
+      "eci1"
+     ],
+     "text": "Ô 2 và Ô 3 chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A, nên hãy giữ vàng tới mốc 50 để ăn đủ lãi."
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_prefers_power",
+        "text": "Reroll ưu tiên lõi sức mạnh hơn lõi kinh tế"
+       },
+       {
+        "id": "c0i1",
+        "kind": "econ_early_round",
+        "text": "Lõi kinh tế nhẹ, trả đều đầu 2 giai đoạn tới, còn sớm nên nhận được nhiều lần"
+       },
+       {
+        "id": "c0i2",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
+       },
+       {
+        "id": "c0i3",
+        "kind": "base_unknown",
+        "text": "Chuyên gia chưa xếp bậc lõi này, công cụ đánh giá thận trọng"
+       }
+      ],
+      "input_words": 55,
+      "max_words": 72
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "off_plan",
+        "text": "Không hợp Reroll: lõi này dành cho Fast 8 hoặc Fast 9"
+       },
+       {
+        "id": "c1i1",
+        "kind": "fit_no_unwanted_xp",
+        "text": "Không hợp Reroll: Reroll giữ cấp thấp để roll nên Kinh nghiệm ít giá trị"
+       },
+       {
+        "id": "c1i2",
+        "kind": "econ_early_round",
+        "text": "Lõi kinh tế mạnh, trả vàng và Kinh nghiệm sau mỗi trận, còn sớm nên nhận được nhiều lần"
+       },
+       {
+        "id": "c1i3",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
+       }
+      ],
+      "input_words": 60,
+      "max_words": 78
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_yes_power_main",
+        "text": "Hợp Reroll: lõi cho trang bị Tạo Tác, hướng này ưu tiên sức mạnh"
+       },
+       {
+        "id": "c2i1",
+        "kind": "econ_early_later",
+        "text": "Lõi kinh tế vừa, nhưng phần lớn giá trị đến sau 6 trận"
+       },
+       {
+        "id": "c2i2",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
+       }
+      ],
+      "input_words": 41,
+      "max_words": 54
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "shi0",
+        "kind": "base_tier_b",
+        "slots": "Ô 2, Ô 3",
+        "text": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_econ_hold",
+        "text": "Giữ vàng tới mốc 50 để ăn đủ lãi"
+       }
+      ],
+      "input_words": 22,
+      "max_words": 34
+     }
+    }
+   },
+   "plan": "reroll",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n  \"context\": {\n    \"text\": \"Ô 2 và Ô 3 chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A, nên hãy giữ vàng tới mốc 50 để ăn đủ lãi.\",\n    \"ids\": [\"shi0\", \"eci1\"]\n  },\n  \"cards\": [\n    {\n      \"slot\": 0,\n      \"text\": \"Reroll ưu tiên lõi sức mạnh hơn lõi kinh tế, mà lõi kinh tế này nhẹ, trả đều đầu 2 giai đoạn tới, còn sớm nên nhận được nhiều lần, dù đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất, và chuyên gia chưa xếp bậc lõi này nên công cụ đánh giá thận trọng.\",\n      \"ids\": [\"c0i0\", \"c0i1\", \"c0i2\", \"c0i3\"]\n    },\n    {\n      \"slot\": 1,\n      \"text\": \"Lõi này không hợp Reroll vì dành cho Fast 8 hoặc Fast 9, hơn nữa Reroll giữ cấp thấp để roll nên Kinh nghiệm ít giá trị, dù đây là lõi kinh tế mạnh trả vàng và Kinh nghiệm sau mỗi trận, còn sớm nên nhận được nhiều lần, giúp ích khi đang chỉ 0 vàng vì mỗi vàng thêm đẩy lãi lên nhanh nhất.\",\n      \"ids\": [\"c1i0\", \"c1i1\", \"c1i2\", \"c1i3\"]\n    },\n    {\n      \"slot\": 2,\n      \"text\": \"Hợp Reroll vì lõi cho trang bị Tạo Tác, hướng này ưu tiên sức mạnh, dù là lõi kinh tế vừa và phần lớn giá trị đến sau 6 trận, nhưng khi đang chỉ 0 vàng thì việc giữ được vàng đẩy lãi lên nhanh nhất.\",\n      \"ids\": [\"c2i0\", \"c2i1\", \"c2i2\"]\n    }\n  ]\n}"
+   ],
+   "repaired": false,
+   "stage": "2-1",
+   "video": "minh_04",
+   "violations": []
+  },
   "77ced283339db92b1518f98d7a7e108cbb87de55": {
    "blocks_total": [
     "c0",
@@ -5343,6 +6168,193 @@
    ],
    "repaired": false,
    "stage": "2-1",
+   "video": "minh_04",
+   "violations": []
+  },
+  "78432449a99794ed8a040721a2ae897aa8c64f84": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "fit_yes_minor_eco",
+     "tempo_hp",
+     "tempo_utility_time"
+    ],
+    "c1": [
+     "fit_yes_power",
+     "tempo_hp",
+     "tempo_now_safe"
+    ],
+    "c2": [
+     "econ_early_free",
+     "econ_gold_capped",
+     "fit_yes_eco",
+     "tempo_hp",
+     "tempo_pay_now_safe"
+    ],
+    "cx": [
+     "advice_econ_capped",
+     "base_tier_s"
+    ],
+    "edge": [
+     "edge_why_econ_fit_idea"
+    ]
+   },
+   "latency_ms": 1595.4,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0",
+       "c0i1",
+       "c0i2"
+      ],
+      "slot": 0,
+      "text": "Hợp Reroll một phần vì chủ yếu cho đổi tướng ở hàng chờ mỗi vòng, chỉ kèm ít vàng, trong khi còn 73 Máu và đây là lõi tiện ích dùng mỗi vòng, lấy sớm thì dùng được lâu hơn"
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2"
+      ],
+      "slot": 1,
+      "text": "Hợp Reroll vì hướng này cần sức mạnh giao tranh ngay, với còn 73 Máu thì lõi cho sức mạnh ngay là lựa chọn an toàn"
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2",
+       "c2i3",
+       "c2i4"
+      ],
+      "slot": 2,
+      "text": "Hợp Reroll vì hướng này được chấm ưu tiên lõi kinh tế, là lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi, nhưng đang 55 vàng, đã đủ 5 lãi và là lõi trả ngay, không phải chờ, còn 73 Máu"
+     }
+    ],
+    "context": {
+     "ids": [
+      "shi0",
+      "eci1"
+     ],
+     "text": "Ô 2 và Ô 3 là bậc S theo chuyên gia, lõi rất mạnh, mà đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_yes_minor_eco",
+        "text": "Hợp Reroll một phần: chủ yếu cho đổi tướng ở hàng chờ mỗi vòng, chỉ kèm ít vàng"
+       },
+       {
+        "id": "c0i1",
+        "kind": "tempo_hp",
+        "text": "Còn 73 Máu"
+       },
+       {
+        "id": "c0i2",
+        "kind": "tempo_utility_time",
+        "text": "lõi tiện ích dùng mỗi vòng, lấy sớm thì dùng được lâu hơn"
+       }
+      ],
+      "input_words": 34,
+      "max_words": 45
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "fit_yes_power",
+        "text": "Hợp Reroll: hướng này cần sức mạnh giao tranh ngay"
+       },
+       {
+        "id": "c1i1",
+        "kind": "tempo_hp",
+        "text": "Còn 73 Máu"
+       },
+       {
+        "id": "c1i2",
+        "kind": "tempo_now_safe",
+        "text": "lõi cho sức mạnh ngay là lựa chọn an toàn"
+       }
+      ],
+      "input_words": 23,
+      "max_words": 30
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_yes_eco",
+        "text": "Hợp Reroll: hướng này được chấm ưu tiên lõi kinh tế"
+       },
+       {
+        "id": "c2i1",
+        "kind": "econ_early_free",
+        "text": "Lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi"
+       },
+       {
+        "id": "c2i2",
+        "kind": "econ_gold_capped",
+        "text": "nhưng đang 55 vàng, đã đủ 5 lãi"
+       },
+       {
+        "id": "c2i3",
+        "kind": "tempo_hp",
+        "text": "Còn 73 Máu"
+       },
+       {
+        "id": "c2i4",
+        "kind": "tempo_pay_now_safe",
+        "text": "lõi trả ngay, không phải chờ"
+       }
+      ],
+      "input_words": 42,
+      "max_words": 55
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "shi0",
+        "kind": "base_tier_s",
+        "slots": "Ô 2, Ô 3",
+        "text": "Bậc S theo chuyên gia, lõi rất mạnh"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_econ_capped",
+        "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+       }
+      ],
+      "input_words": 23,
+      "max_words": 36
+     }
+    }
+   },
+   "plan": "reroll",
+   "prompt_version": "v4",
+   "raw": [
+    "{\"context\":{\"text\":\"Ô 2 và Ô 3 là bậc S theo chuyên gia, lõi rất mạnh, mà đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới\",\"ids\":[\"shi0\",\"eci1\"]},\"cards\":[{\"slot\":0,\"text\":\"Hợp Reroll một phần vì chủ yếu cho đổi tướng ở hàng chờ mỗi vòng, chỉ kèm ít vàng, trong khi còn 73 Máu và đây là lõi tiện ích dùng mỗi vòng, lấy sớm thì dùng được lâu hơn\",\"ids\":[\"c0i0\",\"c0i1\",\"c0i2\"]},{\"slot\":1,\"text\":\"Hợp Reroll vì hướng này cần sức mạnh giao tranh ngay, với còn 73 Máu thì lõi cho sức mạnh ngay là lựa chọn an toàn\",\"ids\":[\"c1i0\",\"c1i1\",\"c1i2\"]},{\"slot\":2,\"text\":\"Hợp Reroll vì hướng này được chấm ưu tiên lõi kinh tế, là lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi, nhưng đang 55 vàng, đã đủ 5 lãi và là lõi trả ngay, không phải chờ, còn 73 Máu\",\"ids\":[\"c2i0\",\"c2i1\",\"c2i2\",\"c2i3\",\"c2i4\"]}]}"
+   ],
+   "repaired": false,
+   "stage": "3-2",
    "video": "minh_04",
    "violations": []
   },
@@ -6355,6 +7367,207 @@
    "violations": [
     "G8 c0: 22 tieng > 21 (lan man): viet gon lai, giu moi so va ten | Lõi tặng trang bị hoàn chỉnh không cần thiết vì bạn đang đủ "
    ]
+  },
+  "8bd1a4ce4117f4d0af8bdb63593e7cd34712d594": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "fit_eco_done",
+     "tempo_hp",
+     "tempo_pace",
+     "tempo_utility_time"
+    ],
+    "c1": [
+     "tempo_hp",
+     "tempo_now_safe",
+     "tempo_pace"
+    ],
+    "c2": [
+     "econ_early_free",
+     "econ_gold_capped",
+     "fit_eco_done",
+     "tempo_hp",
+     "tempo_pace",
+     "tempo_pay_now_safe"
+    ],
+    "cx": [
+     "advice_econ_capped",
+     "base_tier_s"
+    ],
+    "edge": [
+     "edge_why_econ_fit_idea"
+    ]
+   },
+   "latency_ms": 1528.5,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0",
+       "c0i1",
+       "c0i3",
+       "c0i2"
+      ],
+      "slot": 0,
+      "text": "Fast 9 giờ ưu tiên sức mạnh hơn vì đã có lõi kinh tế và đủ vàng theo mốc, còn 73 Máu dù đang chậm 1 cấp nhưng lõi tiện ích dùng mỗi vòng, lấy sớm thì dùng được lâu hơn"
+     },
+     {
+      "ids": [
+       "c1i2",
+       "c1i1",
+       "c1i0"
+      ],
+      "slot": 1,
+      "text": "lõi cho sức mạnh ngay là lựa chọn an toàn dù đang chậm 1 cấp khi còn 73 Máu"
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2",
+       "c2i3",
+       "c2i4",
+       "c2i5"
+      ],
+      "slot": 2,
+      "text": "Fast 9 giờ ưu tiên sức mạnh hơn vì đã có lõi kinh tế và đủ vàng theo mốc, kết hợp lõi kinh tế mạnh cho tướng ngay nên giữ được vàng để ăn lãi nhưng đang 55 vàng, đã đủ 5 lãi và còn 73 Máu dù đang chậm 1 cấp với lõi trả ngay, không phải chờ"
+     }
+    ],
+    "context": {
+     "ids": [
+      "shi0",
+      "eci1"
+     ],
+     "text": "Ô 2 và Ô 3 là bậc S theo chuyên gia, lõi rất mạnh, mà đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_eco_done",
+        "text": "Đã có lõi kinh tế và đủ vàng theo mốc, Fast 9 giờ ưu tiên sức mạnh hơn"
+       },
+       {
+        "id": "c0i1",
+        "kind": "tempo_hp",
+        "text": "Còn 73 Máu"
+       },
+       {
+        "id": "c0i2",
+        "kind": "tempo_utility_time",
+        "text": "lõi tiện ích dùng mỗi vòng, lấy sớm thì dùng được lâu hơn"
+       },
+       {
+        "id": "c0i3",
+        "kind": "tempo_pace",
+        "text": "dù đang chậm 1 cấp"
+       }
+      ],
+      "input_words": 39,
+      "max_words": 51
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "tempo_hp",
+        "text": "Còn 73 Máu"
+       },
+       {
+        "id": "c1i1",
+        "kind": "tempo_pace",
+        "text": "đang chậm 1 cấp"
+       },
+       {
+        "id": "c1i2",
+        "kind": "tempo_now_safe",
+        "text": "lõi cho sức mạnh ngay là lựa chọn an toàn"
+       }
+      ],
+      "input_words": 17,
+      "max_words": 23
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_eco_done",
+        "text": "Đã có lõi kinh tế và đủ vàng theo mốc, Fast 9 giờ ưu tiên sức mạnh hơn"
+       },
+       {
+        "id": "c2i1",
+        "kind": "econ_early_free",
+        "text": "Lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi"
+       },
+       {
+        "id": "c2i2",
+        "kind": "econ_gold_capped",
+        "text": "nhưng đang 55 vàng, đã đủ 5 lãi"
+       },
+       {
+        "id": "c2i3",
+        "kind": "tempo_hp",
+        "text": "Còn 73 Máu"
+       },
+       {
+        "id": "c2i4",
+        "kind": "tempo_pace",
+        "text": "đang chậm 1 cấp"
+       },
+       {
+        "id": "c2i5",
+        "kind": "tempo_pay_now_safe",
+        "text": "lõi trả ngay, không phải chờ"
+       }
+      ],
+      "input_words": 53,
+      "max_words": 69
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "shi0",
+        "kind": "base_tier_s",
+        "slots": "Ô 2, Ô 3",
+        "text": "Bậc S theo chuyên gia, lõi rất mạnh"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_econ_capped",
+        "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+       }
+      ],
+      "input_words": 23,
+      "max_words": 36
+     }
+    }
+   },
+   "plan": "fast9",
+   "prompt_version": "v4",
+   "raw": [
+    "{\"context\":{\"text\":\"Ô 2 và Ô 3 là bậc S theo chuyên gia, lõi rất mạnh, mà đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới\",\"ids\":[\"shi0\",\"eci1\"]},\"cards\":[{\"slot\":0,\"text\":\"Fast 9 giờ ưu tiên sức mạnh hơn vì đã có lõi kinh tế và đủ vàng theo mốc, còn 73 Máu dù đang chậm 1 cấp nhưng lõi tiện ích dùng mỗi vòng, lấy sớm thì dùng được lâu hơn\",\"ids\":[\"c0i0\",\"c0i1\",\"c0i3\",\"c0i2\"]},{\"slot\":1,\"text\":\"lõi cho sức mạnh ngay là lựa chọn an toàn dù đang chậm 1 cấp khi còn 73 Máu\",\"ids\":[\"c1i2\",\"c1i1\",\"c1i0\"]},{\"slot\":2,\"text\":\"Fast 9 giờ ưu tiên sức mạnh hơn vì đã có lõi kinh tế và đủ vàng theo mốc, kết hợp lõi kinh tế mạnh cho tướng ngay nên giữ được vàng để ăn lãi nhưng đang 55 vàng, đã đủ 5 lãi và còn 73 Máu dù đang chậm 1 cấp với lõi trả ngay, không phải chờ\",\"ids\":[\"c2i0\",\"c2i1\",\"c2i2\",\"c2i3\",\"c2i4\",\"c2i5\"]}]}"
+   ],
+   "repaired": false,
+   "stage": "3-2",
+   "video": "minh_04",
+   "violations": []
   },
   "8ce034218f3c66853638a9e9fb68786943c1faa8": {
    "blocks_total": [
@@ -7491,6 +8704,163 @@
    ],
    "repaired": false,
    "stage": "4-2",
+   "video": "minh_04",
+   "violations": []
+  },
+  "aa67f7d43349ceb1db9e59cca8c64ce032b97b7e": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "base_unknown",
+     "econ_early_round",
+     "econ_gold_poor"
+    ],
+    "c1": [
+     "econ_early_round",
+     "econ_gold_poor"
+    ],
+    "c2": [
+     "econ_early_later",
+     "econ_gold_poor"
+    ],
+    "cx": [
+     "advice_econ_hold",
+     "base_tier_b"
+    ],
+    "edge": []
+   },
+   "latency_ms": 1826.4,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.1-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0",
+       "c0i1",
+       "c0i2"
+      ],
+      "slot": 0,
+      "text": "Đây là lõi kinh tế nhẹ trả đều đầu 2 giai đoạn tới, vì còn sớm nên nhận được nhiều lần, giúp người đang chỉ 0 vàng đẩy lãi lên nhanh nhất, dù chuyên gia chưa xếp bậc lõi này nên công cụ đánh giá thận trọng."
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1"
+      ],
+      "slot": 1,
+      "text": "Lõi kinh tế mạnh này trả vàng và Kinh nghiệm sau mỗi trận, vì còn sớm nên nhận được nhiều lần, giúp người đang chỉ 0 vàng có thêm mỗi vàng để đẩy lãi lên nhanh nhất."
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1"
+      ],
+      "slot": 2,
+      "text": "Lõi kinh tế vừa này có phần lớn giá trị đến sau 6 trận, giúp người đang chỉ 0 vàng giữ được vàng để đẩy lãi lên nhanh nhất."
+     }
+    ],
+    "context": {
+     "ids": [
+      "shi0",
+      "eci1"
+     ],
+     "text": "Ô 2 và Ô 3 chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A, nên hãy giữ vàng tới mốc 50 để ăn đủ lãi."
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "econ_early_round",
+        "text": "Lõi kinh tế nhẹ, trả đều đầu 2 giai đoạn tới, còn sớm nên nhận được nhiều lần"
+       },
+       {
+        "id": "c0i1",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
+       },
+       {
+        "id": "c0i2",
+        "kind": "base_unknown",
+        "text": "Chuyên gia chưa xếp bậc lõi này, công cụ đánh giá thận trọng"
+       }
+      ],
+      "input_words": 45,
+      "max_words": 59
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "econ_early_round",
+        "text": "Lõi kinh tế mạnh, trả vàng và Kinh nghiệm sau mỗi trận, còn sớm nên nhận được nhiều lần"
+       },
+       {
+        "id": "c1i1",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
+       }
+      ],
+      "input_words": 33,
+      "max_words": 43
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "econ_early_later",
+        "text": "Lõi kinh tế vừa, nhưng phần lớn giá trị đến sau 6 trận"
+       },
+       {
+        "id": "c2i1",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
+       }
+      ],
+      "input_words": 27,
+      "max_words": 36
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "shi0",
+        "kind": "base_tier_b",
+        "slots": "Ô 2, Ô 3",
+        "text": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_econ_hold",
+        "text": "Giữ vàng tới mốc 50 để ăn đủ lãi"
+       }
+      ],
+      "input_words": 22,
+      "max_words": 34
+     }
+    }
+   },
+   "plan": "all",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n  \"context\": {\n    \"text\": \"Ô 2 và Ô 3 chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A, nên hãy giữ vàng tới mốc 50 để ăn đủ lãi.\",\n    \"ids\": [\n      \"shi0\",\n      \"eci1\"\n    ]\n  },\n  \"cards\": [\n    {\n      \"slot\": 0,\n      \"text\": \"Đây là lõi kinh tế nhẹ trả đều đầu 2 giai đoạn tới, vì còn sớm nên nhận được nhiều lần, giúp người đang chỉ 0 vàng đẩy lãi lên nhanh nhất, dù chuyên gia chưa xếp bậc lõi này nên công cụ đánh giá thận trọng.\",\n      \"ids\": [\n        \"c0i0\",\n        \"c0i1\",\n        \"c0i2\"\n      ]\n    },\n    {\n      \"slot\": 1,\n      \"text\": \"Lõi kinh tế mạnh này trả vàng và Kinh nghiệm sau mỗi trận, vì còn sớm nên nhận được nhiều lần, giúp người đang chỉ 0 vàng có thêm mỗi vàng để đẩy lãi lên nhanh nhất.\",\n      \"ids\": [\n        \"c1i0\",\n        \"c1i1\"\n      ]\n    },\n    {\n      \"slot\": 2,\n      \"text\": \"Lõi kinh tế vừa này có phần lớn giá trị đến sau 6 trận, giúp người đang chỉ 0 vàng giữ được vàng để đẩy lãi lên nhanh nhất.\",\n      \"ids\": [\n        \"c2i0\",\n        \"c2i1\"\n      ]\n    }\n  ]\n}"
+   ],
+   "repaired": false,
+   "stage": "2-1",
    "video": "minh_04",
    "violations": []
   },
@@ -9259,6 +10629,167 @@
    "video": "minh_04",
    "violations": []
   },
+  "c489ad1ea4bccfeff06a3cf4f5597225f8c55334": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "plan_short_gold_first"
+    ],
+    "c1": [
+     "plan_short_gold_first"
+    ],
+    "c2": [
+     "base_tier_s",
+     "fit_yes_eco_types",
+     "plan_short_fill"
+    ],
+    "cx": [
+     "advice_econ_capped",
+     "state_note_up",
+     "tempo_hp",
+     "tempo_now_safe"
+    ],
+    "edge": [
+     "edge_trade_tempo_fit",
+     "edge_why_plan_idea"
+    ]
+   },
+   "latency_ms": 1336.7,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0"
+      ],
+      "slot": 0,
+      "text": "Fast 9 đang thiếu 34 vàng nên ưu tiên vàng hơn sức mạnh"
+     },
+     {
+      "ids": [
+       "c1i0"
+      ],
+      "slot": 1,
+      "text": "Fast 9 đang thiếu 34 vàng nên ưu tiên vàng hơn sức mạnh"
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2"
+      ],
+      "slot": 2,
+      "text": "Hợp Fast 9 với lõi cho vàng, đúng thứ hướng này cần, mà Fast 9 đang thiếu 34 vàng, lõi này bù ngay 7 vàng, lại đạt bậc S theo chuyên gia, lõi rất mạnh"
+     }
+    ],
+    "context": {
+     "ids": [
+      "shi0",
+      "shi1",
+      "shi2",
+      "eci1"
+     ],
+     "text": "Ô 1 và Ô 2 có Hang Ổ Baron lên từ hạng 2 lên hạng 1 vì trạng thái hiện tại, còn 53 Máu nên lõi cho sức mạnh ngay là lựa chọn an toàn, mà đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "plan_short_gold_first",
+        "text": "Fast 9 đang thiếu 34 vàng nên ưu tiên vàng hơn sức mạnh"
+       }
+      ],
+      "input_words": 13,
+      "max_words": 18
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "plan_short_gold_first",
+        "text": "Fast 9 đang thiếu 34 vàng nên ưu tiên vàng hơn sức mạnh"
+       }
+      ],
+      "input_words": 13,
+      "max_words": 18
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_yes_eco_types",
+        "text": "Hợp Fast 9: lõi cho vàng, đúng thứ hướng này cần"
+       },
+       {
+        "id": "c2i1",
+        "kind": "plan_short_fill",
+        "text": "Fast 9 đang thiếu 34 vàng, lõi này bù ngay 7 vàng"
+       },
+       {
+        "id": "c2i2",
+        "kind": "base_tier_s",
+        "text": "Bậc S theo chuyên gia, lõi rất mạnh"
+       }
+      ],
+      "input_words": 31,
+      "max_words": 41
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "shi0",
+        "kind": "state_note_up",
+        "text": "Vì trạng thái hiện tại, Hang Ổ Baron lên từ hạng 2 lên hạng 1"
+       },
+       {
+        "id": "shi1",
+        "kind": "tempo_hp",
+        "slots": "Ô 1, Ô 2",
+        "text": "Còn 53 Máu"
+       },
+       {
+        "id": "shi2",
+        "kind": "tempo_now_safe",
+        "slots": "Ô 1, Ô 2",
+        "text": "lõi cho sức mạnh ngay là lựa chọn an toàn"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_econ_capped",
+        "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+       }
+      ],
+      "input_words": 43,
+      "max_words": 67
+     }
+    }
+   },
+   "plan": "fast9",
+   "prompt_version": "v4",
+   "raw": [
+    "{\"context\":{\"text\":\"Ô 1 và Ô 2 có Hang Ổ Baron lên từ hạng 2 lên hạng 1 vì trạng thái hiện tại, còn 53 Máu nên lõi cho sức mạnh ngay là lựa chọn an toàn, mà đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới\",\"ids\":[\"shi0\",\"shi1\",\"shi2\",\"eci1\"]},\"cards\":[{\"slot\":0,\"text\":\"Fast 9 đang thiếu 34 vàng nên ưu tiên vàng hơn sức mạnh\",\"ids\":[\"c0i0\"]},{\"slot\":1,\"text\":\"Fast 9 đang thiếu 34 vàng nên ưu tiên vàng hơn sức mạnh\",\"ids\":[\"c1i0\"]},{\"slot\":2,\"text\":\"Hợp Fast 9 với lõi cho vàng, đúng thứ hướng này cần, mà Fast 9 đang thiếu 34 vàng, lõi này bù ngay 7 vàng, lại đạt bậc S theo chuyên gia, lõi rất mạnh\",\"ids\":[\"c2i0\",\"c2i1\",\"c2i2\"]}]}"
+   ],
+   "repaired": false,
+   "stage": "4-2",
+   "video": "minh_04",
+   "violations": []
+  },
   "c61ffdaefa54e280fec7e6d4dab6d79c279d3707": {
    "blocks_total": [
     "c0",
@@ -9416,6 +10947,184 @@
    ],
    "repaired": false,
    "stage": "4-2",
+   "video": "minh_04",
+   "violations": []
+  },
+  "c92e527c92350b748d32c315d39e1887332cd845": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "base_unknown",
+     "econ_early_round",
+     "econ_gold_poor",
+     "fit_no_needs_power"
+    ],
+    "c1": [
+     "econ_early_round",
+     "econ_gold_poor",
+     "fit_yes_eco_types"
+    ],
+    "c2": [
+     "econ_early_later",
+     "econ_gold_poor",
+     "fit_yes_power_main"
+    ],
+    "cx": [
+     "advice_econ_hold",
+     "base_tier_b"
+    ],
+    "edge": []
+   },
+   "latency_ms": 3012.8,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.1-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0",
+       "c0i1",
+       "c0i2",
+       "c0i3"
+      ],
+      "slot": 0,
+      "text": "Lõi này không hợp Fast 8 vì hướng này ưu tiên sức mạnh hơn kinh tế, dù là lõi kinh tế nhẹ trả đều đầu 2 giai đoạn tới và nhận được nhiều lần, giúp đẩy lãi nhanh nhất khi đang chỉ 0 vàng, nhưng chuyên gia chưa xếp bậc nên công cụ đánh giá thận trọng."
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2"
+      ],
+      "slot": 1,
+      "text": "Lõi này hợp Fast 8 vì cho vàng và Kinh nghiệm đúng thứ hướng này cần, là lõi kinh tế mạnh trả sau mỗi trận và nhận được nhiều lần, giúp mỗi vàng thêm đẩy lãi lên nhanh nhất khi đang chỉ 0 vàng."
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2"
+      ],
+      "slot": 2,
+      "text": "Lõi này hợp Fast 8 vì cho trang bị Tạo Tác ưu tiên sức mạnh, dù là lõi kinh tế vừa với phần lớn giá trị đến sau 6 trận, nhưng giúp giữ được vàng đẩy lãi lên nhanh nhất khi đang chỉ 0 vàng."
+     }
+    ],
+    "context": {
+     "ids": [
+      "shi0",
+      "eci1"
+     ],
+     "text": "Ô 2 và Ô 3 chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A, nên hãy giữ vàng tới mốc 50 để ăn đủ lãi."
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_no_needs_power",
+        "text": "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế"
+       },
+       {
+        "id": "c0i1",
+        "kind": "econ_early_round",
+        "text": "Lõi kinh tế nhẹ, trả đều đầu 2 giai đoạn tới, còn sớm nên nhận được nhiều lần"
+       },
+       {
+        "id": "c0i2",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
+       },
+       {
+        "id": "c0i3",
+        "kind": "base_unknown",
+        "text": "Chuyên gia chưa xếp bậc lõi này, công cụ đánh giá thận trọng"
+       }
+      ],
+      "input_words": 60,
+      "max_words": 78
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "fit_yes_eco_types",
+        "text": "Hợp Fast 8: lõi cho vàng và Kinh nghiệm, đúng thứ hướng này cần"
+       },
+       {
+        "id": "c1i1",
+        "kind": "econ_early_round",
+        "text": "Lõi kinh tế mạnh, trả vàng và Kinh nghiệm sau mỗi trận, còn sớm nên nhận được nhiều lần"
+       },
+       {
+        "id": "c1i2",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
+       }
+      ],
+      "input_words": 47,
+      "max_words": 62
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_yes_power_main",
+        "text": "Hợp Fast 8: lõi cho trang bị Tạo Tác, hướng này ưu tiên sức mạnh"
+       },
+       {
+        "id": "c2i1",
+        "kind": "econ_early_later",
+        "text": "Lõi kinh tế vừa, nhưng phần lớn giá trị đến sau 6 trận"
+       },
+       {
+        "id": "c2i2",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
+       }
+      ],
+      "input_words": 42,
+      "max_words": 55
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "shi0",
+        "kind": "base_tier_b",
+        "slots": "Ô 2, Ô 3",
+        "text": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_econ_hold",
+        "text": "Giữ vàng tới mốc 50 để ăn đủ lãi"
+       }
+      ],
+      "input_words": 22,
+      "max_words": 34
+     }
+    }
+   },
+   "plan": "fast8",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n  \"context\": {\n    \"text\": \"Ô 2 và Ô 3 chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A, nên hãy giữ vàng tới mốc 50 để ăn đủ lãi.\",\n    \"ids\": [\n      \"shi0\",\n      \"eci1\"\n    ]\n  },\n  \"cards\": [\n    {\n      \"slot\": 0,\n      \"text\": \"Lõi này không hợp Fast 8 vì hướng này ưu tiên sức mạnh hơn kinh tế, dù là lõi kinh tế nhẹ trả đều đầu 2 giai đoạn tới và nhận được nhiều lần, giúp đẩy lãi nhanh nhất khi đang chỉ 0 vàng, nhưng chuyên gia chưa xếp bậc nên công cụ đánh giá thận trọng.\",\n      \"ids\": [\n        \"c0i0\",\n        \"c0i1\",\n        \"c0i2\",\n        \"c0i3\"\n      ]\n    },\n    {\n      \"slot\": 1,\n      \"text\": \"Lõi này hợp Fast 8 vì cho vàng và Kinh nghiệm đúng thứ hướng này cần, là lõi kinh tế mạnh trả sau mỗi trận và nhận được nhiều lần, giúp mỗi vàng thêm đẩy lãi lên nhanh nhất khi đang chỉ 0 vàng.\",\n      \"ids\": [\n        \"c1i0\",\n        \"c1i1\",\n        \"c1i2\"\n      ]\n    },\n    {\n      \"slot\": 2,\n      \"text\": \"Lõi này hợp Fast 8 vì cho trang bị Tạo Tác ưu tiên sức mạnh, dù là lõi kinh tế vừa với phần lớn giá trị đến sau 6 trận, nhưng giúp giữ được vàng đẩy lãi lên nhanh nhất khi đang chỉ 0 vàng.\",\n      \"ids\": [\n        \"c2i0\",\n        \"c2i1\",\n        \"c2i2\"\n      ]\n    }\n  ]\n}"
+   ],
+   "repaired": false,
+   "stage": "2-1",
    "video": "minh_04",
    "violations": []
   },
@@ -9595,6 +11304,212 @@
    ],
    "repaired": false,
    "stage": "4-2",
+   "video": "minh_04",
+   "violations": []
+  },
+  "ce78c56f62f691333ea920db7462915f26daec9d": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "fit_prefers_power",
+     "tempo_hp",
+     "tempo_pace",
+     "tempo_utility_time"
+    ],
+    "c1": [
+     "fit_yes_power",
+     "tempo_hp",
+     "tempo_now_safe",
+     "tempo_pace"
+    ],
+    "c2": [
+     "econ_early_free",
+     "econ_gold_capped",
+     "fit_no_needs_power",
+     "tempo_hp",
+     "tempo_pace",
+     "tempo_pay_now_safe"
+    ],
+    "cx": [
+     "advice_econ_capped",
+     "base_tier_s"
+    ],
+    "edge": []
+   },
+   "latency_ms": 4534.2,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0",
+       "c0i1",
+       "c0i3",
+       "c0i2"
+      ],
+      "slot": 0,
+      "text": "Fast 8 ưu tiên lõi sức mạnh hơn lõi kinh tế, còn 73 Máu và dù đang chậm 1 cấp nhưng lõi tiện ích dùng mỗi vòng, lấy sớm thì dùng được lâu hơn"
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2",
+       "c1i3"
+      ],
+      "slot": 1,
+      "text": "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay, còn 73 Máu mà đang chậm 1 cấp nên lõi cho sức mạnh ngay là lựa chọn an toàn"
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2",
+       "c2i3",
+       "c2i4",
+       "c2i5"
+      ],
+      "slot": 2,
+      "text": "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế; lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi, nhưng đang 55 vàng, đã đủ 5 lãi, còn 73 Máu dù đang chậm 1 cấp nhưng là lõi trả ngay, không phải chờ"
+     }
+    ],
+    "context": {
+     "ids": [
+      "shi0",
+      "eci1"
+     ],
+     "text": "Ô 2 và Ô 3 là bậc S theo chuyên gia, lõi rất mạnh, mà đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_prefers_power",
+        "text": "Fast 8 ưu tiên lõi sức mạnh hơn lõi kinh tế"
+       },
+       {
+        "id": "c0i1",
+        "kind": "tempo_hp",
+        "text": "Còn 73 Máu"
+       },
+       {
+        "id": "c0i2",
+        "kind": "tempo_utility_time",
+        "text": "lõi tiện ích dùng mỗi vòng, lấy sớm thì dùng được lâu hơn"
+       },
+       {
+        "id": "c0i3",
+        "kind": "tempo_pace",
+        "text": "dù đang chậm 1 cấp"
+       }
+      ],
+      "input_words": 32,
+      "max_words": 42
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "fit_yes_power",
+        "text": "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay"
+       },
+       {
+        "id": "c1i1",
+        "kind": "tempo_hp",
+        "text": "Còn 73 Máu"
+       },
+       {
+        "id": "c1i2",
+        "kind": "tempo_pace",
+        "text": "đang chậm 1 cấp"
+       },
+       {
+        "id": "c1i3",
+        "kind": "tempo_now_safe",
+        "text": "lõi cho sức mạnh ngay là lựa chọn an toàn"
+       }
+      ],
+      "input_words": 28,
+      "max_words": 37
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_no_needs_power",
+        "text": "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế"
+       },
+       {
+        "id": "c2i1",
+        "kind": "econ_early_free",
+        "text": "Lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi"
+       },
+       {
+        "id": "c2i2",
+        "kind": "econ_gold_capped",
+        "text": "nhưng đang 55 vàng, đã đủ 5 lãi"
+       },
+       {
+        "id": "c2i3",
+        "kind": "tempo_hp",
+        "text": "Còn 73 Máu"
+       },
+       {
+        "id": "c2i4",
+        "kind": "tempo_pace",
+        "text": "đang chậm 1 cấp"
+       },
+       {
+        "id": "c2i5",
+        "kind": "tempo_pay_now_safe",
+        "text": "lõi trả ngay, không phải chờ"
+       }
+      ],
+      "input_words": 50,
+      "max_words": 65
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "shi0",
+        "kind": "base_tier_s",
+        "slots": "Ô 2, Ô 3",
+        "text": "Bậc S theo chuyên gia, lõi rất mạnh"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_econ_capped",
+        "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+       }
+      ],
+      "input_words": 23,
+      "max_words": 36
+     }
+    }
+   },
+   "plan": "fast8",
+   "prompt_version": "v4",
+   "raw": [
+    "{\"context\":{\"text\":\"Ô 2 và Ô 3 là bậc S theo chuyên gia, lõi rất mạnh, mà đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới\",\"ids\":[\"shi0\",\"eci1\"]},\"cards\":[{\"slot\":0,\"text\":\"Fast 8 ưu tiên lõi sức mạnh hơn lõi kinh tế, còn 73 Máu và dù đang chậm 1 cấp nhưng lõi tiện ích dùng mỗi vòng, lấy sớm thì dùng được lâu hơn\",\"ids\":[\"c0i0\",\"c0i1\",\"c0i3\",\"c0i2\"]},{\"slot\":1,\"text\":\"Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay, còn 73 Máu mà đang chậm 1 cấp nên lõi cho sức mạnh ngay là lựa chọn an toàn\",\"ids\":[\"c1i0\",\"c1i1\",\"c1i2\",\"c1i3\"]},{\"slot\":2,\"text\":\"Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế; lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi, nhưng đang 55 vàng, đã đủ 5 lãi, còn 73 Máu dù đang chậm 1 cấp nhưng là lõi trả ngay, không phải chờ\",\"ids\":[\"c2i0\",\"c2i1\",\"c2i2\",\"c2i3\",\"c2i4\",\"c2i5\"]}]}"
+   ],
+   "repaired": false,
+   "stage": "3-2",
    "video": "minh_04",
    "violations": []
   },
@@ -10001,6 +11916,186 @@
    "prompt_version": "v4",
    "raw": [
     "{\"context\":{\"text\":\"Vì 0 vàng, chậm 2 cấp, Quỹ Phòng Hộ được đánh giá thấp hơn, còn Ô 1 và Ô 2 thì còn 100 Máu, đang chậm 2 cấp và đủ thời gian để lõi tích lũy dần phát huy, nên lên cấp 5 quanh vòng 2-5 và giữ vàng tới mốc 50 để ăn đủ lãi\",\"ids\":[\"shi0\",\"shi1\",\"shi2\",\"shi3\",\"eci0\",\"eci1\"]},\"cards\":[{\"slot\":0,\"text\":\"Hợp Fast 9 vì hướng này cần lõi kinh tế, dù là lõi kinh tế nhẹ nhưng còn sớm nên kịp hoàn vốn, lại đang chỉ có 0 vàng và chưa có trong bảng xếp hạng chuyên gia nên bị tính thấp\",\"ids\":[\"c0i0\",\"c0i1\",\"c0i2\",\"c0i3\"]},{\"slot\":1,\"text\":\"Hợp Fast 9 vì lõi cho vàng, đúng thứ hướng này cần, dù là lõi kinh tế mạnh nhưng còn sớm nên kịp hoàn vốn và lại đang chỉ có 0 vàng\",\"ids\":[\"c1i0\",\"c1i1\",\"c1i2\"]},{\"slot\":2,\"text\":\"Fast 9 cần ít nhất 1 lõi kinh tế để lên cấp 9 nhưng lõi này không cho vàng, còn 100 Máu mà đang chậm 2 cấp, dù lõi cho sức mạnh ngay là lựa chọn an toàn nhưng chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A\",\"ids\":[\"c2i0\",\"c2i1\",\"c2i2\",\"c2i3\",\"c2i4\"]}],\"edge\":{\"tail\":\"vì được chuyên gia xếp bậc cao hơn\",\"ids\":[\"edi0\"]}}"
+   ],
+   "repaired": false,
+   "stage": "2-1",
+   "video": "minh_04",
+   "violations": []
+  },
+  "e3ba5fc49ee17230505ae7503a317876ea7f201a": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "base_unknown",
+     "econ_early_round",
+     "econ_gold_poor",
+     "fit_yes_eco"
+    ],
+    "c1": [
+     "econ_early_round",
+     "econ_gold_poor",
+     "fit_yes_eco_types"
+    ],
+    "c2": [
+     "econ_early_later",
+     "econ_gold_poor",
+     "fit_yes_eco"
+    ],
+    "cx": [
+     "advice_econ_hold",
+     "base_tier_b"
+    ],
+    "edge": [
+     "edge_why_plan_idea"
+    ]
+   },
+   "latency_ms": 6051.6,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.1-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0",
+       "c0i1",
+       "c0i2",
+       "c0i3"
+      ],
+      "slot": 0,
+      "text": "Lõi này hợp Fast 9 vì hướng này được ưu tiên lõi kinh tế, lại là lõi kinh tế nhẹ trả đều đầu 2 giai đoạn tới, còn sớm nên nhận được nhiều lần, giúp người đang chỉ 0 vàng đẩy lãi lên nhanh nhất, dù chuyên gia chưa xếp bậc lõi này nên công cụ đánh giá thận trọng."
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2"
+      ],
+      "slot": 1,
+      "text": "Lõi này hợp Fast 9 vì cho vàng và Kinh nghiệm đúng thứ hướng này cần, là lõi kinh tế mạnh trả vàng và Kinh nghiệm sau mỗi trận, còn sớm nên nhận được nhiều lần, giúp người đang chỉ 0 vàng có mỗi vàng thêm đẩy lãi lên nhanh nhất."
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2"
+      ],
+      "slot": 2,
+      "text": "Lõi này hợp Fast 9 vì hướng này được ưu tiên lõi kinh tế, dù là lõi kinh tế vừa với phần lớn giá trị đến sau 6 trận, nhưng vẫn giúp người đang chỉ 0 vàng giữ được vàng đẩy lãi lên nhanh nhất."
+     }
+    ],
+    "context": {
+     "ids": [
+      "shi0",
+      "eci1"
+     ],
+     "text": "Ô 2 và Ô 3 chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A, nên hãy giữ vàng tới mốc 50 để ăn đủ lãi."
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_yes_eco",
+        "text": "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế"
+       },
+       {
+        "id": "c0i1",
+        "kind": "econ_early_round",
+        "text": "Lõi kinh tế nhẹ, trả đều đầu 2 giai đoạn tới, còn sớm nên nhận được nhiều lần"
+       },
+       {
+        "id": "c0i2",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
+       },
+       {
+        "id": "c0i3",
+        "kind": "base_unknown",
+        "text": "Chuyên gia chưa xếp bậc lõi này, công cụ đánh giá thận trọng"
+       }
+      ],
+      "input_words": 57,
+      "max_words": 75
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "fit_yes_eco_types",
+        "text": "Hợp Fast 9: lõi cho vàng và Kinh nghiệm, đúng thứ hướng này cần"
+       },
+       {
+        "id": "c1i1",
+        "kind": "econ_early_round",
+        "text": "Lõi kinh tế mạnh, trả vàng và Kinh nghiệm sau mỗi trận, còn sớm nên nhận được nhiều lần"
+       },
+       {
+        "id": "c1i2",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
+       }
+      ],
+      "input_words": 47,
+      "max_words": 62
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_yes_eco",
+        "text": "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế"
+       },
+       {
+        "id": "c2i1",
+        "kind": "econ_early_later",
+        "text": "Lõi kinh tế vừa, nhưng phần lớn giá trị đến sau 6 trận"
+       },
+       {
+        "id": "c2i2",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
+       }
+      ],
+      "input_words": 39,
+      "max_words": 51
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "shi0",
+        "kind": "base_tier_b",
+        "slots": "Ô 2, Ô 3",
+        "text": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_econ_hold",
+        "text": "Giữ vàng tới mốc 50 để ăn đủ lãi"
+       }
+      ],
+      "input_words": 22,
+      "max_words": 34
+     }
+    }
+   },
+   "plan": "fast9",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n  \"context\": {\n    \"text\": \"Ô 2 và Ô 3 chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A, nên hãy giữ vàng tới mốc 50 để ăn đủ lãi.\",\n    \"ids\": [\n      \"shi0\",\n      \"eci1\"\n    ]\n  },\n  \"cards\": [\n    {\n      \"slot\": 0,\n      \"text\": \"Lõi này hợp Fast 9 vì hướng này được ưu tiên lõi kinh tế, lại là lõi kinh tế nhẹ trả đều đầu 2 giai đoạn tới, còn sớm nên nhận được nhiều lần, giúp người đang chỉ 0 vàng đẩy lãi lên nhanh nhất, dù chuyên gia chưa xếp bậc lõi này nên công cụ đánh giá thận trọng.\",\n      \"ids\": [\n        \"c0i0\",\n        \"c0i1\",\n        \"c0i2\",\n        \"c0i3\"\n      ]\n    },\n    {\n      \"slot\": 1,\n      \"text\": \"Lõi này hợp Fast 9 vì cho vàng và Kinh nghiệm đúng thứ hướng này cần, là lõi kinh tế mạnh trả vàng và Kinh nghiệm sau mỗi trận, còn sớm nên nhận được nhiều lần, giúp người đang chỉ 0 vàng có mỗi vàng thêm đẩy lãi lên nhanh nhất.\",\n      \"ids\": [\n        \"c1i0\",\n        \"c1i1\",\n        \"c1i2\"\n      ]\n    },\n    {\n      \"slot\": 2,\n      \"text\": \"Lõi này hợp Fast 9 vì hướng này được ưu tiên lõi kinh tế, dù là lõi kinh tế vừa với phần lớn giá trị đến sau 6 trận, nhưng vẫn giúp người đang chỉ 0 vàng giữ được vàng đẩy lãi lên nhanh nhất.\",\n      \"ids\": [\n        \"c2i0\",\n        \"c2i1\",\n        \"c2i2\"\n      ]\n    }\n  ]\n}"
    ],
    "repaired": false,
    "stage": "2-1",

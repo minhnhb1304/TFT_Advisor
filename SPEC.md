@@ -38,7 +38,7 @@ thì giữ lại và đánh dấu *(lịch sử)*.
 | # | Thay đổi | Mục |
 |---|---|---|
 | 10 | Vỏ live `run_live.py` (gốc repo): chụp WGC theo cửa sổ (`src/capture/game_window.py` + `wgc_source.py`), `src/live/runner.py` (`AnalysisLoop`, luôn lấy khung mới nhất), overlay click-through `src/overlay/live_window.py`, log `data/live_logs/*.jsonl`. Không hotkey (Ctrl+C). **Chưa chạy ván thật** | §2.1, §3.1, §3.6, §5 |
-| 11 | `hybrid` mặc định cả replay lẫn live. OCR + khớp danh mục đúng 225/225 lượt đọc thẻ dev; indra-ocr 222/2/1 → loại ([`research/261115-ocr-bench.md`](research/261115-ocr-bench.md)) | §9.3 |
+| 11 | `hybrid` mặc định cả replay lẫn live. OCR + khớp danh mục đúng 225/225 lượt đọc thẻ dev; indra-ocr 222/2/1 → loại ([`local_docs/research/261115-ocr-bench.md`](local_docs/research/261115-ocr-bench.md)) | §9.3 |
 | 12 | Màn chọn lõi đóng theo dấu hiệu (thấy lõi vừa chọn hoặc sang vòng mới), không theo thời gian ẩn; đọc được lõi Vận Mệnh | §3.2 |
 
 Tài liệu chi tiết của các thay đổi 4–5: [plan-conditioned-advice](docs/directional-augment/plan-conditioned-advice.md),
@@ -64,7 +64,7 @@ không thuộc cả hai. **Riot ToS + Vanguard vẫn ràng buộc đầy đủ**
 | 8 | `GameState.opponents` + `contest_score` quay lại (Phase 7, feature-flag) | Không còn bị policy cấm; hoãn lại vì khối lượng CV |
 | 9 | Overwolf GEP: **loại bỏ** | Cần runtime Electron/JS và làm mất chính phần đóng góp CV của đồ án |
 
-**Giữ nguyên từ v2.1** (đã re-verify 2026-08-28, xem [`research/`](research/overview.md)):
+**Giữ nguyên từ v2.1** (đã re-verify 2026-08-28, xem [`local_docs/research/`](local_docs/research/overview.md)):
 `dxcam>=0.3.0` · `google-genai` · `rapidocr` PP-OCRv6 · Set 18 live dùng `/latest/` · tier augment tra từ
 `apiName`/`name` · 5 cặp augment không phân biệt được · đọc `icon` nguyên văn · `tft-match-v1`.
 
@@ -315,7 +315,7 @@ fail loudly, thay vì để pipeline im lặng trả về rác.
 > 🔄 **Đổi quyết định (2026-09-04) — chụp THEO CỬA SỔ, không chụp desktop.** Cờ
 > `capture.window_scoped` trong `settings.yaml`. Hai lý do độc lập cùng chỉ về một hướng:
 >
-> 1. **Đã có sẵn từ research trước:** [`research/overview.md`](research/overview.md) đã ghi `dxcam` là
+> 1. **Đã có sẵn từ research trước:** [`local_docs/research/overview.md`](local_docs/research/overview.md) đã ghi `dxcam` là
 >    *desktop*-scoped và đề xuất `windows-capture` 2.0.1 (WGC, window-scoped, non-hooking).
 > 2. **Mới từ đánh giá rủi ro:** chụp theo cửa sổ không lấy overlay của tiến trình khác → vòng lặp
 >    tự chụp không hình thành, nên §3.6 không cần `WDA_EXCLUDEFROMCAPTURE` nữa. Đồng thời tránh
@@ -324,7 +324,7 @@ fail loudly, thay vì để pipeline im lặng trả về rác.
 >
 > ROI của OCR **phải không giao** với vùng overlay. `tools/calibrate.py` sẽ assert điều này
 > (`capture.assert_roi_disjoint_from_overlay`) — lớp phòng thủ thứ hai nếu có lúc phải rơi về
-> desktop capture. Chi tiết: [`research/vanguard/capture-design.md`](research/vanguard/capture-design.md).
+> desktop capture. Chi tiết: [`local_docs/research/vanguard/capture-design.md`](local_docs/research/vanguard/capture-design.md).
 
 **Yêu cầu kỹ thuật:**
 - Game phải chạy **Borderless Windowed** (Fullscreen exclusive → không overlay được)
@@ -380,13 +380,13 @@ Mặc định: `run_replay.py --card-reader` = **`hybrid`**; `src/replay/window.
 > chưa đọc champion, item, bàn cờ hay cửa hàng. Trong `LiveSession`, `state.board` / `bench` / `shop` /
 > `item_components` vì thế luôn rỗng; `active_traits` lấy từ `CardReader.read_traits` (bảng tộc).
 
-**Quy tắc matching bắt buộc** (chi tiết: [`research/vision-stack/ocr.md`](research/vision-stack/ocr.md)):
+**Quy tắc matching bắt buộc** (chi tiết: [`local_docs/research/vision-stack/ocr.md`](local_docs/research/vision-stack/ocr.md)):
 
 | Rule | Chi tiết |
 |---|---|
 | Normalize cả 2 phía | NFD + bỏ Mn + `đ→d`, lowercase, **trước** mọi so sánh |
 | Tách tier token trước | Bỏ hậu tố `I`/`II`/`III`/`+`/`++`, fuzzy match phần **gốc** |
-| Tier tra từ `apiName`/`name` | ⚠️ **ĐẢO so với v2**: icon art dùng lại giữa các tier — **19/254** icon path mâu thuẫn với tên augment. Icon chỉ là fallback. Regex phải bắt cả `_` lẫn `-`: `[-_](i{1,3})\.tex$`. Ladder đầy đủ: [augments](research/vision-stack/augments.md) |
+| Tier tra từ `apiName`/`name` | ⚠️ **ĐẢO so với v2**: icon art dùng lại giữa các tier — **19/254** icon path mâu thuẫn với tên augment. Icon chỉ là fallback. Regex phải bắt cả `_` lẫn `-`: `[-_](i{1,3})\.tex$`. Ladder đầy đủ: [augments](local_docs/research/vision-stack/augments.md) |
 | Chấp nhận nhập nhằng | **5 cặp augment trùng tên** (sau chuẩn hoá, trên 258 lõi — `data/name_index.json` `meta.ambiguous_group_counts`, cả EN lẫn VI) — tên không tách được. Hiển thị cả hai, gắn nhãn, **không đoán** |
 | Giới hạn charset | Chỉ nhận ký tự xuất hiện trong tên của set hiện tại |
 
@@ -585,8 +585,8 @@ class AugmentStats:
 |---|---|
 | `NullProvider` | Không trả số liệu nào. **Cho phép chạy toàn hệ thống trước khi có bất kỳ số liệu nào**. ⚠️ v4: khi provider trả `None`, `Base` **không** trung tính 0,5 mà nhận `tuning.base.unknown_score` = **0,35** (dưới bậc B) — xem §3.5.4 |
 | `CsvProvider` | Nạp file CSV tự chuẩn bị — mặc định hiện tại |
-| `RiotApiProvider` | ❌ **Bất khả thi cho Set 18** — đo 2026-09-01 với key thật: participant của `tft-match-v1` **không còn trường `augments`**, cả payload không có chuỗi `"augment"` nào. Lớp code vẫn giữ (có test) và sẽ chạy ngay khi Riot trả trường này về. Xem [set-data](research/set-data.md) |
-| `OpggMcpProvider` | `https://mcp-api.op.gg/mcp`. Nhanh nhưng là hộp đen — xem [prior-art](research/prior-art.md) |
+| `RiotApiProvider` | ❌ **Bất khả thi cho Set 18** — đo 2026-09-01 với key thật: participant của `tft-match-v1` **không còn trường `augments`**, cả payload không có chuỗi `"augment"` nào. Lớp code vẫn giữ (có test) và sẽ chạy ngay khi Riot trả trường này về. Xem [set-data](local_docs/research/set-data.md) |
+| `OpggMcpProvider` | `https://mcp-api.op.gg/mcp`. Nhanh nhưng là hộp đen — xem [prior-art](local_docs/research/prior-art.md) |
 | `ExpertTierListProvider` | **Nguồn chính của w₁ từ 2026-09-07.** Bảng S/A/B/C/D do người chơi giỏi xếp → `avg_place` là **mã hoá đơn điệu** của bậc. `sample_n` luôn 0, `is_ordinal` luôn True, nên `is_evidence` **luôn False** |
 | `CompositeProvider` | Gộp nhiều nguồn theo thứ tự ưu tiên, **giữ nguyên provenance** |
 
@@ -780,7 +780,7 @@ Score(a | S) = w₁·Base(a)        stats tĩnh, từ StatsProvider (§3.4.2)
 - Ablation study (§12.4) tắt từng `wᵢ` → đo đóng góp thật của từng thành phần.
 - Khi 2 augment điểm sát nhau, lý do là thứ giúp người chơi tự quyết.
 
-**Xử lý 5 cặp augment không phân biệt được** (5 nhóm trùng tên sau chuẩn hoá trên 258 lõi, cả EN lẫn VI — `data/name_index.json` `meta.ambiguous_group_counts`; xem [augments](research/vision-stack/augments.md)):
+**Xử lý 5 cặp augment không phân biệt được** (5 nhóm trùng tên sau chuẩn hoá trên 258 lõi, cả EN lẫn VI — `data/name_index.json` `meta.ambiguous_group_counts`; xem [augments](local_docs/research/vision-stack/augments.md)):
 khi nhận diện ra một cặp mập mờ → **chấm điểm và hiển thị CẢ HAI, gắn nhãn "không phân biệt được"**,
 tuyệt đối không đoán bừa một tier. Đây là giới hạn dữ liệu có thật, phải báo cáo trong đồ án chứ
 không giấu đi.
@@ -915,7 +915,7 @@ SetProcessDpiAwareness(2)   # TRƯỚC khi khởi tạo QApplication
 
 > 🔄 **Đổi quyết định (2026-09-04)** — `create_windows(capture_protection=False)`, cờ
 > `capture.overlay_capture_protection` trong `settings.yaml`. Đánh giá rủi ro:
-> [`research/vanguard/capture-design.md`](research/vanguard/capture-design.md).
+> [`local_docs/research/vanguard/capture-design.md`](local_docs/research/vanguard/capture-design.md).
 >
 > Vấn đề "overlay tự lọt vào ảnh nó chụp" là **có thật**, nhưng cách chữa nhắm vào triệu chứng.
 > Chụp **theo cửa sổ game** thay vì chụp cả desktop (§3.1) khiến vòng lặp đó **không hình thành được
@@ -983,7 +983,7 @@ TFT_Agent/
 ├── run_replay.py                # vỏ replay (§3.6)
 ├── run_live.py                  # vỏ live: WGC theo cửa sổ → AnalysisLoop → overlay (§3.6)
 │
-├── research/                    # báo cáo research — mục lục: research/overview.md
+├── local_docs/research/                    # báo cáo research — mục lục: local_docs/research/overview.md
 ├── docs/                        # thiết kế chi tiết; kế hoạch hiện hành: local_docs/next-steps.md
 │   ├── directional-augment/     # §3.5.6 — plan-conditioned-advice.md, implementation-plan.md
 │   ├── augment-reroll/ · offer-rounds/ · expert-prior/ · category-multilabel/
@@ -1239,7 +1239,7 @@ không hardcode tên set.
 | Set 18 tái dùng tên asset **Set 10** (`EOG_AugmentProp_Set10.png`) | Key theo `mutator`/`number`, **không bao giờ** theo `name` |
 | `character_id` không còn bắt đầu `TFT18_` — 65/65 bắt đầu bằng `DA`; casing khác nhau trong cùng path | **Không** tự ghép URL. Đọc `squareIconPath` nguyên văn |
 
-Chi tiết đầy đủ: [`research/set-data.md`](research/set-data.md).
+Chi tiết đầy đủ: [`local_docs/research/set-data.md`](local_docs/research/set-data.md).
 
 ---
 
@@ -1295,7 +1295,7 @@ response = client.models.generate_content(
 >
 > ⚠️ **Nhưng rủi ro ngôn ngữ KHÔNG bằng 0.** Dấu thì hết, nhưng **trùng tên thì không**: 254
 > augment chỉ còn **249** tên VI duy nhất (EN: 250) — tiếng Việt **tệ hơn** EN một chút.
-> Xem [augments](research/vision-stack/augments.md).
+> Xem [augments](local_docs/research/vision-stack/augments.md).
 
 ### 9.3 Augment Recognition — OCR + khớp danh mục trước, Gemini cho ô không chắc
 
@@ -1309,7 +1309,7 @@ response = client.models.generate_content(
 > | OCR + khớp danh mục trên 111 thẻ development (2026-11-07, docstring `HybridCardReader`) | đúng 107, **sai 0**, ~15 ms/dòng |
 > | Gemini trên 6 ván dev (`dev_log.md` §15) | trung vị 2,2 s, p90 2,9 s; khoá free hay dính 503/429 |
 > | OCR + khớp danh mục trên 225 lượt đọc thẻ của 7 video development (2026-11-15) | đúng **225/225** |
-> | indra-ocr trên cùng 225 thẻ ([`research/261115-ocr-bench.md`](research/261115-ocr-bench.md)) | 222 đúng / 2 sai / 1 trống → **loại** |
+> | indra-ocr trên cùng 225 thẻ ([`local_docs/research/261115-ocr-bench.md`](local_docs/research/261115-ocr-bench.md)) | 222 đúng / 2 sai / 1 trống → **loại** |
 >
 > Vì vậy: replay **và live** (`run_live.py`) mặc định **`hybrid`** (OCR trước, chỉ gọi Gemini khi OCR không ra đúng một
 > `apiName`, Gemini lỗi thì giữ OCR); `build_session` mặc định `ocr` (không mạng). Dòng `Fallback` bên
@@ -1351,14 +1351,14 @@ Output:   3 apiName + confidence → đẩy sang Augment Scoring Engine (§3.5.4
 ## 10. Tham Khảo
 
 ### Research nội bộ
-- [`research/overview.md`](research/overview.md) — verdict + bảng thay đổi spec
-- [`research/vanguard-risk.md`](research/vanguard-risk.md) — Riot policy nguyên văn
-- [`research/set-data.md`](research/set-data.md) — Set 18 timeline, data URLs, các bẫy
-- [`research/vision-stack/overview.md`](research/vision-stack/overview.md) — capture + overlay
-- [`research/vision-stack/ocr.md`](research/vision-stack/ocr.md) — OCR + matching rules
-- [`research/vision-stack/augments.md`](research/vision-stack/augments.md) — **MỚI** tier ladder, cặp không phân biệt được
-- [`research/prior-art.md`](research/prior-art.md) — project đã chết, overlay UI, LLM layer
-- [`research/open-questions.md`](research/open-questions.md) — việc cần tự kiểm chứng
+- [`local_docs/research/overview.md`](local_docs/research/overview.md) — verdict + bảng thay đổi spec
+- [`local_docs/research/vanguard-risk.md`](local_docs/research/vanguard-risk.md) — Riot policy nguyên văn
+- [`local_docs/research/set-data.md`](local_docs/research/set-data.md) — Set 18 timeline, data URLs, các bẫy
+- [`local_docs/research/vision-stack/overview.md`](local_docs/research/vision-stack/overview.md) — capture + overlay
+- [`local_docs/research/vision-stack/ocr.md`](local_docs/research/vision-stack/ocr.md) — OCR + matching rules
+- [`local_docs/research/vision-stack/augments.md`](local_docs/research/vision-stack/augments.md) — **MỚI** tier ladder, cặp không phân biệt được
+- [`local_docs/research/prior-art.md`](local_docs/research/prior-art.md) — project đã chết, overlay UI, LLM layer
+- [`local_docs/research/open-questions.md`](local_docs/research/open-questions.md) — việc cần tự kiểm chứng
 
 ### Open-Source Projects
 - [jfd02/TFT-OCR-BOT](https://github.com/jfd02/TFT-OCR-BOT) — archived 2026-04-09. Tham khảo `ocr.py`;
@@ -1449,7 +1449,7 @@ def test_no_forbidden_symbol_in_import_graph():
 
 **Nếu đồ án này từng được phát hành**, toàn bộ corridor §11 của v2 áp dụng lại đầy đủ: augment chỉ được
 hiện stats tĩnh không xếp hạng, không scouting, phải đăng ký với Riot.
-[`research/vanguard-risk.md`](research/vanguard-risk.md) được **giữ nguyên** làm cơ sở bằng chứng cho
+[`local_docs/research/vanguard-risk.md`](local_docs/research/vanguard-risk.md) được **giữ nguyên** làm cơ sở bằng chứng cho
 tình huống đó — nghiên cứu đó vẫn đúng, chỉ là hiện không áp dụng.
 
 ---

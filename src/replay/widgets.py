@@ -3,7 +3,7 @@
 Widget chi VE du lieu da dung san trong `viewmodel.py`. Khong widget nao tu tinh
 diem hay tu doc man hinh - de con doi giao dien ma khong dong den phan quyet dinh.
 
-NGU PHAP TRINH BAY hoc tu CSS that cua blitz.gg (research/260918-gamer-ui-palette):
+NGU PHAP TRINH BAY hoc tu CSS that cua blitz.gg (local_docs/research/260918-gamer-ui-palette):
 
   - Bac tier la MOT token dung o nhieu cuong do: ray doc 50%, than the nhuom 8%,
     chu nhan. Khong phai mot chu cai to mau me.

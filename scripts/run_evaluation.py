@@ -194,7 +194,7 @@ def main(argv: list[str] | None = None) -> int:
     if rec_report:
         print("Luu y gioi han do dac:")
         print("  1. Cac khung hinh nay thuoc tap phat trien (development set), dung de tinh chinh nguong.")
-        print("     Con so SPEC 12.1 chinh thuc can ban ghi tu quay theo research/vanguard/testing-protocol.md buoc 3.")
+        print("     Con so SPEC 12.1 chinh thuc can ban ghi tu quay theo local_docs/research/vanguard/testing-protocol.md buoc 3.")
         if args.with_augment:
             print("  2. Cac cap augment map mo (trung ten & icon) duoc tach rieng vi la gioi han du lieu, khong phai loi model.")
             print("  3. Chi so augment do muc DONG THUAN giua Gemini Vision va ban chep tay da doi chieu danh muc.\n")

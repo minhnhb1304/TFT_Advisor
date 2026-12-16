@@ -1,4 +1,4 @@
-"""Test AugmentCatalog - khoa lai moi con so da do o research/vision-stack/augments.md.
+"""Test AugmentCatalog - khoa lai moi con so da do o local_docs/research/vision-stack/augments.md.
 
 Muc dich cua file nay khac cac file test thong thuong: no bien ket qua nghien cuu
 thanh REGRESSION SUITE CHAY DUOC. Moi con so trich trong bao cao do an deu duoc

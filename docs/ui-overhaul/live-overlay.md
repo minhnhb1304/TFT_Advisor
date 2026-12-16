@@ -51,4 +51,4 @@ lệnh". Demo chạy trên video 18.6 (`run_live.py --video`), không chơi ván
 ## Related
 
 - [Overview](overview.md) · [shared-semantics.md](shared-semantics.md) · [replay.md](replay.md)
-- [Research: overlay live](../../research/261121-overlay-replay-ui.md)
+- [Research: overlay live](../../local_docs/research/261121-overlay-replay-ui.md)

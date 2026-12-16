@@ -7,7 +7,7 @@ nay thanh tra ve mot gia tri, do la luc he thong bat dau DOAN BUA ma khong
 ai biet - va SPEC 3.5.4 cam dieu do.
 
 Cac con so trong file nay do duoc tren locale day du 2026-09-01 va trung
-khop voi research/vision-stack/augments.md.
+khop voi local_docs/research/vision-stack/augments.md.
 """
 
 from __future__ import annotations
@@ -63,7 +63,7 @@ def test_covers_all_three_namespaces(index: NameIndex) -> None:
 def test_counts_match_the_measured_set18_numbers(index: NameIndex) -> None:
     """258 augment / 36 trait / 65 champion.
 
-    254 loi cua research/set-data.md; patch 18.5b: CDragon bo 6 them 5, cong 5
+    254 loi cua local_docs/research/set-data.md; patch 18.5b: CDragon bo 6 them 5, cong 5
     loi giu lai qua data/augment_overrides.json (2026-10-27) = 258.
     """
     counts = index.meta["counts"]
@@ -187,7 +187,7 @@ def test_four_namespace_join_holds(index: NameIndex) -> None:
     """trait_id -> EN -> VI, khong co quy tac chuoi nao noi chung.
 
     `DA_18_Slayer` hien la "Ravager" (EN) va "Tan Pha" (VI) - khong suy ra
-    duoc cai nay tu cai kia. Xem research/set-data.md.
+    duoc cai nay tu cai kia. Xem local_docs/research/set-data.md.
     """
     assert index.display_name("DA_18_Slayer", "traits", "en") == "Ravager"
     assert index.display_name("DA_18_Slayer", "traits", "vi")

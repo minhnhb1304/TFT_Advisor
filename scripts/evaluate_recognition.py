@@ -252,7 +252,7 @@ def main(argv: list[str] | None = None) -> int:
     print("=== Kết Quả Đánh Giá Độ Chính Xác Nhận Dạng (SPEC 12.1) ===")
     print("Chú ý giới hạn đo đạc:")
     print("  1. Các khung hình này thuộc tập phát triển (development set), dùng để tinh chỉnh ngưỡng.")
-    print("     Con số SPEC 12.1 chính thức cần bản ghi tự quay theo research/vanguard/testing-protocol.md bước 3.")
+    print("     Con số SPEC 12.1 chính thức cần bản ghi tự quay theo local_docs/research/vanguard/testing-protocol.md bước 3.")
     print("  2. Các cặp augment mập mờ (trùng tên & icon) được tách riêng vì là giới hạn dữ liệu, không phải lỗi model.\n")
     print(report.table())
     return 0

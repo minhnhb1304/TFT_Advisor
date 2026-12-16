@@ -94,4 +94,4 @@ Chỉ số đã có để đo: `dup_reasons`, `dup_chars`, `empty_slots`, `edge_
 
 - [Overview](overview.md) · [Architecture](architecture.md) · [Baseline](baseline.md)
 - [Augment commentary](../playtest-fixes/augment-commentary.md) — mốc M4, chỉ số câu lý do
-- [Research synthesis](../../research/260930-directional-augment/synthesis.md) §4.3
+- [Research synthesis](../../local_docs/research/260930-directional-augment/synthesis.md) §4.3

@@ -58,7 +58,7 @@ chồng tầng, nhưng bước khớp danh mục không cần đọc đúng dấ
 - Ô còn lại (không ra hoặc ra nhiều `apiName`) → gọi Gemini cho ô đó.
 - Gemini lỗi hoặc không có khoá → **giữ kết quả OCR** kèm lý do; chạy được trên máy không có khoá.
 
-Trên development: đúng **225/225** lượt đọc thẻ ([../../research/261115-ocr-bench.md](../../research/261115-ocr-bench.md)).
+Trên development: đúng **225/225** lượt đọc thẻ ([../../local_docs/research/261115-ocr-bench.md](../../local_docs/research/261115-ocr-bench.md)).
 Khi gọi Gemini mà lỗi (quá hạn ngạch, timeout 12.0s), `AugmentReading` vẫn trả `api_names = ()`
 và chuỗi lý do chi tiết.
 

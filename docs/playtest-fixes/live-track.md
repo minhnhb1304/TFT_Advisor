@@ -78,7 +78,7 @@ màn chọn lõi. Con số trên máy game sẽ khác; đó chính là thứ c�
 
 - Capture theo cửa sổ, không inject, không `OpenProcess` — `test_readonly_invariant.py` quét
   cả `src/live/`, `src/replay/`.
-- Chỉ game Normal, có giới hạn thời gian ([testing protocol](../../research/vanguard/testing-protocol.md)).
+- Chỉ game Normal, có giới hạn thời gian ([testing protocol](../../local_docs/research/vanguard/testing-protocol.md)).
 
 ## Related
 

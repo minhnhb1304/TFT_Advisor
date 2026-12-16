@@ -149,9 +149,9 @@ blockers:
 ## Bẫy đã biết (đọc trước khi tin số liệu)
 
 * **`stage` bị chat che.** Khung chat rộng ~880px, ô stage ở x 768–815 → tin nhắn dài đè lên. Phân đoạn ván dùng tương quan ảnh thu nhỏ nên không ảnh hưởng, nhưng **đừng OCR ô stage** rồi tin kết quả.
-* **Tên augment: RapidOCR + khớp danh mục, Gemini chỉ cho ô chưa chắc** (`hybrid`, SPEC §9.3). Charset vẫn thiếu 33/35 ký tự dấu chồng tầng, nhưng chuẩn hoá bỏ dấu rồi khớp `name_index` (chính xác → theo gốc → `difflib` 0,82) nên không cần đọc đúng dấu: đúng 225/225 lượt đọc thẻ dev ([research/261115-ocr-bench.md](../research/261115-ocr-bench.md)).
+* **Tên augment: RapidOCR + khớp danh mục, Gemini chỉ cho ô chưa chắc** (`hybrid`, SPEC §9.3). Charset vẫn thiếu 33/35 ký tự dấu chồng tầng, nhưng chuẩn hoá bỏ dấu rồi khớp `name_index` (chính xác → theo gốc → `difflib` 0,82) nên không cần đọc đúng dấu: đúng 225/225 lượt đọc thẻ dev ([local_docs/research/261115-ocr-bench.md](../local_docs/research/261115-ocr-bench.md)).
 * **Trận tuỳ chỉnh không lên `tft-match-v1`.** `final_placement` phải đọc từ màn kết trận, không back-fill được qua Riot API.
-* **VOD này là tập PHÁT TRIỂN.** Số §12.1 phải đo trên bản **tự quay** — xem [`research/vanguard/testing-protocol.md`](../research/vanguard/testing-protocol.md) bước 3.
+* **VOD này là tập PHÁT TRIỂN.** Số §12.1 phải đo trên bản **tự quay** — xem [`local_docs/research/vanguard/testing-protocol.md`](../local_docs/research/vanguard/testing-protocol.md) bước 3.
 
 ---
 
@@ -169,4 +169,4 @@ git status --short data/ config/
 
 * [`../dev_log.md`](../dev_log.md) — mục #9 (phân đoạn ván), #10 (OCR & bitrate), #11 (rà soát ingestion)
 * [`../SPEC.md`](../SPEC.md) — §3.1 capture, §9.3 nhận diện augment, §12 phương pháp đánh giá
-* [`../research/vanguard/testing-protocol.md`](../research/vanguard/testing-protocol.md) — vì sao tập đánh giá phải tự quay
+* [`../local_docs/research/vanguard/testing-protocol.md`](../local_docs/research/vanguard/testing-protocol.md) — vì sao tập đánh giá phải tự quay

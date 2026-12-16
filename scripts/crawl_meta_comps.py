@@ -13,7 +13,7 @@ VI SAO LA COMP CHU KHONG PHAI AUGMENT
 
     Ket qua: data/meta_comps.json thanh du lieu THAT, con
     data/augment_stats.csv van phai la MOCK-NOT-REAL cho den khi tim duoc
-    nguon khac. Xem research/open-questions.md.
+    nguon khac. Xem local_docs/research/open-questions.md.
 
 DOI HINH DUOC NHOM THE NAO - va gioi han cua cach do
     Moi participant duoc gan vao doi hinh theo TRAIT BAT O BAC CAO NHAT.

@@ -16,7 +16,7 @@ tai; khong chup bay gio thi sau nay khong con gi de so.
 AN TOAN (SPEC 1.3): chi doc. Tim cua so bang tieu de/lop, khong `OpenProcess`,
 khong inject, khong gui input. `tests/test_readonly_invariant.py` quet ca
 thu muc `tools/` nen rang buoc nay duoc thi hanh bang test chu khong bang
-loi hua. Chi chay trong van Normal, theo research/vanguard/testing-protocol.md.
+loi hua. Chi chay trong van Normal, theo local_docs/research/vanguard/testing-protocol.md.
 """
 
 from __future__ import annotations

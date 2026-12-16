@@ -1,7 +1,7 @@
 """Client CommunityDragon - nguon du lieu tinh cua Set 18.
 
 Module nay khong chi tai file ve. No ma hoa NAM CAI BAY IM LANG da do duoc va
-ghi lai o research/set-data.md thanh assertion chay luc runtime.
+ghi lai o local_docs/research/set-data.md thanh assertion chay luc runtime.
 
 Ly do: nap nham du lieu ma khong bao loi la kieu hong nguy hiem nhat cua du an
 nay. Pipeline van chay, overlay van hien so, chi co dieu moi thu deu sai. Tha
@@ -30,7 +30,7 @@ BASE = "https://raw.communitydragon.org"
 DEFAULT_BRANCH = "latest"
 USER_AGENT = "TFT-Agent-Thesis/0.1 (single-user research build)"
 
-# Cac hang so DO DUOC, dung lam regression assert. Xem research/set-data.md.
+# Cac hang so DO DUOC, dung lam regression assert. Xem local_docs/research/set-data.md.
 EXPECTED_SET_NAME = "TFTSet18"
 EXPECTED_ROSTER_SIZE = 65
 EXPECTED_TIER_DISTRIBUTION = {1: 14, 2: 13, 3: 14, 4: 14, 5: 10}
@@ -57,7 +57,7 @@ def select_set_data(locale: dict[str, Any], mutator: str = EXPECTED_SET_NAME) ->
 
     File locale that mang 35 khoi setData khong sap xep theo thu tu nao, va
     khoi cua Set 18 co `name` la "Set10" (Set 18 dung lai ten asset cua Set
-    10 - bay so 4 trong research/set-data.md). Nghia la:
+    10 - bay so 4 trong local_docs/research/set-data.md). Nghia la:
 
         setData[0]      -> sai set, im lang
         loc theo name   -> sai set, im lang
@@ -249,7 +249,7 @@ class CDragonClient:
 
     @staticmethod
     def _assert_roster_sane(roster: list[ChampionEntry]) -> None:
-        """Regression assert - so lieu do duoc 2026-08-28, xem research/set-data.md."""
+        """Regression assert - so lieu do duoc 2026-08-28, xem local_docs/research/set-data.md."""
         if len(roster) != EXPECTED_ROSTER_SIZE:
             raise CDragonError(f"Roster co {len(roster)} tuong, mong doi {EXPECTED_ROSTER_SIZE}")
 

@@ -2,7 +2,7 @@
 
 Bảng màu và chữ cho **vỏ replay** (desktop, nền tối). Overlay live thiết kế riêng, không
 dùng file này. Rút từ nghiên cứu 2026-09-18: CSS thật của Blitz.gg, tactics.tools, op.gg,
-teamfight.lol, lolchess.gg và bộ token TDesign (Tencent) — xem `research/260918-gamer-ui-palette/`.
+teamfight.lol, lolchess.gg và bộ token TDesign (Tencent) — xem `local_docs/research/260918-gamer-ui-palette/`.
 
 ## Trạng thái: **sơ bộ**
 
@@ -45,7 +45,7 @@ Cặp **navy + vàng** là công thức dashboard 2016–2019. Kiểm cả clien
 | `semi` / `teal` / `violet` | xanh / ngọc lam / tím | Semi, Arco, Ant Design (ByteDance/Alibaba) |
 | `blitz` | `#f4af25` | **đối chứng** — bản cũ, giữ để so |
 
-Báo cáo đầy đủ kèm nguồn: `research/260918-gamer-ui-palette/`.
+Báo cáo đầy đủ kèm nguồn: `local_docs/research/260918-gamer-ui-palette/`.
 
 ## Chữ và số
 

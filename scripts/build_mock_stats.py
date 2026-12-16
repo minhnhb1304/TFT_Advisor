@@ -2,7 +2,7 @@
 
 VI SAO FILE NAY TON TAI
     Khong co du lieu win-rate augment that cho Set 18: cac trang stats moi
-    cold-start tu 2026-08-26 (research/set-data.md). Khong co file nay thi
+    cold-start tu 2026-08-26 (local_docs/research/set-data.md). Khong co file nay thi
     default_provider() roi ve NullProvider, BaseScorer tra 0.5 cho CA 254
     augment, va w1 = 0.30 tro thanh HANG SO - no khong the doi thu hang cua
     bat ky augment nao.

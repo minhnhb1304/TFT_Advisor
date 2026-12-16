@@ -7,7 +7,7 @@ here runs on the test machine, script-and-exit, in a Normal game.
 
 | # | Question | Source of doubt | Pass |
 |---|---|---|---|
-| Q1 | Can `windows-capture` target the TFT window by title without the `GraphicsCapturePicker` consent UI? | [open-questions.md:78](../../research/open-questions.md) | Frames arrive, no dialog |
+| Q1 | Can `windows-capture` target the TFT window by title without the `GraphicsCapturePicker` consent UI? | [open-questions.md:78](../../local_docs/research/open-questions.md) | Frames arrive, no dialog |
 | Q2 | Does `draw_border=False` suppress the yellow capture border? | same | No border, or border accepted |
 | Q3 | Exact window title / class of the game window | assumed `League of Legends (TM) Client` / `RiotWindowClass` | Found via `FindWindow` |
 | Q4 | Are frames non-black in Borderless? In Fullscreen? | SPEC §3.0 preflight | Borderless non-black |

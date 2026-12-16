@@ -12,7 +12,7 @@ Ordered by likelihood × impact. Each has an early signal and a fallback.
 | R6 | Advice on old-patch data | `stale_data` non-empty at startup | Printed at startup and on F4 detail; `refresh_data.py` before the session |
 | R7 | Missing / invalid Gemini key → no card names | `degraded` "Lỗi gọi Gemini" | `hybrid` giữ kết quả OCR khi không có khoá hoặc Gemini lỗi (OCR + khớp danh mục 225/225 lượt đọc dev) |
 | R8 | Overlay covers cards or HUD ROIs | `check_blockers()` at startup | Move panel; placement is relative to client rect |
-| R9 | Anti-cheat exposure while co-running with Vanguard | — | Window-scoped WGC, no injection, no `OpenProcess`, AST read-only test covers new code; Normal games only, timeboxed ([testing protocol](../../research/vanguard/testing-protocol.md)) |
+| R9 | Anti-cheat exposure while co-running with Vanguard | — | Window-scoped WGC, no injection, no `OpenProcess`, AST read-only test covers new code; Normal games only, timeboxed ([testing protocol](../../local_docs/research/vanguard/testing-protocol.md)) |
 | R10 | Qt widget touched from worker thread → random crashes | Crash only under load | Worker emits plain data via signals; test asserts no widget import in `session.py` |
 | R11 | Agent-made `run_live.py` on test machine conflicts with ours (`run_live.py` của repo nằm ở gốc repo) | `git pull` refuses | Rename it first (checklist item in Phase 4) |
 
@@ -21,8 +21,8 @@ Ordered by likelihood × impact. Each has an early signal and a fallback.
 - Comp / economy / item panels (SPEC §3.6 widgets not built yet)
 - Opponent scouting (`enable_scouting` stays off)
 - `127.0.0.1:2999/liveclientdata` as a HUD replacement — still unverified for TFT
-  ([open-questions.md](../../research/open-questions.md)); keep vision for level/HP
-- Capture protection (`SetWindowDisplayAffinity`) — stays off ([capture design](../../research/vanguard/capture-design.md))
+  ([open-questions.md](../../local_docs/research/open-questions.md)); keep vision for level/HP
+- Capture protection (`SetWindowDisplayAffinity`) — stays off ([capture design](../../local_docs/research/vanguard/capture-design.md))
 
 ## Related
 

@@ -20,7 +20,7 @@ paths:
   patch_state: data/patch_state.json            # SINH RA boi scripts/refresh_data.py - patch hien tai
 
 locale:
-  # vi_vn. TUYET DOI khong dung vn_vn (bay so 1 trong research/set-data.md).
+  # vi_vn. TUYET DOI khong dung vn_vn (bay so 1 trong local_docs/research/set-data.md).
   language: vi_vn
   branch: latest
 
@@ -48,7 +48,7 @@ hotkeys:
 
 capture:
   # Chup THEO CUA SO game, khong chup ca desktop. Day la mac dinh va la lua
-  # chon co y (danh gia rui ro 2026-09-04, research/vanguard/):
+  # chon co y (danh gia rui ro 2026-09-04, local_docs/research/vanguard/):
   #   - Chup theo cua so khong lay overlay cua tien trinh khac -> vong lap
   #     "vision doc lai chu cua chinh minh" khong hinh thanh ve mat cau truc,
   #     khong can SetWindowDisplayAffinity de chua.

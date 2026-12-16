@@ -2,7 +2,7 @@
 
 Đánh giá lõi theo **hướng đi mà nó mở ra**, không theo độ khớp với bàn cờ tạm thời. Soạn
 2026-09-30, thẩm định bằng 5 báo cáo research cùng ngày
-([synthesis](../../research/260930-directional-augment/synthesis.md)).
+([synthesis](../../local_docs/research/260930-directional-augment/synthesis.md)).
 
 > **2026-11-13:** thiết kế hiện hành là [plan-conditioned-advice.md](plan-conditioned-advice.md):
 > hệ thống không suy hướng mà hiện lõi tốt nhất cho từng hướng. architecture / blind-spots /
@@ -70,7 +70,7 @@ Luận điểm cốt lõi không đổi: hàm điểm hiện tại chỉ đo *cu
 
 ## Related
 
-- [Research synthesis](../../research/260930-directional-augment/synthesis.md) — thẩm định đầy đủ
+- [Research synthesis](../../local_docs/research/260930-directional-augment/synthesis.md) — thẩm định đầy đủ
 - [Augment reroll](../augment-reroll/overview.md) — chính sách dừng tối ưu trên cùng hàm điểm
 - [Dataset split](../playtest-fixes/dataset-split.md) — tập held-out để đo delta
 - SPEC §3.5.2 (Comp Selection) · §3.5.4 (Augment Scoring) · §12.4 (Ablation)

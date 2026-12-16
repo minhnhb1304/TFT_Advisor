@@ -10,7 +10,7 @@ rồi xếp hạng và giải thích lựa chọn augment tốt nhất.
 |---|---|
 | [`SPEC.md`](SPEC.md) | Đặc tả v4 — kiến trúc, thuật toán, phương pháp đánh giá |
 | [`dev_log.md`](dev_log.md) | **Trạng thái thực tế** — đã làm gì, còn gì, nợ kỹ thuật |
-| [`research/`](research/overview.md) | Báo cáo nghiên cứu, đã re-verify 2026-08-28 trên Set 18 live |
+| [`local_docs/research/`](local_docs/research/overview.md) | Báo cáo nghiên cứu, đã re-verify 2026-08-28 trên Set 18 live |
 
 ---
 
@@ -25,6 +25,12 @@ pip install -r requirements.txt
 ```
 
 Toàn bộ dependency đã xác nhận có wheel cho cp314 (PyQt6 và OpenCV dùng wheel `abi3`).
+
+Tái lập đúng kết quả trong đồ án: cài bản đã chốt phiên bản thay cho `requirements.txt`:
+
+```bash
+pip install -r requirements-lock.txt
+```
 
 > Chế độ live (`run_live.py`) dùng `windows-capture` (WGC), đã có trong `requirements.txt` (chỉ cài trên Windows).
 
@@ -113,7 +119,7 @@ alphabet. Nên file giả lập vẫn cần, nhưng nó **tự khai báo là gi�
 Vị trí trung bình 3.94 (n=553, nguồn: MOCK-NOT-REAL)
 ```
 
-Chi tiết: [`research/set-data.md`](research/set-data.md) · [`research/open-questions.md`](research/open-questions.md)
+Chi tiết: [`local_docs/research/set-data.md`](local_docs/research/set-data.md) · [`local_docs/research/open-questions.md`](local_docs/research/open-questions.md)
 
 ---
 

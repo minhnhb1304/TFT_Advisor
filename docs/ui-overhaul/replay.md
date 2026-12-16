@@ -82,4 +82,4 @@ thật chọn. Hợp buổi bảo vệ (hội đồng tự đoán trước). Tab
 ## Related
 
 - [Overview](overview.md) · [shared-semantics.md](shared-semantics.md) · [live-overlay.md](live-overlay.md)
-- [Labeling guide](../playtest-fixes/labeling-guide.md) · [Research: replay](../../research/261121-overlay-replay-ui.md)
+- [Labeling guide](../playtest-fixes/labeling-guide.md) · [Research: replay](../../local_docs/research/261121-overlay-replay-ui.md)

@@ -376,7 +376,7 @@ class RiotApiProvider:
 class OpggMcpProvider:
     """Lay so lieu qua MCP cua OP.GG - nhanh nhung la hop den.
 
-    Chua trien khai co chu y. Xem research/prior-art.md: ToS cua OP.GG han che
+    Chua trien khai co chu y. Xem local_docs/research/prior-art.md: ToS cua OP.GG han che
     thu thap tu dong va khong co dieu khoan mien tru cho MCP. Rui ro thap voi
     mot cong cu ca nhan khong phat hanh, nhung provenance thi khong kiem chung
     duoc - do la ly do no khong phai mac dinh.
@@ -386,7 +386,7 @@ class OpggMcpProvider:
 
     def get(self, api_name: str) -> AugmentStats | None:
         raise NotImplementedError(
-            "OpggMcpProvider chua trien khai - xem research/prior-art.md ve ToS."
+            "OpggMcpProvider chua trien khai - xem local_docs/research/prior-art.md ve ToS."
         )
 
 
