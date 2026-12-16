@@ -79,3 +79,4 @@ data/live_logs/
 
 # Anh khung cho nhan do (tai tao duoc bang scripts/review_item_labels.py build)
 data/eval/items/frames/
+data/eval/level_timeline_cache/

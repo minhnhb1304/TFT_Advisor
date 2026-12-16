@@ -20,7 +20,7 @@ from typing import Any, Sequence
 
 from ..game_state.models import GameState
 from .ideas import line, part
-from .level_pace import level_milestone, pace_gap
+from .level_pace import pace_gap, round_start_level
 
 # Trang thai doi chieu. KHONG phai "trang thai dung" - chi la mot moc co dinh
 # de do lech. Doi cac so nay thi moi so do cu deu phai do lai.
@@ -33,7 +33,7 @@ def neutral_state(state: GameState) -> GameState:
     """Ban sao cua `state` voi tien/cap/mau/chuoi dat ve muc trung binh."""
     return GameState(
         gold=NEUTRAL_GOLD,
-        level=level_milestone(state.stage_number, state.round_number),
+        level=round_start_level(state.stage_number, state.round_number),
         hp=NEUTRAL_HP,
         xp=0,
         xp_needed=None,
@@ -61,7 +61,7 @@ def neutral_field(state: GameState, name: str) -> GameState:
         return replace(state, streak=NEUTRAL_STREAK)
     if name == "hp":
         return replace(state, hp=NEUTRAL_HP)
-    return replace(state, level=level_milestone(state.stage_number, state.round_number), xp=0, xp_needed=None,
+    return replace(state, level=round_start_level(state.stage_number, state.round_number), xp=0, xp_needed=None,
                    unread=tuple(dict.fromkeys((*state.unread, "level", "xp"))))
 
 

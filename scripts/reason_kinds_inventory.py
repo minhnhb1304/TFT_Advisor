@@ -59,7 +59,9 @@ def resolve_all(event: Any):
             yield "edge", name, got.edge, (got.edge if isinstance(got.edge, ideas.Line)
                                            else ideas.lookup_any([], got.edge))
         if got.note:
-            yield "note", name, got.note, ideas.lookup_note(getattr(event.bundle, "reroll", None), got.note)
+            # Chon huong thi ghi chu DOI/CHON lay tu loi khuyen cua huong do (audit-scoring cau 10).
+            advice = (getattr(event.bundle, "reroll_by_plan", None) or {}).get(key) or getattr(event.bundle, "reroll", None)
+            yield "note", name, got.note, ideas.lookup_note(advice, got.note)
     for found in ideas.chunks(strip.econ):
         yield "econ", "none", str(found), found
 

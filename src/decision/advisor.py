@@ -45,6 +45,8 @@ class AdviceBundle:
     # Goi y theo huong (directional). None khi `plan_fit.enabled` tat.
     plans: PlanAdvice | None = None
     reroll: RerollAdvice | None = None
+    # Khuyen nghi DOI/CHON tinh theo diem tung huong (khoa = plan key). Rong khi khong co `plans`.
+    reroll_by_plan: dict[str, RerollAdvice] = field(default_factory=dict)
     comp: CompAdvice | None = None
     economy: list[Advice] = field(default_factory=list)
     items: ItemAdvice | None = None
@@ -62,6 +64,7 @@ class AdviceBundle:
             "augment": self.ranking.to_dict() if self.ranking else None,
             "plans": self.plans.to_dict() if self.plans else None,
             "reroll": self.reroll.to_dict() if self.reroll else None,
+            "reroll_by_plan": {k: v.to_dict() for k, v in self.reroll_by_plan.items()},
             "comp": comp_as_dict(self.comp) if self.comp else None,
             "economy": [a.to_dict() for a in self.economy],
             "items": self.items.to_dict() if self.items else None,
@@ -185,6 +188,15 @@ class Advisor:
                     bundle.ranking, state, rerolls or RerollState()
                 ),
             )
+            # Nguoi choi chon huong tren thanh chon huong thi ket luan DOI/CHON theo diem huong do.
+            if bundle.plans is not None:
+                bundle.reroll_by_plan = self._safe(
+                    bundle,
+                    "reroll_by_plan",
+                    lambda: self.augment_advisor.advise_reroll_by_plan(
+                        bundle.plans, bundle.ranking, state, rerolls or RerollState()
+                    ),
+                ) or {}
 
         # 2. Cac advisor phu - moi cai duoc phep hong rieng.
         bundle.comp = self._safe(bundle, "comp", lambda: self.comp_selector.select(state, self._previous_comp))

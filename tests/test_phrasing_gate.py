@@ -39,7 +39,7 @@ def make_input() -> GateInput:
     context = Block("cx", (
         Idea("shi0", "tempo_hp", "Còn 88 Máu", {"hp": 88}),
         Idea("shi1", "base_tier_a", "Bậc A theo chuyên gia", {}, 1, "Ô 1, Ô 3"),
-        Idea("eci0", "advice_level_target", "Nên lên cấp 6 quanh vòng 3-2", {}, 2)))
+        Idea("eci0", "advice_level_up", "Nên lên cấp 6 ở vòng này", {}, 2)))
     edge = Edge("far", "Chờ Đợi Xứng Đáng hơn hẳn Bài Học Sơ Khai", (
         Idea("edi0", "edge_why_base_tier", "bậc cao hơn (A so với B)"),
         Idea("edi1", "edge_trade_econ_fit", "kinh tế")))
@@ -48,7 +48,7 @@ def make_input() -> GateInput:
 
 def good() -> dict:
     return {
-        "context": {"text": "Còn 88 Máu, chỉ ô 1 và ô 3 có bậc A theo chuyên gia, nên lên cấp 6 quanh vòng 3-2",
+        "context": {"text": "Còn 88 Máu, chỉ ô 1 và ô 3 có bậc A theo chuyên gia, nên lên cấp 6 ở vòng này",
                     "ids": ["shi0", "shi1", "eci0"]},
         "cards": [
             {"slot": 0, "text": f"Hợp Fast 8 vì cần sức mạnh giao tranh ngay, dù mới có 1 vàng, tặng {BF}, còn 88 Máu",

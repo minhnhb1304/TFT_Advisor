@@ -61,11 +61,14 @@ tuning:
     # 0.65 -> 0.8 (2026-12-14): xem lich su dau file.
     ordinal_trust: 0.8
     # Diem cho loi chua biet / chua co data/tier list chinh xac.
-    # Dat 0.35 (duoi bac B = 0.370) de phat rui ro thieu thong tin, tao dong co reroll.
-    unknown_score: 0.35
+    # 0.30: duoi bac B (0.34 voi ordinal_trust 0.8), tren C (0.153) - phat rui ro thieu thong tin,
+    # tao dong co reroll (audit-scoring cau 3, 2026-12-14).
+    unknown_score: 0.30
   board_fit:
     trait_weight: 0.6
-    carry_weight: 0.4
+    # Audit-scoring cau 1 (2026-12-14): bo nua loai sat thuong - he thong khong doc ban co nen board
+    # luon "unknown"; AD/AP chi do core_fit lo (doc tu do da ghep). 0 = khong cham, khong noi.
+    carry_weight: 0
     # So unit cua mot trait tro len thi coi la dang theo trait do.
     active_trait_min_units: 2
     # carry_type "both" (lose hop ca AD lan AP) gap board AD/AP. 0.8: tren 0.5
@@ -88,10 +91,12 @@ tuning:
     loss_streak_bonus: 0.08
     loss_streak_min_hp: 40
   item_fit:
-    # Diem cho component khop dung thu dang thieu vs component bat ky.
-    exact_component: 1.0
-    generic_component: 0.6
-    completed_item: 0.8
+    # Nguoi choi 2026-12-14 (audit-scoring cau 4): v = min(1, sum(luong x q) / full_value_amount).
+    # Luong quy ra manh: do da ghep = 2, An = 2 (An la do: Xeng + manh), manh = 1.
+    grant_amount: {component: 1, completed: 2, emblem: 2}
+    full_value_amount: 2
+    # He so "dung duoc" theo kieu tra - GIA DINH cua nguoi choi, chua fit. De (anvil) = duoc chon.
+    usability: {chosen: 1.0, fixed: 1.0, random_component: 0.9, random_completed: 0.8, random_emblem: 0.8}
     # 2026-12-12: chi cham phan LECH khoi do dien hinh cua stage (bac tier da
     # tinh gia tri mon do o van dien hinh). Tinh bang manh, do da ghep = 2;
     # trung vi 9 video dev doc bang bo doc that.
@@ -105,10 +110,29 @@ tuning:
     # Duoi nguong HP nay thi scaling bi phat nang - khong con thoi gian de no lon.
     low_hp: 35
     high_hp: 70
-    # Nhip len cap chuan, MOT nguon (src/decision/level_pace.py): [giai doan, vong, cap], tu vong do tro di.
+    # Nhip len cap, MOT nguon (src/decision/level_pace.py): [giai doan, vong, cap] = vong nguoi choi LEN cap do
+    # (trong vong). Cap DAU vong (man chon loi) suy ra tu bang: 2-1 la cap 3, roi cap cua lan len gan nhat truoc do.
     # Diem pace_urgency, chu "dang cham N cap", state_effect va loi khuyen len cap deu doc bang nay.
     # `pace_weight: 0` de tat.
-    level_milestones: [[1, 1, 3], [2, 1, 4], [3, 2, 5], [4, 2, 7], [5, 1, 8], [6, 1, 9]]
+    # Lich su: truoc 2026-12-16 la bang `level_milestones` [[1,1,3],[2,1,4],[3,2,5],[4,2,7],[5,1,8],[6,1,9]] tron hai
+    # nghia (2-1:4 = cap SAU khi len; 3-2:5 / 4-2:7 / 5-1:8 = cap DAU vong) -> moi man 2-1 (cap 3, 9/9 video) bi tinh
+    # "cham 1 cap" va loi khuyen 3-2 noi "len cap 5" khi Fast da cap 5.
+    # Bang chung (data/eval/level_timeline.json, scripts/level_timeline.py, 9 video dev): trung vi vong len cap cua Fast
+    # 4@2-1, 5@2-5, 6@3-2, 7@3-6, 8@4-2, 9@5-1; nguoi choi (Thach Dau) dat 7@3-5 (giu 40 vang, 1-2 vong sau lai du 50);
+    # ca 6 van Fast dev deu cap 7 voi 63-85 vang luc dau 4-1.
+    # Chi huong `fast` (fast8/fast9 + xep hang "Moi huong") noi vao cham diem. Huong Reroll mien nhip (ignore_pace);
+    # reroll1/2/3 chi de tai lieu + do, KHONG noi vao cham diem song.
+    level_ups:
+      fast: [[2, 1, 4], [2, 5, 5], [3, 2, 6], [3, 5, 7], [4, 2, 8], [5, 1, 9]]   # F8 = F9 = "Moi huong"
+      reroll1: [[2, 3, 4], [3, 2, 5]]                 # chi toi cap roll; sau do khong moc (bai co the roll chet o mot cap)
+      reroll2: [[2, 1, 4], [2, 5, 5], [3, 2, 6]]
+      reroll3: [[2, 1, 4], [2, 5, 5], [3, 2, 6], [3, 5, 7]]
+    # Vang nen giu SAU khi len (chi cho loi khuyen + bao cao): vong -> chu.
+    level_up_gold:
+      fast: {"3-2": "40–50", "3-5": "40"}
+    # Han muon nhat (nguoi choi): Fast den dau 4-1 phai cap 7 va con 50 vang.
+    level_up_deadline:
+      fast: {round: [4, 1], level: 7, gold: 50}
     pace_weight: 0.15
   # Goi y THEO HUONG (directional augment) - docs/directional-augment/
   # plan-conditioned-advice.md. KHONG nam trong `weights`: rank() khong doi,
@@ -119,10 +143,7 @@ tuning:
   plan_fit:
     enabled: true    # true -> overlay/replay hien cac dong theo huong; false = nhu truoc
     weight: 0.15
-    # Can bang lo da cam, hai chieu: nang eco -> lo combat +debt_bonus x lech;
-    # co lo combat lam ban dap -> lo eco +debt_bonus x lech ("3 eco phai full
-    # bai moi manh, combat chi can full form").
-    debt_bonus: 0.05
+    # Luat "no suc manh" (debt_bonus) da bo 2026-12-16 (audit-scoring cau 8): trung voi thieu vang + core_fit.
     # Nhip kinh te (nguoi choi 2026-12-13): thieu < shortage_min vang so voi `need` = van dung nhip ->
     # khong cong "thieu tien", khong tat cu day combat, van tinh la "du vang" cho luat 2 loi combat.
     # Moi huong; cung moc voi `pace.slow_from` cua Fast 9.
@@ -157,14 +178,17 @@ tuning:
         # Nguoi choi 2026-12-13: Fast 9 can IT NHAT 1 loi kinh te de len 9 (`eco_min`, chi doi cau chu);
         # da cam >= `eco_cap` loi kinh te, hoac o vong `hp_stage` con > `hp_above` Mau -> nen lay loi
         # combat (giu Mau luc do + manh hon khi du doi hinh): bo `eco`/`econ_type`, loi combat +`power`.
-        # Dem loi kinh te THUAN (eco_only), nhu luat "no suc manh". `power` la GIA DINH, chua fit.
+        # Luong kinh te da cam `held_econ` (nguoi choi 2026-12-16) = tong diem bac (bac 1 / vang 2 / KC 3) x econ_value / 3
+        # cua MOI loi da cam (loi lai dem theo phan kinh te, vd Flora+ bac 2 econ_value 1 = 0,67). MOT moc `eco_cap` 3,5:
+        # duoi -> van uu tien kinh te nhu cu; tu 3,5 -> chuyen combat; het vung phan van (truoc: 3 trung tinh, 4 combat,
+        # chi dem loi kinh te thuan). `eco_min` (dem SO loi kinh te thuan, chi doi cau chu) giu nguyen. `power` la GIA DINH, chua fit.
         # Phan thieu vang (`shortage`) van tinh rieng.
         # Nhip kinh te (`pace`, vang thieu so voi `need`): moi o cua bang tren xet theo nhip. Thieu <= slow_from
         # = dung nhip, >= slow_full = cham nhip, o giua tang dan (nguoi choi phan van 10/15/20, danh theo cam
         # giac + lobby). Cham nhip: van uu tien loi kinh te, ke ca khi da du loi kinh te / nhieu Mau.
         eco_min: 1
         pace: {slow_from: 10, slow_full: 20}
-        combat_turn: {eco_cap: 2, hp_above: 70, hp_stage: 4, power: 0.20}
+        combat_turn: {eco_cap: 3.5, tier_points: {1: 1, 2: 2, 3: 3}, hp_above: 70, hp_stage: 4, power: 0.20}
         need: {3: {gold: 50}, 4: {level: 8, gold: 40}}
         # Duoi push_hp: het mang du -> phai day nhanh len 9 (khong phai bo Fast 9).
         push_hp: 30

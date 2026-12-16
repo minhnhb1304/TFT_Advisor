@@ -1,5 +1,654 @@
 {
  "entries": {
+  "19e59df3151618536202ecf6f08686b5ffd4049c": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "core_missing_piece",
+     "econ_early_later",
+     "econ_gold_poor",
+     "off_plan"
+    ],
+    "c1": [
+     "base_tier_s",
+     "fit_yes_power_main",
+     "tempo_hp",
+     "tempo_stack_time"
+    ],
+    "c2": [
+     "econ_early_round",
+     "econ_gold_poor",
+     "fit_yes_eco_types",
+     "tempo_hp",
+     "tempo_round_time"
+    ],
+    "cx": [
+     "advice_econ_hold",
+     "advice_level_target"
+    ],
+    "edge": [
+     "edge_trade_base",
+     "edge_why_econ_fit_idea"
+    ]
+   },
+   "latency_ms": 5060.1,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.1-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0",
+       "c0i1",
+       "c0i2",
+       "c0i3"
+      ],
+      "slot": 0,
+      "text": "Lõi này dành cho Fast 9 nên không hợp Reroll, dù cho chọn Gậy Quá Khổ là mảnh còn thiếu để ghép Bùa Xanh và Găng Bảo Thạch cho Veigar, đồng thời là lõi kinh tế mạnh giúp đẩy lãi nhanh nhất khi đang có 0 vàng, nhưng phần lớn giá trị chỉ đến khi lên cấp 9."
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2",
+       "c1i3"
+      ],
+      "slot": 1,
+      "text": "Đây là lõi bậc S theo chuyên gia rất mạnh, hợp Reroll vì cho sức mạnh giao tranh mà hướng này ưu tiên, lại còn 100 Máu nên đủ thời gian để lõi tích lũy dần phát huy."
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2",
+       "c2i3",
+       "c2i4"
+      ],
+      "slot": 2,
+      "text": "Lõi này hợp Reroll vì cho vàng đúng thứ hướng này cần, lại còn 100 Máu và là lõi kinh tế mạnh trả vàng đầu mỗi giai đoạn, nên lấy sớm khi đang có 0 vàng sẽ nhận được nhiều lần và mỗi vàng thêm giúp đẩy lãi lên nhanh nhất."
+     }
+    ],
+    "context": {
+     "ids": [
+      "eci0",
+      "eci1"
+     ],
+     "text": "Nên lên cấp 4 quanh vòng 2-1 và giữ vàng tới mốc 50 để ăn đủ lãi."
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "off_plan",
+        "text": "Không hợp Reroll: lõi này dành cho Fast 9"
+       },
+       {
+        "id": "c0i1",
+        "kind": "core_missing_piece",
+        "text": "Lõi cho chọn Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Bùa Xanh + Găng Bảo Thạch cho Veigar"
+       },
+       {
+        "id": "c0i2",
+        "kind": "econ_early_later",
+        "text": "Lõi kinh tế mạnh, nhưng phần lớn giá trị đến khi lên cấp 9"
+       },
+       {
+        "id": "c0i3",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
+       }
+      ],
+      "input_words": 57,
+      "max_words": 75
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "fit_yes_power_main",
+        "text": "Hợp Reroll: lõi cho sức mạnh giao tranh, hướng này ưu tiên sức mạnh"
+       },
+       {
+        "id": "c1i1",
+        "kind": "tempo_hp",
+        "text": "Còn 100 Máu"
+       },
+       {
+        "id": "c1i2",
+        "kind": "tempo_stack_time",
+        "text": "đủ thời gian để lõi tích lũy dần phát huy"
+       },
+       {
+        "id": "c1i3",
+        "kind": "base_tier_s",
+        "text": "Bậc S theo chuyên gia, lõi rất mạnh"
+       }
+      ],
+      "input_words": 35,
+      "max_words": 46
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_yes_eco_types",
+        "text": "Hợp Reroll: lõi cho vàng, đúng thứ hướng này cần"
+       },
+       {
+        "id": "c2i1",
+        "kind": "econ_early_round",
+        "text": "Lõi kinh tế mạnh, trả vàng đầu mỗi giai đoạn, còn sớm nên nhận được nhiều lần"
+       },
+       {
+        "id": "c2i2",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
+       },
+       {
+        "id": "c2i3",
+        "kind": "tempo_hp",
+        "text": "Còn 100 Máu"
+       },
+       {
+        "id": "c2i4",
+        "kind": "tempo_round_time",
+        "text": "lõi trả đều đầu mỗi giai đoạn, lấy sớm thì nhận được nhiều lần hơn"
+       }
+      ],
+      "input_words": 59,
+      "max_words": 77
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "eci0",
+        "kind": "advice_level_target",
+        "text": "Nên lên cấp 4 quanh vòng 2-1"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_econ_hold",
+        "text": "Giữ vàng tới mốc 50 để ăn đủ lãi"
+       }
+      ],
+      "input_words": 16,
+      "max_words": 21
+     }
+    }
+   },
+   "plan": "reroll",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n  \"context\": {\n    \"text\": \"Nên lên cấp 4 quanh vòng 2-1 và giữ vàng tới mốc 50 để ăn đủ lãi.\",\n    \"ids\": [\n      \"eci0\",\n      \"eci1\"\n    ]\n  },\n  \"cards\": [\n    {\n      \"slot\": 0,\n      \"text\": \"Lõi này dành cho Fast 9 nên không hợp Reroll, dù cho chọn Gậy Quá Khổ là mảnh còn thiếu để ghép Bùa Xanh và Găng Bảo Thạch cho Veigar, đồng thời là lõi kinh tế mạnh giúp đẩy lãi nhanh nhất khi đang có 0 vàng, nhưng phần lớn giá trị chỉ đến khi lên cấp 9.\",\n      \"ids\": [\n        \"c0i0\",\n        \"c0i1\",\n        \"c0i2\",\n        \"c0i3\"\n      ]\n    },\n    {\n      \"slot\": 1,\n      \"text\": \"Đây là lõi bậc S theo chuyên gia rất mạnh, hợp Reroll vì cho sức mạnh giao tranh mà hướng này ưu tiên, lại còn 100 Máu nên đủ thời gian để lõi tích lũy dần phát huy.\",\n      \"ids\": [\n        \"c1i0\",\n        \"c1i1\",\n        \"c1i2\",\n        \"c1i3\"\n      ]\n    },\n    {\n      \"slot\": 2,\n      \"text\": \"Lõi này hợp Reroll vì cho vàng đúng thứ hướng này cần, lại còn 100 Máu và là lõi kinh tế mạnh trả vàng đầu mỗi giai đoạn, nên lấy sớm khi đang có 0 vàng sẽ nhận được nhiều lần và mỗi vàng thêm giúp đẩy lãi lên nhanh nhất.\",\n      \"ids\": [\n        \"c2i0\",\n        \"c2i1\",\n        \"c2i2\",\n        \"c2i3\",\n        \"c2i4\"\n      ]\n    }\n  ]\n}"
+   ],
+   "repaired": false,
+   "stage": "2-1",
+   "video": "dat_01",
+   "violations": []
+  },
+  "3340e0bc8ca63d47618a5f9d60a468de16247c2c": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx",
+    "edge"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "fit_yes_power"
+    ],
+    "c1": [
+     "core_missing_piece",
+     "econ_gold_capped",
+     "econ_mid",
+     "fit_yes_power_main"
+    ],
+    "c2": [
+     "fit_yes_power"
+    ],
+    "cx": [
+     "advice_econ_capped",
+     "advice_xp_buy",
+     "state_note_down"
+    ],
+    "edge": [
+     "edge_trade_plan",
+     "edge_why_core"
+    ]
+   },
+   "latency_ms": 2241.9,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0"
+      ],
+      "slot": 0,
+      "text": "Hợp Fast 8 vì hướng này cần sức mạnh giao tranh ngay"
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2",
+       "c1i3"
+      ],
+      "slot": 1,
+      "text": "Hợp Fast 8 vì lõi cho sức mạnh giao tranh mà hướng này ưu tiên sức mạnh, đồng thời cho chọn Kiếm B.F. đúng mảnh còn thiếu để ghép Kiếm Súng Hextech và Mũ Phù Thủy Rabadon cho Azir, lại cung cấp kinh tế vừa với giữa ván tướng thêm giúp nâng sao đội hình nhưng đang 53 vàng đã đủ 5 lãi"
+     },
+     {
+      "ids": [
+       "c2i0"
+      ],
+      "slot": 2,
+      "text": "Hợp Fast 8 vì hướng này cần sức mạnh giao tranh ngay"
+     }
+    ],
+    "context": {
+     "ids": [
+      "shi0",
+      "eci0",
+      "eci1"
+     ],
+     "text": "Với 53 vàng, Hàng Chờ Đấu Đôi đã tụt từ hạng 1 xuống hạng 3, khi đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới, vì còn 22 Kinh nghiệm lên cấp 8 tương ứng 24 vàng hay 6 lần mua"
+    },
+    "edge": {
+     "ids": [
+      "edi0",
+      "edi1"
+     ],
+     "tail": "vì hợp trang bị của tướng chủ lực hơn, dù kém hơn về độ hợp hướng"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_yes_power",
+        "text": "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay"
+       }
+      ],
+      "input_words": 11,
+      "max_words": 16
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "core_missing_piece",
+        "text": "Lõi cho chọn Kiếm B.F., đúng mảnh còn thiếu để ghép Kiếm Súng Hextech + Mũ Phù Thủy Rabadon cho Azir"
+       },
+       {
+        "id": "c1i1",
+        "kind": "fit_yes_power_main",
+        "text": "Hợp Fast 8: lõi cho sức mạnh giao tranh, hướng này ưu tiên sức mạnh"
+       },
+       {
+        "id": "c1i2",
+        "kind": "econ_mid",
+        "text": "Lõi kinh tế vừa, giữa ván tướng thêm giúp nâng sao đội hình"
+       },
+       {
+        "id": "c1i3",
+        "kind": "econ_gold_capped",
+        "text": "nhưng đang 53 vàng, đã đủ 5 lãi"
+       }
+      ],
+      "input_words": 57,
+      "max_words": 75
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_yes_power",
+        "text": "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay"
+       }
+      ],
+      "input_words": 11,
+      "max_words": 16
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "shi0",
+        "kind": "state_note_down",
+        "text": "Vì 53 vàng, Hàng Chờ Đấu Đôi xuống từ hạng 1 xuống hạng 3"
+       },
+       {
+        "id": "eci0",
+        "kind": "advice_econ_capped",
+        "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_xp_buy",
+        "text": "Còn 22 Kinh nghiệm lên cấp 8: 24 vàng, 6 lần mua"
+       }
+      ],
+      "input_words": 41,
+      "max_words": 54
+     }
+    },
+    "edge": {
+     "head": "Hàng Chờ Đấu Đôi hơn Ôm Tập Thể II",
+     "ideas": [
+      {
+       "id": "edi0",
+       "kind": "edge_why_core",
+       "text": "hợp trang bị của tướng chủ lực hơn"
+      },
+      {
+       "id": "edi1",
+       "kind": "edge_trade_plan",
+       "text": "độ hợp hướng"
+      }
+     ],
+     "level": "near",
+     "max_words": 16
+    }
+   },
+   "plan": "fast8",
+   "prompt_version": "v4",
+   "raw": [
+    "{\"context\":{\"text\":\"Với 53 vàng, Hàng Chờ Đấu Đôi đã tụt từ hạng 1 xuống hạng 3, khi đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới, vì còn 22 Kinh nghiệm lên cấp 8 tương ứng 24 vàng hay 6 lần mua\",\"ids\":[\"shi0\",\"eci0\",\"eci1\"]},\"cards\":[{\"slot\":0,\"text\":\"Hợp Fast 8 vì hướng này cần sức mạnh giao tranh ngay\",\"ids\":[\"c0i0\"]},{\"slot\":1,\"text\":\"Hợp Fast 8 vì lõi cho sức mạnh giao tranh mà hướng này ưu tiên sức mạnh, đồng thời cho chọn Kiếm B.F. đúng mảnh còn thiếu để ghép Kiếm Súng Hextech và Mũ Phù Thủy Rabadon cho Azir, lại cung cấp kinh tế vừa với giữa ván tướng thêm giúp nâng sao đội hình nhưng đang 53 vàng đã đủ 5 lãi\",\"ids\":[\"c1i0\",\"c1i1\",\"c1i2\",\"c1i3\"]},{\"slot\":2,\"text\":\"Hợp Fast 8 vì hướng này cần sức mạnh giao tranh ngay\",\"ids\":[\"c2i0\"]}],\"edge\":{\"tail\":\"vì hợp trang bị của tướng chủ lực hơn, dù kém hơn về độ hợp hướng\",\"ids\":[\"edi0\",\"edi1\"]}}"
+   ],
+   "repaired": false,
+   "stage": "4-2",
+   "video": "dat_01",
+   "violations": []
+  },
+  "37c244c6a73358a4ed83176b19024d89e5278388": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "base_tier_b"
+    ],
+    "c1": [
+     "econ_early_free",
+     "econ_gold_below_cap"
+    ],
+    "cx": [
+     "advice_econ_hold",
+     "advice_xp_buy"
+    ],
+    "edge": [
+     "edge_why_econ_fit_idea"
+    ]
+   },
+   "latency_ms": 3665.4,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0"
+      ],
+      "slot": 0,
+      "text": "Chỉ đạt bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1"
+      ],
+      "slot": 1,
+      "text": "Lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi, nhưng đang có 40 vàng, chưa đủ 5 lãi"
+     }
+    ],
+    "context": {
+     "ids": [
+      "eci0",
+      "eci1"
+     ],
+     "text": "Giữ vàng tới mốc 50 để ăn đủ lãi, vì còn 14 Kinh nghiệm lên cấp 6, tương ứng 16 vàng hay 4 lần mua"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "base_tier_b",
+        "text": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+       }
+      ],
+      "input_words": 13,
+      "max_words": 18
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "econ_early_free",
+        "text": "Lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi"
+       },
+       {
+        "id": "c1i1",
+        "kind": "econ_gold_below_cap",
+        "text": "đang 40 vàng, chưa đủ 5 lãi"
+       }
+      ],
+      "input_words": 21,
+      "max_words": 28
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "eci0",
+        "kind": "advice_econ_hold",
+        "text": "Giữ vàng tới mốc 50 để ăn đủ lãi"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_xp_buy",
+        "text": "Còn 14 Kinh nghiệm lên cấp 6: 16 vàng, 4 lần mua"
+       }
+      ],
+      "input_words": 21,
+      "max_words": 28
+     }
+    }
+   },
+   "plan": "all",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n \"context\": {\n  \"text\": \"Giữ vàng tới mốc 50 để ăn đủ lãi, vì còn 14 Kinh nghiệm lên cấp 6, tương ứng 16 vàng hay 4 lần mua\",\n  \"ids\": [\n   \"eci0\",\n   \"eci1\"\n  ]\n },\n \"cards\": [\n  {\n   \"slot\": 0,\n   \"text\": \"Chỉ đạt bậc B theo chuyên gia, yếu hơn lõi bậc S và A\",\n   \"ids\": [\n    \"c0i0\"\n   ]\n  },\n  {\n   \"slot\": 1,\n   \"text\": \"Lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi, nhưng đang có 40 vàng, chưa đủ 5 lãi\",\n   \"ids\": [\n    \"c1i0\",\n    \"c1i1\"\n   ]\n  }\n ]\n}"
+   ],
+   "repaired": false,
+   "stage": "3-2",
+   "video": "dat_01",
+   "violations": []
+  },
+  "3acdb19b74e6f0847e4328865c7d523da5d6e8c8": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "base_tier_b",
+     "fit_yes_power"
+    ],
+    "c1": [
+     "econ_early_free",
+     "econ_gold_below_cap",
+     "fit_no_needs_power"
+    ],
+    "c2": [
+     "fit_yes_power"
+    ],
+    "cx": [
+     "advice_econ_hold",
+     "advice_xp_buy"
+    ],
+    "edge": []
+   },
+   "latency_ms": 3059.1,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0",
+       "c0i1"
+      ],
+      "slot": 0,
+      "text": "Hợp Fast 8 vì hướng này cần sức mạnh giao tranh ngay, nhưng chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2"
+      ],
+      "slot": 1,
+      "text": "Không hợp Fast 8 vì hướng này được chấm ưu tiên sức mạnh hơn kinh tế, dù lõi kinh tế mạnh cho tướng ngay nên giữ được vàng để ăn lãi mà đang 40 vàng, chưa đủ 5 lãi"
+     },
+     {
+      "ids": [
+       "c2i0"
+      ],
+      "slot": 2,
+      "text": "Hợp Fast 8 vì hướng này cần sức mạnh giao tranh ngay"
+     }
+    ],
+    "context": {
+     "ids": [
+      "eci0",
+      "eci1"
+     ],
+     "text": "Giữ vàng tới mốc 50 để ăn đủ lãi, vì còn 14 Kinh nghiệm lên cấp 6 cần 16 vàng, tức 4 lần mua"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_yes_power",
+        "text": "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay"
+       },
+       {
+        "id": "c0i1",
+        "kind": "base_tier_b",
+        "text": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+       }
+      ],
+      "input_words": 24,
+      "max_words": 32
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "fit_no_needs_power",
+        "text": "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế"
+       },
+       {
+        "id": "c1i1",
+        "kind": "econ_early_free",
+        "text": "Lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi"
+       },
+       {
+        "id": "c1i2",
+        "kind": "econ_gold_below_cap",
+        "text": "đang 40 vàng, chưa đủ 5 lãi"
+       }
+      ],
+      "input_words": 36,
+      "max_words": 47
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_yes_power",
+        "text": "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay"
+       }
+      ],
+      "input_words": 11,
+      "max_words": 16
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "eci0",
+        "kind": "advice_econ_hold",
+        "text": "Giữ vàng tới mốc 50 để ăn đủ lãi"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_xp_buy",
+        "text": "Còn 14 Kinh nghiệm lên cấp 6: 16 vàng, 4 lần mua"
+       }
+      ],
+      "input_words": 21,
+      "max_words": 28
+     }
+    }
+   },
+   "plan": "fast8",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n \"context\": {\n  \"text\": \"Giữ vàng tới mốc 50 để ăn đủ lãi, vì còn 14 Kinh nghiệm lên cấp 6 cần 16 vàng, tức 4 lần mua\",\n  \"ids\": [\n   \"eci0\",\n   \"eci1\"\n  ]\n },\n \"cards\": [\n  {\n   \"slot\": 0,\n   \"text\": \"Hợp Fast 8 vì hướng này cần sức mạnh giao tranh ngay, nhưng chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A\",\n   \"ids\": [\n    \"c0i0\",\n    \"c0i1\"\n   ]\n  },\n  {\n   \"slot\": 1,\n   \"text\": \"Không hợp Fast 8 vì hướng này được chấm ưu tiên sức mạnh hơn kinh tế, dù lõi kinh tế mạnh cho tướng ngay nên giữ được vàng để ăn lãi mà đang 40 vàng, chưa đủ 5 lãi\",\n   \"ids\": [\n    \"c1i0\",\n    \"c1i1\",\n    \"c1i2\"\n   ]\n  },\n  {\n   \"slot\": 2,\n   \"text\": \"Hợp Fast 8 vì hướng này cần sức mạnh giao tranh ngay\",\n   \"ids\": [\n    \"c2i0\"\n   ]\n  }\n ]\n}"
+   ],
+   "repaired": false,
+   "stage": "3-2",
+   "video": "dat_01",
+   "violations": []
+  },
   "51bf99a71ad67623285f642a05f004bce7718e97": {
    "blocks_total": [
     "c0",
@@ -175,6 +824,1375 @@
    "prompt_version": "v4",
    "raw": [
     "{\n  \"context\": {\n    \"text\": \"Vì 0 vàng và đang chậm 2 cấp nên Sinh Nhật Đoàn Tụ được đánh giá thấp hơn; tại Ô 2 và Ô 3, với 100 Máu và đang chậm 2 cấp thì lõi cho sức mạnh ngay là lựa chọn an toàn; bạn nên lên cấp 5 quanh vòng 2-5 và giữ vàng tới mốc 50 để ăn đủ lãi.\",\n    \"ids\": [\n      \"shi0\",\n      \"shi1\",\n      \"shi2\",\n      \"shi3\",\n      \"eci0\",\n      \"eci1\"\n    ]\n  },\n  \"cards\": [\n    {\n      \"slot\": 0,\n      \"text\": \"Lõi kinh tế mạnh và còn sớm nên kịp hoàn vốn, dù đang chỉ có 0 vàng, còn 100 Máu, đang chậm 2 cấp nhưng vẫn đủ thời gian để lõi tích lũy dần phát huy.\",\n      \"ids\": [\n        \"c0i0\",\n        \"c0i1\",\n        \"c0i2\",\n        \"c0i3\",\n        \"c0i4\"\n      ]\n    },\n    {\n      \"slot\": 2,\n      \"text\": \"Đội hình chưa có tướng Tiên Linh nào và chưa rõ đội hình theo sát thương vật lý hay phép, đây chỉ là lõi bậc B theo chuyên gia, yếu hơn lõi bậc S và A.\",\n      \"ids\": [\n        \"c2i0\",\n        \"c2i1\",\n        \"c2i2\"\n      ]\n    }\n  ]\n}"
+   ],
+   "repaired": false,
+   "stage": "2-1",
+   "video": "dat_01",
+   "violations": []
+  },
+  "69b857bbc89becb7aaf9384642650242e77e69ea": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx",
+    "edge"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "fit_yes_power"
+    ],
+    "c1": [
+     "core_missing_piece",
+     "econ_gold_capped",
+     "econ_mid",
+     "fit_yes_power_main"
+    ],
+    "c2": [
+     "fit_yes_power"
+    ],
+    "cx": [
+     "advice_econ_capped",
+     "advice_xp_buy",
+     "state_note_down"
+    ],
+    "edge": [
+     "edge_trade_plan",
+     "edge_why_core"
+    ]
+   },
+   "latency_ms": 3851.7,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0"
+      ],
+      "slot": 0,
+      "text": "Hợp Reroll vì hướng này cần sức mạnh giao tranh ngay"
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2",
+       "c1i3"
+      ],
+      "slot": 1,
+      "text": "Lõi cho chọn Cung Gỗ, đúng mảnh còn thiếu để ghép Ngọn Giáo Shojin + Móng Vuốt Sterak + Quyền Năng Khổng Lồ cho Warwick, nên hợp Reroll vì lõi cho sức mạnh giao tranh, hướng này ưu tiên sức mạnh, kết hợp lõi kinh tế vừa, giữa ván tướng thêm giúp nâng sao đội hình, nhưng đang 53 vàng, đã đủ 5 lãi"
+     },
+     {
+      "ids": [
+       "c2i0"
+      ],
+      "slot": 2,
+      "text": "Hợp Reroll vì hướng này cần sức mạnh giao tranh ngay"
+     }
+    ],
+    "context": {
+     "ids": [
+      "shi0",
+      "eci0",
+      "eci1"
+     ],
+     "text": "Vì 53 vàng, Hàng Chờ Đấu Đôi xuống từ hạng 1 xuống hạng 3; đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới, khi còn 22 Kinh nghiệm lên cấp 8: 24 vàng, 6 lần mua"
+    },
+    "edge": {
+     "ids": [
+      "edi0",
+      "edi1"
+     ],
+     "tail": "vì hợp trang bị của tướng chủ lực hơn, dù kém hơn về độ hợp hướng"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_yes_power",
+        "text": "Hợp Reroll: hướng này cần sức mạnh giao tranh ngay"
+       }
+      ],
+      "input_words": 10,
+      "max_words": 15
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "core_missing_piece",
+        "text": "Lõi cho chọn Cung Gỗ, đúng mảnh còn thiếu để ghép Ngọn Giáo Shojin + Móng Vuốt Sterak + Quyền Năng Khổng Lồ cho Warwick"
+       },
+       {
+        "id": "c1i1",
+        "kind": "fit_yes_power_main",
+        "text": "Hợp Reroll: lõi cho sức mạnh giao tranh, hướng này ưu tiên sức mạnh"
+       },
+       {
+        "id": "c1i2",
+        "kind": "econ_mid",
+        "text": "Lõi kinh tế vừa, giữa ván tướng thêm giúp nâng sao đội hình"
+       },
+       {
+        "id": "c1i3",
+        "kind": "econ_gold_capped",
+        "text": "nhưng đang 53 vàng, đã đủ 5 lãi"
+       }
+      ],
+      "input_words": 60,
+      "max_words": 78
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_yes_power",
+        "text": "Hợp Reroll: hướng này cần sức mạnh giao tranh ngay"
+       }
+      ],
+      "input_words": 10,
+      "max_words": 15
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "shi0",
+        "kind": "state_note_down",
+        "text": "Vì 53 vàng, Hàng Chờ Đấu Đôi xuống từ hạng 1 xuống hạng 3"
+       },
+       {
+        "id": "eci0",
+        "kind": "advice_econ_capped",
+        "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_xp_buy",
+        "text": "Còn 22 Kinh nghiệm lên cấp 8: 24 vàng, 6 lần mua"
+       }
+      ],
+      "input_words": 41,
+      "max_words": 54
+     }
+    },
+    "edge": {
+     "head": "Hàng Chờ Đấu Đôi hơn Ôm Tập Thể II",
+     "ideas": [
+      {
+       "id": "edi0",
+       "kind": "edge_why_core",
+       "text": "hợp trang bị của tướng chủ lực hơn"
+      },
+      {
+       "id": "edi1",
+       "kind": "edge_trade_plan",
+       "text": "độ hợp hướng"
+      }
+     ],
+     "level": "near",
+     "max_words": 16
+    }
+   },
+   "plan": "reroll",
+   "prompt_version": "v4",
+   "raw": [
+    "{\"context\":{\"text\":\"Vì 53 vàng, Hàng Chờ Đấu Đôi xuống từ hạng 1 xuống hạng 3; đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới, khi còn 22 Kinh nghiệm lên cấp 8: 24 vàng, 6 lần mua\",\"ids\":[\"shi0\",\"eci0\",\"eci1\"]},\"cards\":[{\"slot\":0,\"text\":\"Hợp Reroll vì hướng này cần sức mạnh giao tranh ngay\",\"ids\":[\"c0i0\"]},{\"slot\":1,\"text\":\"Lõi cho chọn Cung Gỗ, đúng mảnh còn thiếu để ghép Ngọn Giáo Shojin + Móng Vuốt Sterak + Quyền Năng Khổng Lồ cho Warwick, nên hợp Reroll vì lõi cho sức mạnh giao tranh, hướng này ưu tiên sức mạnh, kết hợp lõi kinh tế vừa, giữa ván tướng thêm giúp nâng sao đội hình, nhưng đang 53 vàng, đã đủ 5 lãi\",\"ids\":[\"c1i0\",\"c1i1\",\"c1i2\",\"c1i3\"]},{\"slot\":2,\"text\":\"Hợp Reroll vì hướng này cần sức mạnh giao tranh ngay\",\"ids\":[\"c2i0\"]}],\"edge\":{\"tail\":\"vì hợp trang bị của tướng chủ lực hơn, dù kém hơn về độ hợp hướng\",\"ids\":[\"edi0\",\"edi1\"]}}"
+   ],
+   "repaired": false,
+   "stage": "4-2",
+   "video": "dat_01",
+   "violations": []
+  },
+  "7bb9c8277324a56fe6734abaef1876668cb17353": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "econ_early_later",
+     "econ_gold_poor",
+     "tempo_hp",
+     "tempo_later_time"
+    ],
+    "c1": [
+     "base_tier_s",
+     "tempo_hp",
+     "tempo_stack_time"
+    ],
+    "c2": [
+     "econ_early_round",
+     "econ_gold_poor",
+     "tempo_hp",
+     "tempo_round_time"
+    ],
+    "cx": [
+     "advice_econ_hold",
+     "advice_level_target"
+    ],
+    "edge": []
+   },
+   "latency_ms": 3117.4,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0",
+       "c0i1",
+       "c0i2",
+       "c0i3"
+      ],
+      "slot": 0,
+      "text": "Lõi kinh tế mạnh, nhưng phần lớn giá trị đến khi lên cấp 9, phần nhận ngay ít, phần thưởng chính đến khi lên cấp 9, dù đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất khi còn 100 Máu"
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2"
+      ],
+      "slot": 1,
+      "text": "Còn 100 Máu nên đủ thời gian để lõi tích lũy dần phát huy, vì là bậc S theo chuyên gia, lõi rất mạnh"
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2",
+       "c2i3"
+      ],
+      "slot": 2,
+      "text": "Lõi kinh tế mạnh, trả vàng đầu mỗi giai đoạn, còn sớm nên nhận được nhiều lần và lõi trả đều đầu mỗi giai đoạn, lấy sớm thì nhận được nhiều lần hơn, dù đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất khi còn 100 Máu"
+     }
+    ],
+    "context": {
+     "ids": [
+      "eci0",
+      "eci1"
+     ],
+     "text": "Nên lên cấp 4 quanh vòng 2-1 và giữ vàng tới mốc 50 để ăn đủ lãi"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "econ_early_later",
+        "text": "Lõi kinh tế mạnh, nhưng phần lớn giá trị đến khi lên cấp 9"
+       },
+       {
+        "id": "c0i1",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
+       },
+       {
+        "id": "c0i2",
+        "kind": "tempo_hp",
+        "text": "Còn 100 Máu"
+       },
+       {
+        "id": "c0i3",
+        "kind": "tempo_later_time",
+        "text": "phần nhận ngay ít, phần thưởng chính đến khi lên cấp 9"
+       }
+      ],
+      "input_words": 43,
+      "max_words": 56
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "tempo_hp",
+        "text": "Còn 100 Máu"
+       },
+       {
+        "id": "c1i1",
+        "kind": "tempo_stack_time",
+        "text": "đủ thời gian để lõi tích lũy dần phát huy"
+       },
+       {
+        "id": "c1i2",
+        "kind": "base_tier_s",
+        "text": "Bậc S theo chuyên gia, lõi rất mạnh"
+       }
+      ],
+      "input_words": 21,
+      "max_words": 28
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "econ_early_round",
+        "text": "Lõi kinh tế mạnh, trả vàng đầu mỗi giai đoạn, còn sớm nên nhận được nhiều lần"
+       },
+       {
+        "id": "c2i1",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
+       },
+       {
+        "id": "c2i2",
+        "kind": "tempo_hp",
+        "text": "Còn 100 Máu"
+       },
+       {
+        "id": "c2i3",
+        "kind": "tempo_round_time",
+        "text": "lõi trả đều đầu mỗi giai đoạn, lấy sớm thì nhận được nhiều lần hơn"
+       }
+      ],
+      "input_words": 49,
+      "max_words": 64
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "eci0",
+        "kind": "advice_level_target",
+        "text": "Nên lên cấp 4 quanh vòng 2-1"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_econ_hold",
+        "text": "Giữ vàng tới mốc 50 để ăn đủ lãi"
+       }
+      ],
+      "input_words": 16,
+      "max_words": 21
+     }
+    }
+   },
+   "plan": "all",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n \"context\": {\n  \"text\": \"Nên lên cấp 4 quanh vòng 2-1 và giữ vàng tới mốc 50 để ăn đủ lãi\",\n  \"ids\": [\n   \"eci0\",\n   \"eci1\"\n  ]\n },\n \"cards\": [\n  {\n   \"slot\": 0,\n   \"text\": \"Lõi kinh tế mạnh, nhưng phần lớn giá trị đến khi lên cấp 9, phần nhận ngay ít, phần thưởng chính đến khi lên cấp 9, dù đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất khi còn 100 Máu\",\n   \"ids\": [\n    \"c0i0\",\n    \"c0i1\",\n    \"c0i2\",\n    \"c0i3\"\n   ]\n  },\n  {\n   \"slot\": 1,\n   \"text\": \"Còn 100 Máu nên đủ thời gian để lõi tích lũy dần phát huy, vì là bậc S theo chuyên gia, lõi rất mạnh\",\n   \"ids\": [\n    \"c1i0\",\n    \"c1i1\",\n    \"c1i2\"\n   ]\n  },\n  {\n   \"slot\": 2,\n   \"text\": \"Lõi kinh tế mạnh, trả vàng đầu mỗi giai đoạn, còn sớm nên nhận được nhiều lần và lõi trả đều đầu mỗi giai đoạn, lấy sớm thì nhận được nhiều lần hơn, dù đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất khi còn 100 Máu\",\n   \"ids\": [\n    \"c2i0\",\n    \"c2i1\",\n    \"c2i2\",\n    \"c2i3\"\n   ]\n  }\n ]\n}"
+   ],
+   "repaired": false,
+   "stage": "2-1",
+   "video": "dat_01",
+   "violations": []
+  },
+  "809f863a7c3744348508c5621c33cd63cabf26fd": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "core_missing_piece",
+     "econ_early_later",
+     "econ_gold_poor",
+     "off_plan"
+    ],
+    "c1": [
+     "base_tier_s",
+     "fit_yes_power_main",
+     "tempo_hp",
+     "tempo_stack_time"
+    ],
+    "c2": [
+     "econ_early_round",
+     "econ_gold_poor",
+     "fit_no_needs_power",
+     "tempo_hp",
+     "tempo_round_time"
+    ],
+    "cx": [
+     "advice_econ_hold",
+     "advice_level_target"
+    ],
+    "edge": []
+   },
+   "latency_ms": 2096.7,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.1-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0",
+       "c0i1",
+       "c0i2",
+       "c0i3"
+      ],
+      "slot": 0,
+      "text": "Lõi này không hợp Fast 8 vì dành cho Fast 9, dù cho chọn Găng Đấu Tập đúng mảnh còn thiếu để ghép Vô Cực Kiếm và Thịnh Nộ Thủy Quái cho Aphelios, đồng thời là lõi kinh tế mạnh giúp đẩy lãi nhanh nhất khi đang chỉ 0 vàng, nhưng phần lớn giá trị chỉ đến khi lên cấp 9."
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2",
+       "c1i3"
+      ],
+      "slot": 1,
+      "text": "Lõi bậc S theo chuyên gia này rất mạnh và hợp Fast 8 vì cho sức mạnh giao tranh, hơn nữa với 100 Máu hiện tại thì vẫn đủ thời gian để lõi tích lũy dần phát huy."
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2",
+       "c2i3",
+       "c2i4"
+      ],
+      "slot": 2,
+      "text": "Lõi này không hợp Fast 8 vì hướng này ưu tiên sức mạnh hơn kinh tế, dù là lõi kinh tế mạnh trả vàng đầu mỗi giai đoạn giúp đẩy lãi nhanh nhất khi đang chỉ 0 vàng, và với 100 Máu thì lấy sớm sẽ nhận được nhiều lần hơn."
+     }
+    ],
+    "context": {
+     "ids": [
+      "eci0",
+      "eci1"
+     ],
+     "text": "Nên lên cấp 4 quanh vòng 2-1 và giữ vàng tới mốc 50 để ăn đủ lãi."
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "off_plan",
+        "text": "Không hợp Fast 8: lõi này dành cho Fast 9"
+       },
+       {
+        "id": "c0i1",
+        "kind": "core_missing_piece",
+        "text": "Lõi cho chọn Găng Đấu Tập, đúng mảnh còn thiếu để ghép Vô Cực Kiếm + Thịnh Nộ Thủy Quái cho Aphelios"
+       },
+       {
+        "id": "c0i2",
+        "kind": "econ_early_later",
+        "text": "Lõi kinh tế mạnh, nhưng phần lớn giá trị đến khi lên cấp 9"
+       },
+       {
+        "id": "c0i3",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
+       }
+      ],
+      "input_words": 60,
+      "max_words": 78
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "fit_yes_power_main",
+        "text": "Hợp Fast 8: lõi cho sức mạnh giao tranh, hướng này ưu tiên sức mạnh"
+       },
+       {
+        "id": "c1i1",
+        "kind": "tempo_hp",
+        "text": "Còn 100 Máu"
+       },
+       {
+        "id": "c1i2",
+        "kind": "tempo_stack_time",
+        "text": "đủ thời gian để lõi tích lũy dần phát huy"
+       },
+       {
+        "id": "c1i3",
+        "kind": "base_tier_s",
+        "text": "Bậc S theo chuyên gia, lõi rất mạnh"
+       }
+      ],
+      "input_words": 36,
+      "max_words": 47
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_no_needs_power",
+        "text": "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế"
+       },
+       {
+        "id": "c2i1",
+        "kind": "econ_early_round",
+        "text": "Lõi kinh tế mạnh, trả vàng đầu mỗi giai đoạn, còn sớm nên nhận được nhiều lần"
+       },
+       {
+        "id": "c2i2",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
+       },
+       {
+        "id": "c2i3",
+        "kind": "tempo_hp",
+        "text": "Còn 100 Máu"
+       },
+       {
+        "id": "c2i4",
+        "kind": "tempo_round_time",
+        "text": "lõi trả đều đầu mỗi giai đoạn, lấy sớm thì nhận được nhiều lần hơn"
+       }
+      ],
+      "input_words": 64,
+      "max_words": 84
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "eci0",
+        "kind": "advice_level_target",
+        "text": "Nên lên cấp 4 quanh vòng 2-1"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_econ_hold",
+        "text": "Giữ vàng tới mốc 50 để ăn đủ lãi"
+       }
+      ],
+      "input_words": 16,
+      "max_words": 21
+     }
+    }
+   },
+   "plan": "fast8",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n  \"context\": {\n    \"text\": \"Nên lên cấp 4 quanh vòng 2-1 và giữ vàng tới mốc 50 để ăn đủ lãi.\",\n    \"ids\": [\n      \"eci0\",\n      \"eci1\"\n    ]\n  },\n  \"cards\": [\n    {\n      \"slot\": 0,\n      \"text\": \"Lõi này không hợp Fast 8 vì dành cho Fast 9, dù cho chọn Găng Đấu Tập đúng mảnh còn thiếu để ghép Vô Cực Kiếm và Thịnh Nộ Thủy Quái cho Aphelios, đồng thời là lõi kinh tế mạnh giúp đẩy lãi nhanh nhất khi đang chỉ 0 vàng, nhưng phần lớn giá trị chỉ đến khi lên cấp 9.\",\n      \"ids\": [\n        \"c0i0\",\n        \"c0i1\",\n        \"c0i2\",\n        \"c0i3\"\n      ]\n    },\n    {\n      \"slot\": 1,\n      \"text\": \"Lõi bậc S theo chuyên gia này rất mạnh và hợp Fast 8 vì cho sức mạnh giao tranh, hơn nữa với 100 Máu hiện tại thì vẫn đủ thời gian để lõi tích lũy dần phát huy.\",\n      \"ids\": [\n        \"c1i0\",\n        \"c1i1\",\n        \"c1i2\",\n        \"c1i3\"\n      ]\n    },\n    {\n      \"slot\": 2,\n      \"text\": \"Lõi này không hợp Fast 8 vì hướng này ưu tiên sức mạnh hơn kinh tế, dù là lõi kinh tế mạnh trả vàng đầu mỗi giai đoạn giúp đẩy lãi nhanh nhất khi đang chỉ 0 vàng, và với 100 Máu thì lấy sớm sẽ nhận được nhiều lần hơn.\",\n      \"ids\": [\n        \"c2i0\",\n        \"c2i1\",\n        \"c2i2\",\n        \"c2i3\",\n        \"c2i4\"\n      ]\n    }\n  ]\n}"
+   ],
+   "repaired": false,
+   "stage": "2-1",
+   "video": "dat_01",
+   "violations": []
+  },
+  "9e343267f826747ec81c31d44f42758ab62f874b": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "base_tier_b",
+     "fit_needs_eco_min"
+    ],
+    "c1": [
+     "econ_early_free",
+     "econ_gold_below_cap",
+     "fit_yes_eco_units",
+     "plan_short_fill_value"
+    ],
+    "c2": [
+     "fit_needs_eco_min"
+    ],
+    "cx": [
+     "advice_econ_hold",
+     "advice_xp_buy"
+    ],
+    "edge": [
+     "edge_why_plan_idea"
+    ]
+   },
+   "latency_ms": 3706.0,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0",
+       "c0i1"
+      ],
+      "slot": 0,
+      "text": "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, nhưng lõi này không cho vàng nên chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2",
+       "c1i3"
+      ],
+      "slot": 1,
+      "text": "Hợp Fast 9 vì lõi cho tướng đáng khoảng 18 vàng đúng thứ hướng này cần, mà Fast 9 đang thiếu 10 vàng nên lõi này bù ngay khoảng 10 vàng quy ra từ tướng; mặt khác lõi kinh tế mạnh cho tướng ngay nên giữ được vàng để ăn lãi dù đang 40 vàng chưa đủ 5 lãi"
+     },
+     {
+      "ids": [
+       "c2i0"
+      ],
+      "slot": 2,
+      "text": "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng"
+     }
+    ],
+    "context": {
+     "ids": [
+      "eci0",
+      "eci1"
+     ],
+     "text": "Giữ vàng tới mốc 50 để ăn đủ lãi; còn 14 Kinh nghiệm lên cấp 6: 16 vàng, 4 lần mua"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_needs_eco_min",
+        "text": "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng"
+       },
+       {
+        "id": "c0i1",
+        "kind": "base_tier_b",
+        "text": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+       }
+      ],
+      "input_words": 32,
+      "max_words": 42
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "fit_yes_eco_units",
+        "text": "Hợp Fast 9: lõi cho tướng đáng khoảng 18 vàng, đúng thứ hướng này cần"
+       },
+       {
+        "id": "c1i1",
+        "kind": "plan_short_fill_value",
+        "text": "Fast 9 đang thiếu 10 vàng, lõi này bù ngay khoảng 10 vàng (quy ra từ tướng)"
+       },
+       {
+        "id": "c1i2",
+        "kind": "econ_early_free",
+        "text": "Lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi"
+       },
+       {
+        "id": "c1i3",
+        "kind": "econ_gold_below_cap",
+        "text": "đang 40 vàng, chưa đủ 5 lãi"
+       }
+      ],
+      "input_words": 53,
+      "max_words": 69
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_needs_eco_min",
+        "text": "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng"
+       }
+      ],
+      "input_words": 19,
+      "max_words": 25
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "eci0",
+        "kind": "advice_econ_hold",
+        "text": "Giữ vàng tới mốc 50 để ăn đủ lãi"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_xp_buy",
+        "text": "Còn 14 Kinh nghiệm lên cấp 6: 16 vàng, 4 lần mua"
+       }
+      ],
+      "input_words": 21,
+      "max_words": 28
+     }
+    }
+   },
+   "plan": "fast9",
+   "prompt_version": "v4",
+   "raw": [
+    "{\"context\":{\"text\":\"Giữ vàng tới mốc 50 để ăn đủ lãi; còn 14 Kinh nghiệm lên cấp 6: 16 vàng, 4 lần mua\",\"ids\":[\"eci0\",\"eci1\"]},\"cards\":[{\"slot\":0,\"text\":\"Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, nhưng lõi này không cho vàng nên chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A\",\"ids\":[\"c0i0\",\"c0i1\"]},{\"slot\":1,\"text\":\"Hợp Fast 9 vì lõi cho tướng đáng khoảng 18 vàng đúng thứ hướng này cần, mà Fast 9 đang thiếu 10 vàng nên lõi này bù ngay khoảng 10 vàng quy ra từ tướng; mặt khác lõi kinh tế mạnh cho tướng ngay nên giữ được vàng để ăn lãi dù đang 40 vàng chưa đủ 5 lãi\",\"ids\":[\"c1i0\",\"c1i1\",\"c1i2\",\"c1i3\"]},{\"slot\":2,\"text\":\"Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng\",\"ids\":[\"c2i0\"]}]}"
+   ],
+   "repaired": false,
+   "stage": "3-2",
+   "video": "dat_01",
+   "violations": []
+  },
+  "9f450d331832f1ca7bcbbf999616ca8d5712f516": {
+   "blocks_total": [
+    "c1",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c1": [
+     "econ_gold_capped",
+     "econ_mid"
+    ],
+    "cx": [
+     "advice_econ_capped",
+     "advice_xp_buy",
+     "state_note_down"
+    ],
+    "edge": []
+   },
+   "latency_ms": 2274.4,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.1-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c1i0",
+       "c1i1"
+      ],
+      "slot": 1,
+      "text": "Đây là lõi kinh tế vừa giúp có thêm tướng giữa ván để nâng sao đội hình, nhưng vì đang có 53 vàng nên đã đủ 5 lãi."
+     }
+    ],
+    "context": {
+     "ids": [
+      "shi0",
+      "eci0",
+      "eci1"
+     ],
+     "text": "Vì đang có 53 vàng nên Hàng Chờ Đấu Đôi tụt từ hạng 1 xuống hạng 3, mà vì đã đủ lãi tối đa nên vàng dư cần dùng để lên cấp hoặc làm mới, cụ thể là còn 22 Kinh nghiệm lên cấp 8 cần 24 vàng tương ứng 6 lần mua."
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "econ_mid",
+        "text": "Lõi kinh tế vừa, giữa ván tướng thêm giúp nâng sao đội hình"
+       },
+       {
+        "id": "c1i1",
+        "kind": "econ_gold_capped",
+        "text": "nhưng đang 53 vàng, đã đủ 5 lãi"
+       }
+      ],
+      "input_words": 21,
+      "max_words": 28
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "shi0",
+        "kind": "state_note_down",
+        "text": "Vì 53 vàng, Hàng Chờ Đấu Đôi xuống từ hạng 1 xuống hạng 3"
+       },
+       {
+        "id": "eci0",
+        "kind": "advice_econ_capped",
+        "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_xp_buy",
+        "text": "Còn 22 Kinh nghiệm lên cấp 8: 24 vàng, 6 lần mua"
+       }
+      ],
+      "input_words": 41,
+      "max_words": 54
+     }
+    }
+   },
+   "plan": "all",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n  \"context\": {\n    \"text\": \"Vì đang có 53 vàng nên Hàng Chờ Đấu Đôi tụt từ hạng 1 xuống hạng 3, mà vì đã đủ lãi tối đa nên vàng dư cần dùng để lên cấp hoặc làm mới, cụ thể là còn 22 Kinh nghiệm lên cấp 8 cần 24 vàng tương ứng 6 lần mua.\",\n    \"ids\": [\n      \"shi0\",\n      \"eci0\",\n      \"eci1\"\n    ]\n  },\n  \"cards\": [\n    {\n      \"slot\": 1,\n      \"text\": \"Đây là lõi kinh tế vừa giúp có thêm tướng giữa ván để nâng sao đội hình, nhưng vì đang có 53 vàng nên đã đủ 5 lãi.\",\n      \"ids\": [\n        \"c1i0\",\n        \"c1i1\"\n      ]\n    }\n  ]\n}"
+   ],
+   "repaired": false,
+   "stage": "4-2",
+   "video": "dat_01",
+   "violations": []
+  },
+  "c635c35ad0f496796ceeb436ccf4cf84134c1b83": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "base_tier_b",
+     "fit_yes_power"
+    ],
+    "c1": [
+     "econ_early_free",
+     "econ_gold_below_cap",
+     "fit_yes_eco_units",
+     "plan_short_fill_value"
+    ],
+    "c2": [
+     "fit_yes_power"
+    ],
+    "cx": [
+     "advice_econ_hold",
+     "advice_xp_buy"
+    ],
+    "edge": [
+     "edge_why_plan_idea"
+    ]
+   },
+   "latency_ms": 2069.6,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0",
+       "c0i1"
+      ],
+      "slot": 0,
+      "text": "Hợp Reroll vì hướng này cần sức mạnh giao tranh ngay, nhưng chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2",
+       "c1i3"
+      ],
+      "slot": 1,
+      "text": "Hợp Reroll vì lõi cho tướng đáng khoảng 18 vàng, đúng thứ hướng này cần, mà Reroll đang thiếu 10 vàng, lõi này bù ngay khoảng 10 vàng (quy ra từ tướng); đồng thời lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi, dù đang 40 vàng, chưa đủ 5 lãi"
+     },
+     {
+      "ids": [
+       "c2i0"
+      ],
+      "slot": 2,
+      "text": "Hợp Reroll vì hướng này cần sức mạnh giao tranh ngay"
+     }
+    ],
+    "context": {
+     "ids": [
+      "eci0",
+      "eci1"
+     ],
+     "text": "Giữ vàng tới mốc 50 để ăn đủ lãi; còn 14 Kinh nghiệm lên cấp 6: 16 vàng, 4 lần mua"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_yes_power",
+        "text": "Hợp Reroll: hướng này cần sức mạnh giao tranh ngay"
+       },
+       {
+        "id": "c0i1",
+        "kind": "base_tier_b",
+        "text": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+       }
+      ],
+      "input_words": 23,
+      "max_words": 30
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "fit_yes_eco_units",
+        "text": "Hợp Reroll: lõi cho tướng đáng khoảng 18 vàng, đúng thứ hướng này cần"
+       },
+       {
+        "id": "c1i1",
+        "kind": "plan_short_fill_value",
+        "text": "Reroll đang thiếu 10 vàng, lõi này bù ngay khoảng 10 vàng (quy ra từ tướng)"
+       },
+       {
+        "id": "c1i2",
+        "kind": "econ_early_free",
+        "text": "Lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi"
+       },
+       {
+        "id": "c1i3",
+        "kind": "econ_gold_below_cap",
+        "text": "đang 40 vàng, chưa đủ 5 lãi"
+       }
+      ],
+      "input_words": 51,
+      "max_words": 67
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_yes_power",
+        "text": "Hợp Reroll: hướng này cần sức mạnh giao tranh ngay"
+       }
+      ],
+      "input_words": 10,
+      "max_words": 15
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "eci0",
+        "kind": "advice_econ_hold",
+        "text": "Giữ vàng tới mốc 50 để ăn đủ lãi"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_xp_buy",
+        "text": "Còn 14 Kinh nghiệm lên cấp 6: 16 vàng, 4 lần mua"
+       }
+      ],
+      "input_words": 21,
+      "max_words": 28
+     }
+    }
+   },
+   "plan": "reroll",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n \"context\": {\n  \"text\": \"Giữ vàng tới mốc 50 để ăn đủ lãi; còn 14 Kinh nghiệm lên cấp 6: 16 vàng, 4 lần mua\",\n  \"ids\": [\n   \"eci0\",\n   \"eci1\"\n  ]\n },\n \"cards\": [\n  {\n   \"slot\": 0,\n   \"text\": \"Hợp Reroll vì hướng này cần sức mạnh giao tranh ngay, nhưng chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A\",\n   \"ids\": [\n    \"c0i0\",\n    \"c0i1\"\n   ]\n  },\n  {\n   \"slot\": 1,\n   \"text\": \"Hợp Reroll vì lõi cho tướng đáng khoảng 18 vàng, đúng thứ hướng này cần, mà Reroll đang thiếu 10 vàng, lõi này bù ngay khoảng 10 vàng (quy ra từ tướng); đồng thời lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi, dù đang 40 vàng, chưa đủ 5 lãi\",\n   \"ids\": [\n    \"c1i0\",\n    \"c1i1\",\n    \"c1i2\",\n    \"c1i3\"\n   ]\n  },\n  {\n   \"slot\": 2,\n   \"text\": \"Hợp Reroll vì hướng này cần sức mạnh giao tranh ngay\",\n   \"ids\": [\n    \"c2i0\"\n   ]\n  }\n ]\n}"
+   ],
+   "repaired": false,
+   "stage": "3-2",
+   "video": "dat_01",
+   "violations": []
+  },
+  "d2de64f71bc3950520e11adb6f45a6eb4999a23e": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx",
+    "edge"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "fit_turn_hp_power"
+    ],
+    "c1": [
+     "core_missing_piece",
+     "fit_turn_hp_power",
+     "plan_short_gives"
+    ],
+    "c2": [
+     "fit_turn_hp_power"
+    ],
+    "cx": [
+     "advice_econ_capped",
+     "advice_xp_buy",
+     "state_note_down"
+    ],
+    "edge": [
+     "edge_why_core"
+    ]
+   },
+   "latency_ms": 4563.5,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.1-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0"
+      ],
+      "slot": 0,
+      "text": "Còn 76 Máu, Fast 9 nên thêm sức mạnh để giữ Máu và mạnh hơn khi đủ đội hình."
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2"
+      ],
+      "slot": 1,
+      "text": "Lõi cho chọn Găng Đấu Tập là mảnh còn thiếu để ghép Áo Choàng Bóng Tối, Cuồng Đao Guinsoo và Áo Choàng Thủy Ngân cho Bụi Gai Đỏ, nhưng Fast 9 đang thiếu 11 vàng mà lõi này cho tướng chứ không phải vàng dùng ngay, dù vẫn cần thêm sức mạnh để giữ Máu và mạnh hơn khi đủ đội hình với 76 Máu còn lại."
+     },
+     {
+      "ids": [
+       "c2i0"
+      ],
+      "slot": 2,
+      "text": "Còn 76 Máu, Fast 9 nên thêm sức mạnh để giữ Máu và mạnh hơn khi đủ đội hình."
+     }
+    ],
+    "context": {
+     "ids": [
+      "shi0",
+      "eci0",
+      "eci1"
+     ],
+     "text": "Vì 53 vàng nên Hàng Chờ Đấu Đôi xuống từ hạng 1 xuống hạng 3, dù đã đủ lãi tối đa nên vàng dư cần dùng để lên cấp hoặc làm mới, với 22 Kinh nghiệm lên cấp 8 cần 24 vàng tức 6 lần mua."
+    },
+    "edge": {
+     "ids": [
+      "edi0"
+     ],
+     "tail": "vì hợp trang bị của tướng chủ lực hơn."
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_turn_hp_power",
+        "text": "Còn 76 Máu, Fast 9 nên thêm sức mạnh: giữ Máu và mạnh hơn khi đủ đội hình"
+       }
+      ],
+      "input_words": 18,
+      "max_words": 24
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "core_missing_piece",
+        "text": "Lõi cho chọn Găng Đấu Tập, đúng mảnh còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ"
+       },
+       {
+        "id": "c1i1",
+        "kind": "fit_turn_hp_power",
+        "text": "Còn 76 Máu, Fast 9 nên thêm sức mạnh: giữ Máu và mạnh hơn khi đủ đội hình"
+       },
+       {
+        "id": "c1i2",
+        "kind": "plan_short_gives",
+        "text": "Fast 9 đang thiếu 11 vàng, lõi này cho tướng, không phải vàng dùng ngay"
+       }
+      ],
+      "input_words": 62,
+      "max_words": 81
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_turn_hp_power",
+        "text": "Còn 76 Máu, Fast 9 nên thêm sức mạnh: giữ Máu và mạnh hơn khi đủ đội hình"
+       }
+      ],
+      "input_words": 18,
+      "max_words": 24
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "shi0",
+        "kind": "state_note_down",
+        "text": "Vì 53 vàng, Hàng Chờ Đấu Đôi xuống từ hạng 1 xuống hạng 3"
+       },
+       {
+        "id": "eci0",
+        "kind": "advice_econ_capped",
+        "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_xp_buy",
+        "text": "Còn 22 Kinh nghiệm lên cấp 8: 24 vàng, 6 lần mua"
+       }
+      ],
+      "input_words": 41,
+      "max_words": 54
+     }
+    },
+    "edge": {
+     "head": "Hàng Chờ Đấu Đôi hơn Ôm Tập Thể II",
+     "ideas": [
+      {
+       "id": "edi0",
+       "kind": "edge_why_core",
+       "text": "hợp trang bị của tướng chủ lực hơn"
+      }
+     ],
+     "level": "near",
+     "max_words": 13
+    }
+   },
+   "plan": "fast9",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n  \"context\": {\n    \"text\": \"Vì 53 vàng nên Hàng Chờ Đấu Đôi xuống từ hạng 1 xuống hạng 3, dù đã đủ lãi tối đa nên vàng dư cần dùng để lên cấp hoặc làm mới, với 22 Kinh nghiệm lên cấp 8 cần 24 vàng tức 6 lần mua.\",\n    \"ids\": [\"shi0\", \"eci0\", \"eci1\"]\n  },\n  \"cards\": [\n    {\n      \"slot\": 0,\n      \"text\": \"Còn 76 Máu, Fast 9 nên thêm sức mạnh để giữ Máu và mạnh hơn khi đủ đội hình.\",\n      \"ids\": [\"c0i0\"]\n    },\n    {\n      \"slot\": 1,\n      \"text\": \"Lõi cho chọn Găng Đấu Tập là mảnh còn thiếu để ghép Áo Choàng Bóng Tối, Cuồng Đao Guinsoo và Áo Choàng Thủy Ngân cho Bụi Gai Đỏ, nhưng Fast 9 đang thiếu 11 vàng mà lõi này cho tướng chứ không phải vàng dùng ngay, dù vẫn cần thêm sức mạnh để giữ Máu và mạnh hơn khi đủ đội hình với 76 Máu còn lại.\",\n      \"ids\": [\"c1i0\", \"c1i1\", \"c1i2\"]\n    },\n    {\n      \"slot\": 2,\n      \"text\": \"Còn 76 Máu, Fast 9 nên thêm sức mạnh để giữ Máu và mạnh hơn khi đủ đội hình.\",\n      \"ids\": [\"c2i0\"]\n    }\n  ],\n  \"edge\": {\n    \"tail\": \"vì hợp trang bị của tướng chủ lực hơn.\",\n    \"ids\": [\"edi0\"]\n  }\n}"
+   ],
+   "repaired": false,
+   "stage": "4-2",
+   "video": "dat_01",
+   "violations": []
+  },
+  "fe2cfe567111e4aa9741aeac9f6675fc64f8ff78": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx",
+    "edge"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "core_missing_piece",
+     "econ_early_later",
+     "econ_gold_poor",
+     "fit_yes_eco"
+    ],
+    "c1": [
+     "base_tier_s",
+     "fit_needs_eco_min",
+     "tempo_hp",
+     "tempo_stack_time"
+    ],
+    "c2": [
+     "econ_early_round",
+     "econ_gold_poor",
+     "fit_yes_eco_types",
+     "tempo_hp",
+     "tempo_round_time"
+    ],
+    "cx": [
+     "advice_econ_hold",
+     "advice_level_target"
+    ],
+    "edge": [
+     "edge_why_core"
+    ]
+   },
+   "latency_ms": 2670.4,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0",
+       "c0i1",
+       "c0i2",
+       "c0i3"
+      ],
+      "slot": 0,
+      "text": "Lõi cho chọn Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ, hợp Fast 9 vì hướng này được chấm ưu tiên lõi kinh tế, dù lõi kinh tế mạnh nhưng phần lớn giá trị đến khi lên cấp 9 trong khi đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2",
+       "c1i3"
+      ],
+      "slot": 1,
+      "text": "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9 nhưng lõi này không cho vàng, dù vậy còn 100 Máu nên đủ thời gian để lõi tích lũy dần phát huy, lại là bậc S theo chuyên gia, lõi rất mạnh"
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2",
+       "c2i3",
+       "c2i4"
+      ],
+      "slot": 2,
+      "text": "Hợp Fast 9 vì lõi cho vàng, đúng thứ hướng này cần và là lõi kinh tế mạnh trả vàng đầu mỗi giai đoạn, còn sớm nên nhận được nhiều lần, dẫu đang chỉ 0 vàng lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất với 100 Máu và lõi trả đều đầu mỗi giai đoạn, lấy sớm thì nhận được nhiều lần hơn"
+     }
+    ],
+    "context": {
+     "ids": [
+      "eci0",
+      "eci1"
+     ],
+     "text": "Nên lên cấp 4 quanh vòng 2-1 và giữ vàng tới mốc 50 để ăn đủ lãi"
+    },
+    "edge": {
+     "ids": [
+      "edi0"
+     ],
+     "tail": "vì hợp trang bị của tướng chủ lực hơn"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "core_missing_piece",
+        "text": "Lõi cho chọn Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ"
+       },
+       {
+        "id": "c0i1",
+        "kind": "fit_yes_eco",
+        "text": "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế"
+       },
+       {
+        "id": "c0i2",
+        "kind": "econ_early_later",
+        "text": "Lõi kinh tế mạnh, nhưng phần lớn giá trị đến khi lên cấp 9"
+       },
+       {
+        "id": "c0i3",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
+       }
+      ],
+      "input_words": 69,
+      "max_words": 90
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "fit_needs_eco_min",
+        "text": "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng"
+       },
+       {
+        "id": "c1i1",
+        "kind": "tempo_hp",
+        "text": "Còn 100 Máu"
+       },
+       {
+        "id": "c1i2",
+        "kind": "tempo_stack_time",
+        "text": "đủ thời gian để lõi tích lũy dần phát huy"
+       },
+       {
+        "id": "c1i3",
+        "kind": "base_tier_s",
+        "text": "Bậc S theo chuyên gia, lõi rất mạnh"
+       }
+      ],
+      "input_words": 40,
+      "max_words": 52
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_yes_eco_types",
+        "text": "Hợp Fast 9: lõi cho vàng, đúng thứ hướng này cần"
+       },
+       {
+        "id": "c2i1",
+        "kind": "econ_early_round",
+        "text": "Lõi kinh tế mạnh, trả vàng đầu mỗi giai đoạn, còn sớm nên nhận được nhiều lần"
+       },
+       {
+        "id": "c2i2",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
+       },
+       {
+        "id": "c2i3",
+        "kind": "tempo_hp",
+        "text": "Còn 100 Máu"
+       },
+       {
+        "id": "c2i4",
+        "kind": "tempo_round_time",
+        "text": "lõi trả đều đầu mỗi giai đoạn, lấy sớm thì nhận được nhiều lần hơn"
+       }
+      ],
+      "input_words": 60,
+      "max_words": 78
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "eci0",
+        "kind": "advice_level_target",
+        "text": "Nên lên cấp 4 quanh vòng 2-1"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_econ_hold",
+        "text": "Giữ vàng tới mốc 50 để ăn đủ lãi"
+       }
+      ],
+      "input_words": 16,
+      "max_words": 21
+     }
+    },
+    "edge": {
+     "head": "Hơn Cơn Khát Vàng",
+     "ideas": [
+      {
+       "id": "edi0",
+       "kind": "edge_why_core",
+       "text": "hợp trang bị của tướng chủ lực hơn"
+      }
+     ],
+     "level": "near",
+     "max_words": 13
+    }
+   },
+   "plan": "fast9",
+   "prompt_version": "v4",
+   "raw": [
+    "{\"context\":{\"text\":\"Nên lên cấp 4 quanh vòng 2-1 và giữ vàng tới mốc 50 để ăn đủ lãi\",\"ids\":[\"eci0\",\"eci1\"]},\"cards\":[{\"slot\":0,\"text\":\"Lõi cho chọn Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ, hợp Fast 9 vì hướng này được chấm ưu tiên lõi kinh tế, dù lõi kinh tế mạnh nhưng phần lớn giá trị đến khi lên cấp 9 trong khi đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất\",\"ids\":[\"c0i0\",\"c0i1\",\"c0i2\",\"c0i3\"]},{\"slot\":1,\"text\":\"Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9 nhưng lõi này không cho vàng, dù vậy còn 100 Máu nên đủ thời gian để lõi tích lũy dần phát huy, lại là bậc S theo chuyên gia, lõi rất mạnh\",\"ids\":[\"c1i0\",\"c1i1\",\"c1i2\",\"c1i3\"]},{\"slot\":2,\"text\":\"Hợp Fast 9 vì lõi cho vàng, đúng thứ hướng này cần và là lõi kinh tế mạnh trả vàng đầu mỗi giai đoạn, còn sớm nên nhận được nhiều lần, dẫu đang chỉ 0 vàng lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất với 100 Máu và lõi trả đều đầu mỗi giai đoạn, lấy sớm thì nhận được nhiều lần hơn\",\"ids\":[\"c2i0\",\"c2i1\",\"c2i2\",\"c2i3\",\"c2i4\"]}],\"edge\":{\"tail\":\"vì hợp trang bị của tướng chủ lực hơn\",\"ids\":[\"edi0\"]}}"
    ],
    "repaired": false,
    "stage": "2-1",

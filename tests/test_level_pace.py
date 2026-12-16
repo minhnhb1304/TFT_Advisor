@@ -1,4 +1,4 @@
-"""Nhip len cap chuan: MOT nguon (config tuning.tempo_fit.level_milestones), diem va chu cung mot moc."""
+"""Nhip len cap chuan: MOT nguon (config tuning.tempo_fit.level_ups), diem va chu cung mot moc."""
 
 from __future__ import annotations
 
@@ -19,43 +19,44 @@ def state(stage: str, level: int, **kw) -> GameState:
     return GameState(stage=stage, level=level, hp=90, **kw)
 
 
-def test_milestones_are_the_measured_ones() -> None:
-    """2-1 cap 4, 3-2 cap 5, 4-2 cap 7 (so do van that cua nguoi choi); 5-1 cap 8, 6-1 cap 9 giu nhu cu."""
-    at = level_pace.level_milestone
-    assert [at(2, 1), at(2, 5), at(3, 1), at(3, 2), at(4, 1), at(4, 2), at(5, 1), at(6, 1)] == [4, 4, 4, 5, 5, 7, 8, 9]
+def test_round_start_levels_are_the_measured_ones() -> None:
+    """Cap DAU vong (man chon loi) suy ra tu bang vong len cap; khop 7/7 moc do duoc o video dev."""
+    at = level_pace.round_start_level
+    assert [at(2, 1), at(2, 5), at(3, 2), at(3, 5), at(4, 1), at(4, 2), at(4, 5), at(5, 1)] == [3, 4, 5, 6, 7, 7, 8, 8]
     assert at(1, 4) == 3
 
 
 def test_config_is_the_only_copy() -> None:
     raw = yaml.safe_load(open("config/scoring_weights.yaml", encoding="utf-8"))["tuning"]["tempo_fit"]
-    assert "level_pace" not in raw
-    assert level_pace.shipped_milestones() == level_pace.parse(raw["level_milestones"])
-    assert TempoFitScorer(CONFIG).milestones == level_pace.shipped_milestones()
-    assert TempoFitScorer(ScoringConfig.default()).milestones == level_pace.shipped_milestones()
-    assert not hasattr(state_effect, "NEUTRAL_LEVEL_PACE")
-    # Loi khuyen len cap doc cung bang (giai doan 2-5).
-    assert rules_engine.LEVEL_TARGETS == {2: (4, "2-1"), 3: (5, "3-2"), 4: (7, "4-2"), 5: (8, "5-1")}
+    assert "level_pace" not in raw and "level_milestones" not in raw
+    assert level_pace.shipped_level_ups()["fast"] == level_pace.parse(raw["level_ups"]["fast"])
+    assert TempoFitScorer(CONFIG).level_ups == level_pace.shipped_level_ups()["fast"]
+    assert TempoFitScorer(ScoringConfig.default()).level_ups == level_pace.shipped_level_ups()["fast"]
+    assert not hasattr(state_effect, "NEUTRAL_LEVEL_PACE") and not hasattr(rules_engine, "LEVEL_TARGETS")
+    assert not hasattr(level_pace, "HOLD_ROUND")
+    assert set(raw["level_ups"]) == {"fast", "reroll1", "reroll2", "reroll3"}
 
 
-def test_level_4_at_2_1_is_on_pace_so_no_slow_phrase() -> None:
-    scorer = TempoFitScorer(CONFIG)
-    on_pace = scorer("DA_X", FEAT, state("2-1", 4))
-    assert on_pace.detail["pace_delta"] == 0 and "chậm" not in on_pace.reason
+def test_level_up_rounds_gold_and_deadline() -> None:
+    assert level_pace.level_up_at(2, 1) == level_pace.LevelUp(4, "")
+    assert level_pace.level_up_at(3, 2) == level_pace.LevelUp(6, "40–50")
+    assert level_pace.level_up_at(3, 5) == level_pace.LevelUp(7, "40")
+    assert level_pace.level_up_at(3, 3) is None
+    assert level_pace.deadline() == level_pace.Deadline((4, 1), 7, 50)
 
 
-def test_level_3_at_2_1_is_deliberate_hold_not_slow() -> None:
-    """2-1 cap 3 la co y giu vang/Reroll: khong chu "cham cap" (the + cau trang thai); diem giu nguyen."""
+def test_level_3_at_2_1_is_on_pace() -> None:
+    """2-1 vao o cap 3 (9/9 video): khong cham, khong cong cap bach, khong chu "cham cap"."""
     scorer = TempoFitScorer(CONFIG)
     comp = scorer("DA_X", FEAT, state("2-1", 3))
-    assert comp.detail["pace_delta"] == round(scorer.pace_weight, 3) and "chậm" not in comp.reason
+    assert comp.detail["pace_delta"] == 0 and "chậm" not in comp.reason
     assert level_pace.pace_gap(2, 1, 3) == 0 and level_pace.pace_gap(2, 2, 3) == 1
     assert "level" not in state_effect._notable(state("2-1", 3))
-    assert level_pace.level_milestone(2, 1) == 4          # moc cho loi khuyen len cap van la cap 4
 
 
 def test_slow_phrase_and_score_use_the_same_gap() -> None:
     scorer = TempoFitScorer(CONFIG)
-    for stage, level, gap in (("2-2", 3, 1), ("3-2", 3, 2), ("4-2", 5, 2), ("4-1", 4, 1)):
+    for stage, level, gap in (("2-5", 3, 1), ("3-2", 3, 2), ("4-2", 5, 2), ("4-1", 6, 1)):
         comp = scorer("DA_X", FEAT, state(stage, level))
         assert f"chậm {gap} cấp" in comp.reason, (stage, level)
         assert comp.detail["pace_delta"] == round(scorer.pace_weight * min(gap, 2), 3)
@@ -63,8 +64,28 @@ def test_slow_phrase_and_score_use_the_same_gap() -> None:
 
 def test_state_effect_neutral_level_follows_the_same_milestone() -> None:
     assert state_effect.neutral_state(state("3-2", 3)).level == 5
+    assert state_effect.neutral_state(state("2-1", 3)).level == 3
     assert "level" in state_effect._notable(state("3-2", 3))
-    assert "level" not in state_effect._notable(state("2-1", 4))
+    assert "level" not in state_effect._notable(state("3-2", 5))
+
+
+def level_advice(stage: str, level: int):
+    return rules_engine.EconomyRules._level_advice(state(stage, level))
+
+
+def test_level_advice_names_this_rounds_level_up_and_the_deadline() -> None:
+    a = level_advice("2-1", 3)
+    assert "cấp 4" in a.message and "mua kinh nghiệm 1 lần" in a.message and a.message.kind == "advice_level_up"
+    a = level_advice("3-2", 5)
+    assert str(a.message) == "Nên lên cấp 6 ở vòng này, giữ 40–50 vàng"
+    assert "cấp 7" in level_advice("3-5", 6).message and "giữ 40 vàng" in level_advice("3-5", 6).message
+    late = level_advice("3-6", 6)
+    assert late.message.kind == "advice_level_deadline"
+    assert str(late.message) == "Muộn nhất 4-1 phải lên cấp 7 và còn 50 vàng"
+    assert level_advice("3-6", 7).message.kind == "advice_level_ok"
+    assert level_advice("3-2", 6).message.kind == "advice_level_ok"
+    assert level_advice("3-3", 4).message.kind == "advice_level_catchup"
+    assert level_advice("1-3", 2).message.kind == "advice_level_none"
 
 
 def test_reroll_score_does_not_count_low_level_as_slow() -> None:
@@ -72,7 +93,9 @@ def test_reroll_score_does_not_count_low_level_as_slow() -> None:
     from src.decision.augment_advisor import AugmentChoice
     table = FeatureTable({"DA_X": FEAT})
     advisor = AugmentAdvisor(table, config=CONFIG)
-    low, ok = state("3-2", 3), state("3-2", 5)
+    # Du vang (60 >= moc 50): thieu vang thi calm_tempo bo dung phan cap bach nay, hai tong bang nhau
+    # (truoc day test chi "khac" nho sai so dau phay dong).
+    low, ok = state("3-2", 3, gold=60), state("3-2", 5, gold=60)
     choices = [AugmentChoice(["DA_X"])]
 
     def totals(st):

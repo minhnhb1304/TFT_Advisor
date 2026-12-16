@@ -162,6 +162,9 @@ def compare_parts(ranking: Any, gap: float, parts: dict[str, float], *, plan_lab
     first, second = entries[0], entries[1]
     runner = display_name(second)
     if gap < close:
+        if _hp_tradeoff(first, second):
+            return [part("edge_close_tradeoff", f"Gần ngang {runner} — còn nhiều Máu nên lõi cho sức mạnh ngay "
+                         "hay lõi tích lũy đều được, tùy hướng bạn chọn", runner=runner)]
         return [part("edge_close", f"Gần ngang {runner} — chọn theo đội hình của bạn", runner=runner)]
     far_lead = gap >= far
     out = [part("edge_lead_far" if far_lead else "edge_lead_near", f"{'Hơn hẳn' if far_lead else 'Hơn'} {runner}",
@@ -177,6 +180,20 @@ def compare_parts(ranking: Any, gap: float, parts: dict[str, float], *, plan_lab
         worst = min(losses, key=lambda kv: kv[1])[0]
         out.append(part(f"edge_trade_{worst}", TRADE_WORDS[worst]))
     return out
+
+
+def _hp_tradeoff(first: Any, second: Any) -> bool:
+    """Hai the sat diem, nhieu Mau (tempo khong cap bach, Mau doc duoc) va mot the cho ngay, mot the cong don:
+    khong lua chon nao sai, tuy tham vong / huong (nguoi choi 2026-12-16). Diem lech thi van noi theo diem."""
+    tempos = []
+    for entry in (first, second):
+        comp = entry.components.get("tempo_fit")
+        if comp is None or comp.detail.get("urgency", 1.0) > 0:
+            return False
+        if not any(p.kind == "tempo_hp" for p in getattr(comp.reason, "parts", ())):
+            return False
+        tempos.append(comp.detail.get("tempo") == "immediate")
+    return tempos[0] != tempos[1]
 
 
 def with_subject(name: str, edge: str) -> str:
@@ -220,6 +237,9 @@ def _lead_reason(lead: str, first: Any, second: Any, runner: str, plan_label: st
     if lead == "off_damage":
         return part("edge_why_off_damage", f"{runner} không hợp loại sát thương của đội hình", runner=runner)
     if lead == "off_plan":
+        off = second.components.get("off_plan")
+        if off is not None and (off.detail or {}).get("flex"):
+            return part("edge_why_off_plan", f"{runner} là lõi ngẫu nhiên, hợp người chưa chốt bài", runner=runner)
         return part("edge_why_off_plan", f"{runner} dành cho hướng khác", runner=runner)
     if lead == "plan":
         idea = _strip_plan(_first_idea(first, "plan_fit"))

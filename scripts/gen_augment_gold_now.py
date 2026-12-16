@@ -65,6 +65,7 @@ MANUAL = {
     "DA_NestingAnvils": (6, "tay: 6 vàng sau khi mở 2 anvil (mở ngay trong vòng)"),
     "DA_NestingAnvilsPlus": (8, "tay: 8 vàng sau khi mở 2 anvil (mở ngay trong vòng)"),
     "DA_LoadedDice": (4, "tay: xúc xắc kỳ vọng 3,5 + đồng xu 0,5 = 4"),
+    "DA_FeelingLucky": (14, "tay: kỳ vọng: 12 + nửa đồng xu 4 = 14"),
 }
 
 

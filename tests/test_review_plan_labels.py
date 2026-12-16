@@ -186,7 +186,7 @@ EXPECTED_GOLD_NOW = {
     # chuyen gia tra loi 2026-12-06: tuong 3 sao "mua tiep theo" khong tinh (giu, khong ban); vang sau khi mo
     # anvil = ngay; tung dong xu khong tinh; roll ngau nhien = tich luy; 2 sao 2-5 vang ban 3c-1
     "Construct a Companion": 2, "Forge A Friend": 5, "Nesting Anvils": 6, "Nesting Anvils+": 8,
-    "Feeling Lucky": 12, "Prismatic Ticket": 0, "Champ Delivery+": 9, "Champ Delivery++": 12, "Kick Start": 6,
+    "Feeling Lucky": 14, "Prismatic Ticket": 0, "Champ Delivery+": 9, "Champ Delivery++": 12, "Kick Start": 6,
 }
 
 

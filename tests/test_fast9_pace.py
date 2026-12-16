@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -25,7 +26,7 @@ ECO = AugmentFeature(api_name="ECO", name="Eco", category="econ", categories=["e
 COMBAT = AugmentFeature(api_name="COMBAT", name="Combat", category="combat", categories=["combat"],
                         tempo="immediate")
 HELD_ECO = AugmentFeature(api_name="HELD", name="Held", category="econ", categories=["econ"],
-                          econ_value=2, econ_type=["gold"])
+                          econ_value=3, econ_type=["gold"])
 
 
 def state(gold: int, hp: int = 60) -> GameState:
@@ -33,15 +34,18 @@ def state(gold: int, hp: int = 60) -> GameState:
     return GameState(stage="4-2", level=8, xp=0, xp_needed=68, gold=gold, hp=hp)
 
 
-def fit(feature: AugmentFeature, s: GameState, held: int = 0, plan: str = "fast9", gold_now: int = 0):
-    return PlanFitScorer(SETTINGS)(feature.api_name, feature, s, PLANS[plan], held=[HELD_ECO] * held,
-                                   gold_now=gold_now)
+def fit(feature: AugmentFeature, s: GameState, held: int = 0, plan: str = "fast9", gold_now: int = 0,
+        tiers: tuple[int, ...] = ()):
+    """`held` loi eco bac vang (2 diem) hoac `tiers` = bac tung loi eco da cam."""
+    eco = [replace(HELD_ECO, tier=t) for t in tiers] or [replace(HELD_ECO, tier=2)] * held
+    return PlanFitScorer(SETTINGS)(feature.api_name, feature, s, PLANS[plan], held=eco, gold_now=gold_now)
 
 
 def test_committed_fast9_rule_values():
     f9 = PLANS["fast9"]
     assert f9.eco_min == 1 and f9.pace == (10, 20)
-    assert f9.combat_turn.eco_cap == 2 and f9.combat_turn.hp_above == 70 and f9.combat_turn.hp_stage == 4
+    assert f9.combat_turn.eco_cap == 3.5 and f9.combat_turn.tier_points == {1: 1, 2: 2, 3: 3}
+    assert f9.combat_turn.hp_above == 70 and f9.combat_turn.hp_stage == 4
     assert SETTINGS.shortage_min == 10
 
 
@@ -58,7 +62,7 @@ def test_unread_gold_is_half_slow_and_plans_without_pace_keep_old_behaviour():
 
 def test_no_eco_held_keeps_eco_priority_even_on_pace():
     assert fit(ECO, state(38)).score > 0.5
-    assert "cần ít nhất 1 lõi kinh tế" in fit(COMBAT, state(38)).reason
+    assert "nên có ít nhất 1 lõi kinh tế" in fit(COMBAT, state(38)).reason
 
 
 def test_one_eco_held_eco_counts_only_when_behind():
@@ -74,6 +78,15 @@ def test_two_eco_held_turns_to_combat_only_on_pace():
     assert "nên thêm sức mạnh" in on.reason
     assert "cần thêm sức mạnh giao tranh" not in on.reason          # khong lap cau cua luat no suc manh
     assert "nên thêm sức mạnh" not in behind.reason
+
+
+@pytest.mark.parametrize("tiers,turns", [((1, 1), False), ((1, 2), False), ((3,), False), ((2, 2), True),
+                                         ((3, 1), True)])
+def test_held_econ_by_tier_turns_to_combat_from_3_5(tiers, turns):
+    """Nguoi choi 2026-12-16: bac 1 / vang 2 / KC 3; held_econ = bac x econ_value / 3 (econ_value 3); 1 moc 3,5, het vung phan van."""
+    on = fit(COMBAT, state(38), tiers=tiers)
+    assert (on.score > 0.5) is turns
+    assert ("nên thêm sức mạnh" in on.reason) is turns
 
 
 def test_high_hp_at_4_2_turns_to_combat_on_pace():

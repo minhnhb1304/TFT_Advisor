@@ -98,6 +98,15 @@ def test_offer_rounds_split_plus_variants(bank):
     assert tracker.observe(frame(["A", "D", "B"]), 5) == "C"
 
 
+def test_not_live_candidate_is_dropped(bank):
+    """C live=false (khong con trong game) va thieu luot chao: icon khop B/C nhu nhau van chot B."""
+    tracker = HeldAugmentTracker(bank, offer_rounds={"B": ["2-1"]}, not_live={"C"})
+    tracker.held = ["A", "D"]
+    bank._cache["C"] = bank.get("B")
+    tracker.offer_seen(["B", "C"], "2-1", t=0)
+    assert tracker.observe(frame(["A", "D", "B"]), 5) == "B"
+
+
 def test_missed_picks_are_padded_with_unknown(bank):
     """Mo app giua van: dai da co 2 icon, loi moi van ghi duoc, hai o truoc la None."""
     tracker = HeldAugmentTracker(bank)

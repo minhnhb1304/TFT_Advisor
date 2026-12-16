@@ -26,11 +26,10 @@ REROLL = PlanProfile("reroll", "Reroll", econ_type={"xp": -0.20}, routes=("rerol
 SILENT = PlanProfile("silent", "Không ý kiến")
 
 
-def advisor(*plans: PlanProfile, debt_bonus: float = 0.05) -> AugmentAdvisor:
+def advisor(*plans: PlanProfile) -> AugmentAdvisor:
     config = ScoringConfig.default()
     config.tuning["plan_fit"] = {
         "weight": 0.15,
-        "debt_bonus": debt_bonus,
         "plans": {
             p.key: {"label": p.label, "eco": p.eco, "power": p.power, "econ_type": p.econ_type,
                     "routes": list(p.routes), "push_hp": p.push_hp, "push_hint": p.push_hint}
@@ -74,38 +73,12 @@ def test_reroll_plan_dislikes_xp():
     assert fit.score < 0.5
 
 
-def test_held_eco_is_power_debt_for_combat():
-    """3 eco phai full bai moi manh -> loi eco da cam lam loi combat dang gia hon."""
-    scorer = PlanFitScorer(PlanSettings(debt_bonus=0.05))
-    none = scorer("COMBAT", COMBAT, state(), SILENT, held=[])
-    two = scorer("COMBAT", COMBAT, state(), SILENT, held=[ECO, XP])
-    assert two.score == pytest.approx(none.score + 0.10)
-    assert two.detail["debt"] == 2
-    # Loi eco khong duoc cong khi da nang eco.
-    assert scorer("ECO", ECO, state(), SILENT, held=[ECO]).detail["debt_delta"] == 0
-
-
-def test_held_combat_springboard_makes_eco_worth_more():
-    """Co loi combat lam ban dap -> can tien len full bai (minh_06 4-2)."""
-    scorer = PlanFitScorer(PlanSettings(debt_bonus=0.05))
-    assert scorer("ECO", ECO, state(), SILENT, held=[COMBAT]).score == pytest.approx(0.55)
-    assert scorer("COMBAT", COMBAT, state(), SILENT, held=[COMBAT]).detail["debt_delta"] == 0
-    # Mot eco + mot combat: can bang, khong ai duoc cong.
-    balanced = [ECO, COMBAT]
-    assert scorer("ECO", ECO, state(), SILENT, held=balanced).detail["debt_delta"] == 0
-    assert scorer("COMBAT", COMBAT, state(), SILENT, held=balanced).detail["debt_delta"] == 0
-
-
-def test_two_combat_held_stacks_combat_unless_short_of_gold():
-    """Cam 2 combat: du kinh te -> them combat; thieu tien (bang can cua huong, HUD) -> eco (2026-11-18)."""
-    scorer = PlanFitScorer(PlanSettings(debt_bonus=0.05))
-    needy = PlanProfile.from_config("needy", {"need": {3: {"gold": 50}}})
-    held = [COMBAT, COMBAT]
-    assert scorer("COMBAT", COMBAT, state(), SILENT, held=held).detail["debt_delta"] == pytest.approx(0.10)
-    assert scorer("ECO", ECO, state(), SILENT, held=held).detail["debt_delta"] == 0
-    assert scorer("ECO", ECO, state(gold=30), needy, held=held).detail["debt_delta"] == pytest.approx(0.10)
-    assert scorer("COMBAT", COMBAT, state(gold=30), needy, held=held).detail["debt_delta"] == 0
-    assert scorer("COMBAT", COMBAT, state(gold=60), needy, held=held).detail["debt_delta"] == pytest.approx(0.10)
+def test_held_mix_no_longer_scores_power_debt():
+    """Luat "no suc manh" da bo (audit-scoring cau 8, 2026-12-16): loi da cam khong doi diem huong trung tinh."""
+    scorer = PlanFitScorer(PlanSettings())
+    for held in ([], [ECO, XP], [COMBAT], [COMBAT, COMBAT], [ECO, COMBAT]):
+        for api, feat in (("ECO", ECO), ("COMBAT", COMBAT)):
+            assert scorer(api, feat, state(), SILENT, held=held).score == pytest.approx(0.5)
 
 
 def test_need_and_shortage_rule_survive_stage_override():

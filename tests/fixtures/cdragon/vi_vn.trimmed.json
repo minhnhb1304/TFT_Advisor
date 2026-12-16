@@ -561,7 +561,9 @@
     "Gold": 2.0,
     "{66816927}": 4.0
    },
-   "associatedTraits": [],
+   "associatedTraits": [
+    "DA_18_Blossom"
+   ],
    "isAugment": true
   },
   {
@@ -2365,7 +2367,9 @@
     "Gold": 2.0,
     "{66816927}": 8.0
    },
-   "associatedTraits": [],
+   "associatedTraits": [
+    "DA_18_Blossom"
+   ],
    "isAugment": true
   },
   {
@@ -3061,7 +3065,7 @@
     "DA_FloraFatalis18"
    ],
    "isAugment": true,
-   "live": null
+   "live": false
   }
  ],
  "setData": [

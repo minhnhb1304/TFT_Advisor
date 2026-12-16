@@ -216,6 +216,17 @@ def test_offer_round_picks_the_plus_member_without_a_full_read() -> None:
 
 
 @needs_index
+def test_not_live_member_leaves_the_family() -> None:
+    """Thuc Vat Hap Thu+ live=false (khong co trong 18.6): ban goc chao 2-1, ban + thieu luot chao -> chi con ban goc."""
+    reader, full_calls = _ocr_reader(["Thực Vật Hấp Thụ"], ["mô tả"])
+    reader.offer_rounds = {"DA_18_FloraFatalisAugment": ["2-1", "3-2"]}
+    reader.not_live = frozenset({"DA_18_FloraFatalisAugmentPlus"})
+    card = reader.read_slot(BIG, 0, stage="2-1")
+    assert card.api_names == ("DA_18_FloraFatalisAugment",)
+    assert full_calls == []
+
+
+@needs_index
 def test_icon_colour_picks_the_numeral_member() -> None:
     """Rec doc 'III' thanh 'II'; ca ba cung chao 3-2, bac kim cuong chot III."""
     reader, full_calls = _family_reader(["Phước Lành Vũ Trụ II"])

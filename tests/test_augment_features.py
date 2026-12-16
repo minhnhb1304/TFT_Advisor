@@ -270,8 +270,9 @@ def test_tier_comes_from_the_catalog_ladder(table, locale) -> None:
 
 
 def test_trait_affinity_matches_measured_count(table) -> None:
-    """Do duoc: dung 20/258 augment co associatedTraits, va van ban khong them cai nao."""
-    assert sum(1 for f in table.features.values() if f.trait_affinity) == 20
+    """Do duoc: 20/258 augment co associatedTraits cua CDragon + 2 Tinh Linh Hoan Tien gan Hoa Linh
+    (data/augment_overrides.json `associated_traits`, nguoi choi 2026-12-16); van ban khong them cai nao."""
+    assert sum(1 for f in table.features.values() if f.trait_affinity) == 22
 
 
 def test_trait_count_reward_matches_audited_set(table) -> None:

@@ -668,6 +668,10 @@ class FeatureTable:
         """
         return self.features.get(api_name)
 
+    def not_live(self) -> frozenset[str]:
+        """Loi live=false (khong con trong game): khong bao gio duoc chao, bo dao doc the/icon loai ra."""
+        return frozenset(a for a, f in self.features.items() if f.live is False)
+
     @classmethod
     def load(cls, path: str | Path) -> "FeatureTable":
         """Nap tu data/augment_features.json."""

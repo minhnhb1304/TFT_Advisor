@@ -25,7 +25,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable, Sequence
+from typing import Collection, Iterable, Sequence
 
 import cv2
 import numpy as np
@@ -248,8 +248,10 @@ class HeldAugmentTracker:
         bank: IconBank | None = None,
         offer_rounds: dict[str, Sequence[str]] | None = None,
         tiers: dict[str, int] | None = None,
+        not_live: Collection[str] = (),
     ) -> None:
         self.bank = bank or IconBank()
+        self.not_live = frozenset(not_live)       # live=false: khong bao gio duoc chao
         self.offer_rounds = offer_rounds or {}
         self.tiers = tiers or {}
         self.held: list[str | None] = []          # moi icon tren dai, ke ca loi tang
@@ -289,7 +291,8 @@ class HeldAugmentTracker:
             self.closed = False
 
     def _filter_round(self, candidates: tuple[str, ...], stage: str) -> tuple[str, ...]:
-        kept = tuple(c for c in candidates if stage in (self.offer_rounds.get(c) or (stage,)))
+        kept = tuple(c for c in candidates
+                     if c not in self.not_live and stage in (self.offer_rounds.get(c) or (stage,)))
         return kept or candidates
 
     def _close(self, pick: str | None, icons: list[str | None], strip_count: int) -> None:

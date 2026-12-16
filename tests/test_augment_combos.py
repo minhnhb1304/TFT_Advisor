@@ -173,27 +173,33 @@ def test_crafted_crafting_after_component_giver_gains_nothing(table, features):
     assert effect(table, features, "DA_CraftedCrafting", ["DA_CaretakersFavor"]).delta == 0
 
 
-def test_two_components_beat_one_completed_item_only_with_crafted_crafting():
-    """Vi du cua nguoi choi: cam Crafted Crafting thi 2 manh > 1 do hoan chinh, ke ca trang tay."""
+def test_two_components_beat_one_completed_item_more_with_crafted_crafting():
+    """2 manh ngau nhien (2 x 0.9) > 1 do ghep ngau nhien (2 x 0.8) ke ca khong co loi nao
+    (audit-scoring cau 4, nguoi dung giu (a) 2026-12-16); cam Crafted Crafting thi khoang cach rong them."""
     from src.decision.augment_advisor import AugmentAdvisor
     from src.decision.scoring import ScoringConfig
     from src.game_state.models import GameState
 
     real = FeatureTable.load(ROOT / "data/augment_features.json")
 
-    def item(api: str, grant: str) -> AugmentFeature:
+    def item(api: str, grants: list[str]) -> AugmentFeature:
         return AugmentFeature(api_name=api, name=api, tier=2, category="item", categories=["item"],
-                              item_grants=[grant])
+                              item_grants=grants)
 
     table = FeatureTable({"DA_CraftedCrafting": real.get("DA_CraftedCrafting"),
-                          "COMP": item("COMP", "AnyComponent"), "FULL": item("FULL", "CompletedItem")})
+                          "COMP": item("COMP", ["AnyComponent", "AnyComponent"]),
+                          "FULL": item("FULL", ["CompletedItem"])})
     engine = AugmentAdvisor(table, config=ScoringConfig.load(ROOT / "config/scoring_weights.yaml"),
                             combos=ComboTable.load(COMBOS))
-    for held in ([], ["DA_CraftedCrafting"]):
-        for comps in ([], ["BFSword", "ChainVest", "Spatula"]):
+    for comps in ([], ["BFSword", "ChainVest", "Spatula"]):
+        gaps = []
+        for held in ([], ["DA_CraftedCrafting"]):
             state = GameState(stage="3-2", gold=30, hp=80, augments=held, item_components=comps)
-            top = engine.rank_by_plan(["COMP", "FULL"], state).top_for("fast8")
-            assert top == ("COMP" if held else "FULL"), (held, comps)
+            ranking = engine.rank_by_plan(["COMP", "FULL"], state).rankings["fast8"]
+            assert ranking.top.api_name == "COMP", (held, comps)
+            totals = {e.api_name: e.total for e in ranking}
+            gaps.append(totals["COMP"] - totals["FULL"])
+        assert gaps[1] > gaps[0], (comps, gaps)
 
 
 def test_spatula_users_pair_with_spatula_givers(table, features):

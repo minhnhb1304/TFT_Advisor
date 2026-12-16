@@ -217,3 +217,14 @@ def test_detail_off_plan_together_with_off_damage_still_sums():
     assert abs(row.other) < 1e-9
     parts = plan_parts(NS(entries=[b, a], weights=weights), True, "F8")
     assert abs(sum(parts.values()) - (b.total - a.total)) < 1e-9 and "lệch hướng lõi" in parts
+
+
+def test_flex_reason_when_penalised_on_every_plan():
+    # Khong nhom + tru o ca 3 huong (nhom Van Menh) -> cau "loi ngau nhien"; thieu 1 huong -> cau cu.
+    every = {"labels": {"BDAY": {"group": "none", "penalty_by_plan": {"fast9": 0.3, "fast8": 0.3, "reroll": 0.3}}}}
+    some = {"labels": {"BDAY": {"group": "none", "penalty_by_plan": {"fast9": 0.3, "fast8": 0.3}}}}
+    for labels, flex in ((every, True), (some, False)):
+        ranking = engine(labels).rank_by_plan(OFFER, state()).rankings["fast8"]
+        comp = next(e for e in ranking.entries if e.api_name == "BDAY").components[OFF_PLAN]
+        assert comp.detail["flex"] is flex
+        assert ("lõi ngẫu nhiên, hợp người chưa chốt bài" in str(comp.reason)) is flex

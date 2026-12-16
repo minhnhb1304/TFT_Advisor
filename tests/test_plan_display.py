@@ -95,3 +95,19 @@ def test_plan_lines_carry_token_and_verdict_carries_band():
     scores = sorted((s.score for s in slots if s.score is not None), reverse=True)
     expect_close = (scores[0] - scores[1]) < 0.02
     assert (verdict.band == CLOSE) is expect_close
+
+
+def test_advisor_computes_reroll_per_plan_from_plan_scores():
+    bundle = advise()
+    assert set(bundle.reroll_by_plan) == set(bundle.plans.rankings)
+    assert set(bundle.to_dict()["reroll_by_plan"]) == set(bundle.plans.rankings)
+    for key, advice in bundle.reroll_by_plan.items():
+        # o de bam nam trong 3 the chao; DOI/CHON la mot trong hai
+        assert advice.action in ("PICK", "REROLL") and 0 <= advice.target_slot < len(OFFER)
+
+
+def test_advisor_has_no_plan_reroll_without_plans():
+    advisor = Advisor()
+    advisor.plan_settings = type(advisor.plan_settings)(enabled=False)
+    bundle = advisor.advise(GameState(stage="3-2"), OFFER)
+    assert bundle.reroll is not None and bundle.reroll_by_plan == {}

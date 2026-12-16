@@ -1986,6 +1986,179 @@
    "video": "minh_02",
    "violations": []
   },
+  "237124173e2d462defe8f27b48d75975bdc6e2de": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [
+    "c1"
+   ],
+   "first_failed": [
+    "c1"
+   ],
+   "first_try": false,
+   "first_violations": [
+    "G4 c1: tu cua tieu chi khong duoc trich: ['level'] | Đây là lõi bậc S theo chuyên gia rất mạnh, hợp Fast 8 vì cần"
+   ],
+   "kinds": {
+    "c0": [
+     "fit_yes_power"
+    ],
+    "c1": [
+     "base_tier_s",
+     "core_missing_piece",
+     "fit_yes_power"
+    ],
+    "c2": [
+     "core_missing_piece",
+     "fit_yes_power_main",
+     "item_grant",
+     "item_have_surplus"
+    ],
+    "cx": [
+     "advice_econ_capped",
+     "advice_xp_passive"
+    ],
+    "edge": []
+   },
+   "latency_ms": 5536.8,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0"
+      ],
+      "slot": 0,
+      "text": "Lõi này hợp Fast 8 vì hướng này cần sức mạnh giao tranh ngay."
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2"
+      ],
+      "slot": 1,
+      "text": "Đây là lõi bậc S theo chuyên gia rất mạnh, hợp Fast 8 vì cần sức mạnh giao tranh ngay và cung cấp Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Quyền Trượng Thiên Thần cùng Ngọn Giáo Shojin cho Zyra."
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2",
+       "c2i3"
+      ],
+      "slot": 2,
+      "text": "Lõi này hợp Fast 8 vì ưu tiên sức mạnh, tặng Búa Rèn Tạo Tác và Búa Rèn trang bị thành phần cùng 6 vàng, đồng thời cho chọn Kiếm B.F. để ghép Quyền Trượng Thiên Thần và Ngọn Giáo Shojin cho Zyra, dù bạn đang nhiều trang bị hơn thường lệ với 1 hoàn chỉnh và 6 thành phần."
+     }
+    ],
+    "context": {
+     "ids": [
+      "eci0",
+      "eci1"
+     ],
+     "text": "Bạn đã đủ lãi tối đa nên hãy dùng vàng dư để lên cấp hoặc làm mới, đồng thời vòng sau sẽ tự lên cấp 6 nhờ 2 Kinh nghiệm mỗi vòng nên không cần mua."
+    }
+   },
+   "passed": false,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_yes_power",
+        "text": "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay"
+       }
+      ],
+      "input_words": 11,
+      "max_words": 16
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "core_missing_piece",
+        "text": "Lõi cho Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Quyền Trượng Thiên Thần + Ngọn Giáo Shojin cho Zyra"
+       },
+       {
+        "id": "c1i1",
+        "kind": "fit_yes_power",
+        "text": "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay"
+       },
+       {
+        "id": "c1i2",
+        "kind": "base_tier_s",
+        "text": "Bậc S theo chuyên gia, lõi rất mạnh"
+       }
+      ],
+      "input_words": 40,
+      "max_words": 52
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "core_missing_piece",
+        "text": "Lõi cho chọn Kiếm B.F., đúng mảnh còn thiếu để ghép Quyền Trượng Thiên Thần + Ngọn Giáo Shojin cho Zyra"
+       },
+       {
+        "id": "c2i1",
+        "kind": "fit_yes_power_main",
+        "text": "Hợp Fast 8: lõi cho Búa Rèn trang bị thành phần và Búa Rèn Tạo Tác, hướng này ưu tiên sức mạnh"
+       },
+       {
+        "id": "c2i2",
+        "kind": "item_grant",
+        "text": "Tặng Búa Rèn Tạo Tác, mở xong được thêm Búa Rèn trang bị thành phần rồi 6 vàng"
+       },
+       {
+        "id": "c2i3",
+        "kind": "item_have_surplus",
+        "text": "bạn đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
+       }
+      ],
+      "input_words": 75,
+      "max_words": 98
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "eci0",
+        "kind": "advice_econ_capped",
+        "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_xp_passive",
+        "text": "Vòng sau tự lên cấp 6 nhờ 2 Kinh nghiệm mỗi vòng, không cần mua"
+       }
+      ],
+      "input_words": 30,
+      "max_words": 39
+     }
+    }
+   },
+   "plan": "fast8",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n  \"context\": {\n    \"text\": \"Bạn đã đủ lãi tối đa nên hãy dùng vàng dư để lên cấp hoặc làm mới, đồng thời vòng sau sẽ tự lên cấp 6 nhờ 2 Kinh nghiệm mỗi vòng nên không cần mua.\",\n    \"ids\": [\n      \"eci0\",\n      \"eci1\"\n    ]\n  },\n  \"cards\": [\n    {\n      \"slot\": 0,\n      \"text\": \"Lõi này hợp Fast 8 vì hướng này cần sức mạnh giao tranh ngay.\",\n      \"ids\": [\n        \"c0i0\"\n      ]\n    },\n    {\n      \"slot\": 1,\n      \"text\": \"Đây là lõi bậc S theo chuyên gia rất mạnh, hợp Fast 8 vì cần sức mạnh giao tranh ngay và cung cấp Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Quyền Trượng Thiên Thần cùng Ngọn Giáo Shojin cho Zyra.\",\n      \"ids\": [\n        \"c1i0\",\n        \"c1i1\",\n        \"c1i2\"\n      ]\n    },\n    {\n      \"slot\": 2,\n      \"text\": \"Lõi này hợp Fast 8 vì ưu tiên sức mạnh, tặng Búa Rèn Tạo Tác và Búa Rèn trang bị thành phần cùng 6 vàng, đồng thời cho chọn Kiếm B.F. để ghép Quyền Trượng Thiên Thần và Ngọn Giáo Shojin cho Zyra, dù bạn đang nhiều trang bị hơn thường lệ với 1 hoàn chỉnh và 6 thành phần.\",\n      \"ids\": [\n        \"c2i0\",\n        \"c2i1\",\n        \"c2i2\",\n        \"c2i3\"\n      ]\n    }\n  ]\n}",
+    "{\n  \"context\": {\n    \"text\": \"Bạn đã đủ lãi tối đa nên hãy dùng vàng dư để lên cấp hoặc làm mới, đồng thời vòng sau sẽ tự lên cấp 6 nhờ 2 Kinh nghiệm mỗi vòng nên không cần mua.\",\n    \"ids\": [\n      \"eci0\",\n      \"eci1\"\n    ]\n  },\n  \"cards\": [\n    {\n      \"slot\": 0,\n      \"text\": \"Lõi này hợp Fast 8 vì hướng này cần sức mạnh giao tranh ngay.\",\n      \"ids\": [\n        \"c0i0\"\n      ]\n    },\n    {\n      \"slot\": 1,\n      \"text\": \"Đây là lõi bậc S theo chuyên gia rất mạnh, hợp Fast 8 vì cần sức mạnh giao tranh ngay và cung cấp Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Quyền Trượng Thiên Thần cùng Ngọn Giáo Shojin cho Zyra.\",\n      \"ids\": [\n        \"c1i0\",\n        \"c1i1\",\n        \"c1i2\"\n      ]\n    },\n    {\n      \"slot\": 2,\n      \"text\": \"Lõi này hợp Fast 8 vì ưu tiên sức mạnh, tặng Búa Rèn Tạo Tác và Búa Rèn trang bị thành phần cùng 6 vàng, đồng thời cho chọn Kiếm B.F. để ghép Quyền Trượng Thiên Thần và Ngọn Giáo Shojin cho Zyra, dù bạn đang nhiều trang bị hơn thường lệ với 1 hoàn chỉnh và 6 thành phần.\",\n      \"ids\": [\n        \"c2i0\",\n        \"c2i1\",\n        \"c2i2\",\n        \"c2i3\"\n      ]\n    }\n  ]\n}"
+   ],
+   "repaired": true,
+   "stage": "3-2",
+   "video": "minh_02",
+   "violations": [
+    "G4 c1: tu cua tieu chi khong duoc trich: ['level'] | Đây là lõi bậc S theo chuyên gia rất mạnh, hợp Fast 8 vì cần"
+   ]
+  },
   "275e2655a6559e9445b9bea674cd5a721888a732": {
    "blocks_total": [
     "c0",
@@ -3023,6 +3196,399 @@
    "video": "minh_02",
    "violations": []
   },
+  "41ffec42d20fc5d4bf2959bc8ddb1838b1acec57": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "fit_yes_power",
+     "item_grant",
+     "item_have_short"
+    ],
+    "c1": [
+     "econ_gold_capped",
+     "econ_mid",
+     "fit_no_power_since",
+     "tempo_hp",
+     "tempo_round_time"
+    ],
+    "c2": [
+     "econ_gold_capped",
+     "econ_mid",
+     "fit_no_power_since"
+    ],
+    "cx": [
+     "advice_econ_capped",
+     "advice_xp_buy"
+    ],
+    "edge": []
+   },
+   "latency_ms": 3356.1,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0",
+       "c0i1",
+       "c0i2"
+      ],
+      "slot": 0,
+      "text": "Hợp Reroll vì hướng này cần sức mạnh giao tranh ngay và tặng trang bị hoàn chỉnh, trong khi bạn đang thiếu trang bị gồm 2 hoàn chỉnh và 4 thành phần"
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2",
+       "c1i3",
+       "c1i4"
+      ],
+      "slot": 1,
+      "text": "Không hợp Reroll vì từ giai đoạn 4 Reroll đã roll xong nên giờ ưu tiên sức mạnh hơn kinh tế, với 73 Máu và lõi trả đều mỗi lần mua Tinh Linh nên lấy sớm sẽ nhận được nhiều lần hơn, kết hợp lõi kinh tế mạnh giúp giữa ván vàng thêm chủ yếu dùng để lên cấp và làm mới cửa hàng nhưng đang 57 vàng, đã đủ 5 lãi nên vàng thêm không sinh thêm lãi"
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2"
+      ],
+      "slot": 2,
+      "text": "Không hợp Reroll vì từ giai đoạn 4 Reroll đã roll xong nên giờ ưu tiên sức mạnh hơn kinh tế, mặc dù lõi kinh tế mạnh giúp giữa ván tướng thêm giúp nâng sao đội hình nhưng đang 57 vàng và đã đủ 5 lãi"
+     }
+    ],
+    "context": {
+     "ids": [
+      "eci0",
+      "eci1"
+     ],
+     "text": "Đã đủ lãi tối đa nên vàng dư nên dùng để lên cấp hoặc làm mới, còn 50 Kinh nghiệm lên cấp 8 cần 52 vàng, tức 13 lần mua"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_yes_power",
+        "text": "Hợp Reroll: hướng này cần sức mạnh giao tranh ngay"
+       },
+       {
+        "id": "c0i1",
+        "kind": "item_grant",
+        "text": "Tặng trang bị hoàn chỉnh"
+       },
+       {
+        "id": "c0i2",
+        "kind": "item_have_short",
+        "text": "bạn đang thiếu trang bị (2 hoàn chỉnh, 4 thành phần)"
+       }
+      ],
+      "input_words": 26,
+      "max_words": 34
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "fit_no_power_since",
+        "text": "Không hợp Reroll: từ giai đoạn 4 Reroll đã roll xong, giờ ưu tiên sức mạnh hơn kinh tế"
+       },
+       {
+        "id": "c1i1",
+        "kind": "tempo_hp",
+        "text": "Còn 73 Máu"
+       },
+       {
+        "id": "c1i2",
+        "kind": "tempo_round_time",
+        "text": "lõi trả đều mỗi lần mua Tinh Linh, lấy sớm thì nhận được nhiều lần hơn"
+       },
+       {
+        "id": "c1i3",
+        "kind": "econ_mid",
+        "text": "Lõi kinh tế mạnh, giữa ván vàng thêm chủ yếu dùng để lên cấp và làm mới cửa hàng"
+       },
+       {
+        "id": "c1i4",
+        "kind": "econ_gold_capped",
+        "text": "nhưng đang 57 vàng, đã đủ 5 lãi nên vàng thêm không sinh thêm lãi"
+       }
+      ],
+      "input_words": 72,
+      "max_words": 94
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_no_power_since",
+        "text": "Không hợp Reroll: từ giai đoạn 4 Reroll đã roll xong, giờ ưu tiên sức mạnh hơn kinh tế"
+       },
+       {
+        "id": "c2i1",
+        "kind": "econ_mid",
+        "text": "Lõi kinh tế mạnh, giữa ván tướng thêm giúp nâng sao đội hình"
+       },
+       {
+        "id": "c2i2",
+        "kind": "econ_gold_capped",
+        "text": "nhưng đang 57 vàng, đã đủ 5 lãi"
+       }
+      ],
+      "input_words": 40,
+      "max_words": 52
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "eci0",
+        "kind": "advice_econ_capped",
+        "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_xp_buy",
+        "text": "Còn 50 Kinh nghiệm lên cấp 8: 52 vàng, 13 lần mua"
+       }
+      ],
+      "input_words": 27,
+      "max_words": 36
+     }
+    }
+   },
+   "plan": "reroll",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n \"context\": {\n  \"text\": \"Đã đủ lãi tối đa nên vàng dư nên dùng để lên cấp hoặc làm mới, còn 50 Kinh nghiệm lên cấp 8 cần 52 vàng, tức 13 lần mua\",\n  \"ids\": [\n   \"eci0\",\n   \"eci1\"\n  ]\n },\n \"cards\": [\n  {\n   \"slot\": 0,\n   \"text\": \"Hợp Reroll vì hướng này cần sức mạnh giao tranh ngay và tặng trang bị hoàn chỉnh, trong khi bạn đang thiếu trang bị gồm 2 hoàn chỉnh và 4 thành phần\",\n   \"ids\": [\n    \"c0i0\",\n    \"c0i1\",\n    \"c0i2\"\n   ]\n  },\n  {\n   \"slot\": 1,\n   \"text\": \"Không hợp Reroll vì từ giai đoạn 4 Reroll đã roll xong nên giờ ưu tiên sức mạnh hơn kinh tế, với 73 Máu và lõi trả đều mỗi lần mua Tinh Linh nên lấy sớm sẽ nhận được nhiều lần hơn, kết hợp lõi kinh tế mạnh giúp giữa ván vàng thêm chủ yếu dùng để lên cấp và làm mới cửa hàng nhưng đang 57 vàng, đã đủ 5 lãi nên vàng thêm không sinh thêm lãi\",\n   \"ids\": [\n    \"c1i0\",\n    \"c1i1\",\n    \"c1i2\",\n    \"c1i3\",\n    \"c1i4\"\n   ]\n  },\n  {\n   \"slot\": 2,\n   \"text\": \"Không hợp Reroll vì từ giai đoạn 4 Reroll đã roll xong nên giờ ưu tiên sức mạnh hơn kinh tế, mặc dù lõi kinh tế mạnh giúp giữa ván tướng thêm giúp nâng sao đội hình nhưng đang 57 vàng và đã đủ 5 lãi\",\n   \"ids\": [\n    \"c2i0\",\n    \"c2i1\",\n    \"c2i2\"\n   ]\n  }\n ]\n}"
+   ],
+   "repaired": false,
+   "stage": "4-2",
+   "video": "minh_02",
+   "violations": []
+  },
+  "49e6b344d359c98ec7668d10eb7c2b04f6d0cfa0": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "base_tier_s",
+     "fit_yes_power"
+    ],
+    "c1": [
+     "base_tier_b",
+     "econ_early",
+     "econ_gold_poor",
+     "fit_yes_eco"
+    ],
+    "c2": [
+     "econ_gold_poor",
+     "econ_minor_early",
+     "fit_yes_power_main"
+    ],
+    "cx": [
+     "advice_econ_hold",
+     "advice_level_target",
+     "item_grant",
+     "item_have_short",
+     "state_note_higher",
+     "tempo_hp",
+     "tempo_now_safe"
+    ],
+    "edge": []
+   },
+   "latency_ms": 4187.0,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0",
+       "c0i1"
+      ],
+      "slot": 0,
+      "text": "Hợp Reroll: hướng này cần sức mạnh giao tranh ngay, đạt bậc S theo chuyên gia, lõi rất mạnh"
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2",
+       "c1i3"
+      ],
+      "slot": 1,
+      "text": "Hợp Reroll: hướng này được chấm ưu tiên lõi kinh tế, loại lõi này mạnh và lấy sớm thì dùng được nhiều vòng hơn, nhưng đang chỉ 10 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất và chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2"
+      ],
+      "slot": 2,
+      "text": "Hợp Reroll: lõi cho Ấn Thực Vật, hướng này ưu tiên sức mạnh, chủ yếu cho Ấn Thực Vật, chỉ kèm ít vàng, có ích nhất khi vàng đang sát mốc lãi, vì đang chỉ 10 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
+     }
+    ],
+    "context": {
+     "ids": [
+      "shi0",
+      "shi1",
+      "shi2",
+      "shi3",
+      "shi4",
+      "eci0",
+      "eci1"
+     ],
+     "text": "Vì 10 vàng, Thực Vật Hấp Thụ được đánh giá cao hơn so với khi không xét trạng thái trận; Ô 1 và Ô 3 tặng Ấn, bạn đang thiếu trang bị (0 hoàn chỉnh, 2 thành phần), còn 100 Máu, lõi cho sức mạnh ngay là lựa chọn an toàn; nên lên cấp 4 quanh vòng 2-1 và giữ vàng tới mốc 50 để ăn đủ lãi"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_yes_power",
+        "text": "Hợp Reroll: hướng này cần sức mạnh giao tranh ngay"
+       },
+       {
+        "id": "c0i1",
+        "kind": "base_tier_s",
+        "text": "Bậc S theo chuyên gia, lõi rất mạnh"
+       }
+      ],
+      "input_words": 18,
+      "max_words": 24
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "fit_yes_eco",
+        "text": "Hợp Reroll: hướng này được chấm ưu tiên lõi kinh tế"
+       },
+       {
+        "id": "c1i1",
+        "kind": "econ_early",
+        "text": "Lõi kinh tế mạnh, lấy sớm thì dùng được nhiều vòng hơn"
+       },
+       {
+        "id": "c1i2",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 10 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
+       },
+       {
+        "id": "c1i3",
+        "kind": "base_tier_b",
+        "text": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+       }
+      ],
+      "input_words": 50,
+      "max_words": 65
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_yes_power_main",
+        "text": "Hợp Reroll: lõi cho Ấn Thực Vật, hướng này ưu tiên sức mạnh"
+       },
+       {
+        "id": "c2i1",
+        "kind": "econ_minor_early",
+        "text": "Chủ yếu cho Ấn Thực Vật, chỉ kèm ít vàng, có ích nhất khi vàng đang sát mốc lãi"
+       },
+       {
+        "id": "c2i2",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 10 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
+       }
+      ],
+      "input_words": 46,
+      "max_words": 60
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "shi0",
+        "kind": "state_note_higher",
+        "text": "Vì 10 vàng, Thực Vật Hấp Thụ được đánh giá cao hơn so với khi không xét trạng thái trận"
+       },
+       {
+        "id": "shi1",
+        "kind": "item_grant",
+        "slots": "Ô 1, Ô 3",
+        "text": "Tặng Ấn"
+       },
+       {
+        "id": "shi2",
+        "kind": "item_have_short",
+        "slots": "Ô 1, Ô 3",
+        "text": "bạn đang thiếu trang bị (0 hoàn chỉnh, 2 thành phần)"
+       },
+       {
+        "id": "shi3",
+        "kind": "tempo_hp",
+        "slots": "Ô 1, Ô 3",
+        "text": "Còn 100 Máu"
+       },
+       {
+        "id": "shi4",
+        "kind": "tempo_now_safe",
+        "slots": "Ô 1, Ô 3",
+        "text": "lõi cho sức mạnh ngay là lựa chọn an toàn"
+       },
+       {
+        "id": "eci0",
+        "kind": "advice_level_target",
+        "text": "Nên lên cấp 4 quanh vòng 2-1"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_econ_hold",
+        "text": "Giữ vàng tới mốc 50 để ăn đủ lãi"
+       }
+      ],
+      "input_words": 62,
+      "max_words": 102
+     }
+    }
+   },
+   "plan": "reroll",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n \"context\": {\n  \"text\": \"Vì 10 vàng, Thực Vật Hấp Thụ được đánh giá cao hơn so với khi không xét trạng thái trận; Ô 1 và Ô 3 tặng Ấn, bạn đang thiếu trang bị (0 hoàn chỉnh, 2 thành phần), còn 100 Máu, lõi cho sức mạnh ngay là lựa chọn an toàn; nên lên cấp 4 quanh vòng 2-1 và giữ vàng tới mốc 50 để ăn đủ lãi\",\n  \"ids\": [\n   \"shi0\",\n   \"shi1\",\n   \"shi2\",\n   \"shi3\",\n   \"shi4\",\n   \"eci0\",\n   \"eci1\"\n  ]\n },\n \"cards\": [\n  {\n   \"slot\": 0,\n   \"text\": \"Hợp Reroll: hướng này cần sức mạnh giao tranh ngay, đạt bậc S theo chuyên gia, lõi rất mạnh\",\n   \"ids\": [\n    \"c0i0\",\n    \"c0i1\"\n   ]\n  },\n  {\n   \"slot\": 1,\n   \"text\": \"Hợp Reroll: hướng này được chấm ưu tiên lõi kinh tế, loại lõi này mạnh và lấy sớm thì dùng được nhiều vòng hơn, nhưng đang chỉ 10 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất và chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A\",\n   \"ids\": [\n    \"c1i0\",\n    \"c1i1\",\n    \"c1i2\",\n    \"c1i3\"\n   ]\n  },\n  {\n   \"slot\": 2,\n   \"text\": \"Hợp Reroll: lõi cho Ấn Thực Vật, hướng này ưu tiên sức mạnh, chủ yếu cho Ấn Thực Vật, chỉ kèm ít vàng, có ích nhất khi vàng đang sát mốc lãi, vì đang chỉ 10 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất\",\n   \"ids\": [\n    \"c2i0\",\n    \"c2i1\",\n    \"c2i2\"\n   ]\n  }\n ]\n}"
+   ],
+   "repaired": false,
+   "stage": "2-1",
+   "video": "minh_02",
+   "violations": []
+  },
   "4e84f3b9ab89108ba1ebe37361ac70f79d17392f": {
    "blocks_total": [
     "c0",
@@ -3267,6 +3833,344 @@
    ],
    "repaired": true,
    "stage": "2-1",
+   "video": "minh_02",
+   "violations": []
+  },
+  "5bd53a654f4532492b235dfe8802262fc357d40b": {
+   "blocks_total": [
+    "c1",
+    "c2",
+    "cx",
+    "edge"
+   ],
+   "failed": [],
+   "first_failed": [
+    "c1"
+   ],
+   "first_try": false,
+   "first_violations": [
+    "G8 c1: 36 tieng > 34 (lan man): viet gon lai, giu moi so va ten | Đây là lõi bậc S theo chuyên gia rất mạnh, tặng Gậy Quá Khổ "
+   ],
+   "kinds": {
+    "c1": [
+     "base_tier_s",
+     "item_grant",
+     "item_have_surplus"
+    ],
+    "c2": [
+     "econ_early_gold",
+     "econ_gold_capped",
+     "item_grant",
+     "item_have_surplus"
+    ],
+    "cx": [
+     "advice_econ_capped",
+     "advice_xp_passive"
+    ],
+    "edge": [
+     "edge_trade_item_fit",
+     "edge_why_base_tier"
+    ]
+   },
+   "latency_ms": 8265.0,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2"
+      ],
+      "slot": 1,
+      "text": "Đây là lõi bậc S theo chuyên gia rất mạnh, tặng Gậy Quá Khổ khi bạn đang nhiều trang bị hơn thường lệ với 1 hoàn chỉnh và 6 thành phần."
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2",
+       "c2i3"
+      ],
+      "slot": 2,
+      "text": "Lõi tặng Búa Rèn Tạo Tác, mở xong được thêm Búa Rèn trang bị thành phần rồi 6 vàng, đây là lõi kinh tế vừa giúp vàng về ngay nhưng vì bạn đang 53 vàng và đã đủ 5 lãi nên vàng thêm không sinh thêm lãi, dù bạn đang nhiều trang bị hơn thường lệ với 1 trang bị hoàn chỉnh và 6 trang bị thành phần."
+     }
+    ],
+    "context": {
+     "ids": [
+      "eci0",
+      "eci1"
+     ],
+     "text": "Bạn đã đủ lãi tối đa nên vàng dư cần dùng để lên cấp hoặc làm mới, đồng thời vòng sau sẽ tự lên cấp 6 nhờ 2 Kinh nghiệm mỗi vòng mà không cần mua."
+    },
+    "edge": {
+     "ids": [
+      "edi0",
+      "edi1"
+     ],
+     "tail": "vì bậc cao hơn (S so với A), dù kém hơn về trang bị."
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "base_tier_s",
+        "text": "Bậc S theo chuyên gia, lõi rất mạnh"
+       },
+       {
+        "id": "c1i1",
+        "kind": "item_grant",
+        "text": "Tặng Gậy Quá Khổ"
+       },
+       {
+        "id": "c1i2",
+        "kind": "item_have_surplus",
+        "text": "bạn đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
+       }
+      ],
+      "input_words": 26,
+      "max_words": 34
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "item_grant",
+        "text": "Tặng Búa Rèn Tạo Tác, mở xong được thêm Búa Rèn trang bị thành phần rồi 6 vàng"
+       },
+       {
+        "id": "c2i1",
+        "kind": "item_have_surplus",
+        "text": "bạn đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
+       },
+       {
+        "id": "c2i2",
+        "kind": "econ_early_gold",
+        "text": "Lõi kinh tế vừa, vàng về ngay"
+       },
+       {
+        "id": "c2i3",
+        "kind": "econ_gold_capped",
+        "text": "nhưng đang 53 vàng, đã đủ 5 lãi nên vàng thêm không sinh thêm lãi"
+       }
+      ],
+      "input_words": 54,
+      "max_words": 71
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "eci0",
+        "kind": "advice_econ_capped",
+        "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_xp_passive",
+        "text": "Vòng sau tự lên cấp 6 nhờ 2 Kinh nghiệm mỗi vòng, không cần mua"
+       }
+      ],
+      "input_words": 30,
+      "max_words": 39
+     }
+    },
+    "edge": {
+     "head": "Đam Mê Gậy hơn Khảm Bảo Thạch II",
+     "ideas": [
+      {
+       "id": "edi0",
+       "kind": "edge_why_base_tier",
+       "text": "bậc cao hơn (S so với A)"
+      },
+      {
+       "id": "edi1",
+       "kind": "edge_trade_item_fit",
+       "text": "trang bị"
+      }
+     ],
+     "level": "near",
+     "max_words": 14
+    }
+   },
+   "plan": "all",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n  \"context\": {\n    \"text\": \"Bạn đã đủ lãi tối đa nên vàng dư cần dùng để lên cấp hoặc làm mới, đồng thời vòng sau sẽ tự lên cấp 6 nhờ 2 Kinh nghiệm mỗi vòng mà không cần mua.\",\n    \"ids\": [\n      \"eci0\",\n      \"eci1\"\n    ]\n  },\n  \"cards\": [\n    {\n      \"slot\": 1,\n      \"text\": \"Đây là lõi bậc S theo chuyên gia rất mạnh, tặng Gậy Quá Khổ trong khi bạn đang nhiều trang bị hơn thường lệ với 1 trang bị hoàn chỉnh và 6 trang bị thành phần.\",\n      \"ids\": [\n        \"c1i0\",\n        \"c1i1\",\n        \"c1i2\"\n      ]\n    },\n    {\n      \"slot\": 2,\n      \"text\": \"Lõi tặng Búa Rèn Tạo Tác, mở xong được thêm Búa Rèn trang bị thành phần rồi 6 vàng, đây là lõi kinh tế vừa giúp vàng về ngay nhưng vì bạn đang 53 vàng và đã đủ 5 lãi nên vàng thêm không sinh thêm lãi, dù bạn đang nhiều trang bị hơn thường lệ với 1 trang bị hoàn chỉnh và 6 trang bị thành phần.\",\n      \"ids\": [\n        \"c2i0\",\n        \"c2i1\",\n        \"c2i2\",\n        \"c2i3\"\n      ]\n    }\n  ],\n  \"edge\": {\n    \"tail\": \"vì bậc cao hơn (S so với A), dù kém hơn về trang bị.\",\n    \"ids\": [\n      \"edi0\",\n      \"edi1\"\n    ]\n  }\n}",
+    "{\n  \"context\": {\n    \"text\": \"Bạn đã đủ lãi tối đa nên vàng dư cần dùng để lên cấp hoặc làm mới, đồng thời vòng sau sẽ tự lên cấp 6 nhờ 2 Kinh nghiệm mỗi vòng mà không cần mua.\",\n    \"ids\": [\n      \"eci0\",\n      \"eci1\"\n    ]\n  },\n  \"cards\": [\n    {\n      \"slot\": 1,\n      \"text\": \"Đây là lõi bậc S theo chuyên gia rất mạnh, tặng Gậy Quá Khổ khi bạn đang nhiều trang bị hơn thường lệ với 1 hoàn chỉnh và 6 thành phần.\",\n      \"ids\": [\n        \"c1i0\",\n        \"c1i1\",\n        \"c1i2\"\n      ]\n    },\n    {\n      \"slot\": 2,\n      \"text\": \"Lõi tặng Búa Rèn Tạo Tác, mở xong được thêm Búa Rèn trang bị thành phần rồi 6 vàng, đây là lõi kinh tế vừa giúp vàng về ngay nhưng vì bạn đang 53 vàng và đã đủ 5 lãi nên vàng thêm không sinh thêm lãi, dù bạn đang nhiều trang bị hơn thường lệ với 1 trang bị hoàn chỉnh và 6 trang bị thành phần.\",\n      \"ids\": [\n        \"c2i0\",\n        \"c2i1\",\n        \"c2i2\",\n        \"c2i3\"\n      ]\n    }\n  ],\n  \"edge\": {\n    \"tail\": \"vì bậc cao hơn (S so với A), dù kém hơn về trang bị.\",\n    \"ids\": [\n      \"edi0\",\n      \"edi1\"\n    ]\n  }\n}"
+   ],
+   "repaired": true,
+   "stage": "3-2",
+   "video": "minh_02",
+   "violations": []
+  },
+  "62c6818bb99265ccd6e344663768cfcbe5b3d099": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "fit_needs_eco_min"
+    ],
+    "c1": [
+     "base_tier_s",
+     "core_missing_piece",
+     "fit_needs_eco_min"
+    ],
+    "c2": [
+     "core_missing_piece",
+     "fit_yes_eco_types",
+     "item_grant",
+     "item_have_surplus"
+    ],
+    "cx": [
+     "advice_econ_capped",
+     "advice_xp_passive"
+    ],
+    "edge": []
+   },
+   "latency_ms": 1628.5,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0"
+      ],
+      "slot": 0,
+      "text": "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng"
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2"
+      ],
+      "slot": 1,
+      "text": "Là bậc S theo chuyên gia, lõi rất mạnh nhưng Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng, lại cho Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ"
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2",
+       "c2i3"
+      ],
+      "slot": 2,
+      "text": "Rất hợp Fast 9 vì lõi cho vàng, đúng thứ hướng này cần, đồng thời tặng Búa Rèn Tạo Tác, mở xong được thêm Búa Rèn trang bị thành phần rồi 6 vàng, cho chọn Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ, dù bạn đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
+     }
+    ],
+    "context": {
+     "ids": [
+      "eci0",
+      "eci1"
+     ],
+     "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới, và vòng sau tự lên cấp 6 nhờ 2 Kinh nghiệm mỗi vòng, không cần mua"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_needs_eco_min",
+        "text": "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng"
+       }
+      ],
+      "input_words": 19,
+      "max_words": 25
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "core_missing_piece",
+        "text": "Lõi cho Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ"
+       },
+       {
+        "id": "c1i1",
+        "kind": "fit_needs_eco_min",
+        "text": "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng"
+       },
+       {
+        "id": "c1i2",
+        "kind": "base_tier_s",
+        "text": "Bậc S theo chuyên gia, lõi rất mạnh"
+       }
+      ],
+      "input_words": 55,
+      "max_words": 72
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "core_missing_piece",
+        "text": "Lõi cho chọn Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ"
+       },
+       {
+        "id": "c2i1",
+        "kind": "fit_yes_eco_types",
+        "text": "Hợp Fast 9: lõi cho vàng, đúng thứ hướng này cần"
+       },
+       {
+        "id": "c2i2",
+        "kind": "item_grant",
+        "text": "Tặng Búa Rèn Tạo Tác, mở xong được thêm Búa Rèn trang bị thành phần rồi 6 vàng"
+       },
+       {
+        "id": "c2i3",
+        "kind": "item_have_surplus",
+        "text": "bạn đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
+       }
+      ],
+      "input_words": 72,
+      "max_words": 94
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "eci0",
+        "kind": "advice_econ_capped",
+        "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_xp_passive",
+        "text": "Vòng sau tự lên cấp 6 nhờ 2 Kinh nghiệm mỗi vòng, không cần mua"
+       }
+      ],
+      "input_words": 30,
+      "max_words": 39
+     }
+    }
+   },
+   "plan": "fast9",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n \"context\": {\n  \"text\": \"Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới, và vòng sau tự lên cấp 6 nhờ 2 Kinh nghiệm mỗi vòng, không cần mua\",\n  \"ids\": [\n   \"eci0\",\n   \"eci1\"\n  ]\n },\n \"cards\": [\n  {\n   \"slot\": 0,\n   \"text\": \"Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng\",\n   \"ids\": [\n    \"c0i0\"\n   ]\n  },\n  {\n   \"slot\": 1,\n   \"text\": \"Là bậc S theo chuyên gia, lõi rất mạnh nhưng Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng, lại cho Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ\",\n   \"ids\": [\n    \"c1i0\",\n    \"c1i1\",\n    \"c1i2\"\n   ]\n  },\n  {\n   \"slot\": 2,\n   \"text\": \"Rất hợp Fast 9 vì lõi cho vàng, đúng thứ hướng này cần, đồng thời tặng Búa Rèn Tạo Tác, mở xong được thêm Búa Rèn trang bị thành phần rồi 6 vàng, cho chọn Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ, dù bạn đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)\",\n   \"ids\": [\n    \"c2i0\",\n    \"c2i1\",\n    \"c2i2\",\n    \"c2i3\"\n   ]\n  }\n ]\n}"
+   ],
+   "repaired": false,
+   "stage": "3-2",
    "video": "minh_02",
    "violations": []
   },
@@ -5817,6 +6721,180 @@
    "video": "minh_02",
    "violations": []
   },
+  "b5fd5a01ff641bec64239bdc7b14e117cc979fa0": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [
+    "c0",
+    "c2"
+   ],
+   "first_try": false,
+   "first_violations": [
+    "G8 c0: 25 tieng > 21 (lan man): viet gon lai, giu moi so va ten | Lõi này tặng trang bị hoàn chỉnh, rất phù hợp vì bạn đang th",
+    "G8 c2: 30 tieng > 28 (lan man): viet gon lai, giu moi so va ten | Lõi kinh tế mạnh này giúp nâng sao đội hình giữa ván, nhưng "
+   ],
+   "kinds": {
+    "c0": [
+     "item_grant",
+     "item_have_short"
+    ],
+    "c1": [
+     "econ_gold_capped",
+     "econ_mid",
+     "tempo_hp",
+     "tempo_round_time"
+    ],
+    "c2": [
+     "econ_gold_capped",
+     "econ_mid"
+    ],
+    "cx": [
+     "advice_econ_capped",
+     "advice_xp_buy"
+    ],
+    "edge": [
+     "edge_trade_item_fit",
+     "edge_why_tempo_fit_idea"
+    ]
+   },
+   "latency_ms": 8688.1,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0",
+       "c0i1"
+      ],
+      "slot": 0,
+      "text": "Lõi tặng trang bị hoàn chỉnh, đúng lúc bạn đang thiếu trang bị gồm 2 hoàn chỉnh và 4 thành phần."
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2",
+       "c1i3"
+      ],
+      "slot": 1,
+      "text": "Với 73 Máu, lõi kinh tế mạnh giúp giữa ván vàng thêm dùng để lên cấp và làm mới cửa hàng, lại trả đều mỗi lần mua Tinh Linh nên lấy sớm nhận được nhiều lần hơn, nhưng đang 57 vàng, đã đủ 5 lãi nên vàng thêm không sinh thêm lãi."
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1"
+      ],
+      "slot": 2,
+      "text": "Lõi kinh tế mạnh giữa ván tướng thêm giúp nâng sao đội hình, nhưng đang 57 vàng, đã đủ 5 lãi."
+     }
+    ],
+    "context": {
+     "ids": [
+      "eci0",
+      "eci1"
+     ],
+     "text": "Bạn đã đủ lãi tối đa nên vàng dư cần dùng để lên cấp hoặc làm mới, với 50 Kinh nghiệm lên cấp 8 thì cần 52 vàng, tức 13 lần mua."
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "item_grant",
+        "text": "Tặng trang bị hoàn chỉnh"
+       },
+       {
+        "id": "c0i1",
+        "kind": "item_have_short",
+        "text": "bạn đang thiếu trang bị (2 hoàn chỉnh, 4 thành phần)"
+       }
+      ],
+      "input_words": 16,
+      "max_words": 21
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "tempo_hp",
+        "text": "Còn 73 Máu"
+       },
+       {
+        "id": "c1i1",
+        "kind": "tempo_round_time",
+        "text": "lõi trả đều mỗi lần mua Tinh Linh, lấy sớm thì nhận được nhiều lần hơn"
+       },
+       {
+        "id": "c1i2",
+        "kind": "econ_mid",
+        "text": "Lõi kinh tế mạnh, giữa ván vàng thêm chủ yếu dùng để lên cấp và làm mới cửa hàng"
+       },
+       {
+        "id": "c1i3",
+        "kind": "econ_gold_capped",
+        "text": "nhưng đang 57 vàng, đã đủ 5 lãi nên vàng thêm không sinh thêm lãi"
+       }
+      ],
+      "input_words": 53,
+      "max_words": 69
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "econ_mid",
+        "text": "Lõi kinh tế mạnh, giữa ván tướng thêm giúp nâng sao đội hình"
+       },
+       {
+        "id": "c2i1",
+        "kind": "econ_gold_capped",
+        "text": "nhưng đang 57 vàng, đã đủ 5 lãi"
+       }
+      ],
+      "input_words": 21,
+      "max_words": 28
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "eci0",
+        "kind": "advice_econ_capped",
+        "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_xp_buy",
+        "text": "Còn 50 Kinh nghiệm lên cấp 8: 52 vàng, 13 lần mua"
+       }
+      ],
+      "input_words": 27,
+      "max_words": 36
+     }
+    }
+   },
+   "plan": "all",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n  \"context\": {\n    \"text\": \"Bạn đã đủ lãi tối đa nên vàng dư cần dùng để lên cấp hoặc làm mới, với 50 Kinh nghiệm lên cấp 8 thì cần 52 vàng, tức 13 lần mua.\",\n    \"ids\": [\n      \"eci0\",\n      \"eci1\"\n    ]\n  },\n  \"cards\": [\n    {\n      \"slot\": 0,\n      \"text\": \"Lõi này tặng trang bị hoàn chỉnh, rất phù hợp vì bạn đang thiếu 2 trang bị hoàn chỉnh và 4 trang bị thành phần.\",\n      \"ids\": [\n        \"c0i0\",\n        \"c0i1\"\n      ]\n    },\n    {\n      \"slot\": 1,\n      \"text\": \"Với 73 Máu, lõi kinh tế này rất mạnh vì vàng thêm giữa ván giúp lên cấp và làm mới cửa hàng, hơn nữa lõi trả đều mỗi lần mua Tinh Linh nên lấy sớm sẽ nhận được nhiều lần hơn, dù đang 57 vàng và đã đủ 5 lãi nên vàng thêm không sinh thêm lãi.\",\n      \"ids\": [\n        \"c1i0\",\n        \"c1i1\",\n        \"c1i2\",\n        \"c1i3\"\n      ]\n    },\n    {\n      \"slot\": 2,\n      \"text\": \"Lõi kinh tế mạnh này giúp nâng sao đội hình giữa ván, nhưng vì đang 57 vàng và đã đủ 5 lãi nên hiệu quả kinh tế bị hạn chế.\",\n      \"ids\": [\n        \"c2i0\",\n        \"c2i1\"\n      ]\n    }\n  ]\n}",
+    "{\n  \"context\": {\n    \"text\": \"Bạn đã đủ lãi tối đa nên vàng dư cần dùng để lên cấp hoặc làm mới, với 50 Kinh nghiệm lên cấp 8 thì cần 52 vàng, tức 13 lần mua.\",\n    \"ids\": [\n      \"eci0\",\n      \"eci1\"\n    ]\n  },\n  \"cards\": [\n    {\n      \"slot\": 0,\n      \"text\": \"Lõi tặng trang bị hoàn chỉnh, đúng lúc bạn đang thiếu trang bị gồm 2 hoàn chỉnh và 4 thành phần.\",\n      \"ids\": [\n        \"c0i0\",\n        \"c0i1\"\n      ]\n    },\n    {\n      \"slot\": 1,\n      \"text\": \"Với 73 Máu, lõi kinh tế mạnh giúp giữa ván vàng thêm dùng để lên cấp và làm mới cửa hàng, lại trả đều mỗi lần mua Tinh Linh nên lấy sớm nhận được nhiều lần hơn, nhưng đang 57 vàng, đã đủ 5 lãi nên vàng thêm không sinh thêm lãi.\",\n      \"ids\": [\n        \"c1i0\",\n        \"c1i1\",\n        \"c1i2\",\n        \"c1i3\"\n      ]\n    },\n    {\n      \"slot\": 2,\n      \"text\": \"Lõi kinh tế mạnh giữa ván tướng thêm giúp nâng sao đội hình, nhưng đang 57 vàng, đã đủ 5 lãi.\",\n      \"ids\": [\n        \"c2i0\",\n        \"c2i1\"\n      ]\n    }\n  ]\n}"
+   ],
+   "repaired": true,
+   "stage": "4-2",
+   "video": "minh_02",
+   "violations": []
+  },
   "bd5f9d59fdb669716708ffdceb9ef453e844711c": {
    "blocks_total": [
     "c0",
@@ -6684,6 +7762,215 @@
    "video": "minh_02",
    "violations": []
   },
+  "c663b83ad8c03e71f8cf5af1ac365366bad1d8f6": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "base_tier_s",
+     "fit_needs_eco_min"
+    ],
+    "c1": [
+     "base_tier_b",
+     "econ_early",
+     "econ_gold_poor",
+     "fit_yes_eco"
+    ],
+    "c2": [
+     "econ_gold_poor",
+     "econ_minor_early",
+     "fit_yes_minor_eco"
+    ],
+    "cx": [
+     "advice_econ_hold",
+     "advice_level_target",
+     "item_grant",
+     "item_have_short",
+     "state_note_higher",
+     "tempo_hp",
+     "tempo_now_safe"
+    ],
+    "edge": []
+   },
+   "latency_ms": 3566.1,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0",
+       "c0i1"
+      ],
+      "slot": 0,
+      "text": "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, nhưng lõi này không cho vàng mà đạt bậc S theo chuyên gia, lõi rất mạnh"
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2",
+       "c1i3"
+      ],
+      "slot": 1,
+      "text": "Hợp Fast 9 vì hướng này được chấm ưu tiên lõi kinh tế, lại là lõi kinh tế mạnh, lấy sớm thì dùng được nhiều vòng hơn, nhưng đang chỉ 10 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất dù chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2"
+      ],
+      "slot": 2,
+      "text": "Hợp Fast 9 một phần vì chủ yếu cho Ấn Thực Vật, chỉ kèm ít vàng, có ích nhất khi vàng đang sát mốc lãi, mà đang chỉ 10 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
+     }
+    ],
+    "context": {
+     "ids": [
+      "shi0",
+      "shi1",
+      "shi2",
+      "shi3",
+      "shi4",
+      "eci0",
+      "eci1"
+     ],
+     "text": "Vì 10 vàng, Thực Vật Hấp Thụ được đánh giá cao hơn so với khi không xét trạng thái trận; riêng Ô 1 và Ô 3 còn tặng Ấn, bạn đang thiếu trang bị với 0 hoàn chỉnh và 2 thành phần, còn 100 Máu nên lõi cho sức mạnh ngay là lựa chọn an toàn; ngoài ra nên lên cấp 4 quanh vòng 2-1 và giữ vàng tới mốc 50 để ăn đủ lãi"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_needs_eco_min",
+        "text": "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng"
+       },
+       {
+        "id": "c0i1",
+        "kind": "base_tier_s",
+        "text": "Bậc S theo chuyên gia, lõi rất mạnh"
+       }
+      ],
+      "input_words": 27,
+      "max_words": 36
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "fit_yes_eco",
+        "text": "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế"
+       },
+       {
+        "id": "c1i1",
+        "kind": "econ_early",
+        "text": "Lõi kinh tế mạnh, lấy sớm thì dùng được nhiều vòng hơn"
+       },
+       {
+        "id": "c1i2",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 10 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
+       },
+       {
+        "id": "c1i3",
+        "kind": "base_tier_b",
+        "text": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+       }
+      ],
+      "input_words": 51,
+      "max_words": 67
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_yes_minor_eco",
+        "text": "Hợp Fast 9 một phần: chủ yếu cho Ấn Thực Vật, chỉ kèm ít vàng"
+       },
+       {
+        "id": "c2i1",
+        "kind": "econ_minor_early",
+        "text": "Chủ yếu cho Ấn Thực Vật, chỉ kèm ít vàng, có ích nhất khi vàng đang sát mốc lãi"
+       },
+       {
+        "id": "c2i2",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 10 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
+       }
+      ],
+      "input_words": 48,
+      "max_words": 63
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "shi0",
+        "kind": "state_note_higher",
+        "text": "Vì 10 vàng, Thực Vật Hấp Thụ được đánh giá cao hơn so với khi không xét trạng thái trận"
+       },
+       {
+        "id": "shi1",
+        "kind": "item_grant",
+        "slots": "Ô 1, Ô 3",
+        "text": "Tặng Ấn"
+       },
+       {
+        "id": "shi2",
+        "kind": "item_have_short",
+        "slots": "Ô 1, Ô 3",
+        "text": "bạn đang thiếu trang bị (0 hoàn chỉnh, 2 thành phần)"
+       },
+       {
+        "id": "shi3",
+        "kind": "tempo_hp",
+        "slots": "Ô 1, Ô 3",
+        "text": "Còn 100 Máu"
+       },
+       {
+        "id": "shi4",
+        "kind": "tempo_now_safe",
+        "slots": "Ô 1, Ô 3",
+        "text": "lõi cho sức mạnh ngay là lựa chọn an toàn"
+       },
+       {
+        "id": "eci0",
+        "kind": "advice_level_target",
+        "text": "Nên lên cấp 4 quanh vòng 2-1"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_econ_hold",
+        "text": "Giữ vàng tới mốc 50 để ăn đủ lãi"
+       }
+      ],
+      "input_words": 62,
+      "max_words": 102
+     }
+    }
+   },
+   "plan": "fast9",
+   "prompt_version": "v4",
+   "raw": [
+    "{\"context\": {\"text\": \"Vì 10 vàng, Thực Vật Hấp Thụ được đánh giá cao hơn so với khi không xét trạng thái trận; riêng Ô 1 và Ô 3 còn tặng Ấn, bạn đang thiếu trang bị với 0 hoàn chỉnh và 2 thành phần, còn 100 Máu nên lõi cho sức mạnh ngay là lựa chọn an toàn; ngoài ra nên lên cấp 4 quanh vòng 2-1 và giữ vàng tới mốc 50 để ăn đủ lãi\", \"ids\": [\"shi0\", \"shi1\", \"shi2\", \"shi3\", \"shi4\", \"eci0\", \"eci1\"]}, \"cards\": [{\"slot\": 0, \"text\": \"Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, nhưng lõi này không cho vàng mà đạt bậc S theo chuyên gia, lõi rất mạnh\", \"ids\": [\"c0i0\", \"c0i1\"]}, {\"slot\": 1, \"text\": \"Hợp Fast 9 vì hướng này được chấm ưu tiên lõi kinh tế, lại là lõi kinh tế mạnh, lấy sớm thì dùng được nhiều vòng hơn, nhưng đang chỉ 10 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất dù chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A\", \"ids\": [\"c1i0\", \"c1i1\", \"c1i2\", \"c1i3\"]}, {\"slot\": 2, \"text\": \"Hợp Fast 9 một phần vì chủ yếu cho Ấn Thực Vật, chỉ kèm ít vàng, có ích nhất khi vàng đang sát mốc lãi, mà đang chỉ 10 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất\", \"ids\": [\"c2i0\", \"c2i1\", \"c2i2\"]}]}"
+   ],
+   "repaired": false,
+   "stage": "2-1",
+   "video": "minh_02",
+   "violations": []
+  },
   "ca7e36d9f8b29e0cc5218f3ad8ffe7c8ab7b75e0": {
    "blocks_total": [
     "c0",
@@ -6885,6 +8172,405 @@
     "{\"context\":{\"text\":\"Còn 73 Máu mà đang chậm 1 cấp nên lõi cho sức mạnh ngay là lựa chọn an toàn, đồng thời nên lên cấp 6 quanh vòng 3-2 và đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới\",\"ids\":[\"shi0\",\"shi1\",\"shi2\",\"eci0\",\"eci1\"]},\"cards\":[{\"slot\":0,\"text\":\"Hợp Fast 8 vì hướng này cần sức mạnh giao tranh ngay, tặng trang bị hoàn chỉnh trong khi bạn đã dư trang bị (1 hoàn chỉnh, 6 thành phần)\",\"ids\":[\"c0i0\",\"c0i1\",\"c0i2\"]},{\"slot\":1,\"text\":\"Hợp Fast 8 vì hướng này cần sức mạnh giao tranh ngay, là lõi bậc S theo chuyên gia rất mạnh cho Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Quyền Trượng Thiên Thần + Ngọn Giáo Shojin cho Zyra\",\"ids\":[\"c1i1\",\"c1i2\",\"c1i0\"]},{\"slot\":2,\"text\":\"Hợp Fast 8 vì hướng này cần sức mạnh giao tranh ngay, dù chỉ bậc B theo chuyên gia và yếu hơn lõi bậc S và A\",\"ids\":[\"c2i0\",\"c2i1\"]}],\"edge\":{\"tail\":\"vì bậc cao hơn (S so với A)\",\"ids\":[\"edi0\"]}}"
    ],
    "repaired": false,
+   "stage": "3-2",
+   "video": "minh_02",
+   "violations": []
+  },
+  "cb1372bed9810bab30ec0a8abee9fe3ba38258fa": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "base_tier_s",
+     "fit_yes_power"
+    ],
+    "c1": [
+     "base_tier_b",
+     "econ_early",
+     "econ_gold_poor",
+     "fit_no_needs_power"
+    ],
+    "c2": [
+     "econ_gold_poor",
+     "econ_minor_early",
+     "fit_yes_power_main"
+    ],
+    "cx": [
+     "advice_econ_hold",
+     "advice_level_target",
+     "item_grant",
+     "item_have_short",
+     "state_note_higher",
+     "tempo_hp",
+     "tempo_now_safe"
+    ],
+    "edge": []
+   },
+   "latency_ms": 1756.4,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0",
+       "c0i1"
+      ],
+      "slot": 0,
+      "text": "Hợp Fast 8 vì hướng này cần sức mạnh giao tranh ngay, và đây là lõi bậc S theo chuyên gia, lõi rất mạnh"
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2",
+       "c1i3"
+      ],
+      "slot": 1,
+      "text": "Không hợp Fast 8 vì hướng này được chấm ưu tiên sức mạnh hơn kinh tế, trong khi đây là lõi kinh tế mạnh, lấy sớm thì dùng được nhiều vòng hơn, đang chỉ 10 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất và chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2"
+      ],
+      "slot": 2,
+      "text": "Hợp Fast 8 vì lõi cho Ấn Thực Vật, hướng này ưu tiên sức mạnh, chủ yếu cho Ấn Thực Vật, chỉ kèm ít vàng, có ích nhất khi vàng đang sát mốc lãi, đang chỉ 10 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
+     }
+    ],
+    "context": {
+     "ids": [
+      "shi0",
+      "shi1",
+      "shi2",
+      "shi3",
+      "shi4",
+      "eci0",
+      "eci1"
+     ],
+     "text": "Vì 10 vàng, Thực Vật Hấp Thụ được đánh giá cao hơn so với khi không xét trạng thái trận, riêng Ô 1 và Ô 3 còn tặng Ấn, bạn đang thiếu trang bị (0 hoàn chỉnh, 2 thành phần), còn 100 Máu nên lõi cho sức mạnh ngay là lựa chọn an toàn; nên lên cấp 4 quanh vòng 2-1 và giữ vàng tới mốc 50 để ăn đủ lãi"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_yes_power",
+        "text": "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay"
+       },
+       {
+        "id": "c0i1",
+        "kind": "base_tier_s",
+        "text": "Bậc S theo chuyên gia, lõi rất mạnh"
+       }
+      ],
+      "input_words": 19,
+      "max_words": 25
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "fit_no_needs_power",
+        "text": "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế"
+       },
+       {
+        "id": "c1i1",
+        "kind": "econ_early",
+        "text": "Lõi kinh tế mạnh, lấy sớm thì dùng được nhiều vòng hơn"
+       },
+       {
+        "id": "c1i2",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 10 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
+       },
+       {
+        "id": "c1i3",
+        "kind": "base_tier_b",
+        "text": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+       }
+      ],
+      "input_words": 54,
+      "max_words": 71
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_yes_power_main",
+        "text": "Hợp Fast 8: lõi cho Ấn Thực Vật, hướng này ưu tiên sức mạnh"
+       },
+       {
+        "id": "c2i1",
+        "kind": "econ_minor_early",
+        "text": "Chủ yếu cho Ấn Thực Vật, chỉ kèm ít vàng, có ích nhất khi vàng đang sát mốc lãi"
+       },
+       {
+        "id": "c2i2",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 10 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
+       }
+      ],
+      "input_words": 47,
+      "max_words": 62
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "shi0",
+        "kind": "state_note_higher",
+        "text": "Vì 10 vàng, Thực Vật Hấp Thụ được đánh giá cao hơn so với khi không xét trạng thái trận"
+       },
+       {
+        "id": "shi1",
+        "kind": "item_grant",
+        "slots": "Ô 1, Ô 3",
+        "text": "Tặng Ấn"
+       },
+       {
+        "id": "shi2",
+        "kind": "item_have_short",
+        "slots": "Ô 1, Ô 3",
+        "text": "bạn đang thiếu trang bị (0 hoàn chỉnh, 2 thành phần)"
+       },
+       {
+        "id": "shi3",
+        "kind": "tempo_hp",
+        "slots": "Ô 1, Ô 3",
+        "text": "Còn 100 Máu"
+       },
+       {
+        "id": "shi4",
+        "kind": "tempo_now_safe",
+        "slots": "Ô 1, Ô 3",
+        "text": "lõi cho sức mạnh ngay là lựa chọn an toàn"
+       },
+       {
+        "id": "eci0",
+        "kind": "advice_level_target",
+        "text": "Nên lên cấp 4 quanh vòng 2-1"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_econ_hold",
+        "text": "Giữ vàng tới mốc 50 để ăn đủ lãi"
+       }
+      ],
+      "input_words": 62,
+      "max_words": 102
+     }
+    }
+   },
+   "plan": "fast8",
+   "prompt_version": "v4",
+   "raw": [
+    "{\"context\":{\"text\":\"Vì 10 vàng, Thực Vật Hấp Thụ được đánh giá cao hơn so với khi không xét trạng thái trận, riêng Ô 1 và Ô 3 còn tặng Ấn, bạn đang thiếu trang bị (0 hoàn chỉnh, 2 thành phần), còn 100 Máu nên lõi cho sức mạnh ngay là lựa chọn an toàn; nên lên cấp 4 quanh vòng 2-1 và giữ vàng tới mốc 50 để ăn đủ lãi\",\"ids\":[\"shi0\",\"shi1\",\"shi2\",\"shi3\",\"shi4\",\"eci0\",\"eci1\"]},\"cards\":[{\"slot\":0,\"text\":\"Hợp Fast 8 vì hướng này cần sức mạnh giao tranh ngay, và đây là lõi bậc S theo chuyên gia, lõi rất mạnh\",\"ids\":[\"c0i0\",\"c0i1\"]},{\"slot\":1,\"text\":\"Không hợp Fast 8 vì hướng này được chấm ưu tiên sức mạnh hơn kinh tế, trong khi đây là lõi kinh tế mạnh, lấy sớm thì dùng được nhiều vòng hơn, đang chỉ 10 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất và chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A\",\"ids\":[\"c1i0\",\"c1i1\",\"c1i2\",\"c1i3\"]},{\"slot\":2,\"text\":\"Hợp Fast 8 vì lõi cho Ấn Thực Vật, hướng này ưu tiên sức mạnh, chủ yếu cho Ấn Thực Vật, chỉ kèm ít vàng, có ích nhất khi vàng đang sát mốc lãi, đang chỉ 10 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất\",\"ids\":[\"c2i0\",\"c2i1\",\"c2i2\"]}]}"
+   ],
+   "repaired": false,
+   "stage": "2-1",
+   "video": "minh_02",
+   "violations": []
+  },
+  "cd316a0dad08f719923126812c30c1b7a6318dd0": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx",
+    "edge"
+   ],
+   "failed": [],
+   "first_failed": [
+    "c1"
+   ],
+   "first_try": false,
+   "first_violations": [
+    "G4 c1: tu cua tieu chi khong duoc trich: ['level'] | Đây là lõi bậc S theo chuyên gia rất mạnh, hợp với Reroll vì"
+   ],
+   "kinds": {
+    "c0": [
+     "fit_yes_power"
+    ],
+    "c1": [
+     "base_tier_s",
+     "core_missing_piece",
+     "fit_yes_power"
+    ],
+    "c2": [
+     "core_missing_piece",
+     "fit_yes_eco_types",
+     "item_grant",
+     "item_have_surplus"
+    ],
+    "cx": [
+     "advice_econ_capped",
+     "advice_xp_passive"
+    ],
+    "edge": [
+     "edge_why_base_tier"
+    ]
+   },
+   "latency_ms": 7497.6,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0"
+      ],
+      "slot": 0,
+      "text": "Hợp Reroll vì hướng này cần sức mạnh giao tranh ngay."
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2"
+      ],
+      "slot": 1,
+      "text": "Bậc S theo chuyên gia, lõi rất mạnh, hợp Reroll vì hướng này cần sức mạnh giao tranh ngay và cho Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Bùa Xanh + Găng Bảo Thạch cho Veigar."
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2",
+       "c2i3"
+      ],
+      "slot": 2,
+      "text": "Lõi cho chọn Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Bùa Xanh + Găng Bảo Thạch cho Veigar, hợp Reroll vì lõi cho vàng, đúng thứ hướng này cần, cùng việc tặng Búa Rèn Tạo Tác, mở xong được thêm Búa Rèn trang bị thành phần rồi 6 vàng, dù bạn đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)."
+     }
+    ],
+    "context": {
+     "ids": [
+      "eci0",
+      "eci1"
+     ],
+     "text": "Bạn đã đủ lãi tối đa nên hãy dùng vàng dư để lên cấp hoặc làm mới, đồng thời vòng sau sẽ tự lên cấp 6 nhờ 2 Kinh nghiệm mỗi vòng nên không cần mua."
+    },
+    "edge": {
+     "ids": [
+      "edi0"
+     ],
+     "tail": "vì có bậc cao hơn (S so với A)."
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_yes_power",
+        "text": "Hợp Reroll: hướng này cần sức mạnh giao tranh ngay"
+       }
+      ],
+      "input_words": 10,
+      "max_words": 15
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "core_missing_piece",
+        "text": "Lõi cho Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Bùa Xanh + Găng Bảo Thạch cho Veigar"
+       },
+       {
+        "id": "c1i1",
+        "kind": "fit_yes_power",
+        "text": "Hợp Reroll: hướng này cần sức mạnh giao tranh ngay"
+       },
+       {
+        "id": "c1i2",
+        "kind": "base_tier_s",
+        "text": "Bậc S theo chuyên gia, lõi rất mạnh"
+       }
+      ],
+      "input_words": 37,
+      "max_words": 49
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "core_missing_piece",
+        "text": "Lõi cho chọn Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Bùa Xanh + Găng Bảo Thạch cho Veigar"
+       },
+       {
+        "id": "c2i1",
+        "kind": "fit_yes_eco_types",
+        "text": "Hợp Reroll: lõi cho vàng, đúng thứ hướng này cần"
+       },
+       {
+        "id": "c2i2",
+        "kind": "item_grant",
+        "text": "Tặng Búa Rèn Tạo Tác, mở xong được thêm Búa Rèn trang bị thành phần rồi 6 vàng"
+       },
+       {
+        "id": "c2i3",
+        "kind": "item_have_surplus",
+        "text": "bạn đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
+       }
+      ],
+      "input_words": 62,
+      "max_words": 81
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "eci0",
+        "kind": "advice_econ_capped",
+        "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_xp_passive",
+        "text": "Vòng sau tự lên cấp 6 nhờ 2 Kinh nghiệm mỗi vòng, không cần mua"
+       }
+      ],
+      "input_words": 30,
+      "max_words": 39
+     }
+    },
+    "edge": {
+     "head": "Hơn Gói Trang Bị Bất Ngờ",
+     "ideas": [
+      {
+       "id": "edi0",
+       "kind": "edge_why_base_tier",
+       "text": "bậc cao hơn (S so với A)"
+      }
+     ],
+     "level": "near",
+     "max_words": 12
+    }
+   },
+   "plan": "reroll",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n  \"context\": {\n    \"text\": \"Bạn đã đủ lãi tối đa nên hãy dùng vàng dư để lên cấp hoặc làm mới, đồng thời vòng sau sẽ tự lên cấp 6 nhờ 2 Kinh nghiệm mỗi vòng nên không cần mua.\",\n    \"ids\": [\n      \"eci0\",\n      \"eci1\"\n    ]\n  },\n  \"cards\": [\n    {\n      \"slot\": 0,\n      \"text\": \"Lõi này hợp với Reroll vì hướng này cần sức mạnh giao tranh ngay.\",\n      \"ids\": [\n        \"c0i0\"\n      ]\n    },\n    {\n      \"slot\": 1,\n      \"text\": \"Đây là lõi bậc S theo chuyên gia rất mạnh, hợp với Reroll vì cần sức mạnh giao tranh ngay và cung cấp Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Bùa Xanh và Găng Bảo Thạch cho Veigar.\",\n      \"ids\": [\n        \"c1i0\",\n        \"c1i1\",\n        \"c1i2\"\n      ]\n    },\n    {\n      \"slot\": 2,\n      \"text\": \"Lõi cho chọn Gậy Quá Khổ đúng mảnh còn thiếu để ghép Bùa Xanh và Găng Bảo Thạch cho Veigar, lại hợp với Reroll vì cho vàng đúng thứ hướng này cần, dù bạn đang nhiều trang bị hơn thường lệ với 1 hoàn chỉnh và 6 thành phần, cùng việc tặng Búa Rèn Tạo Tác mở xong được thêm Búa Rèn trang bị thành phần rồi 6 vàng.\",\n      \"ids\": [\n        \"c2i0\",\n        \"c2i1\",\n        \"c2i2\",\n        \"c2i3\"\n      ]\n    }\n  ],\n  \"edge\": {\n    \"tail\": \"vì có bậc cao hơn là S so với A.\",\n    \"ids\": [\n      \"edi0\"\n    ]\n  }\n}",
+    "{\n  \"context\": {\n    \"text\": \"Bạn đã đủ lãi tối đa nên hãy dùng vàng dư để lên cấp hoặc làm mới, đồng thời vòng sau sẽ tự lên cấp 6 nhờ 2 Kinh nghiệm mỗi vòng nên không cần mua.\",\n    \"ids\": [\n      \"eci0\",\n      \"eci1\"\n    ]\n  },\n  \"cards\": [\n    {\n      \"slot\": 0,\n      \"text\": \"Hợp Reroll vì hướng này cần sức mạnh giao tranh ngay.\",\n      \"ids\": [\n        \"c0i0\"\n      ]\n    },\n    {\n      \"slot\": 1,\n      \"text\": \"Bậc S theo chuyên gia, lõi rất mạnh, hợp Reroll vì hướng này cần sức mạnh giao tranh ngay và cho Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Bùa Xanh + Găng Bảo Thạch cho Veigar.\",\n      \"ids\": [\n        \"c1i0\",\n        \"c1i1\",\n        \"c1i2\"\n      ]\n    },\n    {\n      \"slot\": 2,\n      \"text\": \"Lõi cho chọn Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Bùa Xanh + Găng Bảo Thạch cho Veigar, hợp Reroll vì lõi cho vàng, đúng thứ hướng này cần, cùng việc tặng Búa Rèn Tạo Tác, mở xong được thêm Búa Rèn trang bị thành phần rồi 6 vàng, dù bạn đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần).\",\n      \"ids\": [\n        \"c2i0\",\n        \"c2i1\",\n        \"c2i2\",\n        \"c2i3\"\n      ]\n    }\n  ],\n  \"edge\": {\n    \"tail\": \"vì có bậc cao hơn (S so với A).\",\n    \"ids\": [\n      \"edi0\"\n    ]\n  }\n}"
+   ],
+   "repaired": true,
    "stage": "3-2",
    "video": "minh_02",
    "violations": []
@@ -7104,6 +8790,208 @@
    ],
    "repaired": true,
    "stage": "3-2",
+   "video": "minh_02",
+   "violations": []
+  },
+  "d64731dbddfb1d3332ccdc896fb4fba66154a7bc": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "base_tier_s"
+    ],
+    "c1": [
+     "base_tier_b",
+     "econ_early",
+     "econ_gold_poor",
+     "tempo_hp",
+     "tempo_pay_now_safe"
+    ],
+    "c2": [
+     "econ_gold_poor",
+     "econ_minor_early"
+    ],
+    "cx": [
+     "advice_econ_hold",
+     "advice_level_target",
+     "item_grant",
+     "item_have_short",
+     "state_note_higher",
+     "tempo_hp",
+     "tempo_now_safe"
+    ],
+    "edge": []
+   },
+   "latency_ms": 1597.5,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0"
+      ],
+      "slot": 0,
+      "text": "Bậc S theo chuyên gia, lõi rất mạnh"
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2",
+       "c1i3",
+       "c1i4"
+      ],
+      "slot": 1,
+      "text": "Lõi kinh tế mạnh, lấy sớm thì dùng được nhiều vòng hơn vì đang chỉ 10 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất, dù chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A, còn 100 Máu nhưng lõi trả ngay, không phải chờ"
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1"
+      ],
+      "slot": 2,
+      "text": "Chủ yếu cho Ấn Thực Vật, chỉ kèm ít vàng, có ích nhất khi vàng đang sát mốc lãi vì đang chỉ 10 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
+     }
+    ],
+    "context": {
+     "ids": [
+      "shi1",
+      "shi2",
+      "shi3",
+      "shi4",
+      "shi0",
+      "eci0",
+      "eci1"
+     ],
+     "text": "Ô 1 và Ô 3 tặng Ấn, bạn đang thiếu trang bị (0 hoàn chỉnh, 2 thành phần), còn 100 Máu, lõi cho sức mạnh ngay là lựa chọn an toàn; còn 10 vàng nên Thực Vật Hấp Thụ được đánh giá cao hơn so với khi không xét trạng thái trận, nên lên cấp 4 quanh vòng 2-1 và giữ vàng tới mốc 50 để ăn đủ lãi"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "base_tier_s",
+        "text": "Bậc S theo chuyên gia, lõi rất mạnh"
+       }
+      ],
+      "input_words": 8,
+      "max_words": 13
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "econ_early",
+        "text": "Lõi kinh tế mạnh, lấy sớm thì dùng được nhiều vòng hơn"
+       },
+       {
+        "id": "c1i1",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 10 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
+       },
+       {
+        "id": "c1i2",
+        "kind": "base_tier_b",
+        "text": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+       },
+       {
+        "id": "c1i3",
+        "kind": "tempo_hp",
+        "text": "Còn 100 Máu"
+       },
+       {
+        "id": "c1i4",
+        "kind": "tempo_pay_now_safe",
+        "text": "lõi trả ngay, không phải chờ"
+       }
+      ],
+      "input_words": 48,
+      "max_words": 63
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "econ_minor_early",
+        "text": "Chủ yếu cho Ấn Thực Vật, chỉ kèm ít vàng, có ích nhất khi vàng đang sát mốc lãi"
+       },
+       {
+        "id": "c2i1",
+        "kind": "econ_gold_poor",
+        "text": "đang chỉ 10 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
+       }
+      ],
+      "input_words": 33,
+      "max_words": 43
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "shi0",
+        "kind": "state_note_higher",
+        "text": "Vì 10 vàng, Thực Vật Hấp Thụ được đánh giá cao hơn so với khi không xét trạng thái trận"
+       },
+       {
+        "id": "shi1",
+        "kind": "item_grant",
+        "slots": "Ô 1, Ô 3",
+        "text": "Tặng Ấn"
+       },
+       {
+        "id": "shi2",
+        "kind": "item_have_short",
+        "slots": "Ô 1, Ô 3",
+        "text": "bạn đang thiếu trang bị (0 hoàn chỉnh, 2 thành phần)"
+       },
+       {
+        "id": "shi3",
+        "kind": "tempo_hp",
+        "slots": "Ô 1, Ô 3",
+        "text": "Còn 100 Máu"
+       },
+       {
+        "id": "shi4",
+        "kind": "tempo_now_safe",
+        "slots": "Ô 1, Ô 3",
+        "text": "lõi cho sức mạnh ngay là lựa chọn an toàn"
+       },
+       {
+        "id": "eci0",
+        "kind": "advice_level_target",
+        "text": "Nên lên cấp 4 quanh vòng 2-1"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_econ_hold",
+        "text": "Giữ vàng tới mốc 50 để ăn đủ lãi"
+       }
+      ],
+      "input_words": 62,
+      "max_words": 102
+     }
+    }
+   },
+   "plan": "all",
+   "prompt_version": "v4",
+   "raw": [
+    "{\"context\":{\"text\":\"Ô 1 và Ô 3 tặng Ấn, bạn đang thiếu trang bị (0 hoàn chỉnh, 2 thành phần), còn 100 Máu, lõi cho sức mạnh ngay là lựa chọn an toàn; còn 10 vàng nên Thực Vật Hấp Thụ được đánh giá cao hơn so với khi không xét trạng thái trận, nên lên cấp 4 quanh vòng 2-1 và giữ vàng tới mốc 50 để ăn đủ lãi\",\"ids\":[\"shi1\",\"shi2\",\"shi3\",\"shi4\",\"shi0\",\"eci0\",\"eci1\"]},\"cards\":[{\"slot\":0,\"text\":\"Bậc S theo chuyên gia, lõi rất mạnh\",\"ids\":[\"c0i0\"]},{\"slot\":1,\"text\":\"Lõi kinh tế mạnh, lấy sớm thì dùng được nhiều vòng hơn vì đang chỉ 10 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất, dù chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A, còn 100 Máu nhưng lõi trả ngay, không phải chờ\",\"ids\":[\"c1i0\",\"c1i1\",\"c1i2\",\"c1i3\",\"c1i4\"]},{\"slot\":2,\"text\":\"Chủ yếu cho Ấn Thực Vật, chỉ kèm ít vàng, có ích nhất khi vàng đang sát mốc lãi vì đang chỉ 10 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất\",\"ids\":[\"c2i0\",\"c2i1\"]}]}"
+   ],
+   "repaired": false,
+   "stage": "2-1",
    "video": "minh_02",
    "violations": []
   },
@@ -8024,6 +9912,192 @@
    "video": "minh_02",
    "violations": []
   },
+  "ee6698b95f9f89cbfbfefc8c558461cd493e6825": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "fit_needs_eco_min",
+     "item_grant",
+     "item_have_short"
+    ],
+    "c1": [
+     "fit_yes_eco_types",
+     "plan_short_fill",
+     "tempo_hp",
+     "tempo_round_time"
+    ],
+    "c2": [
+     "econ_gold_capped",
+     "econ_mid",
+     "fit_yes_eco",
+     "plan_short_fill_value"
+    ],
+    "cx": [
+     "advice_econ_capped",
+     "advice_xp_buy"
+    ],
+    "edge": [
+     "edge_why_tempo_fit_idea"
+    ]
+   },
+   "latency_ms": 3874.1,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0",
+       "c0i1",
+       "c0i2"
+      ],
+      "slot": 0,
+      "text": "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng nhưng tặng trang bị hoàn chỉnh, mà bạn đang thiếu trang bị (2 hoàn chỉnh, 4 thành phần)"
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2",
+       "c1i3"
+      ],
+      "slot": 1,
+      "text": "Hợp Fast 9: lõi cho vàng, đúng thứ hướng này cần để bù ngay 8 vàng khi Fast 9 đang thiếu 35 vàng, cộng thêm còn 73 Máu và lõi trả đều mỗi lần mua Tinh Linh, lấy sớm thì nhận được nhiều lần hơn"
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2",
+       "c2i3"
+      ],
+      "slot": 2,
+      "text": "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế để bù ngay khoảng 12 vàng (quy ra từ tướng) khi Fast 9 đang thiếu 35 vàng, với lõi kinh tế mạnh, giữa ván tướng thêm giúp nâng sao đội hình nhưng đang 57 vàng, đã đủ 5 lãi"
+     }
+    ],
+    "context": {
+     "ids": [
+      "eci0",
+      "eci1"
+     ],
+     "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới, vì còn 50 Kinh nghiệm lên cấp 8: 52 vàng, 13 lần mua"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_needs_eco_min",
+        "text": "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng"
+       },
+       {
+        "id": "c0i1",
+        "kind": "item_grant",
+        "text": "Tặng trang bị hoàn chỉnh"
+       },
+       {
+        "id": "c0i2",
+        "kind": "item_have_short",
+        "text": "bạn đang thiếu trang bị (2 hoàn chỉnh, 4 thành phần)"
+       }
+      ],
+      "input_words": 35,
+      "max_words": 46
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "fit_yes_eco_types",
+        "text": "Hợp Fast 9: lõi cho vàng, đúng thứ hướng này cần"
+       },
+       {
+        "id": "c1i1",
+        "kind": "plan_short_fill",
+        "text": "Fast 9 đang thiếu 35 vàng, lõi này bù ngay 8 vàng"
+       },
+       {
+        "id": "c1i2",
+        "kind": "tempo_hp",
+        "text": "Còn 73 Máu"
+       },
+       {
+        "id": "c1i3",
+        "kind": "tempo_round_time",
+        "text": "lõi trả đều mỗi lần mua Tinh Linh, lấy sớm thì nhận được nhiều lần hơn"
+       }
+      ],
+      "input_words": 42,
+      "max_words": 55
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_yes_eco",
+        "text": "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế"
+       },
+       {
+        "id": "c2i1",
+        "kind": "plan_short_fill_value",
+        "text": "Fast 9 đang thiếu 35 vàng, lõi này bù ngay khoảng 12 vàng (quy ra từ tướng)"
+       },
+       {
+        "id": "c2i2",
+        "kind": "econ_mid",
+        "text": "Lõi kinh tế mạnh, giữa ván tướng thêm giúp nâng sao đội hình"
+       },
+       {
+        "id": "c2i3",
+        "kind": "econ_gold_capped",
+        "text": "nhưng đang 57 vàng, đã đủ 5 lãi"
+       }
+      ],
+      "input_words": 50,
+      "max_words": 65
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "eci0",
+        "kind": "advice_econ_capped",
+        "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_xp_buy",
+        "text": "Còn 50 Kinh nghiệm lên cấp 8: 52 vàng, 13 lần mua"
+       }
+      ],
+      "input_words": 27,
+      "max_words": 36
+     }
+    }
+   },
+   "plan": "fast9",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n \"context\": {\n  \"text\": \"Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới, vì còn 50 Kinh nghiệm lên cấp 8: 52 vàng, 13 lần mua\",\n  \"ids\": [\n   \"eci0\",\n   \"eci1\"\n  ]\n },\n \"cards\": [\n  {\n   \"slot\": 0,\n   \"text\": \"Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng nhưng tặng trang bị hoàn chỉnh, mà bạn đang thiếu trang bị (2 hoàn chỉnh, 4 thành phần)\",\n   \"ids\": [\n    \"c0i0\",\n    \"c0i1\",\n    \"c0i2\"\n   ]\n  },\n  {\n   \"slot\": 1,\n   \"text\": \"Hợp Fast 9: lõi cho vàng, đúng thứ hướng này cần để bù ngay 8 vàng khi Fast 9 đang thiếu 35 vàng, cộng thêm còn 73 Máu và lõi trả đều mỗi lần mua Tinh Linh, lấy sớm thì nhận được nhiều lần hơn\",\n   \"ids\": [\n    \"c1i0\",\n    \"c1i1\",\n    \"c1i2\",\n    \"c1i3\"\n   ]\n  },\n  {\n   \"slot\": 2,\n   \"text\": \"Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế để bù ngay khoảng 12 vàng (quy ra từ tướng) khi Fast 9 đang thiếu 35 vàng, với lõi kinh tế mạnh, giữa ván tướng thêm giúp nâng sao đội hình nhưng đang 57 vàng, đã đủ 5 lãi\",\n   \"ids\": [\n    \"c2i0\",\n    \"c2i1\",\n    \"c2i2\",\n    \"c2i3\"\n   ]\n  }\n ]\n}"
+   ],
+   "repaired": false,
+   "stage": "4-2",
+   "video": "minh_02",
+   "violations": []
+  },
   "f77329f30a4859c358ed84f9b3793ed8abe21687": {
    "blocks_total": [
     "c1",
@@ -8183,6 +10257,190 @@
    ],
    "repaired": false,
    "stage": "3-2",
+   "video": "minh_02",
+   "violations": []
+  },
+  "ffea2edc9243ab60094106ebdbfe197aa4e47259": {
+   "blocks_total": [
+    "c0",
+    "c1",
+    "c2",
+    "cx"
+   ],
+   "failed": [],
+   "first_failed": [],
+   "first_try": true,
+   "first_violations": [],
+   "kinds": {
+    "c0": [
+     "fit_yes_power",
+     "item_grant",
+     "item_have_short"
+    ],
+    "c1": [
+     "fit_no_needs_power",
+     "plan_short_fill",
+     "tempo_hp",
+     "tempo_round_time"
+    ],
+    "c2": [
+     "econ_gold_capped",
+     "econ_mid",
+     "fit_no_needs_power",
+     "plan_short_fill_value"
+    ],
+    "cx": [
+     "advice_econ_capped",
+     "advice_xp_buy"
+    ],
+    "edge": []
+   },
+   "latency_ms": 2249.9,
+   "model": "gemini-3.5-flash-lite",
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "output": {
+    "cards": [
+     {
+      "ids": [
+       "c0i0",
+       "c0i1",
+       "c0i2"
+      ],
+      "slot": 0,
+      "text": "Rất hợp Fast 8 vì hướng này cần sức mạnh giao tranh ngay, kết hợp việc tặng trang bị hoàn chỉnh trong khi bạn đang thiếu trang bị gồm 2 hoàn chỉnh và 4 thành phần"
+     },
+     {
+      "ids": [
+       "c1i0",
+       "c1i1",
+       "c1i2",
+       "c1i3"
+      ],
+      "slot": 1,
+      "text": "Không hợp Fast 8 vì hướng này được chấm ưu tiên sức mạnh hơn kinh tế, dù Fast 8 đang thiếu 25 vàng mà lõi này bù ngay 8 vàng khi còn 73 Máu, cùng với cơ chế lõi trả đều mỗi lần mua Tinh Linh nên lấy sớm thì nhận được nhiều lần hơn"
+     },
+     {
+      "ids": [
+       "c2i0",
+       "c2i1",
+       "c2i2",
+       "c2i3"
+      ],
+      "slot": 2,
+      "text": "Không hợp Fast 8 vì hướng này được chấm ưu tiên sức mạnh hơn kinh tế, dẫu Fast 8 đang thiếu 25 vàng mà lõi này bù ngay khoảng 12 vàng quy ra từ tướng, tạo ra lõi kinh tế mạnh giữa ván giúp tướng thêm để nâng sao đội hình nhưng đang 57 vàng nên đã đủ 5 lãi"
+     }
+    ],
+    "context": {
+     "ids": [
+      "eci0",
+      "eci1"
+     ],
+     "text": "Đã đủ lãi tối đa nên vàng dư nên dùng để lên cấp hoặc làm mới, còn 50 Kinh nghiệm lên cấp 8 cần 52 vàng, tức 13 lần mua"
+    }
+   },
+   "passed": true,
+   "payload": {
+    "blocks": {
+     "c0": {
+      "ideas": [
+       {
+        "id": "c0i0",
+        "kind": "fit_yes_power",
+        "text": "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay"
+       },
+       {
+        "id": "c0i1",
+        "kind": "item_grant",
+        "text": "Tặng trang bị hoàn chỉnh"
+       },
+       {
+        "id": "c0i2",
+        "kind": "item_have_short",
+        "text": "bạn đang thiếu trang bị (2 hoàn chỉnh, 4 thành phần)"
+       }
+      ],
+      "input_words": 27,
+      "max_words": 36
+     },
+     "c1": {
+      "ideas": [
+       {
+        "id": "c1i0",
+        "kind": "fit_no_needs_power",
+        "text": "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế"
+       },
+       {
+        "id": "c1i1",
+        "kind": "plan_short_fill",
+        "text": "Fast 8 đang thiếu 25 vàng, lõi này bù ngay 8 vàng"
+       },
+       {
+        "id": "c1i2",
+        "kind": "tempo_hp",
+        "text": "Còn 73 Máu"
+       },
+       {
+        "id": "c1i3",
+        "kind": "tempo_round_time",
+        "text": "lõi trả đều mỗi lần mua Tinh Linh, lấy sớm thì nhận được nhiều lần hơn"
+       }
+      ],
+      "input_words": 46,
+      "max_words": 60
+     },
+     "c2": {
+      "ideas": [
+       {
+        "id": "c2i0",
+        "kind": "fit_no_needs_power",
+        "text": "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế"
+       },
+       {
+        "id": "c2i1",
+        "kind": "plan_short_fill_value",
+        "text": "Fast 8 đang thiếu 25 vàng, lõi này bù ngay khoảng 12 vàng (quy ra từ tướng)"
+       },
+       {
+        "id": "c2i2",
+        "kind": "econ_mid",
+        "text": "Lõi kinh tế mạnh, giữa ván tướng thêm giúp nâng sao đội hình"
+       },
+       {
+        "id": "c2i3",
+        "kind": "econ_gold_capped",
+        "text": "nhưng đang 57 vàng, đã đủ 5 lãi"
+       }
+      ],
+      "input_words": 53,
+      "max_words": 69
+     },
+     "cx": {
+      "ideas": [
+       {
+        "id": "eci0",
+        "kind": "advice_econ_capped",
+        "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"
+       },
+       {
+        "id": "eci1",
+        "kind": "advice_xp_buy",
+        "text": "Còn 50 Kinh nghiệm lên cấp 8: 52 vàng, 13 lần mua"
+       }
+      ],
+      "input_words": 27,
+      "max_words": 36
+     }
+    }
+   },
+   "plan": "fast8",
+   "prompt_version": "v4",
+   "raw": [
+    "{\n \"context\": {\n  \"text\": \"Đã đủ lãi tối đa nên vàng dư nên dùng để lên cấp hoặc làm mới, còn 50 Kinh nghiệm lên cấp 8 cần 52 vàng, tức 13 lần mua\",\n  \"ids\": [\n   \"eci0\",\n   \"eci1\"\n  ]\n },\n \"cards\": [\n  {\n   \"slot\": 0,\n   \"text\": \"Rất hợp Fast 8 vì hướng này cần sức mạnh giao tranh ngay, kết hợp việc tặng trang bị hoàn chỉnh trong khi bạn đang thiếu trang bị gồm 2 hoàn chỉnh và 4 thành phần\",\n   \"ids\": [\n    \"c0i0\",\n    \"c0i1\",\n    \"c0i2\"\n   ]\n  },\n  {\n   \"slot\": 1,\n   \"text\": \"Không hợp Fast 8 vì hướng này được chấm ưu tiên sức mạnh hơn kinh tế, dù Fast 8 đang thiếu 25 vàng mà lõi này bù ngay 8 vàng khi còn 73 Máu, cùng với cơ chế lõi trả đều mỗi lần mua Tinh Linh nên lấy sớm thì nhận được nhiều lần hơn\",\n   \"ids\": [\n    \"c1i0\",\n    \"c1i1\",\n    \"c1i2\",\n    \"c1i3\"\n   ]\n  },\n  {\n   \"slot\": 2,\n   \"text\": \"Không hợp Fast 8 vì hướng này được chấm ưu tiên sức mạnh hơn kinh tế, dẫu Fast 8 đang thiếu 25 vàng mà lõi này bù ngay khoảng 12 vàng quy ra từ tướng, tạo ra lõi kinh tế mạnh giữa ván giúp tướng thêm để nâng sao đội hình nhưng đang 57 vàng nên đã đủ 5 lãi\",\n   \"ids\": [\n    \"c2i0\",\n    \"c2i1\",\n    \"c2i2\",\n    \"c2i3\"\n   ]\n  }\n ]\n}"
+   ],
+   "repaired": false,
+   "stage": "4-2",
    "video": "minh_02",
    "violations": []
   }

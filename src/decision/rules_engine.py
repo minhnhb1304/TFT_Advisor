@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 
 from ..game_state.models import GameState
 from .ideas import part
-from .level_pace import shipped_milestones
+from . import level_pace
 
 # Nguong interest: moi 10 gold duoc +1, toi da +5.
 INTEREST_STEP = 10
@@ -46,9 +46,9 @@ REROLL_COST = 2
 # Nguong gold nen giu de an du interest.
 ECON_TARGET = 50
 
-# Moc len cap: MOT nguon o config (tempo_fit.level_milestones, xem level_pace.py). Loi khuyen len cap chi
-# nhac tu giai doan 2 den 5 (giai doan 6 chua co loi khuyen): giai doan -> (cap, vong).
-LEVEL_TARGETS = {stage: (level, f"{stage}-{rnd}") for stage, rnd, level in shipped_milestones() if 2 <= stage <= 5}
+# Nhip len cap: MOT nguon o config (tempo_fit.level_ups, xem level_pace.py). Loi khuyen len cap chi
+# nhac tu giai doan 2 den 5 (giai doan 6 chua co loi khuyen). Ghi chu them cho mot vong len cap:
+UP_NOTE = {(2, 1): "bấm mua kinh nghiệm 1 lần"}
 
 
 # HP duoi muc nay thi phai uu tien suc manh ngay thay vi tich luy.
@@ -224,29 +224,43 @@ class EconomyRules:
 
     @staticmethod
     def _level_advice(state: GameState) -> Advice:
-        """Moc len cap theo stage - quy uoc nhieu set, chua verify 18.1."""
+        """Nhip len cap cua huong Fast (level_pace.py): len cap nao TRONG vong nay, han muon nhat, hoac dang cham."""
         stage, rnd = state.stage_number, state.round_number
-        target = LEVEL_TARGETS.get(stage)
-        if not target:
+        if not 2 <= stage <= 5:
             return Advice(
                 "level",
                 part("advice_level_none", "Chưa tới vòng lên cấp quy ước"),
                 f"đang ở vòng {state.stage}",
                 priority=7,
             )
-        level, moment = target
-        if state.level < level:
+        reason = f"đang cấp {state.level} ở vòng {state.stage}"
+        up = level_pace.level_up_at(stage, rnd)
+        if up and state.level < up.level:
+            note = UP_NOTE.get((stage, rnd), "")
+            text = f"Nên lên cấp {up.level} ở vòng này" + (f", giữ {up.gold} vàng" if up.gold else "")
+            text += f" ({note})" if note else ""
+            return Advice("level", part("advice_level_up", text, level=up.level, gold=up.gold, note=note),
+                          reason, priority=3)
+        dl = level_pace.deadline_pending(stage, rnd, state.level)
+        if dl:
+            moment = f"{dl.round[0]}-{dl.round[1]}"
             return Advice(
                 "level",
-                part("advice_level_target", f"Nên lên cấp {level} quanh vòng {moment}",
-                     level=level, moment=moment),
-                f"đang cấp {state.level} ở vòng {state.stage}",
-                priority=3,
-            )
+                part("advice_level_deadline",
+                     f"Muộn nhất {moment} phải lên cấp {dl.level} và còn {dl.gold} vàng",
+                     moment=moment, level=dl.level, gold=dl.gold),
+                reason, priority=3)
+        start = level_pace.round_start_level(stage, rnd)
+        if state.level < start:
+            return Advice(
+                "level",
+                part("advice_level_catchup", f"Đang chậm nhịp, nên lên tới cấp {start} sớm nhất có thể",
+                     level=start),
+                reason, priority=3)
         return Advice(
             "level",
-            part("advice_level_ok", f"Cấp {state.level} đã đúng hoặc nhanh hơn nhịp vòng {moment}",
-                 level=state.level, moment=moment),
-            f"nhịp thường ở giai đoạn {stage} là cấp {level}",
+            part("advice_level_ok", f"Cấp {state.level} đã đúng hoặc nhanh hơn nhịp vòng {state.stage}",
+                 level=state.level, moment=state.stage),
+            f"nhịp thường đầu vòng {state.stage} là cấp {start}",
             priority=6,
         )

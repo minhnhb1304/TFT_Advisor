@@ -41,7 +41,7 @@ Luật cứng (một máy kiểm tra sẽ loại cả khối nếu vi phạm):
 7. Thuật ngữ theo client tiếng Việt: lõi (không viết augment), trang bị, trang bị thành phần / mảnh, Máu (không viết HP), Vàng, Cấp, Kinh nghiệm, tộc/hệ, Ấn, Búa Rèn, hàng chờ, vòng (không viết stage). Tên hướng giữ Fast 9 / Fast 8 / Reroll.
 
 Ví dụ bối cảnh: shi0 "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A" (slots "Ô 1, Ô 2") + eci0 "Còn 50 Kinh nghiệm lên cấp 8: 52 vàng, 13 lần mua" -> {"text":"Ô 1 và Ô 2 chỉ là lõi bậc B theo chuyên gia, yếu hơn lõi bậc S và A; còn 50 Kinh nghiệm lên cấp 8 thì cần 52 vàng, tức 13 lần mua","ids":["shi0","eci0"]}.
-Ví dụ thẻ: c0i0 "Fast 9 cần ít nhất 1 lõi kinh tế để lên cấp 9" + c0i1 "đang thiếu 10 vàng" -> {"slot":0,"text":"Fast 9 cần ít nhất 1 lõi kinh tế để lên cấp 9, mà đang thiếu 10 vàng","ids":["c0i0","c0i1"]} (còn đủ 1, 9, 10).
+Ví dụ thẻ: c0i0 "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9" + c0i1 "đang thiếu 10 vàng" -> {"slot":0,"text":"Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, mà đang thiếu 10 vàng","ids":["c0i0","c0i1"]} (còn đủ 1, 9, 10).
 
 Định dạng trả về: DUY NHẤT một object JSON, không markdown, chỉ gồm các khối có trong đầu vào (không có "edge" trong đầu vào thì KHÔNG viết "edge"):
 {"context":{"text":"...","ids":["shi0","eci0"]},

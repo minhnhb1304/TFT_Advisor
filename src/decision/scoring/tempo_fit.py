@@ -21,12 +21,12 @@ from ...game_state.models import GameState
 from ...knowledge import augment_phrasing
 from ...knowledge.augment_features import AugmentFeature
 from ..ideas import Part, line, part
-from ..level_pace import level_milestone, pace_gap, parse, shipped_milestones
+from ..level_pace import DEFAULT_PROFILE, pace_gap, parse, shipped_level_ups
 from .types import ComponentScore, ScoringConfig, clamp01, neutral
 
 NAME = "tempo_fit"
 
-# Nhip len cap "dung nhip" doc tu MOT nguon (config tuning.tempo_fit.level_milestones, level_pace.py).
+# Nhip len cap "dung nhip" doc tu MOT nguon (config tuning.tempo_fit.level_ups, level_pace.py).
 DEFAULT_PACE_WEIGHT = 0.15
 MAX_PACE_STEPS = 2
 # Loi co nhan chinh nay la loi suc manh: "cho suc manh ngay". Con lai (kinh te, reroll, tien ich): "tra ngay".
@@ -34,8 +34,13 @@ POWER_MAIN = frozenset({"combat", "item", "trait"})
 
 
 def tempo_score(tempo: str, urgency: float) -> float:
-    """Diem tempo theo do cap bach: immediate 0.5 -> 1.0, cong don 1.0 -> 0.3."""
-    return 0.5 + 0.5 * urgency if tempo == "immediate" else 1.0 - 0.7 * urgency
+    """Diem tempo theo do cap bach: immediate 0.5 -> 1.0, cong don 0.5 -> 0.3.
+
+    Nhieu Mau (urgency 0) thi TRUNG TINH cho moi loi (nguoi choi 2026-12-16, research/261216-tft-tempo.md):
+    Mau la ngan sach / quyen phu quyet, nhieu Mau thi kinh te hay suc manh deu khong sai, tuy huong nguoi
+    choi chon. Truoc day loi cong don duoc 1.0 luc nhieu Mau ("nhieu Mau thi tham") - khong nguon nao noi vay.
+    """
+    return 0.5 + 0.5 * urgency if tempo == "immediate" else 0.5 - 0.2 * urgency
 
 
 class TempoFitScorer:
@@ -45,23 +50,19 @@ class TempoFitScorer:
         tune = config.tune(NAME)
         self.low_hp = float(tune.get("low_hp", 35))
         self.high_hp = float(tune.get("high_hp", 70))
-        raw = tune.get("level_milestones")
-        self.milestones = parse(raw) if raw else shipped_milestones()
+        raw = (tune.get("level_ups") or {}).get(DEFAULT_PROFILE)
+        self.level_ups = parse(raw) if raw else shipped_level_ups()[DEFAULT_PROFILE]
         self.pace_weight = float(tune.get("pace_weight", DEFAULT_PACE_WEIGHT))
 
     def pace_urgency(self, state: GameState) -> tuple[float, str]:
         """Cham nhip len cap -> cap bach hon. Tra ve (do lech, ly do)."""
         if self.pace_weight <= 0 or not state.level:
             return 0.0, ""
-        raw = level_milestone(state.stage_number, state.round_number, self.milestones) - state.level
-        if raw <= 0:
+        # Diem va chu cung dung mot so lech: cap dau vong chuan - cap that (level_pace.py).
+        gap = pace_gap(state.stage_number, state.round_number, state.level, table=self.level_ups)
+        if gap <= 0:
             return 0.0, ""
-        steps = min(raw, MAX_PACE_STEPS)
-        # Diem va chu cung dung mot moc (level_pace.py). Rieng 2-1 (cap 3 la co y giu vang): diem giu nguyen,
-        # nhung KHONG noi "cham cap" (pace_gap = 0 o do).
-        gap = pace_gap(state.stage_number, state.round_number, state.level, self.milestones)
-        reason = part("tempo_pace", f"đang chậm {gap} cấp", gap=gap) if gap > 0 else ""
-        return self.pace_weight * steps, reason
+        return self.pace_weight * min(gap, MAX_PACE_STEPS), part("tempo_pace", f"đang chậm {gap} cấp", gap=gap)
 
     @staticmethod
     def tail(api_name: str, feature: AugmentFeature, urgency: float, hp_known: bool) -> Part:

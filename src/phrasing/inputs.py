@@ -23,8 +23,8 @@ from .catalogue import spec
 CONTEXT = "cx"                # khoi boi canh: y chung (sh) + kinh te (ec) cua dai trang thai
 WORDS_SLACK = 5               # G8 chi la chan "lan man": <= max(mau + 5, ceil(1,3 x mau)) tieng, cung luat moi khoi
 WORDS_RATIO = 1.3
-HEAD_KINDS = {"edge_subject", "edge_lead_near", "edge_lead_far", "edge_close"}
-LEVELS = {"edge_close": "close", "edge_lead_near": "near", "edge_lead_far": "far"}
+HEAD_KINDS = {"edge_subject", "edge_lead_near", "edge_lead_far", "edge_close", "edge_close_tradeoff"}
+LEVELS = {"edge_close": "close", "edge_close_tradeoff": "close", "edge_lead_near": "near", "edge_lead_far": "far"}
 
 
 def words(text: str) -> int:

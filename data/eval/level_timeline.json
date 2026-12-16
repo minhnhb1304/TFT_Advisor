@@ -1,0 +1,2257 @@
+{
+ "step_s": 2.0,
+ "min_hold_samples": 2,
+ "videos": [
+  {
+   "video": "minh_01",
+   "route": "reroll1",
+   "before": null,
+   "since": "2-1",
+   "final_placement": 1,
+   "events": [
+    {
+     "t": 68.0,
+     "stage": null,
+     "from": 2,
+     "to": 3,
+     "gold_before": 0,
+     "gold_after": 2,
+     "xp_before": 0,
+     "jump": false
+    },
+    {
+     "t": 266.0,
+     "stage": "2-3",
+     "from": 3,
+     "to": 4,
+     "gold_before": 14,
+     "gold_after": 20,
+     "xp_before": 4,
+     "jump": false
+    },
+    {
+     "t": 648.0,
+     "stage": "3-2",
+     "from": 4,
+     "to": 5,
+     "gold_before": null,
+     "gold_after": 65,
+     "xp_before": null,
+     "jump": false
+    },
+    {
+     "t": 1078.0,
+     "stage": "4-1",
+     "from": 5,
+     "to": 6,
+     "gold_before": 66,
+     "gold_after": 62,
+     "xp_before": 16,
+     "jump": false
+    },
+    {
+     "t": 1510.0,
+     "stage": "5-1",
+     "from": 6,
+     "to": 7,
+     "gold_before": 57,
+     "gold_after": 41,
+     "xp_before": 20,
+     "jump": false
+    },
+    {
+     "t": 1566.0,
+     "stage": "5-2",
+     "from": 7,
+     "to": 8,
+     "gold_before": 8,
+     "gold_after": 4,
+     "xp_before": 54,
+     "jump": false
+    },
+    {
+     "t": 1926.0,
+     "stage": "6-1",
+     "from": 8,
+     "to": 9,
+     "gold_before": 33,
+     "gold_after": 1,
+     "xp_before": 32,
+     "jump": false
+    }
+   ],
+   "round_starts": {
+    "2-1": {
+     "t": 110.0,
+     "level": 3,
+     "gold": null
+    },
+    "2-2": {
+     "t": 200.0,
+     "level": 3,
+     "gold": 15
+    },
+    "2-3": {
+     "t": 266.0,
+     "level": 4,
+     "gold": 20
+    },
+    "2-4": {
+     "t": 338.0,
+     "level": 4,
+     "gold": null
+    },
+    "2-5": {
+     "t": 376.0,
+     "level": 4,
+     "gold": 18
+    },
+    "2-6": {
+     "t": 444.0,
+     "level": 4,
+     "gold": 31
+    },
+    "2-7": {
+     "t": 516.0,
+     "level": 4,
+     "gold": 41
+    },
+    "3-1": {
+     "t": 556.0,
+     "level": 4,
+     "gold": 57
+    },
+    "3-2": {
+     "t": 626.0,
+     "level": 4,
+     "gold": null
+    },
+    "3-3": {
+     "t": 722.0,
+     "level": 5,
+     "gold": 61
+    },
+    "3-4": {
+     "t": 792.0,
+     "level": 5,
+     "gold": null
+    },
+    "3-5": {
+     "t": 830.0,
+     "level": 5,
+     "gold": 59
+    },
+    "3-6": {
+     "t": 902.0,
+     "level": 5,
+     "gold": 60
+    },
+    "3-7": {
+     "t": 976.0,
+     "level": 5,
+     "gold": 67
+    },
+    "4-1": {
+     "t": 1014.0,
+     "level": 5,
+     "gold": 76
+    },
+    "4-2": {
+     "t": 1090.0,
+     "level": 6,
+     "gold": null
+    },
+    "4-3": {
+     "t": 1190.0,
+     "level": 6,
+     "gold": 62
+    },
+    "4-4": {
+     "t": 1262.0,
+     "level": 6,
+     "gold": null
+    },
+    "4-5": {
+     "t": 1300.0,
+     "level": 6,
+     "gold": 62
+    },
+    "4-6": {
+     "t": 1382.0,
+     "level": 6,
+     "gold": 74
+    },
+    "4-7": {
+     "t": 1452.0,
+     "level": 6,
+     "gold": 61
+    },
+    "5-1": {
+     "t": 1486.0,
+     "level": 6,
+     "gold": 67
+    },
+    "5-2": {
+     "t": 1558.0,
+     "level": 7,
+     "gold": 60
+    },
+    "5-3": {
+     "t": 1628.0,
+     "level": 8,
+     "gold": 6
+    },
+    "5-4": {
+     "t": 1700.0,
+     "level": 8,
+     "gold": null
+    },
+    "5-5": {
+     "t": 1732.0,
+     "level": 8,
+     "gold": 18
+    },
+    "5-6": {
+     "t": 1808.0,
+     "level": 8,
+     "gold": 29
+    },
+    "5-7": {
+     "t": 1882.0,
+     "level": 8,
+     "gold": 34
+    },
+    "6-1": {
+     "t": 1916.0,
+     "level": 8,
+     "gold": 55
+    },
+    "6-2": {
+     "t": 1986.0,
+     "level": 9,
+     "gold": 7
+    },
+    "6-3": {
+     "t": 2052.0,
+     "level": 9,
+     "gold": 9
+    }
+   },
+   "quality": {
+    "samples": 1071,
+    "unread": {
+     "stage": 73,
+     "level": 175,
+     "xp": 176,
+     "xp_needed": 176,
+     "gold": 176,
+     "hp": 391,
+     "stage_invalid": 0,
+     "level_out_of_range": 0
+    },
+    "stage_changes": 31,
+    "level_final": 9,
+    "level_jumps": 0,
+    "read_seconds": 221.1,
+    "wall_seconds": 221.3
+   }
+  },
+  {
+   "video": "minh_02",
+   "route": "fast8",
+   "before": "reroll3",
+   "since": "3-6",
+   "final_placement": 1,
+   "events": [
+    {
+     "t": 68.0,
+     "stage": null,
+     "from": 2,
+     "to": 3,
+     "gold_before": 3,
+     "gold_after": 5,
+     "xp_before": 0,
+     "jump": false
+    },
+    {
+     "t": 284.0,
+     "stage": "2-3",
+     "from": 3,
+     "to": 4,
+     "gold_before": 30,
+     "gold_after": 39,
+     "xp_before": 4,
+     "jump": false
+    },
+    {
+     "t": 556.0,
+     "stage": "2-7",
+     "from": 4,
+     "to": 5,
+     "gold_before": 50,
+     "gold_after": 62,
+     "xp_before": 8,
+     "jump": false
+    },
+    {
+     "t": 700.0,
+     "stage": "3-2",
+     "from": 5,
+     "to": 6,
+     "gold_before": null,
+     "gold_after": 63,
+     "xp_before": null,
+     "jump": false
+    },
+    {
+     "t": 880.0,
+     "stage": "3-5",
+     "from": 6,
+     "to": 7,
+     "gold_before": 61,
+     "gold_after": 49,
+     "xp_before": 24,
+     "jump": false
+    },
+    {
+     "t": 1164.0,
+     "stage": "4-2",
+     "from": 7,
+     "to": 8,
+     "gold_before": 42,
+     "gold_after": 30,
+     "xp_before": 44,
+     "jump": false
+    },
+    {
+     "t": 1582.0,
+     "stage": "5-2",
+     "from": 8,
+     "to": 9,
+     "gold_before": 64,
+     "gold_after": 36,
+     "xp_before": 36,
+     "jump": false
+    },
+    {
+     "t": 1990.0,
+     "stage": "6-2",
+     "from": 9,
+     "to": 10,
+     "gold_before": 8,
+     "gold_after": 0,
+     "xp_before": 56,
+     "jump": false
+    }
+   ],
+   "round_starts": {
+    "2-1": {
+     "t": 106.0,
+     "level": 3,
+     "gold": null
+    },
+    "2-2": {
+     "t": 210.0,
+     "level": 3,
+     "gold": 26
+    },
+    "2-3": {
+     "t": 284.0,
+     "level": 4,
+     "gold": 39
+    },
+    "2-4": {
+     "t": 366.0,
+     "level": 4,
+     "gold": null
+    },
+    "2-5": {
+     "t": 404.0,
+     "level": 4,
+     "gold": 50
+    },
+    "2-6": {
+     "t": 476.0,
+     "level": 4,
+     "gold": 61
+    },
+    "2-7": {
+     "t": 556.0,
+     "level": 5,
+     "gold": 62
+    },
+    "3-1": {
+     "t": 598.0,
+     "level": 5,
+     "gold": 68
+    },
+    "3-2": {
+     "t": 670.0,
+     "level": 5,
+     "gold": null
+    },
+    "3-3": {
+     "t": 760.0,
+     "level": 6,
+     "gold": 66
+    },
+    "3-4": {
+     "t": 836.0,
+     "level": 6,
+     "gold": null
+    },
+    "3-5": {
+     "t": 874.0,
+     "level": 6,
+     "gold": 64
+    },
+    "3-6": {
+     "t": 942.0,
+     "level": 7,
+     "gold": 61
+    },
+    "3-7": {
+     "t": 1010.0,
+     "level": 7,
+     "gold": 52
+    },
+    "4-1": {
+     "t": 1056.0,
+     "level": 7,
+     "gold": 63
+    },
+    "4-2": {
+     "t": 1130.0,
+     "level": 7,
+     "gold": null
+    },
+    "4-3": {
+     "t": 1226.0,
+     "level": 8,
+     "gold": 44
+    },
+    "4-4": {
+     "t": 1298.0,
+     "level": 8,
+     "gold": null
+    },
+    "4-5": {
+     "t": 1336.0,
+     "level": 8,
+     "gold": 41
+    },
+    "4-6": {
+     "t": 1404.0,
+     "level": 8,
+     "gold": 54
+    },
+    "4-7": {
+     "t": 1476.0,
+     "level": 8,
+     "gold": 60
+    },
+    "5-1": {
+     "t": 1512.0,
+     "level": 8,
+     "gold": 67
+    },
+    "5-2": {
+     "t": 1580.0,
+     "level": 8,
+     "gold": 64
+    },
+    "5-3": {
+     "t": 1650.0,
+     "level": 9,
+     "gold": 22
+    },
+    "5-4": {
+     "t": 1716.0,
+     "level": 9,
+     "gold": null
+    },
+    "5-5": {
+     "t": 1748.0,
+     "level": 9,
+     "gold": 1
+    },
+    "5-6": {
+     "t": 1814.0,
+     "level": 9,
+     "gold": 12
+    },
+    "5-7": {
+     "t": 1884.0,
+     "level": 9,
+     "gold": 26
+    },
+    "6-1": {
+     "t": 1916.0,
+     "level": 9,
+     "gold": 46
+    },
+    "6-2": {
+     "t": 1982.0,
+     "level": 9,
+     "gold": 52
+    },
+    "6-3": {
+     "t": 2050.0,
+     "level": 10,
+     "gold": 6
+    },
+    "6-4": {
+     "t": 2116.0,
+     "level": 10,
+     "gold": null
+    },
+    "6-5": {
+     "t": 2142.0,
+     "level": 10,
+     "gold": 6
+    },
+    "6-6": {
+     "t": 2214.0,
+     "level": 10,
+     "gold": 6
+    }
+   },
+   "quality": {
+    "samples": 1154,
+    "unread": {
+     "stage": 77,
+     "level": 215,
+     "xp": 332,
+     "xp_needed": 339,
+     "gold": 216,
+     "hp": 690,
+     "stage_invalid": 0,
+     "level_out_of_range": 0
+    },
+    "stage_changes": 34,
+    "level_final": 10,
+    "level_jumps": 0,
+    "read_seconds": 236.5,
+    "wall_seconds": 236.6
+   }
+  },
+  {
+   "video": "minh_03",
+   "route": "fast9",
+   "before": null,
+   "since": null,
+   "final_placement": 1,
+   "events": [
+    {
+     "t": 52.0,
+     "stage": null,
+     "from": 2,
+     "to": 3,
+     "gold_before": 10,
+     "gold_after": 13,
+     "xp_before": 0,
+     "jump": false
+    },
+    {
+     "t": 120.0,
+     "stage": "2-1",
+     "from": 3,
+     "to": 4,
+     "gold_before": 17,
+     "gold_after": 14,
+     "xp_before": 2,
+     "jump": false
+    },
+    {
+     "t": 282.0,
+     "stage": "2-3",
+     "from": 4,
+     "to": 5,
+     "gold_before": 23,
+     "gold_after": 15,
+     "xp_before": 4,
+     "jump": false
+    },
+    {
+     "t": 678.0,
+     "stage": "3-2",
+     "from": 5,
+     "to": 6,
+     "gold_before": null,
+     "gold_after": 63,
+     "xp_before": null,
+     "jump": false
+    },
+    {
+     "t": 884.0,
+     "stage": "3-5",
+     "from": 6,
+     "to": 7,
+     "gold_before": 58,
+     "gold_after": 54,
+     "xp_before": 32,
+     "jump": false
+    },
+    {
+     "t": 1190.0,
+     "stage": "4-2",
+     "from": 7,
+     "to": 8,
+     "gold_before": 52,
+     "gold_after": 48,
+     "xp_before": 52,
+     "jump": false
+    },
+    {
+     "t": 1552.0,
+     "stage": "5-1",
+     "from": 8,
+     "to": 9,
+     "gold_before": 49,
+     "gold_after": 59,
+     "xp_before": 66,
+     "jump": false
+    }
+   ],
+   "round_starts": {
+    "2-1": {
+     "t": 88.0,
+     "level": 3,
+     "gold": null
+    },
+    "2-2": {
+     "t": 188.0,
+     "level": 4,
+     "gold": 16
+    },
+    "2-3": {
+     "t": 266.0,
+     "level": 4,
+     "gold": 28
+    },
+    "2-4": {
+     "t": 348.0,
+     "level": 5,
+     "gold": null
+    },
+    "2-5": {
+     "t": 386.0,
+     "level": 5,
+     "gold": 22
+    },
+    "2-6": {
+     "t": 470.0,
+     "level": 5,
+     "gold": 30
+    },
+    "2-7": {
+     "t": 546.0,
+     "level": 5,
+     "gold": 41
+    },
+    "3-1": {
+     "t": 590.0,
+     "level": 5,
+     "gold": 53
+    },
+    "3-2": {
+     "t": 668.0,
+     "level": 5,
+     "gold": null
+    },
+    "3-3": {
+     "t": 758.0,
+     "level": 6,
+     "gold": 77
+    },
+    "3-4": {
+     "t": 836.0,
+     "level": 6,
+     "gold": null
+    },
+    "3-5": {
+     "t": 874.0,
+     "level": 6,
+     "gold": 70
+    },
+    "3-6": {
+     "t": 950.0,
+     "level": 7,
+     "gold": 65
+    },
+    "3-7": {
+     "t": 1024.0,
+     "level": 7,
+     "gold": 72
+    },
+    "4-1": {
+     "t": 1066.0,
+     "level": 7,
+     "gold": 85
+    },
+    "4-2": {
+     "t": 1144.0,
+     "level": 7,
+     "gold": null
+    },
+    "4-3": {
+     "t": 1246.0,
+     "level": 8,
+     "gold": 60
+    },
+    "4-4": {
+     "t": 1322.0,
+     "level": 8,
+     "gold": null
+    },
+    "4-5": {
+     "t": 1360.0,
+     "level": 8,
+     "gold": 64
+    },
+    "4-6": {
+     "t": 1434.0,
+     "level": 8,
+     "gold": 63
+    },
+    "4-7": {
+     "t": 1514.0,
+     "level": 8,
+     "gold": 63
+    },
+    "5-1": {
+     "t": 1552.0,
+     "level": 9,
+     "gold": 59
+    },
+    "5-2": {
+     "t": 1630.0,
+     "level": 9,
+     "gold": 30
+    },
+    "5-3": {
+     "t": 1700.0,
+     "level": 9,
+     "gold": 32
+    },
+    "5-4": {
+     "t": 1778.0,
+     "level": 9,
+     "gold": null
+    },
+    "5-5": {
+     "t": 1808.0,
+     "level": 9,
+     "gold": 17
+    },
+    "5-6": {
+     "t": 1884.0,
+     "level": 9,
+     "gold": 9
+    },
+    "5-7": {
+     "t": 1960.0,
+     "level": 9,
+     "gold": 10
+    },
+    "6-1": {
+     "t": 1994.0,
+     "level": 9,
+     "gold": 21
+    },
+    "6-2": {
+     "t": 2068.0,
+     "level": 9,
+     "gold": 28
+    }
+   },
+   "quality": {
+    "samples": 1072,
+    "unread": {
+     "stage": 66,
+     "level": 179,
+     "xp": 173,
+     "xp_needed": 182,
+     "gold": 153,
+     "hp": 526,
+     "stage_invalid": 0,
+     "level_out_of_range": 0
+    },
+    "stage_changes": 30,
+    "level_final": 9,
+    "level_jumps": 0,
+    "read_seconds": 223.3,
+    "wall_seconds": 223.5
+   }
+  },
+  {
+   "video": "minh_04",
+   "route": "reroll1",
+   "before": null,
+   "since": null,
+   "final_placement": 4,
+   "events": [
+    {
+     "t": 84.0,
+     "stage": null,
+     "from": 2,
+     "to": 3,
+     "gold_before": 0,
+     "gold_after": 2,
+     "xp_before": 0,
+     "jump": false
+    },
+    {
+     "t": 286.0,
+     "stage": "2-3",
+     "from": 3,
+     "to": 4,
+     "gold_before": 20,
+     "gold_after": 28,
+     "xp_before": 4,
+     "jump": false
+    },
+    {
+     "t": 658.0,
+     "stage": "3-2",
+     "from": 4,
+     "to": 5,
+     "gold_before": 55,
+     "gold_after": 65,
+     "xp_before": 8,
+     "jump": false
+    },
+    {
+     "t": 1024.0,
+     "stage": "3-7",
+     "from": 5,
+     "to": 6,
+     "gold_before": 69,
+     "gold_after": 65,
+     "xp_before": 16,
+     "jump": false
+    },
+    {
+     "t": 1044.0,
+     "stage": "4-1",
+     "from": 6,
+     "to": 7,
+     "gold_before": 77,
+     "gold_after": 61,
+     "xp_before": 22,
+     "jump": false
+    },
+    {
+     "t": 1126.0,
+     "stage": "4-2",
+     "from": 7,
+     "to": 8,
+     "gold_before": 49,
+     "gold_after": 17,
+     "xp_before": 24,
+     "jump": false
+    },
+    {
+     "t": 1550.0,
+     "stage": "5-2",
+     "from": 8,
+     "to": 9,
+     "gold_before": 52,
+     "gold_after": 12,
+     "xp_before": 28,
+     "jump": false
+    }
+   ],
+   "round_starts": {
+    "2-1": {
+     "t": 120.0,
+     "level": 3,
+     "gold": null
+    },
+    "2-2": {
+     "t": 212.0,
+     "level": 3,
+     "gold": 15
+    },
+    "2-3": {
+     "t": 286.0,
+     "level": 4,
+     "gold": 28
+    },
+    "2-4": {
+     "t": 354.0,
+     "level": 4,
+     "gold": null
+    },
+    "2-5": {
+     "t": 390.0,
+     "level": 4,
+     "gold": 28
+    },
+    "2-6": {
+     "t": 460.0,
+     "level": 4,
+     "gold": 38
+    },
+    "2-7": {
+     "t": 534.0,
+     "level": 4,
+     "gold": 51
+    },
+    "3-1": {
+     "t": 574.0,
+     "level": 4,
+     "gold": 62
+    },
+    "3-2": {
+     "t": 650.0,
+     "level": 4,
+     "gold": null
+    },
+    "3-3": {
+     "t": 746.0,
+     "level": 5,
+     "gold": 62
+    },
+    "3-4": {
+     "t": 816.0,
+     "level": 5,
+     "gold": null
+    },
+    "3-5": {
+     "t": 854.0,
+     "level": 5,
+     "gold": 70
+    },
+    "3-6": {
+     "t": 924.0,
+     "level": 5,
+     "gold": 79
+    },
+    "3-7": {
+     "t": 994.0,
+     "level": 5,
+     "gold": 58
+    },
+    "4-1": {
+     "t": 1028.0,
+     "level": 6,
+     "gold": 77
+    },
+    "4-2": {
+     "t": 1098.0,
+     "level": 7,
+     "gold": null
+    },
+    "4-3": {
+     "t": 1192.0,
+     "level": 8,
+     "gold": 25
+    },
+    "4-4": {
+     "t": 1264.0,
+     "level": 8,
+     "gold": null
+    },
+    "4-5": {
+     "t": 1302.0,
+     "level": 8,
+     "gold": 25
+    },
+    "4-6": {
+     "t": 1372.0,
+     "level": 8,
+     "gold": 38
+    },
+    "4-7": {
+     "t": 1446.0,
+     "level": 8,
+     "gold": null
+    },
+    "5-1": {
+     "t": 1480.0,
+     "level": 8,
+     "gold": 63
+    },
+    "5-2": {
+     "t": 1546.0,
+     "level": 8,
+     "gold": 64
+    },
+    "5-3": {
+     "t": 1614.0,
+     "level": 9,
+     "gold": 6
+    },
+    "5-4": {
+     "t": 1678.0,
+     "level": 9,
+     "gold": null
+    },
+    "5-5": {
+     "t": 1702.0,
+     "level": 9,
+     "gold": 6
+    },
+    "5-6": {
+     "t": 1762.0,
+     "level": 9,
+     "gold": null
+    }
+   },
+   "quality": {
+    "samples": 884,
+    "unread": {
+     "stage": 60,
+     "level": 204,
+     "xp": 202,
+     "xp_needed": 202,
+     "gold": 199,
+     "hp": 589,
+     "stage_invalid": 0,
+     "level_out_of_range": 0
+    },
+    "stage_changes": 27,
+    "level_final": 9,
+    "level_jumps": 0,
+    "read_seconds": 147.4,
+    "wall_seconds": 147.4
+   }
+  },
+  {
+   "video": "minh_05",
+   "route": "fast9",
+   "before": null,
+   "since": null,
+   "final_placement": 1,
+   "events": [
+    {
+     "t": 86.0,
+     "stage": null,
+     "from": 2,
+     "to": 3,
+     "gold_before": 0,
+     "gold_after": 2,
+     "xp_before": 0,
+     "jump": false
+    },
+    {
+     "t": 156.0,
+     "stage": "2-1",
+     "from": 3,
+     "to": 4,
+     "gold_before": 4,
+     "gold_after": 0,
+     "xp_before": 2,
+     "jump": false
+    },
+    {
+     "t": 568.0,
+     "stage": "2-7",
+     "from": 4,
+     "to": 5,
+     "gold_before": 30,
+     "gold_after": 39,
+     "xp_before": 8,
+     "jump": false
+    },
+    {
+     "t": 696.0,
+     "stage": "3-2",
+     "from": 5,
+     "to": 6,
+     "gold_before": 59,
+     "gold_after": 51,
+     "xp_before": 14,
+     "jump": false
+    },
+    {
+     "t": 960.0,
+     "stage": "3-6",
+     "from": 6,
+     "to": 7,
+     "gold_before": 49,
+     "gold_after": 45,
+     "xp_before": 34,
+     "jump": false
+    },
+    {
+     "t": 1230.0,
+     "stage": "4-3",
+     "from": 7,
+     "to": 8,
+     "gold_before": 88,
+     "gold_after": 84,
+     "xp_before": 52,
+     "jump": false
+    },
+    {
+     "t": 1408.0,
+     "stage": "4-6",
+     "from": 8,
+     "to": 9,
+     "gold_before": 56,
+     "gold_after": 2,
+     "xp_before": 64,
+     "jump": false
+    },
+    {
+     "t": 1944.0,
+     "stage": "6-1",
+     "from": 9,
+     "to": 10,
+     "gold_before": 33,
+     "gold_after": 25,
+     "xp_before": 60,
+     "jump": false
+    }
+   ],
+   "round_starts": {
+    "2-1": {
+     "t": 122.0,
+     "level": 3,
+     "gold": null
+    },
+    "2-2": {
+     "t": 224.0,
+     "level": 4,
+     "gold": 4
+    },
+    "2-3": {
+     "t": 292.0,
+     "level": 4,
+     "gold": 5
+    },
+    "2-4": {
+     "t": 374.0,
+     "level": 4,
+     "gold": null
+    },
+    "2-5": {
+     "t": 410.0,
+     "level": 4,
+     "gold": 17
+    },
+    "2-6": {
+     "t": 486.0,
+     "level": 4,
+     "gold": 28
+    },
+    "2-7": {
+     "t": 568.0,
+     "level": 5,
+     "gold": 39
+    },
+    "3-1": {
+     "t": 606.0,
+     "level": 5,
+     "gold": 50
+    },
+    "3-2": {
+     "t": 678.0,
+     "level": 5,
+     "gold": null
+    },
+    "3-3": {
+     "t": 766.0,
+     "level": 6,
+     "gold": 57
+    },
+    "3-4": {
+     "t": 842.0,
+     "level": 6,
+     "gold": null
+    },
+    "3-5": {
+     "t": 880.0,
+     "level": 6,
+     "gold": 64
+    },
+    "3-6": {
+     "t": 952.0,
+     "level": 6,
+     "gold": 63
+    },
+    "3-7": {
+     "t": 1022.0,
+     "level": 7,
+     "gold": 53
+    },
+    "4-1": {
+     "t": 1060.0,
+     "level": 7,
+     "gold": 63
+    },
+    "4-2": {
+     "t": 1138.0,
+     "level": 7,
+     "gold": null
+    },
+    "4-3": {
+     "t": 1224.0,
+     "level": 7,
+     "gold": 93
+    },
+    "4-4": {
+     "t": 1294.0,
+     "level": 8,
+     "gold": null
+    },
+    "4-5": {
+     "t": 1330.0,
+     "level": 8,
+     "gold": 95
+    },
+    "4-6": {
+     "t": 1400.0,
+     "level": 8,
+     "gold": 91
+    },
+    "4-7": {
+     "t": 1476.0,
+     "level": 9,
+     "gold": 39
+    },
+    "5-1": {
+     "t": 1512.0,
+     "level": 9,
+     "gold": 63
+    },
+    "5-2": {
+     "t": 1582.0,
+     "level": 9,
+     "gold": 38
+    },
+    "5-3": {
+     "t": 1656.0,
+     "level": 9,
+     "gold": 9
+    },
+    "5-4": {
+     "t": 1724.0,
+     "level": 9,
+     "gold": null
+    },
+    "5-5": {
+     "t": 1754.0,
+     "level": 9,
+     "gold": 21
+    },
+    "5-6": {
+     "t": 1836.0,
+     "level": 9,
+     "gold": 30
+    },
+    "5-7": {
+     "t": 1906.0,
+     "level": 9,
+     "gold": 37
+    },
+    "6-1": {
+     "t": 1942.0,
+     "level": 9,
+     "gold": 33
+    },
+    "6-2": {
+     "t": 2020.0,
+     "level": 10,
+     "gold": 11
+    },
+    "6-3": {
+     "t": 2094.0,
+     "level": 10,
+     "gold": 12
+    },
+    "6-4": {
+     "t": 2170.0,
+     "level": 10,
+     "gold": null
+    },
+    "6-5": {
+     "t": 2188.0,
+     "level": 10,
+     "gold": 10
+    },
+    "6-6": {
+     "t": 2262.0,
+     "level": 10,
+     "gold": 7
+    },
+    "6-7": {
+     "t": 2332.0,
+     "level": 10,
+     "gold": 7
+    },
+    "7-1": {
+     "t": 2364.0,
+     "level": 10,
+     "gold": 15
+    }
+   },
+   "quality": {
+    "samples": 1209,
+    "unread": {
+     "stage": 68,
+     "level": 194,
+     "xp": 381,
+     "xp_needed": 386,
+     "gold": 191,
+     "hp": 754,
+     "stage_invalid": 0,
+     "level_out_of_range": 0
+    },
+    "stage_changes": 36,
+    "level_final": 10,
+    "level_jumps": 0,
+    "read_seconds": 196.5,
+    "wall_seconds": 196.5
+   }
+  },
+  {
+   "video": "minh_06",
+   "route": "fast8",
+   "before": null,
+   "since": null,
+   "final_placement": 4,
+   "events": [
+    {
+     "t": 88.0,
+     "stage": null,
+     "from": 2,
+     "to": 3,
+     "gold_before": 0,
+     "gold_after": 2,
+     "xp_before": 0,
+     "jump": false
+    },
+    {
+     "t": 154.0,
+     "stage": "2-1",
+     "from": 3,
+     "to": 4,
+     "gold_before": 4,
+     "gold_after": 1,
+     "xp_before": 2,
+     "jump": false
+    },
+    {
+     "t": 400.0,
+     "stage": "2-5",
+     "from": 4,
+     "to": 5,
+     "gold_before": 16,
+     "gold_after": 12,
+     "xp_before": 6,
+     "jump": false
+    },
+    {
+     "t": 742.0,
+     "stage": "3-3",
+     "from": 5,
+     "to": 6,
+     "gold_before": 63,
+     "gold_after": 56,
+     "xp_before": 10,
+     "jump": false
+    },
+    {
+     "t": 992.0,
+     "stage": "3-7",
+     "from": 6,
+     "to": 7,
+     "gold_before": 65,
+     "gold_after": 57,
+     "xp_before": 28,
+     "jump": false
+    },
+    {
+     "t": 1120.0,
+     "stage": "4-2",
+     "from": 7,
+     "to": 8,
+     "gold_before": 58,
+     "gold_after": 46,
+     "xp_before": 44,
+     "jump": false
+    },
+    {
+     "t": 1512.0,
+     "stage": "5-1",
+     "from": 8,
+     "to": 9,
+     "gold_before": 20,
+     "gold_after": 0,
+     "xp_before": 50,
+     "jump": false
+    }
+   ],
+   "round_starts": {
+    "2-1": {
+     "t": 124.0,
+     "level": 3,
+     "gold": null
+    },
+    "2-2": {
+     "t": 212.0,
+     "level": 4,
+     "gold": 4
+    },
+    "2-3": {
+     "t": 282.0,
+     "level": 4,
+     "gold": 8
+    },
+    "2-4": {
+     "t": 352.0,
+     "level": 4,
+     "gold": null
+    },
+    "2-5": {
+     "t": 388.0,
+     "level": 4,
+     "gold": 16
+    },
+    "2-6": {
+     "t": 462.0,
+     "level": 5,
+     "gold": 17
+    },
+    "2-7": {
+     "t": 538.0,
+     "level": 5,
+     "gold": 21
+    },
+    "3-1": {
+     "t": 578.0,
+     "level": 5,
+     "gold": 27
+    },
+    "3-2": {
+     "t": 648.0,
+     "level": 5,
+     "gold": null
+    },
+    "3-3": {
+     "t": 740.0,
+     "level": 5,
+     "gold": 63
+    },
+    "3-4": {
+     "t": 806.0,
+     "level": 6,
+     "gold": null
+    },
+    "3-5": {
+     "t": 842.0,
+     "level": 6,
+     "gold": 67
+    },
+    "3-6": {
+     "t": 910.0,
+     "level": 6,
+     "gold": 62
+    },
+    "3-7": {
+     "t": 988.0,
+     "level": 6,
+     "gold": 65
+    },
+    "4-1": {
+     "t": 1024.0,
+     "level": 7,
+     "gold": 73
+    },
+    "4-2": {
+     "t": 1098.0,
+     "level": 7,
+     "gold": 63
+    },
+    "4-3": {
+     "t": 1196.0,
+     "level": 8,
+     "gold": 60
+    },
+    "4-4": {
+     "t": 1270.0,
+     "level": 8,
+     "gold": null
+    },
+    "4-5": {
+     "t": 1306.0,
+     "level": 8,
+     "gold": 34
+    },
+    "4-6": {
+     "t": 1382.0,
+     "level": 8,
+     "gold": 36
+    },
+    "4-7": {
+     "t": 1454.0,
+     "level": 8,
+     "gold": 50
+    },
+    "5-1": {
+     "t": 1492.0,
+     "level": 8,
+     "gold": 64
+    },
+    "5-2": {
+     "t": 1564.0,
+     "level": 9,
+     "gold": 2
+    },
+    "5-3": {
+     "t": 1636.0,
+     "level": 9,
+     "gold": 5
+    }
+   },
+   "quality": {
+    "samples": 857,
+    "unread": {
+     "stage": 68,
+     "level": 137,
+     "xp": 137,
+     "xp_needed": 138,
+     "gold": 133,
+     "hp": 436,
+     "stage_invalid": 0,
+     "level_out_of_range": 0
+    },
+    "stage_changes": 24,
+    "level_final": 9,
+    "level_jumps": 0,
+    "read_seconds": 143.2,
+    "wall_seconds": 143.2
+   }
+  },
+  {
+   "video": "minh_07",
+   "route": "fast9",
+   "before": "fast8",
+   "since": "4-2",
+   "final_placement": 1,
+   "events": [
+    {
+     "t": 84.0,
+     "stage": null,
+     "from": 2,
+     "to": 3,
+     "gold_before": 1,
+     "gold_after": 1,
+     "xp_before": 0,
+     "jump": false
+    },
+    {
+     "t": 138.0,
+     "stage": "2-1",
+     "from": 3,
+     "to": 4,
+     "gold_before": 6,
+     "gold_after": 3,
+     "xp_before": 2,
+     "jump": false
+    },
+    {
+     "t": 480.0,
+     "stage": "2-6",
+     "from": 4,
+     "to": 5,
+     "gold_before": 21,
+     "gold_after": 28,
+     "xp_before": 8,
+     "jump": false
+    },
+    {
+     "t": 758.0,
+     "stage": "3-3",
+     "from": 5,
+     "to": 6,
+     "gold_before": 50,
+     "gold_after": 61,
+     "xp_before": 18,
+     "jump": false
+    },
+    {
+     "t": 964.0,
+     "stage": "3-6",
+     "from": 6,
+     "to": 7,
+     "gold_before": 53,
+     "gold_after": 41,
+     "xp_before": 24,
+     "jump": false
+    },
+    {
+     "t": 1246.0,
+     "stage": "4-3",
+     "from": 7,
+     "to": 8,
+     "gold_before": 59,
+     "gold_after": 43,
+     "xp_before": 40,
+     "jump": false
+    },
+    {
+     "t": 1544.0,
+     "stage": "5-1",
+     "from": 8,
+     "to": 9,
+     "gold_before": 60,
+     "gold_after": 40,
+     "xp_before": 48,
+     "jump": false
+    },
+    {
+     "t": 2216.0,
+     "stage": "6-5",
+     "from": 9,
+     "to": 10,
+     "gold_before": 6,
+     "gold_after": 6,
+     "xp_before": 18,
+     "jump": false
+    }
+   ],
+   "round_starts": {
+    "2-1": {
+     "t": 122.0,
+     "level": 3,
+     "gold": null
+    },
+    "2-2": {
+     "t": 228.0,
+     "level": 4,
+     "gold": 9
+    },
+    "2-3": {
+     "t": 300.0,
+     "level": 4,
+     "gold": 16
+    },
+    "2-4": {
+     "t": 372.0,
+     "level": 4,
+     "gold": null
+    },
+    "2-5": {
+     "t": 408.0,
+     "level": 4,
+     "gold": 20
+    },
+    "2-6": {
+     "t": 480.0,
+     "level": 5,
+     "gold": 28
+    },
+    "2-7": {
+     "t": 548.0,
+     "level": 5,
+     "gold": 40
+    },
+    "3-1": {
+     "t": 586.0,
+     "level": 5,
+     "gold": 50
+    },
+    "3-2": {
+     "t": 656.0,
+     "level": 5,
+     "gold": null
+    },
+    "3-3": {
+     "t": 758.0,
+     "level": 6,
+     "gold": 61
+    },
+    "3-4": {
+     "t": 834.0,
+     "level": 6,
+     "gold": null
+    },
+    "3-5": {
+     "t": 870.0,
+     "level": 6,
+     "gold": 66
+    },
+    "3-6": {
+     "t": 946.0,
+     "level": 6,
+     "gold": 64
+    },
+    "3-7": {
+     "t": 1022.0,
+     "level": 7,
+     "gold": 52
+    },
+    "4-1": {
+     "t": 1064.0,
+     "level": 7,
+     "gold": 66
+    },
+    "4-2": {
+     "t": 1140.0,
+     "level": 7,
+     "gold": null
+    },
+    "4-3": {
+     "t": 1238.0,
+     "level": 7,
+     "gold": 62
+    },
+    "4-4": {
+     "t": 1314.0,
+     "level": 8,
+     "gold": null
+    },
+    "4-5": {
+     "t": 1352.0,
+     "level": 8,
+     "gold": 51
+    },
+    "4-6": {
+     "t": 1428.0,
+     "level": 8,
+     "gold": 66
+    },
+    "4-7": {
+     "t": 1502.0,
+     "level": 8,
+     "gold": 63
+    },
+    "5-1": {
+     "t": 1540.0,
+     "level": 8,
+     "gold": 67
+    },
+    "5-2": {
+     "t": 1614.0,
+     "level": 9,
+     "gold": 7
+    },
+    "5-3": {
+     "t": 1684.0,
+     "level": 9,
+     "gold": 18
+    },
+    "5-4": {
+     "t": 1750.0,
+     "level": 9,
+     "gold": null
+    },
+    "5-5": {
+     "t": 1782.0,
+     "level": 9,
+     "gold": 7
+    },
+    "5-6": {
+     "t": 1862.0,
+     "level": 9,
+     "gold": 12
+    },
+    "5-7": {
+     "t": 1930.0,
+     "level": 9,
+     "gold": 13
+    },
+    "6-1": {
+     "t": 1964.0,
+     "level": 9,
+     "gold": null
+    },
+    "6-2": {
+     "t": 2034.0,
+     "level": 9,
+     "gold": 37
+    },
+    "6-3": {
+     "t": 2102.0,
+     "level": 9,
+     "gold": 41
+    },
+    "6-4": {
+     "t": 2168.0,
+     "level": 9,
+     "gold": null
+    },
+    "6-5": {
+     "t": 2186.0,
+     "level": 9,
+     "gold": 52
+    },
+    "6-6": {
+     "t": 2254.0,
+     "level": 10,
+     "gold": 10
+    },
+    "6-7": {
+     "t": 2328.0,
+     "level": 10,
+     "gold": 19
+    },
+    "7-1": {
+     "t": 2358.0,
+     "level": 10,
+     "gold": 41
+    }
+   },
+   "quality": {
+    "samples": 1217,
+    "unread": {
+     "stage": 69,
+     "level": 237,
+     "xp": 322,
+     "xp_needed": 326,
+     "gold": 228,
+     "hp": 689,
+     "stage_invalid": 0,
+     "level_out_of_range": 0
+    },
+    "stage_changes": 36,
+    "level_final": 10,
+    "level_jumps": 0,
+    "read_seconds": 202.7,
+    "wall_seconds": 202.7
+   }
+  },
+  {
+   "video": "minh_08",
+   "route": "reroll3",
+   "before": null,
+   "since": "2-1",
+   "final_placement": 1,
+   "events": [
+    {
+     "t": 78.0,
+     "stage": null,
+     "from": 2,
+     "to": 3,
+     "gold_before": 2,
+     "gold_after": 4,
+     "xp_before": 0,
+     "jump": false
+    },
+    {
+     "t": 136.0,
+     "stage": "2-1",
+     "from": 3,
+     "to": 4,
+     "gold_before": 6,
+     "gold_after": 2,
+     "xp_before": 2,
+     "jump": false
+    },
+    {
+     "t": 376.0,
+     "stage": "2-5",
+     "from": 4,
+     "to": 5,
+     "gold_before": null,
+     "gold_after": 17,
+     "xp_before": null,
+     "jump": false
+    },
+    {
+     "t": 566.0,
+     "stage": "3-1",
+     "from": 5,
+     "to": 6,
+     "gold_before": 38,
+     "gold_after": 30,
+     "xp_before": 14,
+     "jump": false
+    },
+    {
+     "t": 844.0,
+     "stage": "3-5",
+     "from": 6,
+     "to": 7,
+     "gold_before": 55,
+     "gold_after": 47,
+     "xp_before": 30,
+     "jump": false
+    },
+    {
+     "t": 1890.0,
+     "stage": "6-1",
+     "from": 7,
+     "to": 8,
+     "gold_before": 21,
+     "gold_after": 13,
+     "xp_before": 48,
+     "jump": false
+    }
+   ],
+   "round_starts": {
+    "2-1": {
+     "t": 118.0,
+     "level": 3,
+     "gold": null
+    },
+    "2-2": {
+     "t": 204.0,
+     "level": 4,
+     "gold": 7
+    },
+    "2-3": {
+     "t": 270.0,
+     "level": 4,
+     "gold": 18
+    },
+    "2-4": {
+     "t": 340.0,
+     "level": 4,
+     "gold": null
+    },
+    "2-5": {
+     "t": 376.0,
+     "level": 5,
+     "gold": 17
+    },
+    "2-6": {
+     "t": 442.0,
+     "level": 5,
+     "gold": 29
+    },
+    "2-7": {
+     "t": 506.0,
+     "level": 5,
+     "gold": 40
+    },
+    "3-1": {
+     "t": 544.0,
+     "level": 5,
+     "gold": 51
+    },
+    "3-2": {
+     "t": 612.0,
+     "level": 6,
+     "gold": null
+    },
+    "3-3": {
+     "t": 706.0,
+     "level": 6,
+     "gold": 65
+    },
+    "3-4": {
+     "t": 780.0,
+     "level": 6,
+     "gold": null
+    },
+    "3-5": {
+     "t": 816.0,
+     "level": 6,
+     "gold": 67
+    },
+    "3-6": {
+     "t": 890.0,
+     "level": 7,
+     "gold": 60
+    },
+    "3-7": {
+     "t": 960.0,
+     "level": 7,
+     "gold": 69
+    },
+    "4-1": {
+     "t": 1000.0,
+     "level": 7,
+     "gold": 87
+    },
+    "4-2": {
+     "t": 1066.0,
+     "level": 7,
+     "gold": null
+    },
+    "4-3": {
+     "t": 1160.0,
+     "level": 7,
+     "gold": 65
+    },
+    "4-4": {
+     "t": 1230.0,
+     "level": 7,
+     "gold": null
+    },
+    "4-5": {
+     "t": 1266.0,
+     "level": 7,
+     "gold": 64
+    },
+    "4-6": {
+     "t": 1338.0,
+     "level": 7,
+     "gold": 62
+    },
+    "4-7": {
+     "t": 1416.0,
+     "level": 7,
+     "gold": 63
+    },
+    "5-1": {
+     "t": 1452.0,
+     "level": 7,
+     "gold": 83
+    },
+    "5-2": {
+     "t": 1526.0,
+     "level": 7,
+     "gold": 64
+    },
+    "5-3": {
+     "t": 1602.0,
+     "level": 7,
+     "gold": 29
+    },
+    "5-4": {
+     "t": 1680.0,
+     "level": 7,
+     "gold": null
+    },
+    "5-5": {
+     "t": 1710.0,
+     "level": 7,
+     "gold": 38
+    },
+    "5-6": {
+     "t": 1778.0,
+     "level": 7,
+     "gold": 16
+    },
+    "5-7": {
+     "t": 1852.0,
+     "level": 7,
+     "gold": 14
+    },
+    "6-1": {
+     "t": 1886.0,
+     "level": 7,
+     "gold": 39
+    },
+    "6-2": {
+     "t": 1958.0,
+     "level": 8,
+     "gold": 14
+    },
+    "6-3": {
+     "t": 2026.0,
+     "level": 8,
+     "gold": 17
+    },
+    "6-4": {
+     "t": 2086.0,
+     "level": 8,
+     "gold": null
+    },
+    "6-5": {
+     "t": 2106.0,
+     "level": 8,
+     "gold": 18
+    }
+   },
+   "quality": {
+    "samples": 1091,
+    "unread": {
+     "stage": 66,
+     "level": 211,
+     "xp": 212,
+     "xp_needed": 213,
+     "gold": 207,
+     "hp": 499,
+     "stage_invalid": 0,
+     "level_out_of_range": 0
+    },
+    "stage_changes": 33,
+    "level_final": 8,
+    "level_jumps": 0,
+    "read_seconds": 181.3,
+    "wall_seconds": 181.3
+   }
+  },
+  {
+   "video": "dat_01",
+   "route": "fast9",
+   "before": null,
+   "since": null,
+   "final_placement": 2,
+   "events": [
+    {
+     "t": 88.0,
+     "stage": null,
+     "from": 2,
+     "to": 3,
+     "gold_before": 0,
+     "gold_after": 2,
+     "xp_before": 0,
+     "jump": false
+    },
+    {
+     "t": 140.0,
+     "stage": "2-1",
+     "from": 3,
+     "to": 4,
+     "gold_before": 4,
+     "gold_after": 0,
+     "xp_before": 2,
+     "jump": false
+    },
+    {
+     "t": 412.0,
+     "stage": "2-4",
+     "from": 4,
+     "to": 5,
+     "gold_before": 19,
+     "gold_after": 15,
+     "xp_before": 6,
+     "jump": false
+    },
+    {
+     "t": 692.0,
+     "stage": "3-2",
+     "from": 5,
+     "to": 6,
+     "gold_before": 50,
+     "gold_after": 50,
+     "xp_before": 12,
+     "jump": false
+    },
+    {
+     "t": 932.0,
+     "stage": "3-3",
+     "from": 6,
+     "to": 7,
+     "gold_before": 63,
+     "gold_after": 51,
+     "xp_before": 26,
+     "jump": false
+    },
+    {
+     "t": 1138.0,
+     "stage": "4-1",
+     "from": 7,
+     "to": 8,
+     "gold_before": 54,
+     "gold_after": 50,
+     "xp_before": 52,
+     "jump": false
+    },
+    {
+     "t": 1516.0,
+     "stage": "5-1",
+     "from": 8,
+     "to": 9,
+     "gold_before": 81,
+     "gold_after": 76,
+     "xp_before": 62,
+     "jump": false
+    }
+   ],
+   "round_starts": {
+    "2-1": {
+     "t": 126.0,
+     "level": 3,
+     "gold": 3
+    },
+    "2-2": {
+     "t": 218.0,
+     "level": 4,
+     "gold": 5
+    },
+    "2-3": {
+     "t": 294.0,
+     "level": 4,
+     "gold": 8
+    },
+    "2-4": {
+     "t": 366.0,
+     "level": 4,
+     "gold": null
+    },
+    "2-6": {
+     "t": 468.0,
+     "level": 5,
+     "gold": 20
+    },
+    "3-1": {
+     "t": 572.0,
+     "level": 5,
+     "gold": 38
+    },
+    "3-2": {
+     "t": 644.0,
+     "level": 5,
+     "gold": 50
+    },
+    "3-3": {
+     "t": 740.0,
+     "level": 6,
+     "gold": 61
+    },
+    "3-7": {
+     "t": 1004.0,
+     "level": 7,
+     "gold": 61
+    },
+    "4-1": {
+     "t": 1042.0,
+     "level": 7,
+     "gold": 70
+    },
+    "4-5": {
+     "t": 1326.0,
+     "level": 8,
+     "gold": 66
+    },
+    "4-6": {
+     "t": 1398.0,
+     "level": 8,
+     "gold": 60
+    },
+    "4-7": {
+     "t": 1476.0,
+     "level": 8,
+     "gold": 63
+    },
+    "5-1": {
+     "t": 1514.0,
+     "level": 8,
+     "gold": 81
+    },
+    "5-2": {
+     "t": 1586.0,
+     "level": 9,
+     "gold": 39
+    },
+    "5-4": {
+     "t": 1738.0,
+     "level": 9,
+     "gold": null
+    },
+    "5-6": {
+     "t": 1848.0,
+     "level": 9,
+     "gold": 6
+    }
+   },
+   "quality": {
+    "samples": 961,
+    "unread": {
+     "stage": 424,
+     "level": 169,
+     "xp": 171,
+     "xp_needed": 171,
+     "gold": 166,
+     "hp": 326,
+     "stage_invalid": 0,
+     "level_out_of_range": 0
+    },
+    "stage_changes": 17,
+    "level_final": 9,
+    "level_jumps": 0,
+    "read_seconds": 172.3,
+    "wall_seconds": 172.3
+   }
+  }
+ ]
+}

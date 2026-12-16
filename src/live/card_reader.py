@@ -20,7 +20,7 @@ import difflib
 import re
 import time
 from dataclasses import replace
-from typing import Any, Mapping, Protocol, Sequence
+from typing import Any, Collection, Mapping, Protocol, Sequence
 
 import numpy as np
 
@@ -139,6 +139,7 @@ class OcrCardReader:
         cutoff: float = FUZZY_CUTOFF,
         offer_rounds: Mapping[str, Sequence[str]] | None = None,
         rarity: Mapping[str, int | None] | None = None,
+        not_live: Collection[str] = (),
     ) -> None:
         self.regions = regions
         self.name_index = name_index
@@ -150,6 +151,8 @@ class OcrCardReader:
         # Thieu (rong) = khong loc theo nguon do; ca hai rong thi loi nhieu bac luon doc lai day du.
         self.offer_rounds = offer_rounds or {}
         self.rarity = rarity or {}
+        # live=false (augment_overrides): khong con trong game nen khong bao gio duoc chao -> bo khoi ho.
+        self.not_live = frozenset(not_live)
 
     @property
     def ocr(self) -> Any:
@@ -188,7 +191,7 @@ class OcrCardReader:
         raw_title = texts[0] if texts else ""
         body = " ".join(texts[1:])
 
-        api_names = resolve_name(texts, self.name_index, "augments", self.cutoff)
+        api_names = self._live(resolve_name(texts, self.name_index, "augments", self.cutoff))
         if not api_names:
             return CardRead(
                 slot=slot,
@@ -225,7 +228,11 @@ class OcrCardReader:
 
         band = crop[: max(1, int(crop.shape[0] * TITLE_BAND))]
         texts = [t for t in ocr_texts(self.title_ocr(band)) if t.strip()]
-        return texts, resolve_name(texts, self.name_index, "augments", self.cutoff)
+        return texts, self._live(resolve_name(texts, self.name_index, "augments", self.cutoff))
+
+    def _live(self, api_names: list[str]) -> list[str]:
+        """Bo loi live=false; hai ban trung han ten (Thuc Vat Hap Thu / +) thi con ban dang chao."""
+        return [a for a in api_names if a not in self.not_live] or api_names
 
     def _read_title(
         self, crop: np.ndarray, slot: int, frame: np.ndarray, stage: str, peers: Sequence[str]
@@ -260,7 +267,7 @@ class OcrCardReader:
         hay bac doc nham thi hai bo loc mau thuan, ho rong va the duoc doc lai.
         Thanh vien thieu du lieu (khong co luot/bac) khong bi loai.
         """
-        members = sorted(family)
+        members = sorted(m for m in family if m not in self.not_live)
         if stage in OFFER_ROUNDS:
             members = [m for m in members if not self.offer_rounds.get(m) or stage in self.offer_rounds[m]]
         rarity = self._rarity(frame, peers) if self.rarity else None

@@ -22,7 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
@@ -31,7 +31,7 @@ from ..knowledge.augment_catalog import MatchResult
 from ..knowledge.augment_features import AugmentFeature, FeatureTable
 from ..knowledge.core_items import CoreTable
 from ..knowledge.stats_provider import AugmentStatsProvider, NullProvider
-from .ideas import part
+from .ideas import line, part
 from .reroll_policy import (
     EvidenceLevel,
     PoolDistribution,
@@ -57,13 +57,15 @@ from .scoring import (
     TempoFitScorer,
 )
 from .scoring.core_fit import NAME as CORE_FIT
+from .scoring.plan_fit import econ_scarce_part
 from .scoring.tempo_fit import tempo_score
 from .scoring.augment_combos import ComboTable
-from .scoring.plan_label import FAST, FAST9, GROUP_LABELS, GROUP_PLANS, GROUPS, OFF_PLAN, REROLL, PlanLabelTable
+from .scoring.plan_label import FAST, FAST9, GROUP_LABELS, GROUP_PLANS, GROUPS, OFF_PLAN, PENALTY_PLANS, REROLL, PlanLabelTable
 from .scoring.core_fit import CoreFit, CoreFitSettings
 
 # Nhom nhan cua loi -> ten huong trong cau "Khong hop <huong>: loi nay danh cho ...".
 OFF_PLAN_TARGET = {FAST9: "Fast 9", FAST: "Fast 8 hoặc Fast 9", REROLL: "Reroll"}
+OFF_PLAN_FLEX = "lõi ngẫu nhiên, hợp người chưa chốt bài"
 
 @dataclass
 class AugmentChoice:
@@ -283,6 +285,11 @@ class AugmentAdvisor:
         total = sum(
             self.config.weight(name) * comp.score for name, comp in components.items()
         )
+        # Cau nhac 3-2 "chua co loi kinh te" (khong doi diem): xem econ_scarce_part.
+        scarce = econ_scarce_part(feature, [f for f in (self.features.get(a) for a in state.augments) if f], state)
+        if scarce and "econ_fit" in components:
+            econ = components["econ_fit"]
+            components["econ_fit"] = replace(econ, reason=line(econ.reason, scarce))
         return total, components
 
     def rank(
@@ -407,11 +414,16 @@ class AugmentAdvisor:
                     keep = 1.0 - penalty
                     total *= keep
                     group = self.plan_labels.group(e.api_name, feature, state.stage_number)
-                    target = OFF_PLAN_TARGET.get(group or "", "hướng khác")
+                    # Khong nhom + bi tru o MOI huong = loi chi hop nguoi chua chot bai (nhom Van Menh, quyet-dinh.md #1).
+                    flex = group is None and set(rule) == set(PENALTY_PLANS)
+                    if flex:
+                        text = f"Không hợp {plan.label}: {OFF_PLAN_FLEX}"
+                    else:
+                        target = OFF_PLAN_TARGET.get(group or "", "hướng khác")
+                        text = f"Không hợp {plan.label}: lõi này dành cho {target}"
                     components[OFF_PLAN] = ComponentScore(
-                        OFF_PLAN, keep, part("off_plan", f"Không hợp {plan.label}: lõi này dành cho {target}",
-                                             plan=plan.label, target=target),
-                        {"penalty": penalty, "plan": plan.key})
+                        OFF_PLAN, keep, part("off_plan", text, plan=plan.label),
+                        {"penalty": penalty, "plan": plan.key, "flex": flex})
                 entries.append(
                     ScoredAugment(
                         api_name=e.api_name,
@@ -584,6 +596,43 @@ class AugmentAdvisor:
             pool = self.pool_distribution(self._offered_tier(ranking), state, exclude, tuning)
 
         return build_advice(views, rerolls, pool, tuning, state.stage_number)
+
+    def advise_reroll_by_plan(
+        self,
+        plans: PlanAdvice,
+        ranking: Ranking,
+        state: GameState,
+        rerolls: RerollState | None = None,
+    ) -> dict[str, RerollAdvice]:
+        """Khuyen nghi DOI/CHON cho tung huong: o lay diem tu `plans.rankings[huong]`, ky vong cua pool
+        cung cham theo huong do (nguoi choi da chon huong thi "doi the" phai hoi: the moi co tot hon THEO HUONG DO).
+
+        Pool (tap loi, trong so tailoring, the da tru) giu nguyen nhu `advise_reroll`; chi diem duoc cham lai bang
+        `rank_by_plan` MOT LAN cho ca pool (moi huong cung mot lan chay). Thieu huong nao thi khong co khoa do.
+        """
+        rerolls = rerolls or RerollState()
+        tuning = RerollTuning.from_config(self.config)
+        exclude = {a for v in slot_views(ranking) for a in v.api_names}
+        if tuning.burn_on_reveal:
+            exclude |= set(rerolls.burned)
+        pool = self.pool_distribution(self._offered_tier(ranking), state, exclude, tuning)
+
+        weight_of = dict(zip(pool.api_names, pool.weights))
+        plan_pool = self.rank_by_plan(list(pool.api_names), state) if pool.api_names else None
+        out: dict[str, RerollAdvice] = {}
+        for key, plan_ranking in plans.rankings.items():
+            pool_k = pool
+            if plan_pool is not None and key in plan_pool.rankings:
+                rows = sorted((e.total, e.api_name) for e in plan_pool.rankings[key].entries)
+                pool_k = replace(
+                    pool,
+                    scores=tuple(r[0] for r in rows),
+                    weights=tuple(weight_of[r[1]] for r in rows),
+                    api_names=tuple(r[1] for r in rows),
+                    sigma=0.0,          # tinh lai theo diem cua huong (xem __post_init__)
+                )
+            out[key] = build_advice(slot_views(plan_ranking), rerolls, pool_k, tuning, state.stage_number)
+        return out
 
     def _offered_tier(self, ranking: Ranking) -> int:
         """Bac dang duoc chao. Ca ba the mot chang cung mot bac (da doi chieu

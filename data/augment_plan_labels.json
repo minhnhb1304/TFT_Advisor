@@ -148,7 +148,7 @@
     "DA_LuxurySubscription": "fast9",
     "DA_LateGameSpecialist": {
       "group": "fast9",
-      "off_plan_penalty": 0.5
+      "off_plan_penalty": 0.7
     },
     "DA_CognitiveTaxPlus": "none",
     "DA_ExplosiveGrowth": {
@@ -204,6 +204,62 @@
     },
     "DA_MissedConnections": {
       "note": "Ngon cho cả Fast 8/9 (≈ 14 vàng: mỗi tướng 1 vàng một bản); hợp reroll nhưng chỉ ở mức 1 vàng - thưởng nhẹ, không cộng điểm (người chơi 2026-12-05)."
+    },
+    "DA_SilverDestiny": {
+      "penalty_by_plan": {
+        "fast9": 0.3,
+        "fast8": 0.3,
+        "reroll": 0.3
+      },
+      "note": "linh hoạt: hợp người chưa chốt bài; đã chốt hướng mà lấy = đánh bạc. Chứng pool 18.6 cùng bậc/vòng: lệch hướng 3–26%, hạng B/C 20–39%. Chỉ trừ ở các hàng hướng (F9/F8/Reroll), hàng Mọi hướng giữ nguyên."
+    },
+    "DA_SilverDestinyPlus": {
+      "penalty_by_plan": {
+        "fast9": 0.3,
+        "fast8": 0.3,
+        "reroll": 0.3
+      },
+      "note": "linh hoạt: hợp người chưa chốt bài; đã chốt hướng mà lấy = đánh bạc. Chứng pool 18.6 cùng bậc/vòng: lệch hướng 3–26%, hạng B/C 20–39%. Chỉ trừ ở các hàng hướng (F9/F8/Reroll), hàng Mọi hướng giữ nguyên."
+    },
+    "DA_SilverDestinyPlusPlus": {
+      "penalty_by_plan": {
+        "fast9": 0.3,
+        "fast8": 0.3,
+        "reroll": 0.3
+      },
+      "note": "linh hoạt: hợp người chưa chốt bài; đã chốt hướng mà lấy = đánh bạc. Chứng pool 18.6 cùng bậc/vòng: lệch hướng 3–26%, hạng B/C 20–39%. Chỉ trừ ở các hàng hướng (F9/F8/Reroll), hàng Mọi hướng giữ nguyên."
+    },
+    "DA_GoldDestiny": {
+      "penalty_by_plan": {
+        "fast9": 0.3,
+        "fast8": 0.3,
+        "reroll": 0.3
+      },
+      "note": "linh hoạt: hợp người chưa chốt bài; đã chốt hướng mà lấy = đánh bạc. Chứng pool 18.6 cùng bậc/vòng: lệch hướng 3–26%, hạng B/C 20–39%. Chỉ trừ ở các hàng hướng (F9/F8/Reroll), hàng Mọi hướng giữ nguyên."
+    },
+    "DA_GoldDestinyPlus": {
+      "penalty_by_plan": {
+        "fast9": 0.3,
+        "fast8": 0.3,
+        "reroll": 0.3
+      },
+      "note": "linh hoạt: hợp người chưa chốt bài; đã chốt hướng mà lấy = đánh bạc. Chứng pool 18.6 cùng bậc/vòng: lệch hướng 3–26%, hạng B/C 20–39%. Chỉ trừ ở các hàng hướng (F9/F8/Reroll), hàng Mọi hướng giữ nguyên."
+    },
+    "DA_PrismaticDestiny": {
+      "penalty_by_plan": {
+        "fast9": 0.2,
+        "fast8": 0.2,
+        "reroll": 0.2
+      },
+      "note": "linh hoạt: hợp người chưa chốt bài; đã chốt hướng mà lấy = đánh bạc. Chứng pool 18.6 cùng bậc/vòng: lệch hướng 3–26%, hạng B/C 20–39%. Chỉ trừ ở các hàng hướng (F9/F8/Reroll), hàng Mọi hướng giữ nguyên."
+    },
+    "DA_PrismaticDestinyPlus": {
+      "penalty_by_plan": {
+        "fast9": 0.2,
+        "fast8": 0.2,
+        "reroll": 0.2
+      },
+      "note": "linh hoạt: hợp người chưa chốt bài; đã chốt hướng mà lấy = đánh bạc. Chứng pool 18.6 cùng bậc/vòng: lệch hướng 3–26%, hạng B/C 20–39%. Chỉ trừ ở các hàng hướng (F9/F8/Reroll), hàng Mọi hướng giữ nguyên."
     }
   }
 }

@@ -2,12 +2,13 @@
 
 Hai tin hieu nhan nhau:
 
-    1. Augment tang thu gi (component cu the / component bat ky / item hoan chinh).
-    2. Board dang doi kem den dau - va DAC BIET la co component nao dang le loi
-       cho du mot cai nua de ghep thanh item hay khong.
+    1. Augment tang bao nhieu do, quy ra manh (do da ghep / An = 2, manh = 1), nhan
+       he so "dung duoc" theo kieu tra (duoc chon / co dinh / ngau nhien).
+    2. Dang thieu hay du do so voi muc dien hinh cua stage.
 
-Y thu hai la thu mot bang stats tinh khong bao gio noi duoc: gia tri cua "mot
-Kiem" phu thuoc vao viec ban da co san mot Kiem hay chua.
+Nguoi choi 2026-12-14 (audit-scoring cau 4): An la do (Xeng + manh) nen tinh nhu do
+da ghep; de (anvil) = duoc chon; bo luat "ghep ngay voi manh cung loai dang le"
+(trong game hai manh bat ky deu ghep duoc).
 
 Bang tier (w1) da tinh gia tri mon do loi tang trong mot van DIEN HINH, nen
 ItemFit chi cham phan LECH khoi muc do dien hinh cua stage (2026-12-12): it do
@@ -18,10 +19,11 @@ tang do deu duoc cong (san 0.4) - tinh trung voi bac tier.
 from __future__ import annotations
 
 from collections import Counter
+from typing import Literal
 
 from ...game_state.models import GameState
 from ...knowledge import augment_phrasing, vi_names
-from ...knowledge.augment_features import GRANT_KIND, AugmentFeature
+from ...knowledge.augment_features import CHOSEN_COMPONENT_GRANTS, GRANT_KIND, AugmentFeature
 from ..ideas import line, part
 from .board_fit import component_key
 from .types import ComponentScore, ScoringConfig, clamp01, neutral
@@ -31,11 +33,38 @@ NAME = "item_fit"
 GENERIC_GRANTS = {k for k, kind in GRANT_KIND.items() if kind in ("component", "emblem")}
 COMPLETED_GRANTS = {k for k, kind in GRANT_KIND.items() if kind == "completed"}
 
+# De do da ghep/Artifact: nguoi choi chon mot trong vai mon (q = chosen), nhu de manh.
+CHOSEN_COMPLETED_GRANTS = ("CompletedAnvil", "ArtifactAnvil")
+
+# Kieu tra -> khoa he so "dung duoc" trong config `item_fit.usability`.
+Usability = Literal["chosen", "fixed", "random_component", "random_completed", "random_emblem"]
+
 # Truong `GameState.unread` khi chua doc duoc do: ItemFit trung tinh.
 ITEMS_UNREAD = "items"
 # Doc duoc do nhung con o khong nhan ra (ItemTracker.uncertain > 0): diem giu nguyen,
 # cau chu KHONG ke so mon vi so do co the thieu.
 ITEMS_PARTIAL = "items_partial"
+
+DEFAULT_AMOUNT = {"component": 1.0, "completed": 2.0, "emblem": 2.0}
+# Gia dinh cua nguoi choi (chua do): ngau nhien lap cho thieu kem hon do duoc chon.
+DEFAULT_USABILITY = {"chosen": 1.0, "fixed": 1.0, "random_component": 0.9,
+                     "random_completed": 0.8, "random_emblem": 0.8}
+
+
+def grant_shape(grant: str, feature: AugmentFeature) -> tuple[str, Usability]:
+    """(loai mon, kieu tra) cua mot key `item_grants`.
+
+    Manh cu the (BFSword...) la co dinh; An gan toc/he cua chinh loi la co dinh, An khac la ngau nhien.
+    """
+    kind = GRANT_KIND.get(grant, "component")
+    if grant in CHOSEN_COMPONENT_GRANTS or grant in CHOSEN_COMPLETED_GRANTS:
+        return kind, "chosen"
+    if grant not in GRANT_KIND:
+        return "component", "fixed"
+    if kind == "emblem":
+        return kind, "fixed" if feature.trait_affinity else "random_emblem"
+    return kind, "random_completed" if kind == "completed" else "random_component"
+
 
 # Do dang cam dien hinh theo stage, tinh bang manh (do da ghep = 2). Trung vi
 # 9 video dev doc bang bo doc that (2026-12-12): 2-1 ~3, 3-2 ~6, 4-2 ~12.
@@ -47,9 +76,10 @@ class ItemFitScorer:
 
     def __init__(self, config: ScoringConfig) -> None:
         tune = config.tune(NAME)
-        self.exact = float(tune.get("exact_component", 1.0))
-        self.generic = float(tune.get("generic_component", 0.6))
-        self.completed = float(tune.get("completed_item", 0.8))
+        self.amount = {**DEFAULT_AMOUNT, **{k: float(v) for k, v in (tune.get("grant_amount") or {}).items()}}
+        self.usability = {**DEFAULT_USABILITY, **{k: float(v) for k, v in (tune.get("usability") or {}).items()}}
+        # Luong do (quy ra manh, da nhan q) de v = 1: mot do ghep hoac hai manh.
+        self.full_amount = float(tune.get("full_value_amount", 2.0))
         typical = tune.get("typical_owned") or DEFAULT_TYPICAL_OWNED
         self.typical_owned = {int(k): float(v) for k, v in typical.items()}
         # Nhieu do hon dien hinh van con gia tri, nen muc tru toi da nho hon muc cong.
@@ -83,27 +113,21 @@ class ItemFitScorer:
             return neutral(NAME, part("items_unread", "Chưa đọc được trang bị"))
 
         held = Counter(component_key(c) for c in state.item_components)
-        best_value = 0.0
+        total = 0.0
+        best_part = 0.0
         best_reason = ""
 
         # Ten cu the thay cho loai mon chung (#15, #16): chi doi chu, item_grants giu nguyen cho diem.
         named = augment_phrasing.of(api_name).grant
         for grant in feature.item_grants:
-            if grant in COMPLETED_GRANTS or grant in GENERIC_GRANTS:
-                value = self.completed if grant in COMPLETED_GRANTS else self.generic
-                shown = named or vi_names.item(grant)
-                reason = part("item_grant", f"Tặng {shown}", item=shown)
-            elif held.get(component_key(grant), 0) % 2 == 1:
-                # Dang le loi mot cai - them cai nua la ghep duoc ngay.
-                value = self.exact
-                reason = part("item_grant_pairs", f"Tặng {vi_names.item(grant)}, ghép ngay với cái đang lẻ",
-                              item=vi_names.item(grant))
-            else:
-                value = self.exact * 0.75
-                reason = part("item_grant", f"Tặng {vi_names.item(grant)}", item=vi_names.item(grant))
-
-            if value > best_value:
-                best_value, best_reason = value, reason
+            kind, how = grant_shape(grant, feature)
+            amount = self.amount.get(kind, 1.0) * self.usability.get(how, 1.0)
+            total += amount
+            shown = (named or vi_names.item(grant)) if grant in GRANT_KIND else vi_names.item(grant)
+            if amount > best_part:
+                best_part, best_reason = amount, part("item_grant", f"Tặng {shown}", item=shown)
+        # v = luong do quy ra manh / 2, chan 1: mot do ghep hoac hai manh = 1, mot manh = 0.5.
+        best_value = min(1.0, total / self.full_amount) if self.full_amount else 0.0
 
         deviation = self.deviation(state)
         scales = api_name in self.scales_with_items

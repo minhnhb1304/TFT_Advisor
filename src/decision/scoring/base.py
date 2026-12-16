@@ -63,8 +63,8 @@ class BaseScorer:
         # duoc no dang dong gop bao nhieu.
         self.ordinal_trust = clamp01(float(tune.get("ordinal_trust", 0.8)))
         # Diem cho loi chua biet / chua co data/tier list chinh xac.
-        # Dat 0.35 (duoi bac B = 0.370) de phat rui ro thieu thong tin, tao dong co reroll.
-        self.unknown_score = clamp01(float(tune.get("unknown_score", 0.35)))
+        # 0.30: duoi bac B (0.34 voi ordinal_trust 0.8) de phat rui ro thieu thong tin, tao dong co reroll.
+        self.unknown_score = clamp01(float(tune.get("unknown_score", 0.30)))
 
     def __call__(
         self, api_name: str, feature: AugmentFeature | None, state: GameState

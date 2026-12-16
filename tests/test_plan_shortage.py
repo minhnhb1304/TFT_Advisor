@@ -133,10 +133,11 @@ def test_tempo_push_is_neutralised_only_when_fast9_is_short():
     # Nhieu mau, dung nhip (L8 o 4-2): tempo_fit khong cap bach -> khong co gi de bo, ke ca loi cong don ACC.
     high = advise(state(hp=90))
     assert all(calm(high, "fast9", a) == pytest.approx(0) for a in ("NOW", "ACC", "COMBAT"))
-    # It mau: urgency 1 -> immediate 1.0 thay vi 0.5, cong don 0.3 thay vi 1.0; calm tra lai dung phan do.
+    # It mau: urgency 1 -> immediate 1.0 thay vi 0.5, cong don 0.3 thay vi 0.5 (nhieu Mau = trung tinh,
+    # 2026-12-16); calm tra lai dung phan do.
     low = advise(state(hp=25))
     assert calm(low, "fast9", "COMBAT") == pytest.approx(-w * 0.5)
-    assert calm(low, "fast9", "ACC") == pytest.approx(w * 0.7)
+    assert calm(low, "fast9", "ACC") == pytest.approx(w * 0.2)
     assert low.plan_fits["fast9"]["COMBAT"].detail["shortage"] > 0
     # Du tien: khong bo; huong khac: khong bao gio bo.
     rich = advise(state(hp=25, gold=90))

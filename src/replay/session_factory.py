@@ -58,6 +58,7 @@ def _ocr_reader(regions: ScreenRegions, settings: Any, name_index: NameIndex) ->
         regions, name_index,
         offer_rounds={a: f.offer_rounds for a, f in features.features.items()},
         rarity={a: f.tier for a, f in features.features.items()},
+        not_live=features.not_live(),
     )
 
 
@@ -71,4 +72,5 @@ def _held_tracker(settings: Any) -> HeldAugmentTracker:
         IconBank(icons),
         {a: f.offer_rounds for a, f in features.features.items()},
         {a: f.tier for a, f in features.features.items()},
+        not_live=features.not_live(),
     )

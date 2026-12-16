@@ -62,10 +62,10 @@ def feature(**kwargs) -> AugmentFeature:
 
 
 def test_base_is_penalized_without_stats(config) -> None:
-    """Lõi chưa có data/tier list chính xác bị hạ điểm xuống 0.35 kèm chú thích."""
+    """Lõi chưa có data/tier list chính xác bị hạ điểm xuống 0.30 kèm chú thích."""
     scorer = BaseScorer(NullProvider(), config)
     result = scorer("DA_Test", feature(), GameState())
-    assert result.score == 0.35
+    assert result.score == 0.30
     assert not result.is_neutral
     assert "Chuyên gia chưa xếp bậc lõi này" in result.reason
     assert result.detail["is_unknown"] is True
@@ -296,14 +296,25 @@ def test_econ_fit_scales_with_econ_value(config) -> None:
 # --- ItemFit (w4) ----------------------------------------------------------
 
 
-def test_item_fit_prefers_completing_an_odd_component(config) -> None:
-    """Gia tri cua "mot Kiem" phu thuoc vao viec da co san mot Kiem hay chua."""
+def test_item_fit_values_grants_in_components(config) -> None:
+    """Quy ra manh (audit-scoring cau 4): do ghep / An / hai manh = 1 do day, mot manh = nua."""
     scorer = ItemFitScorer(config)
-    feat = feature(item_grants=["BFSword"])
-    has_one = scorer("A", feat, GameState(item_components=["BFSword"]))
-    has_none = scorer("A", feat, GameState(item_components=["ChainVest"]))
-    assert has_one.score > has_none.score
-    assert "ghép ngay với cái đang lẻ" in has_one.reason
+    empty = GameState()
+    one = scorer("A", feature(item_grants=["BFSword"]), empty).score
+    two = scorer("A", feature(item_grants=["BFSword", "RecurveBow"]), empty).score
+    chosen = scorer("A", feature(item_grants=["CompletedAnvil"]), empty).score
+    emblem = scorer("A", feature(item_grants=["Emblem"], trait_affinity=["Fae"]), empty).score
+    assert one < two == chosen == emblem
+
+
+def test_item_fit_random_grants_fill_less_than_chosen(config) -> None:
+    """Ngau nhien chua chac dung duoc: do ghep/An ngau nhien 0.8 < de (duoc chon) 1.0."""
+    scorer = ItemFitScorer(config)
+    empty = GameState()
+    chosen = scorer("A", feature(item_grants=["CompletedAnvil"]), empty).score
+    random_item = scorer("A", feature(item_grants=["CompletedItem"]), empty).score
+    random_emblem = scorer("A", feature(item_grants=["Emblem"]), empty).score
+    assert chosen > random_item == random_emblem > 0.5
 
 
 def test_item_fit_matches_cdragon_api_names(config) -> None:
@@ -311,7 +322,7 @@ def test_item_fit_matches_cdragon_api_names(config) -> None:
     scorer = ItemFitScorer(config)
     feat = feature(item_grants=["BFSword"])
     read = scorer("A", feat, GameState(item_components=["DA_Component_BFSword"]))
-    assert "ghép ngay với cái đang lẻ" in read.reason
+    assert read.detail["components_held"] == {"BFSword": 1}
 
 
 def test_infer_carry_type_reads_cdragon_api_names() -> None:
@@ -531,8 +542,8 @@ def test_advisor_handles_augment_missing_from_feature_table(advisor) -> None:
     """Augment moi ra ma bang chua sinh lai -> khong crash, phan con lai van hoat dong."""
     ranking = advisor.rank(["KHONG_CO_TRONG_BANG"], GameState())
     assert len(ranking) == 1
-    # Base component bi phat xuong 0.35 do khong co stats trong NullProvider
-    assert ranking.entries[0].components["base"].score == 0.35
+    # Base component bi phat xuong 0.30 do khong co stats trong NullProvider
+    assert ranking.entries[0].components["base"].score == 0.30
     assert "Chuyên gia chưa xếp bậc lõi này" in ranking.entries[0].components["base"].reason
     # Cac thanh phan khac deu trung tinh vi khong co feature
     for name, c in ranking.entries[0].components.items():

@@ -61,6 +61,7 @@ econ_minor_late econ,tempo,power,item neg
 econ_gold_capped econ neg
 econ_gold_poor econ pos
 econ_gold_below_cap econ neu
+econ_scarce_42 econ,tempo pos
 econ_loss_streak econ,streak,hp pos
 tempo_pace level,tempo neg
 tempo_hp hp neu
@@ -126,6 +127,7 @@ edge_subject - neu L
 edge_lead_near - neu L
 edge_lead_far - neu L
 edge_close - neu L
+edge_close_tradeoff - neu L
 edge_why_base_tier tier pos
 edge_why_base tier pos
 edge_why_off_damage damage neu
@@ -178,7 +180,9 @@ advice_tempo_stabilize econ,tempo neu
 advice_econ_hold econ neu
 advice_econ_capped econ,level neu
 advice_level_none level neu
-advice_level_target level neu
+advice_level_up level,econ neu
+advice_level_deadline level,econ neu
+advice_level_catchup level neu
 advice_level_ok level neu
 """
 

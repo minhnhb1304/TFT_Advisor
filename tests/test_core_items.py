@@ -227,7 +227,11 @@ def test_flowing_tears_lean_is_penalised_lighter_than_full_ap_augment(advisor):
 
 
 def test_lean_one_keeps_exact_old_numbers(advisor):
-    """carry_lean mac dinh 1.0: off_damage_factor ap nguyen, diem board_fit lech van 0.2."""
+    """carry_lean mac dinh 1.0: off_damage_factor ap nguyen, diem nua carry lech van 0.2.
+
+    Nua carry cua board_fit tat mac dinh (carry_weight 0, audit-scoring cau 1): diem board_fit khong doi;
+    `_carry_part` giu lai cho ablation.
+    """
     from src.decision.scoring.board_fit import BoardFitScorer
     assert AugmentFeature(api_name="A").carry_lean == 1.0 and AugmentFeature(api_name="A").carry_strength == 1.0
     assert sum(1 for f in advisor.features.features.values() if f.carry_lean != 1.0) == 1
@@ -236,7 +240,7 @@ def test_lean_one_keeps_exact_old_numbers(advisor):
     scorer = BoardFitScorer(advisor.config)
     old = scorer("A", AugmentFeature(api_name="A", carry_type="AP"), board)
     soft = scorer("A", AugmentFeature(api_name="A", carry_type="AP", carry_lean=0.6), board)
-    assert soft.score > old.score
+    assert soft.score == old.score == 0.5
     # Diem lech: lean 1.0 = 0.2 (y het cu); lean 0.6 -> 0.5 - 0.2 * (0.5 - 0.2) = 0.44.
     only = scorer
     assert only._carry_part(AugmentFeature(api_name="A", carry_type="AP"), board)[0] == 0.2

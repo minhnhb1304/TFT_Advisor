@@ -254,8 +254,10 @@ def apply_plan(slots: Sequence[SlotVM], verdict: VerdictVM, event: Any,
                plan_key: str | None) -> tuple[list[SlotVM], VerdictVM]:
     """Cot + ket luan theo huong NGUOI CHOI chon tren thanh chon huong (None = Moi huong: giu nguyen).
 
-    Chi doi o cua loi khuyen CHON: the dung dau `rankings[plan_key]`, dai chenh = top1 - top2 cua huong do.
-    Loi khuyen DOI (chinh sach doi, cham theo xep hang chung) giu nguyen. Khong bao gio doan huong.
+    Ca hai loi khuyen deu theo huong do: CHON = the dung dau `rankings[plan_key]` (dai chenh = top1 - top2 cua
+    huong), DOI/CHON = `bundle.reroll_by_plan[plan_key]` (o va ky vong cua pool cham theo diem huong, quyet
+    dinh 2026-12-16). Bundle khong co khuyen nghi theo huong thi giu hanh dong DOI/CHON cua xep hang chung.
+    Khong bao gio doan huong.
     """
     if plan_key is None:
         return list(slots), verdict
@@ -269,24 +271,40 @@ def apply_plan(slots: Sequence[SlotVM], verdict: VerdictVM, event: Any,
     top = getattr(ranking, "top", None)
     best = next((s for s in out if top is not None and s.api_name == top.api_name), None)
     edge = plan_sentence(ranking, True, _plan_tag(bundle, used).strip("()"), PANEL_NAMES.get(used, ""))
-    if verdict.action != "CHỌN":
-        # Giu hanh dong DOI, nhung cau "vi sao" phai noi ve xep hang CUA HUONG DANG CHON (khong phai
-        # bang chung): ghi ten the dung dau huong vi o tieu de la o se doi.
+    advice = (getattr(bundle, "reroll_by_plan", None) or {}).get(used)
+    rerolls = advice.action == "REROLL" if advice is not None else verdict.action != "CHỌN"
+    note = str(advice.reason or "") if advice is not None else verdict.note
+    if rerolls:
+        # DOI: "vi sao" phai noi ve xep hang CUA HUONG DANG CHON (khong phai bang chung): ghi ten the dung
+        # dau huong vi o tieu de la o se doi.
         if best is not None and edge:
             edge = with_subject(best.name, edge)
-        return out, replace(verdict, edge=edge if best is not None else verdict.edge)
+        edge = edge if best is not None else verdict.edge
+        if advice is None:                 # khong co khuyen nghi theo huong: giu nguyen o/loi cua xep hang chung
+            return out, replace(verdict, edge=edge)
+        target = next((s for s in out if s.slot == advice.target_slot), None)
+        out = [replace(s, recommended=s.slot == advice.target_slot) for s in out]
+        return out, replace(verdict, action="ĐỔI", slot=advice.target_slot, name=target.name if target else "",
+                            delta=float(advice.expected_gain), note=note, edge=edge, **_plan_band(out, best))
     if best is None:
         return out, verdict
     scores = sorted((s.score for s in out if s.score is not None), reverse=True)
     delta = scores[0] - scores[1] if len(scores) >= 2 else None
-    band = CLOSE if delta is not None and not is_clear_lead(delta) else None
-    close_slots = None
-    if band is not None:
-        runner = max((s for s in out if s.score is not None and s.slot != best.slot), key=lambda s: s.score)
-        close_slots = tuple(sorted((best.slot, runner.slot)))
     out = [replace(s, recommended=s.slot == best.slot) for s in out]
-    return out, replace(verdict, slot=best.slot, name=best.name, delta=delta, band=band,
-                        close_slots=close_slots, edge=edge)
+    return out, replace(verdict, action="CHỌN", slot=best.slot, name=best.name, delta=delta, note=note,
+                        edge=edge, **_plan_band(out, best))
+
+
+def _plan_band(slots: Sequence[SlotVM], best: SlotVM | None) -> dict[str, Any]:
+    """band/close_slots cua huong: top1 - top2 theo `score` cua cot (rong khi < 2 o co diem hoac khong co `best`)."""
+    scored = [s for s in slots if s.score is not None]
+    if best is None or len(scored) < 2:
+        return {"band": None, "close_slots": None}
+    ranked = sorted(scored, key=lambda s: -s.score)
+    if is_clear_lead(ranked[0].score - ranked[1].score):
+        return {"band": None, "close_slots": None}
+    runner = max((s for s in scored if s.slot != best.slot), key=lambda s: s.score)
+    return {"band": CLOSE, "close_slots": tuple(sorted((best.slot, runner.slot)))}
 
 
 def build_plans(event: Any) -> list[PlanLineVM]:
@@ -519,7 +537,10 @@ def _shared_reasons(slots: Sequence[SlotVM]) -> tuple[list[str], set[str]]:
 
 def _verdict(bundle, slots: Sequence[SlotVM], ranking=None) -> VerdictVM:
     advice = getattr(bundle, "reroll", None)
-    ranked = sorted((s for s in slots if s.score is not None), key=lambda s: -s.score)
+    # Hoa diem: giu thu tu cua `ranking` (cau so sanh lay #1/#2 tu do), tranh "X gan ngang X".
+    order = {e.api_name: i for i, e in enumerate(getattr(ranking, "entries", None) or [])}
+    ranked = sorted((s for s in slots if s.score is not None),
+                    key=lambda s: (-s.score, order.get(s.api_name, len(order))))
     delta = (ranked[0].score - ranked[1].score) if len(ranked) >= 2 else None
     band = CLOSE if delta is not None and not is_clear_lead(delta) else None
     close_slots = tuple(sorted((ranked[0].slot, ranked[1].slot))) if band is not None else None

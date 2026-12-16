@@ -80,10 +80,12 @@ def apply_overrides(
 ) -> dict[str, Any]:
     """Gop data/augment_overrides.json vao locale. Tra ban MOI, khong sua `locale`.
 
-    Ba viec, deu tren `items`:
+    Bon viec, deu tren `items`:
         retained_items[lang] -> them loi da bi xoa khoi /latest/ (chi khi chua co)
         live                 -> gan `live` (true/false/null) cho item; item khong
                                 ghi la live
+        associated_traits    -> them trait vao `associatedTraits` (CDragon khong khai quan he; vd
+                                Tinh Linh Hoan Tien <-> Hoa Linh, nguoi choi 2026-12-16)
         vi_names (vi_vn)     -> doi `name` sang ten client live, ten CDragon giu
                                 trong `aliases` de van tra duoc
     Thieu file hoac path=None -> tra nguyen locale.
@@ -94,6 +96,7 @@ def apply_overrides(
     live = {k: v for k, v in (spec.get("live") or {}).items() if not k.startswith("_")}
     names = {k: v for k, v in (spec.get("vi_names") or {}).items() if not k.startswith("_")}
     names = names if lang == "vi_vn" else {}
+    links = {k: v for k, v in (spec.get("associated_traits") or {}).items() if not k.startswith("_")}
 
     items = list(locale.get("items") or [])
     have = {str(i.get("apiName")) for i in items}
@@ -101,8 +104,10 @@ def apply_overrides(
     out = []
     for item in items:
         api = str(item.get("apiName"))
-        if api in live or api in names:
+        if api in live or api in names or api in links:
             item = dict(item)
+            if api in links:
+                item["associatedTraits"] = list(dict.fromkeys([*item.get("associatedTraits", []), *links[api]]))
             if api in live:
                 item["live"] = live[api]
             if api in names and item.get("name") != names[api]:

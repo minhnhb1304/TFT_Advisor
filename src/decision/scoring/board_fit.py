@@ -14,7 +14,10 @@ CO THAT thay vi mot bang tra cuu tu bia ra.
 
 from __future__ import annotations
 
+import json
 import re
+from functools import lru_cache
+from pathlib import Path
 
 from ...game_state.models import GameState
 from ...knowledge import vi_names
@@ -70,6 +73,22 @@ def trait_key(trait: str) -> str:
     key = re.sub(r"^DA[_-]?", "", str(trait), flags=re.I)
     key = re.sub(r"\d+", "", key)
     return re.sub(r"[^a-z]", "", key.lower())
+
+
+TRAIT_BREAKPOINTS_FILE = Path(__file__).resolve().parents[3] / "data" / "trait_breakpoints.json"
+
+
+@lru_cache(maxsize=1)
+def trait_breakpoints() -> dict[str, int]:
+    """{trait_key: so tuong cua moc kich DAU TIEN} (data/trait_breakpoints.json, scripts/build_trait_breakpoints.py).
+
+    Thieu file -> {} (moi toc dung `active_trait_min_units`): day la du lieu trinh bay diem, khong bao loi.
+    """
+    try:
+        raw = json.loads(TRAIT_BREAKPOINTS_FILE.read_text(encoding="utf-8")).get("first_breakpoint") or {}
+    except (OSError, ValueError):
+        return {}
+    return {trait_key(api): int(n) for api, n in raw.items()}
 
 
 def infer_carry_type(state: GameState, legacy_tank: bool = False) -> tuple[str, str]:
@@ -149,8 +168,10 @@ class BoardFitScorer:
     def __init__(self, config: ScoringConfig) -> None:
         tune = config.tune(NAME)
         self.trait_weight = float(tune.get("trait_weight", 0.6))
-        self.carry_weight = float(tune.get("carry_weight", 0.4))
+        self.carry_weight = float(tune.get("carry_weight", 0.0))
+        # Mac dinh khi khong biet moc dau cua toc; toc biet moc thi dung moc that (Hoa Linh 3).
         self.min_units = int(tune.get("active_trait_min_units", 2))
+        self.breakpoints = trait_breakpoints()
         # Diem khi augment carry_type "both" gap board AD hoac AP. Mac dinh 0.8:
         # tren 0.5 vi loi phuc vu dung huong sat thuong cua board (tin hieu that),
         # duoi 1.0 vi gia tri cua no chia cho ca hai huong, con loi dung loai
@@ -167,7 +188,9 @@ class BoardFitScorer:
             return neutral(NAME, part("no_feature", "Không có dữ liệu về lõi này"))
 
         trait_score, trait_reason, trait_detail = self._trait_part(feature, state)
-        carry_score, carry_reason, carry_detail = self._carry_part(feature, state)
+        # carry_weight 0 (audit-scoring cau 1): khong doc ban co nen bo han nua loai sat thuong - ca diem lan cau.
+        carry_score, carry_reason, carry_detail = (
+            self._carry_part(feature, state) if self.carry_weight > 0 else (0.5, "", {}))
 
         total = self.trait_weight + self.carry_weight
         score = (
@@ -198,10 +221,12 @@ class BoardFitScorer:
             units = active.get(trait_key(trait), 0)
             hits.append((trait, units))
 
-        best_units = max((u for _, u in hits), default=0)
-        best_trait = next((t for t, u in hits if u == best_units), "")
+        # Loi toc/he duoc cong khi toc DANG KICH (>= moc dau; nguoi choi 2026-12-16), khong phai 2 tuong chung.
+        on = [(t, u) for t, u in hits if u >= self.breakpoints.get(trait_key(t), self.min_units)]
+        best_units = max((u for _, u in on or hits), default=0)
+        best_trait = next((t for t, u in on or hits if u == best_units), "")
 
-        if best_units >= self.min_units:
+        if on:
             score = 1.0
             reason = part("board_trait_match", f"Hợp tộc/hệ {vi_names.trait(best_trait)} đang có {best_units} tướng trên sân",
                           trait=vi_names.trait(best_trait), units=best_units)
@@ -210,9 +235,9 @@ class BoardFitScorer:
             reason = part("board_trait_one", f"Mới có 1 tướng {vi_names.trait(best_trait)}, cần thêm mới phát huy",
                           trait=vi_names.trait(best_trait))
         else:
-            score = 0.15
-            reason = part("board_trait_none", f"Đội hình chưa có tướng {vi_names.trait(feature.trait_affinity[0])} nào",
-                          trait=vi_names.trait(feature.trait_affinity[0]))
+            # 0 tuong -> trung tinh (audit-scoring cau 2, 2026-12-14): moi loi toc/he tu kich duoc moc nho nhat
+            # (tang tuong/An; Mat Troi va Mat Trang dem tuong Mat Troi da tang), va "0" thuong chi la chua doc ban co.
+            return 0.5, "", {"trait_hits": hits}
 
         return score, reason, {"trait_hits": hits}
 
