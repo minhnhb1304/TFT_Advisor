@@ -1,0 +1,1486 @@
+{
+ "meta": {
+  "purpose": "So luong va thoi diem do moi loi tang (scripts/review_item_grants.py). Engine item_fit se doc file nay sau; v = min(1, tong amount*qty*q*discount / cap theo bac).",
+  "rules": {
+   "amount": {
+    "comp": 1.0,
+    "done": 2.0,
+    "emblem": 2.0,
+    "artifact": 3.0,
+    "radiant": 4.0
+   },
+   "q": {
+    "chosen": {
+     "comp": 1.0,
+     "done": 1.0,
+     "emblem": 1.0,
+     "artifact": 1.0,
+     "radiant": 1.0
+    },
+    "fixed": {
+     "comp": 1.0,
+     "done": 1.0,
+     "emblem": 1.0,
+     "artifact": 1.0,
+     "radiant": 1.0
+    },
+    "random": {
+     "comp": 0.9,
+     "done": 0.8,
+     "emblem": 0.8,
+     "artifact": 0.85,
+     "radiant": 0.85
+    }
+   },
+   "delay": {
+    "steps": [
+     [
+      2,
+      1.0
+     ],
+     [
+      6,
+      0.8
+     ],
+     [
+      12,
+      0.6
+     ]
+    ],
+    "beyond": 0.4
+   },
+   "cap": {
+    "1": 2.0,
+    "2": 3.0,
+    "3": 4.0
+   },
+   "group": {
+    "dk": "điều kiện giao tranh",
+    "cap": "theo cấp",
+    "?": "chưa chắc"
+   }
+  }
+ },
+ "augments": {
+  "DA_18_BigGrabBag": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 3,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_18_BranchingOut": {
+   "grants": [
+    {
+     "kind": "emblem",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_18_BranchingOutPlus": {
+   "grants": [
+    {
+     "kind": "emblem",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_18_DuoQueue": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 2,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "2 bản của 1 mảnh ngẫu nhiên",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_18_FloraFatalisAugment": {
+   "grants": [
+    {
+     "kind": "emblem",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_18_LuxAugmentII": {
+   "grants": [
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "Giáo Shojin cố định; dữ liệu ghi đe đồ ghép → sửa",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_18_OneTwoFive": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_BacklineBlueprint": {
+   "grants": [
+    {
+     "kind": "emblem",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "Ấn theo hệ tướng tặng",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_BackupBows": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    },
+    {
+     "kind": "comp",
+     "qty": 2,
+     "delay": 9,
+     "how": "fixed"
+    }
+   ],
+   "group": "dk",
+   "note": "+2 sau 1000 đòn (~9 trận)",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_BandOfThieves": {
+   "grants": [
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "Găng Đạo Tặc",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_BandOfThievesII": {
+   "grants": [
+    {
+     "kind": "done",
+     "qty": 2,
+     "delay": null,
+     "how": "fixed"
+    },
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": 5,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "+1 sau 5 trận",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_BandOfThievesIIPlus": {
+   "grants": [
+    {
+     "kind": "done",
+     "qty": 2,
+     "delay": null,
+     "how": "fixed"
+    },
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": 5,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "+1 sau 5 trận",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_BandOfThievesIIPlusPlus": {
+   "grants": [
+    {
+     "kind": "done",
+     "qty": 2,
+     "delay": null,
+     "how": "fixed"
+    },
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": 3,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "+1 sau 3 trận",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_BaronsLair": {
+   "grants": [
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "đồ tank ngẫu nhiên",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_BeltOverflow": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 4,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_BirthdayReunion": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 8,
+     "how": "random"
+    }
+   ],
+   "group": "cap",
+   "note": "mảnh ở cấp 6 (nhịp chung ~3-5)",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_BlackthornTraitAugment": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 1,
+     "how": "chosen"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 2,
+     "how": "chosen"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 3,
+     "how": "chosen"
+    }
+   ],
+   "group": "",
+   "note": "3 bản sao mảnh vật tế đang cầm; vật tế quay lại cùng đồ ở vòng chuẩn bị kế; người chơi chọn mảnh bằng cách chỉ cho vật tế cầm mảnh đó; đồ ghép = 2 mảnh, trả 1 trong 2 (50/50); nhịp do người chơi, nhanh nhất 3 trận liền",
+   "status": "ok",
+   "comment": "chốt trong chat 2026-12-16"
+  },
+  "DA_BuriedTreasuresIII": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    },
+    {
+     "kind": "comp",
+     "qty": 2,
+     "delay": 2,
+     "how": "random"
+    },
+    {
+     "kind": "comp",
+     "qty": 4,
+     "delay": 5,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "1 ngay + 6 vòng kế",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_CaretakersFavor": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 6,
+     "how": "chosen"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 8,
+     "how": "chosen"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 11,
+     "how": "chosen"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 15,
+     "how": "chosen"
+    }
+   ],
+   "group": "cap",
+   "note": "đe mảnh ở cấp 5/6/7/8 (nhịp chung)",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_CarveAPath": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    },
+    {
+     "kind": "comp",
+     "qty": 2,
+     "delay": 9,
+     "how": "fixed"
+    }
+   ],
+   "group": "dk",
+   "note": "+2 sau 65.000 STVL (~9 trận)",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_ComponentBuffet": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": null,
+     "how": "chosen"
+    }
+   ],
+   "group": "",
+   "note": "đổi mảnh về sau thành đe: không đếm",
+   "status": "ok",
+   "comment": "về lý thuyết là nhận mảnh ngẫu nhiên nhưng nhờ cơ chế lõi thì mảnh ngẫu nhiên ấy chuyển luôn thành đe đồ"
+  },
+  "DA_ComponentQuest": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "?",
+   "note": "+7 mảnh theo 7 trận thắng: chờ thảo luận",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_CookingPot": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "Chảo",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_Coronation": {
+   "grants": [
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "Vương Miện",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_CryMeARiver": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_CyberneticImplants_Gold": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_CyberneticUplink_Gold": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_DeadlierBlades": {
+   "grants": [
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_DeadlierCaps": {
+   "grants": [
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_ExclusiveCustomization": {
+   "grants": [
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "Rương May Mắn = đồ ngẫu nhiên? dữ liệu ghi đe đồ ghép",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_Expedition": {
+   "grants": [],
+   "group": "?",
+   "note": "phần thưởng sau khi mất 33 vàng tướng: chưa đếm",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_ExtraBuckles": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    },
+    {
+     "kind": "comp",
+     "qty": 2,
+     "delay": 9,
+     "how": "fixed"
+    }
+   ],
+   "group": "dk",
+   "note": "+2 sau nhận 75.000 ST (~9 trận)",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_Flexible": {
+   "grants": [
+    {
+     "kind": "emblem",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    },
+    {
+     "kind": "emblem",
+     "qty": 1,
+     "delay": 5,
+     "how": "random"
+    },
+    {
+     "kind": "emblem",
+     "qty": 1,
+     "delay": 10,
+     "how": "random"
+    },
+    {
+     "kind": "emblem",
+     "qty": 1,
+     "delay": 15,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "+1 đầu mỗi giai đoạn, tính tới gđ 5",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_FlowingTears": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    },
+    {
+     "kind": "comp",
+     "qty": 2,
+     "delay": 9,
+     "how": "fixed"
+    }
+   ],
+   "group": "dk",
+   "note": "+2 sau 7000 năng lượng (~9 trận)",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_ForgedInStrength": {
+   "grants": [
+    {
+     "kind": "artifact",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "?",
+   "note": "phần máu <35: chưa đếm",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_FrontlineFoundation": {
+   "grants": [
+    {
+     "kind": "emblem",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_GoldenGamble": {
+   "grants": [
+    {
+     "kind": "radiant",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    },
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": null,
+     "how": "chosen"
+    }
+   ],
+   "group": "?",
+   "note": "kỳ vọng: 50% 1 Ánh Sáng / 50% 2 đe đồ ghép",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_GoldenGamblePlus": {
+   "grants": [
+    {
+     "kind": "radiant",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    },
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": null,
+     "how": "chosen"
+    }
+   ],
+   "group": "?",
+   "note": "như trên",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_GoldenGamblePlusPlus": {
+   "grants": [
+    {
+     "kind": "radiant",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    },
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": null,
+     "how": "chosen"
+    }
+   ],
+   "group": "?",
+   "note": "như trên",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_HardCommit": {
+   "grants": [
+    {
+     "kind": "emblem",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_InfinityProtection": {
+   "grants": [
+    {
+     "kind": "artifact",
+     "qty": 1,
+     "delay": 10,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "Tạo Tác ở 3-7",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_IronAssets": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": null,
+     "how": "chosen"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_ItemGrabBag": {
+   "grants": [
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_LatentForge": {
+   "grants": [
+    {
+     "kind": "artifact",
+     "qty": 1,
+     "delay": 8,
+     "how": "chosen"
+    }
+   ],
+   "group": "",
+   "note": "đe Tạo Tác sau 8 trận",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_LegionOfThrees": {
+   "grants": [
+    {
+     "kind": "emblem",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_LivingForge": {
+   "grants": [
+    {
+     "kind": "artifact",
+     "qty": 1,
+     "delay": null,
+     "how": "chosen"
+    },
+    {
+     "kind": "artifact",
+     "qty": 1,
+     "delay": 10,
+     "how": "chosen"
+    }
+   ],
+   "group": "",
+   "note": "đe Tạo Tác ngay + mỗi 10 trận (tới gđ 5); dữ liệu ghi đe mảnh → sửa",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_LuckyGloves": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 2,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_LuckyGlovesPlus": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 2,
+     "delay": null,
+     "how": "fixed"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 4,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "+1 sau 4 trận",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_Min_Max": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 4,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_NestingAnvils": {
+   "grants": [
+    {
+     "kind": "artifact",
+     "qty": 1,
+     "delay": null,
+     "how": "chosen"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": null,
+     "how": "chosen"
+    }
+   ],
+   "group": "",
+   "note": "đe sau mở ngay",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_NestingAnvilsPlus": {
+   "grants": [
+    {
+     "kind": "artifact",
+     "qty": 1,
+     "delay": null,
+     "how": "chosen"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": null,
+     "how": "chosen"
+    }
+   ],
+   "group": "",
+   "note": "đe sau mở ngay",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_PandorasItemsI": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_PandorasItemsIIMinus": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 2,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_PandorasItemsIIPlus": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 2,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_PandorasItemsIIPlusPlus": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 2,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_Pilfer": {
+   "grants": [],
+   "group": "?",
+   "note": "Găng Đạo Tặc khi đủ 21 vàng tướng: chưa đếm",
+   "status": "edit",
+   "comment": "trả 1 đồ hoàn chỉnh sau khoảng 8-11 round"
+  },
+  "DA_PortableForge": {
+   "grants": [
+    {
+     "kind": "artifact",
+     "qty": 1,
+     "delay": null,
+     "how": "chosen"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_PromisedProtection": {
+   "grants": [
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_RadiantRascal": {
+   "grants": [
+    {
+     "kind": "radiant",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_RadiantRelic": {
+   "grants": [
+    {
+     "kind": "radiant",
+     "qty": 1,
+     "delay": null,
+     "how": "chosen"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_Replication": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": null,
+     "how": "chosen"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 1,
+     "how": "fixed"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 2,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "chọn 1 + 2 bản trong 2 vòng",
+   "status": "ok",
+   "comment": "mảnh 2 và 3 được cố đinh theo mảnh được chọn ở 1"
+  },
+  "DA_Retribution": {
+   "grants": [
+    {
+     "kind": "done",
+     "qty": 2,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_SalvageBin": {
+   "grants": [
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 8,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "+1 mảnh sau 8 trận",
+   "status": "ok",
+   "comment": "trên mô tả là 1 đồ hoàn chỉnh ngẫu nhiên nhưng nhờ cơ chế lõi thì có thể tách 1 đồ hoàn chỉnh => 2 mảnh <=> nhận ngay 2 mảnh ngẫu nhiên"
+  },
+  "DA_SalvageBinPlus": {
+   "grants": [
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 4,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "+1 mảnh sau 4 trận",
+   "status": "ok",
+   "comment": "trên mô tả là 1 đồ hoàn chỉnh ngẫu nhiên nhưng nhờ cơ chế lõi thì có thể tách 1 đồ hoàn chỉnh => 2 mảnh <=> nhận ngay 2 mảnh ngẫu nhiên"
+  },
+  "DA_SeraphimsStaff": {
+   "grants": [
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_ShimmerscaleEssence": {
+   "grants": [
+    {
+     "kind": "artifact",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    },
+    {
+     "kind": "artifact",
+     "qty": 1,
+     "delay": 6,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "+Mogul sau 6 trận",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_SmallGrabBag": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 2,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_SoloLeveling": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 2,
+     "delay": 5,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "2 mảnh sau 5 trận",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_SoloPlate": {
+   "grants": [
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_SpeedyDoubleKill": {
+   "grants": [
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_SpiritOfRedemption": {
+   "grants": [
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_SpreadingRoots": {
+   "grants": [
+    {
+     "kind": "emblem",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    },
+    {
+     "kind": "emblem",
+     "qty": 1,
+     "delay": 3,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "+1 sau 3 trận",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_SpreadingRootsPlus": {
+   "grants": [
+    {
+     "kind": "emblem",
+     "qty": 2,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_Staffsmith": {
+   "grants": [
+    {
+     "kind": "done",
+     "qty": 2,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_SweetTreats": {
+   "grants": [
+    {
+     "kind": "artifact",
+     "qty": 1,
+     "delay": null,
+     "how": "chosen"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_SwordOverflow": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 4,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_Swordsmith": {
+   "grants": [
+    {
+     "kind": "done",
+     "qty": 2,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_TacticiansKitchen": {
+   "grants": [
+    {
+     "kind": "emblem",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    },
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": 2,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "+Áo Choàng sau 3 vòng (~2 trận)",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_TheGoldenDragon": {
+   "grants": [
+    {
+     "kind": "artifact",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_TheTraitTree": {
+   "grants": [
+    {
+     "kind": "emblem",
+     "qty": 3,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_TheTraitTreePlus": {
+   "grants": [
+    {
+     "kind": "emblem",
+     "qty": 3,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_TraitLadder": {
+   "grants": [
+    {
+     "kind": "emblem",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "?",
+   "note": "phần thưởng theo số tộc/hệ: chưa đếm",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_URF": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "chỉ Xẻng; dữ liệu ghi thêm Chảo → sửa",
+   "status": "ok",
+   "comment": ""
+  },
+  "DA_UrfsGrabBag": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": null,
+     "how": "fixed"
+    },
+    {
+     "kind": "comp",
+     "qty": 3,
+     "delay": null,
+     "how": "random"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_WandOverflow": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 4,
+     "delay": null,
+     "how": "fixed"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_WeStickTogether": {
+   "grants": [
+    {
+     "kind": "emblem",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    },
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": null,
+     "how": "chosen"
+    }
+   ],
+   "group": "",
+   "note": "",
+   "status": "todo",
+   "comment": ""
+  },
+  "DA_WovenMagic": {
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": null,
+     "how": "random"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 3,
+     "how": "random"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 6,
+     "how": "random"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 9,
+     "how": "random"
+    }
+   ],
+   "group": "dk",
+   "note": "+1 mỗi 2200 năng lượng (~3 trận), tối đa 3",
+   "status": "ok",
+   "comment": ""
+  }
+ }
+}
