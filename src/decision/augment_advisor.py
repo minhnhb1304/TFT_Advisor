@@ -30,6 +30,7 @@ from ..game_state.models import GameState
 from ..knowledge.augment_catalog import MatchResult
 from ..knowledge.augment_features import AugmentFeature, FeatureTable
 from ..knowledge.core_items import CoreTable
+from ..knowledge.item_grants import ItemGrantTable
 from ..knowledge.stats_provider import AugmentStatsProvider, NullProvider
 from .ideas import line, part
 from .reroll_policy import (
@@ -243,6 +244,12 @@ class PlanAdvice:
                 "shortages": {k: s.to_dict() for k, s in self.shortages.items()}}
 
 
+def item_grants_by_level(advisor: "AugmentAdvisor", api: str) -> bool:
+    """Loi co dong tang do theo cap trong bang da duyet (nhom "cap")."""
+    table = getattr(advisor.scorers["item_fit"], "grants", None)
+    return table is not None and table.has_level(api)
+
+
 class AugmentAdvisor:
     """Tong hop 5 thanh phan thanh mot xep hang co giai thich."""
 
@@ -254,6 +261,7 @@ class AugmentAdvisor:
         core_table: CoreTable | None = None,
         combos: ComboTable | None = None,
         plan_labels: PlanLabelTable | None = None,
+        item_grants: ItemGrantTable | None = None,
     ) -> None:
         self.features = features or FeatureTable.empty()
         self.stats = stats or NullProvider()
@@ -270,7 +278,8 @@ class AugmentAdvisor:
             "base": BaseScorer(self.stats, self.config),
             "board_fit": BoardFitScorer(self.config),
             "econ_fit": EconFitScorer(self.config),
-            "item_fit": ItemFitScorer(self.config),
+            # Bang so luong do da duyet (data/augment_item_grants.json). None = cach tinh cu theo item_grants.
+            "item_fit": ItemFitScorer(self.config, item_grants),
             "tempo_fit": TempoFitScorer(self.config),
         }
 
@@ -391,6 +400,13 @@ class AugmentAdvisor:
                     tempo_shift = self.config.weight("tempo_fit") * (calm.score - tempo.score)
                     if e.api_name in tempo_deltas:
                         tempo_delta = self.config.weight("tempo_fit") * (calm.score - tempo_score(feature.tempo, 0.0))
+                item = components.get("item_fit")
+                if plan.key == "reroll" and item is not None and item_grants_by_level(self, e.api_name):
+                    # Loi tang do theo cap (nhom "cap"): Reroll khong len cap theo nhip -> he so co dinh theo cap
+                    # (src/knowledge/item_grants.py `reroll_level`), thay item_fit cua xep hang chung.
+                    rr = self.scorers["item_fit"](e.api_name, feature, state, reroll=True)
+                    components["item_fit"] = rr
+                    tempo_shift += self.config.weight("item_fit") * (rr.score - item.score)
                 fit = scorer(e.api_name, feature, state, plan, held, skip_only_plans=rule is not None,
                              gold_now=self.plan_labels.gold_now(e.api_name), tempo_delta=tempo_delta)
                 fits[e.api_name] = fit

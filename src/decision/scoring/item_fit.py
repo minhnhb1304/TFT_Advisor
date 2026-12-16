@@ -22,8 +22,10 @@ from collections import Counter
 from typing import Literal
 
 from ...game_state.models import GameState
-from ...knowledge import augment_phrasing, vi_names
+from ...knowledge import augment_phrasing, item_grants, vi_names
 from ...knowledge.augment_features import CHOSEN_COMPONENT_GRANTS, GRANT_KIND, AugmentFeature
+from ...knowledge.item_grants import ItemGrantTable
+from .. import level_pace
 from ..ideas import line, part
 from .board_fit import component_key
 from .types import ComponentScore, ScoringConfig, clamp01, neutral
@@ -74,8 +76,11 @@ DEFAULT_TYPICAL_OWNED = {2: 3.0, 3: 6.0, 4: 12.0}
 class ItemFitScorer:
     """Cham diem augment tang trang bi theo tinh trang item hien tai."""
 
-    def __init__(self, config: ScoringConfig) -> None:
+    def __init__(self, config: ScoringConfig, grants: ItemGrantTable | None = None) -> None:
         tune = config.tune(NAME)
+        # Bang so luong/thoi diem do da duyet (data/augment_item_grants.json). Loi co trong bang: v = luong do
+        # sau he so tre / muc chuan theo bac (src/knowledge/item_grants.py); loi ngoai bang: cach cu ben duoi.
+        self.grants = grants
         self.amount = {**DEFAULT_AMOUNT, **{k: float(v) for k, v in (tune.get("grant_amount") or {}).items()}}
         self.usability = {**DEFAULT_USABILITY, **{k: float(v) for k, v in (tune.get("usability") or {}).items()}}
         # Luong do (quy ra manh, da nhan q) de v = 1: mot do ghep hoac hai manh.
@@ -102,8 +107,26 @@ class ItemFitScorer:
         typical = self.typical(state)
         return max(self.min_deviation, min(1.0, (typical - owned) / typical))
 
+    def reviewed_value(self, api_name: str, feature: AugmentFeature, state: GameState, reroll: bool) -> float | None:
+        """v tu bang da duyet, chon loi o vong hien tai; None khi loi khong co trong bang."""
+        rows = self.grants.get(api_name) if self.grants is not None else None
+        if rows is None:
+            return None
+        rules = self.grants.rules
+        pick = (state.stage_number, state.round_number)
+
+        def level_delay(level: int) -> int | None:
+            # Nhom "cap": nhan khi len `level` theo nhip Fast (bang level_ups); khong co moc -> khong nhan.
+            at = level_pace.reach_round(level, "fast")
+            if at is None:
+                return None
+            return max(0, item_grants.pick_index(at, rules) - item_grants.pick_index(pick, rules))
+
+        cap = float(rules["cap"].get(str(feature.tier), rules["cap"]["2"]))
+        return min(1.0, item_grants.total(rows, pick, rules, level_delay=level_delay, reroll=reroll) / cap)
+
     def __call__(
-        self, api_name: str, feature: AugmentFeature | None, state: GameState
+        self, api_name: str, feature: AugmentFeature | None, state: GameState, reroll: bool = False
     ) -> ComponentScore:
         if feature is None:
             return neutral(NAME, part("no_feature", "Không có dữ liệu về lõi này"))
@@ -128,6 +151,9 @@ class ItemFitScorer:
                 best_part, best_reason = amount, part("item_grant", f"Tặng {shown}", item=shown)
         # v = luong do quy ra manh / 2, chan 1: mot do ghep hoac hai manh = 1, mot manh = 0.5.
         best_value = min(1.0, total / self.full_amount) if self.full_amount else 0.0
+        reviewed = self.reviewed_value(api_name, feature, state, reroll)
+        if reviewed is not None:
+            best_value = reviewed
 
         deviation = self.deviation(state)
         scales = api_name in self.scales_with_items
@@ -153,6 +179,8 @@ class ItemFitScorer:
             best_reason,
             {
                 "grants": feature.item_grants,
+                "value": round(best_value, 3),
+                "reviewed": reviewed is not None,
                 "deviation": round(deviation, 3),
                 "components_held": dict(held),
             },

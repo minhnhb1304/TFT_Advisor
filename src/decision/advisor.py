@@ -22,6 +22,7 @@ from ..knowledge.augment_features import FeatureTable
 from ..knowledge.comp_database import CompDatabase
 from ..knowledge.core_items import CoreTable
 from ..knowledge.data_freshness import stale_warnings
+from ..knowledge.item_grants import ItemGrantTable
 from ..knowledge.stats_provider import AugmentStatsProvider, default_provider
 from ..utils.settings import Settings
 from .augment_advisor import AugmentAdvisor, AugmentChoice, PlanAdvice, Ranking
@@ -111,6 +112,7 @@ class Advisor:
             core_table=CoreTable.load(s.path("core_items"), s.path("item_recipes")),
             combos=ComboTable.load(s.path("augment_combos")),
             plan_labels=PlanLabelTable.load(s.path("augment_plan_labels"), s.path("augment_gold_now")),
+            item_grants=ItemGrantTable.load(s.path("augment_item_grants")),
         )
         self.plan_settings = PlanSettings.from_config(config)
 

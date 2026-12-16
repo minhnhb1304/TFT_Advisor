@@ -661,7 +661,7 @@
      "none": {
       "action": "ĐỔI",
       "slot": 2,
-      "edge": "Đam Mê Gậy hơn Khảm Bảo Thạch II vì bậc cao hơn (S so với A), dù kém hơn về trang bị",
+      "edge": "Đam Mê Gậy gần ngang Khảm Bảo Thạch II — chọn theo đội hình của bạn",
       "note": "Đổi ô 3 (Gói Trang Bị Bất Ngờ): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Đam Mê Gậy) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
@@ -673,8 +673,8 @@
         "slot": 1,
         "name": "Đam Mê Gậy",
         "reasons": [
-         "Bậc S theo chuyên gia, lõi rất mạnh",
-         "Tặng Gậy Quá Khổ, bạn đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
+         "Tặng Gậy Quá Khổ, bạn đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)",
+         "Bậc S theo chuyên gia, lõi rất mạnh"
         ]
        },
        {
@@ -690,9 +690,9 @@
      },
      "fast9": {
       "action": "CHỌN",
-      "slot": 1,
-      "edge": "Gần ngang Gói Trang Bị Bất Ngờ — chọn theo đội hình của bạn",
-      "note": "Chọn ô 2 (Đam Mê Gậy): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ dựa trên bảng xếp hạng chuyên gia TFT Academy (Dishsoap & Frodan), không phải số liệu đo] Đổi thêm còn làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, chỉ bản +/++ hay I/II/III của nó còn có thể ra.",
+      "slot": 2,
+      "edge": "Gần ngang Đam Mê Gậy — chọn theo đội hình của bạn",
+      "note": "Chọn ô 3 (Gói Trang Bị Bất Ngờ): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ dựa trên bảng xếp hạng chuyên gia TFT Academy (Dishsoap & Frodan), không phải số liệu đo] Đổi thêm còn làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, chỉ bản +/++ hay I/II/III của nó còn có thể ra.",
       "cards": [
        {
         "slot": 0,
@@ -707,7 +707,7 @@
         "reasons": [
          "Lõi cho Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ",
          "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng",
-         "Bậc S theo chuyên gia, lõi rất mạnh"
+         "Tặng Gậy Quá Khổ, bạn đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
         ]
        },
        {
@@ -722,10 +722,10 @@
       ]
      },
      "fast8": {
-      "action": "ĐỔI",
-      "slot": 0,
-      "edge": "Đam Mê Gậy gần ngang Gói Trang Bị Bất Ngờ — chọn theo đội hình của bạn",
-      "note": "Đổi ô 1 (Khảm Bảo Thạch II): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Đam Mê Gậy) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
+      "action": "CHỌN",
+      "slot": 2,
+      "edge": "Gần ngang Đam Mê Gậy — chọn theo đội hình của bạn",
+      "note": "Chọn ô 3 (Gói Trang Bị Bất Ngờ): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ dựa trên bảng xếp hạng chuyên gia TFT Academy (Dishsoap & Frodan), không phải số liệu đo] Đổi thêm còn làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, chỉ bản +/++ hay I/II/III của nó còn có thể ra.",
       "cards": [
        {
         "slot": 0,
@@ -740,7 +740,7 @@
         "reasons": [
          "Lõi cho Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Quyền Trượng Thiên Thần + Ngọn Giáo Shojin cho Zyra",
          "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay",
-         "Bậc S theo chuyên gia, lõi rất mạnh"
+         "Tặng Gậy Quá Khổ, bạn đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
         ]
        },
        {
@@ -757,7 +757,7 @@
      "reroll": {
       "action": "CHỌN",
       "slot": 1,
-      "edge": "Hơn Gói Trang Bị Bất Ngờ vì bậc cao hơn (S so với A)",
+      "edge": "Gần ngang Gói Trang Bị Bất Ngờ — chọn theo đội hình của bạn",
       "note": "Chọn ô 2 (Đam Mê Gậy): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ dựa trên bảng xếp hạng chuyên gia TFT Academy (Dishsoap & Frodan), không phải số liệu đo] Đổi thêm còn làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, chỉ bản +/++ hay I/II/III của nó còn có thể ra.",
       "cards": [
        {
@@ -773,7 +773,7 @@
         "reasons": [
          "Lõi cho Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Bùa Xanh + Găng Bảo Thạch cho Veigar",
          "Hợp Reroll: hướng này cần sức mạnh giao tranh ngay",
-         "Bậc S theo chuyên gia, lõi rất mạnh"
+         "Tặng Gậy Quá Khổ, bạn đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
         ]
        },
        {
@@ -980,7 +980,7 @@
      "none": {
       "action": "ĐỔI",
       "slot": 0,
-      "edge": "Trượng Đại Thiên Sứ hơn Tín Đồ Tiên Hắc Ám vì tặng Quyền Trượng Thiên Thần, bạn đang thiếu trang bị, dù kém hơn về kinh tế",
+      "edge": "Trượng Đại Thiên Sứ hơn Tín Đồ Tiên Hắc Ám vì bậc cao hơn (S so với A), dù kém hơn về kinh tế",
       "note": "Đổi ô 1 (Thông Thoáng): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Trượng Đại Thiên Sứ) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
@@ -1012,7 +1012,7 @@
      "fast9": {
       "action": "ĐỔI",
       "slot": 0,
-      "edge": "Trượng Đại Thiên Sứ hơn Tín Đồ Tiên Hắc Ám vì tặng Quyền Trượng Thiên Thần, bạn đang thiếu trang bị, dù kém hơn về kinh tế",
+      "edge": "Trượng Đại Thiên Sứ hơn Tín Đồ Tiên Hắc Ám vì bậc cao hơn (S so với A), dù kém hơn về kinh tế",
       "note": "Đổi ô 1 (Thông Thoáng): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Trượng Đại Thiên Sứ) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
@@ -1047,7 +1047,7 @@
      "fast8": {
       "action": "ĐỔI",
       "slot": 0,
-      "edge": "Trượng Đại Thiên Sứ hơn Tín Đồ Tiên Hắc Ám vì tặng Quyền Trượng Thiên Thần, bạn đang thiếu trang bị, dù kém hơn về kinh tế",
+      "edge": "Trượng Đại Thiên Sứ hơn Tín Đồ Tiên Hắc Ám vì bậc cao hơn (S so với A), dù kém hơn về kinh tế",
       "note": "Đổi ô 1 (Thông Thoáng): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Trượng Đại Thiên Sứ) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
@@ -1082,7 +1082,7 @@
      "reroll": {
       "action": "ĐỔI",
       "slot": 0,
-      "edge": "Trượng Đại Thiên Sứ hơn Tín Đồ Tiên Hắc Ám vì tặng Quyền Trượng Thiên Thần, bạn đang thiếu trang bị, dù kém hơn về kinh tế",
+      "edge": "Trượng Đại Thiên Sứ hơn Tín Đồ Tiên Hắc Ám vì bậc cao hơn (S so với A), dù kém hơn về kinh tế",
       "note": "Đổi ô 1 (Thông Thoáng): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Trượng Đại Thiên Sứ) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
@@ -1178,7 +1178,7 @@
      "fast9": {
       "action": "CHỌN",
       "slot": 1,
-      "edge": "Hơn hẳn Thức Tỉnh Linh Hồn vì tặng Búa Rèn Tạo Tác, mạnh lên theo số trang bị đang có",
+      "edge": "Hơn Thức Tỉnh Linh Hồn vì tặng Búa Rèn Tạo Tác, mạnh lên theo số trang bị đang có",
       "note": "Chọn ô 2 (Món Quà Ngọt Ngào): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ dựa trên bảng xếp hạng chuyên gia TFT Academy (Dishsoap & Frodan), không phải số liệu đo] Đổi thêm còn làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, chỉ bản +/++ hay I/II/III của nó còn có thể ra.",
       "cards": [
        {
@@ -1210,7 +1210,7 @@
      "fast8": {
       "action": "CHỌN",
       "slot": 1,
-      "edge": "Hơn hẳn Thức Tỉnh Linh Hồn vì tặng Búa Rèn Tạo Tác, mạnh lên theo số trang bị đang có",
+      "edge": "Hơn Thức Tỉnh Linh Hồn vì tặng Búa Rèn Tạo Tác, mạnh lên theo số trang bị đang có",
       "note": "Chọn ô 2 (Món Quà Ngọt Ngào): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ dựa trên bảng xếp hạng chuyên gia TFT Academy (Dishsoap & Frodan), không phải số liệu đo] Đổi thêm còn làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, chỉ bản +/++ hay I/II/III của nó còn có thể ra.",
       "cards": [
        {
@@ -1242,7 +1242,7 @@
      "reroll": {
       "action": "CHỌN",
       "slot": 1,
-      "edge": "Hơn hẳn Thức Tỉnh Linh Hồn vì tặng Búa Rèn Tạo Tác, mạnh lên theo số trang bị đang có",
+      "edge": "Hơn Thức Tỉnh Linh Hồn vì tặng Búa Rèn Tạo Tác, mạnh lên theo số trang bị đang có",
       "note": "Chọn ô 2 (Món Quà Ngọt Ngào): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ dựa trên bảng xếp hạng chuyên gia TFT Academy (Dishsoap & Frodan), không phải số liệu đo] Đổi thêm còn làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, chỉ bản +/++ hay I/II/III của nó còn có thể ra.",
       "cards": [
        {
@@ -3701,7 +3701,9 @@
    ],
    "out": {
     "strip": {
-     "shared": [],
+     "shared": [
+      "Vì 51 vàng, Gói Trang Bị Bất Ngờ+ xuống từ hạng 2 xuống hạng 3"
+     ],
      "econ": "Nên lên cấp 8 ở vòng này · Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới",
      "sources": [
       "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.3 — xếp hạng chủ quan, KHÔNG phải số đo"
@@ -3714,7 +3716,7 @@
      "none": {
       "action": "ĐỔI",
       "slot": 0,
-      "edge": "Triệu Gọi Hỗn Mang gần ngang Kho Thần Tích — chọn theo đội hình của bạn",
+      "edge": "Triệu Gọi Hỗn Mang hơn Kho Thần Tích vì trang bị có lợi hơn",
       "note": "Đổi ô 1 (Gói Trang Bị Bất Ngờ+): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 3 (Triệu Gọi Hỗn Mang) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
@@ -3742,7 +3744,7 @@
      "fast9": {
       "action": "CHỌN",
       "slot": 0,
-      "edge": "Hơn hẳn Kho Thần Tích vì hợp trang bị của tướng chủ lực hơn",
+      "edge": "Hơn hẳn Triệu Gọi Hỗn Mang vì hợp trang bị của tướng chủ lực hơn, dù kém hơn về trang bị",
       "note": "Chọn ô 1 (Gói Trang Bị Bất Ngờ+): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ dựa trên bảng xếp hạng chuyên gia TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {

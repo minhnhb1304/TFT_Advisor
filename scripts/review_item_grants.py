@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from src.admin_hub.server import Feature, atomic_write_json, serve_feature  # noqa: E402
 from src.decision.scoring.item_fit import DEFAULT_AMOUNT, DEFAULT_USABILITY, grant_shape  # noqa: E402
-from src.knowledge import vi_names  # noqa: E402
+from src.knowledge import item_grants, vi_names  # noqa: E402
 from src.knowledge.augment_features import AugmentFeature  # noqa: E402
 
 PAGE = Path(__file__).with_suffix(".html")
@@ -40,34 +40,10 @@ HOWS = ("chosen", "fixed", "random")
 GROUPS = ("", "dk", "cap", "?")
 STATUSES = ("todo", "ok", "edit")
 TIERS = {1: "Bạc", 2: "Vàng", 3: "KC"}
-RULES = {
-    # nguoi choi 2026-12-16: Tao Tac ~ 3 manh, do Anh Sang ~ 4 manh
-    "amount": {"comp": 1.0, "done": 2.0, "emblem": 2.0, "artifact": 3.0, "radiant": 4.0},
-    # q theo how roi kind: chosen / fixed = 1; random thieu kem hon do duoc chon
-    "q": {"chosen": {"comp": 1.0, "done": 1.0, "emblem": 1.0, "artifact": 1.0, "radiant": 1.0},
-          "fixed": {"comp": 1.0, "done": 1.0, "emblem": 1.0, "artifact": 1.0, "radiant": 1.0},
-          # Tao Tac / Anh Sang ngau nhien: nguoi choi 2026-12-16 = 0.85
-          "random": {"comp": 0.9, "done": 0.8, "emblem": 0.8, "artifact": 0.85, "radiant": 0.85}},
-    # discount theo so tran dau d: [[d toi da, he so]], qua moc cuoi = `beyond`; null (ngay) = 1.0
-    "delay": {"steps": [[2, 1.0], [6, 0.8], [12, 0.6]], "beyond": 0.4},
-    "cap": {"1": 2.0, "2": 3.0, "3": 4.0},
-    "group": {"dk": "điều kiện giao tranh", "cap": "theo cấp", "?": "chưa chắc"},
-}
-
-
-def discount(delay, rules: dict = RULES) -> float:
-    if delay is None:
-        return 1.0
-    for limit, factor in rules["delay"]["steps"]:
-        if delay <= limit:
-            return float(factor)
-    return float(rules["delay"]["beyond"])
-
-
-def v_new(grants: list[dict], tier: int, rules: dict = RULES) -> float:
-    total = sum(rules["amount"][g["kind"]] * g["qty"] * rules["q"][g["how"]][g["kind"]] * discount(g["delay"], rules)
-                for g in grants)
-    return min(1.0, total / rules["cap"][str(tier)])
+# Luat + cong thuc dung chung voi engine (item_fit): src/knowledge/item_grants.py.
+RULES = item_grants.RULES
+discount = item_grants.discount
+v_new = item_grants.v_new
 
 
 def v_old(feature: AugmentFeature) -> float:
@@ -128,6 +104,9 @@ def validate_row(api: str, row, known: set[str]) -> list[str]:
             errors.append(f"{where}: qty phải là số nguyên >= 1 (nhận {qty!r})")
         if delay is not None and (isinstance(delay, bool) or not isinstance(delay, int) or delay < 0):
             errors.append(f"{where}: delay phải trống hoặc số nguyên >= 0 (nhận {delay!r})")
+        level = g.get("level")
+        if level is not None and (isinstance(level, bool) or not isinstance(level, int) or not 2 <= level <= 10):
+            errors.append(f"{where}: level phải trống hoặc số nguyên 2-10 (nhận {level!r})")
     if row.get("group", "") not in GROUPS:
         errors.append(f"{api}: group lạ {row.get('group')!r}")
     if row.get("status") not in STATUSES:
@@ -195,7 +174,8 @@ class ItemGrantsFeature(Feature):
         data = self.load()
         for api, row in edits.items():
             data["augments"][api] = {
-                "grants": [{"kind": g["kind"], "qty": g["qty"], "delay": g["delay"], "how": g["how"]}
+                "grants": [{"kind": g["kind"], "qty": g["qty"], "delay": g["delay"], "how": g["how"],
+                            **({"level": g["level"]} if g.get("level") is not None else {})}
                            for g in row["grants"]],
                 "group": row.get("group", ""), "note": str(row.get("note") or "").strip(), "status": row["status"],
                 "comment": str(row.get("comment") or "").strip()}

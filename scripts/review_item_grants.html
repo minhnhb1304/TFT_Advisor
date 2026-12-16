@@ -84,28 +84,44 @@ async function load() {
   state = await res.json();
   $("path").textContent = state.path;
   const r = state.rules;
-  $("rules").textContent = `amount/đơn vị: mảnh ${r.amount.comp}, đồ ghép ${r.amount.done}, Ấn ${r.amount.emblem}, Tạo Tác ${r.amount.artifact}, Ánh Sáng ${r.amount.radiant} · q ngẫu nhiên: mảnh ${r.q.random.comp}, ghép ${r.q.random.done}, Ấn ${r.q.random.emblem} · trễ: ≤2 trận ×1, ≤6 ×0.8, ≤12 ×0.6, hơn ×0.4 · mức chuẩn: Bạc ${r.cap[1]}, Vàng ${r.cap[2]}, KC ${r.cap[3]}`;
+  $("rules").textContent = `amount/đơn vị: mảnh ${r.amount.comp}, đồ ghép ${r.amount.done}, Ấn ${r.amount.emblem}, Tạo Tác ${r.amount.artifact}, Ánh Sáng ${r.amount.radiant} · q ngẫu nhiên: mảnh ${r.q.random.comp}, ghép ${r.q.random.done}, Ấn ${r.q.random.emblem} · trễ: số trận còn lại tới hết giai đoạn ${r.delay.end_stage} × (mảnh điển hình lúc chọn / lúc nhận: gđ2 ${r.delay.owned[2]}, gđ3 ${r.delay.owned[3]}, gđ4+ ${r.delay.owned[4]}) · mức chuẩn: Bạc ${r.cap[1]}, Vàng ${r.cap[2]}, KC ${r.cap[3]}`;
   render();
 }
 
 function cur(row) {
   return edits[row.api] || {grants: row.grants, group: row.group, note: row.note, status: row.status, comment: row.comment};
 }
-function discount(d) {
-  if (d === null || d === undefined) return 1;
-  for (const [limit, f] of state.rules.delay.steps) if (d <= limit) return f;
-  return state.rules.delay.beyond;
+// Giong discount() trong review_item_grants.py: tran con lai x manh dien hinh (luc chon / luc nhan).
+function schedule() {
+  const d = state.rules.delay, out = [];
+  for (let s = d.first_stage; s <= d.end_stage; s++) for (const r of d.combat_rounds) out.push([s, r]);
+  return out;
 }
-function vNew(grants, tier) {
+function ownedAt(stage) {
+  const keys = Object.keys(state.rules.delay.owned).map(Number);
+  const k = keys.reduce((b, x) => (Math.abs(x - stage) < Math.abs(b - stage) ? x : b));
+  return state.rules.delay.owned[k];
+}
+function discount(d, pick) {
+  if (d === null || d === undefined) return 1;
+  const rounds = schedule(), [ps, pr] = pick.split("-").map(Number);
+  const i = rounds.findIndex(([s, r]) => s === ps && r === pr), j = i + d;
+  if (i < 0 || j >= rounds.length) return 0;
+  return (rounds.length - j) / (rounds.length - i) * ownedAt(rounds[i][0]) / ownedAt(rounds[j][0]);
+}
+function vNew(grants, tier, pick) {
   const r = state.rules;
   let t = 0;
   for (const g of grants) {
     const q = (r.q[g.how] || {})[g.kind], a = r.amount[g.kind];
     if (q === undefined || a === undefined || !Number.isFinite(g.qty)) continue;
-    t += a * g.qty * q * discount(g.delay);
+    t += a * g.qty * q * discount(g.delay, pick);
   }
   return Math.min(1, t / r.cap[tier]);
 }
+// Moi vong chao mot v (loi khong ghi vong chao: tinh nhu 2-1).
+const picks = (row) => (row.offer_rounds.length ? row.offer_rounds : ["2-1"]);
+const vMax = (grants, row) => Math.max(...picks(row).map((p) => vNew(grants, row.tier, p)));
 const sel = (opts, val, labels, f, i) => `<select data-f="${f}" data-i="${i}">${opts.map((o) =>
   `<option value="${esc(o)}" ${o === val ? "selected" : ""}>${esc(labels[o] || o)}</option>`).join("")}</select>`;
 
@@ -114,7 +130,7 @@ function visible(row, c) {
   if (tier && String(row.tier) !== tier) return false;
   if (grp !== "*" && c.group !== grp) return false;
   if (st && c.status !== st) return false;
-  if ($("f-changed").checked && Math.abs(vNew(c.grants, row.tier) - row.v_old) < 0.005) return false;
+  if ($("f-changed").checked && Math.abs(vMax(c.grants, row) - row.v_old) < 0.005) return false;
   return true;
 }
 
@@ -125,7 +141,8 @@ function render() {
     const c = cur(row);
     if (c.status === "ok" || c.status === "edit") done++;
     if (!visible(row, c)) continue;
-    const vn = vNew(c.grants, row.tier), diff = vn - row.v_old;
+    const vn = vMax(c.grants, row), diff = vn - row.v_old;
+    const byRound = picks(row).map((p) => `${p}: ${vNew(c.grants, row.tier, p).toFixed(2)}`).join(" · ");
     const grants = c.grants.map((g, i) => `<div class="grant" data-i="${i}">
       ${sel(state.kinds, g.kind, KIND, "kind", i)}
       <span class="lbl">×</span><input type="number" min="1" step="1" data-f="qty" data-i="${i}" value="${g.qty}">
@@ -138,7 +155,7 @@ function render() {
         <span class="flag">${esc(row.tier_name)}</span><span class="flag">vòng ${esc(row.offer_rounds.join(", ") || "?")}</span>
         ${c.group ? `<span class="flag g" title="${esc(GROUP[c.group])}">${esc(c.group)} · ${esc(GROUP[c.group])}</span>` : ""}
         <span class="dim">hiện: ${esc(row.item_grants.join(", "))}</span>
-        <span class="v">v cũ ${row.v_old.toFixed(2)} → v mới <b class="${diff > 0.004 ? "up" : diff < -0.004 ? "down" : ""}">${vn.toFixed(2)}</b></span>
+        <span class="v">v cũ ${row.v_old.toFixed(2)} → v mới <b class="${diff > 0.004 ? "up" : diff < -0.004 ? "down" : ""}">${esc(byRound)}</b></span>
         <span class="acts">${btn("ok", "Đúng")}${btn("edit", "Sửa")}</span></div>
       <div class="desc"><div>${esc(row.desc_en)}</div>${row.desc_vi ? `<div>${esc(row.desc_vi)}</div>` : ""}</div>
       <div class="body"><div>${grants || '<span class="dim">Không có dòng tặng (chưa đếm).</span>'}
@@ -173,7 +190,9 @@ document.addEventListener("click", (ev) => {
     edits[api] = c;
     render();
   } else if (t.dataset.add) {
-    change(api, (c) => c.grants.push({kind: "comp", qty: 1, delay: null, how: "fixed"}));
+    // Chep dong cuoi (kind/how giong lo nay), de khong dinh mac dinh comp/fixed khi chi sua o "tre".
+    change(api, (c) => c.grants.push(c.grants.length ? {...c.grants[c.grants.length - 1]}
+                                                     : {kind: "comp", qty: 1, delay: null, how: "fixed"}));
     render();
   } else if (t.dataset.del !== undefined) {
     change(api, (c) => c.grants.splice(Number(t.dataset.del), 1));

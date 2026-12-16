@@ -1,6 +1,6 @@
 {
  "meta": {
-  "purpose": "So luong va thoi diem do moi loi tang (scripts/review_item_grants.py). Engine item_fit se doc file nay sau; v = min(1, tong amount*qty*q*discount / cap theo bac).",
+  "purpose": "So luong va thoi diem do moi loi tang (scripts/review_item_grants.py). Engine item_fit se doc file nay sau; v = min(1, tong amount*qty*q*discount(tre, vong chao) / muc chuan theo bac); discount = tran con lai x manh dien hinh luc chon/luc nhan.",
   "rules": {
    "amount": {
     "comp": 1.0,
@@ -33,21 +33,26 @@
     }
    },
    "delay": {
-    "steps": [
-     [
-      2,
-      1.0
-     ],
-     [
-      6,
-      0.8
-     ],
-     [
-      12,
-      0.6
-     ]
+    "combat_rounds": [
+     1,
+     2,
+     3,
+     5,
+     6
     ],
-    "beyond": 0.4
+    "first_stage": 2,
+    "end_stage": 6,
+    "owned": {
+     "2": 3,
+     "3": 6,
+     "4": 12
+    }
+   },
+   "reroll_level": {
+    "5": 0.8,
+    "6": 0.6,
+    "7": 0.5,
+    "8": 0.4
    },
    "cap": {
     "1": 2.0,
@@ -143,8 +148,8 @@
    ],
    "group": "",
    "note": "Giáo Shojin cố định; dữ liệu ghi đe đồ ghép → sửa",
-   "status": "todo",
-   "comment": ""
+   "status": "ok",
+   "comment": "trước gắn phép vì lõi này chủ yếu là để lấy lux 5v và chọn hệ đẹp cho nó. mà lux thì là carry dmg ap nên mới gắn nhãn ap"
   },
   "DA_18_OneTwoFive": {
    "grants": [
@@ -225,7 +230,7 @@
    ],
    "group": "",
    "note": "+1 sau 5 trận",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_BandOfThievesIIPlus": {
@@ -245,7 +250,7 @@
    ],
    "group": "",
    "note": "+1 sau 5 trận",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_BandOfThievesIIPlusPlus": {
@@ -265,7 +270,7 @@
    ],
    "group": "",
    "note": "+1 sau 3 trận",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_BaronsLair": {
@@ -279,7 +284,7 @@
    ],
    "group": "",
    "note": "đồ tank ngẫu nhiên",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_BeltOverflow": {
@@ -293,7 +298,7 @@
    ],
    "group": "",
    "note": "",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_BirthdayReunion": {
@@ -301,13 +306,14 @@
     {
      "kind": "comp",
      "qty": 1,
-     "delay": 8,
-     "how": "random"
+     "delay": 6,
+     "how": "random",
+     "level": 6
     }
    ],
    "group": "cap",
-   "note": "mảnh ở cấp 6 (nhịp chung ~3-5)",
-   "status": "todo",
+   "note": "1 mảnh ngẫu nhiên khi lên cấp 6; trễ hiển thị theo nhịp Fast (6@3-2), Reroll dùng hệ số theo cấp",
+   "status": "ok",
    "comment": ""
   },
   "DA_BlackthornTraitAugment": {
@@ -346,20 +352,44 @@
     },
     {
      "kind": "comp",
-     "qty": 2,
+     "qty": 1,
+     "delay": 1,
+     "how": "random"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
      "delay": 2,
      "how": "random"
     },
     {
      "kind": "comp",
-     "qty": 4,
+     "qty": 1,
+     "delay": 3,
+     "how": "random"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 4,
+     "how": "random"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
      "delay": 5,
+     "how": "random"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 6,
      "how": "random"
     }
    ],
    "group": "",
    "note": "1 ngay + 6 vòng kế",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_CaretakersFavor": {
@@ -367,31 +397,35 @@
     {
      "kind": "comp",
      "qty": 1,
+     "delay": 3,
+     "how": "chosen",
+     "level": 5
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
      "delay": 6,
-     "how": "chosen"
+     "how": "chosen",
+     "level": 6
     },
     {
      "kind": "comp",
      "qty": 1,
      "delay": 8,
-     "how": "chosen"
+     "how": "chosen",
+     "level": 7
     },
     {
      "kind": "comp",
      "qty": 1,
      "delay": 11,
-     "how": "chosen"
-    },
-    {
-     "kind": "comp",
-     "qty": 1,
-     "delay": 15,
-     "how": "chosen"
+     "how": "chosen",
+     "level": 8
     }
    ],
    "group": "cap",
-   "note": "đe mảnh ở cấp 5/6/7/8 (nhịp chung)",
-   "status": "todo",
+   "note": "đe mảnh khi lên cấp 5/6/7/8; trễ hiển thị theo nhịp Fast (5@2-5, 6@3-2, 7@3-5, 8@4-2), Reroll ×0,8/0,6/0,5/0,4",
+   "status": "ok",
    "comment": ""
   },
   "DA_CarveAPath": {
@@ -439,7 +473,7 @@
    ],
    "group": "?",
    "note": "+7 mảnh theo 7 trận thắng: chờ thảo luận",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_CookingPot": {
@@ -467,7 +501,7 @@
    ],
    "group": "",
    "note": "Vương Miện",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_CryMeARiver": {
@@ -523,7 +557,7 @@
    ],
    "group": "",
    "note": "",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_DeadlierCaps": {
@@ -537,7 +571,7 @@
    ],
    "group": "",
    "note": "",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_ExclusiveCustomization": {
@@ -606,11 +640,17 @@
      "qty": 1,
      "delay": 15,
      "how": "random"
+    },
+    {
+     "kind": "emblem",
+     "qty": 1,
+     "delay": 20,
+     "how": "random"
     }
    ],
    "group": "",
    "note": "+1 đầu mỗi giai đoạn, tính tới gđ 5",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_FlowingTears": {
@@ -640,12 +680,30 @@
      "qty": 1,
      "delay": null,
      "how": "random"
+    },
+    {
+     "kind": "artifact",
+     "qty": 1,
+     "delay": 10,
+     "how": "random"
+    },
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": 10,
+     "how": "random"
+    },
+    {
+     "kind": "comp",
+     "qty": 2,
+     "delay": 10,
+     "how": "random"
     }
    ],
-   "group": "?",
-   "note": "phần máu <35: chưa đếm",
-   "status": "todo",
-   "comment": ""
+   "group": "dk",
+   "note": "ngay: 1 Tạo Tác ngẫu nhiên; khi < 35 Máu: +1 Tạo Tác, +1 hoàn chỉnh, +2 mảnh (đều ngẫu nhiên). Người chơi chủ động thua chuỗi, kích ~4-1 (trễ 10), coi như chắc chắn kích",
+   "status": "ok",
+   "comment": "Claude 17/12 (chờ bạn duyệt): sửa phần <35 Máu từ 'nhận ngay' thành trễ 10; thêm 2 mảnh; đồ hoàn chỉnh là ngẫu nhiên"
   },
   "DA_FrontlineFoundation": {
    "grants": [
@@ -667,19 +725,13 @@
      "kind": "radiant",
      "qty": 1,
      "delay": null,
-     "how": "random"
-    },
-    {
-     "kind": "done",
-     "qty": 1,
-     "delay": null,
      "how": "chosen"
     }
    ],
    "group": "?",
-   "note": "kỳ vọng: 50% 1 Ánh Sáng / 50% 2 đe đồ ghép",
-   "status": "todo",
-   "comment": ""
+   "note": "ngửa: chọn 1 Ánh Sáng từ rương; sấp: 2 đe đồ hoàn chỉnh; cả hai = 4 mảnh; 2 vàng cộng riêng (không thuộc đồ)",
+   "status": "ok",
+   "comment": "Claude 17/12 (chờ bạn duyệt): 1 dòng radiant/chosen thay cho cộng cả hai nhánh (5,4 mảnh)"
   },
   "DA_GoldenGamblePlus": {
    "grants": [
@@ -687,19 +739,13 @@
      "kind": "radiant",
      "qty": 1,
      "delay": null,
-     "how": "random"
-    },
-    {
-     "kind": "done",
-     "qty": 1,
-     "delay": null,
      "how": "chosen"
     }
    ],
    "group": "?",
-   "note": "như trên",
-   "status": "todo",
-   "comment": ""
+   "note": "ngửa: chọn 1 Ánh Sáng từ rương; sấp: 2 đe đồ hoàn chỉnh; cả hai = 4 mảnh; 2 vàng cộng riêng (không thuộc đồ)",
+   "status": "ok",
+   "comment": "Claude 17/12 (chờ bạn duyệt): 1 dòng radiant/chosen thay cho cộng cả hai nhánh (5,4 mảnh)"
   },
   "DA_GoldenGamblePlusPlus": {
    "grants": [
@@ -707,19 +753,13 @@
      "kind": "radiant",
      "qty": 1,
      "delay": null,
-     "how": "random"
-    },
-    {
-     "kind": "done",
-     "qty": 1,
-     "delay": null,
      "how": "chosen"
     }
    ],
    "group": "?",
-   "note": "như trên",
-   "status": "todo",
-   "comment": ""
+   "note": "ngửa: chọn 1 Ánh Sáng từ rương; sấp: 2 đe đồ hoàn chỉnh; cả hai = 4 mảnh; 2 vàng cộng riêng (không thuộc đồ)",
+   "status": "ok",
+   "comment": "Claude 17/12 (chờ bạn duyệt): 1 dòng radiant/chosen thay cho cộng cả hai nhánh (5,4 mảnh)"
   },
   "DA_HardCommit": {
    "grants": [
@@ -732,7 +772,7 @@
    ],
    "group": "",
    "note": "",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_InfinityProtection": {
@@ -818,11 +858,17 @@
      "qty": 1,
      "delay": 10,
      "how": "chosen"
+    },
+    {
+     "kind": "artifact",
+     "qty": 1,
+     "delay": 20,
+     "how": "chosen"
     }
    ],
    "group": "",
    "note": "đe Tạo Tác ngay + mỗi 10 trận (tới gđ 5); dữ liệu ghi đe mảnh → sửa",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_LuckyGloves": {
@@ -836,7 +882,7 @@
    ],
    "group": "",
    "note": "",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_LuckyGlovesPlus": {
@@ -856,7 +902,7 @@
    ],
    "group": "",
    "note": "+1 sau 4 trận",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_Min_Max": {
@@ -870,7 +916,7 @@
    ],
    "group": "",
    "note": "",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_NestingAnvils": {
@@ -890,7 +936,7 @@
    ],
    "group": "",
    "note": "đe sau mở ngay",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_NestingAnvilsPlus": {
@@ -910,7 +956,7 @@
    ],
    "group": "",
    "note": "đe sau mở ngay",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_PandorasItemsI": {
@@ -970,9 +1016,16 @@
    "comment": ""
   },
   "DA_Pilfer": {
-   "grants": [],
+   "grants": [
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": 10,
+     "how": "fixed"
+    }
+   ],
    "group": "?",
-   "note": "Găng Đạo Tặc khi đủ 21 vàng tướng: chưa đếm",
+   "note": "Găng Đạo Tặc khi tướng cướp được đủ 21 vàng: ~8–11 vòng (trễ 10)",
    "status": "edit",
    "comment": "trả 1 đồ hoàn chỉnh sau khoảng 8-11 round"
   },
@@ -1015,7 +1068,7 @@
    ],
    "group": "",
    "note": "",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_RadiantRelic": {
@@ -1029,7 +1082,7 @@
    ],
    "group": "",
    "note": "",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_Replication": {
@@ -1069,14 +1122,14 @@
    ],
    "group": "",
    "note": "",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_SalvageBin": {
    "grants": [
     {
-     "kind": "done",
-     "qty": 1,
+     "kind": "comp",
+     "qty": 2,
      "delay": null,
      "how": "random"
     },
@@ -1088,15 +1141,15 @@
     }
    ],
    "group": "",
-   "note": "+1 mảnh sau 8 trận",
+   "note": "+1 mảnh sau 8 trận; đồ hoàn chỉnh ngẫu nhiên tách được = 2 mảnh ngẫu nhiên ngay",
    "status": "ok",
    "comment": "trên mô tả là 1 đồ hoàn chỉnh ngẫu nhiên nhưng nhờ cơ chế lõi thì có thể tách 1 đồ hoàn chỉnh => 2 mảnh <=> nhận ngay 2 mảnh ngẫu nhiên"
   },
   "DA_SalvageBinPlus": {
    "grants": [
     {
-     "kind": "done",
-     "qty": 1,
+     "kind": "comp",
+     "qty": 2,
      "delay": null,
      "how": "random"
     },
@@ -1108,7 +1161,7 @@
     }
    ],
    "group": "",
-   "note": "+1 mảnh sau 4 trận",
+   "note": "+1 mảnh sau 4 trận; đồ hoàn chỉnh ngẫu nhiên tách được = 2 mảnh ngẫu nhiên ngay",
    "status": "ok",
    "comment": "trên mô tả là 1 đồ hoàn chỉnh ngẫu nhiên nhưng nhờ cơ chế lõi thì có thể tách 1 đồ hoàn chỉnh => 2 mảnh <=> nhận ngay 2 mảnh ngẫu nhiên"
   },
@@ -1143,7 +1196,7 @@
    ],
    "group": "",
    "note": "+Mogul sau 6 trận",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_SmallGrabBag": {
@@ -1275,7 +1328,7 @@
    ],
    "group": "",
    "note": "",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_SwordOverflow": {
@@ -1289,7 +1342,7 @@
    ],
    "group": "",
    "note": "",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_Swordsmith": {
@@ -1313,17 +1366,11 @@
      "qty": 1,
      "delay": null,
      "how": "random"
-    },
-    {
-     "kind": "done",
-     "qty": 1,
-     "delay": 2,
-     "how": "fixed"
     }
    ],
    "group": "",
    "note": "+Áo Choàng sau 3 vòng (~2 trận)",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_TheGoldenDragon": {
@@ -1351,7 +1398,7 @@
    ],
    "group": "",
    "note": "",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_TheTraitTreePlus": {
@@ -1365,7 +1412,7 @@
    ],
    "group": "",
    "note": "",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_TraitLadder": {
@@ -1379,7 +1426,7 @@
    ],
    "group": "?",
    "note": "phần thưởng theo số tộc/hệ: chưa đếm",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_URF": {
@@ -1413,7 +1460,7 @@
    ],
    "group": "",
    "note": "",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_WandOverflow": {
@@ -1427,7 +1474,7 @@
    ],
    "group": "",
    "note": "",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_WeStickTogether": {
@@ -1447,7 +1494,7 @@
    ],
    "group": "",
    "note": "",
-   "status": "todo",
+   "status": "ok",
    "comment": ""
   },
   "DA_WovenMagic": {

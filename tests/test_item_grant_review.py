@@ -48,7 +48,8 @@ def test_state_lists_87_rows_with_v_old_and_new_formula(feature):
     tiers = [r["tier"] for r in state["rows"]]
     assert tiers == sorted(tiers)
     rules = state["rules"]
-    got = {api: rig.v_new(row_of(state, api)["grants"], row_of(state, api)["tier"], rules)
+    got = {api: rig.v_new(row_of(state, api)["grants"], row_of(state, api)["tier"], row_of(state, api)["offer_rounds"][0],
+                          rules)
            for api in ("DA_18_BigGrabBag", "DA_BuriedTreasuresIII", "DA_SeraphimsStaff")}
     assert got["DA_18_BigGrabBag"] == pytest.approx(0.90)       # 3 manh ngau nhien: 3*0.9 / cap 3
     assert got["DA_BuriedTreasuresIII"] == pytest.approx(1.0)
@@ -57,8 +58,23 @@ def test_state_lists_87_rows_with_v_old_and_new_formula(feature):
     assert row_of(state, "DA_18_BigGrabBag")["name"]
 
 
-def test_discount_steps():
-    assert [rig.discount(d) for d in (None, 0, 2, 3, 6, 7, 12, 13)] == [1.0, 1.0, 1.0, 0.8, 0.8, 0.6, 0.6, 0.4]
+def test_discount_remaining_combats_times_owned_ratio():
+    # chon 2-1 (25 tran toi het giai doan 6): 3-1 = tre 5 -> 20/25 x 3/6; 4-1 = tre 10 -> 15/25 x 3/12
+    assert rig.discount(None, "2-1") == 1.0 and rig.discount(0, "2-1") == 1.0
+    assert rig.discount(2, "2-1") == pytest.approx(23 / 25)
+    assert rig.discount(5, "2-1") == pytest.approx(0.8 * 0.5)
+    assert rig.discount(10, "2-1") == pytest.approx(0.6 * 0.25)
+    # chon 4-2 (14 tran con lai), tre 10 -> 4/14, cung giai doan 4+ nen khong chia them
+    assert rig.discount(10, "4-2") == pytest.approx(4 / 14)
+    assert rig.discount(25, "2-1") == 0.0                      # nhan sau khi het van
+
+
+def test_flexible_below_trait_tree_by_delay():
+    """Nguoi choi 2026-12-17: cung 2-1, Cay Toc/He (3 An ngay) >> Linh Hoat (1 An moi giai doan)."""
+    an = lambda d: {"kind": "emblem", "qty": 1, "delay": d, "how": "random"}      # noqa: E731
+    tree = rig.v_new([{**an(None), "qty": 3}], 3, "2-1")
+    flexible = rig.v_new([an(None), an(5), an(10), an(15), an(20)], 3, "2-1")
+    assert tree == pytest.approx(1.0) and flexible < 0.75
 
 
 def test_save_roundtrip_writes_and_reloads(feature):
