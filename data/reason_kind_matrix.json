@@ -146,7 +146,6 @@
    "board_damage_mismatch_mild",
    "board_damage_unknown",
    "board_trait_none",
-   "econ_early_stack",
    "econ_late",
    "econ_minor_late",
    "edge_trade_board_fit",
@@ -157,6 +156,7 @@
    "edge_why_board_fit",
    "edge_why_econ_fit",
    "edge_why_off_damage",
+   "edge_why_plan_label",
    "fit_no_needs_eco",
    "fit_no_unwanted",
    "fit_prefers_eco",
@@ -1226,7 +1226,7 @@
    ],
    "polarity": "neg",
    "locked": false,
-   "rows": 12910,
+   "rows": 12903,
    "augments": [
     {
      "api": "DA_18_BlossomTraitAugment",
@@ -1646,7 +1646,7 @@
    ],
    "polarity": "neg",
    "locked": false,
-   "rows": 1156,
+   "rows": 1152,
    "augments": [
     {
      "api": "DA_18_InfernoTraitAugment",
@@ -1772,7 +1772,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 6570,
+   "rows": 6571,
    "augments": [
     {
      "api": "DA_18_BigGrabBag",
@@ -5771,33 +5771,16 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 264,
+   "rows": 128,
    "augments": [
-    {
-     "api": "DA_BonusGift",
-     "name": "Quà Tặng Thêm",
-     "n": 128
-    },
     {
      "api": "DA_QuickStreaks",
      "name": "Tích Chuỗi Nhanh",
      "n": 128
     }
    ],
-   "texts": 2,
+   "texts": 1,
    "samples": [
-    {
-     "id": "econ_early|DA_BonusGift|2-1|none|chuan|none",
-     "kind": "econ_early",
-     "api": "DA_BonusGift",
-     "stage": "2-1",
-     "plan": "none",
-     "profile": "chuan",
-     "held": "none",
-     "text": "Lõi kinh tế mạnh, lấy sớm thì dùng được nhiều vòng hơn",
-     "name": "Quà Tặng Thêm",
-     "hash": "8ecf8029c8e1"
-    },
     {
      "id": "econ_early|DA_QuickStreaks|2-1|none|chuan|none",
      "kind": "econ_early",
@@ -6659,10 +6642,29 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 0,
-   "augments": [],
-   "texts": 0,
-   "samples": []
+   "rows": 136,
+   "augments": [
+    {
+     "api": "DA_BonusGift",
+     "name": "Quà Tặng Thêm",
+     "n": 128
+    }
+   ],
+   "texts": 1,
+   "samples": [
+    {
+     "id": "econ_early_stack|DA_BonusGift|2-1|none|chuan|none",
+     "kind": "econ_early_stack",
+     "api": "DA_BonusGift",
+     "stage": "2-1",
+     "plan": "none",
+     "profile": "chuan",
+     "held": "none",
+     "text": "Lõi kinh tế mạnh, còn nhiều vòng để vàng cộng dồn",
+     "name": "Quà Tặng Thêm",
+     "hash": "bed59d74b6b7"
+    }
+   ]
   },
   "econ_gold_below_cap": {
    "criteria": [
@@ -12061,9 +12063,9 @@
    "criteria": [],
    "polarity": "neu",
    "locked": true,
-   "rows": 28,
+   "rows": 31,
    "augments": [],
-   "texts": 17,
+   "texts": 19,
    "samples": [
     {
      "id": "edge_close||2-1|none|minh_01 2-1|edge",
@@ -12143,9 +12145,9 @@
    "criteria": [],
    "polarity": "neu",
    "locked": true,
-   "rows": 7,
+   "rows": 5,
    "augments": [],
-   "texts": 7,
+   "texts": 4,
    "samples": [
     {
      "id": "edge_close_tradeoff||3-2|reroll|minh_01 3-2|edge",
@@ -12172,16 +12174,16 @@
      "hash": "72941219f26e"
     },
     {
-     "id": "edge_close_tradeoff||3-2|reroll|minh_06 3-2|edge",
+     "id": "edge_close_tradeoff||2-1|none|minh_06 2-1|edge",
      "kind": "edge_close_tradeoff",
      "api": "",
-     "stage": "3-2",
-     "plan": "reroll",
-     "profile": "minh_06 3-2",
+     "stage": "2-1",
+     "plan": "none",
+     "profile": "minh_06 2-1",
      "held": "edge",
-     "text": "gần ngang Ôm Tập Thể II — còn nhiều Máu nên lõi cho sức mạnh ngay hay lõi tích lũy đều được, tùy hướng bạn chọn",
+     "text": "gần ngang Trượng Đại Thiên Sứ — còn nhiều Máu nên lõi cho sức mạnh ngay hay lõi tích lũy đều được, tùy hướng bạn chọn",
      "name": "",
-     "hash": "85a54a0f81a4"
+     "hash": "ca41d23ee565"
     },
     {
      "id": "edge_close_tradeoff||3-2|fast8|minh_07 3-2|edge",
@@ -12194,30 +12196,6 @@
      "text": "gần ngang Song Vệ — còn nhiều Máu nên lõi cho sức mạnh ngay hay lõi tích lũy đều được, tùy hướng bạn chọn",
      "name": "",
      "hash": "39f7967554b0"
-    },
-    {
-     "id": "edge_close_tradeoff||2-1|fast9|minh_08 2-1|edge",
-     "kind": "edge_close_tradeoff",
-     "api": "",
-     "stage": "2-1",
-     "plan": "fast9",
-     "profile": "minh_08 2-1",
-     "held": "edge",
-     "text": "gần ngang Gói Tăng Cường — còn nhiều Máu nên lõi cho sức mạnh ngay hay lõi tích lũy đều được, tùy hướng bạn chọn",
-     "name": "",
-     "hash": "a946124ba3d4"
-    },
-    {
-     "id": "edge_close_tradeoff||2-1|fast8|minh_08 2-1|edge",
-     "kind": "edge_close_tradeoff",
-     "api": "",
-     "stage": "2-1",
-     "plan": "fast8",
-     "profile": "minh_08 2-1",
-     "held": "edge",
-     "text": "gần ngang Huấn Luyện Cận Vệ — còn nhiều Máu nên lõi cho sức mạnh ngay hay lõi tích lũy đều được, tùy hướng bạn chọn",
-     "name": "",
-     "hash": "049b1221c4c8"
     }
    ]
   },
@@ -12225,9 +12203,9 @@
    "criteria": [],
    "polarity": "neu",
    "locked": true,
-   "rows": 22,
+   "rows": 17,
    "augments": [],
-   "texts": 14,
+   "texts": 10,
    "samples": [
     {
      "id": "edge_lead_far||4-2|fast9|minh_01 4-2|edge",
@@ -12307,9 +12285,9 @@
    "criteria": [],
    "polarity": "neu",
    "locked": true,
-   "rows": 51,
+   "rows": 55,
    "augments": [],
-   "texts": 28,
+   "texts": 29,
    "samples": [
     {
      "id": "edge_lead_near||2-1|fast9|minh_01 2-1|edge",
@@ -12389,7 +12367,7 @@
    "criteria": [],
    "polarity": "neu",
    "locked": true,
-   "rows": 81,
+   "rows": 85,
    "augments": [],
    "texts": 38,
    "samples": [
@@ -12473,17 +12451,17 @@
    ],
    "polarity": "neg",
    "locked": false,
-   "rows": 5,
+   "rows": 6,
    "augments": [],
    "texts": 1,
    "samples": [
     {
-     "id": "edge_trade_base||2-1|reroll|minh_07 2-1|edge",
+     "id": "edge_trade_base||2-1|reroll|minh_06 2-1|edge",
      "kind": "edge_trade_base",
      "api": "",
      "stage": "2-1",
      "plan": "reroll",
-     "profile": "minh_07 2-1",
+     "profile": "minh_06 2-1",
      "held": "edge",
      "text": "bậc",
      "name": "",
@@ -12590,7 +12568,7 @@
    ],
    "polarity": "neg",
    "locked": false,
-   "rows": 5,
+   "rows": 4,
    "augments": [],
    "texts": 1,
    "samples": [
@@ -12651,7 +12629,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 23,
+   "rows": 28,
    "augments": [],
    "texts": 3,
    "samples": [
@@ -12766,21 +12744,21 @@
    "criteria": [],
    "polarity": "neu",
    "locked": true,
-   "rows": 11,
+   "rows": 10,
    "augments": [],
-   "texts": 6,
+   "texts": 7,
    "samples": [
     {
-     "id": "edge_why_econ_fit_idea||2-1|none|minh_04 2-1|edge",
+     "id": "edge_why_econ_fit_idea||2-1|reroll|minh_04 2-1|edge",
      "kind": "edge_why_econ_fit_idea",
      "api": "",
      "stage": "2-1",
-     "plan": "none",
+     "plan": "reroll",
      "profile": "minh_04 2-1",
      "held": "edge",
-     "text": "lõi kinh tế mạnh, trả vàng và Kinh nghiệm sau mỗi trận, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
+     "text": "lõi kinh tế vừa, nhưng phần lớn giá trị đến sau 6 trận, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
      "name": "",
-     "hash": "c09327b49448"
+     "hash": "76970b98761c"
     },
     {
      "id": "edge_why_econ_fit_idea||3-2|none|minh_04 3-2|edge",
@@ -12807,16 +12785,28 @@
      "hash": "4813de8317db"
     },
     {
-     "id": "edge_why_econ_fit_idea||2-1|none|minh_06 2-1|edge",
+     "id": "edge_why_econ_fit_idea||2-1|reroll|minh_06 2-1|edge",
      "kind": "edge_why_econ_fit_idea",
      "api": "",
      "stage": "2-1",
-     "plan": "none",
+     "plan": "reroll",
      "profile": "minh_06 2-1",
      "held": "edge",
      "text": "lõi kinh tế mạnh, trả vàng và lượt làm mới cửa hàng mỗi vòng, còn sớm nên nhận được nhiều lần, đang chỉ 2 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
      "name": "",
      "hash": "6da8a2a8f7a2"
+    },
+    {
+     "id": "edge_why_econ_fit_idea||3-2|reroll|minh_06 3-2|edge",
+     "kind": "edge_why_econ_fit_idea",
+     "api": "",
+     "stage": "3-2",
+     "plan": "reroll",
+     "profile": "minh_06 3-2",
+     "held": "edge",
+     "text": "lõi kinh tế mạnh, trả quả cầu mỗi lần mở quả cầu, còn sớm nên nhận được nhiều lần, đang 30 vàng, chưa đủ 5 lãi",
+     "name": "",
+     "hash": "ad3ad8d3529f"
     },
     {
      "id": "edge_why_econ_fit_idea||2-1|reroll|dat_01 2-1|edge",
@@ -12829,18 +12819,6 @@
      "text": "lõi kinh tế mạnh, trả vàng đầu mỗi giai đoạn, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
      "name": "",
      "hash": "8c88b1bdb43a"
-    },
-    {
-     "id": "edge_why_econ_fit_idea||3-2|none|dat_01 3-2|edge",
-     "kind": "edge_why_econ_fit_idea",
-     "api": "",
-     "stage": "3-2",
-     "plan": "none",
-     "profile": "dat_01 3-2",
-     "held": "edge",
-     "text": "lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi, đang 40 vàng, chưa đủ 5 lãi",
-     "name": "",
-     "hash": "33be381bf34f"
     }
    ]
   },
@@ -12850,16 +12828,16 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 2,
+   "rows": 1,
    "augments": [],
    "texts": 1,
    "samples": [
     {
-     "id": "edge_why_item_fit||2-1|fast8|minh_07 2-1|edge",
+     "id": "edge_why_item_fit||2-1|reroll|minh_07 2-1|edge",
      "kind": "edge_why_item_fit",
      "api": "",
      "stage": "2-1",
-     "plan": "fast8",
+     "plan": "reroll",
      "profile": "minh_07 2-1",
      "held": "edge",
      "text": "trang bị có lợi hơn",
@@ -12936,12 +12914,12 @@
    "texts": 1,
    "samples": [
     {
-     "id": "edge_why_off_plan||2-1|fast8|minh_06 2-1|edge",
+     "id": "edge_why_off_plan||2-1|fast9|minh_08 2-1|edge",
      "kind": "edge_why_off_plan",
      "api": "",
      "stage": "2-1",
-     "plan": "fast8",
-     "profile": "minh_06 2-1",
+     "plan": "fast9",
+     "profile": "minh_08 2-1",
      "held": "edge",
      "text": "Khu Giao Dịch dành cho hướng khác",
      "name": "",
@@ -12953,9 +12931,9 @@
    "criteria": [],
    "polarity": "neu",
    "locked": true,
-   "rows": 11,
+   "rows": 8,
    "augments": [],
-   "texts": 7,
+   "texts": 6,
    "samples": [
     {
      "id": "edge_why_plan_idea||2-1|fast9|minh_04 2-1|edge",
@@ -13018,16 +12996,16 @@
      "hash": "fc45a8b6e029"
     },
     {
-     "id": "edge_why_plan_idea||3-2|fast9|minh_08 3-2|edge",
+     "id": "edge_why_plan_idea||3-2|fast9|dat_01 3-2|edge",
      "kind": "edge_why_plan_idea",
      "api": "",
      "stage": "3-2",
      "plan": "fast9",
-     "profile": "minh_08 3-2",
+     "profile": "dat_01 3-2",
      "held": "edge",
-     "text": "lõi cho vàng và Kinh nghiệm và lượt làm mới cửa hàng, đúng thứ hướng này cần",
+     "text": "lõi cho tướng đáng khoảng 18 vàng, đúng thứ hướng này cần",
      "name": "",
-     "hash": "50d4b47ca596"
+     "hash": "3f1b0094fee0"
     }
    ]
   },
@@ -13037,23 +13015,10 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 1,
+   "rows": 0,
    "augments": [],
-   "texts": 1,
-   "samples": [
-    {
-     "id": "edge_why_plan_label||4-2|fast8|minh_06 4-2|edge",
-     "kind": "edge_why_plan_label",
-     "api": "",
-     "stage": "4-2",
-     "plan": "fast8",
-     "profile": "minh_06 4-2",
-     "held": "edge",
-     "text": "hợp Fast 8 hơn",
-     "name": "",
-     "hash": "6198e220ba9d"
-    }
-   ]
+   "texts": 0,
+   "samples": []
   },
   "evidence_ordinal": {
    "criteria": [],
@@ -18367,7 +18332,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 971,
+   "rows": 831,
    "augments": [
     {
      "api": "DA_18_BlossomTraitAugment",
@@ -18382,16 +18347,6 @@
     {
      "api": "DA_BirthdayReunion",
      "name": "Sinh Nhật Đoàn Tụ",
-     "n": 66
-    },
-    {
-     "api": "DA_BonusGift",
-     "name": "Quà Tặng Thêm",
-     "n": 66
-    },
-    {
-     "api": "DA_BonusGiftPlus",
-     "name": "Quà Tặng Thêm+",
      "n": 66
     },
     {
@@ -18501,18 +18456,6 @@
      "hash": "0eeba98e1bab"
     },
     {
-     "id": "fit_yes_eco|DA_BonusGift|2-1|fast9|chuan|none",
-     "kind": "fit_yes_eco",
-     "api": "DA_BonusGift",
-     "stage": "2-1",
-     "plan": "fast9",
-     "profile": "chuan",
-     "held": "none",
-     "text": "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế",
-     "name": "Quà Tặng Thêm",
-     "hash": "0eeba98e1bab"
-    },
-    {
      "id": "fit_yes_eco|DA_ExpectedUnexpectedness|2-1|fast9|chuan|none",
      "kind": "fit_yes_eco",
      "api": "DA_ExpectedUnexpectedness",
@@ -18522,6 +18465,18 @@
      "held": "none",
      "text": "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế",
      "name": "Kỳ Vọng Bất Ngờ",
+     "hash": "0eeba98e1bab"
+    },
+    {
+     "id": "fit_yes_eco|DA_18_DuoQueue|2-1|fast9|chuan|none",
+     "kind": "fit_yes_eco",
+     "api": "DA_18_DuoQueue",
+     "stage": "2-1",
+     "plan": "fast9",
+     "profile": "chuan",
+     "held": "none",
+     "text": "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế",
+     "name": "Hàng Chờ Đấu Đôi",
      "hash": "0eeba98e1bab"
     }
    ]
@@ -18534,7 +18489,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 5186,
+   "rows": 5326,
    "augments": [
     {
      "api": "DA_CognitiveOverload",
@@ -18599,6 +18554,16 @@
     {
      "api": "DA_BirthdayPresent",
      "name": "Quà Sinh Nhật",
+     "n": 66
+    },
+    {
+     "api": "DA_BonusGift",
+     "name": "Quà Tặng Thêm",
+     "n": 66
+    },
+    {
+     "api": "DA_BonusGiftPlus",
+     "name": "Quà Tặng Thêm+",
      "n": 66
     },
     {
@@ -24044,7 +24009,7 @@
      "n": 48
     }
    ],
-   "texts": 8,
+   "texts": 9,
    "samples": [
     {
      "id": "off_plan|DA_18_RivalsAugment|2-1|fast9|chuan|none",
@@ -24169,13 +24134,8 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 149,
+   "rows": 129,
    "augments": [
-    {
-     "api": "DA_BonusGift",
-     "name": "Quà Tặng Thêm",
-     "n": 20
-    },
     {
      "api": "DA_PatientStudy",
      "name": "Kiên Nhẫn Học Tập",
@@ -24220,18 +24180,6 @@
    "texts": 6,
    "samples": [
     {
-     "id": "plan_short_accum|DA_BonusGift|3-2|fast9|chuan|none",
-     "kind": "plan_short_accum",
-     "api": "DA_BonusGift",
-     "stage": "3-2",
-     "plan": "fast9",
-     "profile": "chuan",
-     "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này không cho vàng ngay nhưng có lợi kinh tế về sau",
-     "name": "Quà Tặng Thêm",
-     "hash": "2f945441278a"
-    },
-    {
      "id": "plan_short_accum|DA_PrismaticTicket|3-2|fast9|chuan|none",
      "kind": "plan_short_accum",
      "api": "DA_PrismaticTicket",
@@ -24268,6 +24216,18 @@
      "hash": "2f945441278a"
     },
     {
+     "id": "plan_short_accum|DA_PatientStudy|3-2|fast9|chuan|none",
+     "kind": "plan_short_accum",
+     "api": "DA_PatientStudy",
+     "stage": "3-2",
+     "plan": "fast9",
+     "profile": "chuan",
+     "held": "none",
+     "text": "Fast 9 đang thiếu 18 vàng, lõi này không cho vàng ngay nhưng có lợi kinh tế về sau",
+     "name": "Kiên Nhẫn Học Tập",
+     "hash": "2f945441278a"
+    },
+    {
      "id": "plan_short_accum|DA_ItsMeBaby|3-2|fast9|chuan|none",
      "kind": "plan_short_accum",
      "api": "DA_ItsMeBaby",
@@ -24280,15 +24240,15 @@
      "hash": "2f945441278a"
     },
     {
-     "id": "plan_short_accum|DA_PatientStudy|3-2|fast9|chuan|none",
+     "id": "plan_short_accum|DA_TimeSkip|3-2|fast9|chuan|none",
      "kind": "plan_short_accum",
-     "api": "DA_PatientStudy",
+     "api": "DA_TimeSkip",
      "stage": "3-2",
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
      "text": "Fast 9 đang thiếu 18 vàng, lõi này không cho vàng ngay nhưng có lợi kinh tế về sau",
-     "name": "Kiên Nhẫn Học Tập",
+     "name": "Vượt Thời Gian",
      "hash": "2f945441278a"
     }
    ]
@@ -24301,7 +24261,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 1646,
+   "rows": 1670,
    "augments": [
     {
      "api": "DA_AdvancedLoan",
@@ -24467,6 +24427,11 @@
      "api": "DA_YoungAndWildAndFree",
      "name": "Trẻ, Khỏe & Tự Do",
      "n": 28
+    },
+    {
+     "api": "DA_BonusGift",
+     "name": "Quà Tặng Thêm",
+     "n": 24
     },
     {
      "api": "DA_CapitalGainsII",
@@ -24693,7 +24658,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 1291,
+   "rows": 1323,
    "augments": [
     {
      "api": "DA_BoosterPack",
@@ -24831,6 +24796,11 @@
      "n": 28
     },
     {
+     "api": "DA_BonusGiftPlus",
+     "name": "Quà Tặng Thêm+",
+     "n": 28
+    },
+    {
      "api": "DA_ChampDelivery",
      "name": "Phân Phối Tướng",
      "n": 28
@@ -24891,7 +24861,7 @@
      "n": 20
     }
    ],
-   "texts": 239,
+   "texts": 250,
    "samples": [
     {
      "id": "plan_short_fill_value|DA_BuildABud|3-2|fast9|chuan|none",
@@ -26311,13 +26281,8 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 204,
+   "rows": 180,
    "augments": [
-    {
-     "api": "DA_BonusGiftPlus",
-     "name": "Quà Tặng Thêm+",
-     "n": 20
-    },
     {
      "api": "DA_CalculatedLoss",
      "name": "Thua Có Tính Toán",
@@ -26369,7 +26334,7 @@
      "n": 12
     }
    ],
-   "texts": 50,
+   "texts": 41,
    "samples": [
     {
      "id": "plan_short_round|DA_CalculatedLoss|3-2|fast9|chuan|none",
@@ -26520,22 +26485,10 @@
    ],
    "polarity": "neg",
    "locked": false,
-   "rows": 2,
+   "rows": 1,
    "augments": [],
-   "texts": 2,
+   "texts": 1,
    "samples": [
-    {
-     "id": "state_note_down||4-2|none|minh_06 4-2|shared",
-     "kind": "state_note_down",
-     "api": "",
-     "stage": "4-2",
-     "plan": "none",
-     "profile": "minh_06 4-2",
-     "held": "shared",
-     "text": "Vì 53 vàng, Gói Tăng Cường++ xuống từ hạng 1 xuống hạng 2",
-     "name": "",
-     "hash": "96c9f7357f8e"
-    },
     {
      "id": "state_note_down||4-2|none|dat_01 4-2|shared",
      "kind": "state_note_down",
@@ -32027,7 +31980,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 2352,
+   "rows": 2304,
    "augments": [
     {
      "api": "DA_18_DuoQueue",
@@ -32057,11 +32010,6 @@
     {
      "api": "DA_AdvancedLoanPlus",
      "name": "Vay Tạm Ứng+",
-     "n": 48
-    },
-    {
-     "api": "DA_BonusGift",
-     "name": "Quà Tặng Thêm",
      "n": 48
     },
     {
@@ -32357,7 +32305,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 5493,
+   "rows": 5381,
    "augments": [
     {
      "api": "DA_18_DuoQueue",
@@ -32387,11 +32335,6 @@
     {
      "api": "DA_AdvancedLoanPlus",
      "name": "Vay Tạm Ứng+",
-     "n": 112
-    },
-    {
-     "api": "DA_BonusGift",
-     "name": "Quà Tặng Thêm",
      "n": 112
     },
     {
@@ -32687,7 +32630,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 1568,
+   "rows": 1536,
    "augments": [
     {
      "api": "DA_18_DuoQueue",
@@ -32717,11 +32660,6 @@
     {
      "api": "DA_AdvancedLoanPlus",
      "name": "Vay Tạm Ứng+",
-     "n": 32
-    },
-    {
-     "api": "DA_BonusGift",
-     "name": "Quà Tặng Thêm",
      "n": 32
     },
     {
@@ -33917,7 +33855,7 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 576,
+   "rows": 624,
    "augments": [
     {
      "api": "DA_18_ResidualMagic",
@@ -33937,6 +33875,11 @@
     {
      "api": "DA_18_SolarTraitAugment",
      "name": "Sự Lựa Chọn của Mặt Trời",
+     "n": 48
+    },
+    {
+     "api": "DA_BonusGift",
+     "name": "Quà Tặng Thêm",
      "n": 48
     },
     {
@@ -33995,6 +33938,18 @@
      "hash": "e9e0b4c1cf40"
     },
     {
+     "id": "tempo_stack_nohp|DA_BonusGift|2-1|none|chua_doc|none",
+     "kind": "tempo_stack_nohp",
+     "api": "DA_BonusGift",
+     "stage": "2-1",
+     "plan": "none",
+     "profile": "chua_doc",
+     "held": "none",
+     "text": "Lõi tích lũy dần cần thời gian để phát huy",
+     "name": "Quà Tặng Thêm",
+     "hash": "e9e0b4c1cf40"
+    },
+    {
      "id": "tempo_stack_nohp|DA_CookingPot|2-1|none|chua_doc|none",
      "kind": "tempo_stack_nohp",
      "api": "DA_CookingPot",
@@ -34041,18 +33996,6 @@
      "text": "Lõi tích lũy dần cần thời gian để phát huy",
      "name": "Bài Học Sơ Khai",
      "hash": "e9e0b4c1cf40"
-    },
-    {
-     "id": "tempo_stack_nohp|DA_InvestmentStrategy|2-1|none|chua_doc|none",
-     "kind": "tempo_stack_nohp",
-     "api": "DA_InvestmentStrategy",
-     "stage": "2-1",
-     "plan": "none",
-     "profile": "chua_doc",
-     "held": "none",
-     "text": "Lõi tích lũy dần cần thời gian để phát huy",
-     "name": "Chiến Thuật Đầu Tư II",
-     "hash": "e9e0b4c1cf40"
     }
    ]
   },
@@ -34062,7 +34005,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 1348,
+   "rows": 1460,
    "augments": [
     {
      "api": "DA_18_ResidualMagic",
@@ -34082,6 +34025,11 @@
     {
      "api": "DA_18_SolarTraitAugment",
      "name": "Sự Lựa Chọn của Mặt Trời",
+     "n": 112
+    },
+    {
+     "api": "DA_BonusGift",
+     "name": "Quà Tặng Thêm",
      "n": 112
     },
     {
@@ -34140,6 +34088,18 @@
      "hash": "4261b7c1f83f"
     },
     {
+     "id": "tempo_stack_time|DA_BonusGift|2-1|none|chuan|none",
+     "kind": "tempo_stack_time",
+     "api": "DA_BonusGift",
+     "stage": "2-1",
+     "plan": "none",
+     "profile": "chuan",
+     "held": "none",
+     "text": "đủ thời gian để lõi tích lũy dần phát huy",
+     "name": "Quà Tặng Thêm",
+     "hash": "4261b7c1f83f"
+    },
+    {
      "id": "tempo_stack_time|DA_CookingPot|2-1|none|chuan|none",
      "kind": "tempo_stack_time",
      "api": "DA_CookingPot",
@@ -34186,18 +34146,6 @@
      "text": "đủ thời gian để lõi tích lũy dần phát huy",
      "name": "Bài Học Sơ Khai",
      "hash": "4261b7c1f83f"
-    },
-    {
-     "id": "tempo_stack_time|DA_InvestmentStrategy|2-1|none|chuan|none",
-     "kind": "tempo_stack_time",
-     "api": "DA_InvestmentStrategy",
-     "stage": "2-1",
-     "plan": "none",
-     "profile": "chuan",
-     "held": "none",
-     "text": "đủ thời gian để lõi tích lũy dần phát huy",
-     "name": "Chiến Thuật Đầu Tư II",
-     "hash": "4261b7c1f83f"
     }
    ]
   },
@@ -34207,7 +34155,7 @@
    ],
    "polarity": "neg",
    "locked": false,
-   "rows": 384,
+   "rows": 416,
    "augments": [
     {
      "api": "DA_18_ResidualMagic",
@@ -34227,6 +34175,11 @@
     {
      "api": "DA_18_SolarTraitAugment",
      "name": "Sự Lựa Chọn của Mặt Trời",
+     "n": 32
+    },
+    {
+     "api": "DA_BonusGift",
+     "name": "Quà Tặng Thêm",
      "n": 32
     },
     {
@@ -34285,6 +34238,18 @@
      "hash": "2e08052db54c"
     },
     {
+     "id": "tempo_stack_urgent|DA_BonusGift|3-2|none|ngheo|none",
+     "kind": "tempo_stack_urgent",
+     "api": "DA_BonusGift",
+     "stage": "3-2",
+     "plan": "none",
+     "profile": "ngheo",
+     "held": "none",
+     "text": "lõi tích lũy dần khó kịp phát huy",
+     "name": "Quà Tặng Thêm",
+     "hash": "2e08052db54c"
+    },
+    {
      "id": "tempo_stack_urgent|DA_CookingPot|3-2|none|ngheo|none",
      "kind": "tempo_stack_urgent",
      "api": "DA_CookingPot",
@@ -34330,18 +34295,6 @@
      "held": "none",
      "text": "lõi tích lũy dần khó kịp phát huy",
      "name": "Bài Học Sơ Khai",
-     "hash": "2e08052db54c"
-    },
-    {
-     "id": "tempo_stack_urgent|DA_InvestmentStrategy|3-2|none|ngheo|none",
-     "kind": "tempo_stack_urgent",
-     "api": "DA_InvestmentStrategy",
-     "stage": "3-2",
-     "plan": "none",
-     "profile": "ngheo",
-     "held": "none",
-     "text": "lõi tích lũy dần khó kịp phát huy",
-     "name": "Chiến Thuật Đầu Tư II",
      "hash": "2e08052db54c"
     }
    ]
@@ -34494,7 +34447,7 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 20,
+   "rows": 16,
    "augments": [],
    "texts": 1,
    "samples": [
@@ -34529,9 +34482,9 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 27,
+   "rows": 23,
    "augments": [],
-   "texts": 13,
+   "texts": 11,
    "samples": [
     {
      "id": "verdict_pick_good||4-2|fast9|minh_01 4-2|note",
@@ -34624,9 +34577,9 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 81,
+   "rows": 85,
    "augments": [],
-   "texts": 41,
+   "texts": 40,
    "samples": [
     {
      "id": "verdict_reroll||2-1|none|minh_01 2-1|note",
@@ -34708,9 +34661,9 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 81,
+   "rows": 85,
    "augments": [],
-   "texts": 39,
+   "texts": 41,
    "samples": [
     {
      "id": "verdict_reroll_fallback||2-1|none|minh_01 2-1|note",

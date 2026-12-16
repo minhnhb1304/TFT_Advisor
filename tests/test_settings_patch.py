@@ -60,6 +60,7 @@ def test_repo_ships_the_18_2_snapshot() -> None:
 def test_split_gives_each_recorded_video_its_data_patch() -> None:
     from src.eval.dataset_split import data_patch_for
 
-    assert data_patch_for("minh_05") == "18.2"
+    assert data_patch_for("minh_01") == "18.2"
+    assert data_patch_for("minh_05") == "18.3"            # bang tier 18.3 tu ban luu Wayback (2026-12-17)
     assert data_patch_for("dat_01") == "18.2"
     assert data_patch_for("not_in_split") is None

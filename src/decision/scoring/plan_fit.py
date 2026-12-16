@@ -615,7 +615,9 @@ class PlanFitScorer:
             # Cau chu khong mang diem (+0,05...): chi noi loi bu duoc bao nhieu vang dang thieu.
             if shortage_bonus >= 0.005 and fill > 0:
                 filled = min(gold_now, shortage)
-                sources = augment_phrasing.gold_sources(feature.api_name)
+                # gold_now ghi de (vd 2 cau xam x 3 vang) khong co trong file tu dong: lay thu loi tra (`gives`).
+                sources = (augment_phrasing.gold_sources(feature.api_name)
+                           or [g for g in [augment_phrasing.of(feature.api_name).gives] if g])
                 if sources and sources != ["vàng"]:
                     # gold_now quy tuong / Kinh nghiem / luot lam moi ra vang (#5): noi ro la quy doi.
                     src = augment_phrasing.join_words(sources)

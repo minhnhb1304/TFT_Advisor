@@ -511,7 +511,7 @@
         "slot": 1,
         "name": "Quà Tặng Thêm",
         "reasons": [
-         "Lõi kinh tế mạnh, lấy sớm thì dùng được nhiều vòng hơn, đang chỉ 10 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
+         "Lõi kinh tế mạnh, còn nhiều vòng để vàng cộng dồn, đang chỉ 10 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
          "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
         ]
        },
@@ -542,8 +542,8 @@
         "slot": 1,
         "name": "Quà Tặng Thêm",
         "reasons": [
-         "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế",
-         "Lõi kinh tế mạnh, lấy sớm thì dùng được nhiều vòng hơn, đang chỉ 10 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
+         "Hợp Fast 9: lõi cho vàng, đúng thứ hướng này cần",
+         "Lõi kinh tế mạnh, còn nhiều vòng để vàng cộng dồn, đang chỉ 10 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
          "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
         ]
        },
@@ -576,7 +576,7 @@
         "name": "Quà Tặng Thêm",
         "reasons": [
          "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế",
-         "Lõi kinh tế mạnh, lấy sớm thì dùng được nhiều vòng hơn, đang chỉ 10 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
+         "Lõi kinh tế mạnh, còn nhiều vòng để vàng cộng dồn, đang chỉ 10 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
          "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
         ]
        },
@@ -608,8 +608,8 @@
         "slot": 1,
         "name": "Quà Tặng Thêm",
         "reasons": [
-         "Hợp Reroll: hướng này được chấm ưu tiên lõi kinh tế",
-         "Lõi kinh tế mạnh, lấy sớm thì dùng được nhiều vòng hơn, đang chỉ 10 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
+         "Hợp Reroll: lõi cho vàng, đúng thứ hướng này cần",
+         "Lõi kinh tế mạnh, còn nhiều vòng để vàng cộng dồn, đang chỉ 10 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
          "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
         ]
        },
@@ -1449,22 +1449,24 @@
    ],
    "out": {
     "strip": {
-     "shared": [],
+     "shared": [
+      "Ô 2, Ô 3: Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+     ],
      "econ": "Nên lên cấp 4 ở vòng này (bấm mua kinh nghiệm 1 lần) · Giữ vàng tới mốc 50 để ăn đủ lãi",
      "sources": [
-      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.2 — xếp hạng chủ quan, KHÔNG phải số đo",
+      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.3 — xếp hạng chủ quan, KHÔNG phải số đo",
       "đã tra composite — không có lõi này"
      ],
      "warnings": [
-      "dữ liệu cũ hơn patch hiện tại (1 bảng)"
+      "dữ liệu cũ hơn patch hiện tại (4 bảng)"
      ]
     },
     "plans": {
      "none": {
       "action": "ĐỔI",
-      "slot": 2,
-      "edge": "Thích Mở Rộng hơn Kỳ Vọng Bất Ngờ vì lõi kinh tế mạnh, trả vàng và Kinh nghiệm sau mỗi trận, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-      "note": "Đổi ô 3 (Tinh Túy Kim Long): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Thích Mở Rộng) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
+      "slot": 0,
+      "edge": "Thích Mở Rộng gần ngang Tinh Túy Kim Long — chọn theo đội hình của bạn",
+      "note": "Đổi ô 1 (Kỳ Vọng Bất Ngờ): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Thích Mở Rộng) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
@@ -1478,25 +1480,23 @@
         "slot": 1,
         "name": "Thích Mở Rộng",
         "reasons": [
-         "Lõi kinh tế mạnh, trả vàng và Kinh nghiệm sau mỗi trận, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+         "Lõi kinh tế mạnh, trả vàng và Kinh nghiệm sau mỗi trận, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
         ]
        },
        {
         "slot": 2,
         "name": "Tinh Túy Kim Long",
         "reasons": [
-         "Lõi kinh tế vừa, nhưng phần lớn giá trị đến sau 6 trận, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
-         "Chỉ bậc C theo chuyên gia, lõi yếu"
+         "Lõi kinh tế vừa, nhưng phần lớn giá trị đến sau 6 trận, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
         ]
        }
       ]
      },
      "fast9": {
       "action": "ĐỔI",
-      "slot": 2,
-      "edge": "Thích Mở Rộng hơn Kỳ Vọng Bất Ngờ vì lõi cho vàng và Kinh nghiệm, đúng thứ hướng này cần",
-      "note": "Đổi ô 3 (Tinh Túy Kim Long): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Thích Mở Rộng) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
+      "slot": 0,
+      "edge": "Thích Mở Rộng hơn Tinh Túy Kim Long vì lõi cho vàng và Kinh nghiệm, đúng thứ hướng này cần",
+      "note": "Đổi ô 1 (Kỳ Vọng Bất Ngờ): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Thích Mở Rộng) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
@@ -1512,8 +1512,7 @@
         "name": "Thích Mở Rộng",
         "reasons": [
          "Hợp Fast 9: lõi cho vàng và Kinh nghiệm, đúng thứ hướng này cần",
-         "Lõi kinh tế mạnh, trả vàng và Kinh nghiệm sau mỗi trận, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+         "Lõi kinh tế mạnh, trả vàng và Kinh nghiệm sau mỗi trận, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
         ]
        },
        {
@@ -1521,17 +1520,16 @@
         "name": "Tinh Túy Kim Long",
         "reasons": [
          "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế",
-         "Lõi kinh tế vừa, nhưng phần lớn giá trị đến sau 6 trận, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
-         "Chỉ bậc C theo chuyên gia, lõi yếu"
+         "Lõi kinh tế vừa, nhưng phần lớn giá trị đến sau 6 trận, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
         ]
        }
       ]
      },
      "fast8": {
       "action": "ĐỔI",
-      "slot": 2,
-      "edge": "Thích Mở Rộng hơn Kỳ Vọng Bất Ngờ vì lõi kinh tế mạnh, trả vàng và Kinh nghiệm sau mỗi trận, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-      "note": "Đổi ô 3 (Tinh Túy Kim Long): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Thích Mở Rộng) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
+      "slot": 0,
+      "edge": "Tinh Túy Kim Long gần ngang Thích Mở Rộng — chọn theo đội hình của bạn",
+      "note": "Đổi ô 1 (Kỳ Vọng Bất Ngờ): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 3 (Tinh Túy Kim Long) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
@@ -1547,8 +1545,7 @@
         "name": "Thích Mở Rộng",
         "reasons": [
          "Hợp Fast 8: lõi cho vàng và Kinh nghiệm, đúng thứ hướng này cần",
-         "Lõi kinh tế mạnh, trả vàng và Kinh nghiệm sau mỗi trận, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+         "Lõi kinh tế mạnh, trả vàng và Kinh nghiệm sau mỗi trận, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
         ]
        },
        {
@@ -1556,8 +1553,7 @@
         "name": "Tinh Túy Kim Long",
         "reasons": [
          "Hợp Fast 8: lõi cho trang bị Tạo Tác, hướng này ưu tiên sức mạnh",
-         "Lõi kinh tế vừa, nhưng phần lớn giá trị đến sau 6 trận, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
-         "Chỉ bậc C theo chuyên gia, lõi yếu"
+         "Lõi kinh tế vừa, nhưng phần lớn giá trị đến sau 6 trận, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
         ]
        }
       ]
@@ -1565,8 +1561,8 @@
      "reroll": {
       "action": "ĐỔI",
       "slot": 1,
-      "edge": "Kỳ Vọng Bất Ngờ gần ngang Tinh Túy Kim Long — chọn theo đội hình của bạn",
-      "note": "Đổi ô 2 (Thích Mở Rộng): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 1 (Kỳ Vọng Bất Ngờ) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
+      "edge": "Tinh Túy Kim Long hơn Kỳ Vọng Bất Ngờ vì lõi kinh tế vừa, nhưng phần lớn giá trị đến sau 6 trận, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
+      "note": "Đổi ô 2 (Thích Mở Rộng): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 3 (Tinh Túy Kim Long) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
@@ -1591,8 +1587,7 @@
         "name": "Tinh Túy Kim Long",
         "reasons": [
          "Hợp Reroll: lõi cho trang bị Tạo Tác, hướng này ưu tiên sức mạnh",
-         "Lõi kinh tế vừa, nhưng phần lớn giá trị đến sau 6 trận, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
-         "Chỉ bậc C theo chuyên gia, lõi yếu"
+         "Lõi kinh tế vừa, nhưng phần lớn giá trị đến sau 6 trận, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất"
         ]
        }
       ]
@@ -1624,10 +1619,10 @@
      ],
      "econ": "Nên lên cấp 6 ở vòng này, giữ 40–50 vàng · Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới",
      "sources": [
-      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.2 — xếp hạng chủ quan, KHÔNG phải số đo"
+      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.3 — xếp hạng chủ quan, KHÔNG phải số đo"
      ],
      "warnings": [
-      "dữ liệu cũ hơn patch hiện tại (1 bảng)"
+      "dữ liệu cũ hơn patch hiện tại (4 bảng)"
      ]
     },
     "plans": {
@@ -1791,10 +1786,10 @@
      ],
      "econ": "Nên lên cấp 8 ở vòng này · Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới",
      "sources": [
-      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.2 — xếp hạng chủ quan, KHÔNG phải số đo"
+      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.3 — xếp hạng chủ quan, KHÔNG phải số đo"
      ],
      "warnings": [
-      "dữ liệu cũ hơn patch hiện tại (1 bảng)"
+      "dữ liệu cũ hơn patch hiện tại (4 bảng)"
      ]
     },
     "plans": {
@@ -1941,10 +1936,10 @@
      ],
      "econ": "Nên lên cấp 4 ở vòng này (bấm mua kinh nghiệm 1 lần) · Giữ vàng tới mốc 50 để ăn đủ lãi",
      "sources": [
-      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.2 — xếp hạng chủ quan, KHÔNG phải số đo"
+      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.3 — xếp hạng chủ quan, KHÔNG phải số đo"
      ],
      "warnings": [
-      "dữ liệu cũ hơn patch hiện tại (1 bảng)"
+      "dữ liệu cũ hơn patch hiện tại (4 bảng)"
      ]
     },
     "plans": {
@@ -2093,10 +2088,10 @@
      ],
      "econ": "Nên lên cấp 6 ở vòng này, giữ 40–50 vàng · Giữ vàng tới mốc 50 để ăn đủ lãi",
      "sources": [
-      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.2 — xếp hạng chủ quan, KHÔNG phải số đo"
+      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.3 — xếp hạng chủ quan, KHÔNG phải số đo"
      ],
      "warnings": [
-      "dữ liệu cũ hơn patch hiện tại (1 bảng)"
+      "dữ liệu cũ hơn patch hiện tại (4 bảng)"
      ]
     },
     "plans": {
@@ -2253,10 +2248,10 @@
      ],
      "econ": "Nên lên cấp 8 ở vòng này · Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới",
      "sources": [
-      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.2 — xếp hạng chủ quan, KHÔNG phải số đo"
+      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.3 — xếp hạng chủ quan, KHÔNG phải số đo"
      ],
      "warnings": [
-      "dữ liệu cũ hơn patch hiện tại (1 bảng)"
+      "dữ liệu cũ hơn patch hiện tại (4 bảng)"
      ]
     },
     "plans": {
@@ -2397,23 +2392,21 @@
    ],
    "out": {
     "strip": {
-     "shared": [
-      "Ô 1, Ô 2: Bậc S theo chuyên gia, lõi rất mạnh"
-     ],
+     "shared": [],
      "econ": "Nên lên cấp 4 ở vòng này (bấm mua kinh nghiệm 1 lần) · Giữ vàng tới mốc 50 để ăn đủ lãi",
      "sources": [
-      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.2 — xếp hạng chủ quan, KHÔNG phải số đo"
+      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.3 — xếp hạng chủ quan, KHÔNG phải số đo"
      ],
      "warnings": [
-      "dữ liệu cũ hơn patch hiện tại (1 bảng)"
+      "dữ liệu cũ hơn patch hiện tại (4 bảng)"
      ]
     },
     "plans": {
      "none": {
-      "action": "CHỌN",
-      "slot": 0,
-      "edge": "Hơn Trượng Đại Thiên Sứ vì lõi kinh tế mạnh, trả vàng và lượt làm mới cửa hàng mỗi vòng, còn sớm nên nhận được nhiều lần, đang chỉ 2 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-      "note": "Chọn ô 1 (Khu Giao Dịch): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo] Đổi thêm còn làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, chỉ bản +/++ hay I/II/III của nó còn có thể ra.",
+      "action": "ĐỔI",
+      "slot": 2,
+      "edge": "Khu Giao Dịch gần ngang Trượng Đại Thiên Sứ — còn nhiều Máu nên lõi cho sức mạnh ngay hay lõi tích lũy đều được, tùy hướng bạn chọn",
+      "note": "Đổi ô 3 (Sống Vội): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 1 (Khu Giao Dịch) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
@@ -2425,7 +2418,9 @@
        {
         "slot": 1,
         "name": "Trượng Đại Thiên Sứ",
-        "reasons": []
+        "reasons": [
+         "Bậc S theo chuyên gia, lõi rất mạnh"
+        ]
        },
        {
         "slot": 2,
@@ -2439,9 +2434,9 @@
      },
      "fast9": {
       "action": "ĐỔI",
-      "slot": 1,
-      "edge": "Khu Giao Dịch gần ngang Sống Vội — chọn theo đội hình của bạn",
-      "note": "Đổi ô 2 (Trượng Đại Thiên Sứ): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 1 (Khu Giao Dịch) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
+      "slot": 0,
+      "edge": "Sống Vội gần ngang Trượng Đại Thiên Sứ — còn nhiều Máu nên lõi cho sức mạnh ngay hay lõi tích lũy đều được, tùy hướng bạn chọn",
+      "note": "Đổi ô 1 (Khu Giao Dịch): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 3 (Sống Vội) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
@@ -2455,7 +2450,8 @@
         "slot": 1,
         "name": "Trượng Đại Thiên Sứ",
         "reasons": [
-         "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng"
+         "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng",
+         "Bậc S theo chuyên gia, lõi rất mạnh"
         ]
        },
        {
@@ -2471,9 +2467,9 @@
      },
      "fast8": {
       "action": "ĐỔI",
-      "slot": 2,
-      "edge": "Trượng Đại Thiên Sứ hơn Khu Giao Dịch vì Khu Giao Dịch dành cho hướng khác, dù kém hơn về kinh tế",
-      "note": "Đổi ô 3 (Sống Vội): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Trượng Đại Thiên Sứ) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
+      "slot": 0,
+      "edge": "Trượng Đại Thiên Sứ hơn Sống Vội vì bậc cao hơn (S so với B), dù kém hơn về kinh tế",
+      "note": "Đổi ô 1 (Khu Giao Dịch): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Trượng Đại Thiên Sứ) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
@@ -2488,7 +2484,8 @@
         "slot": 1,
         "name": "Trượng Đại Thiên Sứ",
         "reasons": [
-         "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay"
+         "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay",
+         "Bậc S theo chuyên gia, lõi rất mạnh"
         ]
        },
        {
@@ -2503,10 +2500,10 @@
       ]
      },
      "reroll": {
-      "action": "CHỌN",
-      "slot": 0,
-      "edge": "Hơn hẳn Trượng Đại Thiên Sứ vì lõi kinh tế mạnh, trả vàng và lượt làm mới cửa hàng mỗi vòng, còn sớm nên nhận được nhiều lần, đang chỉ 2 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-      "note": "Chọn ô 1 (Khu Giao Dịch): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo] Đổi thêm còn làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, chỉ bản +/++ hay I/II/III của nó còn có thể ra.",
+      "action": "ĐỔI",
+      "slot": 2,
+      "edge": "Khu Giao Dịch hơn Trượng Đại Thiên Sứ vì lõi kinh tế mạnh, trả vàng và lượt làm mới cửa hàng mỗi vòng, còn sớm nên nhận được nhiều lần, đang chỉ 2 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất, dù kém hơn về bậc",
+      "note": "Đổi ô 3 (Sống Vội): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 1 (Khu Giao Dịch) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
@@ -2520,7 +2517,8 @@
         "slot": 1,
         "name": "Trượng Đại Thiên Sứ",
         "reasons": [
-         "Hợp Reroll: hướng này cần sức mạnh giao tranh ngay"
+         "Hợp Reroll: hướng này cần sức mạnh giao tranh ngay",
+         "Bậc S theo chuyên gia, lõi rất mạnh"
         ]
        },
        {
@@ -2564,17 +2562,17 @@
      ],
      "econ": "Nên lên cấp 6 ở vòng này, giữ 40–50 vàng · Giữ vàng tới mốc 50 để ăn đủ lãi",
      "sources": [
-      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.2 — xếp hạng chủ quan, KHÔNG phải số đo"
+      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.3 — xếp hạng chủ quan, KHÔNG phải số đo"
      ],
      "warnings": [
-      "dữ liệu cũ hơn patch hiện tại (1 bảng)"
+      "dữ liệu cũ hơn patch hiện tại (4 bảng)"
      ]
     },
     "plans": {
      "none": {
       "action": "CHỌN",
       "slot": 2,
-      "edge": "Hơn hẳn Ôm Tập Thể II vì bậc cao hơn (S so với A)",
+      "edge": "Hơn Quà Tặng Thêm+ vì bậc cao hơn (S so với A)",
       "note": "Chọn ô 3 (Tăng Trưởng Bùng Nổ): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo] Đổi thêm còn làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, chỉ bản +/++ hay I/II/III của nó còn có thể ra.",
       "cards": [
        {
@@ -2586,8 +2584,7 @@
         "slot": 1,
         "name": "Quà Tặng Thêm+",
         "reasons": [
-         "Lõi kinh tế mạnh, trả quả cầu mỗi lần mở quả cầu, còn sớm nên nhận được nhiều lần, đang 30 vàng, chưa đủ 5 lãi",
-         "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+         "Lõi kinh tế mạnh, trả quả cầu mỗi lần mở quả cầu, còn sớm nên nhận được nhiều lần, đang 30 vàng, chưa đủ 5 lãi"
         ]
        },
        {
@@ -2603,7 +2600,7 @@
      "fast9": {
       "action": "CHỌN",
       "slot": 2,
-      "edge": "Hơn hẳn Quà Tặng Thêm+ vì bậc cao hơn (S so với B)",
+      "edge": "Hơn Quà Tặng Thêm+ vì bậc cao hơn (S so với A)",
       "note": "Chọn ô 3 (Tăng Trưởng Bùng Nổ): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo] Đổi thêm còn làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, chỉ bản +/++ hay I/II/III của nó còn có thể ra.",
       "cards": [
        {
@@ -2617,9 +2614,9 @@
         "slot": 1,
         "name": "Quà Tặng Thêm+",
         "reasons": [
-         "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế",
+         "Hợp Fast 9: lõi cho vàng, đúng thứ hướng này cần",
          "Chưa có lõi kinh tế; tới 4-2 sẽ ít lõi kinh tế để bù",
-         "Fast 9 đang thiếu 20 vàng, lõi này trả thêm mỗi lần mở quả cầu"
+         "Fast 9 đang thiếu 20 vàng, lõi này bù ngay khoảng 6 vàng (quy ra từ quả cầu)"
         ]
        },
        {
@@ -2636,7 +2633,7 @@
      "fast8": {
       "action": "CHỌN",
       "slot": 2,
-      "edge": "Hơn Ôm Tập Thể II vì bậc cao hơn (S so với A), dù kém hơn về độ hợp hướng",
+      "edge": "Hơn Quà Tặng Thêm+ vì bậc cao hơn (S so với A)",
       "note": "Chọn ô 3 (Tăng Trưởng Bùng Nổ): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo] Đổi thêm còn làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, chỉ bản +/++ hay I/II/III của nó còn có thể ra.",
       "cards": [
        {
@@ -2669,7 +2666,7 @@
      "reroll": {
       "action": "ĐỔI",
       "slot": 2,
-      "edge": "Quà Tặng Thêm+ gần ngang Ôm Tập Thể II — còn nhiều Máu nên lõi cho sức mạnh ngay hay lõi tích lũy đều được, tùy hướng bạn chọn",
+      "edge": "Quà Tặng Thêm+ hơn Ôm Tập Thể II vì lõi kinh tế mạnh, trả quả cầu mỗi lần mở quả cầu, còn sớm nên nhận được nhiều lần, đang 30 vàng, chưa đủ 5 lãi",
       "note": "Đổi ô 3 (Tăng Trưởng Bùng Nổ): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Quà Tặng Thêm+) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
@@ -2683,9 +2680,9 @@
         "slot": 1,
         "name": "Quà Tặng Thêm+",
         "reasons": [
-         "Hợp Reroll: hướng này được chấm ưu tiên lõi kinh tế",
+         "Hợp Reroll: lõi cho vàng, đúng thứ hướng này cần",
          "Chưa có lõi kinh tế; tới 4-2 sẽ ít lõi kinh tế để bù",
-         "Reroll đang thiếu 20 vàng, lõi này trả thêm mỗi lần mở quả cầu"
+         "Reroll đang thiếu 20 vàng, lõi này bù ngay khoảng 6 vàng (quy ra từ quả cầu)"
         ]
        },
        {
@@ -2729,22 +2726,22 @@
    "out": {
     "strip": {
      "shared": [
-      "Vì 53 vàng, Gói Tăng Cường++ xuống từ hạng 1 xuống hạng 2"
+      "Ô 2, Ô 3: Bậc S theo chuyên gia, lõi rất mạnh"
      ],
      "econ": "Nên lên cấp 8 ở vòng này · Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới",
      "sources": [
-      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.2 — xếp hạng chủ quan, KHÔNG phải số đo"
+      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.3 — xếp hạng chủ quan, KHÔNG phải số đo"
      ],
      "warnings": [
-      "dữ liệu cũ hơn patch hiện tại (1 bảng)"
+      "dữ liệu cũ hơn patch hiện tại (4 bảng)"
      ]
     },
     "plans": {
      "none": {
       "action": "ĐỔI",
-      "slot": 1,
-      "edge": "Lấy Công Bù Thủ II gần ngang Gói Tăng Cường++ — chọn theo đội hình của bạn",
-      "note": "Đổi ô 2 (Gói Tăng Cường++): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 1 (Lấy Công Bù Thủ II) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
+      "slot": 0,
+      "edge": "Gói Tăng Cường++ gần ngang Tăng Trưởng Bùng Nổ+ — chọn theo đội hình của bạn",
+      "note": "Đổi ô 1 (Lấy Công Bù Thủ II): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Gói Tăng Cường++) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
@@ -2801,7 +2798,7 @@
      "fast8": {
       "action": "ĐỔI",
       "slot": 2,
-      "edge": "Gói Tăng Cường++ hơn Lấy Công Bù Thủ II vì hợp Fast 8 hơn",
+      "edge": "Gói Tăng Cường++ hơn Lấy Công Bù Thủ II vì bậc cao hơn (S so với A)",
       "note": "Đổi ô 3 (Tăng Trưởng Bùng Nổ+): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Gói Tăng Cường++) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
@@ -2834,7 +2831,7 @@
      "reroll": {
       "action": "ĐỔI",
       "slot": 2,
-      "edge": "Gói Tăng Cường++ gần ngang Lấy Công Bù Thủ II — chọn theo đội hình của bạn",
+      "edge": "Gói Tăng Cường++ hơn Lấy Công Bù Thủ II vì bậc cao hơn (S so với A)",
       "note": "Đổi ô 3 (Tăng Trưởng Bùng Nổ+): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Gói Tăng Cường++) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
@@ -2887,25 +2884,24 @@
      "shared": [],
      "econ": "Nên lên cấp 4 ở vòng này (bấm mua kinh nghiệm 1 lần) · Giữ vàng tới mốc 50 để ăn đủ lãi",
      "sources": [
-      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.2 — xếp hạng chủ quan, KHÔNG phải số đo"
+      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.3 — xếp hạng chủ quan, KHÔNG phải số đo"
      ],
      "warnings": [
-      "dữ liệu cũ hơn patch hiện tại (1 bảng)"
+      "dữ liệu cũ hơn patch hiện tại (4 bảng)"
      ]
     },
     "plans": {
      "none": {
       "action": "ĐỔI",
       "slot": 2,
-      "edge": "Hạ Đo Ván hơn Quà Tặng Thêm vì bậc cao hơn (A so với B)",
-      "note": "Đổi ô 3 (Thực Vật Hấp Thụ): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Hạ Đo Ván) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
+      "edge": "Quà Tặng Thêm gần ngang Hạ Đo Ván — chọn theo đội hình của bạn",
+      "note": "Đổi ô 3 (Thực Vật Hấp Thụ): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 1 (Quà Tặng Thêm) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
         "name": "Quà Tặng Thêm",
         "reasons": [
-         "Lõi kinh tế mạnh, lấy sớm thì dùng được nhiều vòng hơn, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
-         "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+         "Lõi kinh tế mạnh, còn nhiều vòng để vàng cộng dồn, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
         ]
        },
        {
@@ -2928,16 +2924,15 @@
      "fast9": {
       "action": "ĐỔI",
       "slot": 2,
-      "edge": "Hạ Đo Ván hơn Quà Tặng Thêm vì bậc cao hơn (A so với B)",
+      "edge": "Hạ Đo Ván gần ngang Quà Tặng Thêm — chọn theo đội hình của bạn",
       "note": "Đổi ô 3 (Thực Vật Hấp Thụ): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Hạ Đo Ván) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
         "name": "Quà Tặng Thêm",
         "reasons": [
-         "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế",
-         "Lõi kinh tế mạnh, lấy sớm thì dùng được nhiều vòng hơn, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
-         "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+         "Hợp Fast 9: lõi cho vàng, đúng thứ hướng này cần",
+         "Lõi kinh tế mạnh, còn nhiều vòng để vàng cộng dồn, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
         ]
        },
        {
@@ -2961,17 +2956,16 @@
      },
      "fast8": {
       "action": "ĐỔI",
-      "slot": 0,
-      "edge": "Hạ Đo Ván hơn Thực Vật Hấp Thụ vì trang bị có lợi hơn, dù kém hơn về độ hợp hướng",
-      "note": "Đổi ô 1 (Quà Tặng Thêm): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Hạ Đo Ván) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
+      "slot": 2,
+      "edge": "Hạ Đo Ván gần ngang Quà Tặng Thêm — chọn theo đội hình của bạn",
+      "note": "Đổi ô 3 (Thực Vật Hấp Thụ): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Hạ Đo Ván) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
         "name": "Quà Tặng Thêm",
         "reasons": [
          "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế",
-         "Lõi kinh tế mạnh, lấy sớm thì dùng được nhiều vòng hơn, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
-         "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+         "Lõi kinh tế mạnh, còn nhiều vòng để vàng cộng dồn, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
         ]
        },
        {
@@ -2996,16 +2990,15 @@
      "reroll": {
       "action": "ĐỔI",
       "slot": 1,
-      "edge": "Quà Tặng Thêm hơn Thực Vật Hấp Thụ vì trang bị có lợi hơn, dù kém hơn về bậc",
+      "edge": "Quà Tặng Thêm hơn Thực Vật Hấp Thụ vì trang bị có lợi hơn",
       "note": "Đổi ô 2 (Hạ Đo Ván): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 1 (Quà Tặng Thêm) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
         "name": "Quà Tặng Thêm",
         "reasons": [
-         "Hợp Reroll: hướng này được chấm ưu tiên lõi kinh tế",
-         "Lõi kinh tế mạnh, lấy sớm thì dùng được nhiều vòng hơn, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
-         "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
+         "Hợp Reroll: lõi cho vàng, đúng thứ hướng này cần",
+         "Lõi kinh tế mạnh, còn nhiều vòng để vàng cộng dồn, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
         ]
        },
        {
@@ -3057,10 +3050,10 @@
      "shared": [],
      "econ": "Nên lên cấp 6 ở vòng này, giữ 40–50 vàng · Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới",
      "sources": [
-      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.2 — xếp hạng chủ quan, KHÔNG phải số đo"
+      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.3 — xếp hạng chủ quan, KHÔNG phải số đo"
      ],
      "warnings": [
-      "dữ liệu cũ hơn patch hiện tại (1 bảng)"
+      "dữ liệu cũ hơn patch hiện tại (4 bảng)"
      ]
     },
     "plans": {
@@ -3230,10 +3223,10 @@
      ],
      "econ": "Nên lên cấp 8 ở vòng này · Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới",
      "sources": [
-      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.2 — xếp hạng chủ quan, KHÔNG phải số đo"
+      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.3 — xếp hạng chủ quan, KHÔNG phải số đo"
      ],
      "warnings": [
-      "dữ liệu cũ hơn patch hiện tại (1 bảng)"
+      "dữ liệu cũ hơn patch hiện tại (4 bảng)"
      ]
     },
     "plans": {
@@ -3387,18 +3380,18 @@
      "shared": [],
      "econ": "Nên lên cấp 4 ở vòng này (bấm mua kinh nghiệm 1 lần) · Giữ vàng tới mốc 50 để ăn đủ lãi",
      "sources": [
-      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.2 — xếp hạng chủ quan, KHÔNG phải số đo"
+      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.3 — xếp hạng chủ quan, KHÔNG phải số đo"
      ],
      "warnings": [
-      "dữ liệu cũ hơn patch hiện tại (1 bảng)"
+      "dữ liệu cũ hơn patch hiện tại (4 bảng)"
      ]
     },
     "plans": {
      "none": {
-      "action": "CHỌN",
-      "slot": 1,
-      "edge": "Hơn hẳn Gói Tăng Cường vì bậc cao hơn (S so với B)",
-      "note": "Chọn ô 2 (Khu Giao Dịch): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo] Đổi thêm còn làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, chỉ bản +/++ hay I/II/III của nó còn có thể ra.",
+      "action": "ĐỔI",
+      "slot": 0,
+      "edge": "Khu Giao Dịch hơn Gói Tăng Cường vì bậc cao hơn (A so với B)",
+      "note": "Đổi ô 1 (Huấn Luyện Cận Vệ): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Khu Giao Dịch) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
@@ -3409,8 +3402,7 @@
         "slot": 1,
         "name": "Khu Giao Dịch",
         "reasons": [
-         "Lõi kinh tế mạnh, trả vàng và lượt làm mới cửa hàng mỗi vòng, còn sớm nên nhận được nhiều lần, đang chỉ 2 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Bậc S theo chuyên gia, lõi rất mạnh"
+         "Lõi kinh tế mạnh, trả vàng và lượt làm mới cửa hàng mỗi vòng, còn sớm nên nhận được nhiều lần, đang chỉ 2 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
         ]
        },
        {
@@ -3426,8 +3418,8 @@
      "fast9": {
       "action": "ĐỔI",
       "slot": 0,
-      "edge": "Khu Giao Dịch gần ngang Gói Tăng Cường — còn nhiều Máu nên lõi cho sức mạnh ngay hay lõi tích lũy đều được, tùy hướng bạn chọn",
-      "note": "Đổi ô 1 (Huấn Luyện Cận Vệ): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Khu Giao Dịch) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
+      "edge": "Gói Tăng Cường hơn Khu Giao Dịch vì Khu Giao Dịch dành cho hướng khác, dù kém hơn về bậc",
+      "note": "Đổi ô 1 (Huấn Luyện Cận Vệ): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 3 (Gói Tăng Cường) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
@@ -3441,8 +3433,7 @@
         "name": "Khu Giao Dịch",
         "reasons": [
          "Không hợp Fast 9: lõi này dành cho Reroll",
-         "Lõi kinh tế mạnh, trả vàng và lượt làm mới cửa hàng mỗi vòng, còn sớm nên nhận được nhiều lần, đang chỉ 2 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Bậc S theo chuyên gia, lõi rất mạnh"
+         "Lõi kinh tế mạnh, trả vàng và lượt làm mới cửa hàng mỗi vòng, còn sớm nên nhận được nhiều lần, đang chỉ 2 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
         ]
        },
        {
@@ -3458,9 +3449,9 @@
      },
      "fast8": {
       "action": "ĐỔI",
-      "slot": 2,
-      "edge": "Khu Giao Dịch gần ngang Huấn Luyện Cận Vệ — còn nhiều Máu nên lõi cho sức mạnh ngay hay lõi tích lũy đều được, tùy hướng bạn chọn",
-      "note": "Đổi ô 3 (Gói Tăng Cường): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Khu Giao Dịch) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
+      "slot": 1,
+      "edge": "Huấn Luyện Cận Vệ gần ngang Gói Tăng Cường — chọn theo đội hình của bạn",
+      "note": "Đổi ô 2 (Khu Giao Dịch): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 1 (Huấn Luyện Cận Vệ) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
@@ -3490,10 +3481,10 @@
       ]
      },
      "reroll": {
-      "action": "CHỌN",
-      "slot": 1,
-      "edge": "Hơn hẳn Gói Tăng Cường vì bậc cao hơn (S so với B)",
-      "note": "Chọn ô 2 (Khu Giao Dịch): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo] Đổi thêm còn làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, chỉ bản +/++ hay I/II/III của nó còn có thể ra.",
+      "action": "ĐỔI",
+      "slot": 0,
+      "edge": "Khu Giao Dịch hơn Gói Tăng Cường vì bậc cao hơn (A so với B)",
+      "note": "Đổi ô 1 (Huấn Luyện Cận Vệ): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Khu Giao Dịch) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
@@ -3507,8 +3498,7 @@
         "name": "Khu Giao Dịch",
         "reasons": [
          "Hợp Reroll: lõi cho vàng và lượt làm mới cửa hàng, đúng thứ hướng này cần",
-         "Lõi kinh tế mạnh, trả vàng và lượt làm mới cửa hàng mỗi vòng, còn sớm nên nhận được nhiều lần, đang chỉ 2 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
-         "Bậc S theo chuyên gia, lõi rất mạnh"
+         "Lõi kinh tế mạnh, trả vàng và lượt làm mới cửa hàng mỗi vòng, còn sớm nên nhận được nhiều lần, đang chỉ 2 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất"
         ]
        },
        {
@@ -3545,23 +3535,23 @@
    "out": {
     "strip": {
      "shared": [
-      "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A",
+      "Ô 1, Ô 2: Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A",
       "Ô 2, Ô 3: Chưa có lõi kinh tế; tới 4-2 sẽ ít lõi kinh tế để bù"
      ],
      "econ": "Giữ vàng tới mốc 50 để ăn đủ lãi · Còn 34 Kinh nghiệm lên cấp 7: 36 vàng, 9 lần mua",
      "sources": [
-      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.2 — xếp hạng chủ quan, KHÔNG phải số đo"
+      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.3 — xếp hạng chủ quan, KHÔNG phải số đo"
      ],
      "warnings": [
-      "dữ liệu cũ hơn patch hiện tại (1 bảng)"
+      "dữ liệu cũ hơn patch hiện tại (4 bảng)"
      ]
     },
     "plans": {
      "none": {
       "action": "ĐỔI",
       "slot": 0,
-      "edge": "Quà Tặng Thêm+ gần ngang Quá Tải Tư Duy — còn nhiều Máu nên lõi cho sức mạnh ngay hay lõi tích lũy đều được, tùy hướng bạn chọn",
-      "note": "Đổi ô 1 (Phước Lành Vũ Trụ II): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Quá Tải Tư Duy) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
+      "edge": "Quà Tặng Thêm+ hơn Quá Tải Tư Duy vì bậc cao hơn (A so với B)",
+      "note": "Đổi ô 1 (Phước Lành Vũ Trụ II): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 3 (Quà Tặng Thêm+) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
@@ -3587,8 +3577,8 @@
      "fast9": {
       "action": "ĐỔI",
       "slot": 0,
-      "edge": "Quá Tải Tư Duy hơn Quà Tặng Thêm+ vì lõi cho vàng và Kinh nghiệm và lượt làm mới cửa hàng, đúng thứ hướng này cần",
-      "note": "Đổi ô 1 (Phước Lành Vũ Trụ II): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Quá Tải Tư Duy) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
+      "edge": "Quà Tặng Thêm+ hơn Quá Tải Tư Duy vì bậc cao hơn (A so với B), dù kém hơn về độ hợp hướng",
+      "note": "Đổi ô 1 (Phước Lành Vũ Trụ II): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 3 (Quà Tặng Thêm+) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
@@ -3610,9 +3600,9 @@
         "slot": 2,
         "name": "Quà Tặng Thêm+",
         "reasons": [
-         "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế",
+         "Hợp Fast 9: lõi cho vàng, đúng thứ hướng này cần",
          "Chưa có lõi kinh tế; tới 4-2 sẽ ít lõi kinh tế để bù",
-         "Fast 9 đang thiếu 16 vàng, lõi này trả thêm mỗi lần mở quả cầu"
+         "Fast 9 đang thiếu 16 vàng, lõi này bù ngay khoảng 6 vàng (quy ra từ quả cầu)"
         ]
        }
       ]
@@ -3620,8 +3610,8 @@
      "fast8": {
       "action": "ĐỔI",
       "slot": 0,
-      "edge": "Quá Tải Tư Duy hơn Quà Tặng Thêm+ vì lõi cho vàng và Kinh nghiệm và lượt làm mới cửa hàng, đúng thứ hướng này cần",
-      "note": "Đổi ô 1 (Phước Lành Vũ Trụ II): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Quá Tải Tư Duy) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
+      "edge": "Quà Tặng Thêm+ hơn Quá Tải Tư Duy vì bậc cao hơn (A so với B)",
+      "note": "Đổi ô 1 (Phước Lành Vũ Trụ II): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 3 (Quà Tặng Thêm+) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
@@ -3653,8 +3643,8 @@
      "reroll": {
       "action": "ĐỔI",
       "slot": 0,
-      "edge": "Quá Tải Tư Duy hơn Quà Tặng Thêm+ vì lõi cho vàng và lượt làm mới cửa hàng, đúng thứ hướng này cần",
-      "note": "Đổi ô 1 (Phước Lành Vũ Trụ II): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Quá Tải Tư Duy) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
+      "edge": "Quà Tặng Thêm+ hơn Quá Tải Tư Duy vì bậc cao hơn (A so với B)",
+      "note": "Đổi ô 1 (Phước Lành Vũ Trụ II): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 3 (Quà Tặng Thêm+) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
@@ -3676,9 +3666,9 @@
         "slot": 2,
         "name": "Quà Tặng Thêm+",
         "reasons": [
-         "Hợp Reroll: hướng này được chấm ưu tiên lõi kinh tế",
+         "Hợp Reroll: lõi cho vàng, đúng thứ hướng này cần",
          "Chưa có lõi kinh tế; tới 4-2 sẽ ít lõi kinh tế để bù",
-         "Reroll đang thiếu 16 vàng, lõi này trả thêm mỗi lần mở quả cầu"
+         "Reroll đang thiếu 16 vàng, lõi này bù ngay khoảng 6 vàng (quy ra từ quả cầu)"
         ]
        }
       ]
@@ -3714,10 +3704,10 @@
      "shared": [],
      "econ": "Nên lên cấp 8 ở vòng này · Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới",
      "sources": [
-      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.2 — xếp hạng chủ quan, KHÔNG phải số đo"
+      "bậc lấy từ expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.3 — xếp hạng chủ quan, KHÔNG phải số đo"
      ],
      "warnings": [
-      "dữ liệu cũ hơn patch hiện tại (1 bảng)"
+      "dữ liệu cũ hơn patch hiện tại (4 bảng)"
      ]
     },
     "plans": {

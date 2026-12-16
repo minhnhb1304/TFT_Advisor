@@ -3,7 +3,7 @@
     "set": "TFTSet18",
     "source_locale": "en_us",
     "source_file": "cdragon:en_us",
-    "generated_at": "2026-11-21T12:01:11+00:00",
+    "generated_at": "2026-12-16T17:00:17+00:00",
     "extractor_version": "deterministic-v2",
     "llm_refined": true,
     "n": 258,
@@ -1461,8 +1461,10 @@
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
-      "econ_type": [],
-      "tempo": "immediate",
+      "econ_type": [
+        "gold"
+      ],
+      "tempo": "scaling",
       "item_grants": [],
       "board_condition": null,
       "trait_count_reward": null,
@@ -1470,8 +1472,8 @@
         "2-1"
       ],
       "live": true,
-      "extraction_method": "manual-audit:categories,category (from llm:gemini-3.5-flash-lite)",
-      "confidence": 0.2
+      "extraction_method": "manual-audit:categories,category,tempo (from llm:gemini-3.5-flash-lite)",
+      "confidence": 0.4
     },
     "DA_BonusGiftPlus": {
       "api_name": "DA_BonusGiftPlus",
@@ -1486,7 +1488,9 @@
       "frontline": false,
       "trait_affinity": [],
       "econ_value": 3,
-      "econ_type": [],
+      "econ_type": [
+        "gold"
+      ],
       "tempo": "scaling",
       "item_grants": [],
       "board_condition": null,
@@ -1496,7 +1500,7 @@
       ],
       "live": true,
       "extraction_method": "manual-audit:tempo (from llm:gemini-3.5-flash-lite)",
-      "confidence": 0.2
+      "confidence": 0.4
     },
     "DA_BoosterPack": {
       "api_name": "DA_BoosterPack",
