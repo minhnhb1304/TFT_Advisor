@@ -90,10 +90,14 @@ placement_stats:
 
   metatft:
     url: https://www.metatft.com/augments
-    provides: [augment_tier_list, per_slot_stats]
-    status: untested
-    last_verified: null
-    evidence: Trang render bang JS; chua tim duoc endpoint JSON. Khong co API cong khai.
+    provides: [augment_tier_list, meta_comps]
+    status: active
+    last_verified: 2026-12-17
+    evidence: >-
+      Endpoint JSON noi bo (khong cong bo) ma trang dung: api-hc.metatft.com/tft-stat-api/augments_tiers
+      (bac S-C, nguon du phong sau TFT Academy; scripts/crawl_metatft_tiers.py) va
+      tft-comps-api/latest_cluster_info + comp_builds (scripts/crawl_metatft_comps.py).
+      Chua kiem robots.txt / dieu khoan cho api-hc (han che phap ly, bao cao 3.5.9).
 
   datatft:
     url: https://www.datatft.com/
@@ -105,9 +109,11 @@ placement_stats:
 
   tftacademy:
     url: https://tftacademy.com/
-    status: dead
-    last_verified: 2026-09-01
-    evidence: Du lieu duoi /_app/, va chinh robots.txt cua ho ghi Disallow.
+    status: active
+    last_verified: 2026-12-17
+    evidence: >-
+      /_app/ bi robots.txt Disallow (khong dung). Dang dung /api/tierlist/augments va /api/tierlist/comps
+      (src/knowledge/tftacademy.py, tftacademy_comps.py); robots.txt / dieu khoan cho /api/ CHUA kiem.
 
 # --- Bang xep hang do NGUOI dat --------------------------------------------
 # NGUON CHINH CUA w1 tu 2026-09-07. Khong phai vi no tot hon so do, ma vi
@@ -118,8 +124,8 @@ placement_stats:
 # config/scoring_weights.yaml quyet dinh no keo diem duoc bao nhieu.
 # Xem docs/expert-prior/overview.md.
 expert_tier_lists:
-  status: awaiting_data
-  active_file: data/augment_tiers.json   # CHUA TON TAI - dang cho du lieu
+  status: active
+  active_file: data/augment_tiers.json   # TFT Academy; du phong data/augment_tiers.metatft.json; theo patch: data/patches/<patch>/
   # Quy uoc: MOT nguoi xep moi file, dat ten data/augment_tiers.<slug>.json.
   # Chua xay phan gop nhieu nguoi - hai cao thu bat dong ve mot augment la tin
   # hieu that, khong duoc lay trung binh cho em. Xem docs/expert-prior/ingestion.md.
@@ -129,16 +135,16 @@ expert_tier_lists:
     - name: TFT Academy
       url: https://tftacademy.com/tierlist/augments
       rated_by: "TFT Academy (Dishsoap / Frodan)"
-      status: untested
+      status: imported
       note: >-
-        Trang render qua /_app/ va robots.txt ghi Disallow -> NAP TAY, khong crawl.
-        Doc bang mat, dan vao file van ban, ky ten vao provenance.
+        Nguon chinh, lay qua /api/tierlist/augments (scripts/crawl_tftacademy_tiers.py);
+        18.3 dung lai tu ban luu Wayback (scripts/build_patch_from_wayback.py).
     - name: MetaTFT
       url: https://www.metatft.com/augments
-      rated_by: null
-      status: untested
-      note: Co bang tier + loc theo o thu 1/2/3. Khong co API cong khai.
-  imported: []
+      rated_by: "MetaTFT (META Spencer)"
+      status: imported
+      note: Crawl qua api-hc.metatft.com (xem sources.placement_stats.metatft o tren).
+  imported: [tftacademy, metatft]
 
 # --- Tham so co che chua kiem chung -----------------------------------------
 # Nhung so nay chinh sach reroll CAN nhung khong nguon cong khai nao xac nhan
