@@ -42,7 +42,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from scripts.build_mock_stats import COLUMNS, write_csv  # noqa: E402
+from scripts.build_mock_stats import write_csv  # noqa: E402
 from src.knowledge.riot_api import (  # noqa: E402
     APEX_TIERS,
     RANKED_TFT_QUEUE_ID,

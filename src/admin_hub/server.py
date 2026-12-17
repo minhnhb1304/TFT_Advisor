@@ -26,6 +26,8 @@ from typing import Callable
 from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
+LOCAL_HOSTS = ("127.0.0.1", "localhost")     # chan DNS rebinding (audit C7)
+MAX_BODY = 4 * 1024 * 1024                   # tran body POST; file nhan lon nhat chi vai trăm KB (audit C7)
 TOKENS_CSS = ROOT / "scripts" / "admin_hub" / "tokens.css"
 
 CONTENT_TYPES = {
@@ -201,11 +203,34 @@ def make_handler(router: Router):
             self.end_headers()
             self.wfile.write(reply.body)
 
+        def _local(self) -> bool:
+            # Chi nhan Host la may nay: chan DNS rebinding doc phan hoi (audit C7).
+            host = (self.headers.get("Host") or "127.0.0.1").rsplit(":", 1)[0].strip("[]").lower()
+            if host in LOCAL_HOSTS:
+                return True
+            self._reply(json_reply(403, {"ok": False, "errors": ["Host không phải máy này"]}))
+            return False
+
         def do_GET(self) -> None:                   # noqa: N802
-            self._reply(router.dispatch("GET", self.path))
+            if self._local():
+                self._reply(router.dispatch("GET", self.path))
 
         def do_POST(self) -> None:                  # noqa: N802
-            body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+            if not self._local():
+                return
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                length = -1
+            if not 0 <= length <= MAX_BODY:
+                self.close_connection = True       # khong doc body qua lon (audit C7)
+                self._reply(json_reply(413, {"ok": False, "errors": ["body quá lớn hoặc Content-Length sai"]}))
+                return
+            body = self.rfile.read(length)
+            # Bat buoc application/json: text/plain tu trang web la khong can preflight nen la CSRF (audit C7).
+            if (self.headers.get("Content-Type") or "").split(";")[0].strip().lower() != "application/json":
+                self._reply(json_reply(415, {"ok": False, "errors": ["POST phải là application/json"]}))
+                return
             self._reply(router.dispatch("POST", self.path, body))
 
     return Handler

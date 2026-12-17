@@ -1,0 +1,110 @@
+meta:
+  set: TFTSet18
+  engine: unreal
+  reference_size:
+  - 1920
+  - 1080
+  calibrated_from: vod:vQDqc9eiDpk@03:03:20.000
+  method: do tay + doi chieu crop phong dai 6x
+  generated_at: '2026-09-09T05:19:27+00:00'
+  generated_by: tools/calibrate.py --seed + --add-screen --screen augment_select +
+    --add-screen --screen hud
+screens:
+  hud:
+    stage:
+      x: 0.4
+      y: 0.00463
+      w: 0.024479
+      h: 0.026852
+    gold:
+      x: 0.532292
+      y: 0.816667
+      w: 0.01875
+      h: 0.025926
+    level:
+      x: 0.18125
+      y: 0.816667
+      w: 0.034896
+      h: 0.02963
+    xp:
+      x: 0.236979
+      y: 0.816667
+      w: 0.033854
+      h: 0.02963
+    hp:
+      x: 0.942708
+      y: 0.24537
+      w: 0.026042
+      h: 0.037037
+    traits:
+      x: 0.0
+      y: 0.238889
+      w: 0.123958
+      h: 0.494444
+    shop:
+      x: 0.179688
+      y: 0.856481
+      w: 0.642188
+      h: 0.143519
+    bench:
+      x: 0.15625
+      y: 0.648148
+      w: 0.6875
+      h: 0.12037
+    board:
+      x: 0.197917
+      y: 0.212963
+      w: 0.614583
+      h: 0.435185
+    opponents:
+      x: 0.885417
+      y: 0.157407
+      w: 0.114583
+      h: 0.583333
+  augment_select:
+    reroll_0:
+      x: 0.260417
+      y: 0.772222
+      w: 0.052083
+      h: 0.048148
+    reroll_1:
+      x: 0.473958
+      y: 0.772222
+      w: 0.052083
+      h: 0.048148
+    reroll_2:
+      x: 0.6875
+      y: 0.772222
+      w: 0.052083
+      h: 0.048148
+    card_text_0:
+      x: 0.213542
+      y: 0.476852
+      w: 0.145833
+      h: 0.171296
+    card_text_1:
+      x: 0.427083
+      y: 0.476852
+      w: 0.145833
+      h: 0.171296
+    card_text_2:
+      x: 0.640625
+      y: 0.476852
+      w: 0.145833
+      h: 0.171296
+    cards:
+      x: 0.213542
+      y: 0.476852
+      w: 0.572917
+      h: 0.171296
+blockers:
+  stream_chat:
+    x: 0.0
+    y: 0.0
+    w: 0.463542
+    h: 0.201852
+  stream_qr:
+    x: 0.0
+    y: 0.810185
+    w: 0.088542
+    h: 0.189815

@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import sys
 import time
+from typing import Any
 
 for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):

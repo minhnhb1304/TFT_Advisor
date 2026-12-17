@@ -12,6 +12,8 @@ rồi xếp hạng và giải thích lựa chọn augment tốt nhất.
 | [`dev_log.md`](dev_log.md) | **Trạng thái thực tế** — đã làm gì, còn gì, nợ kỹ thuật |
 | [`local_docs/research/`](local_docs/research/overview.md) | Báo cáo nghiên cứu, đã re-verify 2026-08-28 trên Set 18 live |
 
+> `local_docs/` là ghi chép cá nhân, **không nằm trong repo** (gitignore); các liên kết tới nó chỉ mở được trên máy tác giả.
+
 ---
 
 ## Cài đặt
@@ -36,6 +38,10 @@ pip install -r requirements-lock.txt
 
 > ⚠️ `opencv-python` ghim `<5`. OpenCV 5.0 đã phát hành nhưng đổi API; mọi prior art đều dùng 4.x.
 
+> Đọc video bằng nguồn ffmpeg (`src/capture/video_source.py`, `tests/test_capture.py`) cần `ffmpeg` trong PATH (tuỳ chọn; thiếu thì test liên quan bỏ qua).
+> Video ghi ván (không nằm trong repo) mặc định ở `D:\workspace\tft_record`; máy khác đặt biến môi trường `TFT_VIDEO_DIR`
+> cho `scripts/eval_plan_advice.py` (thiếu video thì không đọc được đồ, số khác, và bản ghi lần chạy ghi `no_video`).
+
 ## Chạy test
 
 ```bash
@@ -43,7 +49,8 @@ pytest -q
 ```
 
 Test **chạy hoàn toàn offline** — không test nào chạm mạng. Nguyên tắc mock-first: mọi phụ thuộc bên
-ngoài đều có fixture trong `tests/fixtures/`.
+ngoài đều có fixture trong `tests/fixtures/`. Dữ liệu CommunityDragon Set 18 (`data/cdragon_cache/`, ~50 MB)
+được commit làm snapshot: CDragon `/latest` đã sang set mới nên tải lại sẽ không còn Set 18.
 
 ---
 
@@ -126,8 +133,9 @@ Chi tiết: [`local_docs/research/set-data.md`](local_docs/research/set-data.md)
 ## Chạy thử không cần game
 
 ```bash
-# Một lần: kéo dữ liệu Set 18 thật về cache (~50 MB, cần mạng)
-python scripts/fetch_locale.py
+# data/cdragon_cache/ đã có sẵn (snapshot Set 18). KHÔNG chạy lại fetch_locale.py:
+# CDragon /latest nay là set mới, sẽ ghi đè mất dữ liệu Set 18.
+# python scripts/fetch_locale.py
 
 # Sinh lại các bảng dữ liệu (đều deterministic, chạy lại ra file y hệt)
 python scripts/build_augment_features.py --locale en_us --offline

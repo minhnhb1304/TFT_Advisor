@@ -14,6 +14,7 @@ scripts/eval_plan_advice.py. Doc do tu video mot lan cho moi man roi dung lai.
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 import sys
 
@@ -36,11 +37,20 @@ SPLIT = ROOT / "data/eval/split.json"
 
 
 def neutralize(engine, name: str | None):
-    """Thay `score_one` de thanh phan `name` luon trung tinh (0.5); None = tra lai ban goc."""
+    """Thay `score_one` de thanh phan `name` luon trung tinh (0.5); None = tra lai ban goc.
+
+    Thay ca scorer: nhanh theo huong goi scorer truc tiep (Reroll item_fit theo cap, tempo bo nhip) - chi
+    thay `score_one` thi diem that ro lai qua do (audit B8).
+    """
     original = type(engine).score_one.__get__(engine)
     if name is None:
         engine.score_one = original
+        engine.scorers.update(getattr(engine, "_ablation_saved", {}))
+        engine._ablation_saved = {}
         return
+    if name in engine.scorers:
+        engine._ablation_saved = {name: engine.scorers[name]}
+        engine.scorers[name] = lambda *a, **k: ComponentScore(name, 0.5, "trung tính (ablation)")
 
     def score_one(api_name, state):
         total, comps = original(api_name, state)
@@ -77,7 +87,11 @@ def load_games(with_items: bool) -> list[dict]:
             for screen in labels.screens:
                 items[screen.open_s] = E.items_before(cap, reader, screen.open_s)[1:]
             cap.release()
-        games.append({"video": vid, "labels": labels, "advisor": advisor, "items": items})
+        elif reader is not None:
+            # Thieu video -> ItemFit trung tinh, so khac lan chay that (audit C4).
+            print(f"⚠ KHÔNG CÓ VIDEO {video}: đồ chưa đọc", file=sys.stderr)
+        games.append({"video": vid, "labels": labels, "advisor": advisor, "items": items,
+                      "items_read": bool(items)})
     return games
 
 
@@ -136,9 +150,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-items", action="store_true", help="không đọc đồ từ video")
     ap.add_argument("--step", type=float, default=0.05)
     ap.add_argument("--max-item", type=float, default=0.40)
+    ap.add_argument("--runs-dir", default=str(ROOT / "data/eval/runs"), help="nơi ghi sensitivity_<UTC>.json")
     args = ap.parse_args(argv)
 
     games = load_games(not args.no_items)
+    out: dict = {"ablation": [], "sweep": [], "loo": []}
     base_w = {k: games[0]["advisor"].augment_advisor.config.weight(k) for k in TIER1}
     ref = run(games)
     n = n_screens(ref)
@@ -157,13 +173,22 @@ def main(argv: list[str] | None = None) -> int:
         c_off, d_off = flips(ref, alt, "top1_off")
         c_on, d_on = flips(ref, alt, "top1_on")
         print(f"{name:<12} {c_off:>15} {d_off:>+12.1f} {c_on:>15} {d_on:>+12.1f}")
+        out["ablation"].append({"name": name, "flips_off": c_off, "delta_off": d_off,
+                                "flips_on": c_on, "delta_on": d_on})
     for block in ("plan_fit", "core_fit"):
         keep = games[0]["advisor"].augment_advisor.config.tuning.get(block, {}).get("weight")
         set_tuning_weight(games, block, 0.0)
         alt = run(games)
-        set_tuning_weight(games, block, keep)
+        for g in games:
+            # Khoi khong co `weight` (None) thi bo khoa ra, khong ghi weight=None (audit C20).
+            tuning = g["advisor"].augment_advisor.config.tuning.setdefault(block, {})
+            if keep is None:
+                tuning.pop("weight", None)
+            else:
+                tuning["weight"] = keep
         c_on, d_on = flips(ref, alt, "top1_on")
         print(f"{block:<12} {'—':>15} {'—':>12} {c_on:>15} {d_on:>+12.1f}")
+        out["ablation"].append({"name": block, "flips_on": c_on, "delta_on": d_on})
 
     print("\n== 2. Quét item_fit (4 trọng số còn lại co giãn theo tỉ lệ) ==")
     grid = [round(i * args.step, 4) for i in range(int(round(args.max_item / args.step)) + 1)]
@@ -175,6 +200,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"item_fit={w:.2f}  top-1 tắt {total(res, 'top1_off'):5.1f}/{n} · bật {total(res, 'top1_on'):5.1f}/{n}"
               f" · xếp bét bật {total(res, 'last_on'):4.1f}/{n}"
               + ("   ← hiện tại" if abs(w - base_w["item_fit"]) < 1e-9 else ""))
+        out["sweep"].append({"item_fit": w, "top1_off": total(res, "top1_off"), "top1_on": total(res, "top1_on"),
+                             "last_on": total(res, "last_on")})
     set_tier1(games, base_w)
 
     print("\n== 3. Kiểm định chéo bỏ một ván (chọn item_fit theo top-1 bật trên 8 ván) ==")
@@ -192,7 +219,32 @@ def main(argv: list[str] | None = None) -> int:
         in_sum += cur
         print(f"bỏ {vid:<8} → chọn item_fit={best:.2f} · ván bỏ ra: {held:.1f}/{len(sweep[best][vid])}"
               f" (trọng số hiện tại: {cur:.1f})")
+        out["loo"].append({"video": vid, "best_item_fit": best, "held": held, "current": cur})
     print(f"Tổng trên ván bỏ ra: chọn theo 8 ván {held_sum:.1f}/{n} · giữ trọng số hiện tại {in_sum:.1f}/{n}")
+
+    # Ban ghi lan chay (audit C5): so do nhay trong quyen phai truy ve duoc commit + tham so.
+    from datetime import datetime, timezone  # noqa: PLC0415
+    now = datetime.now(timezone.utc)
+    record = {
+        "kind": "weight_sensitivity",
+        "created_utc": now.isoformat(timespec="seconds"),
+        "git": E.git_info(),
+        "args": vars(args),
+        "videos": [g["video"] for g in games],
+        "video_dir": str(E.VIDEO_DIR),
+        "no_video": [g["video"] for g in games if not args.no_items and not g["items_read"]],
+        "screens": n,
+        "weights": base_w,
+        "reference": {"top1_off": total(ref, "top1_off"), "top1_on": total(ref, "top1_on"),
+                      "last_on": total(ref, "last_on")},
+        **out,
+        "loo_total": {"held": held_sum, "current": in_sum},
+    }
+    runs = Path(args.runs_dir)
+    runs.mkdir(parents=True, exist_ok=True)
+    path = runs / f"sensitivity_{now.strftime('%Y%m%dT%H%M%SZ')}.json"
+    path.write_text(json.dumps(record, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    print(f"\nĐã ghi {path}")
     return 0
 
 

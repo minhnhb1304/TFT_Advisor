@@ -283,7 +283,7 @@ và trong trận — hai vỏ chỉ khác nguồn khung hình và cách hiện:
 > 🔄 **v4**: `src/utils/preflight.py` **không tồn tại**. Các câu hỏi môi trường dưới đây được trả lời
 > một lần bằng công cụ thăm dò chạy tay — `tools/probe_environment.py` (Q1–Q7 của
 > [phase-0-spike](docs/live-mode/phase-0-spike.md): WGC có chạy, khung có đen, cửa sổ, OS build…) và
-> `tools/probe_quick.py` — ghi kết quả ra `data/live_probe/<timestamp>/` (xem `dev_log.md` §14). Kiểm
+> `tools/archive/probe_quick.py` — ghi kết quả ra `data/live_probe/<timestamp>/` (xem `dev_log.md` §14). Kiểm
 > độ mới dữ liệu chạy trong `src/knowledge/data_freshness.py` (Advisor gắn `stale_data`), không phải
 > trong preflight. Bảng dưới là thiết kế v2 *(lịch sử)*, giữ làm danh sách việc cho vỏ live.
 

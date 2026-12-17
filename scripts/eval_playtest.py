@@ -98,7 +98,6 @@ def run_session(src, regions, index, fps: float, start: float, end: float | None
     """
     from src.knowledge.augment_features import FeatureTable
     from src.live.card_reader import OcrCardReader
-    from src.live.events import AdviceReady
     from src.live.session import LiveSession
 
     # Giong build_session cua vo live: luot chao + bac de chot loi ho nhieu bac.
@@ -190,7 +189,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--allow-draft", action="store_true", help="vẫn chạy khi chưa có màn verified")
     ap.add_argument("--start", type=float, default=0.0, help="baseline/session: chỉ quét từ giây này")
     ap.add_argument("--end", type=float, help="baseline/session: chỉ quét tới giây này")
+    ap.add_argument("--split", default=str(ROOT / "data/eval/split.json"))
+    ap.add_argument("--freeze-ok", action="store_true",
+                    help="cho phép chấm held-out (chỉ sau khi số đã đóng băng)")
     args = ap.parse_args(argv)
+
+    # Held-out chi cham sau dong bang (audit B6).
+    from score_expert_form import freeze_guard, video_roles  # noqa: PLC0415
+    freeze_guard([Path(args.labels).stem], video_roles(Path(args.split)), args.freeze_ok)
 
     index = NameIndex.load(args.name_index)
     labels = load_labels(args.labels, known_augments=index.display.get("augments", {}).keys())

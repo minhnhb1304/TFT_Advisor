@@ -32,7 +32,6 @@ from src.decision.advisor import Advisor  # noqa: E402
 from src.decision.augment_advisor import AugmentChoice  # noqa: E402
 from src.eval.playtest_labels import load  # noqa: E402
 from src.eval.scenario_logger import ScenarioLogger  # noqa: E402
-from src.game_state.models import GameState  # noqa: E402
 from src.live.events import AdviceReady  # noqa: E402
 from src.replay.viewmodel import apply_plan, build_view  # noqa: E402
 from src.utils.settings import Settings  # noqa: E402

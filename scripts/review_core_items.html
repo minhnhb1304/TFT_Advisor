@@ -210,7 +210,7 @@ async function save() {
   const champions = {};
   for (const api of Object.keys(edits)) { const d = diff(api); if (Object.keys(d).length) champions[api] = d; }
   document.getElementById("status").textContent = "đang lưu…";
-  const res = await (await fetch("api/save", {method: "POST", body: JSON.stringify({champions})})).json();
+  const res = await (await fetch("api/save", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({champions})})).json();
   const st = document.getElementById("status");
   if (res.ok) { dirty = false; st.textContent = res.message; st.className = "dim"; }
   else { st.innerHTML = `<span class="err">${res.errors.map(esc).join("<br>")}</span>`; }

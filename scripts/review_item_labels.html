@@ -223,7 +223,7 @@ let unsaved = false;
 function dirty() { unsaved = true; $("#status").textContent = "chưa lưu"; }
 
 async function save() {
-  const r = await fetch("api/save", { method: "POST", body: JSON.stringify(state.labels) });
+  const r = await fetch("api/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(state.labels) });
   const j = await r.json();
   if (j.ok) { unsaved = false; $("#status").textContent = `đã lưu · ${j.verified} khung đã kiểm`; }
   else $("#status").innerHTML = `<span class="err">${j.errors.join("; ")}</span>`;

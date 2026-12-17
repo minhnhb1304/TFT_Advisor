@@ -18,7 +18,6 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
-import json
 from pathlib import Path
 import sys
 
@@ -32,6 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from score_expert_form import freeze_guard, video_roles  # noqa: E402
 from eval_plan_advice import (  # noqa: E402
     VIDEO_DIR, data_patch, development_ids, items_before, state_of, with_items,
 )
@@ -51,13 +51,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--lookback", type=float, default=60.0)
     ap.add_argument("--step", type=float, default=2.0)
     ap.add_argument("--verbose", action="store_true")
+    ap.add_argument("--freeze-ok", action="store_true",
+                    help="cho phép chấm held-out (chỉ sau khi số đã đóng băng)")
     args = ap.parse_args(argv)
 
     split = Path(args.split)
+    videos = args.videos or development_ids(split)
+    # Held-out chi cham sau dong bang (audit B6).
+    freeze_guard(videos, video_roles(split), args.freeze_ok)
     reader = UnitItemReader(ROOT / "data/item_icons", ROOT / "data/item_templates")
     base = Settings.load()
     tally = Counter()
-    for vid in args.videos or development_ids(split):
+    for vid in videos:
         path = ROOT / "data/eval/playtest" / f"{vid}.json"
         if not path.exists():
             continue

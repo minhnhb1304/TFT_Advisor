@@ -196,7 +196,7 @@ async function save() {
   if (bad.length) { st.className = "err"; st.textContent = bad.join("; "); return; }
   st.className = "counts"; st.textContent = "đang lưu…";
   let res;
-  try { res = await (await fetch("api/save", {method: "POST", body: JSON.stringify({rows})})).json(); }
+  try { res = await (await fetch("api/save", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({rows})})).json(); }
   catch (err) { st.className = "err"; st.textContent = "Không lưu được: " + err.message; return; }
   if (res.ok) { await load(); st.className = "ok"; st.textContent = res.message; }
   else { st.className = "err"; st.textContent = (res.errors || [res.error]).join("; "); }

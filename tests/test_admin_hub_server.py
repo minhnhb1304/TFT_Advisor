@@ -117,3 +117,50 @@ def test_mount_same_prefix_replaces(tmp_path):
     router.mount("/review/dummy/", new)
     assert len(router.mounts) == 1
     assert body(router.dispatch("GET", "/review/dummy/api/state")) == {"n": 2}
+
+
+# --- Chan CSRF / DNS rebinding o tang HTTP (audit C7) ---
+
+def _http(tmp_path: Path):
+    import http.client
+    import threading
+    from http.server import ThreadingHTTPServer
+
+    from src.admin_hub.server import make_handler
+
+    router, feat = make(tmp_path)
+    server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(router))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    def call(method, path, body=b"", headers=None):
+        conn = http.client.HTTPConnection("127.0.0.1", server.server_address[1], timeout=5)
+        try:
+            conn.request(method, path, body=body, headers=headers or {})
+            resp = conn.getresponse()
+            return resp.status, resp.read()
+        finally:
+            conn.close()
+
+    return call, feat, server
+
+
+def test_http_guards(tmp_path):
+    from src.admin_hub.server import MAX_BODY
+
+    call, feat, server = _http(tmp_path)
+    try:
+        js = {"Content-Type": "application/json"}
+        assert call("POST", "/review/dummy/api/save", b'{"a": 1}', js)[0] == 200
+        assert feat.saved == {"a": 1}
+        assert call("POST", "/review/dummy/api/save", b'{"a": 2}', {"Content-Type": "application/json; charset=utf-8"})[0] == 200
+        feat.saved = None
+        assert call("POST", "/review/dummy/api/save", b'{"a": 3}', {"Content-Type": "text/plain"})[0] == 415
+        assert call("POST", "/review/dummy/api/save", b'{"a": 3}')[0] == 415
+        assert call("POST", "/review/dummy/api/save", b'{"a": 3}', {**js, "Host": "evil.example:8770"})[0] == 403
+        assert call("GET", "/review/dummy/api/state", headers={"Host": "evil.example"})[0] == 403
+        assert call("GET", "/review/dummy/api/state", headers={"Host": "localhost:8770"})[0] == 200
+        assert call("POST", "/review/dummy/api/save", b"{}", {**js, "Content-Length": str(MAX_BODY + 1)})[0] == 413
+        assert feat.saved is None
+    finally:
+        server.shutdown()
+        server.server_close()

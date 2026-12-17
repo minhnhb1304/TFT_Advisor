@@ -13,8 +13,8 @@ choi chon tu do), cham hai cach roi so voi `picked`:
 Phu (plan-selector.md): "dong y" = ca ba huong F9 / F8 / R cung chon mot the (the hien
 `▸Mọi hướng`); khi tach huong, lõi nguoi choi chon co mang dau cua huong THAT khong.
 
-Loi da cam o man truoc di vao state (`state.augments`), nen luat "no suc manh"
-duoc do. Moi video cham bang du lieu patch CUA NO (split.json `data_patch`).
+Loi da cam o man truoc di vao state (`state.augments`), nen luong kinh te da cam
+duoc do (luat "no suc manh" da bo 2026-12-16). Moi video cham bang du lieu patch CUA NO (split.json `data_patch`).
 
 Gioi han phai noi khi bao cao: `picked` la lua chon cua MOT nguoi choi, khong
 phai dap an dung - day la do khop voi chuyen gia, khong phai do chinh xac. Ban
@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -60,7 +61,8 @@ from src.replay.bands import load_thresholds  # noqa: E402
 from src.replay.viewmodel import MARK_PLANS  # noqa: E402
 from src.utils.settings import Settings  # noqa: E402
 
-VIDEO_DIR = Path(r"D:\workspace\tft_record")
+# Thu muc video goc (khong nam trong repo); may khac dat TFT_VIDEO_DIR (audit C4).
+VIDEO_DIR = Path(os.environ.get("TFT_VIDEO_DIR", r"D:\workspace\tft_record"))
 
 
 def state_of(screen, held: list[str]) -> GameState:
@@ -307,6 +309,7 @@ def main(argv: list[str] | None = None) -> int:
     base_settings = Settings.load()
     metric_rows: list[dict] = []
     skipped: list[str] = []
+    no_video: list[str] = []
     total = off_hits = on_hits = main_cover = agree = split_hits = 0
     for path in paths:
         if not path.exists():
@@ -330,7 +333,9 @@ def main(argv: list[str] | None = None) -> int:
             cap = cv2.VideoCapture(str(video))
             items_at = lambda screen: items_before(cap, reader, screen.open_s)[1:]  # noqa: E731
         elif reader is not None:
-            print(f"  (không có video {video.name}: đồ chưa đọc)")
+            # Khong doc duoc do thi ItemFit trung tinh -> so khac lan chay that; ghi vao ban ghi (audit C4).
+            print(f"  ⚠ KHÔNG CÓ VIDEO {video}: đồ chưa đọc, số sẽ khác lần chạy đủ video", file=sys.stderr)
+            no_video.append(path.stem)
         rows = evaluate(labels, advisor, items_at)
         if cap is not None:
             cap.release()
@@ -396,6 +401,8 @@ def main(argv: list[str] | None = None) -> int:
         "thresholds": {"close": thresholds.close, "far": thresholds.far},
         "videos": [p.stem for p in paths],
         "skipped": skipped,
+        "video_dir": str(VIDEO_DIR),
+        "no_video": no_video,
         "legacy": {"screens": total, "off_hits": off_hits, "on_hits": on_hits,
                    "main_cover": main_cover, "agree": agree, "split_hits": split_hits},
         "rows": metric_rows,

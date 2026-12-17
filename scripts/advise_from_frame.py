@@ -28,18 +28,15 @@ sys.path.insert(0, str(ROOT))
 from src.capture.video_source import VideoFrameSource  # noqa: E402
 from src.decision.advisor import Advisor  # noqa: E402
 from src.decision.augment_advisor import AugmentChoice  # noqa: E402
-from src.decision.reroll_policy import RerollState  # noqa: E402
 from src.game_state.models import GameState  # noqa: E402
 from src.game_state.state_tracker import GameStateTracker  # noqa: E402
 from src.utils.settings import Settings  # noqa: E402
 from src.vision.augment_reader import (  # noqa: E402
-    DEFAULT_MODEL,
     DEFAULT_NAME_INDEX,
-    DEFAULT_TIMEOUT_S,
 )
 from src.vision.frame_reader import FrameReader, FrameReading  # noqa: E402
 from src.vision.hud_reader import DEFAULT_REGIONS  # noqa: E402
-from src.vision.reroll_buttons import DEFAULT_TEMPLATE, RerollButtonReader  # noqa: E402
+from src.vision.reroll_buttons import DEFAULT_TEMPLATE  # noqa: E402
 
 
 def _prime_tracker_from_video(

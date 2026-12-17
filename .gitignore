@@ -46,7 +46,7 @@ tests/test_data/*.jpg
 logs/
 
 # Generated data (v3)
-data/cdragon_cache/
+# data/cdragon_cache/ DANG commit (2026-12-17): snapshot Set 18 - CDragon /latest da sang set moi, tai lai khong ra Set 18.
 data/scenarios/
 data/frames/
 # Cache quet VOD: thumbs.npy ~168 MB moi VOD, sinh lai duoc trong ~15 phut.
@@ -58,9 +58,7 @@ data/vod_index/*/keyframes.json
 downloads/
 vod_info.json
 
-# Generated config (base screen_regions.yaml is generated, but per-streamer configs are tracked)
-config/screen_regions.yaml
-!config/screen_regions.*.yaml
+# config/screen_regions.yaml (1920x1080, mac dinh cua replay/live) va ban theo streamer deu commit (2026-12-17).
 
 # Local runner batch scripts
 *.bat

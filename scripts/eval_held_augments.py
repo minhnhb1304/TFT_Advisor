@@ -99,11 +99,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--videos", default=str(VIDEO_DIR))
     ap.add_argument("--step", type=float, default=2.0)
     ap.add_argument("--cdragon-only", action="store_true", help="bỏ icon cắt từ thẻ, chỉ dùng icon CDragon")
+    ap.add_argument("--freeze-ok", action="store_true",
+                    help="cho phép chấm held-out (chỉ sau khi số đã đóng băng)")
     args = ap.parse_args(argv)
 
     paths = [Path(p) for p in args.labels] or [
         ROOT / "data/eval/playtest" / f"{vid}.json" for vid in development_ids(Path(args.split))
     ]
+    # Held-out chi cham sau dong bang (audit B6).
+    from score_expert_form import freeze_guard, video_roles  # noqa: PLC0415
+    freeze_guard([p.stem for p in paths], video_roles(Path(args.split)), args.freeze_ok)
     features = FeatureTable.load(ROOT / "data/augment_features.json")
     rounds = {a: f.offer_rounds for a, f in features.features.items()}
     tiers = {a: f.tier for a, f in features.features.items()}

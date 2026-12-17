@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import eval_plan_advice as E  # noqa: E402
+from score_expert_form import freeze_guard, video_roles  # noqa: E402
 from src.decision.advisor import Advisor  # noqa: E402
 from src.eval.playtest_labels import route_at  # noqa: E402
 from src.decision.augment_advisor import AugmentChoice  # noqa: E402
@@ -129,7 +130,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("video")
     ap.add_argument("stage")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--freeze-ok", action="store_true",
+                    help="cho phép chấm held-out (chỉ sau khi số đã đóng băng)")
     args = ap.parse_args(argv)
+    # Held-out chi xem sau dong bang (trang hien `picked` canh xep hang).
+    freeze_guard([args.video], video_roles(SPLIT), args.freeze_ok)
     data = build(args.video, args.stage)
     out = Path(args.out) if args.out else OUT_DIR / f"{args.video}_{args.stage}.html"
     out.parent.mkdir(parents=True, exist_ok=True)
