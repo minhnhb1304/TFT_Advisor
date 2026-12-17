@@ -1,0 +1,204 @@
+{
+ "kind": "weight_sensitivity",
+ "created_utc": "2026-12-17T05:37:53+00:00",
+ "git": {
+  "commit": "330d1c3717fc9dd8c79959384443890842f14902",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "args": {
+  "no_items": false,
+  "step": 0.05,
+  "max_item": 0.4,
+  "runs_dir": "D:\\workspace\\TFT_Agent\\data\\eval\\runs"
+ },
+ "videos": [
+  "minh_01",
+  "minh_02",
+  "minh_03",
+  "minh_04",
+  "minh_05",
+  "minh_06",
+  "minh_07",
+  "minh_08",
+  "dat_01"
+ ],
+ "video_dir": "D:\\workspace\\tft_record",
+ "no_video": [],
+ "screens": 27,
+ "weights": {
+  "base": 0.35,
+  "board_fit": 0.1,
+  "econ_fit": 0.15,
+  "item_fit": 0.25,
+  "tempo_fit": 0.15
+ },
+ "reference": {
+  "top1_off": 11.5,
+  "top1_on": 18.0,
+  "last_on": 3.0
+ },
+ "ablation": [
+  {
+   "name": "base",
+   "flips_off": 13,
+   "delta_off": -3.666666666666667,
+   "flips_on": 8,
+   "delta_on": -3.166666666666666
+  },
+  {
+   "name": "board_fit",
+   "flips_off": 1,
+   "delta_off": -1.0,
+   "flips_on": 0,
+   "delta_on": 0.0
+  },
+  {
+   "name": "econ_fit",
+   "flips_off": 8,
+   "delta_off": -1.833333333333334,
+   "flips_on": 1,
+   "delta_on": -1.5
+  },
+  {
+   "name": "item_fit",
+   "flips_off": 1,
+   "delta_off": -0.6666666666666661,
+   "flips_on": 1,
+   "delta_on": -1.0
+  },
+  {
+   "name": "tempo_fit",
+   "flips_off": 2,
+   "delta_off": 0.5,
+   "flips_on": 0,
+   "delta_on": 0.0
+  },
+  {
+   "name": "plan_fit",
+   "flips_on": 2,
+   "delta_on": 1.0
+  },
+  {
+   "name": "core_fit",
+   "flips_on": 3,
+   "delta_on": -3.0
+  }
+ ],
+ "sweep": [
+  {
+   "item_fit": 0.0,
+   "top1_off": 10.833333333333334,
+   "top1_on": 17.0,
+   "last_on": 3.0
+  },
+  {
+   "item_fit": 0.05,
+   "top1_off": 11.5,
+   "top1_on": 18.0,
+   "last_on": 3.0
+  },
+  {
+   "item_fit": 0.1,
+   "top1_off": 11.5,
+   "top1_on": 18.0,
+   "last_on": 3.0
+  },
+  {
+   "item_fit": 0.15,
+   "top1_off": 11.5,
+   "top1_on": 18.0,
+   "last_on": 3.0
+  },
+  {
+   "item_fit": 0.2,
+   "top1_off": 11.5,
+   "top1_on": 18.0,
+   "last_on": 3.0
+  },
+  {
+   "item_fit": 0.25,
+   "top1_off": 11.5,
+   "top1_on": 18.0,
+   "last_on": 3.0
+  },
+  {
+   "item_fit": 0.3,
+   "top1_off": 11.5,
+   "top1_on": 18.0,
+   "last_on": 3.0
+  },
+  {
+   "item_fit": 0.35,
+   "top1_off": 10.5,
+   "top1_on": 18.0,
+   "last_on": 3.0
+  },
+  {
+   "item_fit": 0.4,
+   "top1_off": 10.5,
+   "top1_on": 19.0,
+   "last_on": 3.0
+  }
+ ],
+ "loo": [
+  {
+   "video": "minh_01",
+   "best_item_fit": 0.4,
+   "held": 2.5,
+   "current": 2.5
+  },
+  {
+   "video": "minh_02",
+   "best_item_fit": 0.25,
+   "held": 1.0,
+   "current": 1.0
+  },
+  {
+   "video": "minh_03",
+   "best_item_fit": 0.4,
+   "held": 3.0,
+   "current": 3.0
+  },
+  {
+   "video": "minh_04",
+   "best_item_fit": 0.4,
+   "held": 1.5,
+   "current": 1.5
+  },
+  {
+   "video": "minh_05",
+   "best_item_fit": 0.4,
+   "held": 2.0,
+   "current": 2.0
+  },
+  {
+   "video": "minh_06",
+   "best_item_fit": 0.4,
+   "held": 2.0,
+   "current": 2.0
+  },
+  {
+   "video": "minh_07",
+   "best_item_fit": 0.4,
+   "held": 1.0,
+   "current": 1.0
+  },
+  {
+   "video": "minh_08",
+   "best_item_fit": 0.4,
+   "held": 2.0,
+   "current": 2.0
+  },
+  {
+   "video": "dat_01",
+   "best_item_fit": 0.4,
+   "held": 3.0,
+   "current": 3.0
+  }
+ ],
+ "loo_total": {
+  "held": 18.0,
+  "current": 18.0
+ }
+}
