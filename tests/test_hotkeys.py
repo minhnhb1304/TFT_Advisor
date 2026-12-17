@@ -121,7 +121,6 @@ def test_shipped_settings_parse_cleanly() -> None:
     assert set(ok) == {
         "toggle_visibility",
         "toggle_click_through",
-        "force_refresh",
         "toggle_detail",
         "quit",
     }

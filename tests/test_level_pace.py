@@ -137,3 +137,9 @@ def test_unread_level_is_not_slow_pace() -> None:
     assert TempoFitScorer(CONFIG).pace_urgency(state("3-2", 1))[0] > 0
     advice = rules_engine.EconomyRules._level_advice(unread)
     assert advice.message.kind == "advice_level_unread"
+
+
+def test_reach_round_uses_given_table():
+    """B12: bang len cap truyen vao (config da nap) thang bang mac dinh."""
+    assert level_pace.reach_round(5, "fast", [(2, 1, 5)]) == (2, 1)
+    assert level_pace.reach_round(5, "fast") == level_pace.reach_round(5)

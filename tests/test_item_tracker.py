@@ -134,3 +134,25 @@ def test_partial_read_is_marked_so_reasons_skip_item_counts():
     full = ItemTracker(FakeReader([unit("DA_GuinsoosRageblade")]))
     full.observe(None, 0.0)
     assert "items_partial" not in full.apply(GameState()).unread
+
+
+def test_bench_unknown_slots_count_as_uncertain():
+    """A9: o do tren thanh do co do nhung khong nhan ra -> uncertain (items_partial)."""
+    tracker = ItemTracker(FakeReader([unit("DA_InfinityEdge")]), bench=lambda image: [],
+                          bench_unknown=lambda: 2)
+    tracker.observe(None, 0.0)
+    assert tracker.uncertain == 2
+
+
+def test_bench_read_counts_unknown_slots():
+    import numpy as np
+
+    from src.vision.bench_items import bench_read
+
+    class NoMatch:
+        def classify(self, cell):
+            return None, 0.0, 0.0, ()
+
+    frame = np.random.default_rng(0).integers(0, 255, (1080, 1920, 3), dtype=np.uint8)
+    names, unknown = bench_read(frame, NoMatch())
+    assert names == [] and unknown > 0

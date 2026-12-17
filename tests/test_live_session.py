@@ -775,3 +775,23 @@ def test_unpaged_panel_is_not_read_while_waiting():
     reroll.present = False
     feed(s, 0.0, 3, step=4.0)
     assert cards.trait_calls == 0
+
+
+def test_emit_key_changes_with_traits_items_augments():
+    """A11: chi doi trait/do/loi (cung gold/level/the) van ra goi y moi."""
+    from types import SimpleNamespace
+
+    from src.live.session import LiveSession
+
+    def key(**kw):
+        base = dict(gold=10, level=5, hp=100, xp=0, stage="3-2", active_traits={},
+                    completed_items=[], item_components=[], augments=[])
+        base.update(kw)
+        return LiveSession._emit_key([], SimpleNamespace(**base))
+
+    base = key()
+    assert key(active_traits={"Vanguard": 2}) != base
+    assert key(completed_items=["DA_InfinityEdge"]) != base
+    assert key(item_components=["DA_Component_RecurveBow"]) != base
+    assert key(augments=["DA_X"]) != base
+    assert key() == base

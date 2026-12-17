@@ -15,6 +15,7 @@ CO THAT thay vi mot bang tra cuu tu bia ra.
 from __future__ import annotations
 
 import json
+import logging
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -87,6 +88,8 @@ def trait_breakpoints() -> dict[str, int]:
     try:
         raw = json.loads(TRAIT_BREAKPOINTS_FILE.read_text(encoding="utf-8")).get("first_breakpoint") or {}
     except (OSError, ValueError):
+        # lru_cache -> chi canh bao mot lan: moi trait se bi coi la 2 tuong
+        logging.getLogger(__name__).warning("không đọc được %s: mọi tộc dùng ngưỡng mặc định", TRAIT_BREAKPOINTS_FILE)
         return {}
     return {trait_key(api): int(n) for api, n in raw.items()}
 

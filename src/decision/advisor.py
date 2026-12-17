@@ -14,6 +14,7 @@ duoc goi trong khoi try rieng va that bai thi bi bo qua co ghi nhan.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import logging
 from typing import Any, Sequence
 
 from ..eval.scenario_logger import ScenarioLogger
@@ -37,6 +38,16 @@ from .scoring.plan_label import PlanLabelTable
 from .scoring.plan_fit import PlanSettings
 from .scoring.types import ScoringConfig
 
+
+_log = logging.getLogger(__name__)
+_warned_tables: set[str] = set()
+
+
+def _warn_missing_table(key: str, path: Any) -> None:
+    """Bang du lieu thieu -> mot phan cham diem tat im lang; canh bao mot lan moi bang."""
+    if key not in _warned_tables and not path.exists():
+        _warned_tables.add(key)
+        _log.warning("thiếu bảng dữ liệu %s (%s): phần chấm điểm tương ứng bị tắt", key, path)
 
 @dataclass
 class AdviceBundle:
@@ -105,6 +116,8 @@ class Advisor:
             s.path("augment_tiers"),
             s.path("augment_tiers_backup"),
         )
+        for key in ("core_items", "augment_combos", "augment_plan_labels", "augment_item_grants"):
+            _warn_missing_table(key, s.path(key))
         self.augment_advisor = AugmentAdvisor(
             self.features, self.stats, config,
             core_table=CoreTable.load(s.path("core_items"), s.path("item_recipes")),

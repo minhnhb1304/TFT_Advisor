@@ -19,7 +19,6 @@ from typing import Any, Callable, Sequence
 
 from ..decision.ideas import OWNER_PREFIX, line as idea_line
 from ..decision.margin import with_subject
-from ..decision.scoring.plan_fit import ECON_SCARCE_TEXT
 from ..knowledge import vi_names
 from .bands import CLOSE, Band, is_clear_lead, thresholds
 
@@ -130,7 +129,7 @@ class StripVM:
 
     @property
     def line(self) -> str:
-        return (f"{self.stage}  ·  Cấp {self.level} ({self.xp} XP)  ·  {self.gold} vàng  "
+        return (f"{self.stage}  ·  Cấp {self.level} ({self.xp} kinh nghiệm)  ·  {self.gold} vàng  "
                 f"·  Máu {self.hp}  ·  chuỗi {self.streak}")
 
 
@@ -459,26 +458,29 @@ def plan_strip(strip: StripVM, plan_key: str | None) -> StripVM:
 
 
 def without_strip_scarce(slots: Sequence[SlotVM], strip: StripVM) -> list[SlotVM]:
-    """Cau "Chua co loi kinh te, 4-2..." (econ_scarce_42) chi hien MOT cho (nguoi dung 2026-12-17, D1).
+    """Y da len dai chung chi hien MOT cho, khong lap lai o cot huong (nguoi dung 2026-12-17, D1; tong quat hoa).
 
-    `with_plan_reasons` dua lai cau nay vao cot (qua plan_fit) du no da len dai chung. So voi dai DANG HIEN
-    (sau `plan_strip`): dong tran -> bo o moi cot; dong "Ô 1, Ô 3: ..." -> chi bo o cac o do.
+    `with_plan_reasons` dua lai cac y (vd econ_scarce_42) vao cot du chung da len dai. So voi dai DANG HIEN
+    (sau `plan_strip`): dong tran -> bo o moi cot; dong "Ô 1, Ô 3: ..." -> chi bo o cac o do. So khop ca
+    y tran lan y co tien to "Ô …: ". Chi bo y TRUNG HET cau, giu MAX_REASONS o cho khac.
     """
-    owners: set[int] | None = set()
+    owners_of: dict[str, set[int] | None] = {}       # y -> cac o (None = moi o)
     for text in strip.shared:
         text = str(text)
         found = OWNER_PREFIX.match(text)
         body = text[found.end():] if found else text
-        if body != ECON_SCARCE_TEXT:
-            continue
         if not found:
-            owners = None
-            break
-        owners |= {int(n) - 1 for n in re.findall(r"\d+", found.group(1))}
-    if owners is not None and not owners:
+            owners_of[body] = None
+        elif owners_of.get(body, set()) is not None:
+            owners_of[body] = owners_of.get(body, set()) | {int(n) - 1 for n in re.findall(r"\d+", found.group(1))}
+    if not owners_of:
         return list(slots)
-    return [replace(s, reasons=[r for r in s.reasons if r != ECON_SCARCE_TEXT])
-            if owners is None or s.slot in owners else s for s in slots]
+
+    def kept(slot: SlotVM, reason: str) -> bool:
+        owners = owners_of.get(reason, False)
+        return owners is False or (owners is not None and slot.slot not in owners)
+
+    return [replace(s, reasons=[r for r in s.reasons if kept(s, r)]) for s in slots]
 
 
 NOTE_PREFIX = re.compile(r"^(?:Đổi|Chọn) ô (\d+) \([^)]*\): ")

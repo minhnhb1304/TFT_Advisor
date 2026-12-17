@@ -141,3 +141,16 @@ def test_cell_under_another_units_bar_is_skipped(icon_dir):
     units = UnitItemReader(icon_dir, icon_dir / "none").read(image)
     top = next(u for u in units if u.bar.y == 500)
     assert len(top.cells) < 3
+
+
+def test_missing_icon_dir_warns_once(tmp_path, caplog):
+    """A10: khong co mau icon -> canh bao (mot lan), khong im lang."""
+    import logging
+
+    from src.vision import unit_items
+
+    unit_items._warned_no_templates = False
+    with caplog.at_level(logging.WARNING):
+        unit_items.UnitItemReader(tmp_path / "none", tmp_path / "none2")
+        unit_items.UnitItemReader(tmp_path / "none", tmp_path / "none2")
+    assert len([r for r in caplog.records if "mau icon" in r.message]) == 1

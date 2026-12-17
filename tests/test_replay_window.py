@@ -643,6 +643,15 @@ def test_scarce_line_shows_once_when_already_on_the_strip():
     assert without_strip_scarce(slots, StripVM(shared=["khác"])) == slots
 
 
+def test_any_idea_on_the_strip_is_not_repeated_in_columns():
+    """S3: tong quat hoa D1 - y bat ky da len dai (ke ca "Ô N: ...") khong lap lai o cot cua o do."""
+    from src.replay.viewmodel import SlotVM, StripVM, without_strip_scarce
+
+    slots = [SlotVM(i, n, api_name=n, reasons=["Y chung", "Y rieng"]) for i, n in enumerate("ABC")]
+    out = without_strip_scarce(slots, StripVM(shared=["Y chung", "Ô 1, Ô 3: Y rieng"]))
+    assert [s.reasons for s in out] == [[], ["Y rieng"], []]
+
+
 def test_note_drops_slot_prefix_only_under_its_headline():
     """D2 (nguoi dung 2026-12-17): tieu de "ĐỔI Ô 1 · X" ngay tren -> ghi chu bo "Đổi ô 1 (X): "; o khac giu."""
     from src.replay.viewmodel import VerdictVM, note_under_headline

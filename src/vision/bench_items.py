@@ -50,4 +50,11 @@ def read_bench(frame: np.ndarray, reader: UnitItemReader) -> list[BenchSlot]:
 
 def bench_items(frame: np.ndarray, reader: UnitItemReader) -> list[str]:
     """Cac mon doc chac duoc tren thanh do (bo o trong va o khong chac)."""
-    return [s.api_name for s in read_bench(frame, reader) if s.api_name]
+    return bench_read(frame, reader)[0]
+
+
+def bench_read(frame: np.ndarray, reader: UnitItemReader) -> tuple[list[str], int]:
+    """(mon doc chac, so o co do nhung khong nhan ra) - o khong nhan ra duoc dem de bao 'doc thieu'."""
+    slots = read_bench(frame, reader)
+    return ([s.api_name for s in slots if s.api_name],
+            sum(1 for s in slots if not s.empty and not s.api_name))

@@ -745,11 +745,9 @@ def main(argv: list[str] | None = None) -> int:
         if Path(args.features).exists()
         else FeatureTable.empty()
     )
-    config = (
-        ScoringConfig.load(args.weights)
-        if Path(args.weights).exists()
-        else ScoringConfig.default()
-    )
+    if not Path(args.weights).exists():
+        raise FileNotFoundError(f"thiếu {args.weights}: không dùng trọng số mặc định cũ trong code")
+    config = ScoringConfig.load(args.weights)
     advisor = AugmentAdvisor(
         features, default_provider(args.stats_csv, args.tiers), config
     )

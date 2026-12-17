@@ -46,6 +46,8 @@ class ItemTracker:
     in_combat: Callable[[Any], bool] | None = None
     # Thanh do chua lap o mep trai: image -> [apiName].
     bench: Callable[[Any], list[str]] | None = None
+    # So o do tren thanh do co do nhung khong nhan ra, cua lan `bench` vua goi (de bao items_partial).
+    bench_unknown: Callable[[], int] | None = None
     completed: list[str] = field(default_factory=list)
     components: list[str] = field(default_factory=list)
     uncertain: int = 0
@@ -81,6 +83,8 @@ class ItemTracker:
             self.last_ms = (time.perf_counter() - t0) * 1000.0
         completed, components = held_items(units, bench)
         uncertain = sum(1 for u in units for c in u.cells if c.api_name is None)
+        if self.bench_unknown is not None and self.bench is not None:
+            uncertain += self.bench_unknown()
         self._reads = [r for r in self._reads if r[0] >= t - self.window_s]
         self._reads.append((t, completed, components, uncertain))
         _, self.completed, self.components, self.uncertain = max(
@@ -109,10 +113,16 @@ def default_item_tracker(root: Any = ".") -> ItemTracker:
     """Bo doc that: icon CDragon + mau cat tu game (neu da co)."""
     from pathlib import Path  # noqa: PLC0415
 
-    from ..vision.bench_items import bench_items  # noqa: PLC0415
+    from ..vision.bench_items import bench_read  # noqa: PLC0415
     from ..vision.unit_items import UnitItemReader, find_health_bars  # noqa: PLC0415
 
     base = Path(root)
     reader = UnitItemReader(base / "data/item_icons", base / "data/item_templates")
+    last_unknown = [0]
+
+    def bench(image: Any) -> list[str]:
+        names, last_unknown[0] = bench_read(image, reader)
+        return names
+
     return ItemTracker(reader, in_combat=lambda image: bool(find_health_bars(image, own=False)),
-                       bench=lambda image: bench_items(image, reader))
+                       bench=bench, bench_unknown=lambda: last_unknown[0])

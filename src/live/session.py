@@ -507,4 +507,8 @@ class LiveSession:
         return (
             tuple(tuple(c.api_names) for c in cards),
             state.gold, state.level, state.hp, state.xp, state.stage,
+            # Chi doi trait/do/loi cung phai ra goi y moi (truoc day bi dedup nuot).
+            tuple(sorted(state.active_traits.items())),
+            tuple(sorted(state.completed_items)), tuple(sorted(state.item_components)),
+            tuple(sorted(state.augments)),
         )

@@ -292,3 +292,12 @@ def test_anvil_is_slightly_more_than_any_component():
     anvil = fit("ANV", feat("ANV", ["Anvil"]), state, "reroll")
     assert anyc.detail["bonus"] == 0.5
     assert anvil.detail["bonus"] == pytest.approx(0.65)
+
+
+def test_anvil_without_any_needed_piece_has_no_empty_slot_reason():
+    """S1: khong con manh nao de chon -> khong duoc ra cau "Loi cho , tuong chu luc dang can"."""
+    t = table(comp("a", "reroll", "X", "AD", [GUINSOO]))
+    fit = CoreFit(t, SETTINGS)
+    state = GameState(stage="2-1", completed_items=[GUINSOO])
+    out = fit("ANV", feat("ANV", ["Anvil"]), state, "reroll")
+    assert "Lõi cho ," not in (out.reason.text if hasattr(out.reason, "text") else str(out.reason))

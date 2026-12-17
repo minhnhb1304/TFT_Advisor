@@ -181,8 +181,11 @@ def main(argv: list[str] | None = None) -> int:
             record["item_ms"] = round(item_ms, 1)
             record["items_read"] = len(tracker.completed) + len(tracker.components)
         if record["type"] != "Idle" or new_hud or new_items or "gemini_calls" in record:
-            log.write(json.dumps(record, ensure_ascii=False) + "\n")
-            log.flush()
+            try:
+                log.write(json.dumps(record, ensure_ascii=False) + "\n")
+                log.flush()
+            except ValueError:                       # log da dong luc tat app -> bo qua
+                pass
         bridge.event.emit(event, bool(session.screen_visible))
 
     loop = AnalysisLoop(source, session, on_event, fps=args.fps)
@@ -225,9 +228,10 @@ def main(argv: list[str] | None = None) -> int:
         QtCore.QTimer.singleShot(int(args.after * 1000), shoot)
 
     code = app.exec()
-    loop.stop()
+    stopped = loop.stop()                                # join co gioi han (10 s)
     source.stop()
-    log.close()
+    if stopped:                                      # luong con chay -> de OS dong file, tranh I/O on closed file
+        log.close()
     hud = sorted(stats["hud_ms"])
     hud_txt = f" · đọc HUD trung vị {hud[len(hud) // 2]:.0f} ms ({len(hud)} lần)" if hud else ""
     print(f"Log độ trễ: {log_path} · {loop.steps} lần phân tích · {stats['advice']} lần khuyên"

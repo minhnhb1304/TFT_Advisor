@@ -147,6 +147,7 @@
    "board_damage_mismatch_mild",
    "board_damage_unknown",
    "board_trait_none",
+   "core_main_carry_needs",
    "econ_late",
    "econ_minor_late",
    "edge_trade_board_fit",
@@ -3886,119 +3887,10 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 56,
-   "augments": [
-    {
-     "api": "DA_CaretakersFavor",
-     "name": "Chúc Phúc Của Bụt",
-     "n": 8
-    },
-    {
-     "api": "DA_ComponentBuffet",
-     "name": "Đại Tiệc Trang Bị",
-     "n": 8
-    },
-    {
-     "api": "DA_Expedition",
-     "name": "Cuộc Viễn Chinh",
-     "n": 8
-    },
-    {
-     "api": "DA_IronAssets",
-     "name": "Kho Báu Sắt",
-     "n": 8
-    },
-    {
-     "api": "DA_LivingForge",
-     "name": "Chế Tạo Tại Chỗ",
-     "n": 8
-    },
-    {
-     "api": "DA_NestingAnvils",
-     "name": "Gói Trang Bị Bất Ngờ",
-     "n": 8
-    },
-    {
-     "api": "DA_NestingAnvilsPlus",
-     "name": "Gói Trang Bị Bất Ngờ+",
-     "n": 8
-    }
-   ],
-   "texts": 1,
-   "samples": [
-    {
-     "id": "core_main_carry_needs|DA_Expedition|3-2|fast9|giau|none",
-     "kind": "core_main_carry_needs",
-     "api": "DA_Expedition",
-     "stage": "3-2",
-     "plan": "fast9",
-     "profile": "giau",
-     "held": "none",
-     "text": "Lõi cho , tướng chủ lực đang cần",
-     "name": "Cuộc Viễn Chinh",
-     "hash": "6b756df0c552"
-    },
-    {
-     "id": "core_main_carry_needs|DA_IronAssets|3-2|fast9|giau|none",
-     "kind": "core_main_carry_needs",
-     "api": "DA_IronAssets",
-     "stage": "3-2",
-     "plan": "fast9",
-     "profile": "giau",
-     "held": "none",
-     "text": "Lõi cho , tướng chủ lực đang cần",
-     "name": "Kho Báu Sắt",
-     "hash": "6b756df0c552"
-    },
-    {
-     "id": "core_main_carry_needs|DA_NestingAnvils|3-2|fast9|giau|none",
-     "kind": "core_main_carry_needs",
-     "api": "DA_NestingAnvils",
-     "stage": "3-2",
-     "plan": "fast9",
-     "profile": "giau",
-     "held": "none",
-     "text": "Lõi cho , tướng chủ lực đang cần",
-     "name": "Gói Trang Bị Bất Ngờ",
-     "hash": "6b756df0c552"
-    },
-    {
-     "id": "core_main_carry_needs|DA_NestingAnvilsPlus|3-2|fast9|giau|none",
-     "kind": "core_main_carry_needs",
-     "api": "DA_NestingAnvilsPlus",
-     "stage": "3-2",
-     "plan": "fast9",
-     "profile": "giau",
-     "held": "none",
-     "text": "Lõi cho , tướng chủ lực đang cần",
-     "name": "Gói Trang Bị Bất Ngờ+",
-     "hash": "6b756df0c552"
-    },
-    {
-     "id": "core_main_carry_needs|DA_CaretakersFavor|3-2|fast9|giau|none",
-     "kind": "core_main_carry_needs",
-     "api": "DA_CaretakersFavor",
-     "stage": "3-2",
-     "plan": "fast9",
-     "profile": "giau",
-     "held": "none",
-     "text": "Lõi cho , tướng chủ lực đang cần",
-     "name": "Chúc Phúc Của Bụt",
-     "hash": "6b756df0c552"
-    },
-    {
-     "id": "core_main_carry_needs|DA_ComponentBuffet|3-2|fast9|giau|none",
-     "kind": "core_main_carry_needs",
-     "api": "DA_ComponentBuffet",
-     "stage": "3-2",
-     "plan": "fast9",
-     "profile": "giau",
-     "held": "none",
-     "text": "Lõi cho , tướng chủ lực đang cần",
-     "name": "Đại Tiệc Trang Bị",
-     "hash": "6b756df0c552"
-    }
-   ]
+   "rows": 0,
+   "augments": [],
+   "texts": 0,
+   "samples": []
   },
   "core_missing_piece": {
    "criteria": [
@@ -4286,7 +4178,7 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 31312,
+   "rows": 31368,
    "augments": [
     {
      "api": "DA_18_BlossomTraitAugment",
@@ -5434,8 +5326,23 @@
      "n": 8
     },
     {
+     "api": "DA_CaretakersFavor",
+     "name": "Chúc Phúc Của Bụt",
+     "n": 8
+    },
+    {
+     "api": "DA_ComponentBuffet",
+     "name": "Đại Tiệc Trang Bị",
+     "n": 8
+    },
+    {
      "api": "DA_ComponentQuest",
      "name": "Nhiệm Vụ Trang Bị",
+     "n": 8
+    },
+    {
+     "api": "DA_Expedition",
+     "name": "Cuộc Viễn Chinh",
      "n": 8
     },
     {
@@ -5444,8 +5351,28 @@
      "n": 8
     },
     {
+     "api": "DA_IronAssets",
+     "name": "Kho Báu Sắt",
+     "n": 8
+    },
+    {
+     "api": "DA_LivingForge",
+     "name": "Chế Tạo Tại Chỗ",
+     "n": 8
+    },
+    {
      "api": "DA_Min_Max",
      "name": "Tối Đa Hóa",
+     "n": 8
+    },
+    {
+     "api": "DA_NestingAnvils",
+     "name": "Gói Trang Bị Bất Ngờ",
+     "n": 8
+    },
+    {
+     "api": "DA_NestingAnvilsPlus",
+     "name": "Gói Trang Bị Bất Ngờ+",
      "n": 8
     },
     {

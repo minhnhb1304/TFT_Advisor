@@ -51,7 +51,8 @@ class VideoClockSource:
         self._t0 = time.perf_counter()
 
     def stop(self) -> None:
-        self.cap.release()
+        with self._lock:                              # khong release giua luc latest() dang doc
+            self.cap.release()
 
     def latest(self) -> tuple[int, Frame | None]:
         """Doc tuan tu toi thoi diem dong ho chi, bo qua khung trung gian (grab)."""
@@ -93,10 +94,13 @@ class AnalysisLoop:
         self._thread = threading.Thread(target=self._run, name="analysis", daemon=True)
         self._thread.start()
 
-    def stop(self, timeout: float = 2.0) -> None:
+    def stop(self, timeout: float = 10.0) -> bool:
+        """Dung luong phan tich; tra True neu luong da thoat han (join co gioi han)."""
         self._stop.set()
         if self._thread is not None:
             self._thread.join(timeout)
+            return not self._thread.is_alive()
+        return True
 
     def _run(self) -> None:
         last_seq = -1

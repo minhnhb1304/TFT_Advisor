@@ -79,6 +79,9 @@ class ItemFitScorer:
         # Bang so luong/thoi diem do da duyet (data/augment_item_grants.json). Loi co trong bang: v = luong do
         # sau he so tre / muc chuan theo bac (src/knowledge/item_grants.py); loi ngoai bang: cach cu ben duoi.
         self.grants = grants
+        # Nhip len cap lay tu config da nap (cung nguon voi TempoFit); thieu -> bang trong config mac dinh.
+        raw_ups = (config.tune("tempo_fit").get("level_ups") or {}).get("fast")
+        self.level_ups = level_pace.parse(raw_ups) if raw_ups else None
         self.amount = {**DEFAULT_AMOUNT, **{k: float(v) for k, v in (tune.get("grant_amount") or {}).items()}}
         self.usability = {**DEFAULT_USABILITY, **{k: float(v) for k, v in (tune.get("usability") or {}).items()}}
         # Luong do (quy ra manh, da nhan q) de v = 1: mot do ghep hoac hai manh.
@@ -115,7 +118,7 @@ class ItemFitScorer:
 
         def level_delay(level: int) -> int | None:
             # Nhom "cap": nhan khi len `level` theo nhip Fast (bang level_ups); khong co moc -> khong nhan.
-            at = level_pace.reach_round(level, "fast")
+            at = level_pace.reach_round(level, "fast", self.level_ups)
             if at is None:
                 return None
             return max(0, item_grants.pick_index(at, rules) - item_grants.pick_index(pick, rules))

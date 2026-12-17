@@ -102,9 +102,10 @@ def level_up_at(stage_number: int, round_number: int, profile: str = DEFAULT_PRO
     return None
 
 
-def reach_round(level: int, profile: str = DEFAULT_PROFILE) -> tuple[int, int] | None:
+def reach_round(level: int, profile: str = DEFAULT_PROFILE,
+                table: Sequence[Sequence[int]] | None = None) -> tuple[int, int] | None:
     """Vong chuan ma nguoi choi len toi `level` (None neu bang khong co moc do)."""
-    for s, r, lv in shipped_level_ups()[profile]:
+    for s, r, lv in _table(profile, table):
         if lv == level:
             return (s, r)
     return None

@@ -203,7 +203,7 @@ class CoreFit:
                 part = component_key(grant)
                 value = bonus_by_part.get(part, (0.0, []))[0]
                 why = vi_names.item(part)
-            if value > best:
+            if value > best and why:                       # why rong (khong co manh de chon) -> khong co y de noi
                 ghep = bonus_by_part.get(part, (0.0, []))[1] if part else []
                 best = value
                 # Khong mo dau "Hop <huong>:" - y dau cua plan_fit da noi, tranh lap hai lan tren mot the.

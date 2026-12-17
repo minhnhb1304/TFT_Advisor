@@ -67,7 +67,6 @@ DEFAULTS: dict[str, Any] = {
     "hotkeys": {
         "toggle_visibility": "F1",
         "toggle_click_through": "F2",
-        "force_refresh": "F3",
         "toggle_detail": "F4",
         "quit": "Ctrl+Q",
     },

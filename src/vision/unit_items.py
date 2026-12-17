@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
+import logging
 from typing import Iterable
 
 import cv2
@@ -196,6 +197,18 @@ def _features(img: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return _unit(x), _unit(x[: MATCH_SIZE * 3 // 5])
 
 
+_warned_no_templates = False
+
+
+def _warn_no_templates(icon_dir: Path | str) -> None:
+    """Khong co mau icon (thieu data/item_icons) -> moi mon doc ra 'khong ro'; canh bao mot lan."""
+    global _warned_no_templates
+    if not _warned_no_templates:
+        _warned_no_templates = True
+        logging.getLogger(__name__).warning(
+            "khong co mau icon do nao trong %s -> moi mon se doc la khong ro; chay scripts/fetch_item_icons.py", icon_dir)
+
+
 class UnitItemReader:
     """Tim thanh mau -> tim o icon -> phan loai tung o."""
 
@@ -222,6 +235,8 @@ class UnitItemReader:
                 img = cv2.imread(str(path))
                 if img is not None:
                     self.templates.setdefault(name, []).append(_features(img[1:-1, 1:-1]))
+        if not self.templates:
+            _warn_no_templates(icon_dir)
 
     def classify(self, cell: np.ndarray) -> tuple[str | None, float, float, tuple[tuple[str, float], ...]]:
         """(apiName | None, diem, khoang cach voi ung vien thu hai, top-3)."""
