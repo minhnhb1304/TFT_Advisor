@@ -28,6 +28,26 @@ const cycleTheme = () => {
   lsSet("replay-theme", n); applyMode(n);
 };
 
+// ---- bo doc the (OCR / OCR + Gemini / Gemini), nho lua chon o localStorage ----
+const READER_NAMES = { ocr: "OCR", hybrid: "OCR + Gemini", gemini: "Gemini" };
+async function initReader(noVideo) {
+  const sel = $("selReader");
+  let info;
+  try { info = await j("api/readers"); } catch (e) { sel.hidden = true; return; }
+  for (const o of sel.options) {
+    if (o.value !== "ocr" && !info.gemini) { o.disabled = true; o.title = "chưa có GEMINI_API_KEY"; }
+  }
+  if (!info.gemini) sel.title = "Gemini: chưa có GEMINI_API_KEY";
+  const saved = lsGet("replay-reader");
+  sel.value = noVideo && saved && saved !== info.current && [...sel.options].some((o) => o.value === saved && !o.disabled) ? saved : info.current;
+  if (sel.value !== info.current) await j("api/reader", { card_reader: sel.value }).catch(() => { sel.value = info.current; });
+}
+async function changeReader() {
+  const sel = $("selReader");
+  try { await j("api/reader", { card_reader: sel.value }); lsSet("replay-reader", sel.value); S.videoId = null; poll(); }
+  catch (e) { $("pillT").textContent = e.message; sel.value = S.game ? S.game.card_reader : sel.value; }
+}
+
 // ---- trang thai (pill o header) ----
 function renderPill(st) {
   const g = S.game, p = $("pill");
@@ -43,7 +63,7 @@ function renderPill(st) {
   }
   p.className = "pill " + cls;
   $("pillT").textContent = txt || "Chưa mở video";
-  p.title = st.message || "";
+  p.title = (st.message || "") + (g && g.card_reader ? ` · đọc thẻ: ${READER_NAMES[g.card_reader] || g.card_reader}` : "");
   document.querySelectorAll("#bReread").forEach((b) => { b.disabled = !g || st.phase === "scanning" || st.phase === "analyzing"; });
 }
 
@@ -94,7 +114,7 @@ async function openDialog() {
 async function openVideo(path) {
   if (!path) return;
   $("dmsg").textContent = "";
-  try { await j("api/open", { path }); $("dlgOpen").close(); $("vpath").value = ""; S.videoId = null; poll(); }
+  try { await j("api/open", { path, card_reader: $("selReader").value }); $("dlgOpen").close(); $("vpath").value = ""; S.videoId = null; poll(); }
   catch (e) { $("dmsg").textContent = e.message; }
 }
 async function reread() {
@@ -160,6 +180,7 @@ function wire() {
   $("vlist").onclick = (e) => { const b = e.target.closest("button[data-p]"); if (b && b.dataset.p) openVideo(b.dataset.p); };
   $("bTheme").onclick = cycleTheme;
   $("bReread").onclick = reread;
+  $("selReader").onchange = changeReader;
   $("bMore").onclick = (e) => { e.stopPropagation(); setMenu(!menuOpen(), true); };
   document.addEventListener("click", () => setMenu(false));
   $("menu").addEventListener("keydown", menuKey);
@@ -187,6 +208,7 @@ async function main() {
   applyMode(document.documentElement.dataset.mode || "system");
   S.overlay = lsGet("replay-overlay") === "off" ? "off" : "compact";
   await poll();
+  await initReader(!S.status.video);
   const v = vid();
   if (!S.status.video) openDialog();
   // tham so thu nghiem: ?t=666 (giay) ?plan=fast8 ?detail=1 ?audit=1 ?overlay=off ?guess=1 ?pick=2

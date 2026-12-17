@@ -390,3 +390,35 @@ def test_icon_falls_back_to_web_icon_dir(tmp_path):
         assert svc.icon("DA_C") is None
     finally:
         svc.stop()
+
+
+def test_cache_is_kept_per_reader(tmp_path, video):
+    svc, calls, sessions = make(tmp_path, gemini_available=lambda: True)
+    try:
+        svc.open(video)
+        svc.wait_idle()
+        ocr_cache = svc.cache_path(svc._video)
+        assert len(calls) == 1 and len(sessions) == 1
+        svc.set_reader("hybrid")                                   # chua co cache hybrid: phan tich lai
+        svc.wait_idle()
+        assert len(calls) == 2 and svc.game()["card_reader"] == "hybrid"
+        hybrid_cache = svc.cache_path(svc._video)
+        assert hybrid_cache != ocr_cache and ocr_cache.exists() and hybrid_cache.exists()
+        svc.set_reader("ocr")                                      # quay lai: nap cache ocr, khong quet
+        svc.wait_idle()
+        assert len(calls) == 2 and len(sessions) == 2
+        assert svc.game()["card_reader"] == "ocr" and "cache" in svc.status()["message"]
+    finally:
+        svc.stop()
+
+
+def test_reader_validation(tmp_path, video):
+    svc, _, _ = make(tmp_path, gemini_available=lambda: False)
+    try:
+        with pytest.raises(ValueError, match="không hợp lệ"):
+            svc.open(video, "magic")
+        with pytest.raises(ValueError, match="GEMINI_API_KEY"):
+            svc.set_reader("hybrid")
+        assert svc.set_reader("ocr") is None and svc.readers_json()["gemini"] is False
+    finally:
+        svc.stop()

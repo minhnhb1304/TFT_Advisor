@@ -43,6 +43,15 @@ VIDEO_DIRS = (Path("D:/workspace/tft_record"), Path("D:/tft_records"))
 # Codec trinh duyet phat duoc (fourcc cua cv2, chu thuong).
 BROWSER_CODECS = ("h264", "avc1", "avc3", "x264", "vp09", "vp80", "vp90", "av01")
 RECENT_MAX = 12
+CARD_READERS = ("ocr", "hybrid", "gemini")
+
+
+def has_gemini_key() -> bool:
+    """Co GEMINI_API_KEY / GOOGLE_API_KEY (bien moi truong hoac .env)? Khong bao gio tra gia tri key."""
+    from ..utils.env import describe, load_env  # noqa: PLC0415
+
+    load_env()
+    return any(describe(("GEMINI_API_KEY", "GOOGLE_API_KEY")).values())
 
 Scanner = Callable[[str, Callable[[float, str], None], Callable[[], bool]], list]
 SessionFactory = Callable[[str, "str | None"], Any]
@@ -122,15 +131,17 @@ def probe(path: str | Path, patch: str | None = None) -> VideoInfo:
 class ReplayService:
     """Mot video tai mot thoi diem. Moi viec nang chay trong luong lam viec."""
 
-    def __init__(self, *, regions_path: str | Path = "config/screen_regions.yaml", card_reader: str = "hybrid",
+    def __init__(self, *, regions_path: str | Path = "config/screen_regions.yaml", card_reader: str = "ocr",
                  analysis_fps: float = 5.0, patch: str | None = "auto", cache_dir: str | Path = CACHE_DIR,
                  label_dir: str | Path = DEFAULT_LABEL_DIR, icon_dir: str | Path = ICON_DIR,
                  web_icon_dir: str | Path | None = WEB_ICON_DIR,
                  video_dirs: tuple[Path, ...] = VIDEO_DIRS,
-                 session_factory: SessionFactory | None = None, scanner: Scanner | None = None) -> None:
+                 session_factory: SessionFactory | None = None, scanner: Scanner | None = None,
+                 gemini_available: Callable[[], bool] | None = None) -> None:
         self.regions = ScreenRegions.load(ROOT / regions_path if not Path(regions_path).is_absolute()
                                           else regions_path)
         self.card_reader = card_reader
+        self._gemini_available = gemini_available or has_gemini_key
         self.analysis_fps = analysis_fps
         self.patch_mode = patch
         self.cache_dir = Path(cache_dir)
@@ -142,7 +153,7 @@ class ReplayService:
         self.video_dirs = tuple(Path(d) for d in video_dirs)
         self._session_factory = session_factory or self._default_session
         self._scanner = scanner or self._default_scan
-        self._sessions: dict[str | None, Any] = {}
+        self._sessions: dict[tuple[str | None, str], Any] = {}
         self._lock = threading.RLock()
         self._queue: queue.Queue = queue.Queue()
         self._gen = 0
@@ -158,8 +169,31 @@ class ReplayService:
 
     # -- API cho server (goi tu luong HTTP) -----------------------------------
 
-    def open(self, path: str | Path) -> dict:
-        """Mo video, cap `id`; luong lam viec nap cache hoac quet + phan tich. ValueError neu duong dan sai."""
+    def readers_json(self) -> dict:
+        """Bo doc the hien tai + co key Gemini hay chua (trang tat 2 lua chon Gemini khi chua co)."""
+        return {"current": self.card_reader, "available": list(CARD_READERS), "gemini": self._gemini_available()}
+
+    def _check_reader(self, card_reader: str) -> None:
+        if card_reader not in CARD_READERS:
+            raise ValueError(f"bộ đọc thẻ không hợp lệ: {card_reader!r} (chọn {', '.join(CARD_READERS)})")
+        if card_reader != "ocr" and not self._gemini_available():
+            raise ValueError("chưa có GEMINI_API_KEY")
+
+    def set_reader(self, card_reader: str) -> dict | None:
+        """Doi bo doc the. Dang mo video thi mo lai video do (nap cache cua bo doc moi, khong co thi phan tich);
+        chua mo thi chi nho cho lan mo sau (None). ValueError neu bo doc khong hop le / thieu key."""
+        self._check_reader(card_reader)
+        with self._lock:
+            path = self._video.path if self._video else None
+            if path is None:
+                self.card_reader = card_reader
+        return self.open(path, card_reader) if path is not None else None
+
+    def open(self, path: str | Path, card_reader: str | None = None) -> dict:
+        """Mo video, cap `id`; luong lam viec nap cache hoac quet + phan tich. ValueError neu duong dan
+        sai hoac bo doc khong hop le. `card_reader` doi bo doc cho video nay (va cac video sau)."""
+        if card_reader is not None:
+            self._check_reader(card_reader)
         path = Path(path)
         patch = self._resolve_patch(path)
         info = probe(path, patch)
@@ -172,6 +206,8 @@ class ReplayService:
             self._markers, self._screens = [], []
             self._set_status("scanning", 0, 0, "Đang mở video…")
             gen = self._gen
+            if card_reader is not None:
+                self.card_reader = card_reader
         self._remember_recent(info.path)
         self._queue.put(("open", gen, None))
         return info.to_json()
@@ -284,7 +320,7 @@ class ReplayService:
         return done.wait(timeout)
 
     def cache_path(self, info: VideoInfo) -> Path:
-        return self.cache_dir / f"{info.path.stem}-{info.id}.json"
+        return self.cache_dir / f"{info.path.stem}-{info.id}-{self.card_reader}.json"      # moi bo doc 1 cache
 
     # -- luong lam viec --------------------------------------------------------
 
@@ -488,9 +524,10 @@ class ReplayService:
         return data_patch_for(path.stem)
 
     def _session(self, info: VideoInfo) -> Any:
-        if info.patch not in self._sessions:
-            self._sessions[info.patch] = self._session_factory(str(info.path), info.patch)
-        return self._sessions[info.patch]
+        key = (info.patch, self.card_reader)
+        if key not in self._sessions:
+            self._sessions[key] = self._session_factory(str(info.path), info.patch)
+        return self._sessions[key]
 
     def _default_session(self, video: str, patch: str | None) -> Any:
         from ..knowledge.name_index import NameIndex

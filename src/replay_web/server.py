@@ -126,6 +126,8 @@ class ReplayApp:
             return json_reply(200, game) if game is not None else _err(404, "chưa mở video")
         if path == "/api/videos":
             return json_reply(200, {"videos": self.service.videos()})
+        if path == "/api/readers":
+            return json_reply(200, self.service.readers_json())
         if path == "/api/regions":
             return json_reply(200, self.service.regions_json())
         if path.startswith("/video/"):
@@ -167,11 +169,23 @@ class ReplayApp:
             raw = payload.get("path")
             if not isinstance(raw, str) or not raw.strip():
                 return _err(400, "thiếu `path`")
+            reader = payload.get("card_reader")
+            if reader is not None and not isinstance(reader, str):
+                return _err(400, "`card_reader` phải là chuỗi")
             try:
-                video = self.service.open(raw.strip().strip('"'))
+                video = self.service.open(raw.strip().strip('"'), reader)
             except ValueError as exc:
                 return _err(400, str(exc))
             return json_reply(200, {"ok": True, "video": video})
+        if path == "/api/reader":
+            reader = payload.get("card_reader")
+            if not isinstance(reader, str):
+                return _err(400, "thiếu `card_reader`")
+            try:
+                self.service.set_reader(reader)
+            except ValueError as exc:
+                return _err(400, str(exc))
+            return json_reply(200, {"ok": True, "readers": self.service.readers_json()})
         if path == "/api/reread":
             screen = payload.get("screen")
             if isinstance(screen, bool) or not isinstance(screen, int):

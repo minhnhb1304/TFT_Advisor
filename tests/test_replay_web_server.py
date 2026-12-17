@@ -19,6 +19,7 @@ class FakeService:
         self.video = video
         self.opened: list[str] = []
         self.rereads: list[int] = []
+        self.readers: list[str] = []
         self.rescans = 0
         self.is_open = False
 
@@ -34,12 +35,22 @@ class FakeService:
     def regions_json(self):
         return {"size": [1920, 1080], "card_text": [{"x": 0.2, "y": 0.4, "w": 0.1, "h": 0.1}] * 3}
 
-    def open(self, path):
+    def open(self, path, card_reader=None):
         if not path.endswith(".mp4"):
             raise ValueError("không phải file video")
+        if card_reader not in (None, "ocr", "hybrid", "gemini"):
+            raise ValueError("bộ đọc thẻ không hợp lệ")
         self.opened.append(path)
         self.is_open = True
         return {"id": VID}
+
+    def set_reader(self, card_reader):
+        if card_reader not in ("ocr", "hybrid", "gemini"):
+            raise ValueError("bộ đọc thẻ không hợp lệ")
+        self.readers.append(card_reader)
+
+    def readers_json(self):
+        return {"current": "ocr", "available": ["ocr", "hybrid", "gemini"], "gemini": False}
 
     def reread(self, index):
         self.rereads.append(index)
@@ -245,3 +256,14 @@ def test_post_needs_json_and_local_host(live):
     conn.endheaders()
     assert conn.getresponse().status == 400
     conn.close()
+
+
+def test_card_reader_is_validated(setup):
+    app, service, video = setup
+    assert post(app, "/api/open", {"path": str(video), "card_reader": "magic"}).code == 400
+    assert post(app, "/api/open", {"path": str(video), "card_reader": 3}).code == 400
+    assert post(app, "/api/open", {"path": str(video), "card_reader": "hybrid"}).code == 200
+    assert post(app, "/api/reader", {"card_reader": "nope"}).code == 400
+    assert post(app, "/api/reader", {}).code == 400
+    assert post(app, "/api/reader", {"card_reader": "gemini"}).code == 200 and service.readers == ["gemini"]
+    assert body(app.dispatch("GET", "/api/readers"))["current"] == "ocr"
