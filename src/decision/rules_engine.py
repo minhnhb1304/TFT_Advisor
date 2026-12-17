@@ -48,7 +48,7 @@ ECON_TARGET = 50
 
 # Nhip len cap: MOT nguon o config (tempo_fit.level_ups, xem level_pace.py). Loi khuyen len cap chi
 # nhac tu giai doan 2 den 5 (giai doan 6 chua co loi khuyen). Ghi chu them cho mot vong len cap:
-UP_NOTE = {(2, 1): "bấm mua kinh nghiệm 1 lần"}
+UP_NOTE = {(2, 1): "mua Kinh nghiệm 1 lần"}
 
 
 # HP duoi muc nay thi phai uu tien suc manh ngay thay vi tich luy.
@@ -191,7 +191,7 @@ class EconomyRules:
             advice.append(
                 Advice(
                     "tempo",
-                    part("advice_tempo_stabilize", "Cân nhắc dùng vàng làm mới để ổn định đội hình"),
+                    part("advice_tempo_stabilize", "Cân nhắc làm mới để ổn định đội hình"),
                     f"còn {state.hp} Máu ở giai đoạn {stage}, mất Máu nhanh hơn tốc độ tích lũy",
                     priority=2,
                 )
@@ -200,7 +200,7 @@ class EconomyRules:
             advice.append(
                 Advice(
                     "econ",
-                    part("advice_econ_hold", f"Giữ vàng tới mốc {self.econ_target} để ăn đủ lãi",
+                    part("advice_econ_hold", f"Giữ tới {self.econ_target} vàng để ăn đủ lãi",
                          gold=self.econ_target),
                     f"đang có {state.gold} vàng, còn thiếu {self.econ_target - state.gold}",
                     priority=4,
@@ -210,7 +210,7 @@ class EconomyRules:
             advice.append(
                 Advice(
                     "econ",
-                    part("advice_econ_capped", "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới"),
+                    part("advice_econ_capped", "Đã đủ 5 lãi, vàng dư nên dùng để lên cấp hoặc làm mới"),
                     f"đang có {state.gold} vàng, lãi đã tối đa",
                     priority=4,
                 )
@@ -241,7 +241,7 @@ class EconomyRules:
         up = level_pace.level_up_at(stage, rnd)
         if up and state.level < up.level:
             note = UP_NOTE.get((stage, rnd), "")
-            text = f"Nên lên cấp {up.level} ở vòng này" + (f", giữ {up.gold} vàng" if up.gold else "")
+            text = f"Nên lên cấp {up.level} vòng này" + (f", giữ {up.gold} vàng" if up.gold else "")
             text += f" ({note})" if note else ""
             return Advice("level", part("advice_level_up", text, level=up.level, gold=up.gold, note=note),
                           reason, priority=3)
@@ -258,12 +258,12 @@ class EconomyRules:
         if state.level < start:
             return Advice(
                 "level",
-                part("advice_level_catchup", f"Đang chậm nhịp, nên lên tới cấp {start} sớm nhất có thể",
+                part("advice_level_catchup", f"Đang chậm nhịp, nên sớm lên cấp {start}",
                      level=start),
                 reason, priority=3)
         return Advice(
             "level",
-            part("advice_level_ok", f"Cấp {state.level} đã đúng hoặc nhanh hơn nhịp vòng {state.stage}",
+            part("advice_level_ok", f"Cấp {state.level} đã kịp nhịp vòng {state.stage}",
                  level=state.level, moment=state.stage),
             f"nhịp thường đầu vòng {state.stage} là cấp {start}",
             priority=6,

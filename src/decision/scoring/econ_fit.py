@@ -42,7 +42,7 @@ DEFAULT_STREAK_MIN_HP = 40     # HP duoi muc nay thi khong con "doi mau lay von"
 # econ_value (1-3) -> chu trong cau ly do.
 ECON_WORDS = {1: "nhẹ", 2: "vừa", 3: "mạnh"}
 # Giua van: phan kinh te them dung vao dau (theo thu loi cho).
-MID_USE = {"vàng": "vàng thêm chủ yếu dùng để lên cấp và làm mới cửa hàng",
+MID_USE = {"vàng": "vàng thêm để lên cấp và làm mới",
            "Kinh nghiệm": "Kinh nghiệm thêm giúp lên cấp sớm hơn",
            "lượt làm mới": "lượt làm mới thêm giúp tìm tướng",
            "tướng": "tướng thêm giúp nâng sao đội hình"}
@@ -84,12 +84,12 @@ class EconFitScorer:
         zone = self.gold_zone(state)
         g = state.gold
         if zone == "capped":
-            text = (f"nhưng đang {g} vàng, đã đủ 5 lãi nên vàng thêm không sinh thêm lãi" if gold_kind
-                    else f"nhưng đang {g} vàng, đã đủ 5 lãi")
+            text = (f"nhưng đã đủ 5 lãi ({g} vàng), vàng thêm không tăng lãi" if gold_kind
+                    else f"nhưng đã đủ 5 lãi ({g} vàng)")
             return -self.gold_swing, part("econ_gold_capped", text, gold=g)
         if zone == "poor":
-            text = (f"đang chỉ {g} vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất" if gold_kind
-                    else f"đang chỉ {g} vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất")
+            text = (f"đang chỉ {g} vàng, vàng thêm giúp sớm lên mốc lãi" if gold_kind
+                    else f"đang chỉ {g} vàng, giữ được vàng giúp sớm lên mốc lãi")
             return self.gold_swing, part("econ_gold_poor", text, gold=g)
         if zone == "below":
             # Diem khong doi (delta 0); chi noi vi tri so voi moc 50 (audit-econ-fit #7).
@@ -103,8 +103,8 @@ class EconFitScorer:
         if state.hp < self.streak_min_hp:
             return 0.0, ""
         return self.streak_bonus, part("econ_loss_streak",
-                                       f"đang thua {abs(state.streak)} trận liền mà còn đủ Máu, chuỗi thua vẫn cho "
-                                       f"thêm vàng mỗi trận nên gom kinh tế là hợp", streak=abs(state.streak))
+                                       f"thua {abs(state.streak)} trận liền mà còn đủ Máu, chuỗi thua cho thêm vàng "
+                                       f"nên hợp gom kinh tế", streak=abs(state.streak))
 
     def stage_coefficient(self, state: GameState) -> float:
         """He so thoi diem: 1.0 o dau van, tien ve 0 khi van dau sap ket thuc."""
@@ -121,33 +121,33 @@ class EconFitScorer:
         what = augment_phrasing.join_words(typed or got)
         if when == "mid":
             use = next((MID_USE[w] for w in got if w in MID_USE),
-                       "phần kinh tế thêm giúp lên cấp hoặc làm mới cửa hàng")
+                       "phần kinh tế thêm để lên cấp hoặc làm mới")
             return part("econ_mid", f"{head}, giữa ván {use}", **slots)
         if when == "late":
             late = what or "phần kinh tế"
-            return part("econ_late", f"{head}, đã muộn nên {late} thêm không còn mấy vòng để dùng", **slots)
+            return part("econ_late", f"{head}, đã muộn, {late} thêm còn ít vòng để dùng", **slots)
         if feature.tempo == "immediate":
             if "vàng" in got:
-                text = f"{head}, vàng về ngay" if capped else f"{head}, vàng về ngay giúp sớm chạm 50 để ăn đủ 5 lãi"
+                text = f"{head}, vàng về ngay" if capped else f"{head}, vàng về ngay giúp sớm đủ 5 lãi"
                 return part("econ_early_gold", text, **slots)
             if got:
                 free = augment_phrasing.join_words(got)
-                return part("econ_early_free", f"{head}, cho {free} ngay nên giữ được vàng để ăn lãi",
+                return part("econ_early_free", f"{head}, cho {free} ngay, giữ được vàng ăn lãi",
                             free=free, **slots)
-            return part("econ_early", f"{head}, lấy sớm thì dùng được nhiều vòng hơn", **slots)
+            return part("econ_early", f"{head}, lấy sớm dùng được nhiều vòng hơn", **slots)
         info = augment_phrasing.of(api)
         if info.payoff == "per_round" and info.when:
             # Phan tra deu: theo econ_type / `gives` (phan nhan ngay trong gold_now co the la thu khac).
             what = info.gives or augment_phrasing.join_words(typed)
-            text = (f"{head}, trả {what} {info.when}, còn sớm nên nhận được nhiều lần" if what
-                    else f"{head}, trả đều {info.when}, còn sớm nên nhận được nhiều lần")
+            text = (f"{head}, trả {what} {info.when}, lấy sớm nhận nhiều lần" if what
+                    else f"{head}, trả đều {info.when}, lấy sớm nhận nhiều lần")
             return part("econ_early_round", text, when=info.when, **slots)
         if info.payoff == "later" and info.when:
-            return part("econ_early_later", f"{head}, nhưng phần lớn giá trị đến {info.when}",
+            return part("econ_early_later", f"{head}, nhưng phần thưởng chính đến {info.when}",
                         when=info.when, **slots)
         if what and info.payoff != "utility":
             return part("econ_early_stack", f"{head}, còn nhiều vòng để {what} cộng dồn", what=what, **slots)
-        return part("econ_early", f"{head}, lấy sớm thì dùng được nhiều vòng hơn", **slots)
+        return part("econ_early", f"{head}, lấy sớm dùng được nhiều vòng hơn", **slots)
 
     @staticmethod
     def minor_head(feature: AugmentFeature, when: str, state: GameState) -> Part:
@@ -155,12 +155,12 @@ class EconFitScorer:
         what, main = minor_econ_what(feature.econ_type), main_value(feature)
         slots = {"what": what, "main": main, "stage": state.stage}
         if when == "early":
-            tail = ", có ích nhất khi vàng đang sát mốc lãi" if what == "vàng" else ""
-            return part("econ_minor_early", f"Chủ yếu cho {main}, chỉ kèm ít {what}{tail}", **slots)
+            tail = ", có ích khi vàng sát mốc lãi" if what == "vàng" else ""
+            return part("econ_minor_early", f"Chủ yếu cho {main}, kèm ít {what}{tail}", **slots)
         if when == "mid":
             return part("econ_minor_mid",
-                        f"Chủ yếu cho {main}, phần {what} kèm theo giúp lên cấp hoặc làm mới thêm chút", **slots)
-        return part("econ_minor_late", f"Chủ yếu cho {main}, phần {what} kèm theo đến muộn nên ít tác dụng", **slots)
+                        f"Chủ yếu cho {main}, kèm ít {what} giúp lên cấp hoặc làm mới", **slots)
+        return part("econ_minor_late", f"Chủ yếu cho {main}, kèm ít {what} nhưng đã muộn, ít tác dụng", **slots)
 
     def __call__(
         self, api_name: str, feature: AugmentFeature | None, state: GameState

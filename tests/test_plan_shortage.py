@@ -181,7 +181,7 @@ def test_accum_strength_prior():
 def test_reason_names_the_gap_and_the_bonus():
     reason = fit("NOW", NOW, state(level=7, xp=12, xp_needed=56, gold=60), "fast9").reason
     # So vang co nghia voi nguoi choi; khong in diem (+0,04).
-    assert "đang thiếu 24 vàng, lõi này bù ngay 24 vàng" in reason
+    assert "thiếu 24 vàng, lõi bù ngay 24 vàng" in reason
     assert "+0," not in reason
 
 

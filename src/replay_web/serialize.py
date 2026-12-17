@@ -18,7 +18,7 @@ from ..replay.detail import build_detail, plan_sentence, plan_summary
 from ..replay.review import ChoiceVM, GameReviewVM, _plan_tag, _ranking, build_choice, build_guess
 from ..replay.viewmodel import (PANEL_NAMES, PLAN_CHOICES, ChipVM, PlanLineVM, SlotVM, StripVM, VerdictVM, apply_plan,
                                 build_card_labels, build_plans, build_view, compact_chips, compact_verdict,
-                                plan_marks, plan_strip, with_plan_reasons, with_plan_totals)
+                                plan_marks, plan_strip, with_plan_reasons, with_plan_totals, without_strip_scarce)
 
 ALL = "all"
 BAND_BY_KEY = {b.key: b for b in BANDS}
@@ -136,7 +136,7 @@ def panel_view(event: Any, choice: ChoiceVM | None,
         slots = with_plan_totals(slots, event, choice.plan_key)
         ranking, used = _ranking(getattr(event, "bundle", None), choice.plan_key)
         if used is not None:
-            slots = with_plan_reasons(slots, ranking)
+            slots = without_strip_scarce(with_plan_reasons(slots, ranking), strip)
         if verdict.action == "CHỌN" and verdict.slot == suggested:
             top = sorted((s.score for s in slots if s.score is not None), reverse=True)
             if len(top) >= 2:

@@ -747,3 +747,19 @@ def test_target_slot_is_the_screen_slot_when_an_earlier_slot_is_unread() -> None
     assert advice.target_slot in (1, 2)
     assert advice.fallback_slot in (1, 2)
     assert f"ô {advice.target_slot + 1}" in advice.reason
+
+
+def test_ordinal_note_names_only_the_short_source() -> None:
+    """Nguoi dung 2026-12-17: ghi chu chi "bậc theo <ten ngan>"; tac gia + patch chi o dai nguon."""
+    from src.decision.reroll_policy import _evidence_note
+
+    one = pool([0.2, 0.5, 0.9], evidence="ordinal",
+               source="expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.6")
+    both = pool([0.2, 0.5, 0.9], evidence="ordinal",
+                source="expert-tierlist:MetaTFT (META Spencer)/patch=18.6,"
+                       "expert-tierlist:TFT Academy (Dishsoap & Frodan)/patch=18.6")
+    assert _evidence_note(one) == "⚠ bậc theo TFT Academy" and _evidence_note(one).kind == "evidence_ordinal"
+    assert _evidence_note(both) == "⚠ bậc theo MetaTFT, TFT Academy"
+    # measured van giu ten day du (co tac gia).
+    measured = pool([0.2, 0.5, 0.9], evidence="measured", sample_n=500, source="metatft:META Spencer/patch=18.6")
+    assert "META Spencer" in _evidence_note(measured)

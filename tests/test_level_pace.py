@@ -75,9 +75,9 @@ def level_advice(stage: str, level: int):
 
 def test_level_advice_names_this_rounds_level_up_and_the_deadline() -> None:
     a = level_advice("2-1", 3)
-    assert "cấp 4" in a.message and "mua kinh nghiệm 1 lần" in a.message and a.message.kind == "advice_level_up"
+    assert "cấp 4" in a.message and "mua Kinh nghiệm 1 lần" in a.message and a.message.kind == "advice_level_up"
     a = level_advice("3-2", 5)
-    assert str(a.message) == "Nên lên cấp 6 ở vòng này, giữ 40–50 vàng"
+    assert str(a.message) == "Nên lên cấp 6 vòng này, giữ 40–50 vàng"
     assert "cấp 7" in level_advice("3-5", 6).message and "giữ 40 vàng" in level_advice("3-5", 6).message
     late = level_advice("3-6", 6)
     assert late.message.kind == "advice_level_deadline"
@@ -126,7 +126,7 @@ def test_reroll_view_has_no_slow_level_text_but_other_plans_keep_it() -> None:
     assert any("chậm 2 cấp" in r for r in shown("fast9"))
     slot = SlotVM(slot=0, name="X", api_name="DA_X", reasons=list(general.reasons))
     assert not any("chậm" in r for r in with_plan_reasons([slot], advice.rankings["reroll"])[0].reasons)
-    strip = StripVM(shared=["Vì chậm 2 cấp, X được đánh giá cao hơn so với khi không xét trạng thái trận", "khác"])
+    strip = StripVM(shared=["Vì chậm 2 cấp, X được đánh giá cao hơn khi không xét trạng thái trận", "khác"])
     assert plan_strip(strip, "reroll").shared == ["khác"] and plan_strip(strip, "fast9") is strip
 
 

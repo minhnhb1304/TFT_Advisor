@@ -43,16 +43,16 @@ def test_rule_needs_power_primary_and_value_at_most_one():
 
 def test_flora_plan_line_names_the_emblem_not_an_eco_lead():
     reason = plan_fit(FLORA).reason
-    assert reason == "Hợp Fast 9 một phần: chủ yếu cho Ấn Thực Vật, chỉ kèm ít vàng"
-    assert "lõi cho vàng, đúng thứ hướng này cần" not in reason
+    assert reason == "Hợp Fast 9 một phần: chủ yếu cho Ấn Thực Vật, kèm ít vàng"
+    assert "lõi cho vàng" not in reason
     assert reason.parts[0].kind == "fit_yes_minor_eco" and reason.parts[0].slots["main"] == "Ấn Thực Vật"
 
 
 def test_other_hybrids_name_their_main_value():
     assert plan_fit(ITEM_HYBRID).reason == \
-        "Hợp Fast 9 một phần: chủ yếu cho Búa Rèn trang bị thành phần, chỉ kèm ít vàng"
+        "Hợp Fast 9 một phần: chủ yếu cho Búa Rèn trang bị thành phần, kèm ít vàng"
     assert plan_fit(COMBAT_HYBRID).reason == \
-        "Hợp Fast 9 một phần: chủ yếu cho sức mạnh giao tranh, chỉ kèm ít lợi kinh tế"
+        "Hợp Fast 9 một phần: chủ yếu cho sức mạnh giao tranh, kèm ít lợi kinh tế"
 
 
 def test_negative_sentence_does_not_claim_an_eco_augment():
@@ -64,15 +64,15 @@ def test_negative_sentence_does_not_claim_an_eco_augment():
 def test_econ_criterion_says_power_first():
     reason = econ_fit(FLORA).reason
     # Noi gia tri chinh (Ấn), khong noi "hoàn vốn" (audit-econ-fit.md); 30 vang -> chua du 5 lai.
-    assert reason == "Chủ yếu cho Ấn Thực Vật, chỉ kèm ít vàng, có ích nhất khi vàng đang sát mốc lãi, đang 30 vàng, chưa đủ 5 lãi"
+    assert reason == "Chủ yếu cho Ấn Thực Vật, kèm ít vàng, có ích khi vàng sát mốc lãi, đang 30 vàng, chưa đủ 5 lãi"
     assert reason.parts[0].kind == "econ_minor_early" and "hoàn vốn" not in reason
-    assert econ_fit(COMBAT_HYBRID).reason.startswith("Chủ yếu cho sức mạnh giao tranh, chỉ kèm ít lợi kinh tế")
+    assert econ_fit(COMBAT_HYBRID).reason.startswith("Chủ yếu cho sức mạnh giao tranh, kèm ít lợi kinh tế")
 
 
 def test_value_two_hybrid_keeps_current_wording():
-    assert plan_fit(STRONG_HYBRID).reason == "Hợp Fast 9: lõi cho vàng, đúng thứ hướng này cần"
+    assert plan_fit(STRONG_HYBRID).reason == "Hợp Fast 9: lõi cho vàng"
     # Vang ve ngay -> ly do lay som la som cham 50 de an du 5 lai.
-    assert econ_fit(STRONG_HYBRID).reason == "Lõi kinh tế vừa, vàng về ngay giúp sớm chạm 50 để ăn đủ 5 lãi, đang 30 vàng"
+    assert econ_fit(STRONG_HYBRID).reason == "Lõi kinh tế vừa, vàng về ngay giúp sớm đủ 5 lãi, đang 30 vàng"
 
 
 def test_scores_are_unchanged():

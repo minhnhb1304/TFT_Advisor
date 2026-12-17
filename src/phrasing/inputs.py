@@ -7,7 +7,7 @@ te thanh MOT cau; moi the MOT cau; ghi chu doi/chon (`nt`) khong con gui - hien 
 
 QUYET DINH khoa (documented): y khoa (catalogue.locked / kind la / raw / slot `note`/`idea`) KHONG gui cho LLM.
 Lop hien thi chen nguyen van; cong kiem coi viec LLM nhac id khoa la loi. Cau so sanh: phan dau (ten the +
-"hơn/hơn hẳn X" hoac ca cau "gần ngang") do code viet; LLM chi viet DUOI (ly do + "dù kém hơn về ..."); duoi chi
+"hơn/hơn hẳn X" hoac ca cau "gần ngang") do code viet; LLM chi viet DUOI (ly do + "dù kém về ..."); duoi chi
 duoc gui khi moi y cua no deu khong khoa va muc khong phai `close`.
 """
 

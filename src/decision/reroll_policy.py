@@ -483,8 +483,9 @@ def _evidence_note(pool: PoolDistribution) -> str:
     if pool.evidence == "measured":
         return part("evidence_measured", f"theo số liệu {source}, {pool.sample_n} ván", source=source, n=pool.sample_n)
     if pool.evidence == "ordinal":
-        return part("evidence_ordinal", f"⚠ dựa trên bảng xếp hạng chuyên gia {source}, không phải số liệu đo",
-                    source=source)
+        # Nguoi dung 2026-12-17: ghi chu chi noi ten nguon ngan; tac gia + patch + rao "khong phai so do" o dai nguon.
+        short = _short_source(pool.source)
+        return part("evidence_ordinal", f"⚠ bậc theo {short}", source=short)
     return part("evidence_relative", f"⚠ chỉ là thứ tự tương đối trong mô hình, chưa quy ra thứ hạng (nguồn {source})",
                 source=source)
 
@@ -500,6 +501,18 @@ def _pretty_source(source: str) -> str:
         if name and name not in names:
             names.append(name)
     return ", ".join(names) or str(source)
+
+
+def _short_source(source: str) -> str:
+    """Ten nguon ngan cho ghi chu: `_pretty_source` roi bo ngoac tac gia ("MetaTFT (..), TFT Academy (..)" ->
+    "MetaTFT, TFT Academy"). Rieng cho ghi chu: `_pretty_source` van giu tac gia cho measured/relative."""
+    import re  # noqa: PLC0415
+    names: list[str] = []
+    for name in _pretty_source(source).split(", "):
+        name = re.sub(r"\s*\([^)]*\)", "", name).strip()
+        if name and name not in names:
+            names.append(name)
+    return ", ".join(names) or _pretty_source(source)
 
 
 def _slot_name(view: "SlotView | None") -> str:
@@ -566,10 +579,10 @@ def build_advice(
 
     if action == "REROLL":
         reason = line(
-            part("verdict_reroll", f"Đổi ô {target + 1} ({t_name}): lõi này yếu hơn mặt bằng lõi có thể ra.",
+            part("verdict_reroll", f"Đổi ô {target + 1} ({t_name}): yếu hơn mặt bằng lõi có thể ra.",
                  slot=target + 1, name=t_name),
             part("verdict_reroll_fallback",
-                 f"Vẫn giữ được ô {fallback + 1} ({_slot_name(f_view)}) vì chỉ đổi ô yếu nhất.",
+                 f"Vẫn giữ được ô {fallback + 1} ({_slot_name(f_view)}).",
                  slot=fallback + 1, name=_slot_name(f_view)),
             shown, sep=" ")
     elif rerolls.n_available == 0:
@@ -579,8 +592,8 @@ def build_advice(
         reason = line(part("verdict_pick_good", f"Chọn ô {target + 1} ({t_name}): đủ tốt, đổi thêm khó ra lõi tốt hơn.",
                            slot=target + 1, name=t_name), shown,
                       # Nguoi dung 2026-12-14 (#22): loi da hien khong ra lai, nhung ban +/++ hay I/II/III van co the ra.
-                      part("verdict_depletion", "Đổi thêm còn làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra "
-                           "lại, chỉ bản +/++ hay I/II/III của nó còn có thể ra.")
+                      part("verdict_depletion", "Đổi thêm làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra "
+                           "lại, trừ bản +/++ hay I/II/III.")
                       if cost > 0 else "", sep=" ")
 
     return RerollAdvice(

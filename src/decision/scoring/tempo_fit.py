@@ -77,34 +77,34 @@ class TempoFitScorer:
         mode = "urgent" if urgent else ("time" if hp_known else "nohp")
         if feature.tempo == "immediate":
             if feature.category in POWER_MAIN:
-                return {"urgent": part("tempo_now_urgent", "cần sức mạnh ngay và lõi này cho ngay"),
-                        "time": part("tempo_now_safe", "lõi cho sức mạnh ngay là lựa chọn an toàn"),
+                return {"urgent": part("tempo_now_urgent", "cần sức mạnh ngay, lõi này cho ngay"),
+                        "time": part("tempo_now_safe", "lõi cho sức mạnh ngay, an toàn"),
                         "nohp": part("tempo_now_nohp", "lõi cho sức mạnh ngay")}[mode]
-            return {"urgent": part("tempo_pay_now_urgent", "cần thứ dùng được ngay và lõi này trả ngay"),
+            return {"urgent": part("tempo_pay_now_urgent", "cần thứ dùng ngay, lõi này trả ngay"),
                     "time": part("tempo_pay_now_safe", "lõi trả ngay, không phải chờ"),
                     "nohp": part("tempo_pay_now_nohp", "lõi trả ngay")}[mode]
         info = augment_phrasing.of(api_name)
         when = info.when
         if info.payoff == "per_round" and when:
             return {"urgent": part("tempo_round_urgent", f"lõi trả đều {when}, khó kịp nhận đủ", when=when),
-                    "time": part("tempo_round_time", f"lõi trả đều {when}, lấy sớm thì nhận được nhiều lần hơn",
+                    "time": part("tempo_round_time", f"lõi trả đều {when}, lấy sớm nhận nhiều lần hơn",
                                  when=when),
                     "nohp": part("tempo_round_nohp", f"lõi trả đều {when}", when=when)}[mode]
         if info.payoff == "later" and when:
             return {"urgent": part("tempo_later_urgent", f"phần thưởng chính đến {when}, khó kịp", when=when),
-                    "time": part("tempo_later_time", f"phần nhận ngay ít, phần thưởng chính đến {when}",
+                    "time": part("tempo_later_time", f"nhận ngay ít, phần thưởng chính đến {when}",
                                  when=when),
                     "nohp": part("tempo_later_nohp", f"phần thưởng chính đến {when}", when=when)}[mode]
         if info.payoff == "utility" and when:
             return {"urgent": part("tempo_utility_urgent", f"lõi tiện ích dùng {when}, không thêm sức mạnh ngay",
                                    when=when),
-                    "time": part("tempo_utility_time", f"lõi tiện ích dùng {when}, lấy sớm thì dùng được lâu hơn",
+                    "time": part("tempo_utility_time", f"lõi tiện ích dùng {when}, lấy sớm dùng lâu hơn",
                                  when=when),
                     "nohp": part("tempo_utility_nohp", f"lõi tiện ích dùng {when}", when=when)}[mode]
         return {"urgent": part("tempo_stack_urgent", "lõi tích lũy dần khó kịp phát huy"),
                 # Khong biet Mau thi khong ket luan "du thoi gian": chi ta loai loi.
-                "time": part("tempo_stack_time", "đủ thời gian để lõi tích lũy dần phát huy"),
-                "nohp": part("tempo_stack_nohp", "lõi tích lũy dần cần thời gian để phát huy")}[mode]
+                "time": part("tempo_stack_time", "đủ thời gian cho lõi tích lũy phát huy"),
+                "nohp": part("tempo_stack_nohp", "lõi tích lũy, cần thời gian phát huy")}[mode]
 
     def urgency(self, state: GameState) -> float:
         """Do cap bach: 1.0 khi HP <= low_hp, 0.0 khi HP >= high_hp."""

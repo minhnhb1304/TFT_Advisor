@@ -121,7 +121,7 @@ def test_explain_names_the_reason_and_the_augment():
     assert "Lõi Tiền" in text
     # Chi neu truong dong gop nhieu nhat (audit-reason-text #10) va noi ro so voi gi.
     assert "5 vàng" in text and "thua 4" not in text
-    assert text.endswith("so với khi không xét trạng thái trận")
+    assert text.endswith("hơn khi không xét trạng thái trận")
 
 
 @pytest.mark.parametrize("field,value", [("gold", 60), ("streak", -4), ("level", 4)])

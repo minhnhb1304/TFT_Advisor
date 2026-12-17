@@ -195,9 +195,9 @@
      "plan": "none",
      "profile": "minh_01 3-2",
      "held": "econ",
-     "text": "Đã đủ lãi tối đa, vàng dư nên dùng để lên cấp hoặc làm mới",
+     "text": "Đã đủ 5 lãi, vàng dư nên dùng để lên cấp hoặc làm mới",
      "name": "",
-     "hash": "5f9d08821c0a"
+     "hash": "4a734b0ee42b"
     }
    ]
   },
@@ -219,9 +219,9 @@
      "plan": "none",
      "profile": "minh_01 2-1",
      "held": "econ",
-     "text": "Giữ vàng tới mốc 50 để ăn đủ lãi",
+     "text": "Giữ tới 50 vàng để ăn đủ lãi",
      "name": "",
-     "hash": "521a8be8824e"
+     "hash": "1badb9f4ef88"
     }
    ]
   },
@@ -311,9 +311,9 @@
      "plan": "none",
      "profile": "minh_01 2-1",
      "held": "econ",
-     "text": "Nên lên cấp 4 ở vòng này (bấm mua kinh nghiệm 1 lần)",
+     "text": "Nên lên cấp 4 vòng này (mua Kinh nghiệm 1 lần)",
      "name": "",
-     "hash": "a86f5895ad33"
+     "hash": "b8595a518995"
     },
     {
      "id": "advice_level_up||3-2|none|minh_01 3-2|econ",
@@ -323,9 +323,9 @@
      "plan": "none",
      "profile": "minh_01 3-2",
      "held": "econ",
-     "text": "Nên lên cấp 6 ở vòng này, giữ 40–50 vàng",
+     "text": "Nên lên cấp 6 vòng này, giữ 40–50 vàng",
      "name": "",
-     "hash": "0988ba673ad4"
+     "hash": "c6d73e765ae3"
     },
     {
      "id": "advice_level_up||4-2|none|minh_01 4-2|econ",
@@ -335,9 +335,9 @@
      "plan": "none",
      "profile": "minh_01 4-2",
      "held": "econ",
-     "text": "Nên lên cấp 8 ở vòng này",
+     "text": "Nên lên cấp 8 vòng này",
      "name": "",
-     "hash": "4d1d86c0e4a7"
+     "hash": "e0b8d44fde36"
     }
    ]
   },
@@ -1162,9 +1162,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Bậc A theo chuyên gia, lõi mạnh",
+     "text": "Bậc A theo chuyên gia",
      "name": "Tín Đồ Tiên Hắc Ám",
-     "hash": "3bea0ea23b75"
+     "hash": "2fba352c6a80"
     },
     {
      "id": "base_tier_a|DA_18_DuoQueue|2-1|none|chuan|none",
@@ -1174,9 +1174,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Bậc A theo chuyên gia, lõi mạnh",
+     "text": "Bậc A theo chuyên gia",
      "name": "Hàng Chờ Đấu Đôi",
-     "hash": "3bea0ea23b75"
+     "hash": "2fba352c6a80"
     },
     {
      "id": "base_tier_a|DA_18_FOURcing|2-1|none|chuan|none",
@@ -1186,9 +1186,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Bậc A theo chuyên gia, lõi mạnh",
+     "text": "Bậc A theo chuyên gia",
      "name": "Ép Bốn",
-     "hash": "3bea0ea23b75"
+     "hash": "2fba352c6a80"
     },
     {
      "id": "base_tier_a|DA_18_LuxAugmentII|2-1|none|chuan|none",
@@ -1198,9 +1198,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Bậc A theo chuyên gia, lõi mạnh",
+     "text": "Bậc A theo chuyên gia",
      "name": "Tinh Thông Mọi Tộc",
-     "hash": "3bea0ea23b75"
+     "hash": "2fba352c6a80"
     },
     {
      "id": "base_tier_a|DA_BeltOverflow|2-1|none|chuan|none",
@@ -1210,9 +1210,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Bậc A theo chuyên gia, lõi mạnh",
+     "text": "Bậc A theo chuyên gia",
      "name": "Đam Mê Đai Lưng",
-     "hash": "3bea0ea23b75"
+     "hash": "2fba352c6a80"
     },
     {
      "id": "base_tier_a|DA_PrismaticTicket|2-1|none|chuan|none",
@@ -1222,9 +1222,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Bậc A theo chuyên gia, lõi mạnh",
+     "text": "Bậc A theo chuyên gia",
      "name": "Vé Kim Cương",
-     "hash": "3bea0ea23b75"
+     "hash": "2fba352c6a80"
     }
    ]
   },
@@ -1582,9 +1582,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A",
+     "text": "Chỉ bậc B theo chuyên gia, dưới S và A",
      "name": "Tiếng Gọi Hoa Nở",
-     "hash": "90caa6d64bbd"
+     "hash": "4df700f80c44"
     },
     {
      "id": "base_tier_b|DA_18_CovenTraitAugment_LootToAP|2-1|none|chuan|none",
@@ -1594,9 +1594,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A",
+     "text": "Chỉ bậc B theo chuyên gia, dưới S và A",
      "name": "Tà Thuật",
-     "hash": "90caa6d64bbd"
+     "hash": "4df700f80c44"
     },
     {
      "id": "base_tier_b|DA_18_ElderwoodTraitAugment|2-1|none|chuan|none",
@@ -1606,9 +1606,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A",
+     "text": "Chỉ bậc B theo chuyên gia, dưới S và A",
      "name": "Thiên Nhiên Che Chở",
-     "hash": "90caa6d64bbd"
+     "hash": "4df700f80c44"
     },
     {
      "id": "base_tier_b|DA_ConstructACompanion|2-1|none|chuan|none",
@@ -1618,9 +1618,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A",
+     "text": "Chỉ bậc B theo chuyên gia, dưới S và A",
      "name": "Người Bạn Vàng",
-     "hash": "90caa6d64bbd"
+     "hash": "4df700f80c44"
     },
     {
      "id": "base_tier_b|DA_CookingPot|2-1|none|chuan|none",
@@ -1630,9 +1630,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A",
+     "text": "Chỉ bậc B theo chuyên gia, dưới S và A",
      "name": "Nồi Nấu Ăn",
-     "hash": "90caa6d64bbd"
+     "hash": "4df700f80c44"
     },
     {
      "id": "base_tier_b|DA_CraftedCrafting|2-1|none|chuan|none",
@@ -1642,9 +1642,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A",
+     "text": "Chỉ bậc B theo chuyên gia, dưới S và A",
      "name": "Khéo Tay Hay Làm",
-     "hash": "90caa6d64bbd"
+     "hash": "4df700f80c44"
     }
    ]
   },
@@ -1963,9 +1963,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Bậc S theo chuyên gia, lõi rất mạnh",
+     "text": "Bậc S theo chuyên gia",
      "name": "Túi Đồ Cỡ Đại",
-     "hash": "e845aadede5c"
+     "hash": "48d07305220b"
     },
     {
      "id": "base_tier_s|DA_18_BranchingOut|2-1|none|chuan|none",
@@ -1975,9 +1975,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Bậc S theo chuyên gia, lõi rất mạnh",
+     "text": "Bậc S theo chuyên gia",
      "name": "Phân Nhánh",
-     "hash": "e845aadede5c"
+     "hash": "48d07305220b"
     },
     {
      "id": "base_tier_s|DA_CommerceCore|2-1|none|chuan|none",
@@ -1987,9 +1987,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Bậc S theo chuyên gia, lõi rất mạnh",
+     "text": "Bậc S theo chuyên gia",
      "name": "Trung Tâm Thương Mại",
-     "hash": "e845aadede5c"
+     "hash": "48d07305220b"
     },
     {
      "id": "base_tier_s|DA_PromisedProtection|2-1|none|chuan|none",
@@ -1999,9 +1999,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Bậc S theo chuyên gia, lõi rất mạnh",
+     "text": "Bậc S theo chuyên gia",
      "name": "Thệ Ước Bảo Hộ",
-     "hash": "e845aadede5c"
+     "hash": "48d07305220b"
     },
     {
      "id": "base_tier_s|DA_18_CaretakersAlly|2-1|none|chuan|none",
@@ -2011,9 +2011,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Bậc S theo chuyên gia, lõi rất mạnh",
+     "text": "Bậc S theo chuyên gia",
      "name": "Đồng Minh Của Bụt",
-     "hash": "e845aadede5c"
+     "hash": "48d07305220b"
     },
     {
      "id": "base_tier_s|DA_18_BranchingOutPlus|2-1|none|chuan|none",
@@ -2023,9 +2023,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Bậc S theo chuyên gia, lõi rất mạnh",
+     "text": "Bậc S theo chuyên gia",
      "name": "Phân Nhánh+",
-     "hash": "e845aadede5c"
+     "hash": "48d07305220b"
     }
    ]
   },
@@ -2047,9 +2047,9 @@
      "plan": "none",
      "profile": "minh_04 2-1",
      "held": "card",
-     "text": "Chuyên gia chưa xếp bậc lõi này, công cụ đánh giá thận trọng",
+     "text": "Chuyên gia chưa xếp bậc, đánh giá thận trọng",
      "name": "",
-     "hash": "8ff0f7069de8"
+     "hash": "da2c6b8ff8fa"
     }
    ]
   },
@@ -3473,9 +3473,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp tộc/hệ Tiên Linh đang có 2 tướng trên sân",
+     "text": "Hợp tộc/hệ Tiên Linh, đang có 2 tướng",
      "name": "Phình Đại",
-     "hash": "055566bd5319"
+     "hash": "a267887790d8"
     }
    ]
   },
@@ -4214,9 +4214,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi cho chọn Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ",
+     "text": "Lõi cho chọn Gậy Quá Khổ, đúng món còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ",
      "name": "Túi Đồ Cỡ Đại",
-     "hash": "c6c3f8d88a80"
+     "hash": "f7a2e087f826"
     },
     {
      "id": "core_missing_piece|DA_18_DuoQueue|2-1|fast9|chuan|none",
@@ -4226,9 +4226,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi cho chọn Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ",
+     "text": "Lõi cho chọn Gậy Quá Khổ, đúng món còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ",
      "name": "Hàng Chờ Đấu Đôi",
-     "hash": "c6c3f8d88a80"
+     "hash": "f7a2e087f826"
     },
     {
      "id": "core_missing_piece|DA_Expedition|2-1|fast9|chuan|none",
@@ -4238,9 +4238,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi cho chọn Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ",
+     "text": "Lõi cho chọn Gậy Quá Khổ, đúng món còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ",
      "name": "Cuộc Viễn Chinh",
-     "hash": "c6c3f8d88a80"
+     "hash": "f7a2e087f826"
     },
     {
      "id": "core_missing_piece|DA_CryMeARiver|2-1|fast9|chuan|none",
@@ -4250,9 +4250,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi cho Nước Mắt Nữ Thần, đúng mảnh còn thiếu để ghép Bùa Xanh + Găng Bảo Thạch cho Alune",
+     "text": "Lõi cho Nước Mắt Nữ Thần, đúng món còn thiếu để ghép Bùa Xanh + Găng Bảo Thạch cho Alune",
      "name": "Giọt Lệ Bi Ai",
-     "hash": "858351255f82"
+     "hash": "fd9e198260f9"
     },
     {
      "id": "core_missing_piece|DA_18_OneTwoFive|2-1|fast9|chuan|none",
@@ -4262,9 +4262,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi cho chọn Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ",
+     "text": "Lõi cho chọn Gậy Quá Khổ, đúng món còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ",
      "name": "Một, Hai, Năm!",
-     "hash": "c6c3f8d88a80"
+     "hash": "f7a2e087f826"
     },
     {
      "id": "core_missing_piece|DA_BirthdayReunion|2-1|fast9|chuan|none",
@@ -4274,9 +4274,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi cho chọn Gậy Quá Khổ, đúng mảnh còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ",
+     "text": "Lõi cho chọn Gậy Quá Khổ, đúng món còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ",
      "name": "Sinh Nhật Đoàn Tụ",
-     "hash": "c6c3f8d88a80"
+     "hash": "f7a2e087f826"
     }
    ]
   },
@@ -5675,9 +5675,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Fast 9: lõi thiên sát thương phép, còn Draven của bạn dùng sát thương vật lý",
+     "text": "Không hợp Fast 9: lõi thiên sát thương phép, còn Draven dùng sát thương vật lý",
      "name": "Tà Thuật",
-     "hash": "6b342f1fe6b9"
+     "hash": "0dbf502a2e6f"
     },
     {
      "id": "core_off_damage|DA_DeadlierCaps|3-2|fast9|chuan|none",
@@ -5687,9 +5687,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Fast 9: lõi thiên sát thương phép, còn Draven của bạn dùng sát thương vật lý",
+     "text": "Không hợp Fast 9: lõi thiên sát thương phép, còn Draven dùng sát thương vật lý",
      "name": "Mũ Tử Thần",
-     "hash": "6b342f1fe6b9"
+     "hash": "0dbf502a2e6f"
     },
     {
      "id": "core_off_damage|DA_CyberneticImplants_Gold|4-2|fast8|giau|none",
@@ -5699,9 +5699,9 @@
      "plan": "fast8",
      "profile": "giau",
      "held": "none",
-     "text": "Không hợp Fast 8: lõi thiên sát thương vật lý, còn Azir, Zyra của bạn dùng sát thương phép",
+     "text": "Không hợp Fast 8: lõi thiên sát thương vật lý, còn Azir, Zyra dùng sát thương phép",
      "name": "Cấy Ghép Siêu Công Nghệ",
-     "hash": "a5907a94c23b"
+     "hash": "61c31a2cfa3e"
     },
     {
      "id": "core_off_damage|DA_SeraphimsStaff|3-2|fast9|chuan|none",
@@ -5711,9 +5711,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Fast 9: lõi thiên sát thương phép, còn Draven của bạn dùng sát thương vật lý",
+     "text": "Không hợp Fast 9: lõi thiên sát thương phép, còn Draven dùng sát thương vật lý",
      "name": "Trượng Đại Thiên Sứ",
-     "hash": "6b342f1fe6b9"
+     "hash": "0dbf502a2e6f"
     },
     {
      "id": "core_off_damage|DA_DeadlierBlades|4-2|fast8|giau|none",
@@ -5723,9 +5723,9 @@
      "plan": "fast8",
      "profile": "giau",
      "held": "none",
-     "text": "Không hợp Fast 8: lõi thiên sát thương vật lý, còn Azir, Zyra của bạn dùng sát thương phép",
+     "text": "Không hợp Fast 8: lõi thiên sát thương vật lý, còn Azir, Zyra dùng sát thương phép",
      "name": "Kiếm Tử Thần",
-     "hash": "a5907a94c23b"
+     "hash": "61c31a2cfa3e"
     },
     {
      "id": "core_off_damage|DA_Staffsmith|3-2|fast9|chuan|none",
@@ -5735,9 +5735,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Fast 9: lõi thiên sát thương phép, còn Draven của bạn dùng sát thương vật lý",
+     "text": "Không hợp Fast 9: lõi thiên sát thương phép, còn Draven dùng sát thương vật lý",
      "name": "Thợ Rèn Gậy",
-     "hash": "6b342f1fe6b9"
+     "hash": "0dbf502a2e6f"
     }
    ]
   },
@@ -5766,9 +5766,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Kém hợp Fast 9: lõi hơi thiên sát thương phép, còn Draven của bạn dùng sát thương vật lý",
+     "text": "Kém hợp Fast 9: lõi hơi thiên sát thương phép, còn Draven dùng sát thương vật lý",
      "name": "Lệ Lưu Ly",
-     "hash": "10f94bad7f46"
+     "hash": "06efc2f3c7d2"
     }
    ]
   },
@@ -5797,9 +5797,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế vừa, lấy sớm thì dùng được nhiều vòng hơn",
+     "text": "Lõi kinh tế vừa, lấy sớm dùng được nhiều vòng hơn",
      "name": "Tích Chuỗi Nhanh",
-     "hash": "c656e8581f30"
+     "hash": "44c1bde0345b"
     }
    ]
   },
@@ -5909,9 +5909,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế vừa, cho tướng ngay nên giữ được vàng để ăn lãi",
+     "text": "Lõi kinh tế vừa, cho tướng ngay, giữ được vàng ăn lãi",
      "name": "Hàng Chờ Đấu Đôi",
-     "hash": "7e6992a91f7c"
+     "hash": "e9fe72f49e19"
     },
     {
      "id": "econ_early_free|DA_PrismaticTicket|2-1|none|chuan|none",
@@ -5921,9 +5921,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế mạnh, cho lượt làm mới ngay nên giữ được vàng để ăn lãi",
+     "text": "Lõi kinh tế mạnh, cho lượt làm mới ngay, giữ được vàng ăn lãi",
      "name": "Vé Kim Cương",
-     "hash": "40debb2ccf7b"
+     "hash": "4b99be9ba38a"
     },
     {
      "id": "econ_early_free|DA_Recombobulator|2-1|none|chuan|none",
@@ -5933,9 +5933,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế vừa, cho lượt làm mới ngay nên giữ được vàng để ăn lãi",
+     "text": "Lõi kinh tế vừa, cho lượt làm mới ngay, giữ được vàng ăn lãi",
      "name": "Xoay Bài Tự Động",
-     "hash": "9e4580a417b1"
+     "hash": "6d47eb7c7d83"
     },
     {
      "id": "econ_early_free|DA_RollingForDays|2-1|none|chuan|none",
@@ -5945,9 +5945,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế mạnh, cho lượt làm mới ngay nên giữ được vàng để ăn lãi",
+     "text": "Lõi kinh tế mạnh, cho lượt làm mới ngay, giữ được vàng ăn lãi",
      "name": "Xúc Xắc Vô Tận",
-     "hash": "40debb2ccf7b"
+     "hash": "4b99be9ba38a"
     },
     {
      "id": "econ_early_free|DA_18_OnesTwosThree|2-1|none|chuan|none",
@@ -5957,9 +5957,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi",
+     "text": "Lõi kinh tế mạnh, cho tướng ngay, giữ được vàng ăn lãi",
      "name": "Một, Hai, Ba",
-     "hash": "4c64b3464487"
+     "hash": "983cee5a316d"
     },
     {
      "id": "econ_early_free|DA_BoosterPack|2-1|none|chuan|none",
@@ -5969,9 +5969,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi",
+     "text": "Lõi kinh tế mạnh, cho tướng ngay, giữ được vàng ăn lãi",
      "name": "Gói Tăng Cường",
-     "hash": "4c64b3464487"
+     "hash": "983cee5a316d"
     }
    ]
   },
@@ -6155,9 +6155,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế nhẹ, vàng về ngay giúp sớm chạm 50 để ăn đủ 5 lãi",
+     "text": "Lõi kinh tế nhẹ, vàng về ngay giúp sớm đủ 5 lãi",
      "name": "Một, Hai, Năm!",
-     "hash": "398fa9d3871a"
+     "hash": "464a1bd1e021"
     },
     {
      "id": "econ_early_gold|DA_BuildABud|2-1|none|chuan|none",
@@ -6167,9 +6167,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế mạnh, vàng về ngay giúp sớm chạm 50 để ăn đủ 5 lãi",
+     "text": "Lõi kinh tế mạnh, vàng về ngay giúp sớm đủ 5 lãi",
      "name": "Tự Lập Đội",
-     "hash": "de8d95aff092"
+     "hash": "5c5628e691f0"
     },
     {
      "id": "econ_early_gold|DA_ConstructACompanion|2-1|none|chuan|none",
@@ -6179,9 +6179,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế vừa, vàng về ngay giúp sớm chạm 50 để ăn đủ 5 lãi",
+     "text": "Lõi kinh tế vừa, vàng về ngay giúp sớm đủ 5 lãi",
      "name": "Người Bạn Vàng",
-     "hash": "1a11c61fb0e5"
+     "hash": "eb2a45aa564c"
     },
     {
      "id": "econ_early_gold|DA_ExclusiveCustomization|2-1|none|chuan|none",
@@ -6191,9 +6191,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế vừa, vàng về ngay giúp sớm chạm 50 để ăn đủ 5 lãi",
+     "text": "Lõi kinh tế vừa, vàng về ngay giúp sớm đủ 5 lãi",
      "name": "Lựa Chọn Độc Quyền",
-     "hash": "1a11c61fb0e5"
+     "hash": "eb2a45aa564c"
     },
     {
      "id": "econ_early_gold|DA_AdvancedLoan|2-1|none|chuan|none",
@@ -6203,9 +6203,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế mạnh, vàng về ngay giúp sớm chạm 50 để ăn đủ 5 lãi",
+     "text": "Lõi kinh tế mạnh, vàng về ngay giúp sớm đủ 5 lãi",
      "name": "Vay Tạm Ứng",
-     "hash": "de8d95aff092"
+     "hash": "5c5628e691f0"
     },
     {
      "id": "econ_early_gold|DA_AdvancedLoanPlus|2-1|none|chuan|none",
@@ -6215,9 +6215,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế mạnh, vàng về ngay giúp sớm chạm 50 để ăn đủ 5 lãi",
+     "text": "Lõi kinh tế mạnh, vàng về ngay giúp sớm đủ 5 lãi",
      "name": "Vay Tạm Ứng+",
-     "hash": "de8d95aff092"
+     "hash": "5c5628e691f0"
     }
    ]
   },
@@ -6301,9 +6301,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế mạnh, nhưng phần lớn giá trị đến khi lên cấp 9",
+     "text": "Lõi kinh tế mạnh, nhưng phần thưởng chính đến khi lên cấp 9",
      "name": "Sinh Nhật Đoàn Tụ",
-     "hash": "7babc28f90d8"
+     "hash": "a853369cbf89"
     },
     {
      "id": "econ_early_later|DA_Expedition|2-1|none|chuan|none",
@@ -6313,9 +6313,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế mạnh, nhưng phần lớn giá trị đến sau khi mất đủ tướng ở hàng chờ",
+     "text": "Lõi kinh tế mạnh, nhưng phần thưởng chính đến sau khi mất đủ tướng ở hàng chờ",
      "name": "Cuộc Viễn Chinh",
-     "hash": "df730eea1e7d"
+     "hash": "bd33437263e5"
     },
     {
      "id": "econ_early_later|DA_ShimmerscaleEssence|2-1|none|chuan|none",
@@ -6325,9 +6325,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế vừa, nhưng phần lớn giá trị đến sau 6 trận",
+     "text": "Lõi kinh tế vừa, nhưng phần thưởng chính đến sau 6 trận",
      "name": "Tinh Túy Kim Long",
-     "hash": "cad14675f15c"
+     "hash": "3eb101fe8759"
     },
     {
      "id": "econ_early_later|DA_EpicRolldown|2-1|none|chuan|none",
@@ -6337,9 +6337,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế mạnh, nhưng phần lớn giá trị đến khi lên cấp 8",
+     "text": "Lõi kinh tế mạnh, nhưng phần thưởng chính đến khi lên cấp 8",
      "name": "Xúc Xắc Hoành Tráng",
-     "hash": "144bd574788c"
+     "hash": "3d295e3d8138"
     },
     {
      "id": "econ_early_later|DA_FutureFocused|2-1|none|chuan|none",
@@ -6349,9 +6349,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế mạnh, nhưng phần lớn giá trị đến sau 5 trận",
+     "text": "Lõi kinh tế mạnh, nhưng phần thưởng chính đến sau 5 trận",
      "name": "Định Hướng Tương Lai",
-     "hash": "e21abca0cd21"
+     "hash": "4f9bc5994c68"
     },
     {
      "id": "econ_early_later|DA_GoldenEgg|2-1|none|chuan|none",
@@ -6361,9 +6361,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế mạnh, nhưng phần lớn giá trị đến khi trứng nở sau 11 vòng",
+     "text": "Lõi kinh tế mạnh, nhưng phần thưởng chính đến khi trứng nở sau 11 vòng",
      "name": "Rồng Đẻ Trứng Vàng",
-     "hash": "b51c4457cfa5"
+     "hash": "e4246c2ccbde"
     }
    ]
   },
@@ -6577,9 +6577,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế mạnh, trả tướng mỗi lần mua Tinh Linh, còn sớm nên nhận được nhiều lần",
+     "text": "Lõi kinh tế mạnh, trả tướng mỗi lần mua Tinh Linh, lấy sớm nhận nhiều lần",
      "name": "Tiếng Gọi Hoa Nở",
-     "hash": "7ff91228f0ba"
+     "hash": "86c0a0579826"
     },
     {
      "id": "econ_early_round|DA_CraftedCrafting|2-1|none|chuan|none",
@@ -6589,9 +6589,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế mạnh, trả lượt làm mới cửa hàng mỗi lần ghép trang bị, còn sớm nên nhận được nhiều lần",
+     "text": "Lõi kinh tế mạnh, trả lượt làm mới mỗi lần ghép trang bị, lấy sớm nhận nhiều lần",
      "name": "Khéo Tay Hay Làm",
-     "hash": "1ce1db592788"
+     "hash": "c1c15647aec2"
     },
     {
      "id": "econ_early_round|DA_ExpectedUnexpectedness|2-1|none|chuan|none",
@@ -6601,9 +6601,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế nhẹ, trả đều đầu 2 giai đoạn tới, còn sớm nên nhận được nhiều lần",
+     "text": "Lõi kinh tế nhẹ, trả đều đầu 2 giai đoạn tới, lấy sớm nhận nhiều lần",
      "name": "Kỳ Vọng Bất Ngờ",
-     "hash": "715e7a9b7226"
+     "hash": "1c97a1428ce4"
     },
     {
      "id": "econ_early_round|DA_CalculatedLoss|2-1|none|chuan|none",
@@ -6613,9 +6613,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế mạnh, trả vàng và lượt làm mới cửa hàng sau mỗi trận thua, còn sớm nên nhận được nhiều lần",
+     "text": "Lõi kinh tế mạnh, trả vàng và lượt làm mới sau mỗi trận thua, lấy sớm nhận nhiều lần",
      "name": "Thua Có Tính Toán",
-     "hash": "3513282db65c"
+     "hash": "b6a5d55848f0"
     },
     {
      "id": "econ_early_round|DA_CommerceCore|2-1|none|chuan|none",
@@ -6625,9 +6625,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế mạnh, trả lượt làm mới cửa hàng mỗi vòng, còn sớm nên nhận được nhiều lần",
+     "text": "Lõi kinh tế mạnh, trả lượt làm mới mỗi vòng, lấy sớm nhận nhiều lần",
      "name": "Trung Tâm Thương Mại",
-     "hash": "44cd4eb3beed"
+     "hash": "7ca970b5eeba"
     },
     {
      "id": "econ_early_round|DA_ComponentQuest|2-1|none|chuan|none",
@@ -6637,9 +6637,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế nhẹ, trả vàng mỗi trận thắng, còn sớm nên nhận được nhiều lần",
+     "text": "Lõi kinh tế nhẹ, trả vàng mỗi trận thắng, lấy sớm nhận nhiều lần",
      "name": "Nhiệm Vụ Trang Bị",
-     "hash": "201a993fc610"
+     "hash": "a44ab08c4444"
     }
    ]
   },
@@ -8058,9 +8058,9 @@
      "plan": "none",
      "profile": "giau",
      "held": "none",
-     "text": "nhưng đang 56 vàng, đã đủ 5 lãi nên vàng thêm không sinh thêm lãi",
+     "text": "nhưng đã đủ 5 lãi (56 vàng), vàng thêm không tăng lãi",
      "name": "Túi Đồ Cỡ Đại",
-     "hash": "1e3d6e875ac2"
+     "hash": "bac5d17f8531"
     },
     {
      "id": "econ_gold_capped|DA_18_BlossomTraitAugment|3-2|none|giau|none",
@@ -8070,9 +8070,9 @@
      "plan": "none",
      "profile": "giau",
      "held": "none",
-     "text": "nhưng đang 56 vàng, đã đủ 5 lãi",
+     "text": "nhưng đã đủ 5 lãi (56 vàng)",
      "name": "Tiếng Gọi Hoa Nở",
-     "hash": "484d1d3558c1"
+     "hash": "c20cbb68d52d"
     },
     {
      "id": "econ_gold_capped|DA_18_CovenTraitAugment|3-2|none|giau|none",
@@ -8082,9 +8082,9 @@
      "plan": "none",
      "profile": "giau",
      "held": "none",
-     "text": "nhưng đang 56 vàng, đã đủ 5 lãi",
+     "text": "nhưng đã đủ 5 lãi (56 vàng)",
      "name": "Tín Đồ Tiên Hắc Ám",
-     "hash": "484d1d3558c1"
+     "hash": "c20cbb68d52d"
     },
     {
      "id": "econ_gold_capped|DA_18_FOURcing|3-2|none|giau|none",
@@ -8094,9 +8094,9 @@
      "plan": "none",
      "profile": "giau",
      "held": "none",
-     "text": "nhưng đang 56 vàng, đã đủ 5 lãi",
+     "text": "nhưng đã đủ 5 lãi (56 vàng)",
      "name": "Ép Bốn",
-     "hash": "484d1d3558c1"
+     "hash": "c20cbb68d52d"
     },
     {
      "id": "econ_gold_capped|DA_18_FloraFatalisAugment|3-2|none|giau|none",
@@ -8106,9 +8106,9 @@
      "plan": "none",
      "profile": "giau",
      "held": "none",
-     "text": "nhưng đang 56 vàng, đã đủ 5 lãi nên vàng thêm không sinh thêm lãi",
+     "text": "nhưng đã đủ 5 lãi (56 vàng), vàng thêm không tăng lãi",
      "name": "Thực Vật Hấp Thụ",
-     "hash": "1e3d6e875ac2"
+     "hash": "bac5d17f8531"
     },
     {
      "id": "econ_gold_capped|DA_CraftedCrafting|3-2|none|giau|none",
@@ -8118,9 +8118,9 @@
      "plan": "none",
      "profile": "giau",
      "held": "none",
-     "text": "nhưng đang 56 vàng, đã đủ 5 lãi",
+     "text": "nhưng đã đủ 5 lãi (56 vàng)",
      "name": "Khéo Tay Hay Làm",
-     "hash": "484d1d3558c1"
+     "hash": "c20cbb68d52d"
     }
    ]
   },
@@ -8783,9 +8783,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "đang chỉ 14 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
+     "text": "đang chỉ 14 vàng, vàng thêm giúp sớm lên mốc lãi",
      "name": "Túi Đồ Cỡ Đại",
-     "hash": "eb372b76a9d3"
+     "hash": "71924705f594"
     },
     {
      "id": "econ_gold_poor|DA_18_BlossomTraitAugment|2-1|none|chuan|none",
@@ -8795,9 +8795,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "đang chỉ 14 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
+     "text": "đang chỉ 14 vàng, giữ được vàng giúp sớm lên mốc lãi",
      "name": "Tiếng Gọi Hoa Nở",
-     "hash": "27846ee53628"
+     "hash": "44de4e5fc1d7"
     },
     {
      "id": "econ_gold_poor|DA_18_CovenTraitAugment|2-1|none|chuan|none",
@@ -8807,9 +8807,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "đang chỉ 14 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
+     "text": "đang chỉ 14 vàng, giữ được vàng giúp sớm lên mốc lãi",
      "name": "Tín Đồ Tiên Hắc Ám",
-     "hash": "27846ee53628"
+     "hash": "44de4e5fc1d7"
     },
     {
      "id": "econ_gold_poor|DA_18_FOURcing|2-1|none|chuan|none",
@@ -8819,9 +8819,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "đang chỉ 14 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
+     "text": "đang chỉ 14 vàng, giữ được vàng giúp sớm lên mốc lãi",
      "name": "Ép Bốn",
-     "hash": "27846ee53628"
+     "hash": "44de4e5fc1d7"
     },
     {
      "id": "econ_gold_poor|DA_18_FloraFatalisAugment|2-1|none|chuan|none",
@@ -8831,9 +8831,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "đang chỉ 14 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
+     "text": "đang chỉ 14 vàng, vàng thêm giúp sớm lên mốc lãi",
      "name": "Thực Vật Hấp Thụ",
-     "hash": "eb372b76a9d3"
+     "hash": "71924705f594"
     },
     {
      "id": "econ_gold_poor|DA_CraftedCrafting|2-1|none|chuan|none",
@@ -8843,9 +8843,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "đang chỉ 14 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
+     "text": "đang chỉ 14 vàng, giữ được vàng giúp sớm lên mốc lãi",
      "name": "Khéo Tay Hay Làm",
-     "hash": "27846ee53628"
+     "hash": "44de4e5fc1d7"
     }
    ]
   },
@@ -9522,9 +9522,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "đang thua 3 trận liền mà còn đủ Máu, chuỗi thua vẫn cho thêm vàng mỗi trận nên gom kinh tế là hợp",
+     "text": "thua 3 trận liền mà còn đủ Máu, chuỗi thua cho thêm vàng nên hợp gom kinh tế",
      "name": "Túi Đồ Cỡ Đại",
-     "hash": "42438ac8cbe6"
+     "hash": "729cb53622a8"
     },
     {
      "id": "econ_loss_streak|DA_18_BlossomTraitAugment|2-1|none|ngheo|none",
@@ -9534,9 +9534,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "đang thua 3 trận liền mà còn đủ Máu, chuỗi thua vẫn cho thêm vàng mỗi trận nên gom kinh tế là hợp",
+     "text": "thua 3 trận liền mà còn đủ Máu, chuỗi thua cho thêm vàng nên hợp gom kinh tế",
      "name": "Tiếng Gọi Hoa Nở",
-     "hash": "42438ac8cbe6"
+     "hash": "729cb53622a8"
     },
     {
      "id": "econ_loss_streak|DA_18_CovenTraitAugment|2-1|none|ngheo|none",
@@ -9546,9 +9546,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "đang thua 3 trận liền mà còn đủ Máu, chuỗi thua vẫn cho thêm vàng mỗi trận nên gom kinh tế là hợp",
+     "text": "thua 3 trận liền mà còn đủ Máu, chuỗi thua cho thêm vàng nên hợp gom kinh tế",
      "name": "Tín Đồ Tiên Hắc Ám",
-     "hash": "42438ac8cbe6"
+     "hash": "729cb53622a8"
     },
     {
      "id": "econ_loss_streak|DA_18_FOURcing|2-1|none|ngheo|none",
@@ -9558,9 +9558,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "đang thua 3 trận liền mà còn đủ Máu, chuỗi thua vẫn cho thêm vàng mỗi trận nên gom kinh tế là hợp",
+     "text": "thua 3 trận liền mà còn đủ Máu, chuỗi thua cho thêm vàng nên hợp gom kinh tế",
      "name": "Ép Bốn",
-     "hash": "42438ac8cbe6"
+     "hash": "729cb53622a8"
     },
     {
      "id": "econ_loss_streak|DA_18_FloraFatalisAugment|2-1|none|ngheo|none",
@@ -9570,9 +9570,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "đang thua 3 trận liền mà còn đủ Máu, chuỗi thua vẫn cho thêm vàng mỗi trận nên gom kinh tế là hợp",
+     "text": "thua 3 trận liền mà còn đủ Máu, chuỗi thua cho thêm vàng nên hợp gom kinh tế",
      "name": "Thực Vật Hấp Thụ",
-     "hash": "42438ac8cbe6"
+     "hash": "729cb53622a8"
     },
     {
      "id": "econ_loss_streak|DA_CraftedCrafting|2-1|none|ngheo|none",
@@ -9582,9 +9582,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "đang thua 3 trận liền mà còn đủ Máu, chuỗi thua vẫn cho thêm vàng mỗi trận nên gom kinh tế là hợp",
+     "text": "thua 3 trận liền mà còn đủ Máu, chuỗi thua cho thêm vàng nên hợp gom kinh tế",
      "name": "Khéo Tay Hay Làm",
-     "hash": "42438ac8cbe6"
+     "hash": "729cb53622a8"
     }
    ]
   },
@@ -10126,9 +10126,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế mạnh, giữa ván vàng thêm chủ yếu dùng để lên cấp và làm mới cửa hàng",
+     "text": "Lõi kinh tế mạnh, giữa ván vàng thêm để lên cấp và làm mới",
      "name": "Tự Lập Đội",
-     "hash": "78a2f013d4a6"
+     "hash": "c3c6f0745b58"
     },
     {
      "id": "econ_mid|DA_ConstructACompanion|4-2|none|chuan|none",
@@ -10138,9 +10138,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế vừa, giữa ván vàng thêm chủ yếu dùng để lên cấp và làm mới cửa hàng",
+     "text": "Lõi kinh tế vừa, giữa ván vàng thêm để lên cấp và làm mới",
      "name": "Người Bạn Vàng",
-     "hash": "fa4ed85ecfe1"
+     "hash": "6c2f83188de4"
     },
     {
      "id": "econ_mid|DA_CraftedCrafting|4-2|none|chuan|none",
@@ -10162,9 +10162,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Lõi kinh tế vừa, giữa ván vàng thêm chủ yếu dùng để lên cấp và làm mới cửa hàng",
+     "text": "Lõi kinh tế vừa, giữa ván vàng thêm để lên cấp và làm mới",
      "name": "Lựa Chọn Độc Quyền",
-     "hash": "fa4ed85ecfe1"
+     "hash": "6c2f83188de4"
     },
     {
      "id": "econ_mid|DA_18_DuoQueue|4-2|none|chuan|none",
@@ -10337,9 +10337,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chủ yếu cho trang bị thành phần, chỉ kèm ít vàng, có ích nhất khi vàng đang sát mốc lãi",
+     "text": "Chủ yếu cho trang bị thành phần, kèm ít vàng, có ích khi vàng sát mốc lãi",
      "name": "Túi Đồ Cỡ Đại",
-     "hash": "d6f5c5edf58d"
+     "hash": "e9e650c1cfa6"
     },
     {
      "id": "econ_minor_early|DA_18_CovenTraitAugment|2-1|none|chuan|none",
@@ -10349,9 +10349,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chủ yếu cho 3 tướng và phần thưởng gom tinh chất, chỉ kèm ít lợi kinh tế",
+     "text": "Chủ yếu cho 3 tướng và phần thưởng gom tinh chất, kèm ít lợi kinh tế",
      "name": "Tín Đồ Tiên Hắc Ám",
-     "hash": "10760c8484f1"
+     "hash": "4f35fc58cc19"
     },
     {
      "id": "econ_minor_early|DA_18_FOURcing|2-1|none|chuan|none",
@@ -10361,9 +10361,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chủ yếu cho sức mạnh giao tranh, chỉ kèm ít lợi kinh tế",
+     "text": "Chủ yếu cho sức mạnh giao tranh, kèm ít lợi kinh tế",
      "name": "Ép Bốn",
-     "hash": "17c8149fc4b2"
+     "hash": "afea8cdacec4"
     },
     {
      "id": "econ_minor_early|DA_18_FloraFatalisAugment|2-1|none|chuan|none",
@@ -10373,9 +10373,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chủ yếu cho Ấn Thực Vật, chỉ kèm ít vàng, có ích nhất khi vàng đang sát mốc lãi",
+     "text": "Chủ yếu cho Ấn Thực Vật, kèm ít vàng, có ích khi vàng sát mốc lãi",
      "name": "Thực Vật Hấp Thụ",
-     "hash": "4daf28f33bfd"
+     "hash": "5c1aea715f56"
     },
     {
      "id": "econ_minor_early|DA_18_LunarTraitAugment|2-1|none|chuan|none",
@@ -10385,9 +10385,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chủ yếu cho sức mạnh giao tranh, chỉ kèm ít lợi kinh tế",
+     "text": "Chủ yếu cho sức mạnh giao tranh, kèm ít lợi kinh tế",
      "name": "Mặt Trời và Mặt Trăng",
-     "hash": "17c8149fc4b2"
+     "hash": "afea8cdacec4"
     },
     {
      "id": "econ_minor_early|DA_18_LunarTraitAugmentPlus|2-1|none|chuan|none",
@@ -10397,9 +10397,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chủ yếu cho sức mạnh giao tranh, chỉ kèm ít lợi kinh tế",
+     "text": "Chủ yếu cho sức mạnh giao tranh, kèm ít lợi kinh tế",
      "name": "Mặt Trời và Mặt Trăng+",
-     "hash": "17c8149fc4b2"
+     "hash": "afea8cdacec4"
     }
    ]
   },
@@ -10575,9 +10575,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chủ yếu cho trang bị thành phần, phần vàng kèm theo giúp lên cấp hoặc làm mới thêm chút",
+     "text": "Chủ yếu cho trang bị thành phần, kèm ít vàng giúp lên cấp hoặc làm mới",
      "name": "Túi Đồ Cỡ Đại",
-     "hash": "e955fd07a8ef"
+     "hash": "2ac96925b4c6"
     },
     {
      "id": "econ_minor_mid|DA_18_CovenTraitAugment|4-2|none|chuan|none",
@@ -10587,9 +10587,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chủ yếu cho 3 tướng và phần thưởng gom tinh chất, phần lợi kinh tế kèm theo giúp lên cấp hoặc làm mới thêm chút",
+     "text": "Chủ yếu cho 3 tướng và phần thưởng gom tinh chất, kèm ít lợi kinh tế giúp lên cấp hoặc làm mới",
      "name": "Tín Đồ Tiên Hắc Ám",
-     "hash": "a87afd6fff5d"
+     "hash": "2942fac02860"
     },
     {
      "id": "econ_minor_mid|DA_18_FOURcing|4-2|none|chuan|none",
@@ -10599,9 +10599,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chủ yếu cho sức mạnh giao tranh, phần lợi kinh tế kèm theo giúp lên cấp hoặc làm mới thêm chút",
+     "text": "Chủ yếu cho sức mạnh giao tranh, kèm ít lợi kinh tế giúp lên cấp hoặc làm mới",
      "name": "Ép Bốn",
-     "hash": "01ed66f7dbee"
+     "hash": "7ffb2f3d7e5a"
     },
     {
      "id": "econ_minor_mid|DA_18_FloraFatalisAugment|4-2|none|chuan|none",
@@ -10611,9 +10611,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chủ yếu cho Ấn Thực Vật, phần vàng kèm theo giúp lên cấp hoặc làm mới thêm chút",
+     "text": "Chủ yếu cho Ấn Thực Vật, kèm ít vàng giúp lên cấp hoặc làm mới",
      "name": "Thực Vật Hấp Thụ",
-     "hash": "611b5230a4a5"
+     "hash": "bc4d0ef21344"
     },
     {
      "id": "econ_minor_mid|DA_18_LunarTraitAugment|4-2|none|chuan|none",
@@ -10623,9 +10623,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chủ yếu cho sức mạnh giao tranh, phần lợi kinh tế kèm theo giúp lên cấp hoặc làm mới thêm chút",
+     "text": "Chủ yếu cho sức mạnh giao tranh, kèm ít lợi kinh tế giúp lên cấp hoặc làm mới",
      "name": "Mặt Trời và Mặt Trăng",
-     "hash": "01ed66f7dbee"
+     "hash": "7ffb2f3d7e5a"
     },
     {
      "id": "econ_minor_mid|DA_18_LunarTraitAugmentPlus|4-2|none|chuan|none",
@@ -10635,9 +10635,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chủ yếu cho sức mạnh giao tranh, phần lợi kinh tế kèm theo giúp lên cấp hoặc làm mới thêm chút",
+     "text": "Chủ yếu cho sức mạnh giao tranh, kèm ít lợi kinh tế giúp lên cấp hoặc làm mới",
      "name": "Mặt Trời và Mặt Trăng+",
-     "hash": "01ed66f7dbee"
+     "hash": "7ffb2f3d7e5a"
     }
    ]
   },
@@ -12001,9 +12001,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chưa có lõi kinh tế; tới 4-2 sẽ ít lõi kinh tế để bù",
+     "text": "Chưa có lõi kinh tế, 4-2 sẽ ít lõi kinh tế để bù",
      "name": "Túi Đồ Cỡ Đại",
-     "hash": "67ccd3299e71"
+     "hash": "4efff4f1a938"
     },
     {
      "id": "econ_scarce_42|DA_18_BlossomTraitAugment|3-2|none|chuan|none",
@@ -12013,9 +12013,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chưa có lõi kinh tế; tới 4-2 sẽ ít lõi kinh tế để bù",
+     "text": "Chưa có lõi kinh tế, 4-2 sẽ ít lõi kinh tế để bù",
      "name": "Tiếng Gọi Hoa Nở",
-     "hash": "67ccd3299e71"
+     "hash": "4efff4f1a938"
     },
     {
      "id": "econ_scarce_42|DA_18_CovenTraitAugment|3-2|none|chuan|none",
@@ -12025,9 +12025,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chưa có lõi kinh tế; tới 4-2 sẽ ít lõi kinh tế để bù",
+     "text": "Chưa có lõi kinh tế, 4-2 sẽ ít lõi kinh tế để bù",
      "name": "Tín Đồ Tiên Hắc Ám",
-     "hash": "67ccd3299e71"
+     "hash": "4efff4f1a938"
     },
     {
      "id": "econ_scarce_42|DA_18_FOURcing|3-2|none|chuan|none",
@@ -12037,9 +12037,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chưa có lõi kinh tế; tới 4-2 sẽ ít lõi kinh tế để bù",
+     "text": "Chưa có lõi kinh tế, 4-2 sẽ ít lõi kinh tế để bù",
      "name": "Ép Bốn",
-     "hash": "67ccd3299e71"
+     "hash": "4efff4f1a938"
     },
     {
      "id": "econ_scarce_42|DA_18_FloraFatalisAugment|3-2|none|chuan|none",
@@ -12049,9 +12049,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chưa có lõi kinh tế; tới 4-2 sẽ ít lõi kinh tế để bù",
+     "text": "Chưa có lõi kinh tế, 4-2 sẽ ít lõi kinh tế để bù",
      "name": "Thực Vật Hấp Thụ",
-     "hash": "67ccd3299e71"
+     "hash": "4efff4f1a938"
     },
     {
      "id": "econ_scarce_42|DA_CraftedCrafting|3-2|none|chuan|none",
@@ -12061,9 +12061,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "Chưa có lõi kinh tế; tới 4-2 sẽ ít lõi kinh tế để bù",
+     "text": "Chưa có lõi kinh tế, 4-2 sẽ ít lõi kinh tế để bù",
      "name": "Khéo Tay Hay Làm",
-     "hash": "67ccd3299e71"
+     "hash": "4efff4f1a938"
     }
    ]
   },
@@ -12083,9 +12083,9 @@
      "plan": "none",
      "profile": "minh_01 2-1",
      "held": "edge",
-     "text": "gần ngang Bài Học Sơ Khai — chọn theo đội hình của bạn",
+     "text": "gần ngang Bài Học Sơ Khai — tùy đội hình",
      "name": "",
-     "hash": "2ea019448e4d"
+     "hash": "d94158ddcfc5"
     },
     {
      "id": "edge_close||3-2|none|minh_01 3-2|edge",
@@ -12095,9 +12095,9 @@
      "plan": "none",
      "profile": "minh_01 3-2",
      "held": "edge",
-     "text": "gần ngang Dư Âm Ma Thuật + — chọn theo đội hình của bạn",
+     "text": "gần ngang Dư Âm Ma Thuật + — tùy đội hình",
      "name": "",
-     "hash": "a2a5afe8ae04"
+     "hash": "a13cf9c968f5"
     },
     {
      "id": "edge_close||2-1|none|minh_02 2-1|edge",
@@ -12107,9 +12107,9 @@
      "plan": "none",
      "profile": "minh_02 2-1",
      "held": "edge",
-     "text": "gần ngang Thực Vật Hấp Thụ — chọn theo đội hình của bạn",
+     "text": "gần ngang Thực Vật Hấp Thụ — tùy đội hình",
      "name": "",
-     "hash": "232e8b8a87d7"
+     "hash": "a8b72f1c0019"
     },
     {
      "id": "edge_close||2-1|fast9|minh_02 2-1|edge",
@@ -12119,9 +12119,9 @@
      "plan": "fast9",
      "profile": "minh_02 2-1",
      "held": "edge",
-     "text": "gần ngang Sơ Đồ Tuyến Sau — chọn theo đội hình của bạn",
+     "text": "gần ngang Sơ Đồ Tuyến Sau — tùy đội hình",
      "name": "",
-     "hash": "08db5541e36b"
+     "hash": "b69405dda5c9"
     },
     {
      "id": "edge_close||3-2|none|minh_02 3-2|edge",
@@ -12131,9 +12131,9 @@
      "plan": "none",
      "profile": "minh_02 3-2",
      "held": "edge",
-     "text": "gần ngang Khảm Bảo Thạch II — chọn theo đội hình của bạn",
+     "text": "gần ngang Khảm Bảo Thạch II — tùy đội hình",
      "name": "",
-     "hash": "6f532ca6cac1"
+     "hash": "ea13f371f57e"
     },
     {
      "id": "edge_close||3-2|fast9|minh_02 3-2|edge",
@@ -12143,9 +12143,9 @@
      "plan": "fast9",
      "profile": "minh_02 3-2",
      "held": "edge",
-     "text": "Gần ngang Đam Mê Gậy — chọn theo đội hình của bạn",
+     "text": "Gần ngang Đam Mê Gậy — tùy đội hình",
      "name": "",
-     "hash": "0783b322b279"
+     "hash": "07240094f1a7"
     }
    ]
   },
@@ -12165,9 +12165,9 @@
      "plan": "reroll",
      "profile": "minh_01 3-2",
      "held": "edge",
-     "text": "gần ngang Chỉ Một Con Đường I — còn nhiều Máu nên lõi cho sức mạnh ngay hay lõi tích lũy đều được, tùy hướng bạn chọn",
+     "text": "gần ngang Chỉ Một Con Đường I — còn nhiều Máu, mạnh ngay hay tích lũy đều được",
      "name": "",
-     "hash": "9625440c8e7e"
+     "hash": "5131924f38c4"
     },
     {
      "id": "edge_close_tradeoff||4-2|fast9|minh_02 4-2|edge",
@@ -12177,9 +12177,9 @@
      "plan": "fast9",
      "profile": "minh_02 4-2",
      "held": "edge",
-     "text": "gần ngang Phân Phối Tướng++ — còn nhiều Máu nên lõi cho sức mạnh ngay hay lõi tích lũy đều được, tùy hướng bạn chọn",
+     "text": "gần ngang Phân Phối Tướng++ — còn nhiều Máu, mạnh ngay hay tích lũy đều được",
      "name": "",
-     "hash": "72941219f26e"
+     "hash": "7c2408b29939"
     },
     {
      "id": "edge_close_tradeoff||2-1|none|minh_06 2-1|edge",
@@ -12189,9 +12189,9 @@
      "plan": "none",
      "profile": "minh_06 2-1",
      "held": "edge",
-     "text": "gần ngang Trượng Đại Thiên Sứ — còn nhiều Máu nên lõi cho sức mạnh ngay hay lõi tích lũy đều được, tùy hướng bạn chọn",
+     "text": "gần ngang Trượng Đại Thiên Sứ — còn nhiều Máu, mạnh ngay hay tích lũy đều được",
      "name": "",
-     "hash": "ca41d23ee565"
+     "hash": "0ba103fbf667"
     },
     {
      "id": "edge_close_tradeoff||3-2|fast8|minh_07 3-2|edge",
@@ -12201,9 +12201,9 @@
      "plan": "fast8",
      "profile": "minh_07 3-2",
      "held": "edge",
-     "text": "gần ngang Tinh Linh Hoàn Tiền — còn nhiều Máu nên lõi cho sức mạnh ngay hay lõi tích lũy đều được, tùy hướng bạn chọn",
+     "text": "gần ngang Tinh Linh Hoàn Tiền — còn nhiều Máu, mạnh ngay hay tích lũy đều được",
      "name": "",
-     "hash": "a2035cae1d35"
+     "hash": "89e770b2fbed"
     }
    ]
   },
@@ -12614,9 +12614,9 @@
      "plan": "fast9",
      "profile": "minh_04 4-2",
      "held": "edge",
-     "text": "độ hợp với Máu và cấp hiện tại",
+     "text": "độ hợp với Máu và cấp",
      "name": "",
-     "hash": "95810b5995bf"
+     "hash": "c4d0158f32df"
     }
    ]
   },
@@ -12707,9 +12707,9 @@
      "plan": "none",
      "profile": "minh_07 3-2",
      "held": "edge",
-     "text": "hợp tộc/hệ Hoa Linh đang có 3 tướng trên sân",
+     "text": "hợp tộc/hệ Hoa Linh, đang có 3 tướng",
      "name": "",
-     "hash": "dc23601eaaf0"
+     "hash": "067c42f45d50"
     }
    ]
   },
@@ -12754,7 +12754,7 @@
    "locked": true,
    "rows": 10,
    "augments": [],
-   "texts": 7,
+   "texts": 6,
    "samples": [
     {
      "id": "edge_why_econ_fit_idea||2-1|reroll|minh_04 2-1|edge",
@@ -12764,9 +12764,9 @@
      "plan": "reroll",
      "profile": "minh_04 2-1",
      "held": "edge",
-     "text": "lõi kinh tế vừa, nhưng phần lớn giá trị đến sau 6 trận, đang chỉ 0 vàng, lúc này giữ được vàng đẩy lãi lên nhanh nhất",
+     "text": "lõi kinh tế vừa, nhưng phần thưởng chính đến sau 6 trận",
      "name": "",
-     "hash": "76970b98761c"
+     "hash": "d764bec2f01f"
     },
     {
      "id": "edge_why_econ_fit_idea||3-2|none|minh_04 3-2|edge",
@@ -12776,9 +12776,9 @@
      "plan": "none",
      "profile": "minh_04 3-2",
      "held": "edge",
-     "text": "lõi kinh tế mạnh, cho tướng ngay nên giữ được vàng để ăn lãi, nhưng đang 55 vàng, đã đủ 5 lãi",
+     "text": "lõi kinh tế mạnh, cho tướng ngay, giữ được vàng ăn lãi",
      "name": "",
-     "hash": "5ac2cca5d5ce"
+     "hash": "516d2ebf27d5"
     },
     {
      "id": "edge_why_econ_fit_idea||3-2|fast8|minh_05 3-2|edge",
@@ -12788,9 +12788,9 @@
      "plan": "fast8",
      "profile": "minh_05 3-2",
      "held": "edge",
-     "text": "lõi kinh tế mạnh, trả vàng và Kinh nghiệm sau mỗi trận nếu hàng chờ không có trang bị, còn sớm nên nhận được nhiều lần, đang 46 vàng, chưa đủ 5 lãi",
+     "text": "lõi kinh tế mạnh, trả vàng và Kinh nghiệm sau mỗi trận nếu hàng chờ không có trang bị, lấy sớm nhận nhiều lần",
      "name": "",
-     "hash": "4813de8317db"
+     "hash": "a951dc3fa97a"
     },
     {
      "id": "edge_why_econ_fit_idea||2-1|reroll|minh_06 2-1|edge",
@@ -12800,9 +12800,9 @@
      "plan": "reroll",
      "profile": "minh_06 2-1",
      "held": "edge",
-     "text": "lõi kinh tế mạnh, trả vàng và lượt làm mới cửa hàng mỗi vòng, còn sớm nên nhận được nhiều lần, đang chỉ 2 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
+     "text": "lõi kinh tế mạnh, trả vàng và lượt làm mới mỗi vòng, lấy sớm nhận nhiều lần",
      "name": "",
-     "hash": "6da8a2a8f7a2"
+     "hash": "4383d8924bb5"
     },
     {
      "id": "edge_why_econ_fit_idea||3-2|reroll|minh_06 3-2|edge",
@@ -12812,9 +12812,9 @@
      "plan": "reroll",
      "profile": "minh_06 3-2",
      "held": "edge",
-     "text": "lõi kinh tế mạnh, trả quả cầu mỗi lần mở quả cầu, còn sớm nên nhận được nhiều lần, đang 30 vàng, chưa đủ 5 lãi",
+     "text": "lõi kinh tế mạnh, trả quả cầu mỗi lần mở quả cầu, lấy sớm nhận nhiều lần",
      "name": "",
-     "hash": "ad3ad8d3529f"
+     "hash": "55f1dae7c23f"
     },
     {
      "id": "edge_why_econ_fit_idea||2-1|reroll|dat_01 2-1|edge",
@@ -12824,9 +12824,9 @@
      "plan": "reroll",
      "profile": "dat_01 2-1",
      "held": "edge",
-     "text": "lõi kinh tế mạnh, trả vàng đầu mỗi giai đoạn, còn sớm nên nhận được nhiều lần, đang chỉ 0 vàng, lúc này mỗi vàng thêm đẩy lãi lên nhanh nhất",
+     "text": "lõi kinh tế mạnh, trả vàng đầu mỗi giai đoạn, lấy sớm nhận nhiều lần",
      "name": "",
-     "hash": "8c88b1bdb43a"
+     "hash": "13e6ffa88678"
     }
    ]
   },
@@ -12870,9 +12870,9 @@
      "plan": "none",
      "profile": "minh_02 4-2",
      "held": "edge",
-     "text": "tặng trang bị hoàn chỉnh, bạn đang thiếu trang bị",
+     "text": "tặng trang bị hoàn chỉnh",
      "name": "",
-     "hash": "d4cc420ae247"
+     "hash": "390e5dd2f8a0"
     },
     {
      "id": "edge_why_item_fit_idea||3-2|none|minh_03 3-2|edge",
@@ -12882,9 +12882,9 @@
      "plan": "none",
      "profile": "minh_03 3-2",
      "held": "edge",
-     "text": "tặng Búa Rèn Tạo Tác, mạnh lên theo số trang bị đang có",
+     "text": "tặng Búa Rèn Tạo Tác",
      "name": "",
-     "hash": "2447b42b21c7"
+     "hash": "ff690eea4422"
     }
    ]
   },
@@ -12939,9 +12939,9 @@
      "plan": "reroll",
      "profile": "minh_02 4-2",
      "held": "edge",
-     "text": "hướng này cần sức mạnh giao tranh ngay",
+     "text": "hướng này cần sức mạnh ngay",
      "name": "",
-     "hash": "e343b1bbeecc"
+     "hash": "e1fa737b6215"
     },
     {
      "id": "edge_why_plan_idea||2-1|fast9|minh_04 2-1|edge",
@@ -12951,9 +12951,9 @@
      "plan": "fast9",
      "profile": "minh_04 2-1",
      "held": "edge",
-     "text": "lõi cho vàng và Kinh nghiệm, đúng thứ hướng này cần",
+     "text": "lõi cho vàng và Kinh nghiệm",
      "name": "",
-     "hash": "58c243485262"
+     "hash": "586205c73f63"
     },
     {
      "id": "edge_why_plan_idea||4-2|fast9|minh_04 4-2|edge",
@@ -12963,9 +12963,9 @@
      "plan": "fast9",
      "profile": "minh_04 4-2",
      "held": "edge",
-     "text": "lõi cho vàng, đúng thứ hướng này cần",
+     "text": "lõi cho vàng",
      "name": "",
-     "hash": "23e588a40b71"
+     "hash": "d7241cd5486a"
     },
     {
      "id": "edge_why_plan_idea||4-2|fast9|minh_05 4-2|edge",
@@ -12975,9 +12975,9 @@
      "plan": "fast9",
      "profile": "minh_05 4-2",
      "held": "edge",
-     "text": "lõi cho vàng và lượt làm mới cửa hàng, đúng thứ hướng này cần",
+     "text": "lõi cho vàng và lượt làm mới",
      "name": "",
-     "hash": "7be893659138"
+     "hash": "b2bd4621b650"
     },
     {
      "id": "edge_why_plan_idea||4-2|fast9|minh_06 4-2|edge",
@@ -12987,9 +12987,9 @@
      "plan": "fast9",
      "profile": "minh_06 4-2",
      "held": "edge",
-     "text": "lõi cho tướng đáng khoảng 21 vàng, đúng thứ hướng này cần",
+     "text": "lõi cho tướng đáng khoảng 21 vàng",
      "name": "",
-     "hash": "2b837357184b"
+     "hash": "381d958e7071"
     },
     {
      "id": "edge_why_plan_idea||4-2|fast9|minh_07 4-2|edge",
@@ -12999,9 +12999,9 @@
      "plan": "fast9",
      "profile": "minh_07 4-2",
      "held": "edge",
-     "text": "lõi cho lượt làm mới cửa hàng, đúng thứ hướng này cần",
+     "text": "lõi cho lượt làm mới",
      "name": "",
-     "hash": "fc45a8b6e029"
+     "hash": "c8a7e017ef42"
     }
    ]
   },
@@ -13032,9 +13032,9 @@
      "plan": "none",
      "profile": "minh_01 2-1",
      "held": "note",
-     "text": "[⚠ dựa trên bảng xếp hạng chuyên gia MetaTFT (META Spencer), TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
+     "text": "[⚠ bậc theo MetaTFT, TFT Academy]",
      "name": "",
-     "hash": "5c177af5a51c"
+     "hash": "f2b609e4ba31"
     },
     {
      "id": "evidence_ordinal||3-2|none|minh_01 3-2|note",
@@ -13044,9 +13044,9 @@
      "plan": "none",
      "profile": "minh_01 3-2",
      "held": "note",
-     "text": "[⚠ dựa trên bảng xếp hạng chuyên gia TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
+     "text": "[⚠ bậc theo TFT Academy]",
      "name": "",
-     "hash": "1aa4d337b70c"
+     "hash": "e32695ce7c11"
     }
    ]
   },
@@ -13496,9 +13496,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "eco1",
-     "text": "Đã có lõi kinh tế và đủ vàng theo mốc, Fast 9 giờ ưu tiên sức mạnh hơn",
+     "text": "Đủ lõi kinh tế và vàng theo mốc, Fast 9 giờ ưu tiên sức mạnh hơn",
      "name": "Vay Tạm Ứng",
-     "hash": "8718a88f0427"
+     "hash": "61a32ee85e20"
     },
     {
      "id": "fit_eco_done|DA_ConstructACompanion|2-1|fast9|chuan|eco1",
@@ -13508,9 +13508,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "eco1",
-     "text": "Đã có lõi kinh tế và đủ vàng theo mốc, Fast 9 giờ ưu tiên sức mạnh hơn",
+     "text": "Đủ lõi kinh tế và vàng theo mốc, Fast 9 giờ ưu tiên sức mạnh hơn",
      "name": "Người Bạn Vàng",
-     "hash": "8718a88f0427"
+     "hash": "61a32ee85e20"
     },
     {
      "id": "fit_eco_done|DA_CraftedCrafting|2-1|fast9|chuan|eco1",
@@ -13520,9 +13520,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "eco1",
-     "text": "Đã có lõi kinh tế và đủ vàng theo mốc, Fast 9 giờ ưu tiên sức mạnh hơn",
+     "text": "Đủ lõi kinh tế và vàng theo mốc, Fast 9 giờ ưu tiên sức mạnh hơn",
      "name": "Khéo Tay Hay Làm",
-     "hash": "8718a88f0427"
+     "hash": "61a32ee85e20"
     },
     {
      "id": "fit_eco_done|DA_AdvancedLoanPlus|2-1|fast9|chuan|eco1",
@@ -13532,9 +13532,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "eco1",
-     "text": "Đã có lõi kinh tế và đủ vàng theo mốc, Fast 9 giờ ưu tiên sức mạnh hơn",
+     "text": "Đủ lõi kinh tế và vàng theo mốc, Fast 9 giờ ưu tiên sức mạnh hơn",
      "name": "Vay Tạm Ứng+",
-     "hash": "8718a88f0427"
+     "hash": "61a32ee85e20"
     },
     {
      "id": "fit_eco_done|DA_BonusGift|2-1|fast9|chuan|eco1",
@@ -13544,9 +13544,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "eco1",
-     "text": "Đã có lõi kinh tế và đủ vàng theo mốc, Fast 9 giờ ưu tiên sức mạnh hơn",
+     "text": "Đủ lõi kinh tế và vàng theo mốc, Fast 9 giờ ưu tiên sức mạnh hơn",
      "name": "Quà Tặng Thêm",
-     "hash": "8718a88f0427"
+     "hash": "61a32ee85e20"
     },
     {
      "id": "fit_eco_done|DA_CalculatedLoss|2-1|fast9|chuan|eco1",
@@ -13556,9 +13556,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "eco1",
-     "text": "Đã có lõi kinh tế và đủ vàng theo mốc, Fast 9 giờ ưu tiên sức mạnh hơn",
+     "text": "Đủ lõi kinh tế và vàng theo mốc, Fast 9 giờ ưu tiên sức mạnh hơn",
      "name": "Thua Có Tính Toán",
-     "hash": "8718a88f0427"
+     "hash": "61a32ee85e20"
     }
    ]
   },
@@ -14168,9 +14168,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng",
+     "text": "Fast 9 nên có ít nhất 1 lõi kinh tế, lõi này không cho vàng",
      "name": "Phân Nhánh",
-     "hash": "a9e983cde866"
+     "hash": "5f0a1dc7e4de"
     },
     {
      "id": "fit_needs_eco_min|DA_18_BranchingOutPlus|2-1|fast9|chuan|none",
@@ -14180,9 +14180,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng",
+     "text": "Fast 9 nên có ít nhất 1 lõi kinh tế, lõi này không cho vàng",
      "name": "Phân Nhánh+",
-     "hash": "a9e983cde866"
+     "hash": "5f0a1dc7e4de"
     },
     {
      "id": "fit_needs_eco_min|DA_18_ElderwoodTraitAugment|2-1|fast9|chuan|none",
@@ -14192,9 +14192,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng",
+     "text": "Fast 9 nên có ít nhất 1 lõi kinh tế, lõi này không cho vàng",
      "name": "Thiên Nhiên Che Chở",
-     "hash": "a9e983cde866"
+     "hash": "5f0a1dc7e4de"
     },
     {
      "id": "fit_needs_eco_min|DA_18_CovenTraitAugment_LootToAP|2-1|fast9|chuan|none",
@@ -14204,9 +14204,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng",
+     "text": "Fast 9 nên có ít nhất 1 lõi kinh tế, lõi này không cho vàng",
      "name": "Tà Thuật",
-     "hash": "a9e983cde866"
+     "hash": "5f0a1dc7e4de"
     },
     {
      "id": "fit_needs_eco_min|DA_18_FaeTraitAugment|2-1|fast9|chuan|none",
@@ -14216,9 +14216,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng",
+     "text": "Fast 9 nên có ít nhất 1 lõi kinh tế, lõi này không cho vàng",
      "name": "Phình Đại",
-     "hash": "a9e983cde866"
+     "hash": "5f0a1dc7e4de"
     },
     {
      "id": "fit_needs_eco_min|DA_18_InfernoTraitAugment|2-1|fast9|chuan|none",
@@ -14228,9 +14228,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng",
+     "text": "Fast 9 nên có ít nhất 1 lõi kinh tế, lõi này không cho vàng",
      "name": "Bùng Cháy",
-     "hash": "a9e983cde866"
+     "hash": "5f0a1dc7e4de"
     }
    ]
   },
@@ -14261,9 +14261,9 @@
      "plan": "reroll",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Reroll: phần vàng kèm theo ít giá trị với hướng này (lõi chủ yếu cho đổi tướng ở hàng chờ mỗi vòng)",
+     "text": "Không hợp Reroll: chủ yếu cho đổi tướng ở hàng chờ mỗi vòng, phần vàng kèm theo ít giá trị",
      "name": "Hàng Chờ Pandora",
-     "hash": "b28862e622df"
+     "hash": "7e2f70006318"
     }
    ]
   },
@@ -14576,9 +14576,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế",
+     "text": "Không hợp Fast 8: Fast 8 ưu tiên sức mạnh hơn kinh tế",
      "name": "Vay Tạm Ứng",
-     "hash": "0237afd658db"
+     "hash": "68255ac451f6"
     },
     {
      "id": "fit_no_needs_power|DA_CraftedCrafting|2-1|fast8|chuan|none",
@@ -14588,9 +14588,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế",
+     "text": "Không hợp Fast 8: Fast 8 ưu tiên sức mạnh hơn kinh tế",
      "name": "Khéo Tay Hay Làm",
-     "hash": "0237afd658db"
+     "hash": "68255ac451f6"
     },
     {
      "id": "fit_no_needs_power|DA_ExpectedUnexpectedness|2-1|fast8|chuan|none",
@@ -14600,9 +14600,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế",
+     "text": "Không hợp Fast 8: Fast 8 ưu tiên sức mạnh hơn kinh tế",
      "name": "Kỳ Vọng Bất Ngờ",
-     "hash": "0237afd658db"
+     "hash": "68255ac451f6"
     },
     {
      "id": "fit_no_needs_power|DA_AdvancedLoanPlus|2-1|fast8|chuan|none",
@@ -14612,9 +14612,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế",
+     "text": "Không hợp Fast 8: Fast 8 ưu tiên sức mạnh hơn kinh tế",
      "name": "Vay Tạm Ứng+",
-     "hash": "0237afd658db"
+     "hash": "68255ac451f6"
     },
     {
      "id": "fit_no_needs_power|DA_BonusGift|2-1|fast8|chuan|none",
@@ -14624,9 +14624,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế",
+     "text": "Không hợp Fast 8: Fast 8 ưu tiên sức mạnh hơn kinh tế",
      "name": "Quà Tặng Thêm",
-     "hash": "0237afd658db"
+     "hash": "68255ac451f6"
     },
     {
      "id": "fit_no_needs_power|DA_CommerceCore|2-1|fast8|chuan|none",
@@ -14636,9 +14636,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế",
+     "text": "Không hợp Fast 8: Fast 8 ưu tiên sức mạnh hơn kinh tế",
      "name": "Trung Tâm Thương Mại",
-     "hash": "0237afd658db"
+     "hash": "68255ac451f6"
     }
    ]
   },
@@ -15083,9 +15083,9 @@
      "plan": "reroll",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Reroll: từ giai đoạn 4 Reroll đã roll xong, giờ ưu tiên sức mạnh hơn kinh tế",
+     "text": "Không hợp Reroll: từ giai đoạn 4 đã roll xong, giờ ưu tiên sức mạnh hơn kinh tế",
      "name": "Vay Tạm Ứng",
-     "hash": "27047e98652e"
+     "hash": "1b2731659501"
     },
     {
      "id": "fit_no_power_since|DA_ConstructACompanion|4-2|reroll|chuan|none",
@@ -15095,9 +15095,9 @@
      "plan": "reroll",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Reroll: từ giai đoạn 4 Reroll đã roll xong, giờ ưu tiên sức mạnh hơn kinh tế",
+     "text": "Không hợp Reroll: từ giai đoạn 4 đã roll xong, giờ ưu tiên sức mạnh hơn kinh tế",
      "name": "Người Bạn Vàng",
-     "hash": "27047e98652e"
+     "hash": "1b2731659501"
     },
     {
      "id": "fit_no_power_since|DA_CraftedCrafting|4-2|reroll|chuan|none",
@@ -15107,9 +15107,9 @@
      "plan": "reroll",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Reroll: từ giai đoạn 4 Reroll đã roll xong, giờ ưu tiên sức mạnh hơn kinh tế",
+     "text": "Không hợp Reroll: từ giai đoạn 4 đã roll xong, giờ ưu tiên sức mạnh hơn kinh tế",
      "name": "Khéo Tay Hay Làm",
-     "hash": "27047e98652e"
+     "hash": "1b2731659501"
     },
     {
      "id": "fit_no_power_since|DA_AdvancedLoanPlus|4-2|reroll|chuan|none",
@@ -15119,9 +15119,9 @@
      "plan": "reroll",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Reroll: từ giai đoạn 4 Reroll đã roll xong, giờ ưu tiên sức mạnh hơn kinh tế",
+     "text": "Không hợp Reroll: từ giai đoạn 4 đã roll xong, giờ ưu tiên sức mạnh hơn kinh tế",
      "name": "Vay Tạm Ứng+",
-     "hash": "27047e98652e"
+     "hash": "1b2731659501"
     },
     {
      "id": "fit_no_power_since|DA_BonusGift|4-2|reroll|chuan|none",
@@ -15131,9 +15131,9 @@
      "plan": "reroll",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Reroll: từ giai đoạn 4 Reroll đã roll xong, giờ ưu tiên sức mạnh hơn kinh tế",
+     "text": "Không hợp Reroll: từ giai đoạn 4 đã roll xong, giờ ưu tiên sức mạnh hơn kinh tế",
      "name": "Quà Tặng Thêm",
-     "hash": "27047e98652e"
+     "hash": "1b2731659501"
     },
     {
      "id": "fit_no_power_since|DA_CalculatedLoss|4-2|reroll|chuan|none",
@@ -15143,9 +15143,9 @@
      "plan": "reroll",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Reroll: từ giai đoạn 4 Reroll đã roll xong, giờ ưu tiên sức mạnh hơn kinh tế",
+     "text": "Không hợp Reroll: từ giai đoạn 4 đã roll xong, giờ ưu tiên sức mạnh hơn kinh tế",
      "name": "Thua Có Tính Toán",
-     "hash": "27047e98652e"
+     "hash": "1b2731659501"
     }
    ]
   },
@@ -15258,9 +15258,9 @@
      "plan": "reroll",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Reroll: Reroll giữ cấp thấp để roll nên Kinh nghiệm ít giá trị",
+     "text": "Không hợp Reroll: giữ cấp thấp để roll, Kinh nghiệm ít giá trị",
      "name": "Thích Mở Rộng",
-     "hash": "1ea3b772d50b"
+     "hash": "a98b3b4bec99"
     },
     {
      "id": "fit_no_unwanted_xp|DA_SoloLeveling|2-1|reroll|chuan|none",
@@ -15270,9 +15270,9 @@
      "plan": "reroll",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Reroll: Reroll giữ cấp thấp để roll nên Kinh nghiệm ít giá trị",
+     "text": "Không hợp Reroll: giữ cấp thấp để roll, Kinh nghiệm ít giá trị",
      "name": "Tôi Thăng Cấp Một Mình",
-     "hash": "1ea3b772d50b"
+     "hash": "a98b3b4bec99"
     },
     {
      "id": "fit_no_unwanted_xp|DA_LateGameScaling|2-1|reroll|chuan|none",
@@ -15282,9 +15282,9 @@
      "plan": "reroll",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Reroll: Reroll giữ cấp thấp để roll nên Kinh nghiệm ít giá trị",
+     "text": "Không hợp Reroll: giữ cấp thấp để roll, Kinh nghiệm ít giá trị",
      "name": "Thăng Tiến Cuối Trận",
-     "hash": "1ea3b772d50b"
+     "hash": "a98b3b4bec99"
     },
     {
      "id": "fit_no_unwanted_xp|DA_ClearMind|2-1|reroll|chuan|none",
@@ -15294,9 +15294,9 @@
      "plan": "reroll",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Reroll: Reroll giữ cấp thấp để roll nên Kinh nghiệm ít giá trị",
+     "text": "Không hợp Reroll: giữ cấp thấp để roll, Kinh nghiệm ít giá trị",
      "name": "Thông Thoáng",
-     "hash": "1ea3b772d50b"
+     "hash": "a98b3b4bec99"
     },
     {
      "id": "fit_no_unwanted_xp|DA_ClutteredMind|2-1|reroll|chuan|none",
@@ -15306,9 +15306,9 @@
      "plan": "reroll",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Reroll: Reroll giữ cấp thấp để roll nên Kinh nghiệm ít giá trị",
+     "text": "Không hợp Reroll: giữ cấp thấp để roll, Kinh nghiệm ít giá trị",
      "name": "Bừa Bộn",
-     "hash": "1ea3b772d50b"
+     "hash": "a98b3b4bec99"
     },
     {
      "id": "fit_no_unwanted_xp|DA_CognitiveTax|2-1|reroll|chuan|none",
@@ -15318,9 +15318,9 @@
      "plan": "reroll",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Reroll: Reroll giữ cấp thấp để roll nên Kinh nghiệm ít giá trị",
+     "text": "Không hợp Reroll: giữ cấp thấp để roll, Kinh nghiệm ít giá trị",
      "name": "Thuế Nhận Thức",
-     "hash": "1ea3b772d50b"
+     "hash": "a98b3b4bec99"
     }
    ]
   },
@@ -15483,9 +15483,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 8 ưu tiên lõi sức mạnh hơn lõi kinh tế",
+     "text": "Fast 8 ưu tiên sức mạnh hơn kinh tế",
      "name": "Thua Có Tính Toán",
-     "hash": "e350a95df9e0"
+     "hash": "f0f792701f1b"
     },
     {
      "id": "fit_prefers_power|DA_ConstructACompanion|2-1|fast8|chuan|none",
@@ -15495,9 +15495,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 8 ưu tiên lõi sức mạnh hơn lõi kinh tế",
+     "text": "Fast 8 ưu tiên sức mạnh hơn kinh tế",
      "name": "Người Bạn Vàng",
-     "hash": "e350a95df9e0"
+     "hash": "f0f792701f1b"
     },
     {
      "id": "fit_prefers_power|DA_InvestedPlus|2-1|fast8|chuan|none",
@@ -15507,9 +15507,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 8 ưu tiên lõi sức mạnh hơn lõi kinh tế",
+     "text": "Fast 8 ưu tiên sức mạnh hơn kinh tế",
      "name": "Đầu Tư+",
-     "hash": "e350a95df9e0"
+     "hash": "f0f792701f1b"
     },
     {
      "id": "fit_prefers_power|DA_InvestedPlusPlus|2-1|fast8|chuan|none",
@@ -15519,9 +15519,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 8 ưu tiên lõi sức mạnh hơn lõi kinh tế",
+     "text": "Fast 8 ưu tiên sức mạnh hơn kinh tế",
      "name": "Đầu Tư++",
-     "hash": "e350a95df9e0"
+     "hash": "f0f792701f1b"
     },
     {
      "id": "fit_prefers_power|DA_PandorasBench|2-1|fast8|chuan|none",
@@ -15531,9 +15531,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 8 ưu tiên lõi sức mạnh hơn lõi kinh tế",
+     "text": "Fast 8 ưu tiên sức mạnh hơn kinh tế",
      "name": "Hàng Chờ Pandora",
-     "hash": "e350a95df9e0"
+     "hash": "f0f792701f1b"
     },
     {
      "id": "fit_prefers_power|DA_ShoppingSpree|2-1|fast8|chuan|none",
@@ -15543,9 +15543,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 8 ưu tiên lõi sức mạnh hơn lõi kinh tế",
+     "text": "Fast 8 ưu tiên sức mạnh hơn kinh tế",
      "name": "Tín Đồ Mua Sắm",
-     "hash": "e350a95df9e0"
+     "hash": "f0f792701f1b"
     }
    ]
   },
@@ -15986,9 +15986,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "eco2",
-     "text": "Đã có 2 lõi kinh tế, Fast 9 giờ ưu tiên sức mạnh hơn thêm lõi kinh tế",
+     "text": "Đã có 2 lõi kinh tế, Fast 9 giờ ưu tiên sức mạnh hơn thêm kinh tế",
      "name": "Vay Tạm Ứng",
-     "hash": "92ec22b63c85"
+     "hash": "42e4326056b5"
     },
     {
      "id": "fit_turn_cap_no_eco|DA_ConstructACompanion|2-1|fast9|chuan|eco2",
@@ -15998,9 +15998,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "eco2",
-     "text": "Đã có 2 lõi kinh tế, Fast 9 giờ ưu tiên sức mạnh hơn thêm lõi kinh tế",
+     "text": "Đã có 2 lõi kinh tế, Fast 9 giờ ưu tiên sức mạnh hơn thêm kinh tế",
      "name": "Người Bạn Vàng",
-     "hash": "92ec22b63c85"
+     "hash": "42e4326056b5"
     },
     {
      "id": "fit_turn_cap_no_eco|DA_CraftedCrafting|2-1|fast9|chuan|eco2",
@@ -16010,9 +16010,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "eco2",
-     "text": "Đã có 2 lõi kinh tế, Fast 9 giờ ưu tiên sức mạnh hơn thêm lõi kinh tế",
+     "text": "Đã có 2 lõi kinh tế, Fast 9 giờ ưu tiên sức mạnh hơn thêm kinh tế",
      "name": "Khéo Tay Hay Làm",
-     "hash": "92ec22b63c85"
+     "hash": "42e4326056b5"
     },
     {
      "id": "fit_turn_cap_no_eco|DA_AdvancedLoanPlus|2-1|fast9|chuan|eco2",
@@ -16022,9 +16022,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "eco2",
-     "text": "Đã có 2 lõi kinh tế, Fast 9 giờ ưu tiên sức mạnh hơn thêm lõi kinh tế",
+     "text": "Đã có 2 lõi kinh tế, Fast 9 giờ ưu tiên sức mạnh hơn thêm kinh tế",
      "name": "Vay Tạm Ứng+",
-     "hash": "92ec22b63c85"
+     "hash": "42e4326056b5"
     },
     {
      "id": "fit_turn_cap_no_eco|DA_BonusGift|2-1|fast9|chuan|eco2",
@@ -16034,9 +16034,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "eco2",
-     "text": "Đã có 2 lõi kinh tế, Fast 9 giờ ưu tiên sức mạnh hơn thêm lõi kinh tế",
+     "text": "Đã có 2 lõi kinh tế, Fast 9 giờ ưu tiên sức mạnh hơn thêm kinh tế",
      "name": "Quà Tặng Thêm",
-     "hash": "92ec22b63c85"
+     "hash": "42e4326056b5"
     },
     {
      "id": "fit_turn_cap_no_eco|DA_CalculatedLoss|2-1|fast9|chuan|eco2",
@@ -16046,9 +16046,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "eco2",
-     "text": "Đã có 2 lõi kinh tế, Fast 9 giờ ưu tiên sức mạnh hơn thêm lõi kinh tế",
+     "text": "Đã có 2 lõi kinh tế, Fast 9 giờ ưu tiên sức mạnh hơn thêm kinh tế",
      "name": "Thua Có Tính Toán",
-     "hash": "92ec22b63c85"
+     "hash": "42e4326056b5"
     }
    ]
   },
@@ -16879,9 +16879,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "eco2",
-     "text": "Đã có 2 lõi kinh tế, Fast 9 nên thêm sức mạnh: giữ Máu và mạnh hơn khi đủ đội hình",
+     "text": "Đã có 2 lõi kinh tế, Fast 9 nên thêm sức mạnh để giữ Máu",
      "name": "Túi Đồ Cỡ Đại",
-     "hash": "425a969043b3"
+     "hash": "c0ca06cbf0ec"
     },
     {
      "id": "fit_turn_cap_power|DA_18_BlossomTraitAugment|2-1|fast9|chuan|eco2",
@@ -16891,9 +16891,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "eco2",
-     "text": "Đã có 2 lõi kinh tế, Fast 9 nên thêm sức mạnh: giữ Máu và mạnh hơn khi đủ đội hình",
+     "text": "Đã có 2 lõi kinh tế, Fast 9 nên thêm sức mạnh để giữ Máu",
      "name": "Tiếng Gọi Hoa Nở",
-     "hash": "425a969043b3"
+     "hash": "c0ca06cbf0ec"
     },
     {
      "id": "fit_turn_cap_power|DA_18_BranchingOut|2-1|fast9|chuan|eco2",
@@ -16903,9 +16903,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "eco2",
-     "text": "Đã có 2 lõi kinh tế, Fast 9 nên thêm sức mạnh: giữ Máu và mạnh hơn khi đủ đội hình",
+     "text": "Đã có 2 lõi kinh tế, Fast 9 nên thêm sức mạnh để giữ Máu",
      "name": "Phân Nhánh",
-     "hash": "425a969043b3"
+     "hash": "c0ca06cbf0ec"
     },
     {
      "id": "fit_turn_cap_power|DA_18_CovenTraitAugment|2-1|fast9|chuan|eco2",
@@ -16915,9 +16915,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "eco2",
-     "text": "Đã có 2 lõi kinh tế, Fast 9 nên thêm sức mạnh: giữ Máu và mạnh hơn khi đủ đội hình",
+     "text": "Đã có 2 lõi kinh tế, Fast 9 nên thêm sức mạnh để giữ Máu",
      "name": "Tín Đồ Tiên Hắc Ám",
-     "hash": "425a969043b3"
+     "hash": "c0ca06cbf0ec"
     },
     {
      "id": "fit_turn_cap_power|DA_18_ElderwoodTraitAugment|2-1|fast9|chuan|eco2",
@@ -16927,9 +16927,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "eco2",
-     "text": "Đã có 2 lõi kinh tế, Fast 9 nên thêm sức mạnh: giữ Máu và mạnh hơn khi đủ đội hình",
+     "text": "Đã có 2 lõi kinh tế, Fast 9 nên thêm sức mạnh để giữ Máu",
      "name": "Thiên Nhiên Che Chở",
-     "hash": "425a969043b3"
+     "hash": "c0ca06cbf0ec"
     },
     {
      "id": "fit_turn_cap_power|DA_18_BranchingOutPlus|2-1|fast9|chuan|eco2",
@@ -16939,9 +16939,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "eco2",
-     "text": "Đã có 2 lõi kinh tế, Fast 9 nên thêm sức mạnh: giữ Máu và mạnh hơn khi đủ đội hình",
+     "text": "Đã có 2 lõi kinh tế, Fast 9 nên thêm sức mạnh để giữ Máu",
      "name": "Phân Nhánh+",
-     "hash": "425a969043b3"
+     "hash": "c0ca06cbf0ec"
     }
    ]
   },
@@ -17392,9 +17392,9 @@
      "plan": "fast9",
      "profile": "giau",
      "held": "none",
-     "text": "Còn 84 Máu, Fast 9 giờ ưu tiên sức mạnh hơn thêm lõi kinh tế",
+     "text": "Còn 84 Máu, Fast 9 giờ ưu tiên sức mạnh hơn thêm kinh tế",
      "name": "Vay Tạm Ứng",
-     "hash": "281e7e4a116e"
+     "hash": "e3c1d03ebd26"
     },
     {
      "id": "fit_turn_hp_no_eco|DA_ConstructACompanion|4-2|fast9|giau|none",
@@ -17404,9 +17404,9 @@
      "plan": "fast9",
      "profile": "giau",
      "held": "none",
-     "text": "Còn 84 Máu, Fast 9 giờ ưu tiên sức mạnh hơn thêm lõi kinh tế",
+     "text": "Còn 84 Máu, Fast 9 giờ ưu tiên sức mạnh hơn thêm kinh tế",
      "name": "Người Bạn Vàng",
-     "hash": "281e7e4a116e"
+     "hash": "e3c1d03ebd26"
     },
     {
      "id": "fit_turn_hp_no_eco|DA_CraftedCrafting|4-2|fast9|giau|none",
@@ -17416,9 +17416,9 @@
      "plan": "fast9",
      "profile": "giau",
      "held": "none",
-     "text": "Còn 84 Máu, Fast 9 giờ ưu tiên sức mạnh hơn thêm lõi kinh tế",
+     "text": "Còn 84 Máu, Fast 9 giờ ưu tiên sức mạnh hơn thêm kinh tế",
      "name": "Khéo Tay Hay Làm",
-     "hash": "281e7e4a116e"
+     "hash": "e3c1d03ebd26"
     },
     {
      "id": "fit_turn_hp_no_eco|DA_AdvancedLoanPlus|4-2|fast9|giau|none",
@@ -17428,9 +17428,9 @@
      "plan": "fast9",
      "profile": "giau",
      "held": "none",
-     "text": "Còn 84 Máu, Fast 9 giờ ưu tiên sức mạnh hơn thêm lõi kinh tế",
+     "text": "Còn 84 Máu, Fast 9 giờ ưu tiên sức mạnh hơn thêm kinh tế",
      "name": "Vay Tạm Ứng+",
-     "hash": "281e7e4a116e"
+     "hash": "e3c1d03ebd26"
     },
     {
      "id": "fit_turn_hp_no_eco|DA_BonusGift|4-2|fast9|giau|none",
@@ -17440,9 +17440,9 @@
      "plan": "fast9",
      "profile": "giau",
      "held": "none",
-     "text": "Còn 84 Máu, Fast 9 giờ ưu tiên sức mạnh hơn thêm lõi kinh tế",
+     "text": "Còn 84 Máu, Fast 9 giờ ưu tiên sức mạnh hơn thêm kinh tế",
      "name": "Quà Tặng Thêm",
-     "hash": "281e7e4a116e"
+     "hash": "e3c1d03ebd26"
     },
     {
      "id": "fit_turn_hp_no_eco|DA_CalculatedLoss|4-2|fast9|giau|none",
@@ -17452,9 +17452,9 @@
      "plan": "fast9",
      "profile": "giau",
      "held": "none",
-     "text": "Còn 84 Máu, Fast 9 giờ ưu tiên sức mạnh hơn thêm lõi kinh tế",
+     "text": "Còn 84 Máu, Fast 9 giờ ưu tiên sức mạnh hơn thêm kinh tế",
      "name": "Thua Có Tính Toán",
-     "hash": "281e7e4a116e"
+     "hash": "e3c1d03ebd26"
     }
    ]
   },
@@ -18285,9 +18285,9 @@
      "plan": "fast9",
      "profile": "giau",
      "held": "none",
-     "text": "Còn 84 Máu, Fast 9 nên thêm sức mạnh: giữ Máu và mạnh hơn khi đủ đội hình",
+     "text": "Còn 84 Máu, Fast 9 nên thêm sức mạnh để giữ Máu",
      "name": "Túi Đồ Cỡ Đại",
-     "hash": "1afbbc30f935"
+     "hash": "14bd1322fdce"
     },
     {
      "id": "fit_turn_hp_power|DA_18_BlossomTraitAugment|4-2|fast9|giau|none",
@@ -18297,9 +18297,9 @@
      "plan": "fast9",
      "profile": "giau",
      "held": "none",
-     "text": "Còn 84 Máu, Fast 9 nên thêm sức mạnh: giữ Máu và mạnh hơn khi đủ đội hình",
+     "text": "Còn 84 Máu, Fast 9 nên thêm sức mạnh để giữ Máu",
      "name": "Tiếng Gọi Hoa Nở",
-     "hash": "1afbbc30f935"
+     "hash": "14bd1322fdce"
     },
     {
      "id": "fit_turn_hp_power|DA_18_BranchingOut|4-2|fast9|giau|none",
@@ -18309,9 +18309,9 @@
      "plan": "fast9",
      "profile": "giau",
      "held": "none",
-     "text": "Còn 84 Máu, Fast 9 nên thêm sức mạnh: giữ Máu và mạnh hơn khi đủ đội hình",
+     "text": "Còn 84 Máu, Fast 9 nên thêm sức mạnh để giữ Máu",
      "name": "Phân Nhánh",
-     "hash": "1afbbc30f935"
+     "hash": "14bd1322fdce"
     },
     {
      "id": "fit_turn_hp_power|DA_18_CovenTraitAugment|4-2|fast9|giau|none",
@@ -18321,9 +18321,9 @@
      "plan": "fast9",
      "profile": "giau",
      "held": "none",
-     "text": "Còn 84 Máu, Fast 9 nên thêm sức mạnh: giữ Máu và mạnh hơn khi đủ đội hình",
+     "text": "Còn 84 Máu, Fast 9 nên thêm sức mạnh để giữ Máu",
      "name": "Tín Đồ Tiên Hắc Ám",
-     "hash": "1afbbc30f935"
+     "hash": "14bd1322fdce"
     },
     {
      "id": "fit_turn_hp_power|DA_18_ElderwoodTraitAugment|4-2|fast9|giau|none",
@@ -18333,9 +18333,9 @@
      "plan": "fast9",
      "profile": "giau",
      "held": "none",
-     "text": "Còn 84 Máu, Fast 9 nên thêm sức mạnh: giữ Máu và mạnh hơn khi đủ đội hình",
+     "text": "Còn 84 Máu, Fast 9 nên thêm sức mạnh để giữ Máu",
      "name": "Thiên Nhiên Che Chở",
-     "hash": "1afbbc30f935"
+     "hash": "14bd1322fdce"
     },
     {
      "id": "fit_turn_hp_power|DA_18_BranchingOutPlus|4-2|fast9|giau|none",
@@ -18345,9 +18345,9 @@
      "plan": "fast9",
      "profile": "giau",
      "held": "none",
-     "text": "Còn 84 Máu, Fast 9 nên thêm sức mạnh: giữ Máu và mạnh hơn khi đủ đội hình",
+     "text": "Còn 84 Máu, Fast 9 nên thêm sức mạnh để giữ Máu",
      "name": "Phân Nhánh+",
-     "hash": "1afbbc30f935"
+     "hash": "14bd1322fdce"
     }
    ]
   },
@@ -18441,9 +18441,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế",
+     "text": "Hợp Fast 9: Fast 9 ưu tiên lõi kinh tế",
      "name": "Tiếng Gọi Hoa Nở",
-     "hash": "0eeba98e1bab"
+     "hash": "4cbfb33d8442"
     },
     {
      "id": "fit_yes_eco|DA_GoldenEgg|2-1|fast9|chuan|none",
@@ -18453,9 +18453,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế",
+     "text": "Hợp Fast 9: Fast 9 ưu tiên lõi kinh tế",
      "name": "Rồng Đẻ Trứng Vàng",
-     "hash": "0eeba98e1bab"
+     "hash": "4cbfb33d8442"
     },
     {
      "id": "fit_yes_eco|DA_ShimmerscaleEssence|2-1|fast9|chuan|none",
@@ -18465,9 +18465,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế",
+     "text": "Hợp Fast 9: Fast 9 ưu tiên lõi kinh tế",
      "name": "Tinh Túy Kim Long",
-     "hash": "0eeba98e1bab"
+     "hash": "4cbfb33d8442"
     },
     {
      "id": "fit_yes_eco|DA_BirthdayReunion|2-1|fast9|chuan|none",
@@ -18477,9 +18477,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế",
+     "text": "Hợp Fast 9: Fast 9 ưu tiên lõi kinh tế",
      "name": "Sinh Nhật Đoàn Tụ",
-     "hash": "0eeba98e1bab"
+     "hash": "4cbfb33d8442"
     },
     {
      "id": "fit_yes_eco|DA_ExpectedUnexpectedness|2-1|fast9|chuan|none",
@@ -18489,9 +18489,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế",
+     "text": "Hợp Fast 9: Fast 9 ưu tiên lõi kinh tế",
      "name": "Kỳ Vọng Bất Ngờ",
-     "hash": "0eeba98e1bab"
+     "hash": "4cbfb33d8442"
     },
     {
      "id": "fit_yes_eco|DA_18_DuoQueue|2-1|fast9|chuan|none",
@@ -18501,9 +18501,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 9: hướng này được chấm ưu tiên lõi kinh tế",
+     "text": "Hợp Fast 9: Fast 9 ưu tiên lõi kinh tế",
      "name": "Hàng Chờ Đấu Đôi",
-     "hash": "0eeba98e1bab"
+     "hash": "4cbfb33d8442"
     }
    ]
   },
@@ -18948,9 +18948,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 9: lõi cho vàng và Kinh nghiệm và lượt làm mới cửa hàng, đúng thứ hướng này cần",
+     "text": "Hợp Fast 9: lõi cho vàng và Kinh nghiệm và lượt làm mới",
      "name": "Quá Tải Tư Duy",
-     "hash": "673ac779996c"
+     "hash": "2d766f2bdc4c"
     },
     {
      "id": "fit_yes_eco_types|DA_BuildABud|2-1|fast9|chuan|none",
@@ -18960,9 +18960,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 9: lõi cho vàng, đúng thứ hướng này cần",
+     "text": "Hợp Fast 9: lõi cho vàng",
      "name": "Tự Lập Đội",
-     "hash": "22e4eb86acf9"
+     "hash": "d80ff7ae5928"
     },
     {
      "id": "fit_yes_eco_types|DA_ConstructACompanion|2-1|fast9|chuan|none",
@@ -18972,9 +18972,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 9: lõi cho vàng, đúng thứ hướng này cần",
+     "text": "Hợp Fast 9: lõi cho vàng",
      "name": "Người Bạn Vàng",
-     "hash": "22e4eb86acf9"
+     "hash": "d80ff7ae5928"
     },
     {
      "id": "fit_yes_eco_types|DA_CraftedCrafting|2-1|fast9|chuan|none",
@@ -18984,9 +18984,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 9: lõi cho lượt làm mới cửa hàng, đúng thứ hướng này cần",
+     "text": "Hợp Fast 9: lõi cho lượt làm mới",
      "name": "Khéo Tay Hay Làm",
-     "hash": "94a4d65bfced"
+     "hash": "59aea46a44a5"
     },
     {
      "id": "fit_yes_eco_types|DA_ExclusiveCustomization|2-1|fast9|chuan|none",
@@ -18996,9 +18996,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 9: lõi cho vàng, đúng thứ hướng này cần",
+     "text": "Hợp Fast 9: lõi cho vàng",
      "name": "Lựa Chọn Độc Quyền",
-     "hash": "22e4eb86acf9"
+     "hash": "d80ff7ae5928"
     },
     {
      "id": "fit_yes_eco_types|DA_GoingLong|2-1|fast9|chuan|none",
@@ -19008,9 +19008,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 9: lõi cho vàng và Kinh nghiệm, đúng thứ hướng này cần",
+     "text": "Hợp Fast 9: lõi cho vàng và Kinh nghiệm",
      "name": "Thích Mở Rộng",
-     "hash": "ae16f3e1c01d"
+     "hash": "b041cdf3c05b"
     }
    ]
   },
@@ -19049,9 +19049,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 9: lõi cho tướng đáng khoảng 12 vàng, đúng thứ hướng này cần",
+     "text": "Hợp Fast 9: lõi cho tướng đáng khoảng 12 vàng",
      "name": "Gói Tăng Cường",
-     "hash": "da3336053ed5"
+     "hash": "1a93cacbb3be"
     },
     {
      "id": "fit_yes_eco_units|DA_BoosterPackPlus|2-1|fast9|chuan|none",
@@ -19061,9 +19061,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 9: lõi cho tướng đáng khoảng 18 vàng, đúng thứ hướng này cần",
+     "text": "Hợp Fast 9: lõi cho tướng đáng khoảng 18 vàng",
      "name": "Gói Tăng Cường+",
-     "hash": "1568b0129483"
+     "hash": "fcf0aac9ff31"
     },
     {
      "id": "fit_yes_eco_units|DA_BoosterPackPlusPlus|2-1|fast9|chuan|none",
@@ -19073,9 +19073,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 9: lõi cho tướng đáng khoảng 21 vàng, đúng thứ hướng này cần",
+     "text": "Hợp Fast 9: lõi cho tướng đáng khoảng 21 vàng",
      "name": "Gói Tăng Cường++",
-     "hash": "4605718a1150"
+     "hash": "0ef506cbe6f6"
     }
    ]
   },
@@ -19241,9 +19241,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 9 một phần: chủ yếu cho đổi tướng ở hàng chờ mỗi vòng, chỉ kèm ít vàng",
+     "text": "Hợp Fast 9 một phần: chủ yếu cho đổi tướng ở hàng chờ mỗi vòng, kèm ít vàng",
      "name": "Hàng Chờ Pandora",
-     "hash": "0a801586e9bc"
+     "hash": "e1c6dbdc86c1"
     },
     {
      "id": "fit_yes_minor_eco|DA_18_BigGrabBag|2-1|fast9|chuan|none",
@@ -19253,9 +19253,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 9 một phần: chủ yếu cho trang bị thành phần, chỉ kèm ít vàng",
+     "text": "Hợp Fast 9 một phần: chủ yếu cho trang bị thành phần, kèm ít vàng",
      "name": "Túi Đồ Cỡ Đại",
-     "hash": "8cc0eb56c51a"
+     "hash": "ce26a2da02f9"
     },
     {
      "id": "fit_yes_minor_eco|DA_18_FOURcing|2-1|fast9|chuan|none",
@@ -19265,9 +19265,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 9 một phần: chủ yếu cho sức mạnh giao tranh, chỉ kèm ít lợi kinh tế",
+     "text": "Hợp Fast 9 một phần: chủ yếu cho sức mạnh giao tranh, kèm ít lợi kinh tế",
      "name": "Ép Bốn",
-     "hash": "2029f2ba8cce"
+     "hash": "8b75b470bbe5"
     },
     {
      "id": "fit_yes_minor_eco|DA_18_FloraFatalisAugment|2-1|fast9|chuan|none",
@@ -19277,9 +19277,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 9 một phần: chủ yếu cho Ấn Thực Vật, chỉ kèm ít vàng",
+     "text": "Hợp Fast 9 một phần: chủ yếu cho Ấn Thực Vật, kèm ít vàng",
      "name": "Thực Vật Hấp Thụ",
-     "hash": "23fa1c966876"
+     "hash": "40e25629fa57"
     },
     {
      "id": "fit_yes_minor_eco|DA_18_CovenTraitAugment|2-1|fast9|chuan|none",
@@ -19289,9 +19289,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 9 một phần: chủ yếu cho 3 tướng và phần thưởng gom tinh chất, chỉ kèm ít lợi kinh tế",
+     "text": "Hợp Fast 9 một phần: chủ yếu cho 3 tướng và phần thưởng gom tinh chất, kèm ít lợi kinh tế",
      "name": "Tín Đồ Tiên Hắc Ám",
-     "hash": "504d369c1d95"
+     "hash": "8b8a8f0a905f"
     },
     {
      "id": "fit_yes_minor_eco|DA_18_LunarTraitAugment|2-1|fast9|chuan|none",
@@ -19301,9 +19301,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 9 một phần: chủ yếu cho sức mạnh giao tranh, chỉ kèm ít lợi kinh tế",
+     "text": "Hợp Fast 9 một phần: chủ yếu cho sức mạnh giao tranh, kèm ít lợi kinh tế",
      "name": "Mặt Trời và Mặt Trăng",
-     "hash": "2029f2ba8cce"
+     "hash": "8b75b470bbe5"
     }
    ]
   },
@@ -19807,9 +19807,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay",
+     "text": "Hợp Fast 8: hướng này cần sức mạnh ngay",
      "name": "Phân Nhánh",
-     "hash": "e06603273e48"
+     "hash": "9c30c8268e21"
     },
     {
      "id": "fit_yes_power|DA_18_BranchingOutPlus|2-1|fast8|chuan|none",
@@ -19819,9 +19819,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay",
+     "text": "Hợp Fast 8: hướng này cần sức mạnh ngay",
      "name": "Phân Nhánh+",
-     "hash": "e06603273e48"
+     "hash": "9c30c8268e21"
     },
     {
      "id": "fit_yes_power|DA_18_ElderwoodTraitAugment|2-1|fast8|chuan|none",
@@ -19831,9 +19831,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay",
+     "text": "Hợp Fast 8: hướng này cần sức mạnh ngay",
      "name": "Thiên Nhiên Che Chở",
-     "hash": "e06603273e48"
+     "hash": "9c30c8268e21"
     },
     {
      "id": "fit_yes_power|DA_18_CovenTraitAugment_LootToAP|2-1|fast8|chuan|none",
@@ -19843,9 +19843,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay",
+     "text": "Hợp Fast 8: hướng này cần sức mạnh ngay",
      "name": "Tà Thuật",
-     "hash": "e06603273e48"
+     "hash": "9c30c8268e21"
     },
     {
      "id": "fit_yes_power|DA_18_FaeTraitAugment|2-1|fast8|chuan|none",
@@ -19855,9 +19855,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay",
+     "text": "Hợp Fast 8: hướng này cần sức mạnh ngay",
      "name": "Phình Đại",
-     "hash": "e06603273e48"
+     "hash": "9c30c8268e21"
     },
     {
      "id": "fit_yes_power|DA_18_InfernoTraitAugment|2-1|fast8|chuan|none",
@@ -19867,9 +19867,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay",
+     "text": "Hợp Fast 8: hướng này cần sức mạnh ngay",
      "name": "Bùng Cháy",
-     "hash": "e06603273e48"
+     "hash": "9c30c8268e21"
     }
    ]
   },
@@ -20220,9 +20220,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 8: lõi cho sức mạnh giao tranh, hướng này ưu tiên sức mạnh",
+     "text": "Hợp Fast 8: lõi cho sức mạnh giao tranh",
      "name": "Sự Lựa Chọn của Mặt Trời",
-     "hash": "e559f4d125ec"
+     "hash": "5b094a4a38c6"
     },
     {
      "id": "fit_yes_power_main|DA_CookingPot|2-1|fast8|chuan|none",
@@ -20232,9 +20232,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 8: lõi cho Chảo Vàng, hướng này ưu tiên sức mạnh",
+     "text": "Hợp Fast 8: lõi cho Chảo Vàng",
      "name": "Nồi Nấu Ăn",
-     "hash": "c477091c64e9"
+     "hash": "1733f3a1c2aa"
     },
     {
      "id": "fit_yes_power_main|DA_Flexible|2-1|fast8|chuan|none",
@@ -20244,9 +20244,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 8: lõi cho Ấn tộc/hệ, hướng này ưu tiên sức mạnh",
+     "text": "Hợp Fast 8: lõi cho Ấn tộc/hệ",
      "name": "Linh Hoạt",
-     "hash": "3b3f7ed1aef6"
+     "hash": "6ea7d31a3f8f"
     },
     {
      "id": "fit_yes_power_main|DA_18_CovenTraitAugment|2-1|fast8|chuan|none",
@@ -20256,9 +20256,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 8: lõi cho 3 tướng và phần thưởng gom tinh chất, hướng này ưu tiên sức mạnh",
+     "text": "Hợp Fast 8: lõi cho 3 tướng và phần thưởng gom tinh chất",
      "name": "Tín Đồ Tiên Hắc Ám",
-     "hash": "0fdc3fdee1cf"
+     "hash": "0588aede8df6"
     },
     {
      "id": "fit_yes_power_main|DA_18_DuoQueue|2-1|fast8|chuan|none",
@@ -20268,9 +20268,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 8: lõi cho sức mạnh giao tranh, hướng này ưu tiên sức mạnh",
+     "text": "Hợp Fast 8: lõi cho sức mạnh giao tranh",
      "name": "Hàng Chờ Đấu Đôi",
-     "hash": "e559f4d125ec"
+     "hash": "5b094a4a38c6"
     },
     {
      "id": "fit_yes_power_main|DA_DeadlierBlades|2-1|fast8|chuan|none",
@@ -20280,9 +20280,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Hợp Fast 8: lõi cho trang bị hoàn chỉnh, hướng này ưu tiên sức mạnh",
+     "text": "Hợp Fast 8: lõi cho trang bị hoàn chỉnh",
      "name": "Kiếm Tử Thần",
-     "hash": "422833e26e5b"
+     "hash": "9b546cc90eb6"
     }
    ]
   },
@@ -21257,9 +21257,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "bạn đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)",
+     "text": "đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)",
      "name": "Túi Đồ Cỡ Đại",
-     "hash": "3e9b6f8cf9a2"
+     "hash": "2283ff3d064e"
     },
     {
      "id": "item_have_enough|DA_18_BranchingOut|2-1|none|chuan|none",
@@ -21269,9 +21269,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "bạn đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)",
+     "text": "đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)",
      "name": "Phân Nhánh",
-     "hash": "3e9b6f8cf9a2"
+     "hash": "2283ff3d064e"
     },
     {
      "id": "item_have_enough|DA_18_DuoQueue|2-1|none|chuan|none",
@@ -21281,9 +21281,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "bạn đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)",
+     "text": "đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)",
      "name": "Hàng Chờ Đấu Đôi",
-     "hash": "3e9b6f8cf9a2"
+     "hash": "2283ff3d064e"
     },
     {
      "id": "item_have_enough|DA_BaronsLair|2-1|none|chuan|none",
@@ -21293,9 +21293,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "bạn đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)",
+     "text": "đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)",
      "name": "Hang Ổ Baron",
-     "hash": "3e9b6f8cf9a2"
+     "hash": "2283ff3d064e"
     },
     {
      "id": "item_have_enough|DA_Expedition|2-1|none|chuan|none",
@@ -21305,9 +21305,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "bạn đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)",
+     "text": "đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)",
      "name": "Cuộc Viễn Chinh",
-     "hash": "3e9b6f8cf9a2"
+     "hash": "2283ff3d064e"
     },
     {
      "id": "item_have_enough|DA_18_BranchingOutPlus|2-1|none|chuan|none",
@@ -21317,9 +21317,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "bạn đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)",
+     "text": "đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)",
      "name": "Phân Nhánh+",
-     "hash": "3e9b6f8cf9a2"
+     "hash": "2283ff3d064e"
     }
    ]
   },
@@ -21762,9 +21762,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "bạn đang thiếu trang bị (0 hoàn chỉnh, 1 thành phần)",
+     "text": "đang thiếu trang bị (0 hoàn chỉnh, 1 thành phần)",
      "name": "Túi Đồ Cỡ Đại",
-     "hash": "a3f0c58af530"
+     "hash": "6e8024da35e0"
     },
     {
      "id": "item_have_short|DA_18_BranchingOut|2-1|none|ngheo|none",
@@ -21774,9 +21774,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "bạn đang thiếu trang bị (0 hoàn chỉnh, 1 thành phần)",
+     "text": "đang thiếu trang bị (0 hoàn chỉnh, 1 thành phần)",
      "name": "Phân Nhánh",
-     "hash": "a3f0c58af530"
+     "hash": "6e8024da35e0"
     },
     {
      "id": "item_have_short|DA_18_DuoQueue|2-1|none|ngheo|none",
@@ -21786,9 +21786,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "bạn đang thiếu trang bị (0 hoàn chỉnh, 1 thành phần)",
+     "text": "đang thiếu trang bị (0 hoàn chỉnh, 1 thành phần)",
      "name": "Hàng Chờ Đấu Đôi",
-     "hash": "a3f0c58af530"
+     "hash": "6e8024da35e0"
     },
     {
      "id": "item_have_short|DA_BaronsLair|2-1|none|ngheo|none",
@@ -21798,9 +21798,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "bạn đang thiếu trang bị (0 hoàn chỉnh, 1 thành phần)",
+     "text": "đang thiếu trang bị (0 hoàn chỉnh, 1 thành phần)",
      "name": "Hang Ổ Baron",
-     "hash": "a3f0c58af530"
+     "hash": "6e8024da35e0"
     },
     {
      "id": "item_have_short|DA_Expedition|2-1|none|ngheo|none",
@@ -21810,9 +21810,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "bạn đang thiếu trang bị (0 hoàn chỉnh, 1 thành phần)",
+     "text": "đang thiếu trang bị (0 hoàn chỉnh, 1 thành phần)",
      "name": "Cuộc Viễn Chinh",
-     "hash": "a3f0c58af530"
+     "hash": "6e8024da35e0"
     },
     {
      "id": "item_have_short|DA_18_BranchingOutPlus|2-1|none|ngheo|none",
@@ -21822,9 +21822,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "bạn đang thiếu trang bị (0 hoàn chỉnh, 1 thành phần)",
+     "text": "đang thiếu trang bị (0 hoàn chỉnh, 1 thành phần)",
      "name": "Phân Nhánh+",
-     "hash": "a3f0c58af530"
+     "hash": "6e8024da35e0"
     }
    ]
   },
@@ -22267,9 +22267,9 @@
      "plan": "none",
      "profile": "giau",
      "held": "none",
-     "text": "bạn đang nhiều trang bị hơn thường lệ (0 hoàn chỉnh, 6 thành phần)",
+     "text": "đang nhiều trang bị hơn thường lệ (0 hoàn chỉnh, 6 thành phần)",
      "name": "Túi Đồ Cỡ Đại",
-     "hash": "e3df5bf2882f"
+     "hash": "460dd08a561b"
     },
     {
      "id": "item_have_surplus|DA_18_BranchingOut|2-1|none|giau|none",
@@ -22279,9 +22279,9 @@
      "plan": "none",
      "profile": "giau",
      "held": "none",
-     "text": "bạn đang nhiều trang bị hơn thường lệ (0 hoàn chỉnh, 6 thành phần)",
+     "text": "đang nhiều trang bị hơn thường lệ (0 hoàn chỉnh, 6 thành phần)",
      "name": "Phân Nhánh",
-     "hash": "e3df5bf2882f"
+     "hash": "460dd08a561b"
     },
     {
      "id": "item_have_surplus|DA_18_DuoQueue|2-1|none|giau|none",
@@ -22291,9 +22291,9 @@
      "plan": "none",
      "profile": "giau",
      "held": "none",
-     "text": "bạn đang nhiều trang bị hơn thường lệ (0 hoàn chỉnh, 6 thành phần)",
+     "text": "đang nhiều trang bị hơn thường lệ (0 hoàn chỉnh, 6 thành phần)",
      "name": "Hàng Chờ Đấu Đôi",
-     "hash": "e3df5bf2882f"
+     "hash": "460dd08a561b"
     },
     {
      "id": "item_have_surplus|DA_BaronsLair|2-1|none|giau|none",
@@ -22303,9 +22303,9 @@
      "plan": "none",
      "profile": "giau",
      "held": "none",
-     "text": "bạn đang nhiều trang bị hơn thường lệ (0 hoàn chỉnh, 6 thành phần)",
+     "text": "đang nhiều trang bị hơn thường lệ (0 hoàn chỉnh, 6 thành phần)",
      "name": "Hang Ổ Baron",
-     "hash": "e3df5bf2882f"
+     "hash": "460dd08a561b"
     },
     {
      "id": "item_have_surplus|DA_Expedition|2-1|none|giau|none",
@@ -22315,9 +22315,9 @@
      "plan": "none",
      "profile": "giau",
      "held": "none",
-     "text": "bạn đang nhiều trang bị hơn thường lệ (0 hoàn chỉnh, 6 thành phần)",
+     "text": "đang nhiều trang bị hơn thường lệ (0 hoàn chỉnh, 6 thành phần)",
      "name": "Cuộc Viễn Chinh",
-     "hash": "e3df5bf2882f"
+     "hash": "460dd08a561b"
     },
     {
      "id": "item_have_surplus|DA_18_BranchingOutPlus|2-1|none|giau|none",
@@ -22327,9 +22327,9 @@
      "plan": "none",
      "profile": "giau",
      "held": "none",
-     "text": "bạn đang nhiều trang bị hơn thường lệ (0 hoàn chỉnh, 6 thành phần)",
+     "text": "đang nhiều trang bị hơn thường lệ (0 hoàn chỉnh, 6 thành phần)",
      "name": "Phân Nhánh+",
-     "hash": "e3df5bf2882f"
+     "hash": "460dd08a561b"
     }
    ]
   },
@@ -24035,9 +24035,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Fast 9: lõi này dành cho Reroll",
+     "text": "Không hợp Fast 9: dành cho Reroll",
      "name": "Không Đối Thủ",
-     "hash": "647f17894aaa"
+     "hash": "c2c1c895a930"
     },
     {
      "id": "off_plan|DA_18_SolarTraitAugment|2-1|fast9|chuan|none",
@@ -24047,9 +24047,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Fast 9: lõi này dành cho Reroll",
+     "text": "Không hợp Fast 9: dành cho Reroll",
      "name": "Sự Lựa Chọn của Mặt Trời",
-     "hash": "647f17894aaa"
+     "hash": "c2c1c895a930"
     },
     {
      "id": "off_plan|DA_BirthdayReunion|2-1|fast8|chuan|none",
@@ -24059,9 +24059,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Fast 8: lõi này dành cho Fast 9",
+     "text": "Không hợp Fast 8: dành cho Fast 9",
      "name": "Sinh Nhật Đoàn Tụ",
-     "hash": "81e13d3be581"
+     "hash": "aa0ddc6ccf67"
     },
     {
      "id": "off_plan|DA_PrismaticTicket|2-1|fast9|chuan|none",
@@ -24071,9 +24071,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Fast 9: lõi này dành cho Reroll",
+     "text": "Không hợp Fast 9: dành cho Reroll",
      "name": "Vé Kim Cương",
-     "hash": "647f17894aaa"
+     "hash": "c2c1c895a930"
     },
     {
      "id": "off_plan|DA_18_SprykinAugment|2-1|fast9|chuan|none",
@@ -24083,9 +24083,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Fast 9: lõi này dành cho Reroll",
+     "text": "Không hợp Fast 9: dành cho Reroll",
      "name": "Lông Xù Bé Nhỏ",
-     "hash": "647f17894aaa"
+     "hash": "c2c1c895a930"
     },
     {
      "id": "off_plan|DA_InvestedPlusPlus|2-1|fast8|chuan|none",
@@ -24095,9 +24095,9 @@
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
-     "text": "Không hợp Fast 8: lõi này dành cho Fast 9",
+     "text": "Không hợp Fast 8: dành cho Fast 9",
      "name": "Đầu Tư++",
-     "hash": "81e13d3be581"
+     "hash": "aa0ddc6ccf67"
     }
    ]
   },
@@ -24162,9 +24162,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này không cho vàng ngay nhưng có lợi kinh tế về sau",
+     "text": "Fast 9 thiếu 18 vàng, lõi không cho vàng ngay nhưng có lợi kinh tế về sau",
      "name": "Vé Kim Cương",
-     "hash": "2f945441278a"
+     "hash": "c3e30011e4b0"
     },
     {
      "id": "plan_short_accum|DA_18_RiftbeastTraitAugment|3-2|fast9|chuan|none",
@@ -24174,9 +24174,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này không cho vàng ngay nhưng có lợi kinh tế về sau",
+     "text": "Fast 9 thiếu 18 vàng, lõi không cho vàng ngay nhưng có lợi kinh tế về sau",
      "name": "Quái Rừng Omega",
-     "hash": "2f945441278a"
+     "hash": "c3e30011e4b0"
     },
     {
      "id": "plan_short_accum|DA_TheGoldenDragon|3-2|fast9|chuan|none",
@@ -24186,9 +24186,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này không cho vàng ngay nhưng có lợi kinh tế về sau",
+     "text": "Fast 9 thiếu 18 vàng, lõi không cho vàng ngay nhưng có lợi kinh tế về sau",
      "name": "Kim Long",
-     "hash": "2f945441278a"
+     "hash": "c3e30011e4b0"
     },
     {
      "id": "plan_short_accum|DA_PatientStudy|3-2|fast9|chuan|none",
@@ -24198,9 +24198,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này không cho vàng ngay nhưng có lợi kinh tế về sau",
+     "text": "Fast 9 thiếu 18 vàng, lõi không cho vàng ngay nhưng có lợi kinh tế về sau",
      "name": "Kiên Nhẫn Học Tập",
-     "hash": "2f945441278a"
+     "hash": "c3e30011e4b0"
     },
     {
      "id": "plan_short_accum|DA_ItsMeBaby|3-2|fast9|chuan|none",
@@ -24210,9 +24210,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này không cho vàng ngay nhưng có lợi kinh tế về sau",
+     "text": "Fast 9 thiếu 18 vàng, lõi không cho vàng ngay nhưng có lợi kinh tế về sau",
      "name": "Là Ta Đây",
-     "hash": "2f945441278a"
+     "hash": "c3e30011e4b0"
     },
     {
      "id": "plan_short_accum|DA_TimeSkip|3-2|fast9|chuan|none",
@@ -24222,9 +24222,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này không cho vàng ngay nhưng có lợi kinh tế về sau",
+     "text": "Fast 9 thiếu 18 vàng, lõi không cho vàng ngay nhưng có lợi kinh tế về sau",
      "name": "Vượt Thời Gian",
-     "hash": "2f945441278a"
+     "hash": "c3e30011e4b0"
     }
    ]
   },
@@ -24559,9 +24559,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này bù ngay 18 vàng",
+     "text": "Fast 9 thiếu 18 vàng, lõi bù ngay 18 vàng",
      "name": "Vay Tạm Ứng",
-     "hash": "c53531fe59d4"
+     "hash": "4dd2be218aaa"
     },
     {
      "id": "plan_short_fill|DA_NestingAnvilsPlus|3-2|fast9|chuan|none",
@@ -24571,9 +24571,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này bù ngay 8 vàng",
+     "text": "Fast 9 thiếu 18 vàng, lõi bù ngay 8 vàng",
      "name": "Gói Trang Bị Bất Ngờ+",
-     "hash": "7679baa3d8cd"
+     "hash": "91099d672162"
     },
     {
      "id": "plan_short_fill|DA_ForgeAFriend|3-2|fast9|chuan|none",
@@ -24583,9 +24583,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này bù ngay 5 vàng",
+     "text": "Fast 9 thiếu 18 vàng, lõi bù ngay 5 vàng",
      "name": "Chế Tạo Bằng Hữu",
-     "hash": "ea8f12e536c8"
+     "hash": "e24546ea0852"
     },
     {
      "id": "plan_short_fill|DA_InvestmentStrategy|3-2|fast9|chuan|none",
@@ -24595,9 +24595,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này bù ngay 6 vàng",
+     "text": "Fast 9 thiếu 18 vàng, lõi bù ngay 6 vàng",
      "name": "Chiến Thuật Đầu Tư II",
-     "hash": "dfa1be2cbb00"
+     "hash": "88d8da67630e"
     },
     {
      "id": "plan_short_fill|DA_TheTraitTreePlus|3-2|fast9|chuan|none",
@@ -24607,9 +24607,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này bù ngay 4 vàng",
+     "text": "Fast 9 thiếu 18 vàng, lõi bù ngay 4 vàng",
      "name": "Cây Tộc/Hệ+",
-     "hash": "3023959362dd"
+     "hash": "4f7b24db4d24"
     },
     {
      "id": "plan_short_fill|DA_AdvancedLoanPlus|3-2|fast9|chuan|none",
@@ -24619,9 +24619,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này bù ngay 18 vàng",
+     "text": "Fast 9 thiếu 18 vàng, lõi bù ngay 18 vàng",
      "name": "Vay Tạm Ứng+",
-     "hash": "c53531fe59d4"
+     "hash": "4dd2be218aaa"
     }
    ]
   },
@@ -24846,9 +24846,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này bù ngay khoảng 18 vàng (quy ra từ vàng và tướng)",
+     "text": "Fast 9 thiếu 18 vàng, lõi bù ngay khoảng 18 vàng (quy từ vàng và tướng)",
      "name": "Tự Lập Đội",
-     "hash": "a87aa6a6957b"
+     "hash": "67dec8adc22a"
     },
     {
      "id": "plan_short_fill_value|DA_CognitiveOverload|3-2|fast9|chuan|none",
@@ -24858,9 +24858,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này bù ngay khoảng 18 vàng (quy ra từ vàng, tướng, Kinh nghiệm và lượt làm mới)",
+     "text": "Fast 9 thiếu 18 vàng, lõi bù ngay khoảng 18 vàng (quy từ vàng, tướng, Kinh nghiệm và lượt làm mới)",
      "name": "Quá Tải Tư Duy",
-     "hash": "15af5d90e145"
+     "hash": "4a12b27d87be"
     },
     {
      "id": "plan_short_fill_value|DA_18_CovenTraitAugment|3-2|fast9|chuan|none",
@@ -24870,9 +24870,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này bù ngay khoảng 5 vàng (quy ra từ tướng)",
+     "text": "Fast 9 thiếu 18 vàng, lõi bù ngay khoảng 5 vàng (quy từ tướng)",
      "name": "Tín Đồ Tiên Hắc Ám",
-     "hash": "96413ae1ad68"
+     "hash": "6219c6f790c3"
     },
     {
      "id": "plan_short_fill_value|DA_CommerceCore|3-2|fast9|chuan|none",
@@ -24882,9 +24882,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này bù ngay khoảng 18 vàng (quy ra từ lượt làm mới)",
+     "text": "Fast 9 thiếu 18 vàng, lõi bù ngay khoảng 18 vàng (quy từ lượt làm mới)",
      "name": "Trung Tâm Thương Mại",
-     "hash": "f51db1448ba7"
+     "hash": "078691b01bd5"
     },
     {
      "id": "plan_short_fill_value|DA_EpochPlus|3-2|fast9|chuan|none",
@@ -24894,9 +24894,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này bù ngay khoảng 12 vàng (quy ra từ Kinh nghiệm và lượt làm mới)",
+     "text": "Fast 9 thiếu 18 vàng, lõi bù ngay khoảng 12 vàng (quy từ Kinh nghiệm và lượt làm mới)",
      "name": "Kỷ Nguyên+",
-     "hash": "2bc9ef9c0e73"
+     "hash": "ca042b692019"
     },
     {
      "id": "plan_short_fill_value|DA_MaxBuild|3-2|fast9|chuan|none",
@@ -24906,9 +24906,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này bù ngay khoảng 18 vàng (quy ra từ lượt làm mới)",
+     "text": "Fast 9 thiếu 18 vàng, lõi bù ngay khoảng 18 vàng (quy từ lượt làm mới)",
      "name": "Đội Hình Tối Ưu",
-     "hash": "f51db1448ba7"
+     "hash": "078691b01bd5"
     }
    ]
   },
@@ -24943,9 +24943,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này cho tướng, không phải vàng dùng ngay",
+     "text": "Fast 9 thiếu 18 vàng, lõi cho tướng, không phải vàng ngay",
      "name": "Hàng Chờ Đấu Đôi",
-     "hash": "86796b46ffae"
+     "hash": "52f0a0cd669b"
     },
     {
      "id": "plan_short_gives|DA_GildedSteel|3-2|fast9|chuan|none",
@@ -24955,9 +24955,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này cho tướng, không phải vàng dùng ngay",
+     "text": "Fast 9 thiếu 18 vàng, lõi cho tướng, không phải vàng ngay",
      "name": "Thép Mạ Vàng",
-     "hash": "86796b46ffae"
+     "hash": "52f0a0cd669b"
     }
    ]
   },
@@ -26062,9 +26062,9 @@
      "plan": "fast9",
      "profile": "ngheo",
      "held": "none",
-     "text": "Fast 9 đang thiếu 42 vàng nên ưu tiên vàng hơn sức mạnh",
+     "text": "Fast 9 thiếu 42 vàng nên ưu tiên vàng hơn sức mạnh",
      "name": "Phân Nhánh",
-     "hash": "9d5471797373"
+     "hash": "b0fd6d86add5"
     },
     {
      "id": "plan_short_gold_first|DA_18_BranchingOutPlus|3-2|fast9|ngheo|none",
@@ -26074,9 +26074,9 @@
      "plan": "fast9",
      "profile": "ngheo",
      "held": "none",
-     "text": "Fast 9 đang thiếu 42 vàng nên ưu tiên vàng hơn sức mạnh",
+     "text": "Fast 9 thiếu 42 vàng nên ưu tiên vàng hơn sức mạnh",
      "name": "Phân Nhánh+",
-     "hash": "9d5471797373"
+     "hash": "b0fd6d86add5"
     },
     {
      "id": "plan_short_gold_first|DA_18_ElderwoodTraitAugment|3-2|fast9|ngheo|none",
@@ -26086,9 +26086,9 @@
      "plan": "fast9",
      "profile": "ngheo",
      "held": "none",
-     "text": "Fast 9 đang thiếu 42 vàng nên ưu tiên vàng hơn sức mạnh",
+     "text": "Fast 9 thiếu 42 vàng nên ưu tiên vàng hơn sức mạnh",
      "name": "Thiên Nhiên Che Chở",
-     "hash": "9d5471797373"
+     "hash": "b0fd6d86add5"
     },
     {
      "id": "plan_short_gold_first|DA_ComponentQuest|3-2|fast9|ngheo|none",
@@ -26098,9 +26098,9 @@
      "plan": "fast9",
      "profile": "ngheo",
      "held": "none",
-     "text": "Fast 9 đang thiếu 42 vàng nên ưu tiên vàng hơn sức mạnh",
+     "text": "Fast 9 thiếu 42 vàng nên ưu tiên vàng hơn sức mạnh",
      "name": "Nhiệm Vụ Trang Bị",
-     "hash": "9d5471797373"
+     "hash": "b0fd6d86add5"
     },
     {
      "id": "plan_short_gold_first|DA_ExpectedUnexpectedness|3-2|fast9|ngheo|none",
@@ -26110,9 +26110,9 @@
      "plan": "fast9",
      "profile": "ngheo",
      "held": "none",
-     "text": "Fast 9 đang thiếu 42 vàng nên ưu tiên vàng hơn sức mạnh",
+     "text": "Fast 9 thiếu 42 vàng nên ưu tiên vàng hơn sức mạnh",
      "name": "Kỳ Vọng Bất Ngờ",
-     "hash": "9d5471797373"
+     "hash": "b0fd6d86add5"
     },
     {
      "id": "plan_short_gold_first|DA_CraftedCrafting|4-2|fast9|ngheo|none",
@@ -26122,9 +26122,9 @@
      "plan": "fast9",
      "profile": "ngheo",
      "held": "none",
-     "text": "Fast 9 đang thiếu 122 vàng nên ưu tiên vàng hơn sức mạnh",
+     "text": "Fast 9 thiếu 122 vàng nên ưu tiên vàng hơn sức mạnh",
      "name": "Khéo Tay Hay Làm",
-     "hash": "5cb6dab7c04a"
+     "hash": "c210a5bc63ed"
     }
    ]
   },
@@ -26183,9 +26183,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này trả thêm khi lên cấp 8",
+     "text": "Fast 9 thiếu 18 vàng, lõi trả thêm khi lên cấp 8",
      "name": "Xúc Xắc Hoành Tráng",
-     "hash": "b9f1b96b3477"
+     "hash": "0923fbb9f739"
     },
     {
      "id": "plan_short_later|DA_GoldenEgg|3-2|fast9|chuan|none",
@@ -26195,9 +26195,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này trả thêm khi trứng nở sau 11 vòng",
+     "text": "Fast 9 thiếu 18 vàng, lõi trả thêm khi trứng nở sau 11 vòng",
      "name": "Rồng Đẻ Trứng Vàng",
-     "hash": "e4108356f953"
+     "hash": "3ca2b8ff120f"
     },
     {
      "id": "plan_short_later|DA_ShimmerscaleEssence|3-2|fast9|chuan|none",
@@ -26207,9 +26207,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này trả thêm sau 6 trận",
+     "text": "Fast 9 thiếu 18 vàng, lõi trả thêm sau 6 trận",
      "name": "Tinh Túy Kim Long",
-     "hash": "a01ffca7b8ea"
+     "hash": "af936796cfc2"
     },
     {
      "id": "plan_short_later|DA_FutureFocused|3-2|fast9|chuan|none",
@@ -26219,9 +26219,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này trả thêm sau 5 trận",
+     "text": "Fast 9 thiếu 18 vàng, lõi trả thêm sau 5 trận",
      "name": "Định Hướng Tương Lai",
-     "hash": "915be5f8fe83"
+     "hash": "b1020c210516"
     },
     {
      "id": "plan_short_later|DA_SpeedyDoubleKill|3-2|fast9|chuan|none",
@@ -26231,9 +26231,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này trả thêm khi đủ người chơi bị loại",
+     "text": "Fast 9 thiếu 18 vàng, lõi trả thêm khi đủ người chơi bị loại",
      "name": "Song Sát Tốc Hành",
-     "hash": "84276ad50e68"
+     "hash": "33fcf5f9dd02"
     },
     {
      "id": "plan_short_later|DA_SoloLeveling|3-2|fast9|chuan|none",
@@ -26243,9 +26243,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này trả thêm sau 5 trận",
+     "text": "Fast 9 thiếu 18 vàng, lõi trả thêm sau 5 trận",
      "name": "Tôi Thăng Cấp Một Mình",
-     "hash": "915be5f8fe83"
+     "hash": "b1020c210516"
     }
    ]
   },
@@ -26319,9 +26319,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này trả thêm sau mỗi trận thua",
+     "text": "Fast 9 thiếu 18 vàng, lõi trả thêm sau mỗi trận thua",
      "name": "Thua Có Tính Toán",
-     "hash": "a1a68691a73b"
+     "hash": "bccbe4eae029"
     },
     {
      "id": "plan_short_round|DA_CraftedCrafting|3-2|fast9|chuan|none",
@@ -26331,9 +26331,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này trả thêm mỗi lần ghép trang bị",
+     "text": "Fast 9 thiếu 18 vàng, lõi trả thêm mỗi lần ghép trang bị",
      "name": "Khéo Tay Hay Làm",
-     "hash": "2867332734c1"
+     "hash": "1dccd96b0f61"
     },
     {
      "id": "plan_short_round|DA_ExpectedUnexpectedness|3-2|fast9|chuan|none",
@@ -26343,9 +26343,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này trả thêm đầu 2 giai đoạn tới",
+     "text": "Fast 9 thiếu 18 vàng, lõi trả thêm đầu 2 giai đoạn tới",
      "name": "Kỳ Vọng Bất Ngờ",
-     "hash": "fbd364f28e04"
+     "hash": "404c636c8d90"
     },
     {
      "id": "plan_short_round|DA_LateGameScaling|3-2|fast9|chuan|none",
@@ -26355,9 +26355,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này trả thêm mỗi vòng giao tranh",
+     "text": "Fast 9 thiếu 18 vàng, lõi trả thêm mỗi vòng giao tranh",
      "name": "Thăng Tiến Cuối Trận",
-     "hash": "ac576610c6a1"
+     "hash": "6285b79d300f"
     },
     {
      "id": "plan_short_round|DA_UpwardMobility|3-2|fast9|chuan|none",
@@ -26367,9 +26367,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này trả thêm mỗi lần lên cấp",
+     "text": "Fast 9 thiếu 18 vàng, lõi trả thêm mỗi lần lên cấp",
      "name": "Đẩy Nhanh Tiến Độ",
-     "hash": "e9248b99acc8"
+     "hash": "d2228b3ab43d"
     },
     {
      "id": "plan_short_round|DA_Pilfer|3-2|fast9|chuan|none",
@@ -26379,9 +26379,9 @@
      "plan": "fast9",
      "profile": "chuan",
      "held": "none",
-     "text": "Fast 9 đang thiếu 18 vàng, lõi này trả thêm mỗi vòng",
+     "text": "Fast 9 thiếu 18 vàng, lõi trả thêm mỗi vòng",
      "name": "Ăn Trộm",
-     "hash": "f0184b630d71"
+     "hash": "de18c990bae4"
     }
    ]
   },
@@ -26459,9 +26459,9 @@
      "plan": "none",
      "profile": "minh_08 4-2",
      "held": "shared",
-     "text": "Vì 51 vàng, Gói Trang Bị Bất Ngờ+ xuống từ hạng 2 xuống hạng 3",
+     "text": "Vì 51 vàng, Gói Trang Bị Bất Ngờ+ từ hạng 2 xuống hạng 3",
      "name": "",
-     "hash": "8268ab99dfb7"
+     "hash": "1ad4eeea1907"
     },
     {
      "id": "state_note_down||4-2|none|dat_01 4-2|shared",
@@ -26471,9 +26471,9 @@
      "plan": "none",
      "profile": "dat_01 4-2",
      "held": "shared",
-     "text": "Vì 53 vàng, Hàng Chờ Đấu Đôi xuống từ hạng 1 xuống hạng 3",
+     "text": "Vì 53 vàng, Hàng Chờ Đấu Đôi từ hạng 1 xuống hạng 3",
      "name": "",
-     "hash": "2c2fb66c67a7"
+     "hash": "942a46f7d10f"
     }
    ]
   },
@@ -26498,9 +26498,9 @@
      "plan": "none",
      "profile": "minh_01 3-2",
      "held": "shared",
-     "text": "Vì chậm 1 cấp, Nhất Thống được đánh giá cao hơn so với khi không xét trạng thái trận",
+     "text": "Vì chậm 1 cấp, Nhất Thống được đánh giá cao hơn khi không xét trạng thái trận",
      "name": "",
-     "hash": "68ee802440e6"
+     "hash": "3006c06fca00"
     },
     {
      "id": "state_note_higher||4-2|none|minh_05 4-2|shared",
@@ -26510,9 +26510,9 @@
      "plan": "none",
      "profile": "minh_05 4-2",
      "held": "shared",
-     "text": "Vì trạng thái hiện tại, Giữ Vững Hàng Ngũ được đánh giá cao hơn so với khi không xét trạng thái trận",
+     "text": "Vì trạng thái hiện tại, Giữ Vững Hàng Ngũ được đánh giá cao hơn khi không xét trạng thái trận",
      "name": "",
-     "hash": "c235e9cc99b3"
+     "hash": "7e0b7daddc45"
     }
    ]
   },
@@ -26551,9 +26551,9 @@
      "plan": "none",
      "profile": "minh_04 4-2",
      "held": "shared",
-     "text": "Vì trạng thái hiện tại, Hang Ổ Baron lên từ hạng 2 lên hạng 1",
+     "text": "Vì trạng thái hiện tại, Hang Ổ Baron từ hạng 2 lên hạng 1",
      "name": "",
-     "hash": "e44227b14d91"
+     "hash": "f357b95206fa"
     }
    ]
   },
@@ -28253,9 +28253,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "phần nhận ngay ít, phần thưởng chính đến khi lên cấp 9",
+     "text": "nhận ngay ít, phần thưởng chính đến khi lên cấp 9",
      "name": "Sinh Nhật Đoàn Tụ",
-     "hash": "91af1dcb8e01"
+     "hash": "2d67d9e112cc"
     },
     {
      "id": "tempo_later_time|DA_Expedition|2-1|none|chuan|none",
@@ -28265,9 +28265,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "phần nhận ngay ít, phần thưởng chính đến sau khi mất đủ tướng ở hàng chờ",
+     "text": "nhận ngay ít, phần thưởng chính đến sau khi mất đủ tướng ở hàng chờ",
      "name": "Cuộc Viễn Chinh",
-     "hash": "c29b5ae00478"
+     "hash": "46b332c34e03"
     },
     {
      "id": "tempo_later_time|DA_ForgedInStrength|2-1|none|chuan|none",
@@ -28277,9 +28277,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "phần nhận ngay ít, phần thưởng chính đến khi Máu tụt dưới mốc",
+     "text": "nhận ngay ít, phần thưởng chính đến khi Máu tụt dưới mốc",
      "name": "Tôi Luyện Sức Mạnh",
-     "hash": "c7235c0a5c46"
+     "hash": "f01479ccf75c"
     },
     {
      "id": "tempo_later_time|DA_InfinityProtection|2-1|none|chuan|none",
@@ -28289,9 +28289,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "phần nhận ngay ít, phần thưởng chính đến ở vòng 3-7",
+     "text": "nhận ngay ít, phần thưởng chính đến ở vòng 3-7",
      "name": "Bảo Hộ Vô Tận",
-     "hash": "4885c6f4649d"
+     "hash": "5e8492d44fb5"
     },
     {
      "id": "tempo_later_time|DA_TraitLadder|2-1|none|chuan|none",
@@ -28301,9 +28301,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "phần nhận ngay ít, phần thưởng chính đến khi bật đủ số tộc/hệ",
+     "text": "nhận ngay ít, phần thưởng chính đến khi bật đủ số tộc/hệ",
      "name": "Thứ Hạng Tộc Hệ",
-     "hash": "871c441af6c2"
+     "hash": "96242382d165"
     },
     {
      "id": "tempo_later_time|DA_EpicRolldown|2-1|none|chuan|none",
@@ -28313,9 +28313,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "phần nhận ngay ít, phần thưởng chính đến khi lên cấp 8",
+     "text": "nhận ngay ít, phần thưởng chính đến khi lên cấp 8",
      "name": "Xúc Xắc Hoành Tráng",
-     "hash": "fce7a23672fc"
+     "hash": "cb3899030a29"
     }
    ]
   },
@@ -29845,9 +29845,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "lõi cho sức mạnh ngay là lựa chọn an toàn",
+     "text": "lõi cho sức mạnh ngay, an toàn",
      "name": "Túi Đồ Cỡ Đại",
-     "hash": "435255a36a96"
+     "hash": "cac9622ee760"
     },
     {
      "id": "tempo_now_safe|DA_18_BranchingOut|2-1|none|chuan|none",
@@ -29857,9 +29857,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "lõi cho sức mạnh ngay là lựa chọn an toàn",
+     "text": "lõi cho sức mạnh ngay, an toàn",
      "name": "Phân Nhánh",
-     "hash": "435255a36a96"
+     "hash": "cac9622ee760"
     },
     {
      "id": "tempo_now_safe|DA_18_ElderwoodTraitAugment|2-1|none|chuan|none",
@@ -29869,9 +29869,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "lõi cho sức mạnh ngay là lựa chọn an toàn",
+     "text": "lõi cho sức mạnh ngay, an toàn",
      "name": "Thiên Nhiên Che Chở",
-     "hash": "435255a36a96"
+     "hash": "cac9622ee760"
     },
     {
      "id": "tempo_now_safe|DA_18_BranchingOutPlus|2-1|none|chuan|none",
@@ -29881,9 +29881,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "lõi cho sức mạnh ngay là lựa chọn an toàn",
+     "text": "lõi cho sức mạnh ngay, an toàn",
      "name": "Phân Nhánh+",
-     "hash": "435255a36a96"
+     "hash": "cac9622ee760"
     },
     {
      "id": "tempo_now_safe|DA_18_CovenTraitAugment_LootToAP|2-1|none|chuan|none",
@@ -29893,9 +29893,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "lõi cho sức mạnh ngay là lựa chọn an toàn",
+     "text": "lõi cho sức mạnh ngay, an toàn",
      "name": "Tà Thuật",
-     "hash": "435255a36a96"
+     "hash": "cac9622ee760"
     },
     {
      "id": "tempo_now_safe|DA_18_FOURcing|2-1|none|chuan|none",
@@ -29905,9 +29905,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "lõi cho sức mạnh ngay là lựa chọn an toàn",
+     "text": "lõi cho sức mạnh ngay, an toàn",
      "name": "Ép Bốn",
-     "hash": "435255a36a96"
+     "hash": "cac9622ee760"
     }
    ]
   },
@@ -30541,9 +30541,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "cần sức mạnh ngay và lõi này cho ngay",
+     "text": "cần sức mạnh ngay, lõi này cho ngay",
      "name": "Túi Đồ Cỡ Đại",
-     "hash": "5986b4ca5821"
+     "hash": "5352f78c458f"
     },
     {
      "id": "tempo_now_urgent|DA_18_BranchingOut|3-2|none|ngheo|none",
@@ -30553,9 +30553,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "cần sức mạnh ngay và lõi này cho ngay",
+     "text": "cần sức mạnh ngay, lõi này cho ngay",
      "name": "Phân Nhánh",
-     "hash": "5986b4ca5821"
+     "hash": "5352f78c458f"
     },
     {
      "id": "tempo_now_urgent|DA_18_ElderwoodTraitAugment|3-2|none|ngheo|none",
@@ -30565,9 +30565,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "cần sức mạnh ngay và lõi này cho ngay",
+     "text": "cần sức mạnh ngay, lõi này cho ngay",
      "name": "Thiên Nhiên Che Chở",
-     "hash": "5986b4ca5821"
+     "hash": "5352f78c458f"
     },
     {
      "id": "tempo_now_urgent|DA_18_BranchingOutPlus|3-2|none|ngheo|none",
@@ -30577,9 +30577,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "cần sức mạnh ngay và lõi này cho ngay",
+     "text": "cần sức mạnh ngay, lõi này cho ngay",
      "name": "Phân Nhánh+",
-     "hash": "5986b4ca5821"
+     "hash": "5352f78c458f"
     },
     {
      "id": "tempo_now_urgent|DA_18_CovenTraitAugment_LootToAP|3-2|none|ngheo|none",
@@ -30589,9 +30589,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "cần sức mạnh ngay và lõi này cho ngay",
+     "text": "cần sức mạnh ngay, lõi này cho ngay",
      "name": "Tà Thuật",
-     "hash": "5986b4ca5821"
+     "hash": "5352f78c458f"
     },
     {
      "id": "tempo_now_urgent|DA_18_FOURcing|3-2|none|ngheo|none",
@@ -30601,9 +30601,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "cần sức mạnh ngay và lõi này cho ngay",
+     "text": "cần sức mạnh ngay, lõi này cho ngay",
      "name": "Ép Bốn",
-     "hash": "5986b4ca5821"
+     "hash": "5352f78c458f"
     }
    ]
   },
@@ -32857,9 +32857,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "cần thứ dùng được ngay và lõi này trả ngay",
+     "text": "cần thứ dùng ngay, lõi này trả ngay",
      "name": "Hàng Chờ Đấu Đôi",
-     "hash": "ae2975dd60d5"
+     "hash": "fd9d91fae1ae"
     },
     {
      "id": "tempo_pay_now_urgent|DA_ConstructACompanion|3-2|none|ngheo|none",
@@ -32869,9 +32869,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "cần thứ dùng được ngay và lõi này trả ngay",
+     "text": "cần thứ dùng ngay, lõi này trả ngay",
      "name": "Người Bạn Vàng",
-     "hash": "ae2975dd60d5"
+     "hash": "fd9d91fae1ae"
     },
     {
      "id": "tempo_pay_now_urgent|DA_PrismaticTicket|3-2|none|ngheo|none",
@@ -32881,9 +32881,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "cần thứ dùng được ngay và lõi này trả ngay",
+     "text": "cần thứ dùng ngay, lõi này trả ngay",
      "name": "Vé Kim Cương",
-     "hash": "ae2975dd60d5"
+     "hash": "fd9d91fae1ae"
     },
     {
      "id": "tempo_pay_now_urgent|DA_18_OneTwoFive|3-2|none|ngheo|none",
@@ -32893,9 +32893,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "cần thứ dùng được ngay và lõi này trả ngay",
+     "text": "cần thứ dùng ngay, lõi này trả ngay",
      "name": "Một, Hai, Năm!",
-     "hash": "ae2975dd60d5"
+     "hash": "fd9d91fae1ae"
     },
     {
      "id": "tempo_pay_now_urgent|DA_AdvancedLoan|3-2|none|ngheo|none",
@@ -32905,9 +32905,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "cần thứ dùng được ngay và lõi này trả ngay",
+     "text": "cần thứ dùng ngay, lõi này trả ngay",
      "name": "Vay Tạm Ứng",
-     "hash": "ae2975dd60d5"
+     "hash": "fd9d91fae1ae"
     },
     {
      "id": "tempo_pay_now_urgent|DA_AdvancedLoanPlus|3-2|none|ngheo|none",
@@ -32917,9 +32917,9 @@
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "cần thứ dùng được ngay và lõi này trả ngay",
+     "text": "cần thứ dùng ngay, lõi này trả ngay",
      "name": "Vay Tạm Ứng+",
-     "hash": "ae2975dd60d5"
+     "hash": "fd9d91fae1ae"
     }
    ]
   },
@@ -33457,9 +33457,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "lõi trả đều mỗi lần mua Tinh Linh, lấy sớm thì nhận được nhiều lần hơn",
+     "text": "lõi trả đều mỗi lần mua Tinh Linh, lấy sớm nhận nhiều lần hơn",
      "name": "Tiếng Gọi Hoa Nở",
-     "hash": "baabd965100c"
+     "hash": "d5df3f90e9d2"
     },
     {
      "id": "tempo_round_time|DA_18_CovenTraitAugment|2-1|none|chuan|none",
@@ -33469,9 +33469,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "lõi trả đều mỗi lần chọn gom tiếp tinh chất, lấy sớm thì nhận được nhiều lần hơn",
+     "text": "lõi trả đều mỗi lần chọn gom tiếp tinh chất, lấy sớm nhận nhiều lần hơn",
      "name": "Tín Đồ Tiên Hắc Ám",
-     "hash": "52015f047a18"
+     "hash": "5605a757971e"
     },
     {
      "id": "tempo_round_time|DA_CraftedCrafting|2-1|none|chuan|none",
@@ -33481,9 +33481,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "lõi trả đều mỗi lần ghép trang bị, lấy sớm thì nhận được nhiều lần hơn",
+     "text": "lõi trả đều mỗi lần ghép trang bị, lấy sớm nhận nhiều lần hơn",
      "name": "Khéo Tay Hay Làm",
-     "hash": "2f97d5ec7eb7"
+     "hash": "6ebb5c52ec35"
     },
     {
      "id": "tempo_round_time|DA_Flexible|2-1|none|chuan|none",
@@ -33493,9 +33493,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "lõi trả đều đầu mỗi giai đoạn, lấy sớm thì nhận được nhiều lần hơn",
+     "text": "lõi trả đều đầu mỗi giai đoạn, lấy sớm nhận nhiều lần hơn",
      "name": "Linh Hoạt",
-     "hash": "d9e26bb7f0cb"
+     "hash": "fc51975c227a"
     },
     {
      "id": "tempo_round_time|DA_LivingForge|2-1|none|chuan|none",
@@ -33505,9 +33505,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "lõi trả đều sau mỗi vài trận, lấy sớm thì nhận được nhiều lần hơn",
+     "text": "lõi trả đều sau mỗi vài trận, lấy sớm nhận nhiều lần hơn",
      "name": "Chế Tạo Tại Chỗ",
-     "hash": "8decb6c9604a"
+     "hash": "1b99c7a45653"
     },
     {
      "id": "tempo_round_time|DA_CalculatedLoss|2-1|none|chuan|none",
@@ -33517,9 +33517,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "lõi trả đều sau mỗi trận thua, lấy sớm thì nhận được nhiều lần hơn",
+     "text": "lõi trả đều sau mỗi trận thua, lấy sớm nhận nhiều lần hơn",
      "name": "Thua Có Tính Toán",
-     "hash": "f62f4eff38fd"
+     "hash": "38f614864dda"
     }
    ]
   },
@@ -33907,9 +33907,9 @@
      "plan": "none",
      "profile": "chua_doc",
      "held": "none",
-     "text": "Lõi tích lũy dần cần thời gian để phát huy",
+     "text": "Lõi tích lũy, cần thời gian phát huy",
      "name": "Sự Lựa Chọn của Mặt Trời",
-     "hash": "e9e0b4c1cf40"
+     "hash": "f6d8beddd316"
     },
     {
      "id": "tempo_stack_nohp|DA_BonusGift|2-1|none|chua_doc|none",
@@ -33919,9 +33919,9 @@
      "plan": "none",
      "profile": "chua_doc",
      "held": "none",
-     "text": "Lõi tích lũy dần cần thời gian để phát huy",
+     "text": "Lõi tích lũy, cần thời gian phát huy",
      "name": "Quà Tặng Thêm",
-     "hash": "e9e0b4c1cf40"
+     "hash": "f6d8beddd316"
     },
     {
      "id": "tempo_stack_nohp|DA_CookingPot|2-1|none|chua_doc|none",
@@ -33931,9 +33931,9 @@
      "plan": "none",
      "profile": "chua_doc",
      "held": "none",
-     "text": "Lõi tích lũy dần cần thời gian để phát huy",
+     "text": "Lõi tích lũy, cần thời gian phát huy",
      "name": "Nồi Nấu Ăn",
-     "hash": "e9e0b4c1cf40"
+     "hash": "f6d8beddd316"
     },
     {
      "id": "tempo_stack_nohp|DA_DeadlierBlades|2-1|none|chua_doc|none",
@@ -33943,9 +33943,9 @@
      "plan": "none",
      "profile": "chua_doc",
      "held": "none",
-     "text": "Lõi tích lũy dần cần thời gian để phát huy",
+     "text": "Lõi tích lũy, cần thời gian phát huy",
      "name": "Kiếm Tử Thần",
-     "hash": "e9e0b4c1cf40"
+     "hash": "f6d8beddd316"
     },
     {
      "id": "tempo_stack_nohp|DA_DeadlierCaps|2-1|none|chua_doc|none",
@@ -33955,9 +33955,9 @@
      "plan": "none",
      "profile": "chua_doc",
      "held": "none",
-     "text": "Lõi tích lũy dần cần thời gian để phát huy",
+     "text": "Lõi tích lũy, cần thời gian phát huy",
      "name": "Mũ Tử Thần",
-     "hash": "e9e0b4c1cf40"
+     "hash": "f6d8beddd316"
     },
     {
      "id": "tempo_stack_nohp|DA_EarlyLearnings|2-1|none|chua_doc|none",
@@ -33967,9 +33967,9 @@
      "plan": "none",
      "profile": "chua_doc",
      "held": "none",
-     "text": "Lõi tích lũy dần cần thời gian để phát huy",
+     "text": "Lõi tích lũy, cần thời gian phát huy",
      "name": "Bài Học Sơ Khai",
-     "hash": "e9e0b4c1cf40"
+     "hash": "f6d8beddd316"
     }
    ]
   },
@@ -34057,9 +34057,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "đủ thời gian để lõi tích lũy dần phát huy",
+     "text": "đủ thời gian cho lõi tích lũy phát huy",
      "name": "Sự Lựa Chọn của Mặt Trời",
-     "hash": "4261b7c1f83f"
+     "hash": "25993dbd9b6d"
     },
     {
      "id": "tempo_stack_time|DA_BonusGift|2-1|none|chuan|none",
@@ -34069,9 +34069,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "đủ thời gian để lõi tích lũy dần phát huy",
+     "text": "đủ thời gian cho lõi tích lũy phát huy",
      "name": "Quà Tặng Thêm",
-     "hash": "4261b7c1f83f"
+     "hash": "25993dbd9b6d"
     },
     {
      "id": "tempo_stack_time|DA_CookingPot|2-1|none|chuan|none",
@@ -34081,9 +34081,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "đủ thời gian để lõi tích lũy dần phát huy",
+     "text": "đủ thời gian cho lõi tích lũy phát huy",
      "name": "Nồi Nấu Ăn",
-     "hash": "4261b7c1f83f"
+     "hash": "25993dbd9b6d"
     },
     {
      "id": "tempo_stack_time|DA_DeadlierBlades|2-1|none|chuan|none",
@@ -34093,9 +34093,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "đủ thời gian để lõi tích lũy dần phát huy",
+     "text": "đủ thời gian cho lõi tích lũy phát huy",
      "name": "Kiếm Tử Thần",
-     "hash": "4261b7c1f83f"
+     "hash": "25993dbd9b6d"
     },
     {
      "id": "tempo_stack_time|DA_DeadlierCaps|2-1|none|chuan|none",
@@ -34105,9 +34105,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "đủ thời gian để lõi tích lũy dần phát huy",
+     "text": "đủ thời gian cho lõi tích lũy phát huy",
      "name": "Mũ Tử Thần",
-     "hash": "4261b7c1f83f"
+     "hash": "25993dbd9b6d"
     },
     {
      "id": "tempo_stack_time|DA_EarlyLearnings|2-1|none|chuan|none",
@@ -34117,9 +34117,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "đủ thời gian để lõi tích lũy dần phát huy",
+     "text": "đủ thời gian cho lõi tích lũy phát huy",
      "name": "Bài Học Sơ Khai",
-     "hash": "4261b7c1f83f"
+     "hash": "25993dbd9b6d"
     }
    ]
   },
@@ -34349,9 +34349,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "lõi tiện ích dùng mỗi vòng, lấy sớm thì dùng được lâu hơn",
+     "text": "lõi tiện ích dùng mỗi vòng, lấy sớm dùng lâu hơn",
      "name": "Hàng Chờ Pandora",
-     "hash": "230bd2469e96"
+     "hash": "33210edfaa3b"
     },
     {
      "id": "tempo_utility_time|DA_QuickStreaks|2-1|none|chuan|none",
@@ -34361,9 +34361,9 @@
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "lõi tiện ích dùng mỗi trận, lấy sớm thì dùng được lâu hơn",
+     "text": "lõi tiện ích dùng mỗi trận, lấy sớm dùng lâu hơn",
      "name": "Tích Chuỗi Nhanh",
-     "hash": "6a67885837f3"
+     "hash": "1f0f6c32b57d"
     }
    ]
   },
@@ -34433,9 +34433,9 @@
      "plan": "fast9",
      "profile": "minh_02 3-2",
      "held": "note",
-     "text": "Đổi thêm còn làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, chỉ bản +/++ hay I/II/III của nó còn có thể ra.",
+     "text": "Đổi thêm làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, trừ bản +/++ hay I/II/III.",
      "name": "",
-     "hash": "42eff76a8ed2"
+     "hash": "c12ad0493f15"
     }
    ]
   },
@@ -34563,9 +34563,9 @@
      "plan": "none",
      "profile": "minh_01 2-1",
      "held": "note",
-     "text": "Đổi ô 2 (Gói Tăng Cường): lõi này yếu hơn mặt bằng lõi có thể ra.",
+     "text": "Đổi ô 2 (Gói Tăng Cường): yếu hơn mặt bằng lõi có thể ra.",
      "name": "",
-     "hash": "0f8ab325652f"
+     "hash": "7f62df20e8b4"
     },
     {
      "id": "verdict_reroll||2-1|fast9|minh_01 2-1|note",
@@ -34575,9 +34575,9 @@
      "plan": "fast9",
      "profile": "minh_01 2-1",
      "held": "note",
-     "text": "Đổi ô 1 (Bài Học Sơ Khai): lõi này yếu hơn mặt bằng lõi có thể ra.",
+     "text": "Đổi ô 1 (Bài Học Sơ Khai): yếu hơn mặt bằng lõi có thể ra.",
      "name": "",
-     "hash": "9a0df3f4eb92"
+     "hash": "79d51e42fb02"
     },
     {
      "id": "verdict_reroll||3-2|none|minh_01 3-2|note",
@@ -34587,9 +34587,9 @@
      "plan": "none",
      "profile": "minh_01 3-2",
      "held": "note",
-     "text": "Đổi ô 3 (Nhất Thống): lõi này yếu hơn mặt bằng lõi có thể ra.",
+     "text": "Đổi ô 3 (Nhất Thống): yếu hơn mặt bằng lõi có thể ra.",
      "name": "",
-     "hash": "25ef4a0256de"
+     "hash": "fb7d6d4cba03"
     },
     {
      "id": "verdict_reroll||4-2|none|minh_01 4-2|note",
@@ -34599,9 +34599,9 @@
      "plan": "none",
      "profile": "minh_01 4-2",
      "held": "note",
-     "text": "Đổi ô 1 (Khảm Bảo Thạch I): lõi này yếu hơn mặt bằng lõi có thể ra.",
+     "text": "Đổi ô 1 (Khảm Bảo Thạch I): yếu hơn mặt bằng lõi có thể ra.",
      "name": "",
-     "hash": "b0070cb77006"
+     "hash": "461035622341"
     },
     {
      "id": "verdict_reroll||2-1|none|minh_02 2-1|note",
@@ -34611,9 +34611,9 @@
      "plan": "none",
      "profile": "minh_02 2-1",
      "held": "note",
-     "text": "Đổi ô 2 (Quà Tặng Thêm): lõi này yếu hơn mặt bằng lõi có thể ra.",
+     "text": "Đổi ô 2 (Quà Tặng Thêm): yếu hơn mặt bằng lõi có thể ra.",
      "name": "",
-     "hash": "6abaad970f17"
+     "hash": "38a1ef64cce7"
     },
     {
      "id": "verdict_reroll||3-2|none|minh_02 3-2|note",
@@ -34623,9 +34623,9 @@
      "plan": "none",
      "profile": "minh_02 3-2",
      "held": "note",
-     "text": "Đổi ô 3 (Gói Trang Bị Bất Ngờ): lõi này yếu hơn mặt bằng lõi có thể ra.",
+     "text": "Đổi ô 3 (Gói Trang Bị Bất Ngờ): yếu hơn mặt bằng lõi có thể ra.",
      "name": "",
-     "hash": "ac6cfe722f2d"
+     "hash": "bdfa266e2c16"
     }
    ]
   },
@@ -34647,9 +34647,9 @@
      "plan": "none",
      "profile": "minh_01 2-1",
      "held": "note",
-     "text": "Vẫn giữ được ô 3 (Chờ Đợi Xứng Đáng) vì chỉ đổi ô yếu nhất.",
+     "text": "Vẫn giữ được ô 3 (Chờ Đợi Xứng Đáng).",
      "name": "",
-     "hash": "62d5dd6dabde"
+     "hash": "905503929c30"
     },
     {
      "id": "verdict_reroll_fallback||2-1|fast8|minh_01 2-1|note",
@@ -34659,9 +34659,9 @@
      "plan": "fast8",
      "profile": "minh_01 2-1",
      "held": "note",
-     "text": "Vẫn giữ được ô 1 (Bài Học Sơ Khai) vì chỉ đổi ô yếu nhất.",
+     "text": "Vẫn giữ được ô 1 (Bài Học Sơ Khai).",
      "name": "",
-     "hash": "93abd3059b79"
+     "hash": "3647e415f32a"
     },
     {
      "id": "verdict_reroll_fallback||3-2|none|minh_01 3-2|note",
@@ -34671,9 +34671,9 @@
      "plan": "none",
      "profile": "minh_01 3-2",
      "held": "note",
-     "text": "Vẫn giữ được ô 1 (Chỉ Một Con Đường I) vì chỉ đổi ô yếu nhất.",
+     "text": "Vẫn giữ được ô 1 (Chỉ Một Con Đường I).",
      "name": "",
-     "hash": "d31c9c01f0fd"
+     "hash": "8dd8d7b07819"
     },
     {
      "id": "verdict_reroll_fallback||4-2|none|minh_01 4-2|note",
@@ -34683,9 +34683,9 @@
      "plan": "none",
      "profile": "minh_01 4-2",
      "held": "note",
-     "text": "Vẫn giữ được ô 3 (Túi Đồ Cỡ Đại) vì chỉ đổi ô yếu nhất.",
+     "text": "Vẫn giữ được ô 3 (Túi Đồ Cỡ Đại).",
      "name": "",
-     "hash": "57d4600a0df9"
+     "hash": "89bab974c186"
     },
     {
      "id": "verdict_reroll_fallback||2-1|none|minh_02 2-1|note",
@@ -34695,9 +34695,9 @@
      "plan": "none",
      "profile": "minh_02 2-1",
      "held": "note",
-     "text": "Vẫn giữ được ô 1 (Sơ Đồ Tuyến Sau) vì chỉ đổi ô yếu nhất.",
+     "text": "Vẫn giữ được ô 1 (Sơ Đồ Tuyến Sau).",
      "name": "",
-     "hash": "07307677a447"
+     "hash": "e67c70e30f6d"
     },
     {
      "id": "verdict_reroll_fallback||2-1|fast9|minh_02 2-1|note",
@@ -34707,9 +34707,9 @@
      "plan": "fast9",
      "profile": "minh_02 2-1",
      "held": "note",
-     "text": "Vẫn giữ được ô 3 (Thực Vật Hấp Thụ) vì chỉ đổi ô yếu nhất.",
+     "text": "Vẫn giữ được ô 3 (Thực Vật Hấp Thụ).",
      "name": "",
-     "hash": "59afcda801a2"
+     "hash": "dbc7341bdfc3"
     }
    ]
   }

@@ -28,18 +28,18 @@ GOLDEN = json.loads(reason_golden.FIXTURE.read_text(encoding="utf-8"))["screens"
 
 def make_input() -> GateInput:
     card = Block("c0", (
-        Idea("c0i0", "fit_yes_power", "Hợp Fast 8: hướng này cần sức mạnh giao tranh ngay", {"plan": "Fast 8"}),
+        Idea("c0i0", "fit_yes_power", "Hợp Fast 8: hướng này cần sức mạnh ngay", {"plan": "Fast 8"}),
         Idea("c0i1", "econ_gold_poor", "lại đang chỉ có 1 vàng", {"gold": 1}),
         Idea("c0i2", "item_grant", f"Tặng {BF}", {"item": BF}),
         Idea("c0i3", "tempo_hp", "Còn 88 Máu", {"hp": 88}),
         Idea("c0i4", "combo_triad", "Đủ bộ dễ chơi: 1 lõi kinh tế", {"note": "Đủ bộ dễ chơi: 1 lõi kinh tế"}),
     ))
-    weak = Block("c1", (Idea("c1i0", "base_tier_b", "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"),
+    weak = Block("c1", (Idea("c1i0", "base_tier_b", "Chỉ bậc B theo chuyên gia, dưới S và A"),
                         Idea("c1i1", "base_measured", "Hạng trung bình 3,45 qua 120 ván", {})))
     context = Block("cx", (
         Idea("shi0", "tempo_hp", "Còn 88 Máu", {"hp": 88}),
         Idea("shi1", "base_tier_a", "Bậc A theo chuyên gia", {}, 1, "Ô 1, Ô 3"),
-        Idea("eci0", "advice_level_up", "Nên lên cấp 6 ở vòng này", {}, 2)))
+        Idea("eci0", "advice_level_up", "Nên lên cấp 6 vòng này", {}, 2)))
     edge = Edge("far", "Chờ Đợi Xứng Đáng hơn hẳn Bài Học Sơ Khai", (
         Idea("edi0", "edge_why_base_tier", "bậc cao hơn (A so với B)"),
         Idea("edi1", "edge_trade_econ_fit", "kinh tế")))
@@ -48,12 +48,12 @@ def make_input() -> GateInput:
 
 def good() -> dict:
     return {
-        "context": {"text": "Còn 88 Máu, chỉ ô 1 và ô 3 có bậc A theo chuyên gia, nên lên cấp 6 ở vòng này",
+        "context": {"text": "Còn 88 Máu, chỉ ô 1 và ô 3 có bậc A theo chuyên gia, nên lên cấp 6 vòng này",
                     "ids": ["shi0", "shi1", "eci0"]},
         "cards": [
-            {"slot": 0, "text": f"Hợp Fast 8 vì cần sức mạnh giao tranh ngay, dù mới có 1 vàng, tặng {BF}, còn 88 Máu",
+            {"slot": 0, "text": f"Hợp Fast 8 vì cần sức mạnh ngay, dù mới có 1 vàng, tặng {BF}, còn 88 Máu",
              "ids": ["c0i0", "c0i1", "c0i2", "c0i3"]},
-            {"slot": 1, "text": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A, hạng trung bình 3.45 qua 120 ván",
+            {"slot": 1, "text": "Chỉ bậc B theo chuyên gia, dưới S và A, hạng trung bình 3.45 qua 120 ván",
              "ids": ["c1i0", "c1i1"]}],
         "edge": {"tail": "vì bậc cao hơn (A so với B), dù kém kinh tế", "ids": ["edi0", "edi1"]},
     }
@@ -141,7 +141,7 @@ def test_sentence_at_exact_word_limit_passes_and_one_more_fails():
 
 def test_a_card_sentence_as_long_as_the_template_is_fine():
     out = good()
-    out["cards"][1]["text"] = "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A. Hạng trung bình 3,45 qua 120 ván"
+    out["cards"][1]["text"] = "Chỉ bậc B theo chuyên gia, dưới S và A. Hạng trung bình 3,45 qua 120 ván"
     assert gate.check(out, make_input()) == []
 
 

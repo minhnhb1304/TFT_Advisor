@@ -178,6 +178,8 @@ def held_econ(held: Sequence[AugmentFeature], tier_points: dict[int, float] | No
 # Vong (stage) nhac "chua co loi kinh te" va cut nguong: duoi 1 = chua cam loi kinh te dang ke.
 ECON_SCARCE_STAGE = 3
 ECON_SCARCE_BELOW = 1.0
+# Mot cau, hai noi gan (econ_fit -> dai chung, plan_fit -> cot): viewmodel so chu nay de chi hien mot lan (D1).
+ECON_SCARCE_TEXT = "Chưa có lõi kinh tế, 4-2 sẽ ít lõi kinh tế để bù"
 
 
 def econ_scarce_part(feature: AugmentFeature | None, held: Sequence[AugmentFeature], state: GameState) -> str:
@@ -191,7 +193,7 @@ def econ_scarce_part(feature: AugmentFeature | None, held: Sequence[AugmentFeatu
         return ""
     if held_econ(held) >= ECON_SCARCE_BELOW:
         return ""
-    return part("econ_scarce_42", "Chưa có lõi kinh tế; tới 4-2 sẽ ít lõi kinh tế để bù")
+    return part("econ_scarce_42", ECON_SCARCE_TEXT)
 
 
 @dataclass(frozen=True)
@@ -238,7 +240,7 @@ def goal_text(need_gold: int, need_level: int | None) -> str:
 
 
 # Hinh thai kinh te -> chu theo client VN (cau "loi cho ...").
-ECON_WORDS = {"gold": "vàng", "xp": "Kinh nghiệm", "reroll": "lượt làm mới cửa hàng",
+ECON_WORDS = {"gold": "vàng", "xp": "Kinh nghiệm", "reroll": "lượt làm mới",
               "interest": "lãi", "dupe_lesser": "bản sao tướng"}
 # Duoi nguong nay phan huong (eco/power) khong du de noi "hop/khong hop" (don vi plan_fit.score - 0.5).
 FIT_WORDS_MIN = 0.02
@@ -266,7 +268,9 @@ def fit_sentence(label: str, feature: AugmentFeature, plan: "PlanProfile", eco_p
     `by_stage` dang ap dung (0 = khong).
     Trung tinh (|tong| < FIT_WORDS_MIN) -> "" de khong in cau rong kieu "khong co y kien".
     Nguoi dung 2026-12-14: bai nao co loi kinh te cung de choi hon - cau khong khang dinh "huong nay khong
-    can kinh te" nhu chan ly; cau do trong so sinh ra thi noi la cach cham uu tien.
+    can kinh te" nhu chan ly. Luat cu "cau do trong so sinh ra thi noi la cach cham" da THAY bang quyet dinh
+    nguoi dung 2026-12-17: bo chu "duoc cham" cho ngan, giu ten huong lam chu ngu (khong lat chieu); bao cao
+    noi mot lan rang uu tien cua tung huong la tham so chuyen gia.
     """
     total = eco_part + power_part
     eco, power = is_eco(feature), is_power(feature)
@@ -276,24 +280,24 @@ def fit_sentence(label: str, feature: AugmentFeature, plan: "PlanProfile", eco_p
         why = (f"Đã có {n_eco} lõi kinh tế" if turn == "cap" else f"Còn {hp} Máu")
         slots = {"plan": label, **({"eco_held": n_eco} if turn == "cap" else {"hp": hp})}
         if power:
-            return part(f"fit_turn_{turn}_power", f"{why}, {label} nên thêm sức mạnh: giữ Máu và mạnh hơn khi đủ đội hình",
+            return part(f"fit_turn_{turn}_power", f"{why}, {label} nên thêm sức mạnh để giữ Máu",
                         **slots)
-        return part(f"fit_turn_{turn}_no_eco", f"{why}, {label} giờ ưu tiên sức mạnh hơn thêm lõi kinh tế",
+        return part(f"fit_turn_{turn}_no_eco", f"{why}, {label} giờ ưu tiên sức mạnh hơn thêm kinh tế",
                     **slots) if eco else ""
     if plan.eco_min and eco_held >= plan.eco_min and on_pace and eco and not power:
-        return part("fit_eco_done", f"Đã có lõi kinh tế và đủ vàng theo mốc, {label} giờ ưu tiên sức mạnh hơn",
+        return part("fit_eco_done", f"Đủ lõi kinh tế và vàng theo mốc, {label} giờ ưu tiên sức mạnh hơn",
                     plan=label)
     if plan.eco_min and eco_held < plan.eco_min and power and not eco:
-        return part("fit_needs_eco_min", f"{label} nên có ít nhất {plan.eco_min} lõi kinh tế để lên cấp 9, lõi này không cho vàng",
+        return part("fit_needs_eco_min", f"{label} nên có ít nhất {plan.eco_min} lõi kinh tế, lõi này không cho vàng",
                     plan=label, eco_min=plan.eco_min)
     if plan.eco_min and power and not eco and abs(total) < FIT_WORDS_MIN:
         return ""            # da du loi kinh te toi thieu: khong lap cau "uu tien kinh te" tren moi the combat
     if abs(total) < FIT_WORDS_MIN:
         # Huong khong cong/tru loai loi nay, nhung uu tien loai kia: noi ro the nay thieu gi.
         if power and not eco and plan.eco >= FIT_WORDS_MIN:
-            return part("fit_prefers_eco", f"{label} ưu tiên lõi kinh tế hơn lõi sức mạnh", plan=label)
+            return part("fit_prefers_eco", f"{label} ưu tiên kinh tế hơn sức mạnh", plan=label)
         if eco and not power and plan.power >= FIT_WORDS_MIN:
-            return part("fit_prefers_power", f"{label} ưu tiên lõi sức mạnh hơn lõi kinh tế", plan=label)
+            return part("fit_prefers_power", f"{label} ưu tiên sức mạnh hơn kinh tế", plan=label)
         return ""
     # Chi ke loai tai nguyen huong nay CAN (vd Reroll can luot lam moi, khong can Kinh nghiem).
     wanted = [t for t in feature.econ_type if plan.econ_type.get(t, 0.0) > 0]
@@ -303,43 +307,43 @@ def fit_sentence(label: str, feature: AugmentFeature, plan: "PlanProfile", eco_p
         if eco_part >= power_part:
             if minor:
                 what, main = minor_econ_what(types), main_value(feature)
-                return part("fit_yes_minor_eco", f"Hợp {label} một phần: chủ yếu cho {main}, chỉ kèm ít {what}",
+                return part("fit_yes_minor_eco", f"Hợp {label} một phần: chủ yếu cho {main}, kèm ít {what}",
                             plan=label, main=main, what=what)
             if not types:
-                return part("fit_yes_eco", f"Hợp {label}: hướng này được chấm ưu tiên lõi kinh tế", plan=label)
+                return part("fit_yes_eco", f"Hợp {label}: {label} ưu tiên lõi kinh tế", plan=label)
             sources = augment_phrasing.gold_sources(feature.api_name)
             if feature.tempo == "immediate" and "gold" in types and sources and "vàng" not in sources and gold_now > 0:
                 # Loi cho tuong (vd Goi Tang Cuong) duoc quy ra vang de cham: noi dung thu loi cho (#6).
                 got = augment_phrasing.join_words(sources)
-                return part("fit_yes_eco_units", f"Hợp {label}: lõi cho {got} đáng khoảng {gold_now} vàng, "
-                            f"đúng thứ hướng này cần", plan=label, what=got, gold=gold_now)
-            return part("fit_yes_eco_types", f"Hợp {label}: lõi cho {_econ_what(types)}, đúng thứ hướng này cần",
+                return part("fit_yes_eco_units", f"Hợp {label}: lõi cho {got} đáng khoảng {gold_now} vàng",
+                            plan=label, what=got, gold=gold_now)
+            return part("fit_yes_eco_types", f"Hợp {label}: lõi cho {_econ_what(types)}",
                         plan=label, what=_econ_what(types))
         if power_only(feature) and feature.tempo == "immediate":
-            return part("fit_yes_power", f"Hợp {label}: hướng này cần sức mạnh giao tranh ngay", plan=label)
+            return part("fit_yes_power", f"Hợp {label}: hướng này cần sức mạnh ngay", plan=label)
         # Loi lai / loi tra sau: khong noi "ngay" (#11).
         main = main_value(feature)
-        return part("fit_yes_power_main", f"Hợp {label}: lõi cho {main}, hướng này ưu tiên sức mạnh",
+        return part("fit_yes_power_main", f"Hợp {label}: lõi cho {main}",
                     plan=label, main=main)
     unwanted = [t for t in feature.econ_type if plan.econ_type.get(t, 0.0) < 0]
     if minor and (unwanted or eco_part < 0):
         what, main = minor_econ_what(unwanted or types), main_value(feature)
-        return part("fit_no_minor_eco", f"Không hợp {label}: phần {what} kèm theo ít giá trị với hướng này "
-                    f"(lõi chủ yếu cho {main})", plan=label, main=main, what=what)
+        return part("fit_no_minor_eco", f"Không hợp {label}: chủ yếu cho {main}, phần {what} kèm theo ít giá trị",
+                    plan=label, main=main, what=what)
     if unwanted:
         what = _econ_what(unwanted)
         if unwanted == ["xp"]:
             # Reroll giu cap thap de roll (nguoi dung 2026-12-14): Kinh nghiem it gia tri, khong phai "khong can".
-            return part("fit_no_unwanted_xp", f"Không hợp {label}: {label} giữ cấp thấp để roll nên {what} ít giá trị",
+            return part("fit_no_unwanted_xp", f"Không hợp {label}: giữ cấp thấp để roll, {what} ít giá trị",
                         plan=label, what=what)
-        return part("fit_no_unwanted", f"Không hợp {label}: {what} ít giá trị với hướng này", plan=label, what=what)
+        return part("fit_no_unwanted", f"Không hợp {label}: {what} ít giá trị", plan=label, what=what)
     if eco_part < 0:
         if since and plan.key == "reroll":
-            return part("fit_no_power_since", f"Không hợp {label}: từ giai đoạn {since} {label} đã roll xong, "
+            return part("fit_no_power_since", f"Không hợp {label}: từ giai đoạn {since} đã roll xong, "
                         f"giờ ưu tiên sức mạnh hơn kinh tế", plan=label, since=since)
-        return part("fit_no_needs_power", f"Không hợp {label}: hướng này được chấm ưu tiên sức mạnh hơn kinh tế",
+        return part("fit_no_needs_power", f"Không hợp {label}: {label} ưu tiên sức mạnh hơn kinh tế",
                     plan=label)
-    return part("fit_no_needs_eco", f"Không hợp {label}: hướng này được chấm ưu tiên kinh tế hơn sức mạnh", plan=label)
+    return part("fit_no_needs_eco", f"Không hợp {label}: {label} ưu tiên kinh tế hơn sức mạnh", plan=label)
 
 
 def level_cost(state: GameState, target: int | None, xp_to_next: dict[int, int],
@@ -621,30 +625,30 @@ class PlanFitScorer:
                 if sources and sources != ["vàng"]:
                     # gold_now quy tuong / Kinh nghiem / luot lam moi ra vang (#5): noi ro la quy doi.
                     src = augment_phrasing.join_words(sources)
-                    parts.append(part("plan_short_fill_value", f"{label} đang thiếu {shortage} vàng, lõi này bù ngay "
-                                      f"khoảng {filled} vàng (quy ra từ {src})",
+                    parts.append(part("plan_short_fill_value", f"{label} thiếu {shortage} vàng, lõi bù ngay "
+                                      f"khoảng {filled} vàng (quy từ {src})",
                                       plan=label, shortage=shortage, filled=filled, what=src))
                 else:
-                    parts.append(part("plan_short_fill", f"{label} đang thiếu {shortage} vàng, lõi này bù ngay "
+                    parts.append(part("plan_short_fill", f"{label} thiếu {shortage} vàng, lõi bù ngay "
                                       f"{filled} vàng", plan=label, shortage=shortage, filled=filled))
             elif shortage_bonus >= 0.005:
                 info = augment_phrasing.of(feature.api_name)
                 if info.payoff == "per_round" and info.when:
-                    parts.append(part("plan_short_round", f"{label} đang thiếu {shortage} vàng, lõi này trả thêm "
+                    parts.append(part("plan_short_round", f"{label} thiếu {shortage} vàng, lõi trả thêm "
                                       f"{info.when}", plan=label, shortage=shortage, when=info.when))
                 elif info.payoff == "later" and info.when:
-                    parts.append(part("plan_short_later", f"{label} đang thiếu {shortage} vàng, lõi này trả thêm "
+                    parts.append(part("plan_short_later", f"{label} thiếu {shortage} vàng, lõi trả thêm "
                                       f"{info.when}", plan=label, shortage=shortage, when=info.when))
                 elif augment_phrasing.gold_sources(feature.api_name):
                     # Loi khong tra dan (#21): khong noi "tich luy"; noi thu loi cho.
                     src = augment_phrasing.join_words(augment_phrasing.gold_sources(feature.api_name))
-                    parts.append(part("plan_short_gives", f"{label} đang thiếu {shortage} vàng, lõi này cho {src}, "
-                                      f"không phải vàng dùng ngay", plan=label, shortage=shortage, what=src))
+                    parts.append(part("plan_short_gives", f"{label} thiếu {shortage} vàng, lõi cho {src}, "
+                                      f"không phải vàng ngay", plan=label, shortage=shortage, what=src))
                 else:
-                    parts.append(part("plan_short_accum", f"{label} đang thiếu {shortage} vàng, lõi này không cho vàng "
+                    parts.append(part("plan_short_accum", f"{label} thiếu {shortage} vàng, lõi không cho vàng "
                                       f"ngay nhưng có lợi kinh tế về sau", plan=label, shortage=shortage))
             elif abs(tempo_calm) >= 0.005:
-                parts.append(part("plan_short_gold_first", f"{label} đang thiếu {shortage} vàng nên ưu tiên vàng hơn sức mạnh",
+                parts.append(part("plan_short_gold_first", f"{label} thiếu {shortage} vàng nên ưu tiên vàng hơn sức mạnh",
                                   plan=label, shortage=shortage))
         shortage_delta = shortage_bonus + tempo_calm
 

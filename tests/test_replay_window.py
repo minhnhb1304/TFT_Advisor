@@ -169,7 +169,7 @@ def test_summary_lists_gap_then_wins_then_losses_by_size():
     gap = a.total - b.total
     assert text == "+0,06: nhờ trang bị +0,10 · nhờ bậc +0,05 · kém nhịp độ 0,05 · kém hợp hướng F9 0,04"
     assert abs(gap - 0.06) < 1e-9 and "." not in text
-    assert plan_sentence(ranking, True, "F9").endswith(", dù kém hơn về độ hợp với Máu và cấp hiện tại")
+    assert plan_sentence(ranking, True, "F9").endswith(", dù kém về độ hợp với Máu và cấp")
 
 
 def test_detail_borrowed_line_lists_other_plans_with_their_slot():
@@ -619,12 +619,36 @@ def test_plan_reasons_put_plan_fit_first_and_never_contradict():
 
     comp = lambda name, score, reason, **d: ComponentScore(name, score, reason, d)    # noqa: E731
     off = NS(api_name="A", components={
-        "off_plan": comp("off_plan", 0.7, "Không hợp Reroll: lõi này dành cho Fast 9"),
-        "plan_fit": comp("plan_fit", 0.6, "Hợp Reroll: lõi cho vàng, đúng thứ hướng này cần")})
+        "off_plan": comp("off_plan", 0.7, "Không hợp Reroll: dành cho Fast 9"),
+        "plan_fit": comp("plan_fit", 0.6, "Hợp Reroll: lõi cho vàng")})
     fits = NS(api_name="B", components={
-        "plan_fit": comp("plan_fit", 0.6, "Hợp Reroll: lõi cho vàng, đúng thứ hướng này cần · Đã có 2 lõi sức mạnh")})
-    slots = [SlotVM(0, "A", api_name="A", reasons=["Bậc S theo chuyên gia, lõi rất mạnh"]),
+        "plan_fit": comp("plan_fit", 0.6, "Hợp Reroll: lõi cho vàng · Đã có 2 lõi sức mạnh")})
+    slots = [SlotVM(0, "A", api_name="A", reasons=["Bậc S theo chuyên gia"]),
              SlotVM(1, "B", api_name="B", reasons=["x", "y", "z"])]
     a, b = with_plan_reasons(slots, NS(entries=[off, fits]))
-    assert a.reasons == ["Không hợp Reroll: lõi này dành cho Fast 9", "Bậc S theo chuyên gia, lõi rất mạnh"]
+    assert a.reasons == ["Không hợp Reroll: dành cho Fast 9", "Bậc S theo chuyên gia"]
     assert b.reasons[0].startswith("Hợp Reroll") and len(b.reasons) == MAX_REASONS
+
+
+def test_scarce_line_shows_once_when_already_on_the_strip():
+    """D1 (nguoi dung 2026-12-17): cau "Chưa có lõi kinh tế, 4-2..." da len dai chung thi bo khoi cot (dung o)."""
+    from src.decision.scoring.plan_fit import ECON_SCARCE_TEXT
+    from src.replay.viewmodel import SlotVM, StripVM, without_strip_scarce
+
+    slots = [SlotVM(i, n, api_name=n, reasons=[f"Hợp Fast 9: {n}", ECON_SCARCE_TEXT]) for i, n in enumerate("ABC")]
+    everyone = without_strip_scarce(slots, StripVM(shared=[ECON_SCARCE_TEXT]))
+    assert all(ECON_SCARCE_TEXT not in s.reasons for s in everyone)
+    some = without_strip_scarce(slots, StripVM(shared=[f"Ô 2, Ô 3: {ECON_SCARCE_TEXT}"]))
+    assert [ECON_SCARCE_TEXT in s.reasons for s in some] == [True, False, False]
+    assert without_strip_scarce(slots, StripVM(shared=["khác"])) == slots
+
+
+def test_note_drops_slot_prefix_only_under_its_headline():
+    """D2 (nguoi dung 2026-12-17): tieu de "ĐỔI Ô 1 · X" ngay tren -> ghi chu bo "Đổi ô 1 (X): "; o khac giu."""
+    from src.replay.viewmodel import VerdictVM, note_under_headline
+
+    note = "Đổi ô 1 (Ăn Mòn): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Song Vệ)."
+    assert note_under_headline(VerdictVM("ĐỔI", 0, "Ăn Mòn", note=note)) == \
+        "Yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Song Vệ)."
+    assert note_under_headline(VerdictVM("ĐỔI", 1, "Song Vệ", note=note)) == note
+    assert note_under_headline(VerdictVM("CHỌN", 2, "X", note="[⚠ bậc theo TFT Academy]")) == "[⚠ bậc theo TFT Academy]"

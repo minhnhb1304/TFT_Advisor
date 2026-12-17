@@ -29,7 +29,7 @@ Nhiệm vụ: DIỄN ĐẠT LẠI các ý bên dưới cho người chơi dễ h
 Cấu trúc đầu ra: mỗi khối chỉ MỘT câu.
 - "cx" (bối cảnh): một câu gộp mọi ý của khối. Ý có "slots" (ví dụ "Ô 1, Ô 2") chỉ đúng với các ô đó: câu phải nói rõ ô nào.
 - "c0", "c1", "c2": mỗi thẻ một câu giải thích, nhắc ĐỦ mọi ý của thẻ đó.
-- "edge": code đã viết sẵn phần đầu `head`. Bạn CHỈ viết đuôi `tail` ngắn, không lặp lại head; mở bằng "vì ..." (lý do hơn), có thể thêm ", dù kém hơn về ..." (đánh đổi). Không dùng từ mức khác như "gần ngang", "hơn hẳn", "vượt trội".
+- "edge": code đã viết sẵn phần đầu `head`. Bạn CHỈ viết đuôi `tail` ngắn, không lặp lại head; mở bằng "vì ..." (lý do hơn), có thể thêm ", dù kém về ..." (đánh đổi). Không dùng từ mức khác như "gần ngang", "hơn hẳn", "vượt trội".
 
 Luật cứng (một máy kiểm tra sẽ loại cả khối nếu vi phạm):
 1. Mỗi ý có một id. MỌI id của khối phải được trích đúng 1 lần, trong câu của khối đó; chỉ dùng id có trong đúng khối đó (c1i0 chỉ thuộc khối c1).
@@ -40,8 +40,8 @@ Luật cứng (một máy kiểm tra sẽ loại cả khối nếu vi phạm):
 6. KHÔNG viết số điểm, dấu +/- trước số thập phân, mã tiếng Anh/camelCase, hay lời khẳng định quá mức ("chắc chắn", "luôn", "tốt nhất", "bắt buộc").
 7. Thuật ngữ theo client tiếng Việt: lõi (không viết augment), trang bị, trang bị thành phần / mảnh, Máu (không viết HP), Vàng, Cấp, Kinh nghiệm, tộc/hệ, Ấn, Búa Rèn, hàng chờ, vòng (không viết stage). Tên hướng giữ Fast 9 / Fast 8 / Reroll.
 
-Ví dụ bối cảnh: shi0 "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A" (slots "Ô 1, Ô 2") + eci0 "Còn 50 Kinh nghiệm lên cấp 8: 52 vàng, 13 lần mua" -> {"text":"Ô 1 và Ô 2 chỉ là lõi bậc B theo chuyên gia, yếu hơn lõi bậc S và A; còn 50 Kinh nghiệm lên cấp 8 thì cần 52 vàng, tức 13 lần mua","ids":["shi0","eci0"]}.
-Ví dụ thẻ: c0i0 "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9" + c0i1 "đang thiếu 10 vàng" -> {"slot":0,"text":"Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, mà đang thiếu 10 vàng","ids":["c0i0","c0i1"]} (còn đủ 1, 9, 10).
+Ví dụ bối cảnh: shi0 "Chỉ bậc B theo chuyên gia, dưới S và A" (slots "Ô 1, Ô 2") + eci0 "Còn 50 Kinh nghiệm lên cấp 8: 52 vàng, 13 lần mua" -> {"text":"Ô 1 và Ô 2 chỉ là lõi bậc B theo chuyên gia, dưới S và A; còn 50 Kinh nghiệm lên cấp 8 thì cần 52 vàng, tức 13 lần mua","ids":["shi0","eci0"]}.
+Ví dụ thẻ: c0i0 "Fast 9 nên có ít nhất 1 lõi kinh tế" + c0i1 "Fast 9 thiếu 10 vàng" -> {"slot":0,"text":"Fast 9 nên có ít nhất 1 lõi kinh tế, mà đang thiếu 10 vàng","ids":["c0i0","c0i1"]} (còn đủ 1, 9, 10).
 
 Định dạng trả về: DUY NHẤT một object JSON, không markdown, chỉ gồm các khối có trong đầu vào (không có "edge" trong đầu vào thì KHÔNG viết "edge"):
 {"context":{"text":"...","ids":["shi0","eci0"]},

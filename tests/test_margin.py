@@ -116,7 +116,7 @@ def test_cau_noi_ca_chieu_thua_thiet():
                             {"base": 0.3, "tempo_fit": 0.8})
     text = margin.explain(margin.compare(ranking), ranking)
 
-    assert "dù kém hơn về độ hợp với Máu và cấp hiện tại" in text
+    assert "dù kém về độ hợp với Máu và cấp" in text
 
 
 def test_khong_kem_o_dau_thi_khong_them_menh_de_thua():
@@ -209,3 +209,16 @@ def test_cli_explain_van_in_xuat_xu():
 
     assert "không có lõi này" in text, "NullProvider vẫn phải khai ra là chưa tra được"
     assert text.count("không có lõi này") == 1, "in một lần, không lặp theo từng thẻ"
+
+
+def test_ly_do_chi_lay_y_dau_cua_chuoi_kinh_te():
+    """Nguoi dung 2026-12-17: "Hơn X vì <ly do>" chi chep Y DAU cua chuoi ", "; cac y sau van o tren the."""
+    from src.decision.ideas import line, part
+
+    chain = line(part("econ_early_round", "Lõi kinh tế mạnh, trả vàng mỗi vòng, lấy sớm nhận nhiều lần"),
+                 part("econ_gold_poor", "đang chỉ 3 vàng, giữ được vàng giúp sớm lên mốc lãi", gold=3), sep=", ")
+    first = FakeEntry("A", 0.8, {"econ_fit": ComponentScore("econ_fit", 0.9, chain)})
+    second = FakeEntry("B", 0.5, {"econ_fit": comp("econ_fit", 0.5)})
+    why = margin._lead_reason("econ_fit", first, second, "B", "")
+    assert why == "lõi kinh tế mạnh, trả vàng mỗi vòng, lấy sớm nhận nhiều lần"
+    assert why.kind == "edge_why_econ_fit_idea" and "vàng giúp" not in why

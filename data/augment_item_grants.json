@@ -631,11 +631,24 @@
    "comment": ""
   },
   "DA_Expedition": {
-   "grants": [],
-   "group": "?",
-   "note": "phần thưởng sau khi mất 33 vàng tướng: chưa đếm",
+   "grants": [
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 10,
+     "how": "chosen"
+    },
+    {
+     "kind": "done",
+     "qty": 1,
+     "delay": 10,
+     "how": "chosen"
+    }
+   ],
+   "group": "dk",
+   "note": "mất 33 vàng tướng (1 tướng ô phải hàng chờ mỗi vòng) → muộn nhất đầu 4-1 = trễ 10 trận; thưởng: 1 Đe Mảnh + Masterwork Upgrade (nâng 1 đồ lên Ánh Sáng = 4 − 2 = 2 mảnh, ghi như 1 đồ hoàn chỉnh chọn); 15 vàng + 2 tướng 5 vàng không thuộc đồ",
    "status": "ok",
-   "comment": ""
+   "comment": "Người chơi chốt 17/12; nguồn TFT Academy tools/tables/expedition (trang Set 19, mô tả CDragon Set 18 giống hệt: 33 vàng)"
   },
   "DA_ExtraBuckles": {
    "grants": [

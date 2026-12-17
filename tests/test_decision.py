@@ -84,7 +84,7 @@ def test_low_hp_overrides_econ_advice() -> None:
 
 def test_healthy_early_game_advises_saving() -> None:
     advice = EconomyRules().evaluate(GameState(gold=20, hp=90, stage="2-3"))
-    assert any(a.topic == "econ" and "Giữ vàng" in a.message for a in advice)
+    assert any(a.topic == "econ" and "Giữ tới 50 vàng" in a.message for a in advice)
 
 
 def test_every_advice_carries_confidence_label() -> None:

@@ -79,7 +79,7 @@ def state_at(stage: str) -> GameState:
 def test_reminder_on_every_plan_row_only_at_3_2_below_one(plan):
     scorer = PlanFitScorer(SETTINGS)
     at = scorer("ECO", ECO, state_at("3-2"), PLANS[plan], held=[])
-    assert "Chưa có lõi kinh tế; tới 4-2" in at.reason
+    assert "Chưa có lõi kinh tế, 4-2" in at.reason
     for other in ("2-1", "4-2"):
         assert "Chưa có lõi kinh tế" not in scorer("ECO", ECO, state_at(other), PLANS[plan], held=[]).reason
     enough = scorer("ECO", ECO, state_at("3-2"), PLANS[plan], held=[held(2, 2)])         # 1,33 >= 1
@@ -106,7 +106,7 @@ def test_reminder_part_is_registered_and_skips_cards_without_econ():
 def test_reminder_on_plan_free_row_leaves_total_unchanged():
     engine = AugmentAdvisor(FeatureTable({"ECO": ECO, "COMBAT": COMBAT}), config=CONFIG)
     total, components = engine.score_one("ECO", state_at("3-2"))
-    assert "Chưa có lõi kinh tế; tới 4-2" in str(components["econ_fit"].reason)
+    assert "Chưa có lõi kinh tế, 4-2" in str(components["econ_fit"].reason)
     assert total == pytest.approx(sum(CONFIG.weight(n) * c.score for n, c in components.items()))
     _, other = engine.score_one("ECO", state_at("4-2"))
     assert "Chưa có lõi kinh tế" not in str(other["econ_fit"].reason)

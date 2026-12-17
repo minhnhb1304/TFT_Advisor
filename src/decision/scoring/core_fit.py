@@ -181,7 +181,7 @@ class CoreFit:
             # (advisor dung `off_damage_strength`) va noi nhe.
             s = feature.carry_strength
             detail.update(off_damage=True, damage=dmg, off_damage_strength=round(s, 3))
-            tail = f"{', '.join(carries[:2])} của bạn dùng {DAMAGE_WORDS[dmg]}"
+            tail = f"{', '.join(carries[:2])} dùng {DAMAGE_WORDS[dmg]}"
             kind, head = (("core_off_damage", f"Không hợp {label}: lõi thiên {DAMAGE_WORDS[feature.carry_type]}")
                           if s >= 1.0 else
                           ("core_off_damage_mild",
@@ -210,7 +210,7 @@ class CoreFit:
                 best_reason = idea(
                     "core_missing_piece" if ghep else "core_main_carry_needs",
                     f"Lõi cho {why}" + (
-                        f", đúng mảnh còn thiếu để ghép {ghep[0]}" if ghep else ", tướng chủ lực đang cần"),
+                        f", đúng món còn thiếu để ghép {ghep[0]}" if ghep else ", tướng chủ lực đang cần"),
                     item=why, **({"build": ghep[0]} if ghep else {}))
         detail["bonus"] = round(best, 3)
         if best <= 0:

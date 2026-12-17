@@ -228,7 +228,7 @@ class BoardFitScorer:
 
         if on:
             score = 1.0
-            reason = part("board_trait_match", f"Hợp tộc/hệ {vi_names.trait(best_trait)} đang có {best_units} tướng trên sân",
+            reason = part("board_trait_match", f"Hợp tộc/hệ {vi_names.trait(best_trait)}, đang có {best_units} tướng",
                           trait=vi_names.trait(best_trait), units=best_units)
         elif best_units == 1:
             score = 0.65

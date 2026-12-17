@@ -165,7 +165,7 @@ def test_compare_sentence_is_join_of_compare_parts():
         assert sentence == margin.join_compare(got) and sentence.parts == tuple(got)
         assert got[0].kind in ("edge_close", "edge_lead_near", "edge_lead_far")
     long = margin.compare_sentence(ranking, 0.2, {"base": 0.15, "econ_fit": -0.03}, close=0.02, far=0.10)
-    assert long == "Hơn hẳn B vì bậc cao hơn (S so với B), dù kém hơn về kinh tế"
+    assert long == "Hơn hẳn B vì bậc cao hơn (S so với B), dù kém về kinh tế"
     assert margin.compare_parts(NS(entries=[]), 0.1, {}) == []
 
 

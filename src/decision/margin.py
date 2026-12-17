@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from ..replay.bands import thresholds
-from .ideas import Line, Part, part
+from .ideas import Line, Part, chunks, part
 
 # Ten hien cho nguoi choi doc. Khoa trung voi `ScoringConfig.COMPONENTS`;
 # thanh phan la nao khong co trong day thi dung nguyen khoa - thieu mot dong
@@ -56,8 +56,8 @@ LEAD_FALLBACK = {
     "item_fit": "trang bị có lợi hơn",
     "core": "hợp trang bị của tướng chủ lực hơn",
 }
-# Ten ngan cua phan khi noi "du kem hon ve ...". "nhịp độ" la ten thanh phan cham diem, nguoi choi khong hieu.
-TRADE_WORDS = {**LABELS, "tempo_fit": "độ hợp với Máu và cấp hiện tại", "plan": "độ hợp hướng",
+# Ten ngan cua phan khi noi "du kem ve ...". "nhịp độ" la ten thanh phan cham diem, nguoi choi khong hieu.
+TRADE_WORDS = {**LABELS, "tempo_fit": "độ hợp với Máu và cấp", "plan": "độ hợp hướng",
                "core": "trang bị cho tướng chủ lực", "off_damage": "loại sát thương", "off_plan": "hướng"}
 
 
@@ -147,9 +147,9 @@ def compare_sentence(ranking: Any, gap: float, parts: dict[str, float], *, plan_
 
 
 def join_compare(parts: list[Part]) -> Line:
-    """Ghep cac y cua cau so sanh: "Hơn X" + " vì <ly do>" + ", dù kém hơn về <phan>"."""
+    """Ghep cac y cua cau so sanh: "Hơn X" + " vì <ly do>" + ", dù kém về <phan>"."""
     text = "".join((" vì " if p.kind.startswith("edge_why") else
-                    ", dù kém hơn về " if p.kind.startswith("edge_trade") else "") + p for p in parts)
+                    ", dù kém về " if p.kind.startswith("edge_trade") else "") + p for p in parts)
     return Line(parts, " ", text)
 
 
@@ -164,9 +164,9 @@ def compare_parts(ranking: Any, gap: float, parts: dict[str, float], *, plan_lab
     runner = display_name(second)
     if gap < close:
         if _hp_tradeoff(first, second):
-            return [part("edge_close_tradeoff", f"Gần ngang {runner} — còn nhiều Máu nên lõi cho sức mạnh ngay "
-                         "hay lõi tích lũy đều được, tùy hướng bạn chọn", runner=runner)]
-        return [part("edge_close", f"Gần ngang {runner} — chọn theo đội hình của bạn", runner=runner)]
+            return [part("edge_close_tradeoff", f"Gần ngang {runner} — còn nhiều Máu, mạnh ngay hay tích lũy đều được",
+                         runner=runner)]
+        return [part("edge_close", f"Gần ngang {runner} — tùy đội hình", runner=runner)]
     far_lead = gap >= far
     out = [part("edge_lead_far" if far_lead else "edge_lead_near", f"{'Hơn hẳn' if far_lead else 'Hơn'} {runner}",
                 runner=runner)]
@@ -212,11 +212,19 @@ def _lower_first(text: str) -> str:
 
 
 def _first_idea(entry: Any, key: str) -> str:
-    """Y dau cua cau thanh phan, bo phan trong ngoac (so mon...) cho dong "vi sao" gon."""
+    """Y dau cua cau thanh phan, bo phan trong ngoac (so mon...) cho dong "vi sao" gon.
+
+    Nguoi dung 2026-12-17: chuoi ", " (vd econ_fit) chi lay Y DAU; cac y sau van hien tren the."""
     comp = entry.components.get(key)
     if comp is None or comp.is_neutral or not comp.reason:
         return ""
-    return re.sub(r"\s*\([^)]*\)", "", comp.reason.split(" · ")[0]).strip()
+    reason = comp.reason
+    if isinstance(reason, (Part, Line)):
+        head = chunks(reason)[0]
+        text = str(head.parts[0]) if head.parts else str(head)
+    else:
+        text = str(reason).split(" · ")[0]
+    return re.sub(r"\s*\([^)]*\)", "", text).strip()
 
 
 def _strip_plan(text: str) -> str:
@@ -240,7 +248,7 @@ def _lead_reason(lead: str, first: Any, second: Any, runner: str, plan_label: st
     if lead == "off_plan":
         off = second.components.get("off_plan")
         if off is not None and (off.detail or {}).get("flex"):
-            return part("edge_why_off_plan", f"{runner} là lõi ngẫu nhiên, hợp người chưa chốt bài", runner=runner)
+            return part("edge_why_off_plan", f"{runner} là lõi ngẫu nhiên, hợp khi chưa chốt bài", runner=runner)
         return part("edge_why_off_plan", f"{runner} dành cho hướng khác", runner=runner)
     if lead == "plan":
         idea = _strip_plan(_first_idea(first, "plan_fit"))

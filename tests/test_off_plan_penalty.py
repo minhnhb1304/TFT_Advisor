@@ -227,4 +227,4 @@ def test_flex_reason_when_penalised_on_every_plan():
         ranking = engine(labels).rank_by_plan(OFFER, state()).rankings["fast8"]
         comp = next(e for e in ranking.entries if e.api_name == "BDAY").components[OFF_PLAN]
         assert comp.detail["flex"] is flex
-        assert ("lõi ngẫu nhiên, hợp người chưa chốt bài" in str(comp.reason)) is flex
+        assert ("lõi ngẫu nhiên, hợp khi chưa chốt bài" in str(comp.reason)) is flex

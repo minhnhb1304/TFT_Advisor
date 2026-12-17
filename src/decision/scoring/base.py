@@ -34,9 +34,9 @@ def full_reason(component: ComponentScore) -> str:
 
 # Bac -> cau ngan: the bac thap noi no YEU O DAU, khong chi ghi bac.
 TIER_WORDS = {
-    "S": "Bậc S theo chuyên gia, lõi rất mạnh",
-    "A": "Bậc A theo chuyên gia, lõi mạnh",
-    "B": "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A",
+    "S": "Bậc S theo chuyên gia",
+    "A": "Bậc A theo chuyên gia",
+    "B": "Chỉ bậc B theo chuyên gia, dưới S và A",
     "C": "Chỉ bậc C theo chuyên gia, lõi yếu",
 }
 
@@ -74,7 +74,7 @@ class BaseScorer:
             return ComponentScore(
                 NAME,
                 self.unknown_score,
-                part("base_unknown", "Chuyên gia chưa xếp bậc lõi này, công cụ đánh giá thận trọng"),
+                part("base_unknown", "Chuyên gia chưa xếp bậc, đánh giá thận trọng"),
                 {
                     "avg_place": None,
                     "top4_rate": 0.0,

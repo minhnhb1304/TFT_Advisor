@@ -24,7 +24,8 @@ import numpy as np
 
 from ..capture.regions import ScreenRegions
 from .bands import Band
-from .viewmodel import ALL_PLANS, MARK, CardLabelVM, ChipVM, PlanMarkVM, SlotVM, VerdictVM, compact_chips, compact_verdict
+from .viewmodel import (ALL_PLANS, MARK, CardLabelVM, ChipVM, PlanMarkVM, SlotVM, VerdictVM, compact_chips, compact_verdict,
+                        note_under_headline)
 
 Rect = tuple[int, int, int, int]                 # left, top, right, bottom
 
@@ -558,8 +559,9 @@ def _paint_full(painter, lay: Layout, slots: Sequence[SlotVM], verdict: VerdictV
         painter.drawText(head, QtCore.Qt.AlignmentFlag.AlignVCenter | QtCore.Qt.AlignmentFlag.AlignRight,
                          verdict.delta_text)
 
-    # CHON: noi vi sao o nay dung dau. DOI: noi ly do cua chinh sach doi.
-    detail = (verdict.note or verdict.edge) if reroll else (verdict.edge or verdict.note)
+    # CHON: noi vi sao o nay dung dau. DOI: noi ly do cua chinh sach doi. Tieu de ngay tren da noi o + ten (D2).
+    note = note_under_headline(verdict)
+    detail = (note or verdict.edge) if reroll else (verdict.edge or note)
     if detail:
         painter.setFont(font(int(half * 0.6), QtGui.QFont.Weight.Normal))
         painter.setPen(QtGui.QColor(255, 255, 255, 190))

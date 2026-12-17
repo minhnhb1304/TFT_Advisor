@@ -106,7 +106,7 @@ def test_reason_says_why_the_card_fits_the_plan():
     """Y dau noi vi sao the hop / khong hop huong, khong in cau rong."""
     scorer = PlanFitScorer(PlanSettings())
     assert scorer("ECO", ECO, state(), FAST9).reason.startswith("Hợp Muốn lên 9: lõi cho vàng")
-    assert scorer("COMBAT", COMBAT, state(), FAST9).reason == "Muốn lên 9 ưu tiên lõi kinh tế hơn lõi sức mạnh"
+    assert scorer("COMBAT", COMBAT, state(), FAST9).reason == "Muốn lên 9 ưu tiên kinh tế hơn sức mạnh"
     assert "ý kiến" not in scorer("COMBAT", COMBAT, state(), FAST9).reason
 
 

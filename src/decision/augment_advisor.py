@@ -66,7 +66,7 @@ from .scoring.core_fit import CoreFit, CoreFitSettings
 
 # Nhom nhan cua loi -> ten huong trong cau "Khong hop <huong>: loi nay danh cho ...".
 OFF_PLAN_TARGET = {FAST9: "Fast 9", FAST: "Fast 8 hoặc Fast 9", REROLL: "Reroll"}
-OFF_PLAN_FLEX = "lõi ngẫu nhiên, hợp người chưa chốt bài"
+OFF_PLAN_FLEX = "lõi ngẫu nhiên, hợp khi chưa chốt bài"
 
 @dataclass
 class AugmentChoice:
@@ -436,7 +436,7 @@ class AugmentAdvisor:
                         text = f"Không hợp {plan.label}: {OFF_PLAN_FLEX}"
                     else:
                         target = OFF_PLAN_TARGET.get(group or "", "hướng khác")
-                        text = f"Không hợp {plan.label}: lõi này dành cho {target}"
+                        text = f"Không hợp {plan.label}: dành cho {target}"
                     components[OFF_PLAN] = ComponentScore(
                         OFF_PLAN, keep, part("off_plan", text, plan=plan.label),
                         {"penalty": penalty, "plan": plan.key, "flex": flex})

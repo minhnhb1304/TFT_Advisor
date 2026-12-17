@@ -169,7 +169,7 @@ class ItemFitScorer:
             word, have = ("đang thiếu trang bị", "short") if raw >= 0.25 else (
                 ("đang nhiều trang bị hơn thường lệ", "surplus") if raw <= -0.25 else ("đang đủ trang bị", "enough"))
             best_reason = line(best_reason, part(
-                f"item_have_{have}", f"bạn {word} ({done} hoàn chỉnh, {parts} thành phần)",
+                f"item_have_{have}", f"{word} ({done} hoàn chỉnh, {parts} thành phần)",
                 completed=done, components=parts), sep=", ")
         return ComponentScore(
             NAME,

@@ -17,8 +17,9 @@ import re
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable, Sequence
 
-from ..decision.ideas import line as idea_line
+from ..decision.ideas import OWNER_PREFIX, line as idea_line
 from ..decision.margin import with_subject
+from ..decision.scoring.plan_fit import ECON_SCARCE_TEXT
 from ..knowledge import vi_names
 from .bands import CLOSE, Band, is_clear_lead, thresholds
 
@@ -455,6 +456,43 @@ def plan_strip(strip: StripVM, plan_key: str | None) -> StripVM:
     if plan_key != "reroll":
         return strip
     return replace(strip, shared=[t for t in strip.shared if not SLOW_LEVEL.search(str(t))])
+
+
+def without_strip_scarce(slots: Sequence[SlotVM], strip: StripVM) -> list[SlotVM]:
+    """Cau "Chua co loi kinh te, 4-2..." (econ_scarce_42) chi hien MOT cho (nguoi dung 2026-12-17, D1).
+
+    `with_plan_reasons` dua lai cau nay vao cot (qua plan_fit) du no da len dai chung. So voi dai DANG HIEN
+    (sau `plan_strip`): dong tran -> bo o moi cot; dong "Ô 1, Ô 3: ..." -> chi bo o cac o do.
+    """
+    owners: set[int] | None = set()
+    for text in strip.shared:
+        text = str(text)
+        found = OWNER_PREFIX.match(text)
+        body = text[found.end():] if found else text
+        if body != ECON_SCARCE_TEXT:
+            continue
+        if not found:
+            owners = None
+            break
+        owners |= {int(n) - 1 for n in re.findall(r"\d+", found.group(1))}
+    if owners is not None and not owners:
+        return list(slots)
+    return [replace(s, reasons=[r for r in s.reasons if r != ECON_SCARCE_TEXT])
+            if owners is None or s.slot in owners else s for s in slots]
+
+
+NOTE_PREFIX = re.compile(r"^(?:Đổi|Chọn) ô (\d+) \([^)]*\): ")
+
+
+def note_under_headline(verdict: VerdictVM) -> str:
+    """Ghi chu doi/chon khi tieu de "ĐỔI Ô N · Tên" nam ngay tren (nguoi dung 2026-12-17, D2): bo tien to
+    "Đổi ô N (Tên): " cung o, viet hoa chu dau. Noi khac (ghi chu dung mot minh) giu nguyen `verdict.note`."""
+    note = verdict.note or ""
+    found = NOTE_PREFIX.match(note)
+    if not found or verdict.slot is None or int(found.group(1)) != verdict.slot + 1:
+        return note
+    rest = note[found.end():]
+    return rest[:1].upper() + rest[1:]
 
 
 def with_plan_reasons(slots: Sequence[SlotVM], ranking: Any) -> list[SlotVM]:

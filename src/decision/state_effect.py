@@ -136,10 +136,10 @@ def explain(effect: StateEffect, state: GameState, ranking: Any, min_delta: floa
         if before != after:
             way = "lên" if after < before else "xuống"
             return part(f"state_note_{'up' if after < before else 'down'}",
-                        f"Vì {context}, {name} {way} từ hạng {before} {way} hạng {after}",
+                        f"Vì {context}, {name} từ hạng {before} {way} hạng {after}",
                         name=name, before=before, after=after, **slots)
     return part(f"state_note_{'higher' if delta >= 0 else 'lower'}",
-                f"Vì {context}, {name} được đánh giá {'cao' if delta >= 0 else 'thấp'} hơn so với khi không xét "
+                f"Vì {context}, {name} được đánh giá {'cao' if delta >= 0 else 'thấp'} hơn khi không xét "
                 f"trạng thái trận", name=name, **slots)
 
 

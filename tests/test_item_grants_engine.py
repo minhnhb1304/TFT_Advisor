@@ -71,8 +71,8 @@ def test_shipped_table_loads_rules_from_file():
 
 
 def test_unsure_group_falls_back_to_old_estimate():
-    """Nhom "?" (chua dem: Cuoc Vien Chinh, Thu Hang Toc He) khong ap bang; loi da duyet thi ap (audit B7)."""
+    """Nhom "?" (chua dem: Thu Hang Toc He) khong ap bang; loi da duyet thi ap (audit B7)."""
     table = ItemGrantTable.load(ROOT / "data/augment_item_grants.json")
-    assert table.get("DA_Expedition") is None and table.get("DA_TraitLadder") is None
+    assert table.get("DA_TraitLadder") is None and table.get("DA_Expedition") is not None
     assert table.get("DA_GoldenGamble") is not None
     assert len(table.get("DA_ComponentQuest")) == 8                          # 1 manh ngay + 7 lan thang
