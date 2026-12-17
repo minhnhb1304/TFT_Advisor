@@ -1,7 +1,7 @@
 """TFT Advisor - vo LIVE: tu van chon loi ngay trong tran.
 
     .venv\\Scripts\\python run_live.py                       # tim cua so game, overlay de len
-    .venv\\Scripts\\python run_live.py --card-reader ocr     # hybrid (mac dinh) | ocr | gemini
+    .venv\\Scripts\\python run_live.py --card-reader hybrid  # ocr (mac dinh) | hybrid | gemini
     .venv\\Scripts\\python run_live.py --video D:\\tft_record\\minh_06.mp4 --start 1090
                                                             # mo phong: phat video theo dong ho that
 
@@ -40,9 +40,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     ap = argparse.ArgumentParser(description="Tư vấn chọn lõi ngay trong trận (overlay)")
     ap.add_argument("--regions", default="config/screen_regions.yaml")
-    # hybrid: OCR truoc, Gemini chi doc bu o OCR khong chac. Khong co khoa Gemini thi
-    # loi goi do bi bat va giu ket qua OCR (test_card_reader) - chay duoc moi may.
-    ap.add_argument("--card-reader", choices=("ocr", "gemini", "hybrid"), default="hybrid")
+    # Mac dinh ocr (2026-12-17): OCR + khop danh muc dung 225/225 the dev, ~0,3 s/the, khong chan luong;
+    # hybrid = Gemini doc bu o OCR khong chac (toi da gemini_timeout_s), tuy chon.
+    ap.add_argument("--card-reader", choices=("ocr", "gemini", "hybrid"), default="ocr")
     ap.add_argument("--fps", type=float, default=4.0, help="số lần phân tích mỗi giây")
     ap.add_argument("--title", help="ép tiêu đề cửa sổ game nếu client đổi tên")
     ap.add_argument("--video", help="mô phỏng: phát video này thay cho game")

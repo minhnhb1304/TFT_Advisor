@@ -14,6 +14,24 @@ from ...knowledge.stats_provider import AugmentStatsProvider
 from ..ideas import part
 from .types import ComponentScore, ScoringConfig, clamp01
 
+
+def readable_source(source: str) -> str:
+    """`expert-tierlist:TFT Academy (..)/patch=18.3,...` -> `TFT Academy (..), patch 18.3`: dai nguon khong in ma tho.
+
+    Giu ten + tac gia + patch tung bang (bat bien xuat xu); bo tien to loai nguon va bang lap.
+    """
+    import re  # noqa: PLC0415
+    out: list[str] = []
+    for chunk in str(source).split(","):
+        name = re.sub(r"^[\w-]+:", "", chunk.strip())
+        m = re.search(r"/patch=([\w.]+)(.*)$", name)
+        name = name[: m.start()].strip() if m else name
+        # Giu duoi sau patch, vd "(bậc kế thừa từ DA_X)": suy dien phai noi ro (stats_provider).
+        text = f"{name}, patch {m.group(1)}{m.group(2)}" if m and name else name
+        if text and text not in out:
+            out.append(text)
+    return "; ".join(out) or str(source)
+
 NAME = "base"
 
 
@@ -103,7 +121,7 @@ class BaseScorer:
             # nhan playtest (A3). No di sang `caveat` de cac tang hien chi noi
             # MOT lan - bo di thi khong duoc, day la rao chan trung thuc.
             reason = tier_reason(stats.tier)
-            caveat = f"bậc lấy từ {stats.source} — xếp hạng chủ quan, KHÔNG phải số đo"
+            caveat = f"bậc: {readable_source(stats.source)} — xếp hạng chủ quan, KHÔNG phải số đo"
         else:
             # Co mau nho thi keo diem ve trung tinh thay vi tin han vao no. Day la
             # shrinkage co chu y: mot augment 12 tran khong duoc phep dieu khien
