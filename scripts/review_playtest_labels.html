@@ -286,6 +286,32 @@ $("#save").onclick = async () => {
   }
 };
 
+// Datalist chi goi y muc khop chu dang co; o da dien san ten day du thi gan nhu khong con goi y.
+// Bam vao o: tam xoa chu (ten cu hien mo o placeholder) de danh sach bung du; roi o ma khong chon gi thi tra lai.
+document.addEventListener("focusin", (e) => {
+  const inp = e.target;
+  if (!(inp instanceof HTMLInputElement) || !inp.list || !inp.value) return;
+  inp.dataset.prev = inp.value;
+  inp.dataset.hint = inp.placeholder || "";
+  inp.placeholder = inp.value;
+  inp.value = "";
+});
+// "change" ban TRUOC "focusout": o con trong vi khong chon gi -> tra lai ten cu va chan, khong de read() doc o trong.
+document.addEventListener("change", (e) => {
+  const inp = e.target;
+  if (!(inp instanceof HTMLInputElement) || inp.dataset.prev === undefined || inp.value) return;
+  inp.value = inp.dataset.prev;
+  e.stopImmediatePropagation();
+}, true);
+document.addEventListener("focusout", (e) => {
+  const inp = e.target;
+  if (!(inp instanceof HTMLInputElement) || inp.dataset.prev === undefined) return;
+  if (!inp.value) inp.value = inp.dataset.prev;   // khong chon gi -> giu nguyen, khong ban "change"
+  inp.placeholder = inp.dataset.hint || "";
+  delete inp.dataset.prev;
+  delete inp.dataset.hint;
+});
+
 (async () => {
   STATE = await (await fetch("api/state")).json();
   const dl = $("#augments");
