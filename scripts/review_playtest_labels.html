@@ -19,6 +19,10 @@
     border-radius: 4px; padding: 5px 7px; font: inherit; }
   input.num { width: 84px; }
   input.name { width: 260px; }
+  #ac { position: absolute; z-index: 50; max-height: 300px; overflow-y: auto; background: var(--c-surface);
+        border: 1px solid var(--c-border); border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+  #ac .ac-row { padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+  #ac .ac-row.on, #ac .ac-row:hover { background: var(--c-muted); }
   .offer { border-top: 1px dashed var(--c-border); padding: 10px 0; display: flex; gap: 14px; }
   .offer img { width: 300px; border-radius: 4px; border: 1px solid var(--c-border); cursor: zoom-in; }
   .offer .fields { flex: 1; min-width: 320px; }
@@ -286,45 +290,81 @@ $("#save").onclick = async () => {
   }
 };
 
-// Datalist chi goi y muc khop chu dang co; o da dien san ten day du thi gan nhu khong con goi y.
-// Bam vao o: tam xoa chu (ten cu hien mo o placeholder) de danh sach bung du; roi o ma khong chon gi thi tra lai.
+// O goi y loi / toc tu viet (thay datalist cua trinh duyet): datalist chi loc theo chu CO DAU chinh xac,
+// go khong dau ("xuc xac") khong ra gi. O day loc bang norm() (bo dau), ten bat dau bang chu go len dau.
+const AC = { box: null, inp: null, items: [], idx: -1 };
+function acSource(inp) {
+  const list = inp.getAttribute("list");
+  if (list === "augments") return STATE.options.map((o) => o.vi);
+  if (list === "traits") return (STATE.traits || []).map((t) => t.vi);
+  return null;
+}
+function acHide() { if (AC.box) AC.box.style.display = "none"; AC.inp = null; AC.idx = -1; }
+function acDraw() {
+  AC.box.innerHTML = "";
+  AC.items.forEach((v, i) => {
+    const row = document.createElement("div");
+    row.className = "ac-row" + (i === AC.idx ? " on" : "");
+    row.textContent = v;
+    row.addEventListener("mousedown", (e) => { e.preventDefault(); acPick(v); });
+    AC.box.appendChild(row);
+  });
+  const on = AC.box.children[AC.idx];
+  if (on) on.scrollIntoView({ block: "nearest" });
+}
+function acShow(inp, all = false) {
+  const src = acSource(inp);
+  if (!src || !STATE) return;
+  const q = norm(inp.value);
+  let items = all || !q ? src.slice() : src.filter((v) => norm(v).includes(q));
+  if (q && !all) items.sort((a, b) => (norm(a).startsWith(q) ? 0 : 1) - (norm(b).startsWith(q) ? 0 : 1));
+  if (!AC.box) { AC.box = document.createElement("div"); AC.box.id = "ac"; document.body.appendChild(AC.box); }
+  AC.inp = inp; AC.items = items; AC.idx = items.length ? 0 : -1;
+  if (all) AC.idx = Math.max(0, items.indexOf(inp.value));
+  const r = inp.getBoundingClientRect();
+  Object.assign(AC.box.style, { display: items.length ? "block" : "none", left: `${r.left + scrollX}px`,
+    top: `${r.bottom + scrollY + 2}px`, minWidth: `${r.width}px` });
+  acDraw();
+}
+function acPick(v) {
+  const inp = AC.inp;
+  acHide();
+  if (!inp) return;
+  inp.value = v;
+  inp.dispatchEvent(new Event("change", { bubbles: true }));
+}
 document.addEventListener("focusin", (e) => {
   const inp = e.target;
-  if (!(inp instanceof HTMLInputElement) || !inp.list || !inp.value) return;
-  inp.dataset.prev = inp.value;
-  inp.dataset.hint = inp.placeholder || "";
-  inp.placeholder = inp.value;
-  inp.value = "";
+  if (!(inp instanceof HTMLInputElement) || !inp.getAttribute("list")) return;
+  // O da co ten dung -> hien CA danh sach de doi; o trong / dang sai -> loc theo chu dang co
+  acShow(inp, acSource(inp)?.includes(inp.value));
 });
-// "change" ban TRUOC "focusout": o con trong vi khong chon gi -> tra lai ten cu va chan, khong de read() doc o trong.
-document.addEventListener("change", (e) => {
-  const inp = e.target;
-  if (!(inp instanceof HTMLInputElement) || inp.dataset.prev === undefined || inp.value) return;
-  inp.value = inp.dataset.prev;
-  e.stopImmediatePropagation();
-}, true);
-document.addEventListener("focusout", (e) => {
-  const inp = e.target;
-  if (!(inp instanceof HTMLInputElement) || inp.dataset.prev === undefined) return;
-  if (!inp.value) inp.value = inp.dataset.prev;   // khong chon gi -> giu nguyen, khong ban "change"
-  inp.placeholder = inp.dataset.hint || "";
-  delete inp.dataset.prev;
-  delete inp.dataset.hint;
+document.addEventListener("input", (e) => { if (e.target === AC.inp || e.target.getAttribute?.("list")) acShow(e.target); });
+document.addEventListener("keydown", (e) => {
+  if (!AC.inp || e.target !== AC.inp || AC.box.style.display === "none") return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    const n = AC.items.length;
+    AC.idx = (AC.idx + (e.key === "ArrowDown" ? 1 : -1) + n) % n;
+    acDraw();
+  } else if (e.key === "Enter" && AC.idx >= 0) {
+    e.preventDefault();
+    acPick(AC.items[AC.idx]);
+  } else if (e.key === "Escape") {
+    acHide();
+  }
 });
+document.addEventListener("focusout", (e) => { if (e.target === AC.inp) setTimeout(acHide, 120); });
 
 (async () => {
   STATE = await (await fetch("api/state")).json();
-  const dl = $("#augments");
   for (const opt of STATE.options) {
     for (const api of opt.api) API2VI.set(api, opt.vi);
     VI2API.set(norm(opt.vi), opt.api);
-    dl.appendChild(el(`<option value="${opt.vi.replace(/"/g, "&quot;")}"></option>`));
   }
-  const tl = $("#traits");
   for (const t of STATE.traits || []) {
     T_API2VI.set(t.api, t.vi);
     T_VI2API.set(norm(t.vi), t.api);
-    tl.appendChild(el(`<option value="${t.vi.replace(/"/g, "&quot;")}"></option>`));
   }
   $("#game").appendChild(gameNode());
   render();
