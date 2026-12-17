@@ -8,14 +8,19 @@
   ],
   "game_id": null,
   "player_id": null,
-  "final_placement": null,
+  "final_placement": 5,
   "capture_profile": null,
-  "plan": null,
-  "encounter": null,
+  "plan": {
+    "route": "fast8",
+    "carry": "aphelios",
+    "since": "3-2",
+    "notes": ""
+  },
+  "encounter": "amumu",
   "screens": [
     {
       "stage": "2-1",
-      "status": "draft",
+      "status": "verified",
       "open_s": 118.0,
       "close_s": 154.5,
       "hud": {
@@ -31,7 +36,7 @@
         "DA_18_Invoker": 1,
         "DA_18_Hunter": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/minh_10/traits_0118.75_2-1.png",
       "offers": [
         {
@@ -125,7 +130,7 @@
     },
     {
       "stage": "3-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 646.75,
       "close_s": 662.5,
       "hud": {
@@ -147,7 +152,7 @@
         "DA_18_Elderwood": 1,
         "DA_18_Coven": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/minh_10/traits_0648.25_3-2.png",
       "offers": [
         {
@@ -220,7 +225,7 @@
     },
     {
       "stage": "4-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 1116.75,
       "close_s": 1129.5,
       "hud": {
@@ -242,7 +247,7 @@
         "DA_18_Invoker": 1,
         "DA_18_Summoner": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/minh_10/traits_1119.00_4-2.png",
       "offers": [
         {

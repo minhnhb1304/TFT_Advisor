@@ -8,14 +8,19 @@
   ],
   "game_id": null,
   "player_id": null,
-  "final_placement": null,
+  "final_placement": 2,
   "capture_profile": null,
-  "plan": null,
-  "encounter": null,
+  "plan": {
+    "route": "fast9",
+    "carry": "ashe",
+    "since": "3-2",
+    "notes": ""
+  },
+  "encounter": "ornn",
   "screens": [
     {
       "stage": "2-1",
-      "status": "draft",
+      "status": "verified",
       "open_s": 123.5,
       "close_s": 132.25,
       "hud": {
@@ -23,7 +28,7 @@
         "level": 3,
         "xp": 0,
         "xp_needed": 6,
-        "hp": null,
+        "hp": 100,
         "streak": 0
       },
       "traits": {
@@ -32,35 +37,18 @@
         "DA_18_Adaptor": 1,
         "DA_18_Coven": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/dat_02/traits_0124.25_2-1.png",
       "offers": [
-        {
-          "at_s": 124.25,
-          "cards": [
-            [
-              "DA_CalledShot"
-            ],
-            [],
-            [
-              "DA_CapitalGainsI"
-            ]
-          ],
-          "rerolled_slot": null,
-          "ocr_raw": [
-            "ô 1: Đòn Quyt Đnh / Đt chui thng ca bn / thành +4. Nhn 4 vàng.",
-            "ô 2: MLi / Nhn 1 Kim B.F. Sau khi các / tung ca bây 65.000 sát / thương vt ly, nhn thêm 2 / Kim B.F.",
-            "ô 3: Tăng Vőn I / Tích tr vàng bng vi lưng / li tc bn kim đưc.  / vòng 3-3, nhn lưng vàng / bng 100% s vàng đã tích / tr. Nhn ngay 1 vàng."
-          ],
-          "snapshot": "data/eval/playtest/snapshots/dat_02/00123_x-x_offer1.jpg"
-        },
         {
           "at_s": 125.25,
           "cards": [
             [
               "DA_CalledShot"
             ],
-            [],
+            [
+              "DA_CarveAPath"
+            ],
             [
               "DA_CapitalGainsI"
             ]
@@ -79,7 +67,9 @@
             [
               "DA_CalledShot"
             ],
-            [],
+            [
+              "DA_CarveAPath"
+            ],
             [
               "DA_MakeshiftArmorI"
             ]
@@ -98,7 +88,9 @@
             [
               "DA_SliceOfLife"
             ],
-            [],
+            [
+              "DA_CarveAPath"
+            ],
             [
               "DA_MakeshiftArmorI"
             ]
@@ -139,7 +131,7 @@
     },
     {
       "stage": "3-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 653.25,
       "close_s": 659.75,
       "hud": {
@@ -147,8 +139,8 @@
         "level": 5,
         "xp": 8,
         "xp_needed": 20,
-        "hp": null,
-        "streak": 0
+        "hp": 96,
+        "streak": 1
       },
       "traits": {
         "DA_18_Rival": 1,
@@ -160,7 +152,7 @@
         "DA_18_Sprykin": 1,
         "DA_18_Coven": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/dat_02/traits_0654.00_3-2.png",
       "offers": [
         {
@@ -233,7 +225,7 @@
     },
     {
       "stage": "4-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 1112.0,
       "close_s": 1116.75,
       "hud": {
@@ -242,7 +234,7 @@
         "xp": 48,
         "xp_needed": 56,
         "hp": 86,
-        "streak": 0
+        "streak": -8
       },
       "traits": {
         "DA_Juggernaut18": 3,
@@ -255,7 +247,7 @@
         "DA_18_Summoner": 1,
         "DA_18_Blossom": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/dat_02/traits_1113.00_4-2.png",
       "offers": [
         {

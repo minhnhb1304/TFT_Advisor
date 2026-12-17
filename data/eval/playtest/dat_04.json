@@ -8,14 +8,19 @@
   ],
   "game_id": null,
   "player_id": null,
-  "final_placement": null,
+  "final_placement": 3,
   "capture_profile": null,
-  "plan": null,
-  "encounter": null,
+  "plan": {
+    "route": "fast8",
+    "carry": "aphelios - nidalee",
+    "since": "3-2",
+    "notes": ""
+  },
+  "encounter": "morgana",
   "screens": [
     {
       "stage": "2-1",
-      "status": "draft",
+      "status": "verified",
       "open_s": 121.25,
       "close_s": 141.0,
       "hud": {
@@ -23,7 +28,7 @@
         "level": 3,
         "xp": 0,
         "xp_needed": 6,
-        "hp": null,
+        "hp": 100,
         "streak": 0
       },
       "traits": {
@@ -32,7 +37,7 @@
         "DA_18_Vanguard": 1,
         "DA_18_Slayer": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/dat_04/traits_0122.00_2-1.png",
       "offers": [
         {
@@ -126,7 +131,7 @@
     },
     {
       "stage": "3-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 684.5,
       "close_s": 700.25,
       "hud": {
@@ -135,7 +140,7 @@
         "xp": 13,
         "xp_needed": 20,
         "hp": 81,
-        "streak": null
+        "streak": 1
       },
       "traits": {
         "DA_18_Coven": 3,
@@ -147,7 +152,7 @@
         "DA_18_Hunter": 1,
         "DA_18_Defender": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/dat_04/traits_0685.25_3-2.png",
       "offers": [
         {
@@ -242,7 +247,7 @@
     },
     {
       "stage": "4-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 1173.75,
       "close_s": 1178.5,
       "hud": {
@@ -251,7 +256,7 @@
         "xp": 29,
         "xp_needed": 56,
         "hp": 2,
-        "streak": 0
+        "streak": -3
       },
       "traits": {
         "DA_18_Coven": 4,
@@ -263,7 +268,7 @@
         "DA_18_Spellweaver": 1,
         "DA_18_Hunter": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/dat_04/traits_1174.75_4-2.png",
       "offers": [
         {

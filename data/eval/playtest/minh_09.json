@@ -8,14 +8,19 @@
   ],
   "game_id": null,
   "player_id": null,
-  "final_placement": null,
+  "final_placement": 8,
   "capture_profile": null,
-  "plan": null,
-  "encounter": null,
+  "plan": {
+    "route": "fast8",
+    "carry": "sỏi - cinderling",
+    "since": "2-1",
+    "notes": "bản chất là fast 7, rồi đánh tho 7 quái rừng"
+  },
+  "encounter": "amumu",
   "screens": [
     {
       "stage": "2-1",
-      "status": "draft",
+      "status": "verified",
       "open_s": 113.75,
       "close_s": 126.5,
       "hud": {
@@ -32,7 +37,7 @@
         "DA_Riftbeast18": 1,
         "DA_18_Elderwood": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/minh_09/traits_0114.50_2-1.png",
       "offers": [
         {
@@ -126,7 +131,7 @@
     },
     {
       "stage": "3-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 630.5,
       "close_s": 645.25,
       "hud": {
@@ -145,7 +150,7 @@
         "DA_18_Hunter": 1,
         "DA_18_Slayer": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/minh_09/traits_0633.00_3-2.png",
       "offers": [
         {
@@ -239,7 +244,7 @@
     },
     {
       "stage": "4-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 1101.75,
       "close_s": 1116.25,
       "hud": {
@@ -259,7 +264,7 @@
         "DA_18_Vanguard": 1,
         "DA_18_Slayer": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/minh_09/traits_1104.75_4-2.png",
       "offers": [
         {

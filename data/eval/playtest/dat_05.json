@@ -8,14 +8,19 @@
   ],
   "game_id": null,
   "player_id": null,
-  "final_placement": null,
+  "final_placement": 3,
   "capture_profile": null,
-  "plan": null,
-  "encounter": null,
+  "plan": {
+    "route": "fast8",
+    "carry": "ahri",
+    "since": "2-1",
+    "notes": ""
+  },
+  "encounter": "lux",
   "screens": [
     {
       "stage": "2-1",
-      "status": "draft",
+      "status": "verified",
       "open_s": 120.25,
       "close_s": 129.5,
       "hud": {
@@ -34,7 +39,7 @@
         "DA_Riftbeast18": 1,
         "DA_18_Sprykin": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/dat_05/traits_0121.25_2-1.png",
       "offers": [
         {
@@ -128,7 +133,7 @@
     },
     {
       "stage": "3-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 659.0,
       "close_s": 671.0,
       "hud": {
@@ -150,7 +155,7 @@
         "DA_18_Summoner": 1,
         "DA_Riftbeast18": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/dat_05/traits_0659.75_3-2.png",
       "offers": [
         {
@@ -245,7 +250,7 @@
     },
     {
       "stage": "4-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 1133.0,
       "close_s": 1141.5,
       "hud": {
@@ -254,7 +259,7 @@
         "xp": 0,
         "xp_needed": 64,
         "hp": 68,
-        "streak": null
+        "streak": 4
       },
       "traits": {
         "DA_18_ZyraUniqueTrait": 1,
@@ -267,7 +272,7 @@
         "DA_18_Hunter": 1,
         "DA_18_Executioner": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/dat_05/traits_1133.75_4-2.png",
       "offers": [
         {
@@ -292,6 +297,25 @@
           "snapshot": "data/eval/playtest/snapshots/dat_05/01133_4-1_offer1.jpg"
         },
         {
+          "at_s": 1140.45,
+          "cards": [
+            [
+              "DA_ElectrochargeII"
+            ],
+            [
+              "DA_18_BlossomTraitAugment"
+            ],
+            [
+              "DA_BronzeForLifeI"
+            ]
+          ],
+          "rerolled_slot": 2,
+          "ocr_raw": [
+            "(chèn tay)"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_05/manual_1140.45.jpg"
+        },
+        {
           "at_s": 1141.5,
           "cards": [
             [
@@ -304,7 +328,7 @@
               "DA_BronzeForLifeI"
             ]
           ],
-          "rerolled_slot": null,
+          "rerolled_slot": 0,
           "ocr_raw": [
             "CHƯA ỔN ĐỊNH — thẻ chưa kịp đứng yên, kiểm kỹ ảnh",
             "ô 1: Th Rèn Gy / Nhn 2 trang b hoàn chĩnh / ngu nhiên đưc ghép t Gy / Quá Kh.",

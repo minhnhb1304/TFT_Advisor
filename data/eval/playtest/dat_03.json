@@ -8,14 +8,19 @@
   ],
   "game_id": null,
   "player_id": null,
-  "final_placement": null,
+  "final_placement": 8,
   "capture_profile": null,
-  "plan": null,
-  "encounter": null,
+  "plan": {
+    "route": "fast9",
+    "carry": "draven",
+    "since": "3-2",
+    "notes": ""
+  },
+  "encounter": "yunara",
   "screens": [
     {
       "stage": "2-1",
-      "status": "draft",
+      "status": "verified",
       "open_s": 123.5,
       "close_s": 129.25,
       "hud": {
@@ -32,7 +37,7 @@
         "DA_18_Sprykin": 2,
         "DA_18_Spellweaver": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/dat_03/traits_0124.75_2-1.png",
       "offers": [
         {
@@ -57,6 +62,25 @@
           "snapshot": "data/eval/playtest/snapshots/dat_03/00123_2-1_offer1.jpg"
         },
         {
+          "at_s": 126.5,
+          "cards": [
+            [
+              "DA_SilverDestiny"
+            ],
+            [
+              "DA_ExtraBuckles"
+            ],
+            [
+              "DA_18_OnesTwosThree"
+            ]
+          ],
+          "rerolled_slot": 1,
+          "ocr_raw": [
+            "(chèn tay)"
+          ],
+          "snapshot": "data/eval/playtest/snapshots/dat_03/manual_126.50.jpg"
+        },
+        {
           "at_s": 127.0,
           "cards": [
             [
@@ -69,7 +93,7 @@
               "DA_KickStart"
             ]
           ],
-          "rerolled_slot": null,
+          "rerolled_slot": 2,
           "ocr_raw": [
             "ô 1: Vn Mnh Bc / Nhn 1 Nâng Cp Bc và 2 / vàng.",
             "ô 2: Khóa D Phòng / Nhn 1 Đai Khng L. Sau / khi các tưng ca bn chu / 75.000 sát thương, nhn / thêm 2 Đai Khng L.",
@@ -105,7 +129,7 @@
     },
     {
       "stage": "3-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 660.75,
       "close_s": 667.25,
       "hud": {
@@ -114,7 +138,7 @@
         "xp": 10,
         "xp_needed": 20,
         "hp": 92,
-        "streak": 6
+        "streak": 1
       },
       "traits": {
         "DA_18_Coven": 3,
@@ -126,7 +150,7 @@
         "DA_18_Executioner": 1,
         "DA_18_Blossom": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/dat_03/traits_0661.25_3-2.png",
       "offers": [
         {
@@ -199,7 +223,7 @@
     },
     {
       "stage": "4-2",
-      "status": "draft",
+      "status": "verified",
       "open_s": 1118.5,
       "close_s": 1121.0,
       "hud": {
@@ -207,8 +231,8 @@
         "level": 7,
         "xp": 44,
         "xp_needed": 56,
-        "hp": null,
-        "streak": -1
+        "hp": 31,
+        "streak": -5
       },
       "traits": {
         "DA_18_Caustic": 1,
@@ -221,7 +245,7 @@
         "DA_18_Hunter": 1,
         "DA_18_Vanguard": 1
       },
-      "traits_checked": false,
+      "traits_checked": true,
       "traits_snapshot": "data/eval/playtest/snapshots/dat_03/traits_1119.50_4-2.png",
       "offers": [
         {
