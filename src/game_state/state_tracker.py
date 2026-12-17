@@ -11,8 +11,8 @@ from collections import Counter, deque
 from dataclasses import dataclass, field
 from typing import Any
 
-from ..vision.hud_reader import HUD_FIELDS, HudField, HudReading
-from .models import GameState
+from ..vision.hud_reader import HudField, HudReading
+from .models import GameState, stage_key
 
 # Cac truong HUD duoc theo doi va dong bo voi GameState
 HUD_TRACKED_FIELDS: tuple[HudField, ...] = ("stage", "gold", "level", "xp", "xp_needed",
@@ -36,6 +36,7 @@ class GameStateTracker:
     _last_good: dict[str, Any] = field(default_factory=dict)
     _stale: set[str] = field(default_factory=set)
     _never_seen: set[str] = field(default_factory=lambda: set(HUD_TRACKED_FIELDS))
+    _low_stage: str | None = None
 
     def __post_init__(self) -> None:
         if self._history.maxlen != self.window:
@@ -45,6 +46,23 @@ class GameStateTracker:
         """Them mot reading moi vao lich su va giai quyet cac truong."""
         self._history.append(reading)
         self._resolve()
+
+    def _accept_stage(self, value: Any) -> bool:
+        """Nhan stage moi vao `_last_good`? False = bo (misread) -> truong coi la cu (audit A1)."""
+        key = stage_key(value)
+        if key is None:
+            return False
+        last = stage_key(self._last_good.get("stage"))
+        if last is None or key >= last:
+            self._last_good["stage"] = value
+            self._low_stage = None
+            return True
+        if self._low_stage == value:                  # thap hon lap 2 lan lien tiep: van moi / sua sai
+            self._last_good["stage"] = value
+            self._low_stage = None
+            return True
+        self._low_stage = value
+        return False
 
     def _resolve(self) -> None:
         if not self._history:
@@ -60,8 +78,11 @@ class GameStateTracker:
             # Truong co mat va co gia tri hop le o khung hien tai
             if _field(current, f_name)[0] and f_name == "stage":
                 # Stage chi tang: bo phieu se giu vong cu (3-1 khi da sang 3-2,
-                # vi man chon loi mo ngay dau vong). Lay gia tri moi nhat.
-                self._last_good[f_name] = _field(current, f_name)[1]
+                # vi man chon loi mo ngay dau vong). Lay gia tri moi nhat, nhung
+                # chi khi hop ly va khong thap hon hien tai - gia tri thap hon phai
+                # lap lai 2 lan lien tiep moi nhan (audit A1).
+                if not self._accept_stage(_field(current, f_name)[1]):
+                    (stale if f_name in self._last_good else never_seen).add(f_name)
             elif _field(current, f_name)[0]:
                 # Majority vote trong window
                 valid_vals = [v for ok, v in (_field(r, f_name) for r in self._history) if ok]
@@ -138,3 +159,4 @@ class GameStateTracker:
         self._last_good.clear()
         self._stale.clear()
         self._never_seen = set(HUD_TRACKED_FIELDS)
+        self._low_stage = None

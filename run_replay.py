@@ -13,6 +13,7 @@ trong tran, va mot lan sua loi doc the co hieu luc cho ca hai.
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
 import sys
 
@@ -42,6 +43,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--port", type=int, default=8772, help="cổng của bản web (chỉ 127.0.0.1)")
     ap.add_argument("--no-browser", action="store_true", help="bản web: không tự mở trình duyệt")
     args = ap.parse_args(argv)
+    # Duong dan trong src/ tuong doi voi goc repo: chay tu thu muc khac van dung (audit A2).
+    if args.video:
+        args.video = str(Path(args.video).resolve())
+    os.chdir(ROOT)
 
     if args.web:
         return _web(args)

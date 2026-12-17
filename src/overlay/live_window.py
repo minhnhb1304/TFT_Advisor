@@ -73,7 +73,7 @@ class LiveOverlay(QtWidgets.QWidget):
         elif isinstance(event, Status):
             self.status = event.message
         elif isinstance(event, Exception):
-            self.status = f"lỗi: {event}"
+            self.status = "lỗi phân tích, xem log"   # khong in loi Python tho (audit A4)
         self.update()
 
     def _compose(self):

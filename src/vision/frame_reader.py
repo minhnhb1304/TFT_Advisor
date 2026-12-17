@@ -24,7 +24,7 @@ from ..decision.reroll_policy import RerollState
 from ..game_state.models import GameState
 from ..game_state.state_tracker import GameStateTracker
 from ..utils.settings import Settings
-from .augment_reader import AugmentReader, AugmentReading, DEFAULT_MODEL, DEFAULT_NAME_INDEX, DEFAULT_TIMEOUT_S
+from .augment_reader import AugmentReader, AugmentReading, DEFAULT_NAME_INDEX
 from .hud_reader import DEFAULT_REGIONS, HudReader, HudReading
 from .reroll_buttons import DEFAULT_TEMPLATE, RerollButtonReader, RerollButtonReading
 

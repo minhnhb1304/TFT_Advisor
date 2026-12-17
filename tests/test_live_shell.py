@@ -10,6 +10,7 @@ import numpy as np
 from src.capture.frame_source import Frame
 from src.capture.game_window import MIN_GAME_PX, pick_window
 from src.capture.wgc_source import crop_client
+from src.live.events import Status
 from src.live.runner import AnalysisLoop
 
 
@@ -92,11 +93,15 @@ def test_loop_steps_each_new_frame_once():
     assert len(events) == 3                         # khong lap lai khung cu
 
 
-def test_a_failing_frame_is_reported_and_the_loop_keeps_going():
+def test_a_failing_frame_is_reported_and_the_loop_keeps_going(caplog):
     session = FakeSession(fail_at=1.0)
-    loop, events = run_loop(FakeSource([frame(0.0), frame(1.0), frame(2.0)]), session)
-    assert isinstance(events[1], RuntimeError) and events[2] == "event@2.0"
+    with caplog.at_level("ERROR"):
+        loop, events = run_loop(FakeSource([frame(0.0), frame(1.0), frame(2.0)]), session)
+    # Overlay nhan cau ngan tieng Viet, khong phai loi Python tho; traceback vao log (audit A4).
+    assert isinstance(events[1], Status) and "boom" not in events[1].message
+    assert events[2] == "event@2.0"
     assert loop.errors == 1
+    assert "boom" in caplog.text and "Traceback" in caplog.text
 
 
 def test_session_reports_whether_the_screen_is_visible_now():

@@ -78,7 +78,7 @@ DEFAULTS: dict[str, Any] = {
     "logging": {"log_scenarios": True, "save_frames": False},
     "vision": {
         "gemini_model": "gemini-3.5-flash-lite",
-        "gemini_timeout_s": 12.0,
+        "gemini_timeout_s": 3.0,
         "enable_gemini_vision": True,
         "vote_window": 5,
     },
@@ -91,7 +91,6 @@ DEFAULTS: dict[str, Any] = {
         "model": "gemini-3.5-flash-lite",
         "fallback_models": ["gemini-3.1-flash-lite"],
         "live_settle_ms": 600,
-        "live_swap_window_s": 3.0,
         "live_max_repairs": 0,     # live: khong goi sua, khoi truot giu cau mau
         "live_cards": "top",       # live: top = chi the dung dau + cau so sanh; all = moi the
     },
@@ -177,7 +176,7 @@ class Settings:
 
     @property
     def gemini_timeout_s(self) -> float:
-        return float(self.get("vision", "gemini_timeout_s", 6.0))
+        return float(self.get("vision", "gemini_timeout_s", 3.0))
 
     @property
     def phrasing(self) -> dict[str, Any]:

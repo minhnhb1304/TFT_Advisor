@@ -32,6 +32,7 @@ from ..capture.regions import ScreenRegions
 from ..decision.augment_advisor import AugmentChoice
 from ..decision.reroll_policy import RerollState
 from ..eval.scenario_logger import derive_game_id
+from ..game_state.models import stage_key
 from ..game_state.state_tracker import GameStateTracker
 from ..vision.augment_reader import CardRead
 from ..vision.held_augments import HeldAugmentTracker, card_icon, rounds_between
@@ -100,6 +101,8 @@ class LiveSession:
         # cung goi `new_game()` de reset state, ma tua lui khong phai van moi -
         # tang o day thi cung mot van doi khoa khoi moi lan tua.
         self._game_index = 1
+        # So lan doc HUD lien tiep thay stage tut ve 1-x (can 2 moi tinh la van moi).
+        self._new_game_votes = 0
         # Man chon loi CO DANG HIEN o khung vua xu ly khong. Khac `_in_screen`:
         # man an tam (< grace_s) thi `_in_screen` van True nhung man khong hien -
         # overlay trong tran phai thoi ve len ban co luc do.
@@ -117,6 +120,7 @@ class LiveSession:
         ma tua lui khong phai van moi. Chi `_detect_new_game` moi tang.
         """
         self.game_tracker.reset()
+        self._new_game_votes = 0
         self._page1_traits = {}
         if self.held_tracker is not None:
             self.held_tracker.reset()
@@ -316,6 +320,8 @@ class LiveSession:
                 self.game_tracker.update(reading)
             except Exception:                         # noqa: BLE001
                 log.warning("doc HUD loi", exc_info=True)
+                if left_screen:                       # roi man thi van phai xoa loi khuyen cu (audit A5)
+                    return Cleared(t)
                 return Status(t, "không đọc được thanh thông tin, đang thử lại")
             latency["hud"] = (time.perf_counter() - t0) * 1000.0
             self.last_hud_ms = latency["hud"]
@@ -397,18 +403,20 @@ class LiveSession:
     def _detect_new_game(self, reading: Any) -> None:
         """Stage tut nguoc ve 1-x = van moi. Quen HUD cua van truoc."""
         field_read = reading.find("stage") if hasattr(reading, "find") else None
-        stage = getattr(field_read, "value", None)
-        if not stage or not isinstance(stage, str) or "-" not in stage:
+        new_key = stage_key(getattr(field_read, "value", None))
+        if new_key is None:
             return
-        try:
-            new_major = int(stage.split("-")[0])
-        except ValueError:
-            return
-        old = self.game_tracker.state().stage
-        old_major = int(old.split("-")[0]) if "-" in old and old.split("-")[0].isdigit() else 0
-        if new_major == 1 and old_major >= 3:
-            self.new_game()
-            self._game_index += 1
+        old_key = stage_key(self.game_tracker.state().stage)
+        old_major = old_key[0] if old_key else 0
+        if new_key[0] == 1 and old_major >= 3:
+            # Phai 2 lan doc lien tiep moi reset: mot lan misread khong duoc xoa state (audit A1).
+            self._new_game_votes += 1
+            if self._new_game_votes >= 2:
+                self._new_game_votes = 0
+                self.new_game()
+                self._game_index += 1
+        else:
+            self._new_game_votes = 0
 
     def _game_id(self) -> str | None:
         """Khoa khoi cap van cho ScenarioLogger, hoac None khi khong biet nguon.

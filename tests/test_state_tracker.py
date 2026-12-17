@@ -217,3 +217,30 @@ def test_stage_only_reading_keeps_the_hidden_fields_as_stale() -> None:
     assert tracker.state().stage == "3-2"
     assert tracker.state().gold == 30
     assert "gold" in tracker.stale
+
+
+def test_stage_never_goes_back_on_a_single_low_read() -> None:
+    """4-5 roi mot lan doc 4-3: stage van 4-5 (audit A1)."""
+    tracker = GameStateTracker()
+    tracker.update(_make_reading(stage=("4-5", True)))
+    tracker.update(_make_reading(stage=("4-3", True)))
+    assert tracker.state().stage == "4-5"
+    tracker.update(_make_reading(stage=("4-5", True)))     # doc dung lai: cum thap bi bo
+    tracker.update(_make_reading(stage=("4-3", True)))
+    assert tracker.state().stage == "4-5"
+
+
+def test_stage_accepts_a_low_value_repeated_twice() -> None:
+    tracker = GameStateTracker()
+    tracker.update(_make_reading(stage=("4-5", True)))
+    tracker.update(_make_reading(stage=("1-1", True)))
+    tracker.update(_make_reading(stage=("1-1", True)))
+    assert tracker.state().stage == "1-1"
+
+
+def test_implausible_stage_is_ignored() -> None:
+    tracker = GameStateTracker()
+    tracker.update(_make_reading(stage=("4-2", True)))
+    tracker.update(_make_reading(stage=("14-92", True)))
+    assert tracker.state().stage == "4-2"
+    assert "stage" in tracker.stale

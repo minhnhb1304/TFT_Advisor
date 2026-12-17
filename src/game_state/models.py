@@ -10,28 +10,21 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field, asdict
-from enum import Enum
 from typing import Any
 
 # Stage dang "4-2": (so man, so vong trong man).
 RE_STAGE = re.compile(r"^\s*(\d+)\s*-\s*(\d+)\s*$")
 
 
-class GameEvent(Enum):
-    """Su kien do state_tracker phat ra khi so sanh hai frame lien tiep."""
-
-    ROUND_START = "round_start"
-    ROUND_END = "round_end"
-    SHOP_REFRESH = "shop_refresh"
-    CHAMPION_BOUGHT = "champion_bought"
-    CHAMPION_SOLD = "champion_sold"
-    ITEM_EQUIPPED = "item_equipped"
-    LEVEL_UP = "level_up"
-    AUGMENT_SELECTION = "augment_selection"
-    COMBAT_RESULT = "combat_result"
-    CAROUSEL_ROUND = "carousel_round"
-    GAME_START = "game_start"
-    GAME_END = "game_end"
+def stage_key(stage: Any) -> tuple[int, int] | None:
+    """'4-2' -> (4, 2); None neu khong doc duoc hoac vo ly (man/vong ngoai 1..7) (audit A1)."""
+    if not isinstance(stage, str):
+        return None
+    m = RE_STAGE.match(stage)
+    if not m:
+        return None
+    key = (int(m.group(1)), int(m.group(2)))
+    return key if 1 <= key[0] <= 7 and 1 <= key[1] <= 7 else None
 
 
 @dataclass

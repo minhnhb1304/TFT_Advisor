@@ -33,7 +33,13 @@ def build_session(
     if card_reader in ("gemini", "hybrid"):
         from ..vision.augment_reader import AugmentReader
 
-        reader: Any = GeminiCardReader(AugmentReader.load(regions))
+        # Truyen timeout/model/co tu settings.yaml de ap dung that (audit A3).
+        reader: Any = GeminiCardReader(AugmentReader.load(
+            regions,
+            model=settings.gemini_model,
+            timeout_s=settings.gemini_timeout_s,
+            enable_gemini_vision=settings.enable_gemini_vision,
+        ))
         if card_reader == "hybrid":
             reader = HybridCardReader(_ocr_reader(regions, settings, name_index), reader)
     else:

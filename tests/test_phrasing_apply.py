@@ -200,8 +200,8 @@ def test_phrasing_flags_default_off_and_toggle_on():
     from src.utils.settings import DEFAULTS, Settings  # noqa: PLC0415
 
     cfg = Settings.load().phrasing
-    # replay_rewrite bat trong settings.yaml (tang 2, nguoi dung chot 2026-12-16); mac dinh code van tat
-    assert cfg["replay_rewrite"] and not (cfg["phrasebook"] or cfg["live_rewrite"]) and cfg["show_toggle"]
+    # Tat ca ba tang (nguoi dung 2026-12-17): moi noi dung cau mau; Gemini giu lam thu nghiem da do
+    assert not (cfg["replay_rewrite"] or cfg["phrasebook"] or cfg["live_rewrite"] or cfg["show_toggle"])
     assert not (DEFAULTS["phrasing"]["replay_rewrite"] or DEFAULTS["phrasing"]["live_rewrite"])
     assert cfg["live_settle_ms"] == 600 and "max_line_chars" not in cfg
 

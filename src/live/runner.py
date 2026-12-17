@@ -14,6 +14,7 @@ cho trang thai 2 s truoc khong co gia tri bang trang thai bay gio.
 
 from __future__ import annotations
 
+import logging
 import threading
 import time
 from typing import Any, Callable
@@ -21,6 +22,9 @@ from typing import Any, Callable
 import cv2
 
 from ..capture.frame_source import Frame, format_ref
+from .events import Status
+
+log = logging.getLogger(__name__)
 
 
 class VideoClockSource:
@@ -103,9 +107,11 @@ class AnalysisLoop:
                 last_seq = seq
                 try:
                     event = self.session.step(frame)
-                except Exception as exc:          # noqa: BLE001 - loi mot khung khong giet vong lap
+                except Exception:                    # noqa: BLE001 - loi mot khung khong giet vong lap
                     self.errors += 1
-                    event = exc
+                    # Traceback vao log; overlay chi nhan cau ngan, khong in loi Python (audit A4).
+                    log.exception("loi phan tich khung t=%.2f", frame.t)
+                    event = Status(frame.t, "lỗi phân tích, xem log")
                 self.last_step_ms = (time.perf_counter() - began) * 1000.0
                 self.steps += 1
                 self.on_event(event)

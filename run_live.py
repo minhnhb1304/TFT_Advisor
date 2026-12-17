@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import signal
 import sys
@@ -57,6 +58,12 @@ def main(argv: list[str] | None = None) -> int:
     from src.replay.overlay import OverlayMode  # noqa: PLC0415
 
     args = build_parser().parse_args(argv)
+    # Nhieu duong dan trong src/ tuong doi voi goc repo: chay tu thu muc khac van dung (audit A2).
+    # Doi duong dan nguoi dung nhap sang tuyet doi TRUOC khi chdir.
+    for _name in ("video", "shot"):
+        if getattr(args, _name):
+            setattr(args, _name, str(Path(getattr(args, _name)).resolve()))
+    os.chdir(ROOT)
 
     from PyQt6 import QtCore, QtWidgets  # noqa: PLC0415
 

@@ -416,9 +416,50 @@ def test_detected_new_game_advances_the_block_key():
     reroll.present = False
     hud.values["stage"] = "1-2"
     s.step(frame(100.0))
+    s.step(frame(104.0))                   # van moi can 2 lan doc lien tiep (audit A1)
     reroll.present = True
-    feed(s, 104.0, 4, cards=(70, 70, 70))
+    feed(s, 108.0, 4, cards=(70, 70, 70))
     assert s.advisor.game_ids[-1] == "duc_01#2"
+
+
+def test_single_misread_low_stage_does_not_wipe_state():
+    """4-2 roi mot lan doc nham 1-2: khong reset, state giu nguyen (audit A1)."""
+    s, reroll, cards, hud = session(source_id="duc_01")
+    reroll.present = False
+    hud.values["stage"] = "4-2"
+    s.step(frame(0.0))
+    hud.values["stage"] = "1-2"
+    s.step(frame(4.0))
+    assert s.game_tracker.state().stage == "4-2" and s.game_tracker.state().gold == 32
+    assert s._game_index == 1
+    hud.values["stage"] = "4-3"
+    s.step(frame(8.0))
+    assert s.game_tracker.state().stage == "4-3" and s._game_index == 1
+
+
+def test_two_consecutive_low_stage_reads_start_a_new_game():
+    s, reroll, cards, hud = session(source_id="duc_01")
+    reroll.present = False
+    hud.values["stage"] = "4-2"
+    s.step(frame(0.0))
+    hud.values["stage"] = "1-1"
+    s.step(frame(4.0))
+    s.step(frame(8.0))
+    assert s.game_tracker.state().stage == "1-1" and s._game_index == 2
+
+
+def test_hud_failure_on_the_frame_the_screen_closes_still_clears():
+    """Doc HUD loi dung khung man dong van phai Cleared, khong de loi khuyen cu (audit A5)."""
+    s, reroll, cards, hud = session(grace_s=2.0)
+    feed(s, 0.0, 5)
+    reroll.present = False
+
+    def boom(image):
+        raise RuntimeError("hud hong")
+
+    s.hud_reader.read = boom
+    events = [s.step(frame(10.0 + i * 4.0)) for i in range(2)]
+    assert any(isinstance(e, Cleared) for e in events)
 
 
 def test_seek_backwards_does_not_advance_the_block_key():

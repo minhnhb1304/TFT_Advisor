@@ -47,23 +47,6 @@ hotkeys:
   quit: Ctrl+Q
 
 capture:
-  # Chup THEO CUA SO game, khong chup ca desktop. Day la mac dinh va la lua
-  # chon co y (danh gia rui ro 2026-09-04, local_docs/research/vanguard/):
-  #   - Chup theo cua so khong lay overlay cua tien trinh khac -> vong lap
-  #     "vision doc lai chu cua chinh minh" khong hinh thanh ve mat cau truc,
-  #     khong can SetWindowDisplayAffinity de chua.
-  #   - Tranh luon syscall Desktop Duplication (NtGdiDdDDIOutputDuplGetFrameInfo)
-  #     ma vgk.sys co hook. Khong co bang chung hook do dung de phat hien, nhung
-  #     khong co ly do phai di qua no khi co duong khac.
-  window_scoped: true
-
-  # SetWindowDisplayAffinity(WDA_EXCLUDEFROMCAPTURE) tren overlay CUA CHINH TA.
-  # MAC DINH TAT. Chi bat khi window_scoped khong dung duoc, va khi do phai
-  # chap nhan: day la loi goi duy nhat trong stack co hinh dang giong ne tranh
-  # (doc duoc "from any process", vgk.sys hook NtUserGetWindowDisplayAffinity,
-  # TAC cua Activision thu thap va gui gia tri nay ve server).
-  overlay_capture_protection: false
-
   # ROI cua OCR phai KHONG giao voi vung overlay. tools/calibrate.py se assert
   # dieu nay - bien mot quy uoc bo tri thanh mot bat bien kiem chung duoc.
   assert_roi_disjoint_from_overlay: true
@@ -87,7 +70,8 @@ logging:
 vision:
   # Nhan dien the augment va toc/he bang Gemini Vision (SPEC 9.1).
   gemini_model: gemini-3.5-flash-lite
-  gemini_timeout_s: 12.0
+  # 12 -> 3 s (2026-12-17): goi Gemini chan luong phan tich live; qua 3 s dung ket qua OCR.
+  gemini_timeout_s: 3.0
   enable_gemini_vision: true
   vote_window: 5
 
@@ -96,12 +80,11 @@ phrasing:
   # Gemini dien dat lai cau ly do sau cong kiem tat dinh (local_docs/plan-reason-phrasing.md).
   # Mac dinh TAT: diem / thu hang khong bao gio phu thuoc cac co nay.
   phrasebook: false          # tang 1: so cau duyet tay (chua co)
-  replay_rewrite: true       # tang 2: replay web DOC cache data/reason_llm (khong goi mang)
+  replay_rewrite: false      # tang 2: TAT 2026-12-17 (nguoi dung): moi noi dung cau mau; giu code + so do lam thu nghiem
   live_rewrite: false        # tang 3: overlay live
-  show_toggle: true          # nut "Cau: Mau / So cau / Gemini" tren replay web
+  show_toggle: false         # nut "Cau: Mau / So cau / Gemini" tren replay web
   model: gemini-3.5-flash-lite
   fallback_models: [gemini-3.1-flash-lite]
   live_settle_ms: 600
-  live_swap_window_s: 3.0
   live_max_repairs: 0        # live: khong goi sua, khoi truot giu cau mau (replay van sua 1 lan)
   live_cards: top            # live: top = chi the dung dau + cau so sanh; all = moi the (replay luon all)

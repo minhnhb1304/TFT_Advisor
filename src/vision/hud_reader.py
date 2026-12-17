@@ -17,8 +17,8 @@ from typing import Any, Callable, Literal
 import numpy as np
 
 from ..capture.regions import ScreenRegions, anchor_x, crop as crop_region
-from ..game_state.models import RE_STAGE
-from .ocr_engine import DigitRead, read_digits, recognize
+from ..game_state.models import RE_STAGE, stage_key
+from .ocr_engine import read_digits, recognize
 from .preprocess import binarize_for_ocr, brighten_dimmed, hud_bar_present, ocr_texts
 
 HudField = Literal["stage", "gold", "level", "xp", "xp_needed", "hp", "streak"]
@@ -233,7 +233,7 @@ class HudReader:
             return FieldRead("stage", None, "", False, "không phát hiện ký tự", latency)
 
         m = RE_STAGE.match(raw_text)
-        if m:
+        if m and stage_key(f"{m.group(1)}-{m.group(2)}") is not None:   # man/vong 1..7 (audit A1)
             stage_val = f"{m.group(1)}-{m.group(2)}"
             return FieldRead("stage", stage_val, raw_text, True, "hợp lệ", latency)
 
