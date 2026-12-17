@@ -1,6 +1,6 @@
 {
  "meta": {
-  "purpose": "So luong va thoi diem do moi loi tang (scripts/review_item_grants.py). Engine item_fit se doc file nay sau; v = min(1, tong amount*qty*q*discount(tre, vong chao) / muc chuan theo bac); discount = tran con lai x manh dien hinh luc chon/luc nhan.",
+  "purpose": "So luong va thoi diem do moi loi tang (scripts/review_item_grants.py). Engine item_fit doc file nay (src/knowledge/item_grants.py, nhom \"?\" khong ap); v = min(1, tong amount*qty*q*discount(tre, vong chao) / muc chuan theo bac); discount = tran con lai x manh dien hinh luc chon/luc nhan.",
   "rules": {
    "amount": {
     "comp": 1.0,
@@ -469,12 +469,54 @@
      "qty": 1,
      "delay": null,
      "how": "random"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 2,
+     "how": "random"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 4,
+     "how": "random"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 6,
+     "how": "random"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 8,
+     "how": "random"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 10,
+     "how": "random"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 12,
+     "how": "random"
+    },
+    {
+     "kind": "comp",
+     "qty": 1,
+     "delay": 14,
+     "how": "random"
     }
    ],
-   "group": "?",
-   "note": "+7 mảnh theo 7 trận thắng: chờ thảo luận",
+   "group": "dk",
+   "note": "ngay: 1 mảnh ngẫu nhiên; 7 lần thắng tiếp theo mỗi lần +1 mảnh ngẫu nhiên khác; giả định thắng ~1/2 trận → trễ 2, 4, …, 14",
    "status": "ok",
-   "comment": ""
+   "comment": "Người chơi chốt 17/12: 7 mảnh, trễ theo nhịp thắng"
   },
   "DA_CookingPot": {
    "grants": [
@@ -703,7 +745,7 @@
    "group": "dk",
    "note": "ngay: 1 Tạo Tác ngẫu nhiên; khi < 35 Máu: +1 Tạo Tác, +1 hoàn chỉnh, +2 mảnh (đều ngẫu nhiên). Người chơi chủ động thua chuỗi, kích ~4-1 (trễ 10), coi như chắc chắn kích",
    "status": "ok",
-   "comment": "Claude 17/12 (chờ bạn duyệt): sửa phần <35 Máu từ 'nhận ngay' thành trễ 10; thêm 2 mảnh; đồ hoàn chỉnh là ngẫu nhiên"
+   "comment": "Người chơi duyệt 17/12"
   },
   "DA_FrontlineFoundation": {
    "grants": [
@@ -728,10 +770,10 @@
      "how": "chosen"
     }
    ],
-   "group": "?",
+   "group": "",
    "note": "ngửa: chọn 1 Ánh Sáng từ rương; sấp: 2 đe đồ hoàn chỉnh; cả hai = 4 mảnh; 2 vàng cộng riêng (không thuộc đồ)",
    "status": "ok",
-   "comment": "Claude 17/12 (chờ bạn duyệt): 1 dòng radiant/chosen thay cho cộng cả hai nhánh (5,4 mảnh)"
+   "comment": "Người chơi duyệt 17/12: 1 dòng radiant/chosen (kỳ vọng hai nhánh ~4 mảnh)"
   },
   "DA_GoldenGamblePlus": {
    "grants": [
@@ -742,10 +784,10 @@
      "how": "chosen"
     }
    ],
-   "group": "?",
+   "group": "",
    "note": "ngửa: chọn 1 Ánh Sáng từ rương; sấp: 2 đe đồ hoàn chỉnh; cả hai = 4 mảnh; 2 vàng cộng riêng (không thuộc đồ)",
    "status": "ok",
-   "comment": "Claude 17/12 (chờ bạn duyệt): 1 dòng radiant/chosen thay cho cộng cả hai nhánh (5,4 mảnh)"
+   "comment": "Người chơi duyệt 17/12: 1 dòng radiant/chosen (kỳ vọng hai nhánh ~4 mảnh)"
   },
   "DA_GoldenGamblePlusPlus": {
    "grants": [
@@ -756,10 +798,10 @@
      "how": "chosen"
     }
    ],
-   "group": "?",
+   "group": "",
    "note": "ngửa: chọn 1 Ánh Sáng từ rương; sấp: 2 đe đồ hoàn chỉnh; cả hai = 4 mảnh; 2 vàng cộng riêng (không thuộc đồ)",
    "status": "ok",
-   "comment": "Claude 17/12 (chờ bạn duyệt): 1 dòng radiant/chosen thay cho cộng cả hai nhánh (5,4 mảnh)"
+   "comment": "Người chơi duyệt 17/12: 1 dòng radiant/chosen (kỳ vọng hai nhánh ~4 mảnh)"
   },
   "DA_HardCommit": {
    "grants": [

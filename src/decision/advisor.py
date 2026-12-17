@@ -92,11 +92,9 @@ class Advisor:
         s = self.settings
 
         weights_path = s.path("scoring_weights")
-        config = (
-            ScoringConfig.load(weights_path)
-            if weights_path.exists()
-            else ScoringConfig.default()
-        )
+        if not weights_path.exists():
+            raise FileNotFoundError(f"thiếu {weights_path}: không dùng trọng số mặc định cũ trong code")
+        config = ScoringConfig.load(weights_path)
 
         feature_path = s.path("augment_features")
         self.features = features or (

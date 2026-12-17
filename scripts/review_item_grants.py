@@ -7,7 +7,7 @@
 Ban nhap: local_docs/audit-scoring/b-so-luong-do.draft.json. File duyet: data/augment_item_grants.json (ghi nguyen
 tu, giu khoa ghi cua Feature). Moi dong: kind comp|done|emblem, qty, delay (so tran dau sau khi chon loi; null =
 ngay), how chosen|fixed|random. v = min(1, tong amount*qty*q*discount / muc chuan theo bac). Trang tinh v moi tai cho
-bang hang so trong meta.rules. KHONG doi diem: engine chua doc file nay. Chi 127.0.0.1.
+bang hang so trong meta.rules. item_fit doc file nay qua src/knowledge/item_grants.py (tu 2026-12-17; nhom "?" khong ap). Chi 127.0.0.1.
 """
 
 from __future__ import annotations

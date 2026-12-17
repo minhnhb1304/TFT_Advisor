@@ -298,7 +298,11 @@ def check_feature(f: AugmentFeature) -> list[str]:
         errs.append("econ_value > 0 nhung thieu nhan econ")
     if f.item_grants and "item" not in cats:
         errs.append("item_grants khac rong nhung thieu nhan item")
-    if (f.trait_affinity or f.trait_count_reward) and "trait" not in cats:
+    # Ngoai le: categories da audit tay (vd Tinh Linh Hoan Tien: loi kinh te, chi COMBO voi Hoa Linh
+    # qua trait_affinity, khong phai loi toc/he; nguoi choi 2026-12-17).
+    audited = parse_manual_audit(f.extraction_method or "")
+    combo_only = f.trait_affinity and not f.trait_count_reward and audited and "categories" in audited[0]
+    if (f.trait_affinity or f.trait_count_reward) and "trait" not in cats and not combo_only:
         errs.append("co trait_affinity/trait_count_reward nhung thieu nhan trait")
     unknown = [g for g in f.item_grants if g not in COMPONENT_PATTERNS and g not in GRANT_KIND]
     if unknown:

@@ -262,6 +262,19 @@ def test_every_field_is_in_its_allowed_domain(table) -> None:
         assert 0.0 <= feat.confidence <= 1.0
 
 
+def test_wisp_rebate_is_economy_with_blossom_combo_not_trait_augment() -> None:
+    """Nguoi choi 2026-12-17: Tinh Linh Hoan Tien = loi kinh te, chi combo voi Hoa Linh (trait_affinity).
+
+    Nhan "trait" lam plan_fit coi la loi suc manh va bo dem kinh te da cam (audit B1).
+    """
+    committed = json.loads(COMMITTED.read_text(encoding="utf-8"))["augments"]
+    for api in ("DA_18_WispRebatePlus", "DA_18_WispRebatePlusPlus"):
+        feat = AugmentFeature(**committed[api])
+        assert "trait" not in feat.categories
+        assert feat.trait_affinity == ["DA_18_Blossom"]
+        assert check_feature(feat) == []
+
+
 def test_tier_comes_from_the_catalog_ladder(table, locale) -> None:
     """Tier trong bang phai khop ladder da do - khong tu giai lai theo cach khac."""
     catalog = AugmentCatalog(locale)

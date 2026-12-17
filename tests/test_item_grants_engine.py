@@ -68,3 +68,11 @@ def test_reroll_row_rescores_level_augment_only():
 def test_shipped_table_loads_rules_from_file():
     table = ItemGrantTable.load(ROOT / "data/augment_item_grants.json")
     assert table.rules["cap"]["3"] == 4.0 and table.has_level("DA_CaretakersFavor")
+
+
+def test_unsure_group_falls_back_to_old_estimate():
+    """Nhom "?" (chua dem: Cuoc Vien Chinh, Thu Hang Toc He) khong ap bang; loi da duyet thi ap (audit B7)."""
+    table = ItemGrantTable.load(ROOT / "data/augment_item_grants.json")
+    assert table.get("DA_Expedition") is None and table.get("DA_TraitLadder") is None
+    assert table.get("DA_GoldenGamble") is not None
+    assert len(table.get("DA_ComponentQuest")) == 8                          # 1 manh ngay + 7 lan thang

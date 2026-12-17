@@ -285,6 +285,16 @@ def test_econ_fit_neutral_for_non_econ_augment(config) -> None:
     assert scorer("A", feature(econ_value=0), GameState(stage="5-1")).is_neutral
 
 
+def test_econ_fit_unread_gold_is_not_poor(config) -> None:
+    """Vang chua doc (mac dinh 0) khong duoc cong diem 'dang ngheo' (audit B4)."""
+    scorer = EconFitScorer(config)
+    feat = feature(econ_value=3, category="econ", econ_type=["gold"])
+    unread = scorer("A", feat, GameState(stage="3-2", gold=0, unread=("gold",))).score
+    poor = scorer("A", feat, GameState(stage="3-2", gold=0)).score
+    assert unread < poor
+    assert unread == scorer("A", feat, GameState(stage="3-2", gold=20, unread=("gold",))).score
+
+
 def test_econ_fit_scales_with_econ_value(config) -> None:
     scorer = EconFitScorer(config)
     state = GameState(stage="2-1")

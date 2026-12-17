@@ -347,7 +347,7 @@ class AugmentAdvisor:
         (`shortage_delta`, docs/directional-augment/plan-shortage.md). Cong lech
         khoi trung tinh thay vi them mot trong so moi: huong khong co y kien
         (0.5) thi thu tu dung bang `rank()`, va `rank()` khong doi mot byte.
-        Loi da cam (`state.augments`) di vao plan_fit qua luat "no suc manh".
+        Loi da cam (`state.augments`) di vao plan_fit qua luong kinh te da cam (luat "no suc manh" da bo 2026-12-16).
 
         Co bang do core thi cong them w_core * thuong manh core cua huong; loi bi
         "chap loi" (lech AD/AP voi moi comp ung vien) thi diem huong bi nhan voi

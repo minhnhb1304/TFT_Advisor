@@ -15,7 +15,7 @@ Ban cu ghi chuoi 2/3/4+ -> +1/+2/+3 theo "chuan nhieu set". Set 18 la
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from ..game_state.models import GameState
 from .ideas import part
@@ -233,6 +233,10 @@ class EconomyRules:
                 f"đang ở vòng {state.stage}",
                 priority=7,
             )
+        if "level" in state.unread:
+            # Cap chua doc duoc (mac dinh 1): khong so voi nhip, tranh bao "dang cham" sai (audit B3).
+            return Advice("level", part("advice_level_unread", "Chưa đọc được cấp, chưa so được với nhịp lên cấp"),
+                          f"đang ở vòng {state.stage}", priority=7)
         reason = f"đang cấp {state.level} ở vòng {state.stage}"
         up = level_pace.level_up_at(stage, rnd)
         if up and state.level < up.level:

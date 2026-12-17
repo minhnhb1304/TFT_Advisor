@@ -56,7 +56,8 @@ class TempoFitScorer:
 
     def pace_urgency(self, state: GameState) -> tuple[float, str]:
         """Cham nhip len cap -> cap bach hon. Tra ve (do lech, ly do)."""
-        if self.pace_weight <= 0 or not state.level:
+        # Cap chua doc duoc thi `level` la mac dinh 1, khong phai cham nhip (audit B3).
+        if self.pace_weight <= 0 or not state.level or "level" in state.unread:
             return 0.0, ""
         # Diem va chu cung dung mot so lech: cap dau vong chuan - cap that (level_pace.py).
         gap = pace_gap(state.stage_number, state.round_number, state.level, table=self.level_ups)

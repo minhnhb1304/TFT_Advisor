@@ -155,7 +155,7 @@ def test_feeling_lucky_gold_now_is_expectation_14_and_econ_value_stays_2():
 @pytest.mark.parametrize("api", ["DA_18_WispRebatePlus", "DA_18_WispRebatePlusPlus"])
 def test_wisp_rebate_is_tied_to_blossom(api):
     assert FEATURES.get(api).trait_affinity == ["DA_18_Blossom"]
-    assert "trait" in FEATURES.get(api).categories
+    assert "trait" not in FEATURES.get(api).categories  # combo Hoa Linh, khong phai loi toc (audit B1 2026-12-17)
 
 
 def test_board_fit_uses_each_traits_real_first_breakpoint():

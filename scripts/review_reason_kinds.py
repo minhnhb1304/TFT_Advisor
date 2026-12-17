@@ -38,7 +38,6 @@ XN_KINDS = {
     "state_note_higher": "#1/#10 câu trạng thái", "core_off_damage": "#2 loại sát thương của lõi",
     "tempo_stack_time": "#4 lõi trả dần", "tempo_round_time": "#4 lõi trả dần", "tempo_later_time": "#4 lõi trả dần",
     "econ_early_round": "#4 lõi trả dần", "econ_early_later": "#4 lõi trả dần",
-    "plan_debt_eco": "#8 Fast 9 đủ lõi kinh tế chưa", "plan_debt_eco_soft": "#8 Fast 9 đủ lõi kinh tế chưa",
     "combo_triad": "#9 lõi lai", "board_trait_one": "#17 tướng lõi tặng", "board_trait_none": "#17 tướng lõi tặng",
     "fit_turn_hp_power": "#18 luật 4-2 trên 70 Máu", "fit_no_unwanted_xp": "#19 Reroll và Kinh nghiệm",
     "fit_no_needs_power": "#20 Fast 8 lấy kinh tế ở 2-1", "verdict_depletion": "#22 lõi đã hiện",

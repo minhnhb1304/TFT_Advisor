@@ -128,3 +128,12 @@ def test_reroll_view_has_no_slow_level_text_but_other_plans_keep_it() -> None:
     assert not any("chậm" in r for r in with_plan_reasons([slot], advice.rankings["reroll"])[0].reasons)
     strip = StripVM(shared=["Vì chậm 2 cấp, X được đánh giá cao hơn so với khi không xét trạng thái trận", "khác"])
     assert plan_strip(strip, "reroll").shared == ["khác"] and plan_strip(strip, "fast9") is strip
+
+
+def test_unread_level_is_not_slow_pace() -> None:
+    """Cap chua doc duoc (mac dinh 1) khong phai 'dang cham 4 cap' (audit B3)."""
+    unread = state("3-2", 1, unread=("level",))
+    assert TempoFitScorer(CONFIG).pace_urgency(unread) == (0.0, "")
+    assert TempoFitScorer(CONFIG).pace_urgency(state("3-2", 1))[0] > 0
+    advice = rules_engine.EconomyRules._level_advice(unread)
+    assert advice.message.kind == "advice_level_unread"

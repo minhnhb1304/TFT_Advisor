@@ -24,6 +24,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
+from ..replay.bands import thresholds
 from .ideas import Line, Part, part
 
 # Ten hien cho nguoi choi doc. Khoa trung voi `ScoringConfig.COMPONENTS`;
@@ -41,10 +42,10 @@ LABELS = {
 # `state_effect.min_delta`: sd(Score) tren mot bac chi ~0.05.
 MIN_PART = 0.01
 MIN_TRADE = 0.02
-# Dai chu cua chenh lech (trung config/ui_bands.yaml: close / far). Cau cho nguoi
+# Dai chu cua chenh lech (doc tu config/ui_bands.yaml: close / far; thieu file thi bao loi). Cau cho nguoi
 # choi dung CHU theo dai nay, khong in so diem (so chi o cot Diem / tab Chi tiet).
-CLOSE_GAP = 0.02
-FAR_GAP = 0.10
+CLOSE_GAP = thresholds().close
+FAR_GAP = thresholds().far
 
 # Khi #1 dan nho mot phan ma khong co cau cua chinh the do: cau chung theo phan. Phan khong co cau co
 # noi dung (tempo_fit / plan khong nhan / other: "hợp nhịp độ", "nhỉnh hơn ở nhiều mặt nhỏ") -> bo ve "vì".

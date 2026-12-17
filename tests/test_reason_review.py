@@ -150,7 +150,7 @@ def test_every_kind_has_an_approved_sample_with_current_wording():
     assert not missing, f"{len(missing)} kind chưa có mẫu 'Đúng' với câu hiện tại: {missing[:10]}"
 
 
-@pytest.mark.xfail(reason="chờ người dùng duyệt: ý pos/neg cùng tiêu chí trên một thẻ (đợt 0.3)", strict=False)
+@pytest.mark.xfail(reason="han che da biet, da ghi nhan: mot the co the noi ý pos va neg cung tieu chi (dot 0.3); cho nguoi dung duyet", strict=True)
 def test_no_card_says_pos_and_neg_on_the_same_criterion():
     import reason_golden  # noqa: PLC0415
     from src.decision import ideas  # noqa: PLC0415

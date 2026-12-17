@@ -32,8 +32,6 @@ from .types import ComponentScore, ScoringConfig, clamp01, neutral
 
 NAME = "item_fit"
 
-GENERIC_GRANTS = {k for k, kind in GRANT_KIND.items() if kind in ("component", "emblem")}
-COMPLETED_GRANTS = {k for k, kind in GRANT_KIND.items() if kind == "completed"}
 
 # De do da ghep/Artifact: nguoi choi chon mot trong vai mon (q = chosen), nhu de manh.
 CHOSEN_COMPLETED_GRANTS = ("CompletedAnvil", "ArtifactAnvil")

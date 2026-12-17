@@ -309,6 +309,13 @@ def test_an_unrated_plus_variant_inherits_the_base_tier() -> None:
     assert stats.api_name == "DA_LunarPlus"
 
 
+def test_minus_base_form_takes_the_tier_listed_without_minus() -> None:
+    """CDragon: DA_PandorasItemsIIMinus; TFT Academy xep ban goc la DA_PandorasItemsII (audit B2)."""
+    stats = ExpertTierListProvider({"A": ["DA_PandorasItemsII"]}).get("DA_PandorasItemsIIMinus")
+    assert stats is not None and stats.tier == "A"
+    assert stats.api_name == "DA_PandorasItemsIIMinus"
+
+
 def test_plusplus_falls_back_through_plus_before_the_base_form() -> None:
     """`DA_DollsPlusPlus` -> `DA_DollsPlus` (co trong bang) chu KHONG phai
     `DA_Dolls` (khong co). Boc dan tung hau to, dung o dang dau tien tim thay."""

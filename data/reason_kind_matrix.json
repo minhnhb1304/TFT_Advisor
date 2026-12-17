@@ -127,13 +127,14 @@
    ]
   },
   "augments_live": 251,
-  "kinds_sendable": 147,
+  "kinds_sendable": 144,
   "kinds_without_sample": [
    "advice_income",
    "advice_level_catchup",
    "advice_level_deadline",
    "advice_level_none",
    "advice_level_ok",
+   "advice_level_unread",
    "advice_tempo_all_in",
    "advice_tempo_stabilize",
    "advice_xp_passive",
@@ -162,10 +163,6 @@
    "fit_prefers_eco",
    "item_grant_pairs",
    "no_feature",
-   "plan_debt_combat",
-   "plan_debt_eco",
-   "plan_debt_eco_soft",
-   "plan_stack_combat",
    "state_current",
    "state_gold",
    "state_level_now",
@@ -274,6 +271,17 @@
    "samples": []
   },
   "advice_level_ok": {
+   "criteria": [
+    "level"
+   ],
+   "polarity": "neu",
+   "locked": false,
+   "rows": 0,
+   "augments": [],
+   "texts": 0,
+   "samples": []
+  },
+  "advice_level_unread": {
    "criteria": [
     "level"
    ],
@@ -6598,30 +6606,6 @@
      "hash": "715e7a9b7226"
     },
     {
-     "id": "econ_early_round|DA_18_WispRebatePlus|2-1|none|chuan|none",
-     "kind": "econ_early_round",
-     "api": "DA_18_WispRebatePlus",
-     "stage": "2-1",
-     "plan": "none",
-     "profile": "chuan",
-     "held": "none",
-     "text": "Lõi kinh tế mạnh, trả vàng mỗi lần mua Tinh Linh, còn sớm nên nhận được nhiều lần",
-     "name": "Tinh Linh Hoàn Tiền",
-     "hash": "5ce5fde1c23f"
-    },
-    {
-     "id": "econ_early_round|DA_18_WispRebatePlusPlus|2-1|none|chuan|none",
-     "kind": "econ_early_round",
-     "api": "DA_18_WispRebatePlusPlus",
-     "stage": "2-1",
-     "plan": "none",
-     "profile": "chuan",
-     "held": "none",
-     "text": "Lõi kinh tế mạnh, trả vàng mỗi lần mua Tinh Linh, còn sớm nên nhận được nhiều lần",
-     "name": "Tinh Linh Hoàn Tiền+",
-     "hash": "5ce5fde1c23f"
-    },
-    {
      "id": "econ_early_round|DA_CalculatedLoss|2-1|none|chuan|none",
      "kind": "econ_early_round",
      "api": "DA_CalculatedLoss",
@@ -6632,6 +6616,30 @@
      "text": "Lõi kinh tế mạnh, trả vàng và lượt làm mới cửa hàng sau mỗi trận thua, còn sớm nên nhận được nhiều lần",
      "name": "Thua Có Tính Toán",
      "hash": "3513282db65c"
+    },
+    {
+     "id": "econ_early_round|DA_CommerceCore|2-1|none|chuan|none",
+     "kind": "econ_early_round",
+     "api": "DA_CommerceCore",
+     "stage": "2-1",
+     "plan": "none",
+     "profile": "chuan",
+     "held": "none",
+     "text": "Lõi kinh tế mạnh, trả lượt làm mới cửa hàng mỗi vòng, còn sớm nên nhận được nhiều lần",
+     "name": "Trung Tâm Thương Mại",
+     "hash": "44cd4eb3beed"
+    },
+    {
+     "id": "econ_early_round|DA_ComponentQuest|2-1|none|chuan|none",
+     "kind": "econ_early_round",
+     "api": "DA_ComponentQuest",
+     "stage": "2-1",
+     "plan": "none",
+     "profile": "chuan",
+     "held": "none",
+     "text": "Lõi kinh tế nhẹ, trả vàng mỗi trận thắng, còn sớm nên nhận được nhiều lần",
+     "name": "Nhiệm Vụ Trang Bị",
+     "hash": "201a993fc610"
     }
    ]
   },
@@ -12193,9 +12201,9 @@
      "plan": "fast8",
      "profile": "minh_07 3-2",
      "held": "edge",
-     "text": "gần ngang Song Vệ — còn nhiều Máu nên lõi cho sức mạnh ngay hay lõi tích lũy đều được, tùy hướng bạn chọn",
+     "text": "gần ngang Tinh Linh Hoàn Tiền — còn nhiều Máu nên lõi cho sức mạnh ngay hay lõi tích lũy đều được, tùy hướng bạn chọn",
      "name": "",
-     "hash": "39f7967554b0"
+     "hash": "a2035cae1d35"
     }
    ]
   },
@@ -12287,7 +12295,7 @@
    "locked": true,
    "rows": 57,
    "augments": [],
-   "texts": 27,
+   "texts": 28,
    "samples": [
     {
      "id": "edge_lead_near||2-1|fast9|minh_01 2-1|edge",
@@ -12367,7 +12375,7 @@
    "criteria": [],
    "polarity": "neu",
    "locked": true,
-   "rows": 84,
+   "rows": 85,
    "augments": [],
    "texts": 38,
    "samples": [
@@ -12850,7 +12858,7 @@
    "criteria": [],
    "polarity": "neu",
    "locked": true,
-   "rows": 7,
+   "rows": 6,
    "augments": [],
    "texts": 2,
    "samples": [
@@ -12919,10 +12927,22 @@
    "criteria": [],
    "polarity": "neu",
    "locked": true,
-   "rows": 8,
+   "rows": 9,
    "augments": [],
-   "texts": 6,
+   "texts": 7,
    "samples": [
+    {
+     "id": "edge_why_plan_idea||4-2|reroll|minh_02 4-2|edge",
+     "kind": "edge_why_plan_idea",
+     "api": "",
+     "stage": "4-2",
+     "plan": "reroll",
+     "profile": "minh_02 4-2",
+     "held": "edge",
+     "text": "hướng này cần sức mạnh giao tranh ngay",
+     "name": "",
+     "hash": "e343b1bbeecc"
+    },
     {
      "id": "edge_why_plan_idea||2-1|fast9|minh_04 2-1|edge",
      "kind": "edge_why_plan_idea",
@@ -12982,18 +13002,6 @@
      "text": "lõi cho lượt làm mới cửa hàng, đúng thứ hướng này cần",
      "name": "",
      "hash": "fc45a8b6e029"
-    },
-    {
-     "id": "edge_why_plan_idea||3-2|fast9|dat_01 3-2|edge",
-     "kind": "edge_why_plan_idea",
-     "api": "",
-     "stage": "3-2",
-     "plan": "fast9",
-     "profile": "dat_01 3-2",
-     "held": "edge",
-     "text": "lõi cho tướng đáng khoảng 18 vàng, đúng thứ hướng này cần",
-     "name": "",
-     "hash": "3f1b0094fee0"
     }
    ]
   },
@@ -13050,7 +13058,7 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 422,
+   "rows": 432,
    "augments": [
     {
      "api": "DA_MoneyMonsoon",
@@ -13065,6 +13073,16 @@
     {
      "api": "DA_18_OnesTwosThree",
      "name": "Một, Hai, Ba",
+     "n": 5
+    },
+    {
+     "api": "DA_18_WispRebatePlus",
+     "name": "Tinh Linh Hoàn Tiền",
+     "n": 5
+    },
+    {
+     "api": "DA_18_WispRebatePlusPlus",
+     "name": "Tinh Linh Hoàn Tiền+",
      "n": 5
     },
     {
@@ -13552,7 +13570,7 @@
    ],
    "polarity": "neg",
    "locked": false,
-   "rows": 2594,
+   "rows": 2593,
    "augments": [
     {
      "api": "DA_18_BranchingOut",
@@ -14270,11 +14288,21 @@
    ],
    "polarity": "neg",
    "locked": false,
-   "rows": 2564,
+   "rows": 2662,
    "augments": [
     {
      "api": "DA_18_OnesTwosThree",
      "name": "Một, Hai, Ba",
+     "n": 48
+    },
+    {
+     "api": "DA_18_WispRebatePlus",
+     "name": "Tinh Linh Hoàn Tiền",
+     "n": 48
+    },
+    {
+     "api": "DA_18_WispRebatePlusPlus",
+     "name": "Tinh Linh Hoàn Tiền+",
      "n": 48
     },
     {
@@ -14622,7 +14650,7 @@
    ],
    "polarity": "neg",
    "locked": false,
-   "rows": 1318,
+   "rows": 1351,
    "augments": [
     {
      "api": "DA_18_GoodForSomethingI",
@@ -14632,6 +14660,16 @@
     {
      "api": "DA_18_OnesTwosThree",
      "name": "Một, Hai, Ba",
+     "n": 16
+    },
+    {
+     "api": "DA_18_WispRebatePlus",
+     "name": "Tinh Linh Hoàn Tiền",
+     "n": 16
+    },
+    {
+     "api": "DA_18_WispRebatePlusPlus",
+     "name": "Tinh Linh Hoàn Tiền+",
      "n": 16
     },
     {
@@ -15520,7 +15558,7 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 486,
+   "rows": 498,
    "augments": [
     {
      "api": "DA_18_GoodForSomethingI",
@@ -15530,6 +15568,16 @@
     {
      "api": "DA_18_OnesTwosThree",
      "name": "Một, Hai, Ba",
+     "n": 6
+    },
+    {
+     "api": "DA_18_WispRebatePlus",
+     "name": "Tinh Linh Hoàn Tiền",
+     "n": 6
+    },
+    {
+     "api": "DA_18_WispRebatePlusPlus",
+     "name": "Tinh Linh Hoàn Tiền+",
      "n": 6
     },
     {
@@ -16013,7 +16061,7 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 981,
+   "rows": 969,
    "augments": [
     {
      "api": "DA_18_BigGrabBag",
@@ -16148,16 +16196,6 @@
     {
      "api": "DA_18_SprykinAugment",
      "name": "Lông Xù Bé Nhỏ",
-     "n": 6
-    },
-    {
-     "api": "DA_18_WispRebatePlus",
-     "name": "Tinh Linh Hoàn Tiền",
-     "n": 6
-    },
-    {
-     "api": "DA_18_WispRebatePlusPlus",
-     "name": "Tinh Linh Hoàn Tiền+",
      "n": 6
     },
     {
@@ -16916,7 +16954,7 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 251,
+   "rows": 257,
    "augments": [
     {
      "api": "DA_GainGold",
@@ -16936,6 +16974,16 @@
     {
      "api": "DA_18_OnesTwosThree",
      "name": "Một, Hai, Ba",
+     "n": 3
+    },
+    {
+     "api": "DA_18_WispRebatePlus",
+     "name": "Tinh Linh Hoàn Tiền",
+     "n": 3
+    },
+    {
+     "api": "DA_18_WispRebatePlusPlus",
+     "name": "Tinh Linh Hoàn Tiền+",
      "n": 3
     },
     {
@@ -17419,7 +17467,7 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 492,
+   "rows": 486,
    "augments": [
     {
      "api": "DA_18_BigGrabBag",
@@ -17554,16 +17602,6 @@
     {
      "api": "DA_18_SprykinAugment",
      "name": "Lông Xù Bé Nhỏ",
-     "n": 3
-    },
-    {
-     "api": "DA_18_WispRebatePlus",
-     "name": "Tinh Linh Hoàn Tiền",
-     "n": 3
-    },
-    {
-     "api": "DA_18_WispRebatePlusPlus",
-     "name": "Tinh Linh Hoàn Tiền+",
      "n": 3
     },
     {
@@ -19844,7 +19882,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 6107,
+   "rows": 5976,
    "augments": [
     {
      "api": "DA_18_ResidualMagic",
@@ -20109,16 +20147,6 @@
     {
      "api": "DA_18_BlossomTraitAugment",
      "name": "Tiếng Gọi Hoa Nở",
-     "n": 64
-    },
-    {
-     "api": "DA_18_WispRebatePlus",
-     "name": "Tinh Linh Hoàn Tiền",
-     "n": 64
-    },
-    {
-     "api": "DA_18_WispRebatePlusPlus",
-     "name": "Tinh Linh Hoàn Tiền+",
      "n": 64
     },
     {
@@ -24073,47 +24101,6 @@
     }
    ]
   },
-  "plan_debt_combat": {
-   "criteria": [
-    "econ",
-    "level",
-    "plan",
-    "power"
-   ],
-   "polarity": "neu",
-   "locked": false,
-   "rows": 0,
-   "augments": [],
-   "texts": 0,
-   "samples": []
-  },
-  "plan_debt_eco": {
-   "criteria": [
-    "econ",
-    "plan",
-    "power"
-   ],
-   "polarity": "neu",
-   "locked": false,
-   "rows": 0,
-   "augments": [],
-   "texts": 0,
-   "samples": []
-  },
-  "plan_debt_eco_soft": {
-   "criteria": [
-    "econ",
-    "plan",
-    "power",
-    "streak"
-   ],
-   "polarity": "neu",
-   "locked": false,
-   "rows": 0,
-   "augments": [],
-   "texts": 0,
-   "samples": []
-  },
   "plan_short_accum": {
    "criteria": [
     "econ",
@@ -26397,19 +26384,6 @@
      "hash": "f0184b630d71"
     }
    ]
-  },
-  "plan_stack_combat": {
-   "criteria": [
-    "econ",
-    "plan",
-    "power"
-   ],
-   "polarity": "pos",
-   "locked": false,
-   "rows": 0,
-   "augments": [],
-   "texts": 0,
-   "samples": []
   },
   "state_current": {
    "criteria": [],
@@ -33236,16 +33210,16 @@
      "hash": "ebb11da6cb27"
     },
     {
-     "id": "tempo_round_nohp|DA_18_WispRebatePlus|2-1|none|chua_doc|none",
+     "id": "tempo_round_nohp|DA_CalculatedLoss|2-1|none|chua_doc|none",
      "kind": "tempo_round_nohp",
-     "api": "DA_18_WispRebatePlus",
+     "api": "DA_CalculatedLoss",
      "stage": "2-1",
      "plan": "none",
      "profile": "chua_doc",
      "held": "none",
-     "text": "Lõi trả đều mỗi lần mua Tinh Linh",
-     "name": "Tinh Linh Hoàn Tiền",
-     "hash": "00de115f2c36"
+     "text": "Lõi trả đều sau mỗi trận thua",
+     "name": "Thua Có Tính Toán",
+     "hash": "09e8e44b9772"
     }
    ]
   },
@@ -33536,16 +33510,16 @@
      "hash": "8decb6c9604a"
     },
     {
-     "id": "tempo_round_time|DA_18_WispRebatePlus|2-1|none|chuan|none",
+     "id": "tempo_round_time|DA_CalculatedLoss|2-1|none|chuan|none",
      "kind": "tempo_round_time",
-     "api": "DA_18_WispRebatePlus",
+     "api": "DA_CalculatedLoss",
      "stage": "2-1",
      "plan": "none",
      "profile": "chuan",
      "held": "none",
-     "text": "lõi trả đều mỗi lần mua Tinh Linh, lấy sớm thì nhận được nhiều lần hơn",
-     "name": "Tinh Linh Hoàn Tiền",
-     "hash": "baabd965100c"
+     "text": "lõi trả đều sau mỗi trận thua, lấy sớm thì nhận được nhiều lần hơn",
+     "name": "Thua Có Tính Toán",
+     "hash": "f62f4eff38fd"
     }
    ]
   },
@@ -33836,16 +33810,16 @@
      "hash": "94b99139fb85"
     },
     {
-     "id": "tempo_round_urgent|DA_18_WispRebatePlus|3-2|none|ngheo|none",
+     "id": "tempo_round_urgent|DA_CalculatedLoss|3-2|none|ngheo|none",
      "kind": "tempo_round_urgent",
-     "api": "DA_18_WispRebatePlus",
+     "api": "DA_CalculatedLoss",
      "stage": "3-2",
      "plan": "none",
      "profile": "ngheo",
      "held": "none",
-     "text": "lõi trả đều mỗi lần mua Tinh Linh, khó kịp nhận đủ",
-     "name": "Tinh Linh Hoàn Tiền",
-     "hash": "3bd800dd7922"
+     "text": "lõi trả đều sau mỗi trận thua, khó kịp nhận đủ",
+     "name": "Thua Có Tính Toán",
+     "hash": "b4eff392aa20"
     }
    ]
   },
@@ -34447,7 +34421,7 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 17,
+   "rows": 16,
    "augments": [],
    "texts": 1,
    "samples": [
@@ -34482,7 +34456,7 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 24,
+   "rows": 23,
    "augments": [],
    "texts": 12,
    "samples": [
@@ -34577,7 +34551,7 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 84,
+   "rows": 85,
    "augments": [],
    "texts": 39,
    "samples": [
@@ -34661,7 +34635,7 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 84,
+   "rows": 85,
    "augments": [],
    "texts": 41,
    "samples": [

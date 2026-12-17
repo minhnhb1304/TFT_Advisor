@@ -103,10 +103,6 @@ fit_no_power_since plan,econ,power neg
 fit_no_minor_eco plan,econ,power,level neg
 fit_no_needs_power plan,econ,power neg
 fit_no_needs_eco plan,econ,power neg
-plan_debt_eco plan,econ,power neu
-plan_debt_eco_soft plan,econ,power,streak neu
-plan_stack_combat plan,econ,power pos
-plan_debt_combat plan,econ,power,level neu
 plan_short_fill plan,econ,tempo pos
 plan_short_fill_value plan,econ,tempo pos
 plan_short_round plan,econ pos
@@ -180,6 +176,7 @@ advice_tempo_stabilize econ,tempo neu
 advice_econ_hold econ neu
 advice_econ_capped econ,level neu
 advice_level_none level neu
+advice_level_unread level neu
 advice_level_up level,econ neu
 advice_level_deadline level,econ neu
 advice_level_catchup level neu

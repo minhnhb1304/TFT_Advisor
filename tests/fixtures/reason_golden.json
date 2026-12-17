@@ -903,7 +903,7 @@
         "slot": 1,
         "name": "Tinh Linh Hoàn Tiền+",
         "reasons": [
-         "Hợp Fast 8: lõi cho sức mạnh giao tranh, hướng này ưu tiên sức mạnh",
+         "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế",
          "Fast 8 đang thiếu 25 vàng, lõi này bù ngay 8 vàng",
          "Lõi kinh tế mạnh, giữa ván vàng thêm chủ yếu dùng để lên cấp và làm mới cửa hàng, nhưng đang 57 vàng, đã đủ 5 lãi nên vàng thêm không sinh thêm lãi"
         ]
@@ -921,9 +921,9 @@
      },
      "reroll": {
       "action": "ĐỔI",
-      "slot": 2,
-      "edge": "Tiếp Tế Trang Bị I hơn Tinh Linh Hoàn Tiền+ vì tặng trang bị hoàn chỉnh, bạn đang thiếu trang bị",
-      "note": "Đổi ô 3 (Phân Phối Tướng++): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 1 (Tiếp Tế Trang Bị I) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
+      "slot": 1,
+      "edge": "Tiếp Tế Trang Bị I hơn Tinh Linh Hoàn Tiền+ vì hướng này cần sức mạnh giao tranh ngay",
+      "note": "Đổi ô 2 (Tinh Linh Hoàn Tiền+): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 1 (Tiếp Tế Trang Bị I) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
@@ -937,7 +937,7 @@
         "slot": 1,
         "name": "Tinh Linh Hoàn Tiền+",
         "reasons": [
-         "Hợp Reroll: lõi cho sức mạnh giao tranh, hướng này ưu tiên sức mạnh",
+         "Không hợp Reroll: từ giai đoạn 4 Reroll đã roll xong, giờ ưu tiên sức mạnh hơn kinh tế",
          "Lõi kinh tế mạnh, giữa ván vàng thêm chủ yếu dùng để lên cấp và làm mới cửa hàng, nhưng đang 57 vàng, đã đủ 5 lãi nên vàng thêm không sinh thêm lãi"
         ]
        },
@@ -3124,8 +3124,8 @@
      "fast8": {
       "action": "ĐỔI",
       "slot": 0,
-      "edge": "Tinh Linh Hoàn Tiền gần ngang Song Vệ — còn nhiều Máu nên lõi cho sức mạnh ngay hay lõi tích lũy đều được, tùy hướng bạn chọn",
-      "note": "Đổi ô 1 (Ôm Tập Thể I): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 3 (Tinh Linh Hoàn Tiền) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
+      "edge": "Song Vệ gần ngang Tinh Linh Hoàn Tiền — còn nhiều Máu nên lõi cho sức mạnh ngay hay lõi tích lũy đều được, tùy hướng bạn chọn",
+      "note": "Đổi ô 1 (Ôm Tập Thể I): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Song Vệ) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
@@ -3147,7 +3147,7 @@
         "slot": 2,
         "name": "Tinh Linh Hoàn Tiền",
         "reasons": [
-         "Hợp Fast 8: lõi cho sức mạnh giao tranh, hướng này ưu tiên sức mạnh",
+         "Không hợp Fast 8: hướng này được chấm ưu tiên sức mạnh hơn kinh tế",
          "Chưa có lõi kinh tế; tới 4-2 sẽ ít lõi kinh tế để bù",
          "Hợp tộc/hệ Hoa Linh đang có 3 tướng trên sân"
         ]
@@ -3155,10 +3155,10 @@
       ]
      },
      "reroll": {
-      "action": "CHỌN",
-      "slot": 2,
-      "edge": "Hơn Song Vệ vì hợp tộc/hệ Hoa Linh đang có 3 tướng trên sân, dù kém hơn về bậc",
-      "note": "Chọn ô 3 (Tinh Linh Hoàn Tiền): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ dựa trên bảng xếp hạng chuyên gia TFT Academy (Dishsoap & Frodan), không phải số liệu đo] Đổi thêm còn làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, chỉ bản +/++ hay I/II/III của nó còn có thể ra.",
+      "action": "ĐỔI",
+      "slot": 0,
+      "edge": "Tinh Linh Hoàn Tiền hơn Song Vệ vì hợp tộc/hệ Hoa Linh đang có 3 tướng trên sân, dù kém hơn về bậc",
+      "note": "Đổi ô 1 (Ôm Tập Thể I): lõi này yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 3 (Tinh Linh Hoàn Tiền) vì chỉ đổi ô yếu nhất. [⚠ dựa trên bảng xếp hạng chuyên gia TFT Academy (Dishsoap & Frodan), không phải số liệu đo]",
       "cards": [
        {
         "slot": 0,
@@ -3288,7 +3288,6 @@
         "slot": 2,
         "name": "Tất Tay Bậc Đồng I",
         "reasons": [
-         "Fast 9 nên có ít nhất 1 lõi kinh tế để lên cấp 9, lõi này không cho vàng",
          "Chỉ bậc B theo chuyên gia, yếu hơn lõi bậc S và A"
         ]
        }

@@ -12,7 +12,7 @@ from ...game_state.models import GameState
 from ...knowledge.augment_features import AugmentFeature
 from ...knowledge.stats_provider import AugmentStatsProvider
 from ..ideas import part
-from .types import ComponentScore, ScoringConfig, clamp01, neutral
+from .types import ComponentScore, ScoringConfig, clamp01
 
 NAME = "base"
 

@@ -926,8 +926,7 @@
       "tier": 1,
       "category": "econ",
       "categories": [
-        "econ",
-        "trait"
+        "econ"
       ],
       "carry_type": "none",
       "carry_lean": 1.0,
@@ -947,7 +946,7 @@
         "3-2"
       ],
       "live": true,
-      "extraction_method": "manual-audit:tempo (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:categories,tempo (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.6
     },
     "DA_18_WispRebatePlusPlus": {
@@ -956,8 +955,7 @@
       "tier": 1,
       "category": "econ",
       "categories": [
-        "econ",
-        "trait"
+        "econ"
       ],
       "carry_type": "none",
       "carry_lean": 1.0,
@@ -977,7 +975,7 @@
         "4-2"
       ],
       "live": true,
-      "extraction_method": "manual-audit:tempo (from llm:gemini-3.5-flash-lite)",
+      "extraction_method": "manual-audit:categories,tempo (from llm:gemini-3.5-flash-lite)",
       "confidence": 0.6
     },
     "DA_AdvancedLoan": {

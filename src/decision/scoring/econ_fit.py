@@ -183,15 +183,13 @@ class EconFitScorer:
         # advisor se khuyen an econ o 5-2, va do la loi khuyen sai that.
         score = 0.5 + strength * (coeff - 0.5)
         got = gives(api_name, feature)
-        gold_delta, gold_reason = self.gold_adjustment(state, "vàng" in got)
+        # Vang chua doc duoc (mac dinh 0) -> khong ke so vang, khong cong/tru diem theo vang (audit B4).
+        gold_read = "gold" not in state.unread
+        gold_delta, gold_reason = self.gold_adjustment(state, "vàng" in got) if gold_read else (0.0, "")
         streak_delta, streak_reason = self.streak_adjustment(state)
         score = clamp01(score + gold_delta + streak_delta)
 
         when = "early" if coeff >= 0.8 else ("mid" if coeff >= 0.5 else "late")
-        # Vang chua doc duoc (mac dinh 0) -> khong ke so vang; diem giu nguyen.
-        gold_read = "gold" not in state.unread
-        if not gold_read:
-            gold_reason = ""
         capped = gold_read and self.gold_zone(state) == "capped"
         if minor_eco(feature):
             first = self.minor_head(feature, when, state)

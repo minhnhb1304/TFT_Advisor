@@ -27,7 +27,7 @@ RULES: dict[str, Any] = {
           "fixed": {"comp": 1.0, "done": 1.0, "emblem": 1.0, "artifact": 1.0, "radiant": 1.0},
           # Tao Tac / Anh Sang ngau nhien: nguoi choi 2026-12-16 = 0.85
           "random": {"comp": 0.9, "done": 0.8, "emblem": 0.8, "artifact": 0.85, "radiant": 0.85}},
-    # Moi giai doan 5 tran nguoi choi (x-4 bang chuyen, x-7 quai). `owned` = tuning.base.typical_owned (trung vi 9
+    # Moi giai doan 5 tran nguoi choi (x-4 bang chuyen, x-7 quai). `owned` = tuning.item_fit.typical_owned (config/scoring_weights.yaml) (trung vi 9
     # video dev), giai doan sau 4 lay moc gan nhat.
     "delay": {"combat_rounds": [1, 2, 3, 5, 6], "first_stage": 2, "end_stage": 6, "owned": {"2": 3, "3": 6, "4": 12}},
     # Nhom "cap" o huong Reroll: he so theo cap nhan (uoc luong chuyen gia, 2026-12-16).
@@ -109,7 +109,9 @@ class ItemGrantTable:
     def load(cls, path: Path) -> "ItemGrantTable":
         data = json.loads(Path(path).read_text(encoding="utf-8"))
         rules = (data.get("meta") or {}).get("rules") or RULES
-        return cls({api: list(row.get("grants") or []) for api, row in (data.get("augments") or {}).items()}, rules)
+        # Nhom "?" (chua chac / chua dem) khong ap: loi do giu cach cham cu (audit B7, nguoi choi 2026-12-17).
+        return cls({api: list(row.get("grants") or []) for api, row in (data.get("augments") or {}).items()
+                    if row.get("group") != "?"}, rules)
 
     def get(self, api: str) -> list[dict] | None:
         return self.augments.get(api)

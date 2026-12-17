@@ -21,9 +21,6 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Iterable, Protocol, runtime_checkable
 
-# Placement trung binh cua mot augment ngau nhien trong lobby 8 nguoi.
-NEUTRAL_PLACEMENT = 4.5
-
 
 def is_fabricated(source: str) -> bool:
     """Nguon co chu MOCK la du lieu gia TU KHAI BAO.
@@ -266,6 +263,9 @@ class ExpertTierListProvider:
         row = self._rows.get(api_name)
         if row is not None:
             return row
+        # CDragon goi ban goc la `XMinus` (DA_PandorasItemsIIMinus), TFT Academy xep duoi ten `X` (audit B2).
+        if api_name.endswith("Minus") and (row := self._rows.get(api_name[: -len("Minus")])) is not None:
+            return replace(row, api_name=api_name)
         return self._inherit_from_base(api_name)
 
     def _inherit_from_base(self, api_name: str) -> AugmentStats | None:
