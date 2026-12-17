@@ -74,6 +74,9 @@ function slotText(apis) {
 }
 
 function slotApis(text) {
+  // Ten co dau phay ("Một, Hai, Ba", "Trẻ, Khỏe & Tự Do"): khop nguyen ten truoc, khong thi moi tach theo ","
+  const whole = VI2API.get(norm(text));
+  if (whole) return [...whole];
   const out = [];
   for (const part of String(text).split(",").map((x) => x.trim()).filter(Boolean)) {
     if (part.startsWith("DA_")) { out.push(part); continue; }
@@ -333,15 +336,22 @@ function acPick(v) {
   inp.value = v;
   inp.dispatchEvent(new Event("change", { bubbles: true }));
 }
-document.addEventListener("focusin", (e) => {
+// Bam vao o KHONG tu bung danh sach (danh sach dai che o ben duoi, bam o ke tiep lai trung mot ten).
+// Hien khi go; muon xem ca danh sach thi phim xuong hoac nhay dup.
+document.addEventListener("dblclick", (e) => {
   const inp = e.target;
-  if (!(inp instanceof HTMLInputElement) || !inp.getAttribute("list")) return;
-  // O da co ten dung -> hien CA danh sach de doi; o trong / dang sai -> loc theo chu dang co
-  acShow(inp, acSource(inp)?.includes(inp.value));
+  if (inp instanceof HTMLInputElement && inp.getAttribute("list")) acShow(inp, true);
 });
 document.addEventListener("input", (e) => { if (e.target === AC.inp || e.target.getAttribute?.("list")) acShow(e.target); });
 document.addEventListener("keydown", (e) => {
-  if (!AC.inp || e.target !== AC.inp || AC.box.style.display === "none") return;
+  const t = e.target;
+  if (e.key === "ArrowDown" && t instanceof HTMLInputElement && t.getAttribute("list")
+      && (t !== AC.inp || !AC.box || AC.box.style.display === "none")) {
+    e.preventDefault();
+    acShow(t, true);
+    return;
+  }
+  if (!AC.inp || t !== AC.inp || AC.box.style.display === "none") return;
   if (e.key === "ArrowDown" || e.key === "ArrowUp") {
     e.preventDefault();
     const n = AC.items.length;
@@ -354,7 +364,12 @@ document.addEventListener("keydown", (e) => {
     acHide();
   }
 });
-document.addEventListener("focusout", (e) => { if (e.target === AC.inp) setTimeout(acHide, 120); });
+// Chi dong neu danh sach van thuoc DUNG o vua roi: chuyen sang o khac thi hen gio cu khong duoc dong (va xoa) danh sach cua o moi.
+document.addEventListener("focusout", (e) => {
+  const left = e.target;
+  if (left !== AC.inp) return;
+  setTimeout(() => { if (AC.inp === left && document.activeElement !== left) acHide(); }, 120);
+});
 
 (async () => {
   STATE = await (await fetch("api/state")).json();
