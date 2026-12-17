@@ -6,7 +6,7 @@
 > Kế hoạch hiện hành và việc tồn đọng giữa các phiên:
 > [`local_docs/next-steps.md`](local_docs/next-steps.md).
 >
-> Cập nhật: **2026-12-02** · 1248 test xanh. Mục 1–13 và "Dự kiến triển khai"
+> Cập nhật: **2026-12-17** · 2046 test xanh (+ 11 test JS ở `tests/js`). Mục 1–13 và "Dự kiến triển khai"
 > viết lúc 2026-09-07, giữ làm lịch sử.
 
 ---
@@ -51,7 +51,13 @@
 | 11-13 → 11-14 | `fbb019c`…`a14b64a` | Duyệt lại 18.6, `econ_type`, nhãn hướng; gợi ý theo hướng (mục 16); đọc lõi đã chọn 15/15 (mục 17); hiện gợi ý theo hướng (mục 18); SPEC v4 |
 | 11-14 → 11-16 | `c58e68d`…`9edabfb` | Vỏ live `run_live.py` (mục 19); màn chọn lõi đóng theo dấu hiệu, lõi Vận Mệnh (mục 20); live mặc định hybrid, đo indra-ocr 222/2/1 → loại (mục 21); log gắn nguồn + `tools/live_latency_report.py` |
 | 12-01 | `2bfa3e2`…`35e4346` | 3 ván live trên máy test, không dính Vanguard; chỉ OCR dải tiêu đề thẻ, đọc tộc/hệ một lần mỗi màn, chốt thẻ khi tiêu đề đọc giống nhau hai khung (mục 22) |
-| 12-02 | `9af1b00`…HEAD | Đọc bảng tộc/hệ theo dòng (ổn định 57% → 99%); chốt thẻ nhiều bậc từ tiêu đề theo vòng chào + bậc hiếm (65/74 không phải OCR cả thẻ); metric bắt reroll tính cả lần đọc sớm hơn nhãn (mục 23) |
+| 12-02 | `9af1b00`…`f78a4f4` | Đọc bảng tộc/hệ theo dòng (ổn định 57% → 99%); chốt thẻ nhiều bậc từ tiêu đề theo vòng chào + bậc hiếm (65/74 không phải OCR cả thẻ); metric bắt reroll tính cả lần đọc sớm hơn nhãn (mục 23) |
+| 12-03 → 12-04 | `ac621b8`…`d8a2e9c` | UI overlay/replay P0–P7 (giao diện sáng/tối); nhãn thẻ theo bản chất lõi (Fast 9 / Fast 8/9 / Reroll) |
+| 12-08 → 12-10 | `154fb2d`…`b63358f` | Thiếu tiền theo hướng thay hướng `$`; form chuyên gia; nhãn `maris_01-08`; **replay web** thay PyQt làm bề mặt demo |
+| 12-12 → 12-13 | `a0984f7`…`bb12cb5` | ItemFit chấm phần lệch khỏi đồ điển hình; **chỉ số chốt trước + chặn held-out** (`90a6449`); dev 27 màn; câu lý do tiếng Việt; luật Fast 9 theo nhịp |
+| 12-14 → 12-16 | `8d98aa0`…`e52daa3` | Câu lý do theo kind + cổng tất định; thử Gemini diễn đạt (replay); ma trận kind × lõi; nhịp lên cấp theo hướng; audit chấm điểm câu 1–10; trang duyệt số lượng đồ |
+| 12-17 | `d2d1e5b`…`84a906a` | Bảng tier 18.3 dựng từ Wayback; `item_fit` đọc bảng số lượng đồ đã duyệt |
+| 12-17 | `c3e7f5b`…`5031870` | **Audit code trước đóng băng**: Tinh Linh Hoàn Tiền bỏ nhãn `trait` (dev bật 19 → **18/27**); lỗ đọc thiếu cấp/vàng; overlay bền hơn (stage bỏ phiếu); snapshot CDragon Set 18 vào git; câu mẫu ngắn (audit offline, tiếng/dòng 21,3 → 16,4), Gemini viết câu tắt; live đọc thẻ mặc định OCR; nhãn 6 ván held-out cũ (held-out đủ 19 ván / 57 màn, chưa chấm); admin hub khoá ghi + UI/UX + test JS; replay ẩn khớp/lệch cho held-out. Báo cáo: `local_docs/audit-code-2026-12-17.md`, `local_docs/admin-hub-audit-2026-12-17.md` |
 
 ---
 

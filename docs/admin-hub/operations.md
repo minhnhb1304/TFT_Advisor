@@ -42,6 +42,13 @@ reason: "Patch 18.6 là bản cuối của đồ án; ..."
 - **Mở khoá** chỉ có hiệu lực sau khi khởi động lại hub (hub đọc trạng thái khoá lúc khởi động). Sửa file khi hub đang chạy thì hub vẫn khoá và báo "khởi động lại để có hiệu lực".
 - **Khoá lại** có hiệu lực ngay, không cần khởi động lại.
 
+## Lưu ở các trang duyệt (từ 2026-12-17)
+
+- Khi đóng băng, 5 trang ghi **dữ liệu tri thức** (đặc trưng lõi, nhãn hướng, đồ core, số lượng đồ, kind câu) từ chối lưu (423), header hiện huy hiệu "Đã khoá ghi" và nút Lưu tắt.
+- Nhãn playtest vẫn lưu được để gắn nhãn; **nhãn held-out bị khoá** khi đã có `data/eval/heldout_scored.json` (do `scripts/eval_plan_advice.py --heldout --freeze-ok` ghi sau lần chấm). Cùng file này mở khoá phần khớp/lệch của replay cho video held-out.
+- Nút "Chạy" ở tab Đánh giá ghi vào `data/eval/runs/hub/`, không lẫn với bản ghi chốt.
+- Trường không áp được vào engine thì chỉ xem (vd `board_condition`, `trait_affinity`), hoặc server từ chối khi lưu.
+
 ## Quy trình cập nhật thật (khi có lý do)
 
 1. Commit hết thay đổi trong `data/`.

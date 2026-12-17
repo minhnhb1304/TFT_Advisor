@@ -52,6 +52,8 @@ Test **chạy hoàn toàn offline** — không test nào chạm mạng. Nguyên 
 ngoài đều có fixture trong `tests/fixtures/`. Dữ liệu CommunityDragon Set 18 (`data/cdragon_cache/`, ~50 MB)
 được commit làm snapshot: CDragon `/latest` đã sang set mới nên tải lại sẽ không còn Set 18.
 
+Test giao diện các trang duyệt của admin hub (puppeteer, chạy trên bản sao dữ liệu tạm) nằm riêng ở `tests/js/`: `cd tests/js && npm install && npm test` (cần Node). `pytest` tự bỏ qua phần này khi máy không có Node.
+
 ---
 
 ## Trạng thái hiện tại
