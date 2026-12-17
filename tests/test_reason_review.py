@@ -59,10 +59,10 @@ def test_state_lists_unlocked_kinds_xn_first_and_payoff_rows(feature):
 
 def test_save_roundtrip_and_text_change_makes_sample_stale(feature):
     sid = sample()["id"]
-    out = feature.save({"reviews": {sid: {"status": "ok"}}, "payoff": {"B": {"status": "wrong", "payoff": "later"}}})
+    out = feature.save({"reviews": {sid: {"status": "ok"}}, "payoff": {"B": {"status": "wrong", "note": "sai kiểu"}}})
     assert out["ok"], out
     data = json.loads(feature.review_path.read_text(encoding="utf-8"))
-    assert data["reviews"][sid]["hash"] == sample()["hash"] and data["payoff"]["B"]["payoff"] == "later"
+    assert data["reviews"][sid]["hash"] == sample()["hash"] and data["payoff"]["B"]["note"] == "sai kiểu"
     assert feature.summary() == {"done": 1, "total": 2, "unit": "mẫu câu đã duyệt"}
     # Cau doi (ma tran sinh lai) -> mau da duyet thanh "stale", khong con tinh la da duyet.
     changed = sample(text="Lõi kinh tế mạnh, vàng về ngay giúp sớm chạm 50")
@@ -76,6 +76,11 @@ def test_save_rejects_bad_input_without_writing(feature):
     bad = [{"reviews": {"nope|x|2-1|none|chuan|none": {"status": "ok"}}},
            {"reviews": {sid: {"status": "maybe"}}},
            {"reviews": {sid: {"status": "edit", "suggestion": " "}}},
+           # Khong nhan sua cau / payoff: khong buoc nao dua chung vao engine (audit, review-edits-must-apply)
+           {"reviews": {sid: {"status": "edit", "suggestion": "câu mới"}}},
+           {"reviews": {sid: {"status": "wrong", "suggestion": "câu mới"}}},
+           {"payoff": {"B": {"status": "wrong", "payoff": "later"}}},
+           {"payoff": {"B": {"status": "ok", "when": "khi khác"}}},
            {"payoff": {"C": {"status": "ok"}}},
            {"payoff": {"B": {"status": "ok", "payoff": "soon"}}}]
     for payload in bad:
@@ -85,14 +90,18 @@ def test_save_rejects_bad_input_without_writing(feature):
 
 def test_router_serves_page_state_and_save(feature):
     router = Router()
+    router.freeze = lambda: {"frozen": False}
     router.mount("/review/reason-kinds/", feature)
     assert router.dispatch("GET", "/review/reason-kinds/").code == 200
     state = json.loads(router.dispatch("GET", "/review/reason-kinds/api/state").body)
     assert len(state["kinds"]) == 2
     sid = sample()["id"]
     reply = router.dispatch("POST", "/review/reason-kinds/api/save",
-                            json.dumps({"reviews": {sid: {"status": "edit", "suggestion": "câu mới"}}}).encode())
+                            json.dumps({"reviews": {sid: {"status": "wrong", "note": "sai cơ chế"}}}).encode())
     assert json.loads(reply.body)["ok"]
+    reply = router.dispatch("POST", "/review/reason-kinds/api/save",
+                            json.dumps({"reviews": {sid: {"status": "edit", "suggestion": "câu mới"}}}).encode())
+    assert "mẫu code" in json.loads(reply.body)["errors"][0]
 
 
 # -- ma tran khop chu hien tai -----------------------------------------------------------------

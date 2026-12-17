@@ -539,6 +539,10 @@ class ReplayWindow(QtWidgets.QMainWindow):
         self.bubble.set_choice(None)
         self.detail_panel.set_detail(None, None)
         self._refresh_review()
+        if self.choices.locked:      # held-out chua cham: ChoiceSource da giau lua chon, chi bao ly do
+            from ..eval.heldout_lock import LOCK_NOTE
+
+            self._note_analysis(LOCK_NOTE)
 
     def _judge(self, event: AdviceReady) -> ChoiceVM:
         pick = self.choices.pick_for(event.t, event.stage)

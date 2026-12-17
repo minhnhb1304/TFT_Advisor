@@ -92,3 +92,14 @@ def test_build_feature_rows_joins_review_and_desc():
     assert [r["api_name"] for r in rows] == ["A", "B"]
     assert rows[0]["desc"] == "Gain 3 gold" and rows[1]["desc"] == ""
     assert (rows[1]["verdict"], rows[1]["note"], rows[1]["source"]["kind"]) == ("wrong", "n", "llm")
+
+
+def test_build_feature_rows_adds_vietnamese_name():
+    augments = {"A": {"api_name": "A", "name": "Zeta Dice", "extraction_method": "llm:x"},
+                "B": {"api_name": "B", "name": "Alpha", "extraction_method": "llm:x"}}
+    vi = [{"apiName": "A", "isAugment": True, "name": "Xúc Xắc", "desc": "Nhận @X@ vàng", "effects": {"X": 2}}]
+    rows = build_feature_rows(augments, {}, [], lambda d, e: d.replace("@X@", str(e["X"])), vi)
+    by = {r["api_name"]: r for r in rows}
+    assert (by["A"]["name_vi"], by["A"]["desc_vi"]) == ("Xúc Xắc", "Nhận 2 vàng")
+    assert by["B"]["name_vi"] == "" and by["B"]["desc_vi"] == ""
+    assert [r["api_name"] for r in rows] == ["B", "A"]      # xep theo ten Viet (thieu thi ten Anh)

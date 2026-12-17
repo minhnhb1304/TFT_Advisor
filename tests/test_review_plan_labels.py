@@ -145,7 +145,7 @@ def test_summary_and_router_routes(feature):
     state = router.dispatch("GET", "/review/plan-labels/api/state")
     assert state.code == 200 and json.loads(state.body)["rows"]
     page = router.dispatch("GET", "/review/plan-labels/")
-    assert page.code == 200 and b'fetch("api/state")' in page.body
+    assert page.code == 200 and b'loadState("api/state"' in page.body
     bad = router.dispatch("POST", "/review/plan-labels/api/save", json.dumps({"rows": {"XP": {"penalty": 9}}}).encode())
     assert json.loads(bad.body)["ok"] is False
 

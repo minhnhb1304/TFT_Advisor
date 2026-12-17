@@ -78,3 +78,6 @@ data/live_logs/
 # Anh khung cho nhan do (tai tao duoc bang scripts/review_item_labels.py build)
 data/eval/items/frames/
 data/eval/level_timeline_cache/
+
+# Test trinh duyet admin hub (tests/js): npm install tai cho
+tests/js/node_modules/

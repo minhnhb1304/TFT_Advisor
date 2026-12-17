@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Duyệt bảng core</title>
 <link rel="stylesheet" href="/_hub/tokens.css">
-<script>if (location.pathname.startsWith("/review/")) document.documentElement.classList.add("in-hub");</script>
+<script src="/_hub/page.js"></script>
+<script src="/_hub/autocomplete.js"></script>
+<script src="/_hub/lock.js" defer></script>
 <style>
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 var(--font); }
@@ -16,7 +18,8 @@
            padding:4px 10px; cursor:pointer; font:inherit; }
   button:hover { border-color:var(--accent); }
   button.primary { background:var(--c-primary-strong); border-color:var(--c-primary-strong); color:#fff; }
-  button.small { padding:1px 6px; font-size:12px; }
+  button.small { padding:1px 6px; font-size:12px; min-height:28px; }
+  select { border-color:var(--c-border-strong); }
   main { padding:16px; max-width:1300px; margin:0 auto; }
   .help { color:var(--dim); font-size:13px; margin:0 0 12px; }
   .champ { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; margin-bottom:14px; }
@@ -33,10 +36,10 @@
   .set { display:flex; gap:6px; align-items:center; flex-wrap:wrap; padding:4px 6px; border:1px dashed var(--line); border-radius:6px; margin-bottom:4px; }
   .chip { display:inline-flex; align-items:center; gap:3px; background:var(--c-header); border:1px solid var(--line); border-radius:6px; padding:1px 4px 1px 1px; font-size:12px; }
   .chip img, .ev img { width:26px; height:26px; vertical-align:middle; border-radius:3px; }
-  .chip .x { cursor:pointer; color:var(--bad); padding:0 2px; }
+  .chip .x { cursor:pointer; color:var(--bad); padding:0 4px; min-width:24px; min-height:24px; display:inline-flex; align-items:center; justify-content:center; }
   .sup { font-size:12px; color:var(--dim); }
-  input[list] { width:170px; background:var(--c-header); color:var(--text); border:1px solid var(--line); border-radius:4px; padding:2px 6px; font-size:12px; }
-  textarea { width:100%; background:var(--c-header); color:var(--text); border:1px solid var(--line); border-radius:4px; padding:4px 6px; font:inherit; font-size:13px; }
+  input[data-ac] { width:170px; min-height:26px; background:var(--c-header); color:var(--text); border:1px solid var(--c-border-strong); border-radius:4px; padding:2px 6px; font-size:12px; }
+  textarea { width:100%; background:var(--c-header); color:var(--text); border:1px solid var(--c-border-strong); border-radius:4px; padding:4px 6px; font:inherit; font-size:13px; }
   .ev { font-size:12px; border-top:1px dashed var(--line); padding:4px 0; display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
   .ev .t { min-width:200px; }
   .ev.retired { opacity:.6; }
@@ -58,7 +61,7 @@
     <option value="all">Tất cả</option>
   </select>
   <button class="primary" id="save">Lưu (Ctrl+S)</button>
-  <span id="status" class="dim"></span>
+  <span id="status" class="dim" role="status" aria-live="polite"></span>
 </header>
 <main>
   <p class="help">
@@ -67,11 +70,12 @@
     Sửa bộ: bấm × để bỏ món, gõ tên món để thêm, "+ bộ" để thêm bộ thay thế (carry chỉ cần đủ MỘT bộ).
     Xong thì tích <b>Đã duyệt</b>. Lưu ghi phần khác máy sinh vào <code id="path"></code> rồi sinh lại bảng.
   </p>
-  <datalist id="itemlist"></datalist>
   <div id="list"></div>
 </main>
 <script>
 let S = null, edits = {}, dirty = false;
+const DRAFT = HubPage.draft();
+HubPage.trackDirty(() => dirty);
 const ROLE_VI = {carry: "Carry chính", secondary: "Carry phụ"};
 const short = a => (a || "").replace(/^DA_18_|^DA_|18(_\w+)?$/g, "");
 const item = api => S.itemByApi[api] || {api, vi: short(api), en: "", icon: ""};
@@ -80,14 +84,15 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const icon = api => { const it = item(api); return it.icon ? `<img src="file/${it.icon}" title="${esc(it.vi)} · ${esc(it.en)}">` : ""; };
 
 async function load() {
-  S = await (await fetch("api/state")).json();
+  S = await HubPage.loadState("api/state", { clear: ["#list"] });
+  if (!S) return;
   S.itemByApi = Object.fromEntries(S.items.map(o => [o.api, o]));
   S.byLabel = {};
-  const dl = document.getElementById("itemlist");
+  S.labels = [];
   for (const o of S.items) {
     const label = `${o.vi} (${o.en})`;
     S.byLabel[label] = o.api;
-    dl.insertAdjacentHTML("beforeend", `<option value="${esc(label)}">`);
+    S.labels.push(label);
   }
   document.getElementById("path").textContent = S.path;
   const champs = new Set(Object.keys(S.generated));
@@ -103,7 +108,14 @@ async function load() {
     };
   }
   render();
+  HubPage.offerDraft(d => {
+    for (const [api, e] of Object.entries(d || {})) if (edits[api]) edits[api] = e;
+    render(); touch();
+    HubPage.status("#status", "dirty", "đã khôi phục nháp — bấm Lưu để ghi");
+  });
 }
+// O them mon: goi y dung chung (go khong dau van loc duoc), ten "Việt (Anh)"
+HubAutocomplete.register("itemlist", () => (S ? S.labels : []));
 
 function evidence(api) {
   return S.comps.filter(c => c.units[api]).map(c => ({c, u: c.units[api]}))
@@ -133,9 +145,9 @@ function flags(api) {
 }
 
 function setHtml(api, role, i, s) {
-  const chips = s.items.map((a, k) => `<span class="chip">${icon(a)}${esc(item(a).vi)}<span class="x" data-act="rm" data-api="${api}" data-role="${role}" data-i="${i}" data-k="${k}">×</span></span>`).join("");
+  const chips = s.items.map((a, k) => `<span class="chip">${icon(a)}${esc(item(a).vi)}<span class="x" role="button" tabindex="0" aria-label="Bỏ ${esc(item(a).vi)}" data-act="rm" data-api="${api}" data-role="${role}" data-i="${i}" data-k="${k}">×</span></span>`).join("");
   return `<div class="set">${chips}
-    <input list="itemlist" placeholder="+ món…" data-act="add" data-api="${api}" data-role="${role}" data-i="${i}">
+    <input data-ac="itemlist" placeholder="+ món…" aria-label="Thêm món vào bộ" data-act="add" data-api="${api}" data-role="${role}" data-i="${i}">
     ${s.comps != null ? `<span class="sup">(${s.comps} comp)</span>` : `<span class="sup">(bạn sửa)</span>`}
     ${s.damage ? `<span class="tag">${s.damage}</span>` : ""}
     <button class="small" data-act="rmset" data-api="${api}" data-role="${role}" data-i="${i}">xoá bộ</button></div>`;
@@ -153,14 +165,14 @@ function card(api) {
       ${u.items.map(a => `<span class="${S.tank_items.includes(a) ? "tank" : ""}">${icon(a)}</span>`).join("")}</div>`).join("");
   return `<div class="champ ${e.verified ? "verified" : ""} ${changed ? "changed" : ""}" id="c-${api}">
     <h3>${esc(name(api))} <span class="dim">${esc(api)} · ${g.cost ? g.cost + " vàng" : ""}</span>
-      <select data-act="dmg" data-api="${api}">
+      <select data-act="dmg" data-api="${api}" aria-label="Kiểu sát thương">
         ${[["", "? chưa rõ"], ["AD", "AD"], ["AP", "AP"], ["adaptive", "Thích Ứng (theo đồ)"]].map(([v, t]) => `<option value="${v}" ${(e.damage || "") === v ? "selected" : ""}>${t}</option>`).join("")}
       </select>
       <span class="dim">máy: ${g.damage === "adaptive" ? "Thích Ứng" : (g.damage || "?")}</span>
       ${fl}
       <label style="margin-left:auto"><input type="checkbox" data-act="ver" data-api="${api}" ${e.verified ? "checked" : ""}> Đã duyệt</label></h3>
     <div class="grid"><div>${roles}
-      <textarea rows="2" placeholder="Ghi chú / lý do (tuỳ chọn)" data-act="note" data-api="${api}">${esc(e.note)}</textarea></div>
+      <textarea rows="2" placeholder="Ghi chú / lý do (tuỳ chọn)" aria-label="Ghi chú" data-act="note" data-api="${api}">${esc(e.note)}</textarea></div>
       <div><div class="dim">Bằng chứng TFT Academy (viền xanh = đồ tank):</div>${ev || `<div class="dim">không có comp</div>`}</div></div></div>`;
 }
 
@@ -174,7 +186,7 @@ function render() {
   document.getElementById("progress").textContent = `${v}/${apis.length} tướng đã duyệt · đang hiện ${shown.length}`;
 }
 
-function touch() { dirty = true; document.getElementById("status").textContent = "chưa lưu"; }
+function touch() { dirty = true; HubPage.status("#status", "dirty", "chưa lưu"); }
 
 document.addEventListener("click", ev => {
   const t = ev.target, act = t.dataset.act; if (!act) return;
@@ -209,15 +221,20 @@ document.getElementById("filter").addEventListener("change", render);
 async function save() {
   const champions = {};
   for (const api of Object.keys(edits)) { const d = diff(api); if (Object.keys(d).length) champions[api] = d; }
-  document.getElementById("status").textContent = "đang lưu…";
-  const res = await (await fetch("api/save", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({champions})})).json();
-  const st = document.getElementById("status");
-  if (res.ok) { dirty = false; st.textContent = res.message; st.className = "dim"; }
-  else { st.innerHTML = `<span class="err">${res.errors.map(esc).join("<br>")}</span>`; }
+  if (!S) return;
+  HubPage.status("#status", "busy", "đang lưu…");
+  const res = await HubPage.postJson("api/save", {champions});
+  if (res.ok) { dirty = false; DRAFT.clear(); HubPage.status("#status", "ok", res.message); }
+  else {
+    if (dirty) DRAFT.save(edits);
+    HubPage.status("#status", "bad", "CHƯA LƯU" + (dirty ? " (đã giữ nháp)" : "") + ": " + res.errors.join(" · "));
+  }
 }
-document.getElementById("save").addEventListener("click", save);
-document.addEventListener("keydown", ev => { if ((ev.ctrlKey || ev.metaKey) && ev.key === "s") { ev.preventDefault(); save(); } });
-window.addEventListener("beforeunload", ev => { if (dirty) { ev.preventDefault(); ev.returnValue = ""; } });
+HubPage.bindSave(save);
+// "×" bo mon la span: Enter/Space cung bam duoc
+document.addEventListener("keydown", ev => {
+  if ((ev.key === "Enter" || ev.key === " ") && ev.target.matches && ev.target.matches(".chip .x")) { ev.preventDefault(); ev.target.click(); }
+});
 load();
 </script>
 </body>

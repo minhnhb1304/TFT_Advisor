@@ -106,6 +106,7 @@ def save(champions: dict) -> str:
 
 class CoreItemsFeature(Feature):
     name = "core-items"
+    knowledge = True
     title = "Bảng đồ core"
     page = PAGE
 

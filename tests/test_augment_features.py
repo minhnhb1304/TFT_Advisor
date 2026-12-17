@@ -783,3 +783,22 @@ def test_apply_manual_review_writes_only_auditable_fields() -> None:
     assert out["augments"]["DA_C"] == payload["augments"]["DA_C"]
     assert report["skipped_unsure"] == ["DA_B"] and not report["invalid"]
     assert apply_review(out, reviews)[1]["applied"] == {}
+
+
+def test_apply_manual_review_keeps_audited_combo_only_categories() -> None:
+    """Tinh Linh Hoan Tien (2026-12-17): categories da audit tay bo `trait`, trait_affinity chi la combo
+    -> ap ban duyet khong ep lai `trait` (cung ngoai le voi check_feature), nen khong doi gi."""
+    from scripts.apply_manual_review import apply_review
+
+    row = AugmentFeature(api_name="DA_W", name="W", tier=1, category="econ", categories=["econ"], econ_value=1,
+                         trait_affinity=["DA_18_Blossom"],
+                         extraction_method="manual-audit:categories,tempo (from llm:m)").to_dict()
+    assert check_feature(AugmentFeature(**row)) == []
+    payload = {"augments": {"DA_W": row}}
+    reviews = {"DA_W": {"verdict": "ok", "original": {"categories": ["econ"], "trait_affinity": ["DA_18_Blossom"]}}}
+    out, report = apply_review(payload, reviews)
+    assert out == payload and report["applied"] == {} and report["forced"] == {}
+    # Chua audit categories thi van ep `trait` nhu cu
+    plain = {**row, "extraction_method": "llm:m"}
+    _, report = apply_review({"augments": {"DA_W": plain}}, reviews)
+    assert report["forced"] == {"DA_W": ["trait"]}

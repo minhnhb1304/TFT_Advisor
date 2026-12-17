@@ -30,7 +30,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 from pathlib import Path
 import sys
 
@@ -59,10 +58,11 @@ from src.eval.playtest_labels import PlaytestLabels, load, route_at  # noqa: E40
 from src.game_state.models import GameState  # noqa: E402
 from src.replay.bands import load_thresholds  # noqa: E402
 from src.replay.viewmodel import MARK_PLANS  # noqa: E402
+from src.utils.paths import video_dir  # noqa: E402
 from src.utils.settings import Settings  # noqa: E402
 
 # Thu muc video goc (khong nam trong repo); may khac dat TFT_VIDEO_DIR (audit C4).
-VIDEO_DIR = Path(os.environ.get("TFT_VIDEO_DIR", r"D:\workspace\tft_record"))
+VIDEO_DIR = video_dir()
 
 
 def state_of(screen, held: list[str]) -> GameState:
@@ -413,6 +413,11 @@ def main(argv: list[str] | None = None) -> int:
     out = runs / f"advice_{now.strftime('%Y%m%dT%H%M%SZ')}.json"
     out.write_text(json.dumps(record, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     print(f"\nĐã ghi {out}")
+    if args.heldout:
+        # Dau "held-out da cham": trang duyet playtest tu choi sua nhan held-out tu day.
+        from src.eval.dataset_split import HELDOUT_MARKER, mark_heldout_scored  # noqa: PLC0415
+        mark_heldout_scored([p.stem for p in paths], str(out), record["created_utc"], ROOT / HELDOUT_MARKER)
+        print(f"Đã ghi dấu held-out đã chấm: {HELDOUT_MARKER} (nhãn held-out khoá trên trang duyệt)")
     return 0
 
 

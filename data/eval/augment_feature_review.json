@@ -550,7 +550,7 @@
         ],
         "carry_type": "none",
         "frontline": false,
-        "tempo": "immediate",
+        "tempo": "scaling",
         "econ_value": 3,
         "trait_affinity": [],
         "item_grants": [],
@@ -2572,7 +2572,7 @@
         "carry_type": "none",
         "frontline": false,
         "tempo": "immediate",
-        "econ_value": 3,
+        "econ_value": 1,
         "trait_affinity": [],
         "item_grants": [],
         "board_condition": null,
@@ -2581,8 +2581,7 @@
         ]
       },
       "extraction_method": "llm:gemini-3.5-flash-lite",
-      "updated_at": "2026-10-10T17:25:37+00:00",
-      "fix": {}
+      "updated_at": "2026-10-10T17:25:37+00:00"
     },
     "DA_GoldDestinyPlus": {
       "verdict": "wrong",
@@ -2595,7 +2594,7 @@
         "carry_type": "none",
         "frontline": false,
         "tempo": "immediate",
-        "econ_value": 3,
+        "econ_value": 1,
         "trait_affinity": [],
         "item_grants": [],
         "board_condition": null,
@@ -2604,8 +2603,7 @@
         ]
       },
       "extraction_method": "llm:gemini-3.5-flash-lite",
-      "updated_at": "2026-10-10T17:26:12+00:00",
-      "fix": {}
+      "updated_at": "2026-10-10T17:26:12+00:00"
     },
     "DA_GoldenGamble": {
       "verdict": "wrong",
@@ -3308,7 +3306,7 @@
         "categories": [
           "combat"
         ],
-        "carry_type": "AD",
+        "carry_type": "both",
         "frontline": false,
         "tempo": "immediate",
         "econ_value": 0,
@@ -3321,10 +3319,7 @@
         ]
       },
       "extraction_method": "deterministic-v2",
-      "updated_at": "2026-10-06T09:42:10+00:00",
-      "fix": {
-        "carry_type": "AP"
-      }
+      "updated_at": "2026-10-06T09:42:10+00:00"
     },
     "DA_KickStart": {
       "verdict": "wrong",
@@ -3734,7 +3729,7 @@
         "categories": [
           "trait"
         ],
-        "carry_type": "AP",
+        "carry_type": "none",
         "frontline": false,
         "tempo": "immediate",
         "econ_value": 0,
@@ -4243,38 +4238,6 @@
         ]
       }
     },
-    "DA_PandorasItemsII": {
-      "verdict": "wrong",
-      "note": "- trang bị trên hàng chờ biến đổi ngẫu nhiên thành trang bị khác cùng bậc => nên chọn nếu đồ xấu, cần tìm những đồ đẹp hơn\n- trang bị trên hàng chờ biến đổi ngẫu nhiên thành trang bị khác cùng bậc => không nên chọn nếu đã lắp những đồ đẹp, khi này lõi sẽ ít giá trị đi",
-      "original": {
-        "category": "item",
-        "categories": [
-          "item"
-        ],
-        "carry_type": "none",
-        "frontline": false,
-        "tempo": "immediate",
-        "econ_value": 0,
-        "trait_affinity": [],
-        "item_grants": [
-          "AnyComponent"
-        ],
-        "board_condition": null,
-        "offer_rounds": [
-          "2-1",
-          "3-2",
-          "4-2"
-        ]
-      },
-      "extraction_method": "deterministic-v2",
-      "updated_at": "2026-10-11T16:47:33+00:00",
-      "fix": {
-        "categories": [
-          "item",
-          "utility"
-        ]
-      }
-    },
     "DA_PandorasItemsIII": {
       "verdict": "wrong",
       "note": "- trang bị trên hàng chờ biến đổi ngẫu nhiên thành trang bị khác cùng bậc => nên chọn nếu đồ xấu, cần tìm những đồ đẹp hơn\n- trang bị trên hàng chờ biến đổi ngẫu nhiên thành trang bị khác cùng bậc => không nên chọn nếu đã lắp những đồ đẹp, khi này lõi sẽ ít giá trị đi",
@@ -4468,7 +4431,7 @@
         "carry_type": "none",
         "frontline": false,
         "tempo": "immediate",
-        "econ_value": 3,
+        "econ_value": 1,
         "trait_affinity": [],
         "item_grants": [],
         "board_condition": null,
@@ -4477,10 +4440,7 @@
         ]
       },
       "extraction_method": "llm:gemini-3.5-flash-lite",
-      "updated_at": "2026-11-13T06:11:51+00:00",
-      "fix": {
-        "econ_value": 2
-      }
+      "updated_at": "2026-11-13T06:11:51+00:00"
     },
     "DA_PrismaticDestinyPlus": {
       "verdict": "ok",
@@ -4493,7 +4453,7 @@
         "carry_type": "none",
         "frontline": false,
         "tempo": "immediate",
-        "econ_value": 3,
+        "econ_value": 1,
         "trait_affinity": [],
         "item_grants": [],
         "board_condition": null,
@@ -4981,10 +4941,7 @@
         ]
       },
       "extraction_method": "manual-audit:econ_value (from llm:gemini-3.5-flash-lite)",
-      "updated_at": "2026-10-11T17:06:31+00:00",
-      "fix": {
-        "econ_value": 2
-      }
+      "updated_at": "2026-10-11T17:06:31+00:00"
     },
     "DA_SilverDestinyPlus": {
       "verdict": "wrong",
@@ -5006,10 +4963,7 @@
         ]
       },
       "extraction_method": "manual-audit:econ_value (from llm:gemini-3.5-flash-lite)",
-      "updated_at": "2026-10-11T17:06:33+00:00",
-      "fix": {
-        "econ_value": 2
-      }
+      "updated_at": "2026-10-11T17:06:33+00:00"
     },
     "DA_SilverDestinyPlusPlus": {
       "verdict": "wrong",
@@ -5022,7 +4976,7 @@
         "carry_type": "none",
         "frontline": false,
         "tempo": "immediate",
-        "econ_value": 1,
+        "econ_value": 2,
         "trait_affinity": [],
         "item_grants": [],
         "board_condition": null,
@@ -5031,10 +4985,7 @@
         ]
       },
       "extraction_method": "manual-audit:econ_value (from deterministic-v2)",
-      "updated_at": "2026-10-11T17:06:43+00:00",
-      "fix": {
-        "econ_value": 3
-      }
+      "updated_at": "2026-10-11T17:06:43+00:00"
     },
     "DA_SilverSpoon": {
       "verdict": "wrong",
@@ -6374,9 +6325,11 @@
         "frontline": false,
         "tempo": "immediate",
         "econ_value": 3,
-        "trait_affinity": [],
+        "trait_affinity": [
+          "DA_18_Blossom"
+        ],
         "item_grants": [],
-        "board_condition": null,
+        "board_condition": "can unit thuoc trait: DA_18_Blossom",
         "offer_rounds": [
           "3-2"
         ]
@@ -6399,9 +6352,11 @@
         "frontline": false,
         "tempo": "immediate",
         "econ_value": 3,
-        "trait_affinity": [],
+        "trait_affinity": [
+          "DA_18_Blossom"
+        ],
         "item_grants": [],
-        "board_condition": null,
+        "board_condition": "can unit thuoc trait: DA_18_Blossom",
         "offer_rounds": [
           "4-2"
         ]

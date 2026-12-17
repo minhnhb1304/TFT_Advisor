@@ -2,8 +2,11 @@
 <html lang="vi">
 <meta charset="utf-8">
 <title>Xem lại nhãn playtest</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/_hub/tokens.css">
-<script>if (location.pathname.startsWith("/review/")) document.documentElement.classList.add("in-hub");</script>
+<script src="/_hub/page.js"></script>
+<script src="/_hub/autocomplete.js"></script>
+<script src="/_hub/lock.js" defer></script>
 <style>
   body { margin: 0; background: var(--c-bg); color: var(--c-fg); font: 14px/1.5 var(--font); }
   header { position: sticky; top: 0; z-index: 5; background: var(--c-header); border-bottom: 1px solid var(--c-border);
@@ -15,26 +18,23 @@
   .body { padding: 12px; }
   .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 10px; }
   label { display: block; font-size: 12px; color: var(--c-fg-dim); margin-bottom: 2px; }
-  input, select, textarea { background: var(--c-header); color: var(--c-fg); border: 1px solid var(--c-border);
+  input, select, textarea { background: var(--c-header); color: var(--c-fg); border: 1px solid var(--c-border-strong);
     border-radius: 4px; padding: 5px 7px; font: inherit; }
   input.num { width: 84px; }
   input.name { width: 260px; }
-  #ac { position: absolute; z-index: 50; max-height: 300px; overflow-y: auto; background: var(--c-surface);
-        border: 1px solid var(--c-border); border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
-  #ac .ac-row { padding: 4px 10px; cursor: pointer; white-space: nowrap; }
-  #ac .ac-row.on, #ac .ac-row:hover { background: var(--c-muted); }
   .offer { border-top: 1px dashed var(--c-border); padding: 10px 0; display: flex; gap: 14px; }
   .offer img { width: 300px; border-radius: 4px; border: 1px solid var(--c-border); cursor: zoom-in; }
   .offer .fields { flex: 1; min-width: 320px; }
   .warn { color: #B45309; font-size: 12px; }
-  .ocr { color: var(--c-fg-dim); font-size: 11px; white-space: pre-wrap; margin-top: 6px; max-height: 64px; overflow: auto; }
+  .ocr { color: var(--c-fg-dim); font-size: 11px; margin-top: 6px; }
+  .ocr summary { font-size: 12px; min-height: 24px; display: inline-flex; align-items: center; }
+  .ocr div { white-space: pre-wrap; max-height: 64px; overflow: auto; }
   button { background: var(--c-muted); color: var(--c-fg); border: 1px solid var(--c-border); border-radius: 4px;
            padding: 6px 10px; font: inherit; cursor: pointer; }
   button:hover { background: var(--c-primary-strong); color: #fff; }
   button.ghost { background: transparent; }
-  #status { font-size: 13px; }
+  button.primary { background: var(--c-primary-strong); border-color: var(--c-primary-strong); color: #fff; }
   #errors { color: #DC2626; font-size: 12px; white-space: pre-wrap; }
-  .ok { color: #15803D; }
   .traits { border-top: 1px dashed var(--c-border); padding: 10px 0; display: flex; gap: 14px; }
   .traits img { width: 238px; border-radius: 4px; border: 1px solid var(--c-border); }
   .traits .trow { display: flex; gap: 6px; margin-bottom: 4px; }
@@ -47,22 +47,23 @@
 <header>
   <h1 id="title">Đang tải…</h1>
   <span id="game"></span>
-  <button id="save">Lưu</button>
+  <button class="primary" id="save">Lưu (Ctrl+S)</button>
   <span id="status"></span>
 </header>
 <main>
   <div id="errors"></div>
   <div id="screens"></div>
 </main>
-<datalist id="augments"></datalist>
-<datalist id="traits"></datalist>
 
 <script>
 const $ = (sel, root = document) => root.querySelector(sel);
-let STATE = null, API2VI = new Map(), VI2API = new Map(), T_API2VI = new Map(), T_VI2API = new Map();
+let STATE = null, BASELINE = null, API2VI = new Map(), VI2API = new Map(), T_API2VI = new Map(), T_VI2API = new Map();
 
-const norm = (s) => String(s).normalize("NFD").replace(/\p{Mn}/gu, "")
-  .replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().trim();
+const norm = HubPage.norm, esc = HubPage.esc;
+const DRAFT = HubPage.draft();
+// Nhan o HUD (khoa JSON giu nguyen tieng Anh)
+const HUD = [["gold", "Vàng"], ["level", "Cấp"], ["xp", "Kinh nghiệm"], ["xp_needed", "KN cần lên cấp"],
+             ["hp", "Máu"], ["streak", "Chuỗi"]];
 
 function slotText(apis) {
   const names = [];
@@ -98,8 +99,8 @@ function offerNode(screen, offer, index) {
     <div class="fields">
       ${unsettled ? '<div class="warn">⚠ Thẻ chưa kịp đứng yên khi chụp — kiểm kỹ ảnh</div>' : ""}
       <div class="row">
-        <div><label>Giây</label><input class="num at" type="number" step="0.05" value="${offer.at_s}"></div>
-        <div><label>Ô vừa reroll</label><select class="reroll">
+        <div><label>Giây</label><input class="num at" type="number" step="0.05" value="${offer.at_s}" aria-label="Giây"></div>
+        <div><label>Ô vừa reroll</label><select class="reroll" aria-label="Ô vừa reroll">
           <option value="">— không —</option>
           ${[0, 1, 2].map((i) => `<option value="${i}" ${offer.rerolled_slot === i ? "selected" : ""}>ô ${i + 1}</option>`).join("")}
         </select></div>
@@ -109,9 +110,9 @@ function offerNode(screen, offer, index) {
       </div>
       <div class="row">
         ${[0, 1, 2].map((i) => `<div><label>Ô ${i + 1}</label>
-          <input class="name card" list="augments" data-slot="${i}" value="${slotText(offer.cards[i])}"></div>`).join("")}
+          <input class="name card" data-ac="augments" data-slot="${i}" aria-label="Lõi ô ${i + 1}" value="${esc(slotText(offer.cards[i]))}"></div>`).join("")}
       </div>
-      <div class="ocr">${(offer.ocr_raw || []).join("\n")}</div>
+      ${(offer.ocr_raw || []).length ? `<details class="ocr"><summary>Chữ OCR</summary><div>${esc(offer.ocr_raw.join("\n"))}</div></details>` : ""}
     </div>
   </div>`);
 
@@ -154,8 +155,8 @@ function traitsNode(screen) {
     <div class="fields">
       <label>Tộc/hệ đang hiện trên bảng (cả dòng chưa kích hoạt) — lúc offer đầu</label>
       <div class="trows">${rows.map(([api, n]) => `<div class="trow">
-        <input class="tname" list="traits" value="${T_API2VI.get(api) || api}">
-        <input class="tcount" type="number" min="1" value="${n}">
+        <input class="tname" data-ac="traits" aria-label="Tộc/hệ" value="${esc(T_API2VI.get(api) || api)}">
+        <input class="tcount" type="number" min="1" aria-label="Số tướng" value="${n}">
         <button class="ghost tdel">Xoá</button></div>`).join("")}</div>
       <div class="row" style="margin-top:6px">
         <button class="ghost tadd">Thêm dòng</button>
@@ -183,8 +184,8 @@ function traitsNode(screen) {
   node.addEventListener("change", () => { if (read()) render(); });
   node.querySelectorAll(".tdel").forEach((b) => b.onclick = () => { b.parentElement.remove(); read(); render(); });
   $(".tadd", node).onclick = () => {
-    $(".trows", node).appendChild(el(`<div class="trow"><input class="tname" list="traits">
-      <input class="tcount" type="number" min="1" value="1"><button class="ghost tdel">Xoá</button></div>`));
+    $(".trows", node).appendChild(el(`<div class="trow"><input class="tname" data-ac="traits" aria-label="Tộc/hệ">
+      <input class="tcount" type="number" min="1" aria-label="Số tướng" value="1"><button class="ghost tdel">Xoá</button></div>`));
   };
   return node;
 }
@@ -195,17 +196,17 @@ function screenNode(screen, si) {
     <h2>Màn #${si + 1} — ${screen.stage || "?"} · ${screen.open_s}s → ${screen.close_s}s · ${screen.offers.length} offer</h2>
     <div class="body">
       <div class="row">
-        <div><label>Stage</label><input class="num stage" value="${screen.stage || ""}"></div>
-        <div><label>Trạng thái</label><select class="status">
+        <div><label>Stage</label><input class="num stage" aria-label="Stage" value="${esc(screen.stage || "")}"></div>
+        <div><label>Trạng thái</label><select class="status" aria-label="Trạng thái">
           <option value="draft" ${screen.status === "draft" ? "selected" : ""}>draft (chưa kiểm)</option>
           <option value="verified" ${screen.status === "verified" ? "selected" : ""}>verified (đã kiểm)</option>
         </select></div>
-        ${["gold", "level", "xp", "xp_needed", "hp", "streak"].map((k) => `<div><label>${k}</label>
-          <input class="num hud" data-key="${k}" type="number" value="${hud[k] ?? ""}"></div>`).join("")}
+        ${HUD.map(([k, t]) => `<div><label>${t}</label>
+          <input class="num hud" data-key="${k}" type="number" aria-label="${t}" title="${k}" value="${hud[k] ?? ""}"></div>`).join("")}
       </div>
       <div class="row">
-        <div><label>Lõi đã chọn</label><input class="name picked" list="augments" value="${slotText(screen.picked ? [screen.picked] : [])}"></div>
-        <div style="flex:1"><label>Ghi chú</label><input class="notes" style="width:100%" value="${(screen.notes || "").replace(/"/g, "&quot;")}"></div>
+        <div><label>Lõi đã chọn</label><input class="name picked" data-ac="augments" aria-label="Lõi đã chọn" value="${esc(slotText(screen.picked ? [screen.picked] : []))}"></div>
+        <div style="flex:1"><label>Ghi chú</label><input class="notes" style="width:100%" aria-label="Ghi chú màn" value="${esc(screen.notes || "")}"></div>
       </div>
       <div class="tbox"></div>
       <div class="offers"></div>
@@ -238,25 +239,27 @@ function gameNode() {
   const opts = (pairs, cur) => pairs.map(([v, t]) =>
     `<option value="${v}"${v === (cur ?? "") ? " selected" : ""}>${t}</option>`).join("");
   const node = el(`<span class="row" style="margin:0">
-    <span><label>Hạng</label><input class="place num" type="number" min="1" max="8" style="width:48px" value="${L.final_placement ?? ""}"></span>
-    <span><label>Kỳ Ngộ</label><select class="enc">${opts([["", "— chưa gán —"],
+    <span><label>Hạng</label><input class="place num" type="number" min="1" max="8" style="width:48px" aria-label="Hạng" value="${L.final_placement ?? ""}"></span>
+    <span><label>Kỳ Ngộ</label><select class="enc" aria-label="Kỳ Ngộ">${opts([["", "— chưa gán —"],
       ...Object.entries(STATE.encounters)], L.encounter)}</select></span>
-    <span><label>Hướng bài</label><select class="route">${opts([["", "— chưa gán —"],
+    <span><label>Hướng bài</label><select class="route" aria-label="Hướng bài">${opts([["", "— chưa gán —"],
       ...STATE.plans.map((p) => [p, p])], plan.route)}</select></span>
-    <span><label>Carry</label><input class="carry" style="width:110px" value="${plan.carry || ""}"></span>
-    <span><label>Chốt từ</label><input class="since num" placeholder="3-2" value="${plan.since || ""}"></span>
-    <span><label>Hướng trước mốc</label><select class="before">${opts([["", "— không đổi hướng —"],
+    <span><label>Carry</label><input class="carry" style="width:110px" aria-label="Carry" value="${esc(plan.carry || "")}"></span>
+    <span><label>Chốt từ</label><input class="since num" placeholder="3-2" aria-label="Chốt từ" value="${esc(plan.since || "")}"></span>
+    <span><label>Hướng trước mốc</label><select class="before" aria-label="Hướng trước mốc">${opts([["", "— không đổi hướng —"],
       ...STATE.plans.map((p) => [p, p])], plan.before)}</select></span>
-    <span><label>Ghi chú hướng</label><input class="pnotes" style="width:200px" value="${(plan.notes || "").replace(/"/g, "&quot;")}"></span>
+    <span><label>Ghi chú hướng</label><input class="pnotes" style="width:200px" aria-label="Ghi chú hướng" value="${esc(plan.notes || "")}"></span>
   </span>`);
   node.addEventListener("change", () => {
     L.encounter = $(".enc", node).value || null;
     const place = parseInt($(".place", node).value, 10);
     L.final_placement = Number.isNaN(place) ? null : place;
-    const route = $(".route", node).value;
-    L.plan = route ? { route, carry: $(".carry", node).value.trim() || null,
+    const route = $(".route", node).value || null;
+    const plan = { route, carry: $(".carry", node).value.trim() || null,
       since: $(".since", node).value.trim() || null, notes: $(".pnotes", node).value,
-      ...($(".before", node).value ? { before: $(".before", node).value } : {}) } : null;
+      ...($(".before", node).value ? { before: $(".before", node).value } : {}) };
+    // Khong bo lang le: co Carry / Chot tu ... ma chua chon Huong bai thi van gui, server bao loi
+    L.plan = route || plan.carry || plan.since || plan.notes.trim() || plan.before ? plan : null;
   });
   return node;
 }
@@ -268,12 +271,21 @@ function render() {
   const done = STATE.labels.screens.filter((s) => s.status === "verified").length;
   const tdone = STATE.labels.screens.filter((s) => s.traits_checked).length;
   $("#title").textContent = `${STATE.labels.video} — ${done}/${STATE.labels.screens.length} màn đã kiểm · tộc/hệ ${tdone}`;
+  refreshDirty();
 }
 
-function setStatus(text, bad) {
+const isDirty = () => !!STATE && BASELINE !== null && JSON.stringify(STATE.labels) !== BASELINE;
+HubPage.trackDirty(isDirty);
+function refreshDirty() {
   const node = $("#status");
-  node.textContent = text;
-  node.className = bad ? "" : "ok";
+  if (isDirty()) HubPage.status(node, "dirty", "chưa lưu");
+  else if (node.classList.contains("dirty")) HubPage.status(node, "", "");
+}
+// Truong cap van (gameNode) khong goi render(): cap nhat "chua luu" sau moi lan sua
+document.addEventListener("change", () => setTimeout(refreshDirty, 0));
+
+function setStatus(text, bad) {
+  HubPage.status($("#status"), bad ? "bad" : "ok", text);
 }
 
 async function post(url, body) {
@@ -281,98 +293,33 @@ async function post(url, body) {
   return res.json();
 }
 
-$("#save").onclick = async () => {
-  setStatus("đang lưu…");
-  const res = await post("api/save", STATE.labels);
+async function save() {
+  if (!STATE) return;
+  HubPage.status($("#status"), "busy", "đang lưu…");
+  const sent = JSON.stringify(STATE.labels);
+  const res = await HubPage.postJson("api/save", STATE.labels);
   if (res.ok) {
+    BASELINE = sent;
+    DRAFT.clear();
     $("#errors").textContent = "";
     setStatus(`đã lưu — ${res.verified} màn verified`);
+    refreshDirty();
   } else {
-    $("#errors").textContent = "CHƯA LƯU. Sửa các lỗi sau rồi bấm Lưu lại:\n- " + res.errors.join("\n- ");
+    // Giu nhap: tai lai trang (F5) van khoi phuc duoc phan da sua
+    DRAFT.save(STATE.labels);
+    $("#errors").textContent = "CHƯA LƯU (đã giữ bản nháp trong trình duyệt). Sửa các lỗi sau rồi bấm Lưu lại:\n- " + res.errors.join("\n- ");
     setStatus("còn lỗi, chưa ghi file", true);
   }
-};
+}
+HubPage.bindSave(save);
 
-// O goi y loi / toc tu viet (thay datalist cua trinh duyet): datalist chi loc theo chu CO DAU chinh xac,
-// go khong dau ("xuc xac") khong ra gi. O day loc bang norm() (bo dau), ten bat dau bang chu go len dau.
-const AC = { box: null, inp: null, items: [], idx: -1 };
-function acSource(inp) {
-  const list = inp.getAttribute("list");
-  if (list === "augments") return STATE.options.map((o) => o.vi);
-  if (list === "traits") return (STATE.traits || []).map((t) => t.vi);
-  return null;
-}
-function acHide() { if (AC.box) AC.box.style.display = "none"; AC.inp = null; AC.idx = -1; }
-function acDraw() {
-  AC.box.innerHTML = "";
-  AC.items.forEach((v, i) => {
-    const row = document.createElement("div");
-    row.className = "ac-row" + (i === AC.idx ? " on" : "");
-    row.textContent = v;
-    row.addEventListener("mousedown", (e) => { e.preventDefault(); acPick(v); });
-    AC.box.appendChild(row);
-  });
-  const on = AC.box.children[AC.idx];
-  if (on) on.scrollIntoView({ block: "nearest" });
-}
-function acShow(inp, all = false) {
-  const src = acSource(inp);
-  if (!src || !STATE) return;
-  const q = norm(inp.value);
-  let items = all || !q ? src.slice() : src.filter((v) => norm(v).includes(q));
-  if (q && !all) items.sort((a, b) => (norm(a).startsWith(q) ? 0 : 1) - (norm(b).startsWith(q) ? 0 : 1));
-  if (!AC.box) { AC.box = document.createElement("div"); AC.box.id = "ac"; document.body.appendChild(AC.box); }
-  AC.inp = inp; AC.items = items; AC.idx = items.length ? 0 : -1;
-  if (all) AC.idx = Math.max(0, items.indexOf(inp.value));
-  const r = inp.getBoundingClientRect();
-  Object.assign(AC.box.style, { display: items.length ? "block" : "none", left: `${r.left + scrollX}px`,
-    top: `${r.bottom + scrollY + 2}px`, minWidth: `${r.width}px` });
-  acDraw();
-}
-function acPick(v) {
-  const inp = AC.inp;
-  acHide();
-  if (!inp) return;
-  inp.value = v;
-  inp.dispatchEvent(new Event("change", { bubbles: true }));
-}
-// Bam vao o KHONG tu bung danh sach (danh sach dai che o ben duoi, bam o ke tiep lai trung mot ten).
-// Hien khi go; muon xem ca danh sach thi phim xuong hoac nhay dup.
-document.addEventListener("dblclick", (e) => {
-  const inp = e.target;
-  if (inp instanceof HTMLInputElement && inp.getAttribute("list")) acShow(inp, true);
-});
-document.addEventListener("input", (e) => { if (e.target === AC.inp || e.target.getAttribute?.("list")) acShow(e.target); });
-document.addEventListener("keydown", (e) => {
-  const t = e.target;
-  if (e.key === "ArrowDown" && t instanceof HTMLInputElement && t.getAttribute("list")
-      && (t !== AC.inp || !AC.box || AC.box.style.display === "none")) {
-    e.preventDefault();
-    acShow(t, true);
-    return;
-  }
-  if (!AC.inp || t !== AC.inp || AC.box.style.display === "none") return;
-  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-    e.preventDefault();
-    const n = AC.items.length;
-    AC.idx = (AC.idx + (e.key === "ArrowDown" ? 1 : -1) + n) % n;
-    acDraw();
-  } else if (e.key === "Enter" && AC.idx >= 0) {
-    e.preventDefault();
-    acPick(AC.items[AC.idx]);
-  } else if (e.key === "Escape") {
-    acHide();
-  }
-});
-// Chi dong neu danh sach van thuoc DUNG o vua roi: chuyen sang o khac thi hen gio cu khong duoc dong (va xoa) danh sach cua o moi.
-document.addEventListener("focusout", (e) => {
-  const left = e.target;
-  if (left !== AC.inp) return;
-  setTimeout(() => { if (AC.inp === left && document.activeElement !== left) acHide(); }, 120);
-});
+// O goi y loi / toc: thanh phan dung chung /_hub/autocomplete.js
+HubAutocomplete.register("augments", () => (STATE ? STATE.options.map((o) => o.vi) : []));
+HubAutocomplete.register("traits", () => (STATE ? (STATE.traits || []).map((t) => t.vi) : []));
 
 (async () => {
-  STATE = await (await fetch("api/state")).json();
+  STATE = await HubPage.loadState("api/state");
+  if (!STATE) { $("#title").textContent = "Nhãn playtest"; return; }
   for (const opt of STATE.options) {
     for (const api of opt.api) API2VI.set(api, opt.vi);
     VI2API.set(norm(opt.vi), opt.api);
@@ -381,8 +328,16 @@ document.addEventListener("focusout", (e) => {
     T_API2VI.set(t.api, t.vi);
     T_VI2API.set(norm(t.vi), t.api);
   }
+  BASELINE = JSON.stringify(STATE.labels);
   $("#game").appendChild(gameNode());
   render();
   setStatus("sẵn sàng");
+  HubPage.offerDraft((labels) => {
+    STATE.labels = labels;
+    $("#game").textContent = "";
+    $("#game").appendChild(gameNode());
+    render();
+    setStatus("đã khôi phục nháp — bấm Lưu để ghi");
+  });
 })();
 </script>

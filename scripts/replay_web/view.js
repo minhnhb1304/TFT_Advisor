@@ -53,6 +53,10 @@ export function renderSide(cur) {
   });
   setq($("screens"), items.join(""));
   const sm = S.guess.on ? (({ n, match }) => ({ judged: n, matched: match }))(guessTally()) : g.summary || { judged: 0, matched: 0 };
+  if (g.heldout_locked && !S.guess.on) { // held-out chua cham: server da bo lua chon/khop-lech, o day chi bao ly do
+    setq($("sum"), `<span class="muted">${esc(g.heldout_note || "Video held-out: ẩn so sánh với lựa chọn người chơi tới khi chấm (sau 21/12)")}</span><br>Hướng: ${esc(ROUTE_LABEL[g.plan_route] || g.plan_route || "—")}`);
+    return;
+  }
   setq($("sum"), `<b class="num">${sm.matched} / ${sm.judged}</b>${S.guess.on ? "màn đoán khớp gợi ý" : "màn khớp gợi ý"}<br>${S.guess.on ? "Chế độ đoán trước" : "Hướng: " + esc(ROUTE_LABEL[g.plan_route] || g.plan_route || "—")}`);
 }
 

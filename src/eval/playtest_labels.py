@@ -316,7 +316,12 @@ def _validate_plan(plan: Any) -> list[str]:
     if not isinstance(plan, dict):
         return ["plan phải là object"]
     errors = [f"plan.{k} không nằm trong {PLAN_KEYS}" for k in plan if k not in PLAN_KEYS]
-    if plan.get("route") not in PLANS:
+    if not plan.get("route"):
+        # Trang cu bo lang le Carry / Chot tu khi chua chon huong: nay tu choi to
+        filled = [k for k in ("carry", "since", "before", "notes") if str(plan.get(k) or "").strip()]
+        errors.append("chưa chọn Hướng bài" + (f" nhưng đã điền {', '.join(filled)}: chọn Hướng bài (hoặc xoá các ô đó) "
+                                                "rồi lưu lại" if filled else ""))
+    elif plan.get("route") not in PLANS:
         errors.append(f"plan.route '{plan.get('route')}' phải là một trong {PLANS}")
     since = plan.get("since")
     if since is not None and not STAGE_RE.match(str(since)):

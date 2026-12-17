@@ -177,13 +177,21 @@ class IconChoices:
 class ChoiceSource:
     """Mot cua vao cho cua so replay: nhan truoc, dai icon sau."""
 
-    def __init__(self, label: ChoiceLabel | None = None, icons: IconChoices | None = None) -> None:
+    def __init__(self, label: ChoiceLabel | None = None, icons: IconChoices | None = None,
+                 locked: bool = False) -> None:
         self.label = label
         self.icons = icons or IconChoices()
+        # locked = video held-out chua cham: giu huong (plan_key) nhung giau loi nguoi choi chon
+        self.locked = locked
 
     @classmethod
-    def for_video(cls, video_path: str | Path, label_dir: str | Path = DEFAULT_LABEL_DIR) -> "ChoiceSource":
-        return cls(load_label(video_path, label_dir))
+    def for_video(cls, video_path: str | Path, label_dir: str | Path = DEFAULT_LABEL_DIR,
+                  locked: bool | None = None) -> "ChoiceSource":
+        if locked is None:
+            from ..eval.heldout_lock import heldout_locked
+
+            locked = heldout_locked(Path(video_path).stem)
+        return cls(load_label(video_path, label_dir), locked=locked)
 
     def note_screen(self, stage: str) -> None:
         self.icons.note_screen(stage)
@@ -195,6 +203,13 @@ class ChoiceSource:
         self.icons.reset()
 
     def pick_for(self, t: float, stage: str | None = None) -> Pick | None:
+        pick = self._pick(t, stage)
+        if pick is not None and self.locked:
+            # api rong -> `build_choice` ra dong trung tinh "chua ro", khong co o chon, khong co khop/lech
+            return Pick("", pick.plan_key, "none")
+        return pick
+
+    def _pick(self, t: float, stage: str | None) -> Pick | None:
         if self.label is not None:
             pick = self.label.pick_for(t, stage)
             if pick is not None:

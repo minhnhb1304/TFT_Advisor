@@ -130,6 +130,9 @@ def test_four_file_fields_roundtrip(tmp_path):
         ("plan", {"route": "fast8", "comp": "X"}, "plan.comp"),
         ("plan", {"route": "fast8", "since": "3-6", "before": "hyperroll"}, "plan.before"),
         ("plan", {"route": "fast8", "before": "reroll3"}, "plan.before cần plan.since"),
+        # Carry / Chot tu ma chua chon huong: tu choi to, khong bo lang le (audit)
+        ("plan", {"route": None, "carry": "Jinx", "since": None}, "chưa chọn Hướng bài nhưng đã điền carry"),
+        ("plan", {"route": None, "carry": None, "since": "3-2"}, "since"),
     ],
 )
 def test_file_field_formats_are_checked(field, value, needle):

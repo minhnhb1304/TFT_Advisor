@@ -118,6 +118,7 @@ def test_augment_features_state_via_router(monkeypatch):
     feat = af.AugmentFeaturesFeature(rows, {"item_grants": [], "trait_affinity": []}, review,
                                      ROOT / "data" / "augment_features.json")
     router = Router()
+    router.freeze = lambda: {"frozen": False}        # test kiem tu choi lõi la, khong phai khoa
     router.mount("/review/features/", feat)
     reply = router.dispatch("GET", "/review/features/api/state")
     assert reply.code == 200 and json.loads(reply.body)["rows"] == rows
@@ -138,3 +139,73 @@ def test_augment_features_save_roundtrip(tmp_path, monkeypatch):
     assert feat.summary()["done"] == 1
     assert not list((tmp_path / "data").glob("*.tmp"))
     assert not feat.save({"api_name": "A1", "review": {"verdict": "bogus"}})["ok"]
+
+
+# -- khoa nhan held-out sau khi cham (audit #1) ----------------------------------------------------
+
+@pytest.fixture
+def heldout_env(playtest_dir, tmp_path, monkeypatch):
+    (playtest_dir / "held_01.json").write_text(json.dumps({"video": "held_01", "screens": []}), encoding="utf-8")
+    split = tmp_path / "split.json"
+    split.write_text(json.dumps({"videos": [{"video_id": "vid_01", "role": "development"},
+                                            {"video_id": "held_01", "role": "heldout_player"}]}), encoding="utf-8")
+    marker = tmp_path / "heldout_scored.json"
+    monkeypatch.setattr(pl, "SPLIT", split)
+    monkeypatch.setattr(pl, "HELDOUT_SCORED", marker)
+    router = Router()
+    router.freeze = lambda: {"frozen": True, "patch": "18.6", "reason": "", "file": "config/data_freeze.yaml"}
+    router.add_resolver(pl.playtest_resolver)
+    return router, marker
+
+
+def test_playtest_labels_save_while_frozen(heldout_env):
+    router, _ = heldout_env
+    # Dong bang du lieu tri thuc khong khoa nhan playtest: viec gan nhan van tiep tuc
+    reply = router.dispatch("POST", "/review/playtest/held_01/api/save", b'{"video": "held_01", "screens": []}')
+    assert reply.code == 200 and json.loads(reply.body)["ok"] is True
+
+
+def test_heldout_labels_locked_after_scoring(heldout_env):
+    from src.eval.dataset_split import mark_heldout_scored
+
+    router, marker = heldout_env
+    mark_heldout_scored(["held_01"], "runs/advice_x.json", "2026-12-22T00:00:00+00:00", marker)
+    reply = router.dispatch("POST", "/review/playtest/held_01/api/save", b'{"video": "held_01", "screens": []}')
+    out = json.loads(reply.body)
+    assert reply.code == 423 and "held_01" in out["error"] and "heldout_scored" in out["error"]
+    lock = json.loads(router.dispatch("GET", "/review/playtest/held_01/api/lock").body)["write_lock"]
+    assert lock == out["error"]
+    # Ban development van luu duoc
+    dev = router.dispatch("POST", "/review/playtest/vid_01/api/save", b'{"video": "vid_01", "screens": []}')
+    assert dev.code == 200 and json.loads(dev.body)["ok"] is True
+
+
+def test_heldout_marker_accumulates_runs(tmp_path):
+    from src.eval.dataset_split import heldout_scored, mark_heldout_scored
+
+    marker = tmp_path / "m.json"
+    assert heldout_scored(marker) is None
+    mark_heldout_scored(["b", "a"], "r1.json", "t1", marker)
+    mark_heldout_scored(["c"], "r2.json", "t2", marker)
+    data = heldout_scored(marker)
+    assert data["videos"] == ["a", "b", "c"] and [r["run_file"] for r in data["runs"]] == ["r1.json", "r2.json"]
+    marker.write_text("{hong", encoding="utf-8")
+    assert heldout_scored(marker) is not None          # file hong: coi nhu DA cham (khoa)
+
+
+# -- truong chi xem tren trang duyet dac trung (audit, review-edits-must-apply) -----------------------
+
+@pytest.mark.parametrize("field,value", [("trait_affinity", ["T1"]), ("board_condition", "cần 3 tướng")])
+def test_augment_features_refuses_read_only_fields_at_save(tmp_path, monkeypatch, field, value):
+    monkeypatch.setattr(af, "ROOT", tmp_path)
+    (tmp_path / "data").mkdir()
+    rows = [{"api_name": "A1", "name": "A1", "tempo": "immediate", "trait_affinity": [], "board_condition": None}]
+    review = tmp_path / "data" / "review.json"
+    feat = af.AugmentFeaturesFeature(rows, {"item_grants": [], "trait_affinity": [{"api": "T1", "name": "T1"}]},
+                                     review, tmp_path / "data" / "f.json")
+    out = feat.save({"api_name": "A1", "review": {"verdict": "wrong", "fix": {field: value}}})
+    assert out["ok"] is False and field in out["error"] and "chỉ xem" in out["error"]
+    assert not review.exists()
+    # Gui lai dung gia tri hien tai (trang cu gui ca form) thi khong bi chan boi truong chi xem
+    same = feat.save({"api_name": "A1", "review": {"verdict": "wrong", "fix": {field: rows[0][field]}}})
+    assert "chỉ xem" not in str(same.get("error", ""))

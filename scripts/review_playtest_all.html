@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="vi">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Duyệt nhãn gộp</title>
 <link rel="stylesheet" href="/_hub/tokens.css">
 <style>
@@ -9,8 +10,12 @@
            padding: 10px 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   h1 { font-size: 15px; margin: 0; font-weight: 600; }
   header a { color: var(--c-fg-dim); font-size: 13px; }
+  header .back { color: var(--c-primary); text-decoration: none; display: inline-flex; align-items: center; min-height: 28px; }
   nav { display: flex; gap: 6px; flex-wrap: wrap; }
-  nav a { padding: 2px 8px; border: 1px solid var(--c-border); border-radius: 4px; text-decoration: none; color: var(--c-fg); }
+  nav a { padding: 2px 8px; border: 1px solid var(--c-border-strong); border-radius: 4px; text-decoration: none; color: var(--c-fg);
+          display: inline-flex; align-items: center; min-height: 28px; }
+  nav a.dirty { border-color: var(--c-warn); color: var(--c-warn); font-weight: 600; }
+  #unsaved { color: var(--c-warn); font-size: 13px; }
   main { padding: 16px; }
   section { margin-bottom: 24px; }
   section > h2 { font-size: 14px; margin: 0 0 6px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
@@ -23,26 +28,40 @@
   <h1>Duyệt nhãn gộp</h1>
   <nav id="nav"></nav>
   <span id="mode" class="dim"></span>
-  <a href="/">← Admin hub</a>
+  <span id="unsaved" role="status" aria-live="polite"></span>
+  <a class="back" href="/#review">← Về Admin Hub</a>
 </header>
 <main id="main"><p class="empty">Đang tải…</p></main>
+<script src="/_hub/page.js"></script>
 <script>
 /* Moi video mot khung rieng (trang duyet playtest san co), moi khung tu luu file nhan cua no. */
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = HubPage.esc;
+// Khung nao con sua chua luu (cung origin nen doc thang HubPage cua khung con)
+const dirtyFrames = () => [...document.querySelectorAll("iframe")].filter(f => {
+  try { return f.contentWindow && f.contentWindow.HubPage && f.contentWindow.HubPage.isDirty(); } catch (e) { return false; }
+}).map(f => f.dataset.stem);
+HubPage.trackDirty(() => dirtyFrames().length > 0);
+setInterval(() => {
+  const d = dirtyFrames();
+  document.getElementById("unsaved").textContent = d.length ? `chưa lưu: ${d.join(", ")}` : "";
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("dirty", d.includes(a.dataset.stem)));
+}, 1000);
 (async () => {
   const q = new URLSearchParams(location.search);
-  const files = (await (await fetch("/api/review-pages")).json()).playtest || [];
+  const data = await HubPage.loadState("/api/review-pages", { into: "#main", clear: ["#main"] });
+  if (!data) return;
+  const files = data.playtest || [];
   const ids = (q.get("ids") || "").split(",").map(s => s.trim()).filter(Boolean);
   const pick = ids.length ? files.filter(f => ids.includes(f.stem))
              : q.has("all") ? files : files.filter(f => (f.missing || []).length);
   document.getElementById("mode").innerHTML = ids.length ? "theo danh sách" : q.has("all")
     ? `tất cả · <a href="?">chỉ file còn việc</a>` : `chỉ file còn việc · <a href="?all">xem tất cả</a>`;
-  document.getElementById("nav").innerHTML = pick.map(f => `<a href="#v-${esc(f.stem)}">${esc(f.stem)}</a>`).join("");
+  document.getElementById("nav").innerHTML = pick.map(f => `<a href="#v-${esc(f.stem)}" data-stem="${esc(f.stem)}">${esc(f.stem)}</a>`).join("");
   document.getElementById("main").innerHTML = pick.length ? pick.map(f => `
     <section id="v-${esc(f.stem)}">
       <h2>${esc(f.stem)} <span class="dim">${f.done}/${f.total} màn đã xác nhận</span>
         ${(f.missing || []).length ? `<span class="todo">còn: ${f.missing.map(esc).join(", ")}</span>` : ""}</h2>
-      <iframe src="/review/playtest/${encodeURIComponent(f.stem)}/" loading="lazy" title="${esc(f.stem)}"></iframe>
+      <iframe src="/review/playtest/${encodeURIComponent(f.stem)}/?embed=1" loading="lazy" title="${esc(f.stem)}" data-stem="${esc(f.stem)}"></iframe>
     </section>`).join("") : `<p class="empty">Không còn file nhãn nào thiếu việc.</p>`;
 })();
 </script>

@@ -66,6 +66,8 @@
   .card .value small { font-size: 16px; font-weight: 500; color: var(--c-fg-dim); }
   .card .sub { font-size: 13px; color: var(--c-fg-dim); }
   .card .actions { margin-top: auto; display: flex; gap: var(--s-2); flex-wrap: wrap; align-items: center; padding-top: var(--s-2); }
+  .card .actions.stack { flex-wrap: wrap-reverse; }   /* nut chinh "Mo" o hang duoi, thang hang voi the canh */
+  .card .actions .btn { white-space: nowrap; }
   .stat-top { display: flex; align-items: center; justify-content: space-between; }
   .ico { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; flex: none; }
   .ico svg { width: 18px; height: 18px; }
@@ -159,6 +161,7 @@
   .empty { color: var(--c-fg-dim); padding: var(--s-6); text-align: center; border: 1px dashed var(--c-border-strong); border-radius: var(--radius); }
   .error { border: 1px solid #FECACA; background: #FEF2F2; color: #991B1B; border-radius: var(--radius); padding: var(--s-3);
            display: flex; gap: var(--s-3); align-items: center; }
+  .error svg { width: 16px; height: 16px; flex: none; }
   .error span { flex: 1; }
 
   /* Toast */
@@ -270,7 +273,7 @@
   <section role="tabpanel" id="features" aria-labelledby="tab-features" hidden>
     <div class="head"><h2>Bảng đặc trưng lõi</h2><p id="ft-meta">Chỉ đọc. Bấm một dòng để xem chi tiết.</p></div>
     <div class="filters" role="search">
-      <label>Tìm <input type="search" id="ft-q" placeholder="tên hoặc api_name" aria-label="Tìm lõi"></label>
+      <label>Tìm <input type="search" id="ft-q" placeholder="tên Việt/Anh hoặc api_name" aria-label="Tìm lõi"></label>
       <label>Loại <select id="ft-cat"><option value="">tất cả</option></select></label>
       <label>Nguồn nhãn <select id="ft-src"><option value="">tất cả</option><option value="manual">duyệt tay</option><option value="llm">LLM</option><option value="rule">luật</option></select></label>
       <label>Vòng <select id="ft-round"><option value="">tất cả</option></select></label>
@@ -333,12 +336,14 @@ const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const icon = (id, label) => `<svg viewBox="0 0 24 24" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}><use href="#i-${id}"/></svg>`;
 const status = (level, text) => `<span class="st ${level}">${icon(level === "ok" ? "ok" : level === "bad" ? "bad" : "warn")}${esc(text)}</span>`;
 const TIERS = { 1: "Bạc", 2: "Vàng", 3: "Kim cương" };
+// Bo dau de tim "xuc xac" ra "Xúc Xắc"
+const norm = s => String(s ?? "").normalize("NFD").replace(/\p{Mn}/gu, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().trim();
 const PAGE_DESC = {
   "features": "Duyệt nhãn đặc trưng từng lõi (loại, econ, tempo, carry…). Ghi data/eval/augment_feature_review.json.",
   "core-items": "Bộ đồ core của từng tướng, AD/AP, ghi chú. Ghi core_items.overrides.json rồi sinh lại bảng.",
   "item-labels": "Nhãn đồ trên tướng và đồ dự bị theo khung hình. Ghi data/eval/items/unit_items.json.",
   "plan-labels": "Nhãn hướng trên thẻ (Fast9 / Fast8/9 / Reroll) và hệ số lệch hướng của từng lõi. Ghi data/augment_plan_labels.json.",
-  "reason-kinds": "Chữ lý do theo kind: Đúng / Sai / Sửa câu cho từng mẫu. Ghi data/reason_review.json.",
+  "reason-kinds": "Chữ lý do theo kind: Đúng / Sai + ghi chú cho từng mẫu câu. Ghi data/reason_review.json.",
   "item-grants": "Số lượng và thời điểm đồ từng lõi tặng (cho item_fit): sửa dòng tặng, xem v cũ / v mới. Ghi data/augment_item_grants.json.",
 };
 
@@ -480,8 +485,8 @@ async function loadReview() {
   }).join("");
   cards.push(`<div class="card"><h3>Nhãn video (playtest)</h3><p class="dim small" style="margin:0">Màn chọn lõi, HUD, tộc/hệ, hướng chơi, hạng của từng video. Ghi đúng file nhãn đã chọn.</p>
     ${files.length ? `<label class="small dim" for="pt-stem">File nhãn</label><select id="pt-stem">${opts}</select>
-      <div class="actions"><a class="btn primary" id="pt-open" href="#">${icon("open")}Mở</a>
-        <a class="btn" href="/review/playtest-all/">${icon("open")}Duyệt gộp (${files.filter(f => (f.missing || []).length).length} file còn việc)</a></div>`
+      <div class="actions stack"><a class="btn primary" id="pt-open" href="#">${icon("open")}Mở</a>
+        <a class="btn" href="/review/playtest-all/">${icon("open")}Duyệt gộp (${files.filter(f => (f.missing || []).length).length} còn việc)</a></div>`
       : `<div class="empty">Chưa có file nhãn trong data/eval/playtest/.</div>`}</div>`);
   el.innerHTML = cards.join("");
   const sel = $("#pt-stem");
@@ -622,14 +627,14 @@ function applyFeatureParams() {
   if (selected) openDrawer(selected, false); else closeDrawer(false);
 }
 function sortValue(r, key) {
-  const v = key === "source" ? r.source.label : r[key];
+  const v = key === "source" ? r.source.label : key === "name" ? (r.name_vi || r.name) : r[key];
   return Array.isArray(v) ? v.join(",") : v ?? "";
 }
 function renderFeatures() {
-  const q = $("#ft-q").value.trim().toLowerCase(), cat = $("#ft-cat").value, src = $("#ft-src").value,
+  const q = norm($("#ft-q").value), cat = $("#ft-cat").value, src = $("#ft-src").value,
         round = $("#ft-round").value, econ = $("#ft-econ").value, verdict = $("#ft-verdict").value;
   const rows = FT.filter(r =>
-    (!q || (r.name || "").toLowerCase().includes(q) || r.api_name.toLowerCase().includes(q)) &&
+    (!q || norm(`${r.name_vi || ""} ${r.name || ""} ${r.api_name}`).includes(q)) &&
     (!cat || (r.categories || []).includes(cat)) && (!src || r.source.kind === src) &&
     (!round || (r.offer_rounds || []).includes(round)) && (!econ || (r.econ_type || []).includes(econ)) &&
     (!verdict || (verdict === "none" ? !r.verdict : r.verdict === verdict)));
@@ -644,8 +649,8 @@ function renderFeatures() {
       <button class="sort" data-sort="${c.key}">${esc(c.label)}</button></th>`).join("")}</tr></thead>
     <tbody>${rows.map(r => {
       const v = VERDICT[r.verdict];
-      return `<tr data-click="${esc(r.api_name)}" tabindex="0" class="${r.api_name === selected ? "selected" : ""}" aria-label="${esc(r.name)}: xem chi tiết">
-        <td><b>${esc(r.name)}</b>${r.live === false ? ` ${status("warn", "không có trong game")}` : ""}<div class="dim mono">${esc(r.api_name)}</div></td>
+      return `<tr data-click="${esc(r.api_name)}" tabindex="0" class="${r.api_name === selected ? "selected" : ""}" aria-label="${esc(r.name_vi || r.name)}: xem chi tiết">
+        <td><b>${esc(r.name_vi || r.name)}</b>${r.live === false ? ` ${status("warn", "không có trong game")}` : ""}${r.name_vi && r.name_vi !== r.name ? `<div class="dim small">${esc(r.name)}</div>` : ""}<div class="dim mono">${esc(r.api_name)}</div></td>
         <td class="nowrap">${esc(TIERS[r.tier] || r.tier)}</td><td>${tags(r.categories)}</td><td>${tags(r.econ_type)}</td>
         <td class="n">${esc(r.econ_value)}</td><td>${esc(r.tempo)}</td><td>${esc(r.carry_type)}</td><td>${tags(r.offer_rounds)}</td>
         <td><span class="tag ${r.source.kind}">${esc(r.source.label)}</span></td>
@@ -660,9 +665,10 @@ function openDrawer(api, focus = true) {
   d.hidden = false;
   $("#ft-split").classList.add("open");
   const v = VERDICT[r.verdict];
-  d.innerHTML = `<div style="display:flex;gap:8px;align-items:start"><div style="flex:1"><h3 id="ft-d-title">${esc(r.name)}</h3><div class="dim mono">${esc(r.api_name)}</div></div>
+  d.innerHTML = `<div style="display:flex;gap:8px;align-items:start"><div style="flex:1"><h3 id="ft-d-title">${esc(r.name_vi || r.name)}</h3>${r.name_vi && r.name_vi !== r.name ? `<div class="dim small">${esc(r.name)}</div>` : ""}<div class="dim mono">${esc(r.api_name)}</div></div>
       <button class="btn icon" id="ft-close" aria-label="Đóng chi tiết">${icon("close")}</button></div>
-    <div class="desc">${esc(r.desc) || '<span class="dim">Không có mô tả trong cdragon en_us.</span>'}</div>
+    <div class="desc">${esc(r.desc_vi || r.desc) || '<span class="dim">Không có mô tả trong cdragon.</span>'}</div>
+    ${r.desc_vi && r.desc ? `<div class="desc dim small" lang="en">${esc(r.desc)}</div>` : ""}
     <dl class="kv">
       <dt>Bậc</dt><dd>${esc(TIERS[r.tier] || r.tier)}</dd><dt>Loại</dt><dd>${tags(r.categories)}</dd>
       <dt>econ</dt><dd>${tags(r.econ_type)} <span class="num">${esc(r.econ_value)}</span></dd><dt>tempo</dt><dd>${esc(r.tempo)}</dd>

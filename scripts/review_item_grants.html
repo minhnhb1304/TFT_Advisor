@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Duyệt số lượng đồ</title>
 <link rel="stylesheet" href="/_hub/tokens.css">
-<script>if (location.pathname.startsWith("/review/")) document.documentElement.classList.add("in-hub");</script>
+<script src="/_hub/page.js"></script>
+<script src="/_hub/lock.js" defer></script>
 <style>
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 var(--font); }
@@ -14,12 +15,14 @@
   header b { font-size:16px; }
   button, select, input { background:var(--c-muted); color:var(--text); border:1px solid var(--line); border-radius:6px;
            padding:3px 8px; font:inherit; }
+  select, input { border-color:var(--c-border-strong); }
+  input[type=text], input[type=number] { background:var(--c-header); }
   button:hover { border-color:var(--accent); }
   button.primary { background:var(--c-primary-strong); border-color:var(--c-primary-strong); color:#fff; }
-  button.pick { padding:2px 8px; font-size:12px; }
+  button.pick { padding:2px 8px; font-size:12px; min-height:28px; }
   button.pick.on.ok { background:var(--ok); border-color:var(--ok); color:#fff; }
   button.pick.on.edit { background:var(--warn); border-color:var(--warn); color:#fff; }
-  button.x { padding:0 6px; color:var(--bad); }
+  button.x { padding:0 6px; color:var(--bad); min-height:28px; min-width:28px; }
   main { padding:12px 16px; max-width:1200px; margin:0 auto; }
   .help { color:var(--dim); font-size:13px; margin:0 0 10px; }
   label.chk { display:flex; gap:4px; align-items:center; font-size:13px; }
@@ -37,7 +40,7 @@
   .body { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,260px); gap:6px 16px; margin-top:4px; }
   @media (max-width:760px) { .body { grid-template-columns:1fr; } }
   .grant { display:flex; gap:4px; align-items:center; margin-bottom:3px; flex-wrap:wrap; }
-  .grant input[type=number] { width:58px; }
+  .grant input[type=number] { width:64px; }
   .grant .lbl { font-size:12px; color:var(--dim); }
   .side { display:flex; flex-direction:column; gap:4px; }
   .side input[type=text] { width:100%; }
@@ -59,7 +62,7 @@
     <option value="ok">Đúng</option><option value="edit">Sửa</option></select>
   <label class="chk"><input type="checkbox" id="f-changed"> chỉ dòng v đổi</label>
   <button class="primary" id="save">Lưu (Ctrl+S)</button>
-  <span id="msg" class="dim"></span>
+  <span id="msg" class="dim" role="status" aria-live="polite"></span>
 </header>
 <main>
   <p class="help">Mỗi lõi: các dòng đồ tặng (loại, số lượng, <b>sau bao nhiêu trận</b> người chơi — trống = ngay, cách chọn).
@@ -72,6 +75,8 @@
 <script>
 let state = null;
 const edits = {};   // api -> dòng đang sửa (chưa lưu)
+const DRAFT = HubPage.draft();
+HubPage.trackDirty(() => Object.keys(edits).length > 0);
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const KIND = {comp: "mảnh", done: "đồ ghép", emblem: "Ấn", artifact: "Tạo Tác", radiant: "Ánh Sáng"};
@@ -79,13 +84,14 @@ const HOW = {chosen: "chọn", fixed: "cố định", random: "ngẫu nhiên"};
 const GROUP = {dk: "điều kiện giao tranh", cap: "theo cấp", "?": "chưa chắc"};
 
 async function load() {
-  const res = await fetch("api/state");
-  if (!res.ok) { $("msg").innerHTML = `<span class="err">${esc(await res.text())}</span>`; return; }
-  state = await res.json();
+  const st = await HubPage.loadState("api/state", { clear: ["#list", "#rules"] });
+  if (!st) return false;
+  state = st;
   $("path").textContent = state.path;
   const r = state.rules;
   $("rules").textContent = `amount/đơn vị: mảnh ${r.amount.comp}, đồ ghép ${r.amount.done}, Ấn ${r.amount.emblem}, Tạo Tác ${r.amount.artifact}, Ánh Sáng ${r.amount.radiant} · q ngẫu nhiên: mảnh ${r.q.random.comp}, ghép ${r.q.random.done}, Ấn ${r.q.random.emblem} · trễ: số trận còn lại tới hết giai đoạn ${r.delay.end_stage} × (mảnh điển hình lúc chọn / lúc nhận: gđ2 ${r.delay.owned[2]}, gđ3 ${r.delay.owned[3]}, gđ4+ ${r.delay.owned[4]}) · mức chuẩn: Bạc ${r.cap[1]}, Vàng ${r.cap[2]}, KC ${r.cap[3]}`;
   render();
+  return true;
 }
 
 function cur(row) {
@@ -122,7 +128,8 @@ function vNew(grants, tier, pick) {
 // Moi vong chao mot v (loi khong ghi vong chao: tinh nhu 2-1).
 const picks = (row) => (row.offer_rounds.length ? row.offer_rounds : ["2-1"]);
 const vMax = (grants, row) => Math.max(...picks(row).map((p) => vNew(grants, row.tier, p)));
-const sel = (opts, val, labels, f, i) => `<select data-f="${f}" data-i="${i}">${opts.map((o) =>
+const FIELD = {kind: "Loại đồ", how: "Kiểu tặng"};
+const sel = (opts, val, labels, f, i) => `<select data-f="${f}" data-i="${i}" aria-label="${FIELD[f] || f}">${opts.map((o) =>
   `<option value="${esc(o)}" ${o === val ? "selected" : ""}>${esc(labels[o] || o)}</option>`).join("")}</select>`;
 
 function visible(row, c) {
@@ -145,9 +152,10 @@ function render() {
     const byRound = picks(row).map((p) => `${p}: ${vNew(c.grants, row.tier, p).toFixed(2)}`).join(" · ");
     const grants = c.grants.map((g, i) => `<div class="grant" data-i="${i}">
       ${sel(state.kinds, g.kind, KIND, "kind", i)}
-      <span class="lbl">×</span><input type="number" min="1" step="1" data-f="qty" data-i="${i}" value="${g.qty}">
-      <span class="lbl">sau</span><input type="number" min="0" step="1" data-f="delay" data-i="${i}" placeholder="ngay" value="${g.delay ?? ""}">
+      <span class="lbl">×</span><input type="number" min="1" step="1" data-f="qty" data-i="${i}" aria-label="Số lượng" value="${g.qty}">
+      <span class="lbl">sau</span><input type="number" min="0" step="1" data-f="delay" data-i="${i}" placeholder="ngay" aria-label="Sau bao nhiêu trận (trống = ngay)" value="${g.delay ?? ""}">
       <span class="lbl">trận</span><span class="lbl sep">· kiểu tặng</span>${sel(state.hows, g.how, HOW, "how", i)}
+      <span class="lbl sep" title="Nhóm cap: nhận khi lên cấp này; engine suy trễ từ nhịp lên cấp (bỏ trống = không theo cấp)">· cấp</span><input type="number" min="2" max="10" step="1" data-f="level" data-i="${i}" aria-label="cấp nhận (nhóm cap)" placeholder="—" value="${g.level ?? ""}">
       <button class="x" data-del="${i}" title="Xoá dòng">×</button></div>`).join("");
     const btn = (st, label) => `<button class="pick ${st} ${c.status === st ? "on" : ""}" data-st="${st}">${label}</button>`;
     out.push(`<section class="aug ${c.status}" data-api="${esc(row.api)}">
@@ -160,13 +168,17 @@ function render() {
       <div class="desc"><div>${esc(row.desc_en)}</div>${row.desc_vi ? `<div>${esc(row.desc_vi)}</div>` : ""}</div>
       <div class="body"><div>${grants || '<span class="dim">Không có dòng tặng (chưa đếm).</span>'}
           <button data-add="1">+ thêm dòng</button></div>
-        <div class="side"><select data-f="group">${["", "dk", "cap", "?"].map((o) =>
+        <div class="side"><select data-f="group" aria-label="Nhóm">${["", "dk", "cap", "?"].map((o) =>
             `<option value="${o}" ${o === c.group ? "selected" : ""}>${o ? o + " · " + GROUP[o] : "nhóm: không"}</option>`).join("")}</select>
-          <input type="text" data-f="note" placeholder="Ghi chú" value="${esc(c.note)}">
-          <input type="text" data-f="comment" placeholder="Ý kiến của bạn" value="${esc(c.comment)}"></div></div></section>`);
+          <input type="text" data-f="note" placeholder="Ghi chú" aria-label="Ghi chú" title="${esc(c.note)}" value="${esc(c.note)}">
+          <input type="text" data-f="comment" placeholder="Ý kiến của bạn" aria-label="Ý kiến của bạn" title="${esc(c.comment)}" value="${esc(c.comment)}"></div></div></section>`);
   }
   $("list").innerHTML = out.join("") || '<p class="dim">Không có lõi nào theo bộ lọc này.</p>';
   $("progress").textContent = `đã duyệt ${done}/${state.rows.length}`;
+  const n = Object.keys(edits).length;
+  const msg = $("msg");
+  if (n) HubPage.status(msg, "dirty", `chưa lưu ${n} lõi`);
+  else if (msg.classList.contains("dirty")) HubPage.status(msg, "", "");
 }
 
 function change(api, fn) {
@@ -208,6 +220,7 @@ document.addEventListener("change", (ev) => {
   change(api, (c) => {
     if (f === "qty") c.grants[i].qty = t.value === "" ? NaN : Number(t.value);
     else if (f === "delay") c.grants[i].delay = t.value === "" ? null : Number(t.value);
+    else if (f === "level") c.grants[i].level = t.value === "" ? null : Number(t.value);
     else if (["kind", "how"].includes(f)) c.grants[i][f] = t.value;
     else c[f] = t.value;
   });
@@ -221,21 +234,26 @@ document.addEventListener("change", (ev) => {
 for (const id of ["f-tier", "f-group", "f-status", "f-changed"]) $(id).addEventListener("change", render);
 
 async function save() {
-  if (!Object.keys(edits).length) { $("msg").textContent = "không có gì để lưu"; return; }
-  $("msg").textContent = "đang lưu…";
-  const res = await fetch("api/save", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({augments: edits})});
-  const out = await res.json();
+  if (!state) return;
+  if (!Object.keys(edits).length) { HubPage.status($("msg"), "", "không có gì để lưu"); return; }
+  HubPage.status($("msg"), "busy", "đang lưu…");
+  const out = await HubPage.postJson("api/save", {augments: edits});
   if (out.ok) {
     for (const k of Object.keys(edits)) delete edits[k];
-    $("msg").textContent = out.message;
-    await load();
+    DRAFT.clear();
+    if (await load()) HubPage.status($("msg"), "ok", out.message);
   } else {
-    $("msg").innerHTML = `<span class="err">${esc(out.errors.join(" · "))}</span>`;
+    DRAFT.save(edits);
+    HubPage.status($("msg"), "bad", "CHƯA LƯU (đã giữ nháp): " + out.errors.join(" · "));
   }
 }
-$("save").onclick = save;
-document.addEventListener("keydown", (ev) => { if ((ev.ctrlKey || ev.metaKey) && ev.key === "s") { ev.preventDefault(); save(); } });
-load();
+HubPage.bindSave(save);
+load().then((ok) => {
+  if (ok) HubPage.offerDraft((d) => {
+    for (const [api, c] of Object.entries(d || {})) if (state.rows.some((r) => r.api === api)) edits[api] = c;
+    render();
+  });
+});
 </script>
 </body>
 </html>

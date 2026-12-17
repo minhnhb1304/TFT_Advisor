@@ -26,8 +26,10 @@ from ..capture.regions import ScreenRegions
 from ..game_state.state_tracker import HUD_TRACKED_FIELDS
 from ..live.events import AdviceReady
 from ..replay.batch import native_fps, screen_events
+from ..eval import heldout_lock
 from ..replay.choice_source import DEFAULT_LABEL_DIR, ChoiceSource, plan_key_for_route
 from ..replay.scan import ScreenMarker, find_screens
+from ..utils.paths import video_dir
 from . import serialize
 from .alt import Phraser
 
@@ -39,7 +41,7 @@ WEB_ICON_DIR = ROOT / "data" / "augment_icons_web"
 SCHEMA_VERSION = 2
 VIDEO_SUFFIXES = (".mp4", ".mkv", ".avi", ".mov", ".webm")
 # Thu muc record da biet (scripts/eval_held_augments.py, draft_playtest_labels.py): tim video theo ten trong nhan.
-VIDEO_DIRS = (Path("D:/workspace/tft_record"), Path("D:/tft_records"))
+VIDEO_DIRS = (video_dir(), Path("D:/tft_records"))
 # Codec trinh duyet phat duoc (fourcc cua cv2, chu thuong).
 BROWSER_CODECS = ("h264", "avc1", "avc3", "x264", "vp09", "vp80", "vp90", "av01")
 RECENT_MAX = 12
@@ -89,9 +91,11 @@ def video_key(path: Path) -> str:
 
 def inputs_fingerprint(label: Path | None, root: Path = ROOT) -> str:
     """sha1(mtime + kich thuoc) cua moi thu lam doi ket qua ngoai video: code `src/`, `config/`, du lieu
-    `data/*` (file cap 1) + `data/patches/`, va file nhan cua video (`picked`). Doi gi cache cung het gia tri."""
+    `data/*` (file cap 1) + `data/patches/` + thu muc icon/template (ten+kich thuoc+mtime), va file nhan cua video (`picked`). Doi gi cache cung het gia tri."""
     files = [*root.glob("src/**/*.py"), *root.glob("config/*"), *root.glob("data/*"),
-             *root.glob("data/patches/**/*"), *root.glob("data/reason_llm/*")]
+             *root.glob("data/patches/**/*"), *root.glob("data/reason_llm/*"),
+             *root.glob("data/item_icons/**/*"), *root.glob("data/item_templates/**/*"),
+             *root.glob("data/augment_icons/**/*")]
     if label is not None:
         files.append(label)
     h = hashlib.sha1()
@@ -253,6 +257,8 @@ class ReplayService:
             "analysis_fps": self.analysis_fps,
             "plan_route": route,
             "plan_key": plan_key_for_route(route) if route else None,
+            "heldout_locked": heldout_lock.heldout_locked(info.path.stem),
+            "heldout_note": heldout_lock.LOCK_NOTE,
             "screens": screens,
             "summary": serialize.summary_json(
                 [(serialize.choice_from_json(s.get("choice")), s["open_s"]) for s in screens]),
@@ -470,7 +476,7 @@ class ReplayService:
         screen = {**self._screen_stub(i, marker),
                   "stage": marker.stage or (events[-1].stage if events else ""),
                   "status": status,
-                  "picked": pick.api_name if pick else None,
+                  "picked": (pick.api_name or None) if pick else None,   # khoa held-out: api rong -> None
                   "pick_source": pick.source if pick else "none",
                   "choice": final,
                   "guess": guess,
@@ -514,7 +520,9 @@ class ReplayService:
 
     def _inputs(self, info: VideoInfo) -> str:
         label = self.label_dir / f"{info.path.stem}.json"
-        return inputs_fingerprint(label if label.is_file() else None)
+        fingerprint = inputs_fingerprint(label if label.is_file() else None)
+        # video held-out chua cham: cache ban co the con lua chon/khop-lech cu -> buoc phan tich lai
+        return fingerprint + ("|heldout-locked" if heldout_lock.heldout_locked(info.path.stem) else "")
 
     def _resolve_patch(self, path: Path) -> str | None:
         if self.patch_mode != "auto":

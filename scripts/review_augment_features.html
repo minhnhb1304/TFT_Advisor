@@ -4,10 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Duyệt phân loại lõi</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="/_hub/tokens.css">
-<script>if (location.pathname.startsWith("/review/")) document.documentElement.classList.add("in-hub");</script>
+<script src="/_hub/page.js"></script>
+<script src="/_hub/lock.js" defer></script>
 <style>
 /* Layout: sticky progress + filter rail, one card per augment; verdict buttons on the right, edit form unfolds under a "Sai" */
 :root{
@@ -15,7 +14,7 @@
   --accent-soft:#E0F2FE;
   --ok:#15803D;--ok-soft:#DCFCE7;--bad:#B91C1C;--bad-soft:#FEE2E2;
   --unsure:#A16207;--unsure-soft:#FEF9C3;--s:#C2410C;--a:#A16207;--b:#1D4ED8;--c:#475569;
-  --sans:"Be Vietnam Pro",var(--font);--mono:"JetBrains Mono",var(--font-mono);
+  --sans:var(--font);--mono:var(--font-mono);
 }
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.45}
 .wrap{padding-inline:16px;padding-block:20px 60px;max-width:1100px;margin:0 auto;display:grid;gap:14px}
@@ -30,7 +29,7 @@ h1{font-size:22px;margin:0;text-wrap:balance}
 .legend{display:flex;gap:10px;color:var(--muted);font-size:13px;flex-wrap:wrap}
 .legend b{color:var(--fg);font-family:var(--mono);font-weight:600}
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.filters input,.filters select,.edit select,.edit input,.edit textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-width:0}
+.filters input,.filters select,.edit select,.edit input,.edit textarea{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--c-border-strong);border-radius:6px;padding:6px 8px;min-width:0}
 .filters input[type=search]{flex:1 1 200px}
 .count{color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}
 .btn{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:6px;padding:6px 10px;cursor:pointer}
@@ -42,6 +41,8 @@ h1{font-size:22px;margin:0;text-wrap:balance}
 .card.cur{box-shadow:0 0 0 2px var(--accent)}
 .head{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .name{font-weight:700;font-size:15px}
+.name-en{font-size:13px;color:var(--muted)}
+.desc-en{grid-column:1;margin:0;max-width:85ch;font-size:12.5px;color:var(--muted)}
 .api{font-family:var(--mono);font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
 .tier{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .ac{font-family:var(--mono);font-weight:600;font-size:12px;padding:0 5px;border-radius:3px;border:1px solid currentColor}
@@ -107,9 +108,10 @@ h1{font-size:22px;margin:0;text-wrap:balance}
         <span>Đã duyệt <b id="nDone">0</b>/<b id="nTotal">0</b></span>
         <span>Đúng <b id="nOk">0</b></span><span>Sai <b id="nBad">0</b></span><span>Chưa chắc <b id="nUn">0</b></span>
       </div>
+      <span id="saveStatus" class="saved" role="status" aria-live="polite"></span>
     </div>
     <div class="filters">
-      <input type="search" id="q" placeholder="Tìm tên, api_name, mô tả…" aria-label="Tìm">
+      <input type="search" id="q" placeholder="Tìm tên Việt/Anh, api_name, mô tả (gõ không dấu được)…" aria-label="Tìm lõi">
       <select id="fStatus" aria-label="Trạng thái">
         <option value="todo">Chưa duyệt</option><option value="">Tất cả trạng thái</option>
         <option value="ok">Đúng</option><option value="wrong">Sai</option><option value="unsure">Chưa chắc</option>
@@ -201,9 +203,9 @@ function editForm(a, r){
     <label title="Xét tại lượt lõi được chào; chào ở nhiều lượt thì xét ở lượt muộn nhất">tempo ${sel("tempo",TEMPO)}<span class="hint">xét tại lượt xuất hiện (muộn nhất nếu nhiều lượt)</span></label>
     <label>econ_value ${sel("econ_value",[0,1,2,3])}</label>
     ${picks(a, "item_grants", "item_grants (chỉ chọn loại, không tính số lượng)", f.item_grants, OPTIONS.item_grants.map(k => ({api:k, name: GRANT_NAMES[k] || k})))}
-    ${picks(a, "trait_affinity", "trait_affinity", f.trait_affinity, OPTIONS.trait_affinity)}
+    <div class="wide"><label>trait_affinity (chỉ xem)</label> <b>${esc(fmtList(a.trait_affinity))}</b><span class="hint">sinh từ dữ liệu có cấu trúc (CDragon), không sửa tay: áp bản duyệt không nhận trường này</span></div>
     ${picks(a, "offer_rounds", "offer_rounds (lượt lõi được chào; bỏ trống = chưa rõ)", f.offer_rounds, ROUNDS.map(x => ({api:x, name:x})))}
-    <label class="wide">board_condition<input data-k="board_condition" id="e-bc-${a.api_name}" value="${esc(f.board_condition||"")}"></label>
+    <div class="wide"><label>board_condition (chỉ xem)</label> <b>${esc(a.board_condition || "—")}</b><span class="hint">không phần nào của engine đọc trường này nên không sửa ở đây</span></div>
     <label class="wide">Ghi chú<textarea data-k="note" id="e-note-${a.api_name}">${esc(r.note||"")}</textarea></label>
     <div class="row"><button class="btn" data-act="savefix">Lưu chỉnh sửa</button><span class="saved">${r.updated_at ? "Đã lưu " + new Date(r.updated_at).toLocaleString("vi-VN") : ""}</span></div>
   </div>`;
@@ -234,9 +236,10 @@ function card(a, i){
   const v = r.verdict || "";
   const btn = (k, t) => `<button class="v ${k}" data-act="${k}" aria-pressed="${v===k}">${t}</button>`;
   return `<article class="card ${v}${i===cur?" cur":""}" data-api="${esc(a.api_name)}" data-i="${i}">
-    <div class="head"><span class="name">${esc(a.name)}</span><span class="ac ${esc(a.academy)}">${esc(a.academy)}</span>
+    <div class="head"><span class="name">${esc(a.name_vi || a.name)}</span>${a.name_vi && a.name_vi !== a.name ? `<span class="name-en">${esc(a.name)}</span>` : ""}<span class="ac ${esc(a.academy)}">${esc(a.academy)}</span>
       <span class="tier">${TIERN[a.tier]||a.tier}</span><span class="api">${esc(a.api_name)}</span></div>
-    <p class="desc">${esc(a.desc)}</p>
+    <p class="desc">${esc(a.desc_vi || a.desc)}</p>
+    ${a.desc_vi && a.desc ? `<p class="desc-en" lang="en">${esc(a.desc)}</p>` : ""}
     ${roundCtx(a, r)}
     <div class="labels">
       ${chip(a,r,"categories","nhãn","cat")}${chip(a,r,"carry_type","carry")}
@@ -257,7 +260,7 @@ function card(a, i){
 const round2Done = a => !!FLAGS_SINCE && Date.parse(reviews[a.api_name]?.updated_at || 0) > Date.parse(FLAGS_SINCE);
 
 function filtered(){
-  const q = $("#q").value.trim().toLowerCase(), st = $("#fStatus").value, c = $("#fCat").value,
+  const q = HubPage.norm($("#q").value), st = $("#fStatus").value, c = $("#fCat").value,
         m = $("#fMethod").value, t = $("#fTier").value, rd = $("#fRound").value, early = $("#fEarly").checked;
   return DATA.filter(a => {
     const v = reviews[a.api_name]?.verdict || "";
@@ -275,7 +278,7 @@ function filtered(){
       if (rd === "unknown" ? rs.length : rd.startsWith("only:") ? !(rs.length === 1 && rs[0] === rd.slice(5)) : !rs.includes(rd)) return false;
     }
     if (early && !earlyImmediate(a)) return false;
-    if (q && !(a.name+" "+a.api_name+" "+a.desc).toLowerCase().includes(q)) return false;
+    if (q && !HubPage.norm([a.name_vi, a.name, a.api_name, a.desc_vi, a.desc].join(" ")).includes(q)) return false;
     return true;
   });
 }
@@ -319,9 +322,13 @@ async function persist(api, savedAt){
     const out = await res.json();
     if (!res.ok || !out.ok) throw new Error(out.error || res.status);
     reviews[api] = out.entry; rerenderCard(api); $("#banner").hidden = true;
+    dropPending(api);
+    HubPage.status("#saveStatus", "ok", "đã lưu " + nameOf(api));
   } catch(e){
     // server tu choi: the khong duoc trong nhu da luu (gio luu cu, loi hien ngay tren the)
     r.updated_at = savedAt; r.save_error = e.message; rerenderCard(api);
+    keepPending(api, {verdict: r.verdict, fix: r.fix, note: r.note});
+    HubPage.status("#saveStatus", "bad", "CHƯA LƯU " + nameOf(api) + " (đã giữ nháp)");
     showBanner("Không lưu được: " + e.message + ". Kiểm tra script còn chạy trong terminal không.");
   }
 }
@@ -333,7 +340,6 @@ function readFix(el){
     if (k === "note") note = val;
     else if (k === "econ_value") fix[k] = Number(val);
     else if (k === "frontline") fix[k] = x.checked;
-    else if (k === "board_condition") fix[k] = val || null;
     else fix[k] = val;
   });
   el.querySelectorAll("[data-pick]").forEach(box => {
@@ -406,16 +412,38 @@ $("#fEarly").addEventListener("change", e => e.target.blur());   // tra focus de
 
 function showBanner(t){ const b = $("#banner"); b.textContent = t; b.hidden = false; }
 
+// Nhap: moi lan bam duoc ghi ngay; lan nao bi tu choi thi giu lai (theo lõi) de tai lai trang van gui lai duoc
+const DRAFT = HubPage.draft();
+const nameOf = api => { const a = DATA.find(x => x.api_name === api); return a ? (a.name_vi || a.name) : api; };
+const pendingDraft = () => ((DRAFT.load() || {}).data) || {};
+function keepPending(api, review){ const p = pendingDraft(); p[api] = review; DRAFT.save(p); }
+function dropPending(api){
+  const p = pendingDraft();
+  if (!(api in p)) return;
+  delete p[api];
+  if (Object.keys(p).length) DRAFT.save(p); else DRAFT.clear();
+}
+HubPage.trackDirty(() => Object.values(reviews).some(r => r && r.save_error));
+
 (async () => {
-  try {
-    const s = await (await fetch("api/state")).json();
+  {
+    const s = await HubPage.loadState("api/state", { into: ".wrap", clear: ["#list"] });
+    if (!s) { $("#count").textContent = ""; for (const id of ["#nAll", "#nTotal"]) $(id).textContent = "?"; return; }
     DATA = s.rows; OPTIONS = s.options; Object.assign(reviews, s.reviews);
     FLAGS_SINCE = s.flags_since || null;
     if (DATA.some(a => (a.flags || []).length && !round2Done(a))) $("#fStatus").value = "round2todo";
     $("#outPath").textContent = s.path;
     $("#nAll").textContent = $("#nTotal").textContent = DATA.length;
     render(false);
-  } catch(e){ showBanner("Không tải được dữ liệu: " + e.message + ". Chạy lại scripts/review_augment_features.py."); }
+    HubPage.offerDraft(d => {
+      for (const [api, rv] of Object.entries(d || {})) {
+        if (!DATA.some(a => a.api_name === api)) continue;
+        const prev = reviews[api] || {};
+        reviews[api] = {...prev, ...rv, updated_at: new Date().toISOString()};
+        rerenderCard(api); persist(api, prev.updated_at);   // gui lai tung lõi trong nhap
+      }
+    });
+  }
 })();
 </script>
 </body>

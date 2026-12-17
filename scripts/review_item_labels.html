@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nhãn đồ trên tướng</title>
 <link rel="stylesheet" href="/_hub/tokens.css">
-<script>if (location.pathname.startsWith("/review/")) document.documentElement.classList.add("in-hub");</script>
+<script src="/_hub/page.js"></script>
+<script src="/_hub/autocomplete.js"></script>
+<script src="/_hub/lock.js" defer></script>
 <style>
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 var(--font); }
@@ -18,6 +20,7 @@
   button.primary { background:var(--c-primary-strong); border-color:var(--c-primary-strong); color:#fff; }
   main { padding:16px; max-width:1500px; margin:0 auto; }
   .frame { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; margin-bottom:16px; }
+  .frame.pending { min-height:420px; }   /* giu cho truoc khi nap anh (nap khi cuon toi) */
   .frame.verified { border-color:var(--ok); }
   .frame h3 { margin:0 0 8px; font-size:15px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
   .overview { width:100%; max-width:960px; border-radius:4px; cursor:zoom-in; }
@@ -34,9 +37,10 @@
   .cell.changed .cur { color:var(--accent); }
   .cur { min-width:170px; }
   .cands { display:flex; gap:4px; flex-wrap:wrap; }
-  .cands button { padding:2px; display:flex; align-items:center; gap:4px; font-size:12px; }
+  .cands button { padding:2px; display:flex; align-items:center; gap:4px; font-size:12px; min-height:28px; }
   .cands img, .cur img { width:28px; height:28px; vertical-align:middle; }
-  input[list] { width:190px; background:var(--c-header); color:var(--text); border:1px solid var(--line); border-radius:4px; padding:3px 6px; }
+  input[data-ac] { width:190px; background:var(--c-header); color:var(--text); border:1px solid var(--c-border-strong); border-radius:4px; padding:3px 6px; }
+  .frame h3 input { border:1px solid var(--c-border-strong); border-radius:4px; padding:2px 6px; }
   .dim { color:var(--dim); font-size:12px; }
   .err { color:var(--bad); }
   label { cursor:pointer; }
@@ -47,9 +51,9 @@
 <header>
   <b>Nhãn đồ trên tướng</b>
   <span id="progress" class="dim"></span>
-  <label><input type="checkbox" id="onlyTodo"> chỉ khung chưa kiểm</label>
+  <label><input type="checkbox" id="onlyTodo" checked> chỉ khung chưa kiểm</label>
   <button class="primary" id="save">Lưu (Ctrl+S)</button>
-  <span id="status" class="dim"></span>
+  <span id="status" class="dim" role="status" aria-live="polite"></span>
 </header>
 <main>
   <p class="dim">Mỗi ô: bấm một gợi ý, hoặc gõ tên (Việt/Anh) vào ô tìm. Vàng = máy không chắc. <b>Không phải đồ</b> = máy bắt nhầm ô.
@@ -59,9 +63,9 @@
   Kiểm xong cả đồ trên tướng lẫn kho đồ dự bị của một khung thì tích <b>Đã kiểm</b>.</p>
   <div id="list"></div>
 </main>
-<datalist id="items"></datalist>
 <script>
 let state, byApi = {}, SPECIAL;
+const DRAFT = HubPage.draft();
 const ZOOM = 4;
 const $ = (s, el = document) => el.querySelector(s);
 
@@ -76,9 +80,9 @@ function labelText(api) {
   return o ? `${o.vi || o.en}` : api;
 }
 function iconTag(api) {
-  if (state.special_icons[api]) return `<img src="file/${state.special_icons[api]}" alt="">`;
+  if (state.special_icons[api]) return `<img loading="lazy" src="file/${state.special_icons[api]}" alt="">`;
   const o = byApi[api];
-  return o ? `<img src="file/${o.icon}" alt="">` : "";
+  return o ? `<img loading="lazy" src="file/${o.icon}" alt="">` : "";
 }
 
 function cropCanvas(img, x, y, w, h, zoom, boxes = []) {
@@ -126,11 +130,12 @@ function renderCell(frame, cell, img, row, inBench = false) {
   }
   right.appendChild(cands);
   const inp = document.createElement("input");
-  inp.setAttribute("list", "items");
+  inp.dataset.ac = "items";
   inp.placeholder = "gõ tên đồ…";
+  inp.setAttribute("aria-label", "Tìm đồ theo tên (Việt/Anh)");
   inp.onchange = () => {
-    const v = inp.value.trim().toLowerCase();
-    const hit = state.options.find(o => [o.api, o.vi, o.en].some(n => n && n.toLowerCase() === v));
+    const v = HubPage.norm(inp.value);
+    const hit = state.options.find(o => [o.api, o.vi, o.en].some(n => n && HubPage.norm(n) === v));
     if (hit) set(hit.api); else inp.style.borderColor = "var(--bad)";
   };
   right.appendChild(inp);
@@ -146,7 +151,7 @@ function renderFrame(frame) {
   card.innerHTML = `<h3>${frame.id} <span class="dim">${frame.units.length} thanh máu · ${cells} ô</span>
     <label><input type="checkbox" class="ver" ${frame.verified ? "checked" : ""}> Đã kiểm</label>
     <label>Bỏ sót <input type="number" class="missed" min="0" value="${frame.missed || 0}" style="width:50px"></label>
-    <input class="note" placeholder="ghi chú" value="${frame.note || ""}" style="width:220px"></h3>`;
+    <input class="note" placeholder="ghi chú" aria-label="Ghi chú khung" value="${HubPage.esc(frame.note || "")}" style="width:220px"></h3>`;
   $(".ver", card).onchange = e => { frame.verified = e.target.checked; dirty(); card.classList.toggle("verified", frame.verified); progress(); };
   $(".missed", card).onchange = e => { frame.missed = Math.max(0, +e.target.value || 0); dirty(); };
   $(".note", card).onchange = e => { frame.note = e.target.value; dirty(); };
@@ -194,9 +199,16 @@ function renderFrame(frame) {
       card.appendChild(bench);
     }
   };
-  img.src = "file/" + frame.image;
+  // Nap anh khi khung sap hien (63 khung x anh day man hinh: nap het mot luc thi trang dung ~2 s)
+  card.classList.add("pending");
+  img.addEventListener("load", () => card.classList.remove("pending"), { once: true });
+  card._load = () => { if (!img.src) img.src = "file/" + frame.image; };
+  if (LAZY) LAZY.observe(card); else card._load();
   return card;
 }
+const LAZY = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting) { LAZY.unobserve(e.target); e.target._load(); }
+}, { rootMargin: "800px 0px" }) : null;
 
 function rerender(frame) {
   const old = document.getElementById("f-" + frame.id);
@@ -204,10 +216,12 @@ function rerender(frame) {
 }
 
 function renderAll() {
+  if (!state) return;
   const list = $("#list");
   list.innerHTML = "";
   const todo = $("#onlyTodo").checked;
   for (const f of state.labels.frames) if (!todo || !f.verified) list.appendChild(renderFrame(f));
+  if (!list.children.length) list.innerHTML = `<p class="dim">Mọi khung đã kiểm. Bỏ tích "chỉ khung chưa kiểm" để xem lại.</p>`;
   progress();
 }
 
@@ -220,26 +234,36 @@ function progress() {
 }
 
 let unsaved = false;
-function dirty() { unsaved = true; $("#status").textContent = "chưa lưu"; }
+function dirty() { unsaved = true; HubPage.status("#status", "dirty", "chưa lưu"); }
+HubPage.trackDirty(() => unsaved);
 
 async function save() {
-  const r = await fetch("api/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(state.labels) });
-  const j = await r.json();
-  if (j.ok) { unsaved = false; $("#status").textContent = `đã lưu · ${j.verified} khung đã kiểm`; }
-  else $("#status").innerHTML = `<span class="err">${j.errors.join("; ")}</span>`;
+  if (!state) return;
+  HubPage.status("#status", "busy", "đang lưu…");
+  const j = await HubPage.postJson("api/save", state.labels);
+  if (j.ok) { unsaved = false; DRAFT.clear(); HubPage.status("#status", "ok", `đã lưu · ${j.verified} khung đã kiểm`); }
+  else {
+    DRAFT.save(state.labels);
+    HubPage.status("#status", "bad", "CHƯA LƯU (đã giữ nháp): " + j.errors.join("; "));
+  }
 }
 
-$("#save").onclick = save;
+HubPage.bindSave(save);
 $("#onlyTodo").onchange = renderAll;
-document.addEventListener("keydown", e => { if (e.ctrlKey && e.key === "s") { e.preventDefault(); save(); } });
-window.addEventListener("beforeunload", e => { if (unsaved) { e.preventDefault(); e.returnValue = ""; } });
+// O tim do: goi y dung chung, ten Viet (go khong dau van ra) kem ten Anh
+HubAutocomplete.register("items", () => (state ? state.options.map(o => ({ value: o.vi || o.en, hint: o.en })) : []));
 
-fetch("api/state").then(r => r.json()).then(s => {
+(async () => {
+  const s = await HubPage.loadState("api/state", { clear: ["#list"] });
+  if (!s) return;
   state = s; SPECIAL = s.special;
   for (const o of s.options) byApi[o.api] = o;
-  $("#items").innerHTML = s.options.map(o => `<option value="${o.vi || o.en}">${o.en} · ${o.api}</option>`).join("");
   renderAll();
-});
+  HubPage.offerDraft(labels => {
+    state.labels = labels; renderAll(); dirty();
+    HubPage.status("#status", "dirty", "đã khôi phục nháp — bấm Lưu để ghi");
+  });
+})();
 </script>
 </body>
 </html>

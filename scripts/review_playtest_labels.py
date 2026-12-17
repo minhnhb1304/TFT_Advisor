@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 import re
@@ -28,6 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from src.admin_hub.server import Feature, Reply, atomic_write_json, json_reply, serve_feature  # noqa: E402
+from src.eval.dataset_split import HELDOUT_MARKER, heldout_scored, video_role  # noqa: E402
 from src.eval.playtest_labels import ENCOUNTERS, PLANS, from_dict  # noqa: E402
 from src.eval.playtest_review import (  # noqa: E402
     augment_options, capture_snapshot, resolve_slot, save_payload, trait_options,
@@ -36,8 +38,11 @@ from src.knowledge.name_index import NameIndex  # noqa: E402
 
 PAGE = Path(__file__).parent / "review_playtest_labels.html"
 PLAYTEST_DIR = ROOT / "data" / "eval" / "playtest"
-VIDEO_DIR = Path("D:/workspace/tft_record")   # video <stem>.mp4, de trang trong hub chup duoc anh
+# video <stem>.mp4, de trang trong hub chup duoc anh; may khac dat TFT_VIDEO_DIR (audit C10)
+VIDEO_DIR = Path(os.environ.get("TFT_VIDEO_DIR", r"D:\workspace\tft_record"))
 HUB_PREFIX = "/review/playtest/"
+SPLIT = ROOT / "data" / "eval" / "split.json"
+HELDOUT_SCORED = ROOT / HELDOUT_MARKER
 RE_STEM = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.\-]*$")
 
 
@@ -77,6 +82,14 @@ class PlaytestFeature(Feature):
         return {"labels": data, "options": opts["options"], "traits": opts["traits"],
                 "encounters": ENCOUNTERS, "plans": PLANS,
                 "path": str(self.labels_path), "has_video": bool(self.video)}
+
+    def write_lock(self, freeze: dict) -> str | None:
+        """Nhan playtest van gan duoc khi dong bang; chi khoa nhan held-out sau khi held-out da cham."""
+        role = video_role(self.labels_path.stem, SPLIT)
+        if role in (None, "development") or heldout_scored(HELDOUT_SCORED) is None:
+            return None
+        return (f"Held-out đã chấm ({HELDOUT_MARKER}): nhãn {self.labels_path.stem} ({role}) bị khoá, "
+                "không sửa nhãn sau khi đã chấm.")
 
     def save(self, payload) -> dict:
         opts = _name_options(self.name_index)

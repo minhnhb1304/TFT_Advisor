@@ -99,6 +99,12 @@ def apply_review(
             labels.get("econ_value", row["econ_value"]), labels.get("item_grants", row["item_grants"]),
             row["trait_affinity"], row["trait_count_reward"],
         ) if c not in labels.get("categories", row["categories"])]
+        # Cung ngoai le voi check_feature: categories da audit tay, trait_affinity chi la combo
+        # (Tinh Linh Hoan Tien + Hoa Linh) -> khong ep `trait`.
+        audited = parse_manual_audit(method)
+        if (row["trait_affinity"] and not row["trait_count_reward"] and audited
+                and "categories" in audited[0] and "Emblem" not in labels.get("item_grants", row["item_grants"])):
+            missing = [c for c in missing if c != "trait"]
         if missing:
             labels["categories"] = [*labels.get("categories", row["categories"]), *missing]
             report["forced"][api] = missing

@@ -1,0 +1,12 @@
+{
+  "name": "tft-admin-hub-js-tests",
+  "private": true,
+  "description": "Test trinh duyet cho cac trang admin hub (puppeteer). Xem README.md.",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 hub.test.js"
+  },
+  "devDependencies": {
+    "puppeteer": "^24.0.0"
+  }
+}

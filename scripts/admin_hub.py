@@ -41,6 +41,7 @@ PLAYTEST_ALL = Path(__file__).resolve().parent / "review_playtest_all.html"
 FEATURES = ROOT / "data" / "augment_features.json"
 REVIEWS = ROOT / "data" / "eval" / "augment_feature_review.json"
 LOCALE = ROOT / "data" / "cdragon_cache" / "en_us.json"
+LOCALE_VI = ROOT / "data" / "cdragon_cache" / "vi_vn.json"
 
 
 def review_report() -> dict:
@@ -65,7 +66,9 @@ def freshness() -> dict:
 def feature_rows() -> list[dict]:
     reviews = load_json(REVIEWS).get("reviews", {}) if REVIEWS.is_file() else {}
     items = load_json(LOCALE).get("items", []) if LOCALE.is_file() else []
-    return build_feature_rows(load_json(FEATURES)["augments"], reviews, items, review_augment_features.render_desc)
+    vi_items = load_json(LOCALE_VI).get("items", []) if LOCALE_VI.is_file() else []
+    return build_feature_rows(load_json(FEATURES)["augments"], reviews, items, review_augment_features.render_desc,
+                              vi_items)
 
 
 def safe_summary(feature: Feature) -> dict:
@@ -98,6 +101,7 @@ def build_router(jobs: JobRunner | None = None) -> Router:
             reload_features_page()
 
     jobs = jobs or JobRunner(ROOT, on_done=job_done)
+    router.freeze = jobs.freeze      # khoa luu trang duyet theo cung khoa voi job ghi
     router.add_resolver(review_playtest_labels.playtest_resolver)
 
     def page(_path, _query, _payload) -> Reply:

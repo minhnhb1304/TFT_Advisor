@@ -126,6 +126,7 @@ def test_seed_refuses_to_overwrite_without_force(tmp_path, draft):
 
 def test_router_serves_page_state_and_save(feature):
     router = Router()
+    router.freeze = lambda: {"frozen": False}        # du lieu that dang dong bang: test khong phu thuoc
     router.mount("/review/item-grants/", feature)
     assert router.dispatch("GET", "/review/item-grants/").code == 200
     state = json.loads(router.dispatch("GET", "/review/item-grants/api/state").body)
@@ -134,3 +135,22 @@ def test_router_serves_page_state_and_save(feature):
     reply = router.dispatch("POST", "/review/item-grants/api/save",
                             json.dumps({"augments": {"DA_Pilfer": row}}).encode())
     assert json.loads(reply.body)["ok"]
+
+
+def test_level_is_saved_and_validated(feature):
+    # Nhom "cap": engine doc `level` (item_fit) -> trang co o nhap, server kiem 2-10 roi ghi
+    grants = [{"kind": "comp", "qty": 1, "delay": 3, "how": "chosen", "level": 5}]
+    row = {"grants": grants, "group": "cap", "note": "", "status": "edit", "comment": ""}
+    assert feature.save({"augments": {"DA_SeraphimsStaff": row}})["ok"]
+    assert json.loads(feature.path.read_text(encoding="utf-8"))["augments"]["DA_SeraphimsStaff"]["grants"] == grants
+    for bad in (1, 11, 5.5, "6", True):
+        out = feature.save({"augments": {"DA_SeraphimsStaff": {**row, "grants": [{**grants[0], "level": bad}]}}})
+        assert not out["ok"] and "level" in out["errors"][0], bad
+    # Xoa o cap (null) thi bo khoa level
+    assert feature.save({"augments": {"DA_SeraphimsStaff": {**row, "grants": [{**grants[0], "level": None}]}}})["ok"]
+    assert "level" not in json.loads(feature.path.read_text(encoding="utf-8"))["augments"]["DA_SeraphimsStaff"]["grants"][0]
+
+
+def test_page_has_level_input():
+    html = (Path(__file__).resolve().parent.parent / "scripts" / "review_item_grants.html").read_text(encoding="utf-8")
+    assert 'data-f="level"' in html and 'f === "level"' in html

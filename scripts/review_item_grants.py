@@ -116,6 +116,7 @@ def validate_row(api: str, row, known: set[str]) -> list[str]:
 
 class ItemGrantsFeature(Feature):
     name = "item-grants"
+    knowledge = True
     title = "Số lượng đồ lõi tặng"
     page = PAGE
 

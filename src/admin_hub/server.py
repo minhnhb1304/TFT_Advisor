@@ -8,7 +8,10 @@ Route co san cho moi feature (duoi tien to):
     GET  ""  | "index.html"   -> trang HTML cua feature
     GET  "api/state"          -> feature.state()
     GET  "file/<relpath>"     -> file trong repo, chi duoi trong `feature.file_suffixes`
-    POST "api/save"           -> feature.save(payload), giu khoa ghi rieng cua feature
+    GET  "api/lock"           -> {"write_lock": ly do khoa hoac null} (trang hien huy hieu khoa)
+    GET  "/_hub/<file>"       -> file dung chung trong HUB_ASSETS (tokens.css, lock.js, page.js, autocomplete.js)
+    POST "api/save"           -> feature.save(payload), giu khoa ghi rieng cua feature; 423 neu
+                                 `feature.write_lock` tu choi (dong bang / held-out da cham)
     con lai                   -> feature.get(sub, query) / feature.post(sub, payload)
 """
 
@@ -25,10 +28,14 @@ from pathlib import Path
 from typing import Callable
 from urllib.parse import parse_qs, unquote, urlsplit
 
+from src.admin_hub.guard import load_freeze
+
 ROOT = Path(__file__).resolve().parents[2]
 LOCAL_HOSTS = ("127.0.0.1", "localhost")     # chan DNS rebinding (audit C7)
 MAX_BODY = 4 * 1024 * 1024                   # tran body POST; file nhan lon nhat chi vai trăm KB (audit C7)
-TOKENS_CSS = ROOT / "scripts" / "admin_hub" / "tokens.css"
+HUB_ASSET_DIR = ROOT / "scripts" / "admin_hub"
+# File dung chung cho hub + trang duyet, phuc vu o /_hub/<ten> (ca khi trang chay rieng o "/")
+HUB_ASSETS = ("tokens.css", "lock.js", "page.js", "autocomplete.js")
 
 CONTENT_TYPES = {
     ".png": "image/png",
@@ -86,6 +93,12 @@ def atomic_write_json(path: Path, data, indent: int | None = 1) -> None:
         raise
 
 
+def freeze_message(freeze: dict) -> str:
+    return (f"Đang khoá dữ liệu ở patch {freeze.get('patch') or '?'} ({freeze.get('file')}): "
+            f"{freeze.get('reason') or ''} Trang này ghi dữ liệu tri thức nên không lưu được. "
+            f"Muốn mở khoá phải sửa tay {freeze.get('file')} rồi khởi động lại hub.")
+
+
 class Feature:
     """Mot trang duyet. Lop con dat `name`, `title`, `page` va viet `state`/`save`."""
 
@@ -93,6 +106,7 @@ class Feature:
     title = ""
     page: Path
     file_suffixes: tuple[str, ...] = (".png",)
+    knowledge = False      # True: luu ghi du lieu tri thuc (engine doc) -> bi khoa khi dong bang
 
     def __init__(self) -> None:
         self.lock = threading.Lock()
@@ -103,6 +117,12 @@ class Feature:
     def save(self, payload) -> dict:
         """Tra dict cho trang (`ok`, `message`/`errors`). Server da giu `self.lock`."""
         raise NotImplementedError
+
+    def write_lock(self, freeze: dict) -> str | None:
+        """Ly do tu choi luu (None = duoc luu). Server kiem truoc moi `save`."""
+        if self.knowledge and freeze.get("frozen"):
+            return freeze_message(freeze)
+        return None
 
     def get(self, sub: str, query: dict[str, list[str]]) -> Reply | None:
         return None
@@ -126,6 +146,8 @@ class Router:
         self.mounts: list[tuple[str, Feature]] = []
         self.resolvers: list[Resolver] = []
         self.routes: dict[tuple[str, str], Route] = {}
+        # Hub thay bang JobRunner.freeze (mo khoa chi co hieu luc sau khi khoi dong lai)
+        self.freeze: Callable[[], dict] = lambda: load_freeze(ROOT)
 
     def mount(self, prefix: str, feature: Feature) -> None:
         if not prefix.endswith("/"):
@@ -163,8 +185,9 @@ class Router:
                 return json_reply(400, {"ok": False, "errors": [f"JSON hỏng: {exc}"]})
         if (method, path) in self.routes:
             return self.routes[(method, path)](path, query, payload)
-        if method == "GET" and path == "/_hub/tokens.css":
-            return Reply(200, TOKENS_CSS.read_bytes(), CONTENT_TYPES[".css"])
+        if method == "GET" and path.startswith("/_hub/") and path[len("/_hub/"):] in HUB_ASSETS:
+            asset = HUB_ASSET_DIR / path[len("/_hub/"):]
+            return Reply(200, asset.read_bytes(), CONTENT_TYPES[asset.suffix])
         if method == "GET" and path == "/favicon.ico":       # trang duyet khong co icon: khoi 404 o console
             return Reply(204, b"", "image/x-icon")
         hit = self.find(path)
@@ -179,10 +202,15 @@ class Router:
                 return Reply(200, feature.page.read_bytes(), CONTENT_TYPES[".html"])
             if sub == "api/state":
                 return json_reply(200, feature.state())
+            if sub == "api/lock":
+                return json_reply(200, {"write_lock": feature.write_lock(self.freeze())})
             if sub.startswith("file/"):
                 return repo_file(sub[len("file/"):], feature.file_suffixes)
             return feature.get(sub, query) or NOT_FOUND
         if sub == "api/save":
+            reason = feature.write_lock(self.freeze())
+            if reason:
+                return json_reply(423, {"ok": False, "locked": True, "error": reason, "errors": [reason]})
             with feature.lock:
                 return json_reply(200, feature.save(payload))
         return feature.post(sub, payload) or json_reply(404, {"ok": False, "errors": ["không có endpoint này"]})

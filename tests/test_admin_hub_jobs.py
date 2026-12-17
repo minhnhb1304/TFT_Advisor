@@ -174,7 +174,9 @@ def test_git_dirty_ignores_untracked():
 
 def test_job_command_lines():
     root = Path("R")
-    assert command(JOBS["plan_advice"], root)[1:] == [str(root / "scripts/eval_plan_advice.py")]
+    # Chay tu hub ghi ban ghi vao data/eval/runs/hub, khong lan voi lan chay chinh thuc (audit #11)
+    assert command(JOBS["plan_advice"], root)[1:] == [str(root / "scripts/eval_plan_advice.py"),
+                                                      "--runs-dir", "data/eval/runs/hub"]
     assert command(JOBS["refresh_preview"], root)[1:] == [str(root / "scripts/refresh_data.py"), "--preview"]
     assert command(JOBS["refresh_run"], root)[1:] == [str(root / "scripts/refresh_data.py")]
     assert {n for n, j in JOBS.items() if j.writes} == {"apply_review_write", "refresh_run"}
@@ -208,3 +210,19 @@ def test_job_timeout(tmp_path):
     code, res = run.run({"job": "offline_eval"})
     assert code == 200 and res["exit_code"] is None and "quá 120 s" in res["stderr"]
     assert res["stdout"] == "partial"
+
+
+def test_hub_review_saves_follow_job_freeze(tmp_path):
+    """Hub dung chung khoa voi job ghi: trang tri thuc bi tu choi (423), nhan do / playtest khong bi
+    khoa dong bang. Khong ghi gi vao data/ that: luu bi tu choi truoc khi goi save()."""
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    import admin_hub  # noqa: PLC0415
+
+    router = admin_hub.build_router(runner(tmp_path, frozen=True))
+    for page in ("features", "core-items", "plan-labels", "reason-kinds", "item-grants"):
+        reply = router.dispatch("POST", f"/review/{page}/api/save", b"{}")
+        assert reply.code == 423, page
+        assert router.dispatch("GET", f"/review/{page}/api/lock").body != b'{"write_lock": null}', page
+    assert router.dispatch("GET", "/review/item-labels/api/lock").body == b'{"write_lock": null}'

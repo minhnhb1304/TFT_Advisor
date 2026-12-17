@@ -25,6 +25,7 @@ from src.admin_hub.server import ROOT
 RE_PATCH = re.compile(r"^patch hien tai: (\S+)", re.M)
 RE_RUN_STEP = re.compile(r"^\s+run\s+\S+", re.M)
 RE_APPLY = re.compile(r"^ap nhan tay: (\d+) dong doi", re.M)
+HUB_RUNS_DIR = "data/eval/runs/hub"
 
 
 def refresh_phrase(stdout: str) -> tuple[str | None, str]:
@@ -61,7 +62,9 @@ class Job:
 
 
 JOBS: dict[str, Job] = {j.name: j for j in (
-    Job("plan_advice", "Gợi ý lõi theo hướng (dev)", "scripts/eval_plan_advice.py", estimate="~1 s"),
+    # Chay tu hub ghi ban ghi vao thu muc rieng: khong lan voi lan chay chinh thuc data/eval/runs/
+    Job("plan_advice", "Gợi ý lõi theo hướng (dev)", "scripts/eval_plan_advice.py",
+        ("--runs-dir", HUB_RUNS_DIR), estimate="~1 s"),
     Job("item_reading", "Đọc đồ (dev)", "scripts/eval_item_reading.py", estimate="~4 s"),
     Job("offline_eval", "Đánh giá offline (kịch bản)", "scripts/run_evaluation.py", timeout_s=120, estimate="~20 s"),
     Job("apply_review_dry", "Áp bản duyệt: chạy thử", "scripts/apply_manual_review.py", group="review",

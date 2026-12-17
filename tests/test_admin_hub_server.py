@@ -164,3 +164,63 @@ def test_http_guards(tmp_path):
     finally:
         server.shutdown()
         server.server_close()
+
+
+# -- khoa ghi trang duyet (audit #1) -------------------------------------------------------------
+
+FROZEN = {"frozen": True, "patch": "18.6", "reason": "Patch 18.6 là bản cuối.", "file": "config/data_freeze.yaml"}
+
+
+class Knowledge(Dummy):
+    knowledge = True
+
+
+def make_knowledge(tmp_path: Path, freeze: dict) -> tuple[Router, Knowledge]:
+    page = tmp_path / "page.html"
+    page.write_text("<p>hi</p>", encoding="utf-8")
+    router, feat = Router(), Knowledge(page)
+    router.freeze = lambda: freeze
+    router.mount("/review/k/", feat)
+    return router, feat
+
+
+def test_knowledge_save_refused_while_frozen(tmp_path):
+    router, feat = make_knowledge(tmp_path, FROZEN)
+    reply = router.dispatch("POST", "/review/k/api/save", b'{"a": 1}')
+    out = body(reply)
+    assert reply.code == 423 and out["ok"] is False and out["locked"] is True
+    # Thong bao noi ro khoa nao, cach mo (sua tay file), va trang hien duoc ca qua `error` lan `errors`
+    assert "18.6" in out["error"] and "config/data_freeze.yaml" in out["error"] and out["errors"] == [out["error"]]
+    assert feat.saved is None
+    assert body(router.dispatch("GET", "/review/k/api/lock"))["write_lock"] == out["error"]
+
+
+def test_knowledge_save_allowed_when_unfrozen(tmp_path):
+    router, feat = make_knowledge(tmp_path, {**FROZEN, "frozen": False})
+    assert body(router.dispatch("POST", "/review/k/api/save", b'{"a": 1}')) == {"ok": True}
+    assert feat.saved == {"a": 1}
+    assert body(router.dispatch("GET", "/review/k/api/lock")) == {"write_lock": None}
+
+
+def test_non_knowledge_page_saves_while_frozen(tmp_path):
+    router, feat = make(tmp_path)
+    router.freeze = lambda: FROZEN
+    assert body(router.dispatch("POST", "/review/dummy/api/save", b'{"a": 1}')) == {"ok": True}
+
+
+def test_lock_script_is_served():
+    reply = Router().dispatch("GET", "/_hub/lock.js")
+    assert reply.code == 200 and b"api/lock" in reply.body
+
+
+def test_shared_page_scripts_are_served():
+    for name, marker in (("page.js", b"HubPage"), ("autocomplete.js", b"HubAutocomplete")):
+        reply = Router().dispatch("GET", f"/_hub/{name}")
+        assert reply.code == 200 and marker in reply.body and reply.ctype.startswith("text/javascript")
+    assert Router().dispatch("GET", "/_hub/../server.py").code == 404
+    assert Router().dispatch("GET", "/_hub/index.html").code == 404
+
+
+def test_default_freeze_reads_config_file():
+    # Khong gan router.freeze: doc config/data_freeze.yaml that (dang khoa 18.6)
+    assert Router().freeze()["file"] == "config/data_freeze.yaml"

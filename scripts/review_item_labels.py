@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -42,7 +43,8 @@ LABELS = ROOT / "data/eval/items/unit_items.json"
 SPLIT = ROOT / "data/eval/split.json"
 FRAMES = ROOT / "data/eval/items/frames"
 TEMPLATES = ROOT / "data/item_templates"
-VIDEO_DIR = Path(r"D:\workspace\tft_record")
+# Thu muc video goc (khong nam trong repo); may khac dat TFT_VIDEO_DIR (audit C10).
+VIDEO_DIR = Path(os.environ.get("TFT_VIDEO_DIR", r"D:\workspace\tft_record"))
 PAGE = Path(__file__).with_suffix(".html")
 # Nhan dac biet ngoai apiName: o bat nham (khong phai icon) / do dac biet ngoai pham vi
 # (do anh sang, do tao tac... - chi doc do thuong, bo doc phai tra "chua ro").
@@ -219,7 +221,7 @@ class ItemLabelsFeature(Feature):
                 "special": {"not_item": NOT_ITEM, "other": OTHER, "empty": EMPTY,
                             "remover": REMOVER, "reforger": REFORGER},
                 "special_icons": CONSUMABLE_ICONS,
-                "path": LABELS.relative_to(ROOT).as_posix()}
+                "path": LABELS.relative_to(ROOT).as_posix() if ROOT in LABELS.parents else str(LABELS)}
 
     def save(self, payload) -> dict:
         payload = payload or {}

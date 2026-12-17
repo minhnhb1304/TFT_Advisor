@@ -186,6 +186,7 @@ def clean_by_plan(raw) -> dict:
 
 class PlanLabelsFeature(Feature):
     name = "plan-labels"
+    knowledge = True
     title = "Nhãn hướng"
     page = PAGE
     file_suffixes = (".png",)

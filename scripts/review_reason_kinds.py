@@ -32,6 +32,8 @@ MATRIX = ROOT / "data" / "reason_kind_matrix.json"
 REVIEW = ROOT / "data" / "reason_review.json"
 PHRASING = ROOT / "data" / "augment_phrasing.json"
 STATUSES = ("ok", "wrong", "edit")
+# Khong buoc nao dua cau de xuat / payoff sua vao engine: trang chi nhan Dung/Sai + ghi chu.
+NO_TEXT_EDIT = "câu do code sinh; sửa ở mẫu code (trang này chỉ ghi Đúng/Sai + ghi chú)"
 # Kind can nguoi dung xac nhan ve game (bang-loi.md, cot [XN]) - hien truoc tren trang.
 XN_KINDS = {
     "tempo_pace": "#1 mốc cấp theo vòng", "state_note_lower": "#1/#10 câu trạng thái",
@@ -59,7 +61,7 @@ def empty_review() -> dict:
 
 
 def descriptions() -> dict[str, dict[str, str]]:
-    """apiName -> {"vi", "en"}: mo ta da thay so (review_augment_features.render_desc)."""
+    """apiName -> {"vi", "en", "name_vi", "name_en"}: mo ta da thay so (review_augment_features.render_desc) + ten."""
     from review_augment_features import render_desc  # noqa: PLC0415
     from src.knowledge.cdragon_client import apply_overrides  # noqa: PLC0415
 
@@ -72,13 +74,15 @@ def descriptions() -> dict[str, dict[str, str]]:
         items = apply_overrides(json.loads(path.read_text(encoding="utf-8")), lang).get("items", [])
         for item in items:
             if item.get("isAugment"):
-                out.setdefault(str(item.get("apiName")), {})[key] = render_desc(item.get("desc", ""),
-                                                                                  item.get("effects", {}))
+                row = out.setdefault(str(item.get("apiName")), {})
+                row[key] = render_desc(item.get("desc", ""), item.get("effects", {}))
+                row[f"name_{key}"] = str(item.get("name") or "")
     return out
 
 
 class ReasonKindsFeature(Feature):
     name = "reason-kinds"
+    knowledge = True
     title = "Chữ lý do theo kind"
     page = PAGE
 
@@ -126,7 +130,8 @@ class ReasonKindsFeature(Feature):
             if not row.get("payoff"):
                 continue
             rev = data["payoff"].get(api) or {}
-            payoff.append({"api": api, "payoff": row["payoff"], "when": row.get("when", ""),
+            payoff.append({"api": api, "name_vi": self.descs.get(api, {}).get("name_vi", ""),
+                           "payoff": row["payoff"], "when": row.get("when", ""),
                            "desc_vi": self.descs.get(api, {}).get("vi", ""), "desc_en": self.descs.get(api, {}).get("en", ""),
                            "status": rev.get("status", ""), "fix_payoff": rev.get("payoff", ""),
                            "fix_when": rev.get("when", ""), "note": rev.get("note", "")})
@@ -159,8 +164,10 @@ class ReasonKindsFeature(Feature):
                 errors.append(f"{sid}: trạng thái lạ {status!r}")
                 continue
             suggestion = str((edit or {}).get("suggestion") or "").strip()
-            if status == "edit" and not suggestion:
-                errors.append(f"{sid}: chọn 'Sửa câu' thì phải ghi câu đề xuất")
+            old = reviews.get(sid) or {}
+            # Chi giu nguyen "Sua cau" cu (neu co), khong nhan sua cau moi
+            if (status == "edit" or suggestion) and (old.get("status"), old.get("suggestion", "")) != (status, suggestion):
+                errors.append(f"{sid}: {NO_TEXT_EDIT}")
                 continue
             if not status:
                 reviews.pop(sid, None)
@@ -178,10 +185,15 @@ class ReasonKindsFeature(Feature):
             if status not in ("", "ok", "wrong") or (fix and fix not in PAYOFFS):
                 errors.append(f"{api}: giá trị lạ")
                 continue
+            when = str((edit or {}).get("when") or "").strip()
+            old = payoff.get(api) or {}
+            if (fix, when) != (old.get("payoff", ""), old.get("when", "")):
+                errors.append(f"{api}: {NO_TEXT_EDIT}")
+                continue
             if not status:
                 payoff.pop(api, None)
                 continue
-            payoff[api] = {"status": status, "payoff": fix, "when": str((edit or {}).get("when") or "").strip(),
+            payoff[api] = {"status": status, "payoff": fix, "when": when,
                            "note": str((edit or {}).get("note") or "").strip(), "at": today}
         if errors:
             return {"ok": False, "errors": errors[:20]}

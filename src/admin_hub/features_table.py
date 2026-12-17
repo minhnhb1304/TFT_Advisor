@@ -27,12 +27,14 @@ def short_source(method: str) -> dict:
 
 
 def build_feature_rows(augments: dict, reviews: dict, locale_items: list[dict],
-                       render_desc: Callable[[str, dict], str]) -> list[dict]:
-    """Mot dong / loi: cot bang + nguon nhan rut gon + verdict + mo ta tieng Anh."""
+                       render_desc: Callable[[str, dict], str], vi_items: list[dict] | None = None) -> list[dict]:
+    """Mot dong / loi: cot bang + nguon nhan rut gon + verdict + ten/mo ta tieng Viet va tieng Anh."""
     raw = {str(i.get("apiName")): i for i in locale_items if i.get("isAugment")}
+    raw_vi = {str(i.get("apiName")): i for i in vi_items or [] if i.get("isAugment")}
     rows = []
     for api, feat in augments.items():
         src = raw.get(api, {})
+        vi = raw_vi.get(api, {})
         review = reviews.get(api) or {}
         rows.append({
             **{k: feat.get(k) for k in COLUMNS},
@@ -43,6 +45,8 @@ def build_feature_rows(augments: dict, reviews: dict, locale_items: list[dict],
             "item_grants": feat.get("item_grants"),
             "trait_affinity": feat.get("trait_affinity"),
             "desc": render_desc(src.get("desc", ""), src.get("effects", {})) if src else "",
+            "name_vi": str(vi.get("name") or ""),
+            "desc_vi": render_desc(vi.get("desc", ""), vi.get("effects", {})) if vi else "",
         })
-    rows.sort(key=lambda r: (str(r["name"] or r["api_name"])).lower())
+    rows.sort(key=lambda r: (str(r["name_vi"] or r["name"] or r["api_name"])).lower())
     return rows

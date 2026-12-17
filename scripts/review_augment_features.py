@@ -58,6 +58,11 @@ LABEL_FIELDS = ("category", "categories", "carry_type", "frontline", "tempo", "e
                 "trait_affinity", "item_grants", "board_condition", "offer_rounds")
 FEATURE_FIELDS = tuple(f.name for f in dataclasses.fields(AugmentFeature))
 VERDICTS = ("ok", "wrong", "unsure")
+# Truong chi xem: sua tay khong toi engine -> tu choi ngay luc luu (khong doi toi luc ap).
+READ_ONLY_FIELDS = {
+    "trait_affinity": "sinh từ dữ liệu có cấu trúc, áp bản duyệt không nhận",
+    "board_condition": "không phần nào của engine đọc trường này",
+}
 # Key chi nguoi duyet gan (extractor chua sinh); engine doc qua GRANT_KIND.
 REVIEW_ONLY_GRANTS = AUDIT_ONLY_GRANTS
 RE_PLACEHOLDER = re.compile(r"@([\w.]+)(\*100)?@")
@@ -119,8 +124,10 @@ def load_flags(path: Path) -> tuple[dict, str | None]:
 
 
 def build_rows(features: dict, locale: dict, tiers_path: Path, datatft: dict | None = None,
-               flags: dict | None = None) -> list[dict]:
+               flags: dict | None = None, vi_locale: dict | None = None) -> list[dict]:
     raw = {str(i.get("apiName")): i for i in locale.get("items", []) if i.get("isAugment")}
+    # Ten + mo ta tieng Viet (client VN) de trang hien va tim theo ten Viet; thieu thi de trong
+    raw_vi = {str(i.get("apiName")): i for i in (vi_locale or {}).get("items", []) if i.get("isAugment")}
     academy: dict[str, str] = {}
     if tiers_path.is_file():
         for grade, names in json.loads(tiers_path.read_text(encoding="utf-8"))["tiers"].items():
@@ -135,7 +142,10 @@ def build_rows(features: dict, locale: dict, tiers_path: Path, datatft: dict | N
         src = (datatft or {}).get(api, {})
         src_rounds = [x for x in OFFER_ROUNDS if x in src.get("rounds", [])]
         own = list(f.get("offer_rounds") or [])
+        v = raw_vi.get(api, {})
         rows.append({**f, "desc": render_desc(r.get("desc", ""), r.get("effects", {})),
+                     "name_vi": str(v.get("name") or ""),
+                     "desc_vi": render_desc(v.get("desc", ""), v.get("effects", {})) if v else "",
                      "academy": academy.get(api, "-"),
                      "offer_rounds": own or src_rounds,
                      "offer_rounds_source": "feature" if own else ("datatft" if src_rounds else None),
@@ -251,6 +261,7 @@ def write_reviews(path: Path, data: dict) -> None:
 
 class AugmentFeaturesFeature(Feature):
     name = "features"
+    knowledge = True
     title = "Duyệt đặc trưng lõi"
     page = PAGE
 
@@ -306,6 +317,10 @@ class AugmentFeaturesFeature(Feature):
                 cat = fix.pop("category", None)      # client cu chi gui nhan don
                 if cat is not None and "categories" not in fix:
                     fix["categories"] = [cat]
+                ro = [k for k in READ_ONLY_FIELDS if k in fix and fix[k] != row.get(k)]
+                if ro:
+                    return {"ok": False, "error": "Trường chỉ xem, không sửa tay được: "
+                            + "; ".join(f"{k} ({READ_ONLY_FIELDS[k]})" for k in ro)}
                 for k, ok in self.allowed.items():
                     bad = [v for v in fix.get(k) or [] if v not in ok]
                     if bad:
@@ -350,8 +365,11 @@ def make_feature(args: argparse.Namespace | None = None) -> AugmentFeaturesFeatu
     locale = apply_overrides(json.loads((ROOT / args.locale).read_text(encoding="utf-8")),
                              Path(args.locale).stem)
     flags, flags_since = load_flags((ROOT / args.flags).resolve())
+    vi_path = (ROOT / args.locale).parent / "vi_vn.json"
+    vi_locale = (apply_overrides(json.loads(vi_path.read_text(encoding="utf-8")), "vi_vn")
+                 if vi_path.is_file() else None)
     rows = build_rows(features, locale, (ROOT / args.tiers).resolve(),
-                      load_datatft((ROOT / args.rounds).resolve()), flags)
+                      load_datatft((ROOT / args.rounds).resolve()), flags, vi_locale)
     options = build_options(locale)
 
     return AugmentFeaturesFeature(rows, options, review_path, features_path, flags_since)

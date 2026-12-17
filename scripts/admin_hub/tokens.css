@@ -8,7 +8,7 @@
   --c-surface-2: #FFFFFF;
   --c-muted: #EEF2F7;
   --c-border: #E2E8F0;          /* vien the: nhat, chi de tach lop */
-  --c-border-strong: #94A3B8;   /* vien o nhap, nut */
+  --c-border-strong: #64748B;   /* vien o nhap, nut: >= 3:1 tren trang (WCAG 1.4.11, audit #19) */
   --c-fg: #0F172A;              /* ~17:1 tren trang */
   --c-fg-dim: #475569;          /* ~7.5:1 tren trang */
   --c-primary: #2563EB;
@@ -52,7 +52,37 @@ html.in-hub .hub-back {
 }
 html.in-hub .hub-back a { color: var(--c-primary); text-decoration: none; display: inline-flex; align-items: center; min-height: 28px; }
 html.in-hub .hub-back a:hover { text-decoration: underline; }
+/* Trong iframe cua trang duyet gop: khong hien thanh ve hub (bam se mo hub ben trong khung) */
+html.embedded .hub-back, html.in-hub.embedded .hub-back { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* Khoa ghi trang duyet (scripts/admin_hub/lock.js) */
+.write-lock { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px;
+  border: 1px solid #FCD34D; background: #FFFBEB; color: #92400E; white-space: nowrap; }
+.write-lock-note { margin: 8px 16px; padding: 8px 12px; border: 1px solid #FCD34D; border-radius: var(--radius-sm);
+  background: #FFFBEB; color: #92400E; font: 13px/1.4 var(--font); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+
+/* Trang duyet dung chung (scripts/admin_hub/page.js): khung loi tai, thanh nhap, dong trang thai luu */
+.hub-error { margin: 12px 0; padding: 10px 14px; border: 1px solid #FECACA; border-radius: var(--radius-sm);
+  background: #FEF2F2; color: #991B1B; font: 14px/1.45 var(--font); display: grid; gap: 6px; }
+.hub-error pre { max-height: 200px; overflow: auto; white-space: pre-wrap; font: 12px/1.4 var(--font-mono); margin: 4px 0 0; }
+.hub-error button, .hub-draft button { min-height: 28px; padding: 2px 12px; border-radius: 6px; font: inherit;
+  border: 1px solid var(--c-border-strong); background: #FFFFFF; color: var(--c-fg); }
+.hub-error button:hover, .hub-draft button:hover { border-color: var(--c-primary); }
+.hub-draft { margin: 8px 16px; padding: 8px 12px; border: 1px solid #93C5FD; border-radius: var(--radius-sm);
+  background: #EFF6FF; color: #1E3A8A; font: 13px/1.4 var(--font); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.hub-status { font-size: 13px; color: var(--c-fg-dim); }
+.hub-status.ok { color: var(--c-ok); }
+.hub-status.bad { color: var(--c-bad); }
+.hub-status.dirty { color: var(--c-warn); }
+
+/* O goi y (scripts/admin_hub/autocomplete.js) */
+.hub-ac { position: absolute; z-index: 50; max-height: 300px; overflow-y: auto; background: var(--c-surface);
+  border: 1px solid var(--c-border-strong); border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18); font: 14px/1.5 var(--font); }
+.hub-ac .hub-ac-row { padding: 4px 10px; cursor: pointer; white-space: nowrap; min-height: 24px; }
+.hub-ac .hub-ac-row small { color: var(--c-fg-dim); margin-left: 8px; font-size: 12px; }
+.hub-ac .hub-ac-row.on, .hub-ac .hub-ac-row:hover { background: var(--c-muted); }
