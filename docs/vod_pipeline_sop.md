@@ -1,5 +1,7 @@
 # Quy Trình Chuẩn Hóa Thu Thập & Xử Lý VOD (VOD Pipeline SOP)
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 > Lịch sử (09-2026): chỉ dùng cho 3 VOD streamer của tập phát triển khung. Bản ghi tự quay theo [playtest-fixes/recording-protocol.md](playtest-fixes/recording-protocol.md).
 
 > **Mục tiêu**: Các bước để tải, nghiệm thu, phân đoạn ván và trích xuất tập frame từ livestream TFT Set 18 mới, phục vụ SPEC §12.

@@ -1,5 +1,7 @@
 # Layout Rework
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Pha P7 của [UI overhaul](overview.md), xong 2026-12-03. Áp [research 261203-replay-layout](../../local_docs/research/261203-replay-layout.md)
 cho cửa sổ replay, kèm chốt bảng màu sau đợt thử uupm. Không đổi logic, dải hay số.
 

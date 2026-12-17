@@ -1,5 +1,7 @@
 # Replay
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Pha P2–P4 của [UI overhaul](overview.md). Replay là mặt chính: phân tích sau trận đúng tinh thần
 chính sách Riot, và là phần **chưa công cụ TFT nào có** (so lõi người chơi chọn với gợi ý).
 

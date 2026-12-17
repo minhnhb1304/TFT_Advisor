@@ -1,5 +1,7 @@
 # Bộ Phân Loại Nút Đổi Thẻ
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 `src/vision/reroll_buttons.py` biến một khung hình thành vector `r = (r₀, r₁, r₂)` mà
 `RerollState` cần. Màn hình **không có bộ đếm số** ở đâu cả — thứ duy nhất đọc được là
 ba cái nút dưới ba thẻ bài, mỗi cái mang trạng thái riêng.

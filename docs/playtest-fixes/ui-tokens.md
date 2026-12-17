@@ -1,5 +1,7 @@
 # UI Tokens
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Bảng màu và chữ cho **vỏ replay** (desktop, nền tối). Overlay live thiết kế riêng, không
 dùng file này. Rút từ nghiên cứu 2026-09-18: CSS thật của Blitz.gg, tactics.tools, op.gg,
 teamfight.lol, lolchess.gg và bộ token TDesign (Tencent) — xem `local_docs/research/260918-gamer-ui-palette/`.

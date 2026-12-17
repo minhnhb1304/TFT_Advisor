@@ -1,5 +1,7 @@
 # 🎮 TFT Advisory Agent — Project Specification (v4)
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 > **Repository**: [github.com/minhnhb1304/TFT_Agent](https://github.com/minhnhb1304/TFT_Agent)  
 > **Author**: minhnhb1304  
 > **Created**: 2026-08-06  

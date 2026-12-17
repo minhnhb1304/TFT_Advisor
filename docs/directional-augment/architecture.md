@@ -1,5 +1,7 @@
 # Architecture
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Ba giải pháp sau khi thẩm định bằng research
 ([synthesis](../../local_docs/research/260930-directional-augment/synthesis.md) §4). Vấn đề:
 [blind-spots.md](blind-spots.md).

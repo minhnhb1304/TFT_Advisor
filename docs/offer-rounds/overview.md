@@ -1,5 +1,7 @@
 # Offer Rounds
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Kế hoạch thêm thông tin **lõi xuất hiện ở lượt nào** (2-1 / 3-2 / 4-2) vào bảng feature, lấy từ
 datatft.com. Lập 2026-10-06. Trạng thái: **P1–P4 xong (2026-10-08); P5 bỏ (3/5 nhóm cùng lượt); P6 số tạm: Jaccard 0,818**
 ([next-steps](../../local_docs/next-steps.md)); chi tiết pha ở [phases.md](phases.md). Snapshot hiện tại (crawl 2026-10-26): 258 lõi, datatft khớp 253.

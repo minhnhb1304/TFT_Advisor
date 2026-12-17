@@ -1,5 +1,7 @@
 # Unit Items
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Bước I1: đọc đồ trên tướng (3 icon dưới thanh máu). Thuộc [item-reading](overview.md).
 
 ## Quan sát trên video của mình (`minh_06`, 1080p, 2026-11-17)

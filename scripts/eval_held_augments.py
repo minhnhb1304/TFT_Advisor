@@ -28,9 +28,10 @@ import cv2  # noqa: E402
 
 from src.eval.playtest_labels import load  # noqa: E402
 from src.knowledge.augment_features import FeatureTable  # noqa: E402
+from src.utils.paths import video_dir  # noqa: E402
 from src.vision.held_augments import HeldAugmentTracker, IconBank, card_icon  # noqa: E402
 
-VIDEO_DIR = Path("D:/workspace/tft_record")
+VIDEO_DIR = video_dir()
 # Quet bao lau sau khi man dong (tracker khong con nguong thoi gian; day chi la
 # gioi han cua script).
 SCAN_S = 120.0

@@ -1,5 +1,7 @@
 # Frontend
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Pha W3–W4 của [Replay Web](overview.md). Chuyển mockup `local_docs/ui-mockup/b-theme.html` thành
 trang thật: `scripts/replay_web/index.html`, `app.css`, `app.js` (module ES, không build).
 

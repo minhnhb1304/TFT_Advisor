@@ -1,5 +1,7 @@
 # Augment Combos
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Luật combo lõi của người chơi (Thách Đấu VN), viết 2026-11-18 (nguồn gốc: `local_docs/combo lõi - augument.txt`). Đây là bước B của [implementation plan](implementation-plan.md).
 
 | Thành phần | File |

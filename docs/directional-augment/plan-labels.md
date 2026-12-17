@@ -1,5 +1,7 @@
 # Plan Labels
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Nhãn hướng trên thẻ lõi: thẻ nào hiện, gắn hướng nào. Thảo luận với người chơi 2026-11-21,
 **đang chốt từng câu, chưa code** (phần đã code ở mục 11 [next-steps](../../local_docs/next-steps.md) sẽ thay).
 

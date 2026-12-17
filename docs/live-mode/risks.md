@@ -1,5 +1,7 @@
 # Live Mode Risks
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Ordered by likelihood × impact. Each has an early signal and a fallback.
 
 | # | Risk | Early signal | Mitigation / fallback |

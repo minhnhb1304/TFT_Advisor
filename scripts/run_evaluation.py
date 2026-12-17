@@ -47,6 +47,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--json", action="store_true", help="in JSON thay vi van ban")
     args = ap.parse_args(argv)
 
+    if not Path(args.scenarios).is_dir():
+        print(f"Khong thay thu muc tinh huong '{args.scenarios}' (data/scenarios khong nam trong repo). "
+              "Chay live de ghi tinh huong, hoac chi --scenarios toi thu muc co san.", file=sys.stderr)
+        return 2
     scenarios = load_scenarios(args.scenarios)
     unreadable = count_unreadable(args.scenarios)
 
@@ -59,11 +63,9 @@ def main(argv: list[str] | None = None) -> int:
     features = (
         FeatureTable.load(args.features) if Path(args.features).exists() else FeatureTable.empty()
     )
-    config = (
-        ScoringConfig.load(args.weights)
-        if Path(args.weights).exists()
-        else ScoringConfig.default()
-    )
+    if not Path(args.weights).exists():
+        raise FileNotFoundError(f"thiếu {args.weights}: không dùng trọng số mặc định cũ trong code")
+    config = ScoringConfig.load(args.weights)
 
     report: dict[str, Any] = {
         "dataset": {

@@ -27,11 +27,13 @@ for _stream in (sys.stdout, sys.stderr):
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from src.utils.paths import video_dir  # noqa: E402
+
 SPLIT = ROOT / "data" / "eval" / "split.json"
 PLAYTEST = ROOT / "data" / "eval" / "playtest"
 CACHE_DIR = ROOT / "data" / "eval" / "level_timeline_cache"
 OUT = ROOT / "data" / "eval" / "level_timeline.json"
-VIDEO_DIRS = (Path("D:/workspace/tft_record"), Path("D:/tft_records"))
+VIDEO_DIRS = (video_dir(), Path("D:/tft_records"))
 FIELDS = ("stage", "level", "xp", "xp_needed", "gold", "hp")
 RE_STAGE = re.compile(r"^(\d)-(\d)$")
 MIN_HOLD = 2                      # so mau lien tiep de tin mot gia tri moi

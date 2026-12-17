@@ -1,5 +1,7 @@
 # Visual Polish
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Pha P6 của [UI overhaul](overview.md), 2026-12-03, **xong** 2026-12-03 (chưa commit). Áp [research 261203](../../local_docs/research/261203-replay-visual.md)
 và [audit uupm](../../local_docs/research/261203-replay-visual/audit-uupm.md) cho cửa sổ replay. Không đổi
 logic, dải, số; overlay live giữ nguyên (chỉ dùng token tối như hiện nay).

@@ -1,5 +1,7 @@
 # Plan-conditioned Advice
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Chốt 2026-11-13. Thay cách "suy hướng rồi chấm" bằng **gợi ý có điều kiện theo hướng**: hệ thống
 không đoán người chơi đi hướng nào, mà đưa ra lõi tốt nhất **cho từng hướng**, người chơi tự chọn
 dòng của mình.

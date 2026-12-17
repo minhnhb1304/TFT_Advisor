@@ -1,5 +1,7 @@
 # Playtest Fixes
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 > Kế hoạch 2026-09-17, M0–M5 đã xong; lịch sử. Hiện trạng: [next-steps](../../local_docs/next-steps.md).
 
 Plan triển khai sau buổi test **1 game do chính người chơi đánh và record** (2026-09-16),

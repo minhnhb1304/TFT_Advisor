@@ -1,5 +1,7 @@
 # Nhật Ký Phát Triển
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 > Lịch sử dự án. Checkbox trong [`SPEC.md §7`](SPEC.md) đã lỗi thời ở vài chỗ.
 > Kế hoạch hiện hành và việc tồn đọng giữa các phiên:
 > [`local_docs/next-steps.md`](local_docs/next-steps.md).

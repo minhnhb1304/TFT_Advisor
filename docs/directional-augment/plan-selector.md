@@ -1,5 +1,7 @@
 # Plan Selector
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Kế hoạch (2026-12-05, **đã duyệt D1–D5; code xong cả 6 phase**, chưa commit): bỏ nhãn mượn. Thay bằng **dấu hướng** trên thẻ và **nút chọn hướng bấm chuột**
 `Mọi hướng | F9 | F8 | R` (kiểu Blitz). Căn cứ: [local_docs/research/261205-per-plan-card-markers](../../local_docs/research/261205-per-plan-card-markers/overview.md), [plan-labels.md](plan-labels.md).
 

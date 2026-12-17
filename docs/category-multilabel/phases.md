@@ -1,5 +1,7 @@
 # Phases
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Các pha, theo thứ tự. Mỗi pha một commit (hoặc một nhánh nhỏ) và có tiêu chí kiểm được.
 P1–P3 làm cùng một đợt (2026-10-05) để schema chỉ đổi **một lần**: `categories`, `carry_type`
 AD/AP/both/none, `frontline`. P4 là bạn duyệt tay. P5 đo. P6 là cổng quyết định. Theo Q4, P1–P5

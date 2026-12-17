@@ -1,5 +1,7 @@
 # Review Findings
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Mười một chỗ mà [research synthesis](../../local_docs/research/260930-directional-augment/synthesis.md) §3 yêu
 cầu sửa so với bản đầu của tài liệu (`docs/directional-augment-evaluation.md`, 2026-09-30; đã xoá 2026-11-16, xem git `46d2a92`), kèm
 trạng thái.

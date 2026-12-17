@@ -1,5 +1,7 @@
 # Dataset Split
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Chia bộ record thành **development** và **held-out**, và kỷ luật giữ tập held-out sạch.
 Quyết định 2026-09-30, trước khi gắn nhãn video đầu tiên.
 

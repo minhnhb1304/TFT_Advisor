@@ -1,5 +1,7 @@
 # Core Items
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Bước I0 + I3.1: thống nhất tên đồ, bảng đồ core, suy vai trò. Cách ItemFit dùng bảng: [plan-item-fit](plan-item-fit.md). Thuộc [item-reading](overview.md).
 
 ## Luật chia đồ (ý của bạn, 2026-11-17 — coi là chuẩn)

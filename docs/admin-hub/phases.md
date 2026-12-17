@@ -1,5 +1,7 @@
 # Admin Hub Phases
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Tổng khoảng 3,5 ngày, dự kiến 22–26/11/2026, trên nhánh `feat/admin-hub`. **Trạng thái 2026-12-03: P1–P7 xong** (1309 test xanh); còn bạn kiểm tay lưu/hoàn tác ở từng trang duyệt. Mỗi phase một commit, `pytest` xanh trước khi sang phase sau. Giao diện theo [design.md](design.md).
 
 ## P1 · Lõi server dùng chung + feature đầu tiên (0,75 ngày)

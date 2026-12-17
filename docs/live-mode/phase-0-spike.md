@@ -1,5 +1,7 @@
 # Phase 0 — Spike and Preflight
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Answer the unverified questions about WGC **before** writing the capture module. Everything
 here runs on the test machine, script-and-exit, in a Normal game.
 

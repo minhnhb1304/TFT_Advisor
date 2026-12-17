@@ -1,5 +1,7 @@
 # Bộ Nhận Diện Thẻ Lõi Và Tộc Hệ
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 `src/vision/augment_reader.py` phụ trách đọc tên 3 thẻ lõi công nghệ và danh sách tộc hệ
 kích hoạt từ khung hình qua Gemini Vision (`gemini-3.5-flash-lite`).
 

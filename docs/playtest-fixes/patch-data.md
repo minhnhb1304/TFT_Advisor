@@ -1,5 +1,7 @@
 # Patch Data
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Mỗi video được chấm bằng dữ liệu của **đúng bản nó được chơi**. Chốt 2026-11-10, khi chuyển
 từ 18.5b sang 18.6.
 

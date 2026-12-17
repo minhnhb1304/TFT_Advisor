@@ -1,5 +1,7 @@
 # Live Track
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 > Track L đã hiện thực: `run_live.py --video` mô phỏng, WGC `src/capture/wgc_source.py`, `src/live/runner.py`; probe đã chạy (`data/live_probe/`, 2026-10-01 → 2026-10-15).
 
 Track **L** và mốc **M5** của [playtest fixes](overview.md). Chạy song song với track R theo

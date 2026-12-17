@@ -1,5 +1,7 @@
 # Baseline
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Số **"TRƯỚC"** của tính năng directional, chốt tại `347f5d1` ngày **2026-09-30**. Chúng biến mất
 ngay khi scorer đổi, nên phải chốt trước khi code động vào — không có "trước" thì "sau" chỉ còn
 là lập luận.

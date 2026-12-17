@@ -1,5 +1,7 @@
 # Item Reading
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Kế hoạch 2026-11-17: đọc đồ từ pixel để **ItemFit trong điểm lõi có dữ liệu thật**. Giữ phạm vi 2026-10-31: không có advisor đồ riêng, không có panel đồ trên overlay.
 
 ## Vì sao

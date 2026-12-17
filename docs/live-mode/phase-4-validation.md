@@ -1,5 +1,7 @@
 # Phase 4 — Live Validation
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 The only phase that needs real matches. Timeboxed: one Normal game, run-and-exit, per the
 [testing protocol](../../local_docs/research/vanguard/testing-protocol.md).
 

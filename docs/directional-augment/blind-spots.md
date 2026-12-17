@@ -1,5 +1,7 @@
 # Blind Spots
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Năm điểm nghẽn kiến trúc chặn việc đánh giá lõi theo hướng. Số đo:
 [baseline.md](baseline.md).
 

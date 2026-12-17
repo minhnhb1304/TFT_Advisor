@@ -1,5 +1,7 @@
 # Branching Explainability
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Giải thích *vì sao thẻ này chứ không phải thẻ kia*, khi khác biệt thật là **khác hướng** chứ không
 phải khác độ mạnh. Giải pháp 3 của [architecture.md](architecture.md).
 

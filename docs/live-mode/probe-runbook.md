@@ -1,5 +1,7 @@
 # Probe Runbook — chạy trên máy game
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 > Đã chạy 10-13, 10-15 (dev_log §14); dùng lại khi cần probe lại.
 
 Trình tự chạy `tools/probe_environment.py` trên **máy case** (máy có TFT) để trả lời Q1–Q7 của

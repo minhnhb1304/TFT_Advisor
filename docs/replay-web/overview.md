@@ -1,5 +1,7 @@
 # Replay Web
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Kế hoạch 2026-12-10: viết lại giao diện replay thành web app chạy local, giữ replay PyQt làm
 dự phòng. Overlay live **không đổi** (vẫn PyQt). Lý do: replay PyQt trông lỗi thời, màu và bố cục
 rối; đổi framework vì mọi control đều phải vẽ lại, mà web làm việc này rẻ hơn.

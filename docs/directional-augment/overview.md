@@ -1,5 +1,7 @@
 # Directional Augment Evaluation
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Đánh giá lõi theo **hướng đi mà nó mở ra**, không theo độ khớp với bàn cờ tạm thời. Soạn
 2026-09-30, thẩm định bằng 5 báo cáo research cùng ngày
 ([synthesis](../../local_docs/research/260930-directional-augment/synthesis.md)).

@@ -38,9 +38,10 @@ from src.eval.playtest_labels import from_dict, save  # noqa: E402
 from src.eval.playtest_metrics import TraitReport, score_traits  # noqa: E402
 from src.knowledge.name_index import NameIndex  # noqa: E402
 from src.live.card_reader import OcrCardReader  # noqa: E402
+from src.utils.paths import video_dir  # noqa: E402
 from src.vision.hud_reader import DEFAULT_REGIONS  # noqa: E402
 
-VIDEO_DIR = Path("D:/workspace/tft_record")
+VIDEO_DIR = video_dir()
 ZOOM = 2
 PAGE1_LOOKBACK_S = 60
 

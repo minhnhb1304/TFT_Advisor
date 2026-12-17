@@ -1,5 +1,7 @@
 # Operations
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Admin hub là bàn điều khiển cho **một người vận hành**: mọi việc vận hành đều đưa vào hub, nhưng việc **ghi dữ liệu** luôn bị khoá chặt (chốt 2026-12-03). Việc đầu tiên đưa vào là cập nhật dữ liệu theo patch (UC-07), ở tab **Cập nhật dữ liệu**.
 
 ## Phần chỉ đọc (dùng tự do, kể cả khi khoá)

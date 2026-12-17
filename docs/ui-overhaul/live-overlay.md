@@ -1,5 +1,7 @@
 # Live Overlay
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Pha P1 của [UI overhaul](overview.md). Overlay live là **nguyên mẫu nghiên cứu, không phát hành**:
 chính sách TFT cấm gợi ý theo trạng thái trận dù thiết kế gọn đến đâu; thiết kế chỉ giảm mức "ra
 lệnh". Demo chạy trên video 18.6 (`run_live.py --video`), không chơi ván thật.

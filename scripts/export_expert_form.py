@@ -34,6 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from review_augment_features import render_desc  # noqa: E402
 from src.eval.playtest_labels import ENCOUNTERS, PlaytestLabels, ScreenLabel, load  # noqa: E402
 from src.knowledge.cdragon_client import apply_overrides  # noqa: E402
+from src.utils.paths import video_dir  # noqa: E402
 
 VIDEOS = ["minh_11", "minh_12", "minh_13", "minh_14", "chien_01",
           *[f"maris_{i:02d}" for i in range(1, 9)]]
@@ -637,7 +638,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--videos", "--select", nargs="*", default=VIDEOS, dest="videos",
                     help="id video can xuat (--select la ten khac)")
     ap.add_argument("--labels-dir", default=str(ROOT / "data/eval/playtest"))
-    ap.add_argument("--video-dir", default="D:/workspace/tft_record")
+    ap.add_argument("--video-dir", default=str(video_dir()))
     ap.add_argument("--out", default=str(ROOT / "local_docs/expert-form"))
     ap.add_argument("--offset", type=float, default=DEFAULT_OFFSET_S, help="giay cong them sau at_s cua offer cuoi")
     ap.add_argument("--no-frames", action="store_true", help="chi xuat chu, bo qua trich khung")

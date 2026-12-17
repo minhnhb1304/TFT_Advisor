@@ -1,5 +1,7 @@
 # Admin Hub
 
+> Các liên kết tới `local_docs/` là ghi chép cá nhân, không nằm trong repo.
+
 Trang quản trị cục bộ cho actor **Người quản trị tri thức** (UC-04…UC-09, Hình 2.1). Kế hoạch lập 2026-11-20; **làm xong 2026-12-03** trên nhánh `feat/admin-hub`.
 
 ```
