@@ -35,7 +35,7 @@ from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING, Any, Sequence
 
 from ...game_state.models import GameState
-from ...knowledge import augment_phrasing, vi_names
+from ...knowledge import augment_phrasing, random_rewards, vi_names
 from ...knowledge.augment_features import ECON_TYPES, AugmentFeature
 from ..ideas import line, part
 from .types import ComponentScore, ScoringConfig, clamp01, neutral
@@ -192,6 +192,9 @@ def econ_scarce_part(feature: AugmentFeature | None, held: Sequence[AugmentFeatu
     if feature is None or feature.econ_value <= 0 or state.stage_number != ECON_SCARCE_STAGE:
         return ""
     if held_econ(held) >= ECON_SCARCE_BELOW:
+        return ""
+    # Da cam loi thuong ngau nhien nhieu loai: nguoi choi da nhan vang/tuong tu no, cau "chua co" sai thuc te.
+    if any(random_rewards.is_mixed(h.api_name) for h in held):
         return ""
     return part("econ_scarce_42", ECON_SCARCE_TEXT)
 
@@ -554,6 +557,12 @@ class PlanFitScorer:
         """
         if feature is None:
             return neutral(NAME, part("no_feature", "Không có dữ liệu về lõi này"), plan=plan.key)
+        if random_rewards.is_mixed(feature.api_name):
+            # Thuong ngau nhien nhieu loai (vang/tuong, do, suc manh): huong nao cung dung duoc -> trung lap.
+            return neutral(NAME, part("plan_random_mixed", "Thưởng ngẫu nhiên nhiều loại, hướng nào cũng dùng được"),
+                           plan=plan.key)
+        # Loi thuong ngau nhien da cam: ket qua da ra, phan doc duoc (do) vao diem qua state -> khong dem o day.
+        all_held, held = held, [h for h in held if not random_rewards.is_mixed(h.api_name)]
 
         label = plan.label
         since = max((start for start, _ in plan.by_stage if state.stage_number >= start), default=0)
@@ -584,7 +593,7 @@ class PlanFitScorer:
                            gold_now=gold_now, since=since, econ_count=sum(1 for h in held if h.econ_value > 0))
         if fit:
             parts.append(fit)
-        scarce = econ_scarce_part(feature, held, state)      # chi cau chu (khong vao `delta`): xem econ_scarce_part
+        scarce = econ_scarce_part(feature, all_held, state)      # chi cau chu (khong vao `delta`): xem econ_scarce_part
         if scarce:
             parts.append(scarce)
 

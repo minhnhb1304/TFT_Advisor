@@ -6472,7 +6472,7 @@
     },
     "DA_ExpectedUnexpectedness": {
       "verdict": "wrong",
-      "note": "",
+      "note": "2026-12-18: lõi thưởng ngẫu nhiên nhiều loại (3d6 x 3, bảng 18.6) - trung lập như Xúc Xắc Ma Pháp; econ_value 0 để econ_fit và kinh tế đã cầm không tính (data/augment_random_mixed.json)",
       "original": {
         "category": "utility",
         "categories": [
@@ -6490,10 +6490,10 @@
         ]
       },
       "extraction_method": "deterministic-v2",
-      "updated_at": "2026-10-26T17:27:23+00:00",
+      "updated_at": "2026-12-18T16:29:45+00:00",
       "fix": {
         "tempo": "scaling",
-        "econ_value": 1,
+        "econ_value": 0,
         "categories": [
           "utility",
           "econ"

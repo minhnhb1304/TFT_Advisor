@@ -219,11 +219,6 @@
    "value": 7,
    "why": "7 vàng"
   },
-  "DA_ExpectedUnexpectedness": {
-   "name": "Expected Unexpectedness",
-   "value": 0,
-   "why": "không có phần dùng ngay"
-  },
   "DA_Expedition": {
    "name": "Expedition",
    "value": 3,
@@ -396,8 +391,8 @@
   },
   "DA_LoadedDice": {
    "name": "Loaded Dice",
-   "value": 4,
-   "why": "tay: xúc xắc kỳ vọng 3,5 + đồng xu 0,5 = 4"
+   "value": 7,
+   "why": "tay: 18.6 xúc xắc của nó luôn 6 + đồng xu luôn ngửa 1 = 7"
   },
   "DA_LuckyGloves": {
    "name": "Lucky Gloves",

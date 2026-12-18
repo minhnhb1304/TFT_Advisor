@@ -2932,7 +2932,7 @@
       "carry_lean": 1.0,
       "frontline": false,
       "trait_affinity": [],
-      "econ_value": 1,
+      "econ_value": 0,
       "econ_type": [],
       "tempo": "scaling",
       "item_grants": [],

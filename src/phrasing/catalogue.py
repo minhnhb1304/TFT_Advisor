@@ -92,6 +92,7 @@ fit_needs_eco_min plan,econ,level neg
 fit_prefers_eco plan,econ,power neu
 fit_prefers_power plan,econ,power neu
 fit_yes_eco plan,econ pos
+plan_random_mixed plan neu
 fit_yes_eco_types plan,econ,level pos
 fit_yes_eco_units plan,econ pos
 fit_yes_minor_eco plan,econ,power,level pos

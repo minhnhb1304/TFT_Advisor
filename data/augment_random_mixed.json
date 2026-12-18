@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "purpose": "Loi thuong ngau nhien NHIEU LOAI (vang/tuong, do, suc manh): plan_fit trung lap voi moi huong luc chon, va khong tinh vao kinh te da cam / combo khi da cam (ket qua that chi vao diem qua thu doc duoc, vd do).",
+    "decided": "2026-12-18, nguoi dung chot (phat hien luc gan nhan held-out dat_02, maris_05; ghi o bao cao)",
+    "source": "local_docs/research/261218-tft-dice-augments.md (bang loot 18.6, littlebuddybot.com/en/18.6/augment-tables)"
+  },
+  "augments": {
+    "DA_MagicRoll": "3d6: ~38% tuong/vang, ~36% do, ~26% +250 mau",
+    "DA_SlightlyMagicRoll": "1d6: 3/6 vang/luot doi/tuong, 2/6 do/an, 1/6 +160 mau",
+    "DA_ExpectedUnexpectedness": "3d6 x 3 (S2/S3/S4): ~61% tuong/vang, ~36% do/de, ~3% hiem"
+  }
+}

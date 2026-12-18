@@ -179,3 +179,38 @@ def test_lesser_duplicator_lifts_only_the_reroll_plan():
     assert gain["reroll"] > 0.05
     assert gain["fast9"] == pytest.approx(0) and gain["fast8"] == pytest.approx(0)
 
+
+
+# Loi thuong ngau nhien nhieu loai (data/augment_random_mixed.json, nguoi dung chot 2026-12-18).
+MAGIC_ROLL = AugmentFeature(api_name="DA_MagicRoll", name="Magic Roll", category="utility", categories=["utility"])
+EXPECTED = AugmentFeature(api_name="DA_ExpectedUnexpectedness", name="Expected Unexpectedness",
+                          category="utility", categories=["utility", "econ"], econ_value=1, tempo="scaling")
+
+
+@pytest.mark.parametrize("plan", [FAST9, FAST8, REROLL])
+@pytest.mark.parametrize("feat", [MAGIC_ROLL, EXPECTED])
+def test_random_mixed_augment_is_neutral_for_every_plan(plan, feat):
+    fit = PlanFitScorer(PlanSettings())(feat.api_name, feat, state(), plan, held=[ECO, ECO])
+    assert fit.score == 0.5
+    assert fit.reason == "Thưởng ngẫu nhiên nhiều loại, hướng nào cũng dùng được"
+
+
+def test_held_random_mixed_augment_does_not_count_as_econ():
+    """Ket qua da ra truoc lan chon sau: khong dem vao kinh te da cam (econ_value 1 cua Ky Vong Bat Ngo bi bo)."""
+    scorer = PlanFitScorer(PlanSettings())
+    for plan in (FAST9, FAST8, REROLL):
+        for api, feat in (("ECO", ECO), ("COMBAT", COMBAT)):
+            alone = scorer(api, feat, state(), plan, held=[])
+            with_dice = scorer(api, feat, state(), plan, held=[EXPECTED, MAGIC_ROLL])
+            assert with_dice.score == alone.score
+            assert with_dice.detail["held_econ"] == alone.detail["held_econ"] == 0
+
+
+def test_econ_scarce_hint_hidden_when_holding_random_mixed():
+    """Cau 3-2 "Chua co loi kinh te" sai thuc te khi da cam loi xuc xac (minh_04 3-2): an, diem giu nguyen."""
+    from src.decision.scoring.plan_fit import ECON_SCARCE_TEXT, econ_scarce_part
+    scorer = PlanFitScorer(PlanSettings())
+    assert econ_scarce_part(ECO, [], state()) != ""
+    for held in ([MAGIC_ROLL], [EXPECTED]):
+        assert econ_scarce_part(ECO, held, state()) == ""
+        assert ECON_SCARCE_TEXT not in scorer("ECO", ECO, state(), FAST9, held=held).reason

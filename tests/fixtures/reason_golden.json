@@ -1472,7 +1472,6 @@
         "slot": 0,
         "name": "Kỳ Vọng Bất Ngờ",
         "reasons": [
-         "Lõi kinh tế nhẹ, trả đều đầu 2 giai đoạn tới, lấy sớm nhận nhiều lần, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi",
          "Chuyên gia chưa xếp bậc, đánh giá thận trọng"
         ]
        },
@@ -1502,8 +1501,7 @@
         "slot": 0,
         "name": "Kỳ Vọng Bất Ngờ",
         "reasons": [
-         "Hợp Fast 9: Fast 9 ưu tiên lõi kinh tế",
-         "Lõi kinh tế nhẹ, trả đều đầu 2 giai đoạn tới, lấy sớm nhận nhiều lần, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi",
+         "Thưởng ngẫu nhiên nhiều loại, hướng nào cũng dùng được",
          "Chuyên gia chưa xếp bậc, đánh giá thận trọng"
         ]
        },
@@ -1535,8 +1533,7 @@
         "slot": 0,
         "name": "Kỳ Vọng Bất Ngờ",
         "reasons": [
-         "Không hợp Fast 8: Fast 8 ưu tiên sức mạnh hơn kinh tế",
-         "Lõi kinh tế nhẹ, trả đều đầu 2 giai đoạn tới, lấy sớm nhận nhiều lần, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi",
+         "Thưởng ngẫu nhiên nhiều loại, hướng nào cũng dùng được",
          "Chuyên gia chưa xếp bậc, đánh giá thận trọng"
         ]
        },
@@ -1568,8 +1565,7 @@
         "slot": 0,
         "name": "Kỳ Vọng Bất Ngờ",
         "reasons": [
-         "Reroll ưu tiên sức mạnh hơn kinh tế",
-         "Lõi kinh tế nhẹ, trả đều đầu 2 giai đoạn tới, lấy sớm nhận nhiều lần, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi",
+         "Thưởng ngẫu nhiên nhiều loại, hướng nào cũng dùng được",
          "Chuyên gia chưa xếp bậc, đánh giá thận trọng"
         ]
        },
@@ -1666,7 +1662,7 @@
         "slot": 0,
         "name": "Hàng Chờ Pandora",
         "reasons": [
-         "Đủ lõi kinh tế và vàng theo mốc, Fast 9 giờ ưu tiên sức mạnh hơn",
+         "Hợp Fast 9 một phần: chủ yếu cho đổi tướng ở hàng chờ mỗi vòng, kèm ít vàng",
          "Còn 73 Máu, lõi tiện ích dùng mỗi vòng, lấy sớm dùng lâu hơn, dù đang chậm 1 cấp"
         ]
        },
@@ -1674,6 +1670,7 @@
         "slot": 1,
         "name": "Song Vệ",
         "reasons": [
+         "Fast 9 nên có ít nhất 1 lõi kinh tế, lõi này không cho vàng",
          "Còn 73 Máu, đang chậm 1 cấp, lõi cho sức mạnh ngay, an toàn"
         ]
        },
@@ -1681,7 +1678,7 @@
         "slot": 2,
         "name": "Kết Nối Gián Đoạn",
         "reasons": [
-         "Đủ lõi kinh tế và vàng theo mốc, Fast 9 giờ ưu tiên sức mạnh hơn",
+         "Hợp Fast 9: Fast 9 ưu tiên lõi kinh tế",
          "Lõi kinh tế mạnh, cho tướng ngay, giữ được vàng ăn lãi, nhưng đã đủ 5 lãi (55 vàng)",
          "Còn 73 Máu, đang chậm 1 cấp, lõi trả ngay, không phải chờ"
         ]
@@ -2132,7 +2129,9 @@
        {
         "slot": 0,
         "name": "Xúc Xắc Ma Pháp",
-        "reasons": []
+        "reasons": [
+         "Thưởng ngẫu nhiên nhiều loại, hướng nào cũng dùng được"
+        ]
        },
        {
         "slot": 1,
@@ -2163,7 +2162,9 @@
        {
         "slot": 0,
         "name": "Xúc Xắc Ma Pháp",
-        "reasons": []
+        "reasons": [
+         "Thưởng ngẫu nhiên nhiều loại, hướng nào cũng dùng được"
+        ]
        },
        {
         "slot": 1,
@@ -2194,7 +2195,9 @@
        {
         "slot": 0,
         "name": "Xúc Xắc Ma Pháp",
-        "reasons": []
+        "reasons": [
+         "Thưởng ngẫu nhiên nhiều loại, hướng nào cũng dùng được"
+        ]
        },
        {
         "slot": 1,

@@ -127,7 +127,7 @@
    ]
   },
   "augments_live": 251,
-  "kinds_sendable": 144,
+  "kinds_sendable": 145,
   "kinds_without_sample": [
    "advice_income",
    "advice_level_catchup",
@@ -6301,7 +6301,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 4913,
+   "rows": 4781,
    "augments": [
     {
      "api": "DA_18_BlossomTraitAugment",
@@ -6366,11 +6366,6 @@
     {
      "api": "DA_EpochPlus",
      "name": "Kỷ Nguyên+",
-     "n": 128
-    },
-    {
-     "api": "DA_ExpectedUnexpectedness",
-     "name": "Kỳ Vọng Bất Ngờ",
      "n": 128
     },
     {
@@ -6494,7 +6489,7 @@
      "n": 128
     }
    ],
-   "texts": 31,
+   "texts": 30,
    "samples": [
     {
      "id": "econ_early_round|DA_18_BlossomTraitAugment|2-1|none|chuan|none",
@@ -6519,18 +6514,6 @@
      "text": "Lõi kinh tế mạnh, trả lượt làm mới mỗi lần ghép trang bị, lấy sớm nhận nhiều lần",
      "name": "Khéo Tay Hay Làm",
      "hash": "c1c15647aec2"
-    },
-    {
-     "id": "econ_early_round|DA_ExpectedUnexpectedness|2-1|none|chuan|none",
-     "kind": "econ_early_round",
-     "api": "DA_ExpectedUnexpectedness",
-     "stage": "2-1",
-     "plan": "none",
-     "profile": "chuan",
-     "held": "none",
-     "text": "Lõi kinh tế nhẹ, trả đều đầu 2 giai đoạn tới, lấy sớm nhận nhiều lần",
-     "name": "Kỳ Vọng Bất Ngờ",
-     "hash": "1c97a1428ce4"
     },
     {
      "id": "econ_early_round|DA_CalculatedLoss|2-1|none|chuan|none",
@@ -6567,6 +6550,18 @@
      "text": "Lõi kinh tế nhẹ, trả vàng mỗi trận thắng, lấy sớm nhận nhiều lần",
      "name": "Nhiệm Vụ Trang Bị",
      "hash": "a44ab08c4444"
+    },
+    {
+     "id": "econ_early_round|DA_Epoch|2-1|none|chuan|none",
+     "kind": "econ_early_round",
+     "api": "DA_Epoch",
+     "stage": "2-1",
+     "plan": "none",
+     "profile": "chuan",
+     "held": "none",
+     "text": "Lõi kinh tế mạnh, trả Kinh nghiệm và lượt làm mới đầu mỗi giai đoạn, lấy sớm nhận nhiều lần",
+     "name": "Kỷ Nguyên",
+     "hash": "75965e1db332"
     }
    ]
   },
@@ -6607,7 +6602,7 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 6161,
+   "rows": 6113,
    "augments": [
     {
      "api": "DA_18_BigGrabBag",
@@ -6822,11 +6817,6 @@
     {
      "api": "DA_ExclusiveCustomization",
      "name": "Lựa Chọn Độc Quyền",
-     "n": 48
-    },
-    {
-     "api": "DA_ExpectedUnexpectedness",
-     "name": "Kỳ Vọng Bất Ngờ",
      "n": 48
     },
     {
@@ -7332,7 +7322,7 @@
    ],
    "polarity": "neg",
    "locked": false,
-   "rows": 4134,
+   "rows": 4102,
    "augments": [
     {
      "api": "DA_18_BigGrabBag",
@@ -7547,11 +7537,6 @@
     {
      "api": "DA_ExclusiveCustomization",
      "name": "Lựa Chọn Độc Quyền",
-     "n": 32
-    },
-    {
-     "api": "DA_ExpectedUnexpectedness",
-     "name": "Kỳ Vọng Bất Ngờ",
      "n": 32
     },
     {
@@ -8057,7 +8042,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 8272,
+   "rows": 8204,
    "augments": [
     {
      "api": "DA_18_BigGrabBag",
@@ -8272,11 +8257,6 @@
     {
      "api": "DA_ExclusiveCustomization",
      "name": "Lựa Chọn Độc Quyền",
-     "n": 64
-    },
-    {
-     "api": "DA_ExpectedUnexpectedness",
-     "name": "Kỳ Vọng Bất Ngờ",
      "n": 64
     },
     {
@@ -8796,7 +8776,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 2048,
+   "rows": 2032,
    "augments": [
     {
      "api": "DA_18_BigGrabBag",
@@ -9011,11 +8991,6 @@
     {
      "api": "DA_ExclusiveCustomization",
      "name": "Lựa Chọn Độc Quyền",
-     "n": 16
-    },
-    {
-     "api": "DA_ExpectedUnexpectedness",
-     "name": "Kỳ Vọng Bất Ngờ",
      "n": 16
     },
     {
@@ -9523,7 +9498,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 6491,
+   "rows": 6427,
    "augments": [
     {
      "api": "DA_18_BlossomTraitAugment",
@@ -9708,11 +9683,6 @@
     {
      "api": "DA_ExclusiveCustomization",
      "name": "Lựa Chọn Độc Quyền",
-     "n": 64
-    },
-    {
-     "api": "DA_ExpectedUnexpectedness",
-     "name": "Kỳ Vọng Bất Ngờ",
      "n": 64
     },
     {
@@ -10031,7 +10001,7 @@
      "n": 64
     }
    ],
-   "texts": 12,
+   "texts": 11,
    "samples": [
     {
      "id": "econ_mid|DA_18_BlossomTraitAugment|4-2|none|chuan|none",
@@ -10574,7 +10544,7 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 23616,
+   "rows": 23808,
    "augments": [
     {
      "api": "DA_18_BranchingOut",
@@ -10869,6 +10839,11 @@
     {
      "api": "DA_ElectrochargeII",
      "name": "Tụ Điện II",
+     "n": 192
+    },
+    {
+     "api": "DA_ExpectedUnexpectedness",
+     "name": "Kỳ Vọng Bất Ngờ",
      "n": 192
     },
     {
@@ -11231,15 +11206,15 @@
      "hash": "f0eae777062e"
     },
     {
-     "id": "econ_not_eco|DA_18_CaretakersAlly|2-1|none|chuan|none",
+     "id": "econ_not_eco|DA_ExpectedUnexpectedness|2-1|none|chuan|none",
      "kind": "econ_not_eco",
-     "api": "DA_18_CaretakersAlly",
+     "api": "DA_ExpectedUnexpectedness",
      "stage": "2-1",
      "plan": "none",
      "profile": "chuan",
      "held": "none",
      "text": "Không phải lõi kinh tế",
-     "name": "Đồng Minh Của Bụt",
+     "name": "Kỳ Vọng Bất Ngờ",
      "hash": "f0eae777062e"
     },
     {
@@ -11275,7 +11250,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 7225,
+   "rows": 7169,
    "augments": [
     {
      "api": "DA_GainGold",
@@ -11495,11 +11470,6 @@
     {
      "api": "DA_ExclusiveCustomization",
      "name": "Lựa Chọn Độc Quyền",
-     "n": 56
-    },
-    {
-     "api": "DA_ExpectedUnexpectedness",
-     "name": "Kỳ Vọng Bất Ngờ",
      "n": 56
     },
     {
@@ -12985,7 +12955,7 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 432,
+   "rows": 425,
    "augments": [
     {
      "api": "DA_MoneyMonsoon",
@@ -13140,11 +13110,6 @@
     {
      "api": "DA_EpochPlus",
      "name": "Kỷ Nguyên+",
-     "n": 5
-    },
-    {
-     "api": "DA_ExpectedUnexpectedness",
-     "name": "Kỳ Vọng Bất Ngờ",
      "n": 5
     },
     {
@@ -13497,7 +13462,7 @@
    ],
    "polarity": "neg",
    "locked": false,
-   "rows": 2593,
+   "rows": 2594,
    "augments": [
     {
      "api": "DA_18_BranchingOut",
@@ -14215,7 +14180,7 @@
    ],
    "polarity": "neg",
    "locked": false,
-   "rows": 2662,
+   "rows": 2613,
    "augments": [
     {
      "api": "DA_18_OnesTwosThree",
@@ -14330,11 +14295,6 @@
     {
      "api": "DA_EpochPlus",
      "name": "Kỷ Nguyên+",
-     "n": 48
-    },
-    {
-     "api": "DA_ExpectedUnexpectedness",
-     "name": "Kỳ Vọng Bất Ngờ",
      "n": 48
     },
     {
@@ -14520,15 +14480,15 @@
      "hash": "68255ac451f6"
     },
     {
-     "id": "fit_no_needs_power|DA_ExpectedUnexpectedness|2-1|fast8|chuan|none",
+     "id": "fit_no_needs_power|DA_ForgeAFriend|2-1|fast8|chuan|none",
      "kind": "fit_no_needs_power",
-     "api": "DA_ExpectedUnexpectedness",
+     "api": "DA_ForgeAFriend",
      "stage": "2-1",
      "plan": "fast8",
      "profile": "chuan",
      "held": "none",
      "text": "Không hợp Fast 8: Fast 8 ưu tiên sức mạnh hơn kinh tế",
-     "name": "Kỳ Vọng Bất Ngờ",
+     "name": "Chế Tạo Bằng Hữu",
      "hash": "68255ac451f6"
     },
     {
@@ -14577,7 +14537,7 @@
    ],
    "polarity": "neg",
    "locked": false,
-   "rows": 1351,
+   "rows": 1335,
    "augments": [
     {
      "api": "DA_18_GoodForSomethingI",
@@ -14727,11 +14687,6 @@
     {
      "api": "DA_EpochPlus",
      "name": "Kỷ Nguyên+",
-     "n": 16
-    },
-    {
-     "api": "DA_ExpectedUnexpectedness",
-     "name": "Kỳ Vọng Bất Ngờ",
      "n": 16
     },
     {
@@ -15272,7 +15227,7 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 1190,
+   "rows": 1157,
    "augments": [
     {
      "api": "DA_18_GoodForSomethingI",
@@ -15393,14 +15348,9 @@
      "api": "DA_YoungAndWildAndFree",
      "name": "Trẻ, Khỏe & Tự Do",
      "n": 48
-    },
-    {
-     "api": "DA_ExpectedUnexpectedness",
-     "name": "Kỳ Vọng Bất Ngờ",
-     "n": 32
     }
    ],
-   "texts": 2,
+   "texts": 1,
    "samples": [
     {
      "id": "fit_prefers_power|DA_CalculatedLoss|2-1|fast8|chuan|none",
@@ -15485,7 +15435,7 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 498,
+   "rows": 492,
    "augments": [
     {
      "api": "DA_18_GoodForSomethingI",
@@ -15635,11 +15585,6 @@
     {
      "api": "DA_EpochPlus",
      "name": "Kỷ Nguyên+",
-     "n": 6
-    },
-    {
-     "api": "DA_ExpectedUnexpectedness",
-     "name": "Kỳ Vọng Bất Ngờ",
      "n": 6
     },
     {
@@ -16881,7 +16826,7 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 257,
+   "rows": 254,
    "augments": [
     {
      "api": "DA_GainGold",
@@ -17041,11 +16986,6 @@
     {
      "api": "DA_EpochPlus",
      "name": "Kỷ Nguyên+",
-     "n": 3
-    },
-    {
-     "api": "DA_ExpectedUnexpectedness",
-     "name": "Kỳ Vọng Bất Ngờ",
      "n": 3
     },
     {
@@ -18285,7 +18225,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 831,
+   "rows": 797,
    "augments": [
     {
      "api": "DA_18_BlossomTraitAugment",
@@ -18341,11 +18281,6 @@
      "api": "DA_WorththeWaitII",
      "name": "Chờ Đợi Xứng Đáng II",
      "n": 66
-    },
-    {
-     "api": "DA_ExpectedUnexpectedness",
-     "name": "Kỳ Vọng Bất Ngờ",
-     "n": 34
     },
     {
      "api": "DA_18_DuoQueue",
@@ -18409,18 +18344,6 @@
      "hash": "4cbfb33d8442"
     },
     {
-     "id": "fit_yes_eco|DA_ExpectedUnexpectedness|2-1|fast9|chuan|none",
-     "kind": "fit_yes_eco",
-     "api": "DA_ExpectedUnexpectedness",
-     "stage": "2-1",
-     "plan": "fast9",
-     "profile": "chuan",
-     "held": "none",
-     "text": "Hợp Fast 9: Fast 9 ưu tiên lõi kinh tế",
-     "name": "Kỳ Vọng Bất Ngờ",
-     "hash": "4cbfb33d8442"
-    },
-    {
      "id": "fit_yes_eco|DA_18_DuoQueue|2-1|fast9|chuan|none",
      "kind": "fit_yes_eco",
      "api": "DA_18_DuoQueue",
@@ -18430,6 +18353,18 @@
      "held": "none",
      "text": "Hợp Fast 9: Fast 9 ưu tiên lõi kinh tế",
      "name": "Hàng Chờ Đấu Đôi",
+     "hash": "4cbfb33d8442"
+    },
+    {
+     "id": "fit_yes_eco|DA_18_OnesTwosThree|2-1|fast9|chuan|none",
+     "kind": "fit_yes_eco",
+     "api": "DA_18_OnesTwosThree",
+     "stage": "2-1",
+     "plan": "fast9",
+     "profile": "chuan",
+     "held": "none",
+     "text": "Hợp Fast 9: Fast 9 ưu tiên lõi kinh tế",
+     "name": "Một, Hai, Ba",
      "hash": "4cbfb33d8442"
     }
    ]
@@ -19015,7 +18950,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 937,
+   "rows": 938,
    "augments": [
     {
      "api": "DA_PandorasBench",
@@ -24028,6 +23963,70 @@
     }
    ]
   },
+  "plan_random_mixed": {
+   "criteria": [
+    "plan"
+   ],
+   "polarity": "neu",
+   "locked": false,
+   "rows": 438,
+   "augments": [
+    {
+     "api": "DA_ExpectedUnexpectedness",
+     "name": "Kỳ Vọng Bất Ngờ",
+     "n": 144
+    },
+    {
+     "api": "DA_MagicRoll",
+     "name": "Xúc Xắc Ma Pháp",
+     "n": 144
+    },
+    {
+     "api": "DA_SlightlyMagicRoll",
+     "name": "Quay Trúng Thưởng",
+     "n": 144
+    }
+   ],
+   "texts": 1,
+   "samples": [
+    {
+     "id": "plan_random_mixed|DA_ExpectedUnexpectedness|2-1|fast9|chuan|none",
+     "kind": "plan_random_mixed",
+     "api": "DA_ExpectedUnexpectedness",
+     "stage": "2-1",
+     "plan": "fast9",
+     "profile": "chuan",
+     "held": "none",
+     "text": "Thưởng ngẫu nhiên nhiều loại, hướng nào cũng dùng được",
+     "name": "Kỳ Vọng Bất Ngờ",
+     "hash": "d557e82e3b7b"
+    },
+    {
+     "id": "plan_random_mixed|DA_MagicRoll|2-1|fast9|chuan|none",
+     "kind": "plan_random_mixed",
+     "api": "DA_MagicRoll",
+     "stage": "2-1",
+     "plan": "fast9",
+     "profile": "chuan",
+     "held": "none",
+     "text": "Thưởng ngẫu nhiên nhiều loại, hướng nào cũng dùng được",
+     "name": "Xúc Xắc Ma Pháp",
+     "hash": "d557e82e3b7b"
+    },
+    {
+     "id": "plan_random_mixed|DA_SlightlyMagicRoll|2-1|fast9|chuan|none",
+     "kind": "plan_random_mixed",
+     "api": "DA_SlightlyMagicRoll",
+     "stage": "2-1",
+     "plan": "fast9",
+     "profile": "chuan",
+     "held": "none",
+     "text": "Thưởng ngẫu nhiên nhiều loại, hướng nào cũng dùng được",
+     "name": "Quay Trúng Thưởng",
+     "hash": "d557e82e3b7b"
+    }
+   ]
+  },
   "plan_short_accum": {
    "criteria": [
     "econ",
@@ -24896,7 +24895,7 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 1878,
+   "rows": 1846,
    "augments": [
     {
      "api": "DA_18_BranchingOut",
@@ -25299,11 +25298,6 @@
      "n": 12
     },
     {
-     "api": "DA_MagicRoll",
-     "name": "Xúc Xắc Ma Pháp",
-     "n": 12
-    },
-    {
      "api": "DA_MakeshiftArmorI",
      "name": "Giáp Tự Chế I",
      "n": 12
@@ -25386,11 +25380,6 @@
     {
      "api": "DA_SeraphimsStaff",
      "name": "Trượng Đại Thiên Sứ",
-     "n": 12
-    },
-    {
-     "api": "DA_SlightlyMagicRoll",
-     "name": "Quay Trúng Thưởng",
      "n": 12
     },
     {
@@ -25516,11 +25505,6 @@
     {
      "api": "DA_ComponentQuest",
      "name": "Nhiệm Vụ Trang Bị",
-     "n": 8
-    },
-    {
-     "api": "DA_ExpectedUnexpectedness",
-     "name": "Kỳ Vọng Bất Ngờ",
      "n": 8
     },
     {
@@ -26030,15 +26014,15 @@
      "hash": "b0fd6d86add5"
     },
     {
-     "id": "plan_short_gold_first|DA_ExpectedUnexpectedness|3-2|fast9|ngheo|none",
+     "id": "plan_short_gold_first|DA_PandorasBench|3-2|fast9|ngheo|none",
      "kind": "plan_short_gold_first",
-     "api": "DA_ExpectedUnexpectedness",
+     "api": "DA_PandorasBench",
      "stage": "3-2",
      "plan": "fast9",
      "profile": "ngheo",
      "held": "none",
      "text": "Fast 9 thiếu 42 vàng nên ưu tiên vàng hơn sức mạnh",
-     "name": "Kỳ Vọng Bất Ngờ",
+     "name": "Hàng Chờ Pandora",
      "hash": "b0fd6d86add5"
     },
     {
@@ -26183,7 +26167,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 180,
+   "rows": 168,
    "augments": [
     {
      "api": "DA_CalculatedLoss",
@@ -26229,14 +26213,9 @@
      "api": "DA_SliceOfLife",
      "name": "Chuyện Đời Thường",
      "n": 16
-    },
-    {
-     "api": "DA_ExpectedUnexpectedness",
-     "name": "Kỳ Vọng Bất Ngờ",
-     "n": 12
     }
    ],
-   "texts": 41,
+   "texts": 38,
    "samples": [
     {
      "id": "plan_short_round|DA_CalculatedLoss|3-2|fast9|chuan|none",
@@ -26261,18 +26240,6 @@
      "text": "Fast 9 thiếu 18 vàng, lõi trả thêm mỗi lần ghép trang bị",
      "name": "Khéo Tay Hay Làm",
      "hash": "1dccd96b0f61"
-    },
-    {
-     "id": "plan_short_round|DA_ExpectedUnexpectedness|3-2|fast9|chuan|none",
-     "kind": "plan_short_round",
-     "api": "DA_ExpectedUnexpectedness",
-     "stage": "3-2",
-     "plan": "fast9",
-     "profile": "chuan",
-     "held": "none",
-     "text": "Fast 9 thiếu 18 vàng, lõi trả thêm đầu 2 giai đoạn tới",
-     "name": "Kỳ Vọng Bất Ngờ",
-     "hash": "404c636c8d90"
     },
     {
      "id": "plan_short_round|DA_LateGameScaling|3-2|fast9|chuan|none",
@@ -26309,6 +26276,18 @@
      "text": "Fast 9 thiếu 18 vàng, lõi trả thêm mỗi vòng",
      "name": "Ăn Trộm",
      "hash": "de18c990bae4"
+    },
+    {
+     "id": "plan_short_round|DA_ClearMind|3-2|fast9|chuan|none",
+     "kind": "plan_short_round",
+     "api": "DA_ClearMind",
+     "stage": "3-2",
+     "plan": "fast9",
+     "profile": "chuan",
+     "held": "none",
+     "text": "Fast 9 thiếu 18 vàng, lõi trả thêm sau mỗi trận nếu hàng chờ trống",
+     "name": "Thông Thoáng",
+     "hash": "a26cadee4d78"
     }
    ]
   },
