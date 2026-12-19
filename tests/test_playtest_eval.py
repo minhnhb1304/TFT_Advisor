@@ -9,7 +9,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from src.eval.playtest_draft import Sample, group_screens, resolve_card_title, segment_screen
+from src.eval.playtest_draft import Sample, expand_presses, group_screens, resolve_card_title, segment_screen
 from src.eval.playtest_labels import (
     LabelError,
     from_dict,
@@ -423,6 +423,34 @@ def test_segment_keeps_first_offer_when_reroll_comes_before_it_settles():
     seq += [Sample(1.25 + 0.25 * i, True, thumbs(100, 125, 100), (A, D, A)) for i in range(3)]
     screen = segment_screen(seq, stable_n=3)
     assert [(o.at_s, o.rerolled_slot, o.settled) for o in screen.offers] == [(0.75, None, False), (1.0, 1, True)]
+
+
+def test_segment_remembers_press_order_when_two_rolls_merge():
+    """dat_03 2-1: đổi ô 2 rồi ô 3 cách 0,5 s — thẻ không kịp yên giữa hai lần, gộp một offer."""
+    seq = [Sample(i * 0.25, True, thumbs(100, 100, 100), (A, A, A)) for i in range(4)]
+    seq += [Sample(1.0, True, thumbs(100, 100, 100), (A, P, A)),
+            Sample(1.25, True, thumbs(100, 140, 100), (A, D, A)),
+            Sample(1.5, True, thumbs(100, 108, 100), (A, D, P)),
+            Sample(1.75, True, thumbs(100, 108, 130), (A, D, D)),
+            Sample(2.0, True, thumbs(100, 108, 112), (A, D, D)),
+            Sample(2.25, True, thumbs(100, 108, 112), (A, D, D))]
+    offer = segment_screen(seq, stable_n=3).offers[-1]
+    assert offer.rerolled_slot is None and offer.presses == [(1, 1.0), (2, 1.5)]
+
+
+def test_expand_presses_rebuilds_the_middle_offer():
+    steps = expand_presses(["A", "B", "C"], ["A", "B2", "C2"], [(1, 126.5), (2, 127.0)])
+    assert steps == [(127.0, ["A", "B2", "C"], 1), (127.5, ["A", "B2", "C2"], 2)]     # + FLIP_S
+    assert expand_presses(["A", "B", "C"], ["A", "B2", "C"], [(1, 1.0)]) == []          # mot lan bam
+    assert expand_presses(["A", "B", "C"], ["A", "B3", "C"], [(1, 1.0), (1, 1.4)]) == []  # cung o hai lan
+
+
+def test_resolve_card_title_survives_dropped_vowels_and_tier_l():
+    index = NameIndex(by_norm={"augments": {"vi": {
+        "lua chon doc quyen": ["DA_Ex"], "om tap the i": ["DA_HugI"], "om tap the ii": ["DA_HugII"]}}})
+    assert resolve_card_title(["L'a Chn Đc Quyn", "Nhn 1 Rương"], index) == ["DA_Ex"]
+    assert resolve_card_title(["Ôm Tp Th Il"], index) == ["DA_HugII"]
+    assert resolve_card_title(["Ch"], index) == []                                    # khung qua ngan
 
 
 def test_segment_none_without_screen():

@@ -27,7 +27,7 @@ import numpy as np
 from ..capture.regions import ScreenRegions
 from ..knowledge.augment_catalog import normalize
 from ..knowledge.augment_features import OFFER_ROUNDS
-from ..knowledge.name_index import NameIndex
+from ..knowledge.name_index import NameIndex, fix_tier_ocr
 from ..vision.augment_reader import AugmentReader, CardRead
 
 SCREEN = "augment_select"
@@ -75,7 +75,7 @@ def resolve_name(
     texts = [x.strip() for x in lines if x and x.strip()]
     if not texts:
         return []
-    candidates = [texts[0]] + ([f"{texts[0]} {texts[1]}"] if len(texts) > 1 else [])
+    candidates = [fix_tier_ocr(texts[0])] + ([f"{texts[0]} {fix_tier_ocr(texts[1])}"] if len(texts) > 1 else [])
 
     for text in candidates:
         hits = index.resolve(text, namespace, "vi")
@@ -95,7 +95,13 @@ def resolve_name(
             ratio = difflib.SequenceMatcher(None, norm, name).ratio()
             if ratio >= best_ratio:
                 best, best_ratio = name, ratio
-    return list(table[best]) if best else []
+    if best:
+        return list(table[best])
+    for text in candidates:
+        hits = index.resolve_lossy(text, namespace, "vi")
+        if hits:
+            return hits
+    return []
 
 
 def augment_families(index: NameIndex) -> dict[str, frozenset[str]]:

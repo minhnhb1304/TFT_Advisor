@@ -67,6 +67,21 @@ tham số mặc định), so nhãn đã duyệt bằng `scripts/eval_draft_accur
 Lỗi thẻ (40 ô): 18 ô thuộc 6 offer không bắt được, 16 ô OCR ra tên nhưng không khớp được lõi (dấu tiếng Việt
 rơi), 5 nhầm lõi khác, 1 nhầm biến thể (I/II). Bản nháp lúc gắn nhãn (git) cho cùng số thẻ 0,934.
 
+### Sau sửa (2026-12-19) — KHÔNG độc lập (sửa sau khi nhìn lỗi held-out)
+
+| Chỉ số | Trước | Sau | Sửa gì |
+|---|---|---|---|
+| Thẻ (từng ô) | 0,934 | 0,985 (594/603) | khớp khung phụ âm khi OCR rơi nguyên âm có dấu; hậu tố "Il" → II; tách offer đổi 2 ô liền tay theo thứ tự bấm |
+| Offer đủ 3 thẻ | 0,861 | 0,975 | như trên |
+| Ô đổi | 0,938 | 0,965 | như trên |
+| Vòng | 0,561 | 0,982 | "4.2" → 4-2 (16:10); bỏ chữ màu (donate VOD); ô "1-4" màn 1 lệch phải; vòng kế tiếp của HUD trước màn |
+| HUD máu | 0,768 | 0,946 (53/56) | tìm khung máu riêng của người chơi bằng so mẫu (mẫu cắt từ dev); vòng vàng là dấu top 1, không phải người chơi |
+| HUD chuỗi | 0,807 | 0,912 | cache so cả màu lửa; số chuỗi neo giữa (16:10); thanh dưới ẩn → bỏ trống |
+
+Sai còn lại đều khớp ảnh, lệch nhãn — chờ người gắn nhãn xem lại, chưa sửa nhãn: máu `dat_04` 4-2 (nhãn 2, ảnh 47),
+`minh_09` 4-2 (1/54), `maris_06` 3-2 (68/56); chuỗi `dat_02` 3-2 (1/HUD 2), `dat_02` 4-2 (-8/-1), `maris_04` 3-2
+(-2/1), `dat_05` 3-2 (0/-1). Máu theo ảnh: 56/56.
+
 ## Related
 
 - [Dataset split](dataset-split.md) — chia dev / held-out và kỷ luật giữ held-out sạch

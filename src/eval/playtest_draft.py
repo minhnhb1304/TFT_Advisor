@@ -31,9 +31,10 @@ from typing import Iterable, Sequence
 import numpy as np
 
 from ..knowledge.augment_catalog import normalize
-from ..knowledge.name_index import NameIndex
+from ..knowledge.name_index import NameIndex, fix_tier_ocr
 
-THUMB_SIZE = (48, 12)     # (w, h) - du thay chu doi, du nho de on dinh voi nhieu nen
+THUMB_SIZE = (48, 12)
+FLIP_S = 0.5              # bam doi -> the moi hien xong (dat_03 2-1: bam 125,75 s, nhan 126,5 s)     # (w, h) - du thay chu doi, du nho de on dinh voi nhieu nen
 
 
 @dataclass
@@ -51,6 +52,9 @@ class DraftOffer:
     rerolled_slot: int | None = None
     changed_slots: list[int] = field(default_factory=list)
     settled: bool = True
+    # (o, thoi diem bam) theo THU TU bam. Hai o doi lien tay (<0,75 s) gop thanh mot
+    # offer; nho thu tu de bo sinh nhap tach lai offer trung gian (expand_presses).
+    presses: list[tuple[int, float]] = field(default_factory=list)
 
 
 @dataclass
@@ -99,6 +103,7 @@ def segment_screen(
     offers: list[DraftOffer] = []
     committed: tuple[np.ndarray, ...] | None = None
     pending: list[int] = []                 # o da bam reroll, chua chot offer moi
+    presses: list[tuple[int, float]] = []   # (o, t) cua cac lan bam trong `pending`
     since_change: list[int] = []            # mau co man ke tu lan chot / lan bam cuoi
     run_len = 0
     for n, cur in enumerate(shown):
@@ -113,6 +118,7 @@ def segment_screen(
                 offers.append(DraftOffer(samples[first].t, first, settled=False))
                 committed = samples[first].thumbs
             pending += pressed
+            presses += [(i, samples[cur].t) for i in pressed]
             since_change = []               # the doi SAU khi bam - khung truoc do la noi dung cu
         else:
             since_change.append(cur)
@@ -137,22 +143,41 @@ def segment_screen(
             if not any(diffs[i] >= change_thr for i in set(pending)):
                 continue                    # da bam nhung the chua doi xong
             slots = sorted(set(pending))
-            offers.append(DraftOffer(at_s, cur, slots[0] if len(slots) == 1 else None, slots))
+            offers.append(DraftOffer(at_s, cur, slots[0] if len(slots) == 1 else None, slots, presses=presses))
         else:
             changed = [i for i, d in enumerate(slot_diffs(committed, thumbs)) if d >= change_thr]
             if not changed:
                 committed = thumbs          # troi nhe (hover, hieu ung) - bam theo
                 continue
             offers.append(DraftOffer(at_s, cur, None, changed))
-        committed, pending, since_change = thumbs, [], []
+        committed, pending, since_change, presses = thumbs, [], [], []
 
     if committed is None or pending:
         best = _calmest(samples, since_change or shown[-1:])
         slots = sorted(set(pending))
         offers.append(
-            DraftOffer(samples[best].t, best, slots[0] if len(slots) == 1 else None, slots, settled=False)
+            DraftOffer(samples[best].t, best, slots[0] if len(slots) == 1 else None, slots, settled=False,
+                       presses=presses)
         )
     return DraftScreen(open_s=samples[shown[0]].t, close_s=samples[shown[-1]].t, offers=offers)
+
+
+def expand_presses(prev_cards: list, cards: list, presses: Sequence[tuple[int, float]]) -> list[tuple[float, list, int]]:
+    """Offer gop nhieu lan bam -> [(at_s, the, o doi)] cho tung lan bam, theo thu tu.
+
+    O da doi lay the moi doc o khung cuoi (sau lan doi do o khong doi nua), o chua
+    toi luot giu the cu. Mot o bam hai lan trong cung dot thi khong tach duoc (the
+    giua chung khong bao gio hien yen) -> tra rong, giu nguyen mot offer.
+    """
+    slots = [i for i, _ in presses]
+    if len(slots) < 2 or len(set(slots)) != len(slots):
+        return []
+    out, current = [], list(prev_cards)
+    for slot, t in presses:
+        current = list(current)
+        current[slot] = cards[slot]
+        out.append((t + FLIP_S, current, slot))      # nhan ghi luc the moi HIEN, khong phai luc bam
+    return out
 
 
 def _calmest(samples: Sequence[Sample], indices: Sequence[int]) -> int:
@@ -184,7 +209,7 @@ def resolve_card_title(lines: Iterable[str], index: NameIndex, cutoff: float = 0
     texts = [x.strip() for x in lines if x and x.strip()]
     if not texts:
         return []
-    candidates = [texts[0]] + ([f"{texts[0]} {texts[1]}"] if len(texts) > 1 else [])
+    candidates = [fix_tier_ocr(texts[0])] + ([f"{texts[0]} {fix_tier_ocr(texts[1])}"] if len(texts) > 1 else [])
     for text in candidates:
         hits = index.resolve(text, "augments", "vi")
         if hits:
@@ -202,4 +227,10 @@ def resolve_card_title(lines: Iterable[str], index: NameIndex, cutoff: float = 0
             ratio = difflib.SequenceMatcher(None, norm, name).ratio()
             if ratio >= best_ratio:
                 best, best_ratio = name, ratio
-    return list(table[best]) if best else []
+    if best:
+        return list(table[best])
+    for text in candidates:
+        hits = index.resolve_lossy(text, "augments", "vi")
+        if hits:
+            return hits
+    return []

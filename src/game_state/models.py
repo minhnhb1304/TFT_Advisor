@@ -27,6 +27,15 @@ def stage_key(stage: Any) -> tuple[int, int] | None:
     return key if 1 <= key[0] <= 7 and 1 <= key[1] <= 7 else None
 
 
+def next_stage(stage: Any) -> str | None:
+    """Vong ke tiep: man 1 co 4 vong (1-4 -> 2-1), man sau co 7 (3-7 -> 4-1); None neu khong doc duoc."""
+    key = stage_key(stage)
+    if key is None:
+        return None
+    last = 4 if key[0] == 1 else 7
+    return f"{key[0] + 1}-1" if key[1] >= last else f"{key[0]}-{key[1] + 1}"
+
+
 @dataclass
 class Champion:
     """Mot tuong tren board hoac bench."""

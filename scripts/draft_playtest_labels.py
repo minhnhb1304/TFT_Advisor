@@ -36,8 +36,9 @@ import numpy as np  # noqa: E402
 
 from src.capture.regions import ScreenRegions  # noqa: E402
 from src.capture.video_source import VideoFrameSource  # noqa: E402
-from src.eval.playtest_draft import Sample, group_screens, make_thumb, resolve_card_title, segment_screen  # noqa: E402
+from src.eval.playtest_draft import Sample, expand_presses, group_screens, make_thumb, resolve_card_title, segment_screen  # noqa: E402
 from src.eval.playtest_labels import HUD_KEYS, Offer, PlaytestLabels, ScreenLabel, save  # noqa: E402
+from src.game_state.models import next_stage  # noqa: E402
 from src.knowledge.name_index import NameIndex  # noqa: E402
 from src.vision.hud_reader import DEFAULT_REGIONS, HudReader  # noqa: E402
 from src.vision.ocr_engine import read_full  # noqa: E402
@@ -89,6 +90,20 @@ def _hud_before(src, hud: HudReader, open_s: float, lookback: float) -> dict[str
     return found
 
 
+def _screen_stage(inside: object, before: object) -> str:
+    """Vong cua man chon loi.
+
+    Doc TRONG man (truoc khi mo man HUD van con hien vong truoc: 3-1 thay vi 3-2). VOD
+    giai co chu donate de len o vong: trong man doc hong ("3-7") hoac khong ra -> lay
+    vong KE TIEP cua vong doc duoc ngay truoc khi mo man. Hai nguon lech nhau ma doc
+    trong man khong phai vong do hay vong ke tiep thi tin vong ke tiep.
+    """
+    after = next_stage(before)
+    if isinstance(inside, str) and inside and (after is None or inside in (before, after)):
+        return inside
+    return after or ""
+
+
 def _ocr_lines(ocr, crop: np.ndarray) -> list[str]:
     return [t for t in ocr_texts(ocr(crop)) if t.strip()]
 
@@ -120,10 +135,9 @@ def _draft_screen(src, regions, buttons, hud, ocr, index, span, args, snap_dir) 
         return None
 
     hud_values = _hud_before(src, hud, seg.open_s, args.hud_lookback)
-    # Stage doc TRONG man: truoc khi mo man HUD van con hien vong truoc (3-1 thay vi 3-2).
     first = cv2.imdecode(np.frombuffer(jpegs[seg.offers[0].sample_index], np.uint8), cv2.IMREAD_COLOR)
     stage_read = hud.read(first).find("stage")
-    stage = str(stage_read.value if stage_read and stage_read.value else hud_values.get("stage") or "")
+    stage = _screen_stage(stage_read.value if stage_read else None, hud_values.get("stage"))
     offers: list[Offer] = []
     for k, d in enumerate(seg.offers):
         cards, raw = [], []
@@ -137,8 +151,14 @@ def _draft_screen(src, regions, buttons, hud, ocr, index, span, args, snap_dir) 
             continue                        # OCR y het offer truoc: hieu ung hover, khong phai reroll
         name = f"{int(seg.open_s):05d}_{stage or 'x-x'}_offer{len(offers) + 1}.jpg"
         (snap_dir / name).write_bytes(jpegs[d.sample_index])
-        offers.append(Offer(at_s=d.at_s, cards=cards, rerolled_slot=d.rerolled_slot, ocr_raw=raw,
-                            snapshot=_snap_ref(snap_dir / name)))
+        snap = _snap_ref(snap_dir / name)
+        # Doi hai o lien tay: tach offer trung gian theo thu tu bam (anh = khung cuoi).
+        steps = expand_presses(offers[-1].cards, cards, d.presses) if offers else []
+        for t, step_cards, slot in steps[:-1]:
+            offers.append(Offer(at_s=t, cards=step_cards, rerolled_slot=slot, snapshot=snap,
+                                ocr_raw=["TÁCH TỪ OFFER SAU — đổi liền tay, thẻ lấy từ ảnh cuối", *raw]))
+        offers.append(Offer(at_s=d.at_s, cards=cards, rerolled_slot=steps[-1][2] if steps else d.rerolled_slot,
+                            ocr_raw=raw, snapshot=snap))
 
     return ScreenLabel(
         stage=stage,

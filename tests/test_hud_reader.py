@@ -61,21 +61,23 @@ def _make_test_regions(exclude_field: str | None = None) -> ScreenRegions:
     )
 
 
-def _draw_player_ring(frame: np.ndarray, center_y: int = 400) -> None:
-    """Ve vong tron vang quanh avatar nguoi choi o cot ben phai.
+def _draw_player_hp_box(frame: np.ndarray, top: int = 380) -> None:
+    """Dan khung so mau cua nguoi choi (mau that, cat tu khung dev) vao cot ben phai.
 
-    Tu M2, o mau doc theo DONG co vong vang chu khong theo ROI co dinh (bang 8
-    nguoi sap lai theo mau). Khung test vi the phai co vong vang, neu khong bo
-    doc se bao "khong thay vong vang" - dung nhu tren khung that.
+    O mau doc theo KHUNG RIENG cua dong nguoi choi chu khong theo ROI co dinh
+    (bang 8 nguoi sap lai theo mau). Khung test vi the phai co khung do, neu
+    khong bo doc se bao "khong thay khung mau" - dung nhu tren khung that.
     """
-    cv2.circle(frame, (1880, center_y), 24, (40, 190, 235), thickness=6)
+    tpl = cv2.imread(str(ROOT / "data" / "hp_box_templates" / "two_digit.png"), cv2.IMREAD_GRAYSCALE)
+    th, tw = tpl.shape
+    frame[top:top + th, 1771:1771 + tw] = cv2.cvtColor(tpl, cv2.COLOR_GRAY2BGR)
 
 
-def _make_frame(bar_visible: bool = True, player_ring: bool = True) -> np.ndarray:
+def _make_frame(bar_visible: bool = True, player_box: bool = True) -> np.ndarray:
     """Tao frame 1920x1080 co hoac khong co thanh HUD o o gold."""
     frame = np.full((1080, 1920, 3), 120, dtype=np.uint8)  # Nen xam trung tinh
-    if player_ring:
-        _draw_player_ring(frame)
+    if player_box:
+        _draw_player_hp_box(frame)
 
     if bar_visible:
         # To o gold: nen toi (den 0) va chu sang (trang 255) de thoa man hud_bar_present
@@ -171,7 +173,6 @@ def test_validation_bounds_accepted_values() -> None:
         ("hp", "105", "máu ngoài khoảng"),
         ("stage", "stage 2", "giai đoạn không khớp"),
         ("stage", "4/2", "giai đoạn không khớp"),
-        ("stage", "4.2", "giai đoạn không khớp"),
     ],
 )
 def test_validation_bounds_rejected_values(
@@ -299,19 +300,50 @@ def test_streak_blue_icon_is_a_loss_streak() -> None:
     assert "thua" in read.reason
 
 
+def test_streak_cache_sees_the_icon_colour() -> None:
+    """Thua 1 -> thắng 1: ô số y hệt, chỉ màu lửa đổi — không được trả lại kết quả cũ."""
+    reader = _streak_reader("1")
+    lose, win = _make_frame(), _make_frame()
+    _paint_streak_icon(lose, hue=100)
+    _paint_streak_icon(win, hue=10)
+    assert reader.read(lose).get("streak").value == -1
+    assert reader.read(win).get("streak").value == 1
+
+
+def test_streak_is_not_read_when_the_bar_is_hidden() -> None:
+    """Thanh dưới ẩn (VOD giải, màn chọn lõi): không đọc nền bàn cờ thành số chuỗi."""
+    frame = _make_frame(bar_visible=False)
+    _paint_streak_icon(frame, hue=10)
+    read = _streak_reader("5").read(frame).get("streak")
+    assert read.value is None and read.present is False
+
+
 def test_streak_without_icon_is_zero() -> None:
     read = _streak_reader("7").read(_make_frame()).get("streak")
     assert read.value == 0
     assert read.present is True
 
 
-def test_hp_without_player_ring_is_reported_missing() -> None:
-    """Không thấy vòng vàng thì bỏ trống, KHÔNG đọc ROI cố định — đó là máu người khác."""
-    frame = _make_frame(player_ring=False)
+def test_stage_dot_is_read_as_dash() -> None:
+    """16:10: OCR đọc gạch thành chấm ("4.2") — vẫn là vòng 4-2."""
+    reader = HudReader(_make_test_regions(), call=lambda img: ["4.2"])
+    assert reader._read_stage(np.full((30, 50, 3), 200, np.uint8), 0.0).value == "4-2"
+
+
+def test_stage_one_is_read_from_the_shifted_box_only_for_stage_one() -> None:
+    """Màn 1 thanh trên hẹp hơn, "1-4" lệch phải; ô lệch đó ở màn sau là biểu tượng, không nhận."""
+    frame = _make_frame()
+    assert HudReader(_make_test_regions(), call=lambda img: ["1-4"])._read_stage_one(frame, 0.0).value == "1-4"
+    assert HudReader(_make_test_regions(), call=lambda img: ["3-1"])._read_stage_one(frame, 0.0) is None
+
+
+def test_hp_without_player_box_is_reported_missing() -> None:
+    """Không thấy khung máu thì bỏ trống, KHÔNG đọc ROI cố định — đó là máu người khác."""
+    frame = _make_frame(player_box=False)
     read = HudReader(_make_test_regions(), call=lambda img: ["85"]).read(frame).get("hp")
     assert read.value is None
     assert read.present is False
-    assert "vòng vàng" in read.reason
+    assert "khung máu" in read.reason
 
 
 # --- bo cuc thanh duoi: 18.6 lech trai 105 px (BAR_LAYOUTS) ------------------

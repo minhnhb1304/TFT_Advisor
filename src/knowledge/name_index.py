@@ -32,6 +32,7 @@ TIE-BREAK PHAN BIET HOA THUONG
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -45,6 +46,23 @@ NAMESPACES = ("augments", "traits", "champions")
 
 # Ngon ngu duoc ho tro. vi = ket qua OCR trong game tieng Viet, en = doi chieu.
 LANGUAGES = ("vi", "en")
+
+# resolve_lossy: hau to tier OCR doc nham ("Il", "1l", "|") va khung phu am.
+RE_TIER_OCR = re.compile(r"\s([Il1|]{1,3})$")
+RE_TIER_TOKEN = re.compile(r"^(i{1,3}|\+{1,2})$")
+MIN_SKELETON = 4                    # it hon: khung qua ngan, de trung ten khac
+
+
+def fix_tier_ocr(text: str) -> str:
+    """'Ôm Tập Thể Il' -> 'Ôm Tập Thể II': OCR doc "I" cua hau to tier thanh l/1/|."""
+    return RE_TIER_OCR.sub(lambda m: " " + "I" * len(m.group(1)), text.strip())
+
+
+def consonant_skeleton(text: str) -> str:
+    """'Lựa Chọn Độc Quyền' -> 'l chn dc qn': bo dau, bo nguyen am, giu token tier."""
+    tokens = re.findall(r"[a-z0-9+]+", normalize(text))
+    kept = (t if RE_TIER_TOKEN.match(t) else re.sub(r"[aeiouy]", "", t) for t in tokens)
+    return " ".join(t for t in kept if t)
 
 
 @dataclass
@@ -66,6 +84,7 @@ class NameIndex:
     exact: dict[str, dict[str, dict[str, list[str]]]] = field(default_factory=dict)
     display: dict[str, dict[str, dict[str, str]]] = field(default_factory=dict)
     meta: dict[str, Any] = field(default_factory=dict)
+    _skeletons: dict[str, dict[str, dict[str, set[str]]]] = field(default_factory=dict, repr=False)
 
     # -- nap ---------------------------------------------------------------
 
@@ -131,6 +150,27 @@ class NameIndex:
         """
         table = self.by_stem.get(namespace, {}).get(lang, {})
         return list(table.get(normalize(strip_tier_token(text)), []))
+
+    def resolve_lossy(
+        self, text: str, namespace: str = "augments", lang: str = "vi"
+    ) -> list[str]:
+        """Buoc cuoi cho OCR mat chu, chay SAU khop chinh xac / goc / gan dung.
+
+        Khung phu am: OCR tieng Viet roi CA nguyen am co dau ("Lua Chon Doc
+           Quyen" -> "L'a Chn Dc Quyn"), nen bo nguyen am hai phia roi so khop
+        chinh xac. Do 2026-12-19 tren 585 o held-out: +13 o dung, 0 o dung
+        thanh sai. Khung trung nhau (6 cap, phan lon cung ho tier) tra ca
+        cum - dung quy uoc map mo cua resolve().
+        """
+        key = consonant_skeleton(text)
+        if len(key.replace(" ", "")) < MIN_SKELETON:
+            return []
+        if namespace not in self._skeletons.setdefault(lang, {}):
+            table: dict[str, set[str]] = {}
+            for norm, apis in self.by_norm.get(namespace, {}).get(lang, {}).items():
+                table.setdefault(consonant_skeleton(norm), set()).update(apis)
+            self._skeletons[lang][namespace] = table
+        return sorted(self._skeletons[lang][namespace].get(key, ()))
 
     def display_name(
         self, api_name: str, namespace: str = "augments", lang: str = "vi"

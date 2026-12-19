@@ -63,6 +63,25 @@ BAR_LAYOUTS: tuple[float, ...] = (0.0, -105 / 1920)
 BAR_FIELDS: tuple[HudField, ...] = ("gold", "level", "xp")
 
 
+# Chu vong la trang/xam. VOD giai co dong chu donate MAU VANG cua stream de len o vong
+# (maris_*): bo diem anh co mau truoc khi OCR de chu do khong lan vao. Do 2026-12-19.
+STAGE_MAX_SATURATION = 70
+# Man 1 (4 vong) thanh tren hep hon: "1-4" o x 806-858 thay vi 739-802 (khung 1920, do
+# 2026-12-19 tren maris_02 / minh_11). VOD che o vong trong man chon loi 2-1 -> chi con
+# doc duoc "1-4" truoc khi mo man.
+STAGE_ONE_DX = 50 / 1920
+
+
+def _drop_colored(crop: np.ndarray) -> np.ndarray:
+    import cv2  # noqa: PLC0415
+
+    if crop is None or crop.size == 0 or crop.ndim != 3:
+        return crop
+    out = crop.copy()
+    out[cv2.cvtColor(crop, cv2.COLOR_BGR2HSV)[..., 1] > STAGE_MAX_SATURATION] = 0
+    return out
+
+
 class HudReadError(RuntimeError):
     """Loi cau hinh ROI hoac khung hinh khong hop le."""
 
@@ -165,7 +184,9 @@ class HudReader:
 
         for field in HUD_FIELDS:
             t0 = time.perf_counter()
-            if field in ("gold", "level", "xp") and not bar_vis:
+            # Chuoi nam tren cung thanh duoi: thanh an (VOD giai, man chon loi) thi khong doc -
+            # truoc day ra so rac tu nen ban co.
+            if field in ("gold", "level", "xp", "streak") and not bar_vis:
                 latency = (time.perf_counter() - t0) * 1000.0
                 hidden = [field, "xp_needed"] if field == "xp" else [field]
                 reads.extend(
@@ -191,7 +212,8 @@ class HudReader:
                 crop = brighten_dimmed(crop)
 
             if field == "streak":
-                reads.append(self._cached(field, self._streak_crop(frame, dx),
+                # Cache theo CA bieu tuong + so: "thua 1" -> "thang 1" chi doi mau lua.
+                reads.append(self._cached(field, self._streak_cache_crop(frame, dx),
                                           lambda: self._read_streak(frame, t0, dx)))
                 continue
             if field == "hp":
@@ -203,6 +225,8 @@ class HudReader:
                 continue
             if field == "stage":
                 read = self._read_stage(crop, t0)
+                if read.value is None:
+                    read = self._read_stage_one(frame, t0) or read
             elif field == "gold":
                 read = self._read_gold(crop, t0)
             elif field == "level":
@@ -220,10 +244,11 @@ class HudReader:
 
     def _read_stage(self, crop: np.ndarray, t0: float) -> FieldRead:
         try:
-            binarized = binarize_for_ocr(crop)
+            binarized = binarize_for_ocr(_drop_colored(crop))
             ocr_fn = self.call if self.call is not None else recognize
             result = ocr_fn(binarized)
-            raw_text = "".join(ocr_texts(result)).strip()
+            # 16:10 (dat): OCR doc gach "-" thanh "." ("4.2") - 12/12 man held-out, do 2026-12-19
+            raw_text = "".join(ocr_texts(result)).strip().replace(".", "-")
         except Exception as exc:
             latency = (time.perf_counter() - t0) * 1000.0
             return FieldRead("stage", None, "", False, f"lỗi OCR: {exc}", latency)
@@ -245,6 +270,16 @@ class HudReader:
             f"giai đoạn không khớp định dạng 'X-Y': '{raw_text}'",
             latency,
         )
+
+    def _read_stage_one(self, frame: np.ndarray, t0: float) -> FieldRead | None:
+        """Man 1 thanh tren ngan hon (it vong) -> chu "1-4" lech phai STAGE_ONE_DX.
+
+        Chi nhan ket qua man 1: o lech nay roi vao bieu tuong vong o man sau.
+        """
+        region = self.regions.region("hud", "stage")
+        crop = crop_region(frame, replace(region, x=region.x + STAGE_ONE_DX))
+        read = self._read_stage(crop, t0)
+        return read if isinstance(read.value, str) and read.value.startswith("1-") else None
 
     def _read_gold(self, crop: np.ndarray, t0: float) -> FieldRead:
         try:
@@ -386,17 +421,24 @@ class HudReader:
                 return dx
         return BAR_LAYOUTS[0]
 
+    def _streak_cache_crop(self, frame: np.ndarray, dx: float = 0.0) -> np.ndarray:
+        h, w = frame.shape[:2]
+        y0, y1 = min(STREAK_ICON[2], STREAK_NUMBER[2]), max(STREAK_ICON[3], STREAK_NUMBER[3])
+        crop = frame[int(y0 * h):int(y1 * h), _cx(STREAK_ICON[0] + dx, w, h):_cx(STREAK_NUMBER[1] + dx, w, h)]
+        # Lua cam va lua xanh sang gan bang nhau -> anh xam khong phan biet; ghep kenh B va R.
+        return np.hstack([crop[..., 0], crop[..., 2]])
+
     def _streak_crop(self, frame: np.ndarray, dx: float = 0.0) -> np.ndarray:
         h, w = frame.shape[:2]
         nx0, nx1, ny0, ny1 = STREAK_NUMBER
         return frame[int(ny0 * h):int(ny1 * h), _cx(nx0 + dx, w, h):_cx(nx1 + dx, w, h)]
 
     def _read_hp_row(self, frame: np.ndarray, _static_crop: np.ndarray, t0: float) -> FieldRead:
-        """Doc mau cua NGUOI CHOI, tim dong bang vong tron vang quanh avatar.
+        """Doc mau cua NGUOI CHOI tu khung so mau rieng cua dong do (player_row).
 
         Bang 8 nguoi sap lai theo mau sau moi vong, nen ROI co dinh doc trung
-        nguoi khac (do duoc: chi dung 27-36% so lan). Khong thay vong vang thi
-        lui ve ROI tinh va NOI RO la da lui.
+        nguoi khac (do duoc: chi dung 27-36% so lan). Khong thay khung thi bo
+        trong, KHONG lui ve ROI tinh.
         """
         from .player_row import find_player_row, hp_box  # noqa: PLC0415
 
@@ -405,7 +447,7 @@ class HudReader:
             # KHONG lui ve ROI co dinh: o do la mau cua NGUOI KHAC. Tha bao chua
             # doc duoc de tracker giu lai gia tri cu cua chinh nguoi choi.
             return FieldRead("hp", None, "", False,
-                             "không thấy vòng vàng của người chơi — bỏ qua thay vì đọc nhầm dòng",
+                             "không thấy khung máu của người chơi — bỏ qua thay vì đọc nhầm dòng",
                              (time.perf_counter() - t0) * 1000.0)
         box = hp_box(frame, row)
         cached = self._cached("hp", box, lambda: None)
@@ -431,8 +473,7 @@ class HudReader:
         hue = float(np.median(hsv[..., 0][lit]))
         win = hue < STREAK_WIN_HUE or hue > 160
         try:
-            d = read_digits(frame[int(ny0 * h):int(ny1 * h), int((nx0 + dx) * w):int((nx1 + dx) * w)],
-                            call=self.call)
+            d = read_digits(self._streak_crop(frame, dx), call=self.call)   # neo giua nhu bieu tuong (16:10)
         except Exception as exc:                                    # noqa: BLE001
             return FieldRead("streak", None, "", False, f"lỗi OCR: {exc}",
                              (time.perf_counter() - t0) * 1000.0)
