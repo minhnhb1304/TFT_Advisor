@@ -93,6 +93,14 @@ def _ocr_lines(ocr, crop: np.ndarray) -> list[str]:
     return [t for t in ocr_texts(ocr(crop)) if t.strip()]
 
 
+def _snap_ref(path: Path) -> str:
+    """Duong anh trong nhan: tuong doi so voi repo, hoac tuyet doi neu --snap-dir nam ngoai repo."""
+    try:
+        return path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
 def _draft_screen(src, regions, buttons, hud, ocr, index, span, args, snap_dir) -> ScreenLabel | None:
     open_s, close_s = span
     samples: list[Sample] = []
@@ -130,7 +138,7 @@ def _draft_screen(src, regions, buttons, hud, ocr, index, span, args, snap_dir) 
         name = f"{int(seg.open_s):05d}_{stage or 'x-x'}_offer{len(offers) + 1}.jpg"
         (snap_dir / name).write_bytes(jpegs[d.sample_index])
         offers.append(Offer(at_s=d.at_s, cards=cards, rerolled_slot=d.rerolled_slot, ocr_raw=raw,
-                            snapshot=str((snap_dir / name).relative_to(ROOT)).replace("\\", "/")))
+                            snapshot=_snap_ref(snap_dir / name)))
 
     return ScreenLabel(
         stage=stage,
@@ -155,6 +163,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Sinh nhãn nháp playtest từ video")
     ap.add_argument("--video", required=True)
     ap.add_argument("--out", help="mặc định data/eval/playtest/<video_id>.json")
+    ap.add_argument("--snap-dir", help="mặc định data/eval/playtest/snapshots/<video_id>")
     ap.add_argument("--regions", default=DEFAULT_REGIONS)
     ap.add_argument("--name-index", default="data/name_index.json")
     ap.add_argument("--timeline", help="timeline.json của scan_vod để chỉ quét quanh màn đã biết")
@@ -178,7 +187,7 @@ def main(argv: list[str] | None = None) -> int:
     if out.exists() and not args.force:
         print(f"{out} đã tồn tại — có thể đã chứa nhãn đã sửa tay. Dùng --force để ghi đè.")
         return 1
-    snap_dir = ROOT / "data" / "eval" / "playtest" / "snapshots" / src.video_id
+    snap_dir = Path(args.snap_dir) if args.snap_dir else ROOT / "data" / "eval" / "playtest" / "snapshots" / src.video_id
     snap_dir.mkdir(parents=True, exist_ok=True)
 
     regions = ScreenRegions.load(args.regions)

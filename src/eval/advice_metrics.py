@@ -161,3 +161,37 @@ def breakdown(rows: Sequence[dict], stages: Sequence[str] = ("2-1", "3-2", "4-2"
         if sub:
             out[stage] = summarize(sub)
     return out
+
+
+# Cap so sanh (tieu chi held-out, docs/playtest-fixes/heldout-criteria.md): chinh = bat vs chi bac.
+PAIRS = (("on", "tier"), ("on", "off"), ("off", "tier"))
+
+
+def sign_test(wins: int, losses: int) -> float:
+    """p hai phia cua sign test chinh xac (McNemar chinh xac) tren so man bat dong; 0 man -> 1."""
+    n = wins + losses
+    if n == 0:
+        return 1.0
+    k = min(wins, losses)
+    tail = sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n
+    return min(1.0, 2 * tail)
+
+
+def paired(rows: Sequence[dict], a: str, b: str) -> dict[str, object]:
+    """So cap top-1 cua `a` va `b` tren cung man: thang = a hon b (diem phan so khi hoa -> chi xet dau)."""
+    diffs = [r["metrics"][a]["top1"] - r["metrics"][b]["top1"] for r in rows]
+    wins = sum(1 for d in diffs if d > EPS)
+    losses = sum(1 for d in diffs if d < -EPS)
+    return {"a": a, "b": b, "n": len(diffs), "wins": wins, "losses": losses,
+            "same": len(diffs) - wins - losses, "p_two_sided": sign_test(wins, losses)}
+
+
+def bottom_screens(rows: Sequence[dict], ranker: str = "on") -> list[dict[str, object]]:
+    """Cac man `ranker` xep the nguoi choi chon o cuoi (diem phan so > 0 khi hoa day)."""
+    out = []
+    for r in rows:
+        credit = r["metrics"][ranker]["last"]
+        if credit > EPS:
+            out.append({"video": r["video"], "group": r.get("group"), "stage": r["stage"],
+                        "picked": r["picked"], "top": r.get(f"top_{ranker}"), "credit": credit})
+    return out

@@ -83,7 +83,10 @@ def prefill(labels_path: Path, reader: OcrCardReader, regions: ScreenRegions) ->
         target = out_dir / f"traits_{at_s:07.2f}_{screen.stage}.png"
         cv2.imwrite(str(target), cv2.resize(crop, None, fx=ZOOM, fy=ZOOM, interpolation=cv2.INTER_CUBIC))
         screen.traits = reader.read_traits(frame.image)
-        screen.traits_snapshot = target.resolve().relative_to(ROOT).as_posix()
+        try:
+            screen.traits_snapshot = target.resolve().relative_to(ROOT).as_posix()
+        except ValueError:                  # nhan o ngoai repo (ban nhap chay thu)
+            screen.traits_snapshot = target.resolve().as_posix()
         screen.traits_checked = False
         if at_s != screen.offers[0].at_s:
             note = f"bảng tộc/hệ ở trang 2 lúc chọn lõi; trang 1 lấy ở {at_s:.2f}s"

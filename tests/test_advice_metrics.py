@@ -10,12 +10,15 @@ import pytest
 
 from src.eval.advice_metrics import (
     band_of_gap,
+    bottom_screens,
     breakdown,
     group_of,
     last_credit,
     mean_rank,
+    paired,
     random_metrics,
     screen_metrics,
+    sign_test,
     summarize,
     top1_credit,
     wilson,
@@ -175,3 +178,37 @@ def test_items_before_takes_frame_with_most_items():
     finally:
         bench.bench_items, ui.find_health_bars = orig
     assert (t, completed, parts) == (98.0, ["DA_InfinityEdge", "DA_KrakensFury"], [])
+
+
+# -- tieu chi held-out (docs/playtest-fixes/heldout-criteria.md) ---------------------------
+
+
+def test_sign_test_exact_two_sided():
+    """Dev 2026-12-18: bat vs chi bac 12/3 -> p = 2 * (1+15+105+455) / 2^15 = 0,035."""
+    assert sign_test(12, 3) == pytest.approx(1152 / 32768)
+    assert sign_test(3, 12) == sign_test(12, 3)
+    assert sign_test(0, 0) == 1.0
+    assert sign_test(5, 5) == 1.0
+
+
+def test_paired_counts_sign_of_fractional_credit():
+    rows = [
+        _row("v1", "2-1", [0.9, 0.5, 0.1], [0.5, 0.9, 0.1], 0),   # bat 1, tat 0 -> thang
+        _row("v1", "3-2", [0.5, 0.5, 0.1], [0.1, 0.5, 0.9], 0),   # bat 1/2, tat 0 -> thang (chi xet dau)
+        _row("v2", "2-1", [0.2, 0.9, 0.1], [0.9, 0.5, 0.1], 0),   # bat 0, tat 1 -> thua
+        _row("v2", "3-2", [0.9, 0.5, 0.1], [0.9, 0.5, 0.1], 0),   # nhu nhau
+    ]
+    pr = paired(rows, "on", "off")
+    assert (pr["wins"], pr["losses"], pr["same"], pr["n"]) == (2, 1, 1, 4)
+    assert pr["p_two_sided"] == pytest.approx(sign_test(2, 1))
+
+
+def test_bottom_screens_lists_each_last_place_with_tie_share():
+    rows = [
+        {**_row("v1", "2-1", [0.1, 0.5, 0.9], [0.5, 0.5, 0.5], 0), "picked": "A", "top_on": "C"},
+        {**_row("v1", "3-2", [0.1, 0.1, 0.9], [0.5, 0.5, 0.5], 0), "picked": "A", "top_on": "C"},
+        {**_row("v2", "2-1", [0.9, 0.5, 0.1], [0.5, 0.5, 0.5], 0), "picked": "A", "top_on": "A"},
+    ]
+    out = bottom_screens(rows, "on")
+    assert [(b["video"], b["stage"], b["top"]) for b in out] == [("v1", "2-1", "C"), ("v1", "3-2", "C")]
+    assert [b["credit"] for b in out] == pytest.approx([1.0, 0.5])

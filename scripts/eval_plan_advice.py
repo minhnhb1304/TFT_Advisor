@@ -47,12 +47,16 @@ from src.eval.advice_metrics import (  # noqa: E402
     BAND_KEYS,
     BAND_LABELS,
     GROUPS,
+    PAIRS,
     RANKER_LABELS,
     RANKERS,
+    bottom_screens,
     breakdown,
     group_of,
+    paired,
     random_metrics,
     screen_metrics,
+    summarize,
 )
 from src.eval.playtest_labels import PlaytestLabels, load, route_at  # noqa: E402
 from src.game_state.models import GameState  # noqa: E402
@@ -254,7 +258,7 @@ def print_scope(name: str, scope: dict, thresholds) -> None:
             within = f"{_prop(agg['within'])} ({agg['within_random']['mean']:.2f})"
         print(f"  {RANKER_LABELS[ranker]:<11}{_prop(agg['top1'], ci):<26}{_prop(agg['last'], ci):<26}"
               f"{agg['rank']['mean']:<9.2f}{within}")
-    stages = [k for k in scope if k != "all"]
+    stages = [k for k in scope if k not in ("all", "paired", "bottom_on")]
     if stages:
         parts = []
         for st in stages:
@@ -263,10 +267,28 @@ def print_scope(name: str, scope: dict, thresholds) -> None:
                 f"{RANKER_LABELS[r]} {_count(sub[r]['top1']['sum'])}/{sub[r]['top1']['n']}"
                 for r in ("tier", "off", "on")))
         print("  top-1 theo vòng — " + " · ".join(parts))
+        parts = []
+        for st in stages:
+            sub = scope[st]
+            parts.append(f"{st}: " + " ".join(
+                f"{RANKER_LABELS[r]} {_count(sub[r]['last']['sum'])}/{sub[r]['last']['n']}"
+                for r in ("tier", "off", "on")))
+        print("  xếp bét theo vòng — " + " · ".join(parts))
     for ranker in ("off", "on"):
         bands = allx[ranker]["bands"]
         cells = [f"{BAND_LABELS[b]} {_prop(bands[b])}" for b in BAND_KEYS]
         print(f"  dải top1−top2 ({RANKER_LABELS[ranker]}): " + " · ".join(cells))
+    # So cap tren cung man (chinh: bat vs chi bac) - chi in, khong doi diem.
+    for pr in scope.get("paired", []):
+        print(f"  so cặp {RANKER_LABELS[pr['a']]} vs {RANKER_LABELS[pr['b']]}: "
+              f"{RANKER_LABELS[pr['a']]} đúng/{RANKER_LABELS[pr['b']]} sai {pr['wins']} · ngược lại {pr['losses']}"
+              f" · như nhau {pr['same']} · p hai phía {pr['p_two_sided']:.3f}")
+    bottom = scope.get("bottom_on", [])
+    print(f"  màn bật xếp bét ({_count(sum(b['credit'] for b in bottom))}):"
+          + ("" if bottom else " không có"))
+    for b in bottom:
+        share = "" if b["credit"] >= 1 - 1e-9 else f" (hòa đáy, {b['credit']:.2f})"
+        print(f"    {b['video']} {b['stage']}  chọn {b['picked']}  ·  bật đưa lên {b['top']}{share}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -363,7 +385,7 @@ def main(argv: list[str] | None = None) -> int:
                 print("      (không tính chỉ số: lõi đã chọn không có trên offer cuối hoặc thiếu hướng)")
                 skipped.append(f"{path.stem} {row['stage']}: không tính chỉ số")
             else:
-                metric_rows.append(mrow)
+                metric_rows.append({**mrow, "placement": labels.final_placement})
     if total:
         print(f"\nTop-1 khớp lựa chọn người chơi ({total} màn): "
               f"tắt {off_hits}/{total} · bật {on_hits}/{total}")
@@ -372,22 +394,34 @@ def main(argv: list[str] | None = None) -> int:
               f" · khi tách hướng, lõi đã chọn mang dấu hướng thật: {split_hits}/{total - agree}")
 
     # Chi so theo the, tach nhom va vong (src/eval/advice_metrics.py).
+    scope_rows: dict[str, list[dict]] = {g: [r for r in metric_rows if r["group"] == g] for g in GROUPS}
+    scope_rows["heldout"] = [r for r in metric_rows if r["group"] in ("A", "B", "C")]
+    scope_rows["khac"] = [r for r in metric_rows if r["group"] is None]
     scopes: dict[str, dict] = {}
-    for g in GROUPS:
-        sub = [r for r in metric_rows if r["group"] == g]
+    for name, sub in scope_rows.items():
         if sub:
-            scopes[g] = breakdown(sub)
-    held = [r for r in metric_rows if r["group"] in ("A", "B", "C")]
-    if held:
-        scopes["heldout"] = breakdown(held)
-    other = [r for r in metric_rows if r["group"] is None]
-    if other:
-        scopes["khac"] = breakdown(other)
+            scopes[name] = {**breakdown(sub), "paired": [paired(sub, a, b) for a, b in PAIRS],
+                            "bottom_on": bottom_screens(sub, "on")}
     if metric_rows:
         print(f"\nChỉ số theo thẻ (hòa → chia đều; CI Wilson 95%; δ = close {thresholds.close:g}, "
               f"far {thresholds.far:g})")
         for name, scope in scopes.items():
             print_scope({"heldout": "held-out gộp", "khac": "ngoài split"}.get(name, name), scope, thresholds)
+        # Theo hang cuoi cua van (tieu chi held-out (c)): chi mo ta, khong kiem dinh, khong loai van.
+        print("\nTheo hạng cuối (chỉ mô tả):")
+        for name, sub in scope_rows.items():
+            if not sub or name == "khac":
+                continue
+            cells = []
+            for side, keep in (("top 4", lambda p: p is not None and p <= 4),
+                               ("bot 4", lambda p: p is not None and p >= 5)):
+                rows = [r for r in sub if keep(r["placement"])]
+                if rows:
+                    s = summarize(rows)
+                    cells.append(f"{side} {s['n_screens']} màn: top-1 bật {_count(s['on']['top1']['sum'])}"
+                                 f" chỉ bậc {_count(s['tier']['top1']['sum'])} · xếp bét bật "
+                                 f"{_count(s['on']['last']['sum'])} chỉ bậc {_count(s['tier']['last']['sum'])}")
+            print(f"  {({'heldout': 'held-out gộp'}).get(name, name)}: " + (" | ".join(cells) or "thiếu hạng"))
 
     from datetime import datetime, timezone  # noqa: PLC0415
     now = datetime.now(timezone.utc)
