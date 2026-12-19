@@ -46,6 +46,8 @@ from src.vision.preprocess import ocr_texts  # noqa: E402
 from src.vision.reroll_buttons import RerollButtonReader  # noqa: E402
 
 SLOTS = 3
+# VOD cat qua lai giua cac ban: thanh duoi chi hien vai nhip ngan truoc man chon loi, 1 fps truot het.
+HUD_FPS = 2.0
 
 
 def _windows(src: VideoFrameSource, args: argparse.Namespace) -> list[tuple[float, float]]:
@@ -83,7 +85,7 @@ def _find_screens(src, buttons, windows, fps, merge_gap_s) -> list[tuple[float, 
 def _hud_before(src, hud: HudReader, open_s: float, lookback: float) -> dict[str, object]:
     """Gia tri moi nhat doc duoc cua moi truong trong `lookback` giay truoc khi mo man."""
     found: dict[str, object] = {}
-    for frame in src.frames(start=max(0.0, open_s - lookback), end=open_s, fps=1.0):
+    for frame in src.frames(start=max(0.0, open_s - lookback), end=open_s, fps=HUD_FPS):
         for read in hud.read(frame.image).fields:
             if read.value is not None:
                 found[read.field] = read.value
