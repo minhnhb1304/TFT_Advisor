@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duyệt máu chuỗi</title>
+<link rel="stylesheet" href="/_hub/tokens.css">
+<script src="/_hub/page.js"></script>
+<script src="/_hub/lock.js" defer></script>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 var(--font); }
+  header { position:sticky; top:0; z-index:5; background:var(--c-header); border-bottom:1px solid var(--line);
+           padding:8px 16px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  header b { font-size:16px; }
+  button, select, input { background:var(--c-muted); color:var(--text); border:1px solid var(--line); border-radius:6px;
+           padding:3px 8px; font:inherit; }
+  input[type=number] { background:var(--c-header); border-color:var(--c-border-strong); width:72px; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--c-primary-strong); border-color:var(--c-primary-strong); color:#fff; }
+  main { padding:12px 16px; max-width:1400px; margin:0 auto; }
+  .help { color:var(--dim); font-size:13px; margin:0 0 10px; }
+  .scr { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 12px; margin-bottom:10px; }
+  .scr.done { border-left:3px solid var(--ok); }
+  .scr.edit { border-left:3px solid var(--warn); }
+  .top { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .top h3 { margin:0; font-size:15px; }
+  .field { display:flex; gap:6px; align-items:center; }
+  .field label.chk { display:flex; gap:3px; align-items:center; font-size:12px; color:var(--dim); }
+  .frames { display:flex; gap:10px; overflow-x:auto; margin-top:8px; }
+  .frame { flex:0 0 auto; display:flex; flex-direction:column; gap:4px; }
+  .frame .cap { font-size:12px; color:var(--dim); }
+  .frame .cap.warn { color:var(--warn); }
+  .frame img.panel { height:420px; width:auto; border:1px solid var(--line); border-radius:4px; }
+  .frame img.bar { width:300px; height:auto; border:1px solid var(--line); border-radius:4px; image-rendering:pixelated; }
+  .frame:first-child img { border-color:var(--accent); }
+  .missing { color:var(--bad); font-size:13px; }
+  .dim { color:var(--dim); font-size:12px; }
+</style>
+</head>
+<body>
+<nav class="hub-back" aria-label="Admin hub"><a href="/#review">← Về Admin Hub</a></nav>
+<header>
+  <b>Duyệt mù máu + chuỗi (held-out)</b>
+  <span id="progress" class="dim"></span>
+  <select id="filter" aria-label="Lọc">
+    <option value="todo">Chưa duyệt xong</option>
+    <option value="all">Tất cả màn</option>
+  </select>
+  <button id="save" class="primary" type="button">Lưu (Ctrl+S)</button>
+  <span id="msg"></span>
+</header>
+<main>
+  <p class="help" id="help"></p>
+  <div id="list"></div>
+</main>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = HubPage.esc;
+const FIELDS = ["hp", "streak"];
+const DRAFT = HubPage.draft();
+let state = null;
+let edits = {};          // key -> {hp, streak, hp_unclear, streak_unclear}
+HubPage.trackDirty(() => Object.keys(edits).length > 0);
+
+function current(s) { return { ...(s.review || {}), ...(edits[s.key] || {}) }; }
+function isDone(v) { return FIELDS.every((f) => (v[f] !== null && v[f] !== undefined && v[f] !== "") || v[f + "_unclear"]); }
+
+function render() {
+  const showAll = $("filter").value === "all";
+  const done = state.screens.filter((s) => isDone(current(s))).length;
+  $("progress").textContent = `${done}/${state.screens.length} màn duyệt xong · ${state.changed} giá trị nhãn đã đổi`;
+  const rows = state.screens.filter((s) => showAll || !isDone(current(s)) || edits[s.key]);
+  $("list").innerHTML = rows.length ? rows.map(card).join("") : `<p class="dim">Đã duyệt xong mọi màn.</p>`;
+  for (const el of document.querySelectorAll("[data-key]")) el.addEventListener("input", onInput);
+  const n = Object.keys(edits).length;
+  if (n) HubPage.status($("msg"), "dirty", `chưa lưu ${n} màn`);
+}
+
+function card(s) {
+  const v = current(s);
+  const cls = edits[s.key] ? "edit" : isDone(v) ? "done" : "";
+  const field = (f, label, hint) => `<span class="field">
+      <label for="${f}-${esc(s.key)}">${label}</label>
+      <input type="number" id="${f}-${esc(s.key)}" data-key="${esc(s.key)}" data-f="${f}"
+             value="${v[f] ?? ""}" ${v[f + "_unclear"] ? "disabled" : ""} title="${hint}">
+      <label class="chk"><input type="checkbox" data-key="${esc(s.key)}" data-f="${f}_unclear"
+             ${v[f + "_unclear"] ? "checked" : ""}>Không rõ</label></span>`;
+  const frames = (s.images || []).map((im, k) => `<div class="frame">
+      <span class="cap ${im.note.includes("KHÔNG") ? "warn" : ""}">${k === 0 ? "<b>Ảnh chính</b> · " : ""}${esc(im.note)} · ${im.t}s</span>
+      <img class="bar" src="file/${esc(im.bar)}" alt="Thanh dưới (vàng, chuỗi) lúc ${im.t}s" loading="lazy">
+      <img class="panel" src="file/${esc(im.panel)}" alt="Bảng 8 người (máu) lúc ${im.t}s" loading="lazy">
+    </div>`).join("");
+  return `<section class="scr ${cls}">
+    <div class="top"><h3>${esc(s.video)} · ${esc(s.stage || "?")} · mở màn ${s.open_s}s</h3>
+      ${field("hp", "Máu", "Số trong khung máu của người chơi (dòng phóng to, không có tên)")}
+      ${field("streak", "Chuỗi", "Thắng = số dương (lửa cam), thua = số âm (lửa xanh), không có biểu tượng = 0")}
+    </div>
+    ${frames ? `<div class="frames">${frames}</div>` : `<p class="missing">Chưa có ảnh — chạy scripts/review_hud_labels.py --build-images</p>`}
+  </section>`;
+}
+
+function onInput(ev) {
+  const el = ev.target, key = el.dataset.key, f = el.dataset.f;
+  const s = state.screens.find((x) => x.key === key);
+  const row = edits[key] || { ...(s.review || {}) };
+  row[f] = el.type === "checkbox" ? el.checked : el.value;
+  edits[key] = row;
+  if (el.type === "checkbox") render();           // bat/tat o nhap tuong ung
+  else HubPage.status($("msg"), "dirty", `chưa lưu ${Object.keys(edits).length} màn`);
+}
+
+async function load() {
+  state = await HubPage.loadState("api/state", { clear: ["#list"] });
+  if (!state) return false;
+  $("help").textContent = `Quy ước: ${state.convention}. Ảnh đầu (viền xanh) là khung cuối cùng còn thấy thanh dưới `
+    + `trước khi mở màn; nếu bảng 8 người bị che thì có thêm khung cuối còn thấy khung máu; hai ảnh cuối sớm hơn để đối chiếu. Máu: khung số của dòng người chơi (dòng phóng to, `
+    + `không tên). Chuỗi: số cạnh biểu tượng lửa — cam = thắng (dương), xanh = thua (âm), không có lửa = 0. `
+    + `Trang không hiện giá trị nhãn cũ hay số máy đọc. "Không rõ" = giữ nhãn cũ.`;
+  render();
+  return true;
+}
+
+async function save() {
+  if (!Object.keys(edits).length) { HubPage.status($("msg"), "", "không có gì để lưu"); return; }
+  HubPage.status($("msg"), "busy", "đang lưu…");
+  const out = await HubPage.postJson("api/save", { reviews: edits });
+  if (out.ok) {
+    edits = {};
+    DRAFT.clear();
+    if (await load()) HubPage.status($("msg"), "ok", out.message);
+  } else {
+    DRAFT.save(edits);
+    HubPage.status($("msg"), "bad", "CHƯA LƯU (đã giữ nháp): " + out.errors.join(" · "));
+  }
+}
+
+HubPage.bindSave(save);
+$("filter").addEventListener("change", render);
+load().then((ok) => {
+  if (ok) HubPage.offerDraft((d) => { edits = d; render(); });
+});
+</script>
+</body>
+</html>

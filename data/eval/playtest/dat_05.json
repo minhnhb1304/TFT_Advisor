@@ -142,7 +142,7 @@
         "xp": 12,
         "xp_needed": 36,
         "hp": 79,
-        "streak": 0
+        "streak": -1
       },
       "traits": {
         "DA_18_Blossom": 3,

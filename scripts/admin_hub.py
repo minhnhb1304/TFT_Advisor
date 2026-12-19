@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import apply_manual_review  # noqa: E402
 import review_augment_features  # noqa: E402
 import review_core_items  # noqa: E402
+import review_hud_labels  # noqa: E402
 import review_item_grants  # noqa: E402
 import review_item_labels  # noqa: E402
 import review_plan_labels  # noqa: E402
@@ -87,6 +88,7 @@ def build_router(jobs: JobRunner | None = None) -> Router:
         "plan-labels": review_plan_labels.make_feature(),
         "reason-kinds": review_reason_kinds.make_feature(),
         "item-grants": review_item_grants.make_feature(),
+        "hud-labels": review_hud_labels.make_feature(),
     }
     for name, feature in pages.items():
         router.mount(f"/review/{name}/", feature)

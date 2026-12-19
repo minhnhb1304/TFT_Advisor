@@ -75,12 +75,18 @@ rơi), 5 nhầm lõi khác, 1 nhầm biến thể (I/II). Bản nháp lúc gắn
 | Offer đủ 3 thẻ | 0,861 | 0,975 | như trên |
 | Ô đổi | 0,938 | 0,965 | như trên |
 | Vòng | 0,561 | 0,982 | "4.2" → 4-2 (16:10); bỏ chữ màu (donate VOD); ô "1-4" màn 1 lệch phải; vòng kế tiếp của HUD trước màn |
-| HUD máu | 0,768 | 0,946 (53/56) | tìm khung máu riêng của người chơi bằng so mẫu (mẫu cắt từ dev); vòng vàng là dấu top 1, không phải người chơi |
-| HUD chuỗi | 0,807 | 0,912 | cache so cả màu lửa; số chuỗi neo giữa (16:10); thanh dưới ẩn → bỏ trống |
+| HUD máu | 0,768 | 1,000 (57/57)* | tìm khung máu riêng của người chơi bằng so mẫu (mẫu cắt từ dev); vòng vàng là dấu top 1, không phải người chơi |
+| HUD chuỗi | 0,807 | 0,982 (56/57)* | cache so cả màu lửa; số chuỗi neo giữa (16:10); thanh dưới ẩn → bỏ trống |
 
-Sai còn lại đều khớp ảnh, lệch nhãn — chờ người gắn nhãn xem lại, chưa sửa nhãn: máu `dat_04` 4-2 (nhãn 2, ảnh 47),
-`minh_09` 4-2 (1/54), `maris_06` 3-2 (68/56); chuỗi `dat_02` 3-2 (1/HUD 2), `dat_02` 4-2 (-8/-1), `maris_04` 3-2
-(-2/1), `dat_05` 3-2 (0/-1). Máu theo ảnh: 56/56.
+\* Trên nhãn đã duyệt lại (dưới). Cùng nhãn đó, bộ đọc cũ: máu 0,719, chuỗi 0,789 — thấp hơn số "Trước" vì vài nhãn
+cũ lấy từ bản nháp nên khớp lỗi của bộ đọc cũ. Sai còn lại: chuỗi `maris_06` 3-2 (VOD, bộ đọc không ra số).
+
+**Duyệt lại máu + chuỗi — xong 2026-12-19, trước khi chấm gợi ý held-out.** Quy ước: giá trị HUD **cuối cùng trước
+khi mở màn** chọn lõi (màn chọn lõi che thanh dưới; chuỗi chỉ cập nhật sau combat nên cuối vòng trước = đầu vòng
+sau). Duyệt **mù, đủ 57/57 màn** bằng `scripts/review_hud_labels.py` (chỉ ảnh, không hiện nhãn cũ hay số máy đọc),
+0 màn "không rõ". Nhật ký `data/eval/hud_review.json`: **8 nhãn đổi** (máu 4: `minh_09` 4-2 1→54, `dat_04` 4-2
+2→47, `maris_06` 3-2 68→56, `maris_05` 4-2 trống→15; chuỗi 4: `dat_02` 3-2 1→2, `dat_02` 4-2 -8→-1, `dat_05` 3-2
+0→-1, `maris_04` 3-2 -2→1). Hai giá trị nhập nhầm lúc duyệt được người duyệt sửa lại theo ảnh (nhật ký giữ cả hai lần).
 
 ## Related
 

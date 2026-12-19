@@ -1,0 +1,450 @@
+{
+ "meta": {
+  "convention": "HUD cuối cùng trước khi mở màn chọn lõi (chuỗi: sau combat vòng trước)",
+  "scope": "57 màn verified của video held-out; duyệt mù trên ảnh"
+ },
+ "reviews": {
+  "minh_09@113.75": {
+   "hp": 100,
+   "hp_unclear": false,
+   "streak": 0,
+   "streak_unclear": false
+  },
+  "minh_09@630.5": {
+   "hp": 92,
+   "hp_unclear": false,
+   "streak": -1,
+   "streak_unclear": false
+  },
+  "minh_09@1101.75": {
+   "hp": 54,
+   "hp_unclear": false,
+   "streak": -2,
+   "streak_unclear": false
+  },
+  "minh_10@118": {
+   "hp": 100,
+   "hp_unclear": false,
+   "streak": 0,
+   "streak_unclear": false
+  },
+  "minh_10@646.75": {
+   "hp": 92,
+   "hp_unclear": false,
+   "streak": 3,
+   "streak_unclear": false
+  },
+  "minh_10@1116.75": {
+   "hp": 84,
+   "hp_unclear": false,
+   "streak": 4,
+   "streak_unclear": false
+  },
+  "dat_02@123.5": {
+   "hp": 100,
+   "hp_unclear": false,
+   "streak": 0,
+   "streak_unclear": false
+  },
+  "dat_02@653.25": {
+   "hp": 96,
+   "hp_unclear": false,
+   "streak": 2,
+   "streak_unclear": false
+  },
+  "dat_02@1112": {
+   "hp": 86,
+   "hp_unclear": false,
+   "streak": -1,
+   "streak_unclear": false
+  },
+  "dat_03@123.5": {
+   "hp": 100,
+   "hp_unclear": false,
+   "streak": 0,
+   "streak_unclear": false
+  },
+  "dat_03@660.75": {
+   "hp": 92,
+   "hp_unclear": false,
+   "streak": 1,
+   "streak_unclear": false
+  },
+  "dat_03@1118.5": {
+   "hp": 31,
+   "hp_unclear": false,
+   "streak": -5,
+   "streak_unclear": false
+  },
+  "dat_04@121.25": {
+   "hp": 100,
+   "hp_unclear": false,
+   "streak": 0,
+   "streak_unclear": false
+  },
+  "dat_04@684.5": {
+   "hp": 81,
+   "hp_unclear": false,
+   "streak": 1,
+   "streak_unclear": false
+  },
+  "dat_04@1173.75": {
+   "hp": 47,
+   "hp_unclear": false,
+   "streak": -3,
+   "streak_unclear": false
+  },
+  "dat_05@120.25": {
+   "hp": 100,
+   "hp_unclear": false,
+   "streak": 0,
+   "streak_unclear": false
+  },
+  "dat_05@659": {
+   "hp": 79,
+   "hp_unclear": false,
+   "streak": -1,
+   "streak_unclear": false
+  },
+  "dat_05@1133": {
+   "hp": 68,
+   "hp_unclear": false,
+   "streak": 4,
+   "streak_unclear": false
+  },
+  "maris_01@179": {
+   "hp": 100,
+   "hp_unclear": false,
+   "streak": 0,
+   "streak_unclear": false
+  },
+  "maris_01@688.25": {
+   "hp": 94,
+   "hp_unclear": false,
+   "streak": 4,
+   "streak_unclear": false
+  },
+  "maris_01@1147.75": {
+   "hp": 74,
+   "hp_unclear": false,
+   "streak": -1,
+   "streak_unclear": false
+  },
+  "maris_02@189": {
+   "hp": 100,
+   "hp_unclear": false,
+   "streak": 0,
+   "streak_unclear": false
+  },
+  "maris_02@701": {
+   "hp": 91,
+   "hp_unclear": false,
+   "streak": 1,
+   "streak_unclear": false
+  },
+  "maris_02@1121.75": {
+   "hp": 39,
+   "hp_unclear": false,
+   "streak": -5,
+   "streak_unclear": false
+  },
+  "maris_03@189.5": {
+   "hp": 100,
+   "hp_unclear": false,
+   "streak": 0,
+   "streak_unclear": false
+  },
+  "maris_03@704.5": {
+   "hp": 81,
+   "hp_unclear": false,
+   "streak": -3,
+   "streak_unclear": false
+  },
+  "maris_03@1149.25": {
+   "hp": 61,
+   "hp_unclear": false,
+   "streak": -2,
+   "streak_unclear": false
+  },
+  "maris_04@186": {
+   "hp": 100,
+   "hp_unclear": false,
+   "streak": 0,
+   "streak_unclear": false
+  },
+  "maris_04@686.25": {
+   "hp": 93,
+   "hp_unclear": false,
+   "streak": 1,
+   "streak_unclear": false
+  },
+  "maris_04@1141.75": {
+   "hp": 83,
+   "hp_unclear": false,
+   "streak": 1,
+   "streak_unclear": false
+  },
+  "maris_05@200.5": {
+   "hp": 100,
+   "hp_unclear": false,
+   "streak": 0,
+   "streak_unclear": false
+  },
+  "maris_05@734.5": {
+   "hp": 59,
+   "hp_unclear": false,
+   "streak": -6,
+   "streak_unclear": false
+  },
+  "maris_05@1177.75": {
+   "hp": 15,
+   "hp_unclear": false,
+   "streak": 1,
+   "streak_unclear": false
+  },
+  "maris_06@250": {
+   "hp": 100,
+   "hp_unclear": false,
+   "streak": 0,
+   "streak_unclear": false
+  },
+  "maris_06@768.25": {
+   "hp": 56,
+   "hp_unclear": false,
+   "streak": -6,
+   "streak_unclear": false
+  },
+  "maris_06@1212.5": {
+   "hp": 17,
+   "hp_unclear": false,
+   "streak": 1,
+   "streak_unclear": false
+  },
+  "maris_07@191.25": {
+   "hp": 100,
+   "hp_unclear": false,
+   "streak": 0,
+   "streak_unclear": false
+  },
+  "maris_07@710": {
+   "hp": 94,
+   "hp_unclear": false,
+   "streak": 1,
+   "streak_unclear": false
+  },
+  "maris_07@1147.5": {
+   "hp": 65,
+   "hp_unclear": false,
+   "streak": -2,
+   "streak_unclear": false
+  },
+  "maris_08@187.25": {
+   "hp": 100,
+   "hp_unclear": false,
+   "streak": 0,
+   "streak_unclear": false
+  },
+  "maris_08@696.25": {
+   "hp": 59,
+   "hp_unclear": false,
+   "streak": -6,
+   "streak_unclear": false
+  },
+  "maris_08@1155": {
+   "hp": 30,
+   "hp_unclear": false,
+   "streak": 2,
+   "streak_unclear": false
+  },
+  "minh_11@124.25": {
+   "hp": 100,
+   "hp_unclear": false,
+   "streak": 0,
+   "streak_unclear": false
+  },
+  "minh_11@662.5": {
+   "hp": 75,
+   "hp_unclear": false,
+   "streak": -3,
+   "streak_unclear": false
+  },
+  "minh_11@1128.25": {
+   "hp": 35,
+   "hp_unclear": false,
+   "streak": -3,
+   "streak_unclear": false
+  },
+  "minh_12@124": {
+   "hp": 100,
+   "hp_unclear": false,
+   "streak": 0,
+   "streak_unclear": false
+  },
+  "minh_12@636.25": {
+   "hp": 62,
+   "hp_unclear": false,
+   "streak": -6,
+   "streak_unclear": false
+  },
+  "minh_12@1087.5": {
+   "hp": 53,
+   "hp_unclear": false,
+   "streak": 4,
+   "streak_unclear": false
+  },
+  "minh_13@130.75": {
+   "hp": 100,
+   "hp_unclear": false,
+   "streak": 0,
+   "streak_unclear": false
+  },
+  "minh_13@615.75": {
+   "hp": 65,
+   "hp_unclear": false,
+   "streak": 1,
+   "streak_unclear": false
+  },
+  "minh_13@1065.5": {
+   "hp": 20,
+   "hp_unclear": false,
+   "streak": -1,
+   "streak_unclear": false
+  },
+  "minh_14@125.75": {
+   "hp": 100,
+   "hp_unclear": false,
+   "streak": 0,
+   "streak_unclear": false
+  },
+  "minh_14@630.25": {
+   "hp": 79,
+   "hp_unclear": false,
+   "streak": -1,
+   "streak_unclear": false
+  },
+  "minh_14@1080.25": {
+   "hp": 62,
+   "hp_unclear": false,
+   "streak": 2,
+   "streak_unclear": false
+  },
+  "chien_01@126.75": {
+   "hp": 100,
+   "hp_unclear": false,
+   "streak": 0,
+   "streak_unclear": false
+  },
+  "chien_01@683.25": {
+   "hp": 71,
+   "hp_unclear": false,
+   "streak": 1,
+   "streak_unclear": false
+  },
+  "chien_01@1172.75": {
+   "hp": 40,
+   "hp_unclear": false,
+   "streak": 1,
+   "streak_unclear": false
+  }
+ },
+ "changes": [
+  {
+   "key": "minh_09@630.5",
+   "field": "streak",
+   "old": -1,
+   "new": 1,
+   "at": "2026-12-19T12:51:58+00:00"
+  },
+  {
+   "key": "minh_09@630.5",
+   "field": "streak",
+   "old": 1,
+   "new": -1,
+   "at": "2026-12-19T12:52:11+00:00"
+  },
+  {
+   "key": "minh_09@1101.75",
+   "field": "hp",
+   "old": 1,
+   "new": 54,
+   "at": "2026-12-19T12:52:11+00:00"
+  },
+  {
+   "key": "dat_02@653.25",
+   "field": "streak",
+   "old": 1,
+   "new": 2,
+   "at": "2026-12-19T12:53:40+00:00"
+  },
+  {
+   "key": "dat_02@1112",
+   "field": "streak",
+   "old": -8,
+   "new": -1,
+   "at": "2026-12-19T12:53:40+00:00"
+  },
+  {
+   "key": "dat_04@1173.75",
+   "field": "hp",
+   "old": 2,
+   "new": 47,
+   "at": "2026-12-19T12:54:26+00:00"
+  },
+  {
+   "key": "dat_05@659",
+   "field": "streak",
+   "old": 0,
+   "new": -1,
+   "at": "2026-12-19T12:55:19+00:00"
+  },
+  {
+   "key": "maris_03@704.5",
+   "field": "streak",
+   "old": -3,
+   "new": 3,
+   "at": "2026-12-19T12:56:24+00:00"
+  },
+  {
+   "key": "maris_04@686.25",
+   "field": "streak",
+   "old": -2,
+   "new": 1,
+   "at": "2026-12-19T12:56:47+00:00"
+  },
+  {
+   "key": "maris_05@1177.75",
+   "field": "hp",
+   "old": null,
+   "new": 15,
+   "at": "2026-12-19T12:57:18+00:00"
+  },
+  {
+   "key": "maris_06@768.25",
+   "field": "hp",
+   "old": 68,
+   "new": 56,
+   "at": "2026-12-19T12:57:38+00:00"
+  },
+  {
+   "key": "minh_14@1080.25",
+   "field": "hp",
+   "old": 62,
+   "new": 63,
+   "at": "2026-12-19T13:00:25+00:00"
+  },
+  {
+   "key": "maris_03@704.5",
+   "field": "streak",
+   "old": 3,
+   "new": -3,
+   "at": "2026-12-19T13:02:53+00:00"
+  },
+  {
+   "key": "minh_14@1080.25",
+   "field": "hp",
+   "old": 63,
+   "new": 62,
+   "at": "2026-12-19T13:03:09+00:00"
+  }
+ ]
+}

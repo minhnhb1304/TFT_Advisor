@@ -140,7 +140,7 @@
         "xp": 8,
         "xp_needed": 20,
         "hp": 96,
-        "streak": 1
+        "streak": 2
       },
       "traits": {
         "DA_18_Rival": 1,
@@ -234,7 +234,7 @@
         "xp": 48,
         "xp_needed": 56,
         "hp": 86,
-        "streak": -8
+        "streak": -1
       },
       "traits": {
         "DA_Juggernaut18": 3,
