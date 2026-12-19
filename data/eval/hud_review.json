@@ -445,6 +445,14 @@
    "old": 63,
    "new": 62,
    "at": "2026-12-19T13:03:09+00:00"
+  },
+  {
+   "key": "dat_03@123.5",
+   "field": "level",
+   "old": 2,
+   "new": 3,
+   "at": "2026-12-19T16:36:28+00:00",
+   "note": "nguoi choi duyet theo anh 'Cap 3 0/6'; nhan cu lay tu khung bang thong tin che o cap"
   }
  ]
 }

@@ -76,12 +76,12 @@ rơi), 5 nhầm lõi khác, 1 nhầm biến thể (I/II). Bản nháp lúc gắn
 | Ô đổi | 0,938 | 0,965 | như trên |
 | Vòng | 0,561 | 0,982 | "4.2" → 4-2 (16:10); bỏ chữ màu (donate VOD); ô "1-4" màn 1 lệch phải; vòng kế tiếp của HUD trước màn |
 | HUD máu | 0,768 | 1,000 (57/57)* | tìm khung máu riêng của người chơi bằng so mẫu (mẫu cắt từ dev); vòng vàng là dấu top 1, không phải người chơi |
-| HUD vàng / cấp / xp | 0,982 | 1,000 / 0,982 / 1,000 | lấy mẫu HUD 2 khung/giây (VOD cắt bàn, thanh dưới chỉ hiện chớp nhoáng) |
+| HUD vàng / cấp / xp | 0,982 | 1,000 (57/57)* | lấy mẫu HUD 2 khung/giây (VOD cắt bàn, thanh dưới chỉ hiện chớp nhoáng) |
 | HUD chuỗi | 0,807 | 1,000 (57/57)* | cache so cả màu lửa; số chuỗi neo giữa (16:10); thanh dưới ẩn → bỏ trống; 2 khung/giây |
 
 \* Trên nhãn đã duyệt lại (dưới). Cùng nhãn đó, bộ đọc cũ: máu 0,719, chuỗi 0,789 — thấp hơn số "Trước" vì vài nhãn
-cũ lấy từ bản nháp nên khớp lỗi của bộ đọc cũ. Cấp sai 1: `dat_03` 2-1 đọc 3, nhãn 2 — ảnh ghi "Cấp 3 0/6", nhãn
-nghi sai (lấy từ khung bảng thông tin che ô cấp), chưa sửa vì cấp không nằm trong đợt duyệt.
+cũ lấy từ bản nháp nên khớp lỗi của bộ đọc cũ. Nhãn cấp `dat_03` 2-1 sửa 2→3 theo ảnh "Cấp 3 0/6" (nhãn cũ lấy từ
+khung bảng thông tin che ô cấp), người chơi duyệt, ghi trong cùng nhật ký.
 
 **Duyệt lại máu + chuỗi — xong 2026-12-19, trước khi chấm gợi ý held-out.** Quy ước: giá trị HUD **cuối cùng trước
 khi mở màn** chọn lõi (màn chọn lõi che thanh dưới; chuỗi chỉ cập nhật sau combat nên cuối vòng trước = đầu vòng
