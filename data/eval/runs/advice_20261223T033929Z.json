@@ -1,0 +1,2668 @@
+{
+ "kind": "eval_plan_advice",
+ "created_utc": "2026-12-23T03:39:29+00:00",
+ "git": {
+  "commit": "75c5a858ee521aa428260804ecc0a5725cb1b38b",
+  "dirty": false,
+  "dirty_files": []
+ },
+ "args": {
+  "labels": [],
+  "split": "D:\\workspace\\TFT_Agent\\data\\eval\\split.json",
+  "no_items": false,
+  "heldout": false,
+  "group": [
+   "A",
+   "B",
+   "C"
+  ],
+  "freeze_ok": false,
+  "runs_dir": "D:\\workspace\\TFT_Agent\\data\\eval\\runs"
+ },
+ "argv": [],
+ "freeze_date": "2026-12-21",
+ "thresholds": {
+  "close": 0.02,
+  "far": 0.1
+ },
+ "videos": [
+  "minh_01",
+  "minh_02",
+  "minh_03",
+  "minh_04",
+  "minh_05",
+  "minh_06",
+  "minh_07",
+  "minh_08",
+  "dat_01"
+ ],
+ "skipped": [],
+ "video_dir": "D:\\workspace\\tft_record",
+ "no_video": [],
+ "legacy": {
+  "screens": 27,
+  "off_hits": 13,
+  "on_hits": 19,
+  "main_cover": 23,
+  "agree": 11,
+  "split_hits": 9
+ },
+ "rows": [
+  {
+   "video": "minh_01",
+   "group": "dev",
+   "stage": "2-1",
+   "picked": "DA_WorththeWait",
+   "cards": [
+    [
+     "DA_EarlyLearnings"
+    ],
+    [
+     "DA_BoosterPack"
+    ],
+    [
+     "DA_WorththeWait"
+    ]
+   ],
+   "picked_card": 2,
+   "n_cards": 3,
+   "top_off": "DA_WorththeWait",
+   "top_on": "DA_WorththeWait",
+   "scores": {
+    "tier": [
+     0.6599999999999999,
+     0.3400000000000001,
+     0.5
+    ],
+    "off": [
+     0.5559999999999999,
+     0.519,
+     0.575
+    ],
+    "on": [
+     0.5634999999999999,
+     0.534,
+     0.5825
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 0.0,
+     "last": 0.0,
+     "rank": 2.0
+    },
+    "off": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 2,
+     "within_random": 0.6666666666666666,
+     "gap": 0.019000000000000017,
+     "band": "sat_nut"
+    },
+    "on": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 2,
+     "within_random": 0.6666666666666666,
+     "gap": 0.019000000000000128,
+     "band": "sat_nut"
+    }
+   },
+   "placement": 1
+  },
+  {
+   "video": "minh_01",
+   "group": "dev",
+   "stage": "3-2",
+   "picked": "DA_18_ResidualMagicPlus",
+   "cards": [
+    [
+     "DA_VerticalityI"
+    ],
+    [
+     "DA_18_ResidualMagicPlus"
+    ],
+    [
+     "DA_StandUnited"
+    ]
+   ],
+   "picked_card": 1,
+   "n_cards": 3,
+   "top_off": "DA_VerticalityI",
+   "top_on": "DA_18_ResidualMagicPlus",
+   "scores": {
+    "tier": [
+     0.5,
+     0.5,
+     0.3400000000000001
+    ],
+    "off": [
+     0.51125,
+     0.4955,
+     0.45525000000000004
+    ],
+    "on": [
+     0.5075000000000001,
+     0.5075000000000001,
+     0.45150000000000007
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 0.5,
+     "last": 0.0,
+     "rank": 1.5
+    },
+    "off": {
+     "top1": 0.0,
+     "last": 0.0,
+     "rank": 2.0,
+     "within": 1.0,
+     "group": 2,
+     "within_random": 0.6666666666666666,
+     "gap": 0.015749999999999986,
+     "band": "sat_nut"
+    },
+    "on": {
+     "top1": 0.5,
+     "last": 0.0,
+     "rank": 1.5,
+     "within": 1.0,
+     "group": 2,
+     "within_random": 0.6666666666666666,
+     "gap": 0.0,
+     "band": "sat_nut"
+    }
+   },
+   "placement": 1
+  },
+  {
+   "video": "minh_01",
+   "group": "dev",
+   "stage": "4-2",
+   "picked": "DA_18_BigGrabBag",
+   "cards": [
+    [
+     "DA_JeweledLotus_I"
+    ],
+    [
+     "DA_ArcaneViktory"
+    ],
+    [
+     "DA_18_BigGrabBag"
+    ]
+   ],
+   "picked_card": 2,
+   "n_cards": 3,
+   "top_off": "DA_18_BigGrabBag",
+   "top_on": "DA_18_BigGrabBag",
+   "scores": {
+    "tier": [
+     0.5,
+     0.5,
+     0.6599999999999999
+    ],
+    "off": [
+     0.51125,
+     0.51125,
+     0.5335
+    ],
+    "on": [
+     0.53,
+     0.53,
+     0.6759166666666667
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0
+    },
+    "off": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.022249999999999992,
+     "band": "lech"
+    },
+    "on": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.1459166666666667,
+     "band": "xa"
+    }
+   },
+   "placement": 1
+  },
+  {
+   "video": "minh_02",
+   "group": "dev",
+   "stage": "2-1",
+   "picked": "DA_18_FloraFatalisAugment",
+   "cards": [
+    [
+     "DA_BacklineBlueprint"
+    ],
+    [
+     "DA_BonusGift"
+    ],
+    [
+     "DA_18_FloraFatalisAugment"
+    ]
+   ],
+   "picked_card": 2,
+   "n_cards": 3,
+   "top_off": "DA_BacklineBlueprint",
+   "top_on": "DA_BacklineBlueprint",
+   "scores": {
+    "tier": [
+     0.6599999999999999,
+     0.3400000000000001,
+     0.5
+    ],
+    "off": [
+     0.5782222222222222,
+     0.519,
+     0.5677777777777777
+    ],
+    "on": [
+     0.5857222222222223,
+     0.534,
+     0.5802777777777777
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 0.0,
+     "last": 0.0,
+     "rank": 2.0
+    },
+    "off": {
+     "top1": 0.0,
+     "last": 0.0,
+     "rank": 2.0,
+     "within": 1.0,
+     "group": 2,
+     "within_random": 0.6666666666666666,
+     "gap": 0.010444444444444478,
+     "band": "sat_nut"
+    },
+    "on": {
+     "top1": 0.0,
+     "last": 0.0,
+     "rank": 2.0,
+     "within": 1.0,
+     "group": 2,
+     "within_random": 0.6666666666666666,
+     "gap": 0.005444444444444585,
+     "band": "sat_nut"
+    }
+   },
+   "placement": 1
+  },
+  {
+   "video": "minh_02",
+   "group": "dev",
+   "stage": "3-2",
+   "picked": "DA_WandOverflow",
+   "cards": [
+    [
+     "DA_JeweledLotus_II"
+    ],
+    [
+     "DA_WandOverflow"
+    ],
+    [
+     "DA_NestingAnvils"
+    ]
+   ],
+   "picked_card": 1,
+   "n_cards": 3,
+   "top_off": "DA_WandOverflow",
+   "top_on": "DA_WandOverflow",
+   "scores": {
+    "tier": [
+     0.5,
+     0.6599999999999999,
+     0.5
+    ],
+    "off": [
+     0.5,
+     0.5143333333333333,
+     0.47333333333333333
+    ],
+    "on": [
+     0.5075000000000001,
+     0.6033333333333334,
+     0.5873333333333334
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0
+    },
+    "off": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 2,
+     "within_random": 0.6666666666666666,
+     "gap": 0.014333333333333309,
+     "band": "sat_nut"
+    },
+    "on": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 2,
+     "within_random": 0.6666666666666666,
+     "gap": 0.016000000000000014,
+     "band": "sat_nut"
+    }
+   },
+   "placement": 1
+  },
+  {
+   "video": "minh_02",
+   "group": "dev",
+   "stage": "4-2",
+   "picked": "DA_ChampDeliveryPlusPlus",
+   "cards": [
+    [
+     "DA_ItemGrabBag"
+    ],
+    [
+     "DA_18_WispRebatePlusPlus"
+    ],
+    [
+     "DA_ChampDeliveryPlusPlus"
+    ]
+   ],
+   "picked_card": 2,
+   "n_cards": 3,
+   "top_off": "DA_ItemGrabBag",
+   "top_on": "DA_ItemGrabBag",
+   "scores": {
+    "tier": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "off": [
+     0.5333333333333333,
+     0.485,
+     0.485
+    ],
+    "on": [
+     0.5633333333333334,
+     0.4997,
+     0.49879999999999997
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "off": {
+     "top1": 0.0,
+     "last": 0.5,
+     "rank": 2.5,
+     "within": 0.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.04833333333333334,
+     "band": "lech"
+    },
+    "on": {
+     "top1": 0.0,
+     "last": 1.0,
+     "rank": 3.0,
+     "within": 0.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.06363333333333338,
+     "band": "lech"
+    }
+   },
+   "placement": 1
+  },
+  {
+   "video": "minh_03",
+   "group": "dev",
+   "stage": "2-1",
+   "picked": "DA_SeraphimsStaff",
+   "cards": [
+    [
+     "DA_ClearMind"
+    ],
+    [
+     "DA_SeraphimsStaff"
+    ],
+    [
+     "DA_18_CovenTraitAugment"
+    ]
+   ],
+   "picked_card": 1,
+   "n_cards": 3,
+   "top_off": "DA_SeraphimsStaff",
+   "top_on": "DA_SeraphimsStaff",
+   "scores": {
+    "tier": [
+     0.3400000000000001,
+     0.6599999999999999,
+     0.5
+    ],
+    "off": [
+     0.519,
+     0.6115555555555555,
+     0.5549999999999999
+    ],
+    "on": [
+     0.5640000000000001,
+     0.6115555555555555,
+     0.565
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0
+    },
+    "off": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.05655555555555558,
+     "band": "lech"
+    },
+    "on": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.04655555555555557,
+     "band": "lech"
+    }
+   },
+   "placement": 1
+  },
+  {
+   "video": "minh_03",
+   "group": "dev",
+   "stage": "3-2",
+   "picked": "DA_SweetTreats",
+   "cards": [
+    [
+     "DA_SoulAwakening"
+    ],
+    [
+     "DA_SweetTreats"
+    ],
+    [
+     "DA_BaronsLair"
+    ]
+   ],
+   "picked_card": 1,
+   "n_cards": 3,
+   "top_off": "DA_SweetTreats",
+   "top_on": "DA_SweetTreats",
+   "scores": {
+    "tier": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "off": [
+     0.5,
+     0.546875,
+     0.475
+    ],
+    "on": [
+     0.5,
+     0.586875,
+     0.475
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "off": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.046875,
+     "band": "lech"
+    },
+    "on": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.08687500000000004,
+     "band": "lech"
+    }
+   },
+   "placement": 1
+  },
+  {
+   "video": "minh_03",
+   "group": "dev",
+   "stage": "4-2",
+   "picked": "DA_TwinGuardians",
+   "cards": [
+    [
+     "DA_Corrosion"
+    ],
+    [
+     "DA_TheTower"
+    ],
+    [
+     "DA_TwinGuardians"
+    ]
+   ],
+   "picked_card": 2,
+   "n_cards": 3,
+   "top_off": "DA_TwinGuardians",
+   "top_on": "DA_TwinGuardians",
+   "scores": {
+    "tier": [
+     0.3400000000000001,
+     0.3400000000000001,
+     0.6599999999999999
+    ],
+    "off": [
+     0.444,
+     0.444,
+     0.5559999999999999
+    ],
+    "on": [
+     0.468,
+     0.468,
+     0.6
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0
+    },
+    "off": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.11199999999999993,
+     "band": "xa"
+    },
+    "on": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.13199999999999995,
+     "band": "xa"
+    }
+   },
+   "placement": 1
+  },
+  {
+   "video": "minh_04",
+   "group": "dev",
+   "stage": "2-1",
+   "picked": "DA_ExpectedUnexpectedness",
+   "cards": [
+    [
+     "DA_ExpectedUnexpectedness"
+    ],
+    [
+     "DA_GoingLong"
+    ],
+    [
+     "DA_ShimmerscaleEssence"
+    ]
+   ],
+   "picked_card": 0,
+   "n_cards": 3,
+   "top_off": "DA_GoingLong",
+   "top_on": "DA_ShimmerscaleEssence",
+   "scores": {
+    "tier": [
+     0.3,
+     0.3400000000000001,
+     0.3400000000000001
+    ],
+    "off": [
+     0.43,
+     0.519,
+     0.509
+    ],
+    "on": [
+     0.43,
+     0.4032,
+     0.5215
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 0.0,
+     "last": 1.0,
+     "rank": 3.0
+    },
+    "off": {
+     "top1": 0.0,
+     "last": 1.0,
+     "rank": 3.0,
+     "within": 0.0,
+     "group": 2,
+     "within_random": 0.6666666666666666,
+     "gap": 0.010000000000000009,
+     "band": "sat_nut"
+    },
+    "on": {
+     "top1": 0.0,
+     "last": 0.0,
+     "rank": 2.0,
+     "within": 0.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.09149999999999997,
+     "band": "lech"
+    }
+   },
+   "placement": 4
+  },
+  {
+   "video": "minh_04",
+   "group": "dev",
+   "stage": "3-2",
+   "picked": "DA_MissedConnections",
+   "cards": [
+    [
+     "DA_PandorasBench"
+    ],
+    [
+     "DA_TwinGuardians"
+    ],
+    [
+     "DA_MissedConnections"
+    ]
+   ],
+   "picked_card": 2,
+   "n_cards": 3,
+   "top_off": "DA_MissedConnections",
+   "top_on": "DA_MissedConnections",
+   "scores": {
+    "tier": [
+     0.5,
+     0.6599999999999999,
+     0.6599999999999999
+    ],
+    "off": [
+     0.4955,
+     0.5672499999999999,
+     0.59725
+    ],
+    "on": [
+     0.505,
+     0.5634999999999999,
+     0.5934999999999999
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 0.5,
+     "last": 0.0,
+     "rank": 1.5
+    },
+    "off": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.030000000000000027,
+     "band": "lech"
+    },
+    "on": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.030000000000000027,
+     "band": "lech"
+    }
+   },
+   "placement": 4
+  },
+  {
+   "video": "minh_04",
+   "group": "dev",
+   "stage": "4-2",
+   "picked": "DA_BaronsLair",
+   "cards": [
+    [
+     "DA_JeweledLotus_II"
+    ],
+    [
+     "DA_BaronsLair"
+    ],
+    [
+     "DA_MoneyMonsoon"
+    ]
+   ],
+   "picked_card": 1,
+   "n_cards": 3,
+   "top_off": "DA_BaronsLair",
+   "top_on": "DA_BaronsLair",
+   "scores": {
+    "tier": [
+     0.5,
+     0.5,
+     0.6599999999999999
+    ],
+    "off": [
+     0.5364285714285715,
+     0.5364285714285715,
+     0.5264285714285714
+    ],
+    "on": [
+     0.5664285714285715,
+     0.5664285714285715,
+     0.5114285714285713
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 0.0,
+     "last": 0.5,
+     "rank": 2.5
+    },
+    "off": {
+     "top1": 0.5,
+     "last": 0.0,
+     "rank": 1.5,
+     "within": 1.0,
+     "group": 3,
+     "within_random": 1.0,
+     "gap": 0.0,
+     "band": "sat_nut"
+    },
+    "on": {
+     "top1": 0.5,
+     "last": 0.0,
+     "rank": 1.5,
+     "within": 1.0,
+     "group": 2,
+     "within_random": 0.6666666666666666,
+     "gap": 0.0,
+     "band": "sat_nut"
+    }
+   },
+   "placement": 4
+  },
+  {
+   "video": "minh_05",
+   "group": "dev",
+   "stage": "2-1",
+   "picked": "DA_Warpath",
+   "cards": [
+    [
+     "DA_NoScoutNoPivot"
+    ],
+    [
+     "DA_Warpath"
+    ],
+    [
+     "DA_HardBargain"
+    ]
+   ],
+   "picked_card": 1,
+   "n_cards": 3,
+   "top_off": "DA_HardBargain",
+   "top_on": "DA_HardBargain",
+   "scores": {
+    "tier": [
+     0.3400000000000001,
+     0.3400000000000001,
+     0.5
+    ],
+    "off": [
+     0.444,
+     0.484,
+     0.575
+    ],
+    "on": [
+     0.444,
+     0.494,
+     0.62
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 0.0,
+     "last": 0.5,
+     "rank": 2.5
+    },
+    "off": {
+     "top1": 0.0,
+     "last": 0.0,
+     "rank": 2.0,
+     "within": 0.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.09099999999999997,
+     "band": "lech"
+    },
+    "on": {
+     "top1": 0.0,
+     "last": 0.0,
+     "rank": 2.0,
+     "within": 0.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.126,
+     "band": "xa"
+    }
+   },
+   "placement": 1
+  },
+  {
+   "video": "minh_05",
+   "group": "dev",
+   "stage": "3-2",
+   "picked": "DA_SlamminPlus",
+   "cards": [
+    [
+     "DA_MagicRoll"
+    ],
+    [
+     "DA_SlamminPlus"
+    ],
+    [
+     "DA_GoldDestinyPlus"
+    ]
+   ],
+   "picked_card": 1,
+   "n_cards": 3,
+   "top_off": "DA_GoldDestinyPlus",
+   "top_on": "DA_SlamminPlus",
+   "scores": {
+    "tier": [
+     0.5,
+     0.5,
+     0.6599999999999999
+    ],
+    "off": [
+     0.5,
+     0.5449999999999999,
+     0.571
+    ],
+    "on": [
+     0.5,
+     0.605,
+     0.41019999999999995
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 0.0,
+     "last": 0.5,
+     "rank": 2.5
+    },
+    "off": {
+     "top1": 0.0,
+     "last": 0.0,
+     "rank": 2.0,
+     "within": 0.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.026000000000000023,
+     "band": "lech"
+    },
+    "on": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.10499999999999998,
+     "band": "xa"
+    }
+   },
+   "placement": 1
+  },
+  {
+   "video": "minh_05",
+   "group": "dev",
+   "stage": "4-2",
+   "picked": "DA_InvestedPlusPlus",
+   "cards": [
+    [
+     "DA_InvestedPlusPlus"
+    ],
+    [
+     "DA_HoldTheLine"
+    ],
+    [
+     "DA_JeweledLotus_II"
+    ]
+   ],
+   "picked_card": 0,
+   "n_cards": 3,
+   "top_off": "DA_HoldTheLine",
+   "top_on": "DA_InvestedPlusPlus",
+   "scores": {
+    "tier": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "off": [
+     0.49357142857142855,
+     0.5085714285714286,
+     0.5085714285714286
+    ],
+    "on": [
+     0.5730000000000001,
+     0.5,
+     0.5
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "off": {
+     "top1": 0.0,
+     "last": 1.0,
+     "rank": 3.0,
+     "within": 1.0,
+     "group": 3,
+     "within_random": 1.0,
+     "gap": 0.0,
+     "band": "sat_nut"
+    },
+    "on": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.07300000000000006,
+     "band": "lech"
+    }
+   },
+   "placement": 1
+  },
+  {
+   "video": "minh_06",
+   "group": "dev",
+   "stage": "2-1",
+   "picked": "DA_SeraphimsStaff",
+   "cards": [
+    [
+     "DA_TradeSector"
+    ],
+    [
+     "DA_SeraphimsStaff"
+    ],
+    [
+     "DA_Hustler"
+    ]
+   ],
+   "picked_card": 1,
+   "n_cards": 3,
+   "top_off": "DA_TradeSector",
+   "top_on": "DA_SeraphimsStaff",
+   "scores": {
+    "tier": [
+     0.5,
+     0.6599999999999999,
+     0.3400000000000001
+    ],
+    "off": [
+     0.575,
+     0.5559999999999999,
+     0.519
+    ],
+    "on": [
+     0.4874749999999999,
+     0.586,
+     0.5145
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0
+    },
+    "off": {
+     "top1": 0.0,
+     "last": 0.0,
+     "rank": 2.0,
+     "within": 1.0,
+     "group": 2,
+     "within_random": 0.6666666666666666,
+     "gap": 0.019000000000000017,
+     "band": "sat_nut"
+    },
+    "on": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.07150000000000001,
+     "band": "lech"
+    }
+   },
+   "placement": 4
+  },
+  {
+   "video": "minh_06",
+   "group": "dev",
+   "stage": "3-2",
+   "picked": "DA_BonusGiftPlus",
+   "cards": [
+    [
+     "DA_GroupHugII"
+    ],
+    [
+     "DA_BonusGiftPlus"
+    ],
+    [
+     "DA_ExplosiveGrowth"
+    ]
+   ],
+   "picked_card": 1,
+   "n_cards": 3,
+   "top_off": "DA_ExplosiveGrowth",
+   "top_on": "DA_ExplosiveGrowth",
+   "scores": {
+    "tier": [
+     0.5,
+     0.5,
+     0.6599999999999999
+    ],
+    "off": [
+     0.5,
+     0.5449999999999999,
+     0.601
+    ],
+    "on": [
+     0.53,
+     0.5405,
+     0.5935
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 0.0,
+     "last": 0.5,
+     "rank": 2.5
+    },
+    "off": {
+     "top1": 0.0,
+     "last": 0.0,
+     "rank": 2.0,
+     "within": 0.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.05600000000000005,
+     "band": "lech"
+    },
+    "on": {
+     "top1": 0.0,
+     "last": 0.0,
+     "rank": 2.0,
+     "within": 0.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.05300000000000005,
+     "band": "lech"
+    }
+   },
+   "placement": 4
+  },
+  {
+   "video": "minh_06",
+   "group": "dev",
+   "stage": "4-2",
+   "picked": "DA_BoosterPackPlusPlus",
+   "cards": [
+    [
+     "DA_GlassCannon_Gold"
+    ],
+    [
+     "DA_BoosterPackPlusPlus"
+    ],
+    [
+     "DA_ExplosiveGrowthPlus"
+    ]
+   ],
+   "picked_card": 1,
+   "n_cards": 3,
+   "top_off": "DA_BoosterPackPlusPlus",
+   "top_on": "DA_BoosterPackPlusPlus",
+   "scores": {
+    "tier": [
+     0.5,
+     0.6599999999999999,
+     0.6599999999999999
+    ],
+    "off": [
+     0.5,
+     0.5409999999999999,
+     0.5409999999999999
+    ],
+    "on": [
+     0.53,
+     0.6164999999999999,
+     0.40012499999999995
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 0.5,
+     "last": 0.0,
+     "rank": 1.5
+    },
+    "off": {
+     "top1": 0.5,
+     "last": 0.0,
+     "rank": 1.5,
+     "within": 1.0,
+     "group": 2,
+     "within_random": 0.6666666666666666,
+     "gap": 0.0,
+     "band": "sat_nut"
+    },
+    "on": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.08649999999999991,
+     "band": "lech"
+    }
+   },
+   "placement": 4
+  },
+  {
+   "video": "minh_07",
+   "group": "dev",
+   "stage": "2-1",
+   "picked": "DA_18_FloraFatalisAugment",
+   "cards": [
+    [
+     "DA_BonusGift"
+    ],
+    [
+     "DA_Slammin"
+    ],
+    [
+     "DA_18_FloraFatalisAugment"
+    ]
+   ],
+   "picked_card": 2,
+   "n_cards": 3,
+   "top_off": "DA_BonusGift",
+   "top_on": "DA_Slammin",
+   "scores": {
+    "tier": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "off": [
+     0.575,
+     0.575,
+     0.4983333333333333
+    ],
+    "on": [
+     0.5705,
+     0.578,
+     0.5268333333333333
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "off": {
+     "top1": 0.0,
+     "last": 1.0,
+     "rank": 3.0,
+     "within": 0.0,
+     "group": 2,
+     "within_random": 0.6666666666666666,
+     "gap": 0.0,
+     "band": "sat_nut"
+    },
+    "on": {
+     "top1": 0.0,
+     "last": 1.0,
+     "rank": 3.0,
+     "within": 0.0,
+     "group": 2,
+     "within_random": 0.6666666666666666,
+     "gap": 0.007499999999999951,
+     "band": "sat_nut"
+    }
+   },
+   "placement": 1
+  },
+  {
+   "video": "minh_07",
+   "group": "dev",
+   "stage": "3-2",
+   "picked": "DA_18_WispRebatePlus",
+   "cards": [
+    [
+     "DA_GroupHugI"
+    ],
+    [
+     "DA_TwinGuardians"
+    ],
+    [
+     "DA_18_WispRebatePlus"
+    ]
+   ],
+   "picked_card": 2,
+   "n_cards": 3,
+   "top_off": "DA_18_WispRebatePlus",
+   "top_on": "DA_TwinGuardians",
+   "scores": {
+    "tier": [
+     0.3400000000000001,
+     0.6599999999999999,
+     0.5
+    ],
+    "off": [
+     0.444,
+     0.5559999999999999,
+     0.58
+    ],
+    "on": [
+     0.474,
+     0.586,
+     0.5754999999999999
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 0.0,
+     "last": 0.0,
+     "rank": 2.0
+    },
+    "off": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.02400000000000002,
+     "band": "lech"
+    },
+    "on": {
+     "top1": 0.0,
+     "last": 0.0,
+     "rank": 2.0,
+     "within": 1.0,
+     "group": 2,
+     "within_random": 0.6666666666666666,
+     "gap": 0.010500000000000065,
+     "band": "sat_nut"
+    }
+   },
+   "placement": 1
+  },
+  {
+   "video": "minh_07",
+   "group": "dev",
+   "stage": "4-2",
+   "picked": "DA_MaxBuild",
+   "cards": [
+    [
+     "DA_MaxBuild"
+    ],
+    [
+     "DA_ItsMeBaby"
+    ],
+    [
+     "DA_BronzeForLifeI"
+    ]
+   ],
+   "picked_card": 0,
+   "n_cards": 3,
+   "top_off": "DA_ItsMeBaby",
+   "top_on": "DA_MaxBuild",
+   "scores": {
+    "tier": [
+     0.5,
+     0.5,
+     0.3400000000000001
+    ],
+    "off": [
+     0.4841428571428571,
+     0.4871428571428571,
+     0.4461428571428572
+    ],
+    "on": [
+     0.5613333333333334,
+     0.51,
+     0.44400000000000006
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 0.5,
+     "last": 0.0,
+     "rank": 1.5
+    },
+    "off": {
+     "top1": 0.0,
+     "last": 0.0,
+     "rank": 2.0,
+     "within": 1.0,
+     "group": 2,
+     "within_random": 0.6666666666666666,
+     "gap": 0.0030000000000000027,
+     "band": "sat_nut"
+    },
+    "on": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.05133333333333334,
+     "band": "lech"
+    }
+   },
+   "placement": 1
+  },
+  {
+   "video": "minh_08",
+   "group": "dev",
+   "stage": "2-1",
+   "picked": "DA_BodyguardTraining",
+   "cards": [
+    [
+     "DA_BodyguardTraining"
+    ],
+    [
+     "DA_TradeSector"
+    ],
+    [
+     "DA_BoosterPack"
+    ]
+   ],
+   "picked_card": 0,
+   "n_cards": 3,
+   "top_off": "DA_TradeSector",
+   "top_on": "DA_TradeSector",
+   "scores": {
+    "tier": [
+     0.5,
+     0.5,
+     0.3400000000000001
+    ],
+    "off": [
+     0.5,
+     0.575,
+     0.519
+    ],
+    "on": [
+     0.5075000000000001,
+     0.62,
+     0.534
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 0.5,
+     "last": 0.0,
+     "rank": 1.5
+    },
+    "off": {
+     "top1": 0.0,
+     "last": 1.0,
+     "rank": 3.0,
+     "within": 0.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.05599999999999994,
+     "band": "lech"
+    },
+    "on": {
+     "top1": 0.0,
+     "last": 1.0,
+     "rank": 3.0,
+     "within": 0.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.08599999999999997,
+     "band": "lech"
+    }
+   },
+   "placement": 1
+  },
+  {
+   "video": "minh_08",
+   "group": "dev",
+   "stage": "3-2",
+   "picked": "DA_BonusGiftPlus",
+   "cards": [
+    [
+     "DA_CelestialBlessingII"
+    ],
+    [
+     "DA_CognitiveOverload"
+    ],
+    [
+     "DA_BonusGiftPlus"
+    ]
+   ],
+   "picked_card": 2,
+   "n_cards": 3,
+   "top_off": "DA_BonusGiftPlus",
+   "top_on": "DA_BonusGiftPlus",
+   "scores": {
+    "tier": [
+     0.3400000000000001,
+     0.3400000000000001,
+     0.5
+    ],
+    "off": [
+     0.444,
+     0.489,
+     0.5449999999999999
+    ],
+    "on": [
+     0.4515,
+     0.5506666666666666,
+     0.591
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0
+    },
+    "off": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.05599999999999994,
+     "band": "lech"
+    },
+    "on": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.04033333333333333,
+     "band": "lech"
+    }
+   },
+   "placement": 1
+  },
+  {
+   "video": "minh_08",
+   "group": "dev",
+   "stage": "4-2",
+   "picked": "DA_NestingAnvilsPlus",
+   "cards": [
+    [
+     "DA_NestingAnvilsPlus"
+    ],
+    [
+     "DA_RadiantRelic"
+    ],
+    [
+     "DA_CallToChaos"
+    ]
+   ],
+   "picked_card": 0,
+   "n_cards": 3,
+   "top_off": "DA_CallToChaos",
+   "top_on": "DA_NestingAnvilsPlus",
+   "scores": {
+    "tier": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "off": [
+     0.46416666666666667,
+     0.47916666666666663,
+     0.5
+    ],
+    "on": [
+     0.6041666666666666,
+     0.5291666666666667,
+     0.5
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "off": {
+     "top1": 0.0,
+     "last": 1.0,
+     "rank": 3.0,
+     "within": 0.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.02083333333333337,
+     "band": "lech"
+    },
+    "on": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.07499999999999996,
+     "band": "lech"
+    }
+   },
+   "placement": 1
+  },
+  {
+   "video": "dat_01",
+   "group": "dev",
+   "stage": "2-1",
+   "picked": "DA_BirthdayReunion",
+   "cards": [
+    [
+     "DA_BirthdayReunion"
+    ],
+    [
+     "DA_EarlyLearnings"
+    ],
+    [
+     "DA_MoneyHungry_NotBroken"
+    ]
+   ],
+   "picked_card": 0,
+   "n_cards": 3,
+   "top_off": "DA_BirthdayReunion",
+   "top_on": "DA_BirthdayReunion",
+   "scores": {
+    "tier": [
+     0.5,
+     0.6599999999999999,
+     0.5
+    ],
+    "off": [
+     0.575,
+     0.5559999999999999,
+     0.575
+    ],
+    "on": [
+     0.6883,
+     0.5559999999999999,
+     0.62
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 0.0,
+     "last": 0.5,
+     "rank": 2.5
+    },
+    "off": {
+     "top1": 0.5,
+     "last": 0.0,
+     "rank": 1.5,
+     "within": 1.0,
+     "group": 3,
+     "within_random": 1.0,
+     "gap": 0.0,
+     "band": "sat_nut"
+    },
+    "on": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.06830000000000003,
+     "band": "lech"
+    }
+   },
+   "placement": 2
+  },
+  {
+   "video": "dat_01",
+   "group": "dev",
+   "stage": "3-2",
+   "picked": "DA_BoosterPackPlus",
+   "cards": [
+    [
+     "DA_HealingOrbsII"
+    ],
+    [
+     "DA_BoosterPackPlus"
+    ],
+    [
+     "DA_Ascension"
+    ]
+   ],
+   "picked_card": 1,
+   "n_cards": 3,
+   "top_off": "DA_BoosterPackPlus",
+   "top_on": "DA_BoosterPackPlus",
+   "scores": {
+    "tier": [
+     0.3400000000000001,
+     0.5,
+     0.5
+    ],
+    "off": [
+     0.444,
+     0.5449999999999999,
+     0.5
+    ],
+    "on": [
+     0.444,
+     0.642,
+     0.5
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 0.5,
+     "last": 0.0,
+     "rank": 1.5
+    },
+    "off": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.04499999999999993,
+     "band": "lech"
+    },
+    "on": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.14200000000000002,
+     "band": "xa"
+    }
+   },
+   "placement": 2
+  },
+  {
+   "video": "dat_01",
+   "group": "dev",
+   "stage": "4-2",
+   "picked": "DA_18_DuoQueue",
+   "cards": [
+    [
+     "DA_JeweledLotus_I"
+    ],
+    [
+     "DA_18_DuoQueue"
+    ],
+    [
+     "DA_GroupHugII"
+    ]
+   ],
+   "picked_card": 1,
+   "n_cards": 3,
+   "top_off": "DA_GroupHugII",
+   "top_on": "DA_18_DuoQueue",
+   "scores": {
+    "tier": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "off": [
+     0.5,
+     0.485,
+     0.5
+    ],
+    "on": [
+     0.547,
+     0.634,
+     0.547
+    ]
+   },
+   "metrics": {
+    "random": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "tier": {
+     "top1": 0.3333333333333333,
+     "last": 0.3333333333333333,
+     "rank": 2.0
+    },
+    "off": {
+     "top1": 0.0,
+     "last": 1.0,
+     "rank": 3.0,
+     "within": 1.0,
+     "group": 3,
+     "within_random": 1.0,
+     "gap": 0.0,
+     "band": "sat_nut"
+    },
+    "on": {
+     "top1": 1.0,
+     "last": 0.0,
+     "rank": 1.0,
+     "within": 1.0,
+     "group": 1,
+     "within_random": 0.3333333333333333,
+     "gap": 0.08699999999999997,
+     "band": "lech"
+    }
+   },
+   "placement": 2
+  }
+ ],
+ "summaries": {
+  "dev": {
+   "all": {
+    "n_screens": 27,
+    "n_games": 9,
+    "random": {
+     "top1": {
+      "n": 27,
+      "sum": 9.0,
+      "rate": 0.3333333333333333,
+      "ci_low": 0.18643261498715644,
+      "ci_high": 0.5217523949267991
+     },
+     "last": {
+      "n": 27,
+      "sum": 9.0,
+      "rate": 0.3333333333333333,
+      "ci_low": 0.18643261498715644,
+      "ci_high": 0.5217523949267991
+     },
+     "rank": {
+      "n": 27,
+      "mean": 2.0
+     }
+    },
+    "tier": {
+     "top1": {
+      "n": 27,
+      "sum": 11.0,
+      "rate": 0.4074074074074074,
+      "ci_low": 0.24514757074395552,
+      "ci_high": 0.592732990319353
+     },
+     "last": {
+      "n": 27,
+      "sum": 5.5,
+      "rate": 0.2037037037037037,
+      "ci_low": 0.09375564277010678,
+      "ci_high": 0.38746215263248107
+     },
+     "rank": {
+      "n": 27,
+      "mean": 1.7962962962962963
+     }
+    },
+    "off": {
+     "top1": {
+      "n": 27,
+      "sum": 11.5,
+      "rate": 0.42592592592592593,
+      "ci_low": 0.260393955662461,
+      "ci_high": 0.6099104931881858
+     },
+     "last": {
+      "n": 27,
+      "sum": 6.5,
+      "rate": 0.24074074074074073,
+      "ci_low": 0.11872944142842914,
+      "ci_high": 0.42733612954883526
+     },
+     "rank": {
+      "n": 27,
+      "mean": 1.8148148148148149
+     },
+     "within": {
+      "n": 27,
+      "sum": 19.0,
+      "rate": 0.7037037037037037,
+      "ci_low": 0.5151931703585185,
+      "ci_high": 0.8414695953022023
+     },
+     "within_random": {
+      "n": 27,
+      "mean": 0.5432098765432098
+     },
+     "group": {
+      "n": 27,
+      "mean": 1.6296296296296295
+     },
+     "bands": {
+      "sat_nut": {
+       "n": 13,
+       "sum": 3.5,
+       "rate": 0.2692307692307692,
+       "ci_low": 0.10358521010328689,
+       "ci_high": 0.5401511155986507
+      },
+      "lech": {
+       "n": 13,
+       "sum": 7.0,
+       "rate": 0.5384615384615384,
+       "ci_low": 0.29143795714506004,
+       "ci_high": 0.7679393219046169
+      },
+      "xa": {
+       "n": 1,
+       "sum": 1.0,
+       "rate": 1.0,
+       "ci_low": 0.20654931437723745,
+       "ci_high": 1.0
+      }
+     }
+    },
+    "on": {
+     "top1": {
+      "n": 27,
+      "sum": 18.0,
+      "rate": 0.6666666666666666,
+      "ci_low": 0.47824760507320074,
+      "ci_high": 0.8135673850128435
+     },
+     "last": {
+      "n": 27,
+      "sum": 3.0,
+      "rate": 0.1111111111111111,
+      "ci_low": 0.038520348283098374,
+      "ci_high": 0.2805780081827982
+     },
+     "rank": {
+      "n": 27,
+      "mean": 1.4444444444444444
+     },
+     "within": {
+      "n": 27,
+      "sum": 21.0,
+      "rate": 0.7777777777777778,
+      "ci_low": 0.5924307113336742,
+      "ci_high": 0.8939276054763996
+     },
+     "within_random": {
+      "n": 27,
+      "mean": 0.41975308641975306
+     },
+     "group": {
+      "n": 27,
+      "mean": 1.2592592592592593
+     },
+     "bands": {
+      "sat_nut": {
+       "n": 7,
+       "sum": 3.0,
+       "rate": 0.42857142857142855,
+       "ci_low": 0.15821985525146975,
+       "ci_high": 0.7495416354723428
+      },
+      "lech": {
+       "n": 15,
+       "sum": 11.0,
+       "rate": 0.7333333333333333,
+       "ci_low": 0.4804956594401943,
+       "ci_high": 0.8910254667430761
+      },
+      "xa": {
+       "n": 5,
+       "sum": 4.0,
+       "rate": 0.8,
+       "ci_low": 0.37553462976252533,
+       "ci_high": 0.9637758913675698
+      }
+     }
+    }
+   },
+   "2-1": {
+    "n_screens": 9,
+    "n_games": 9,
+    "random": {
+     "top1": {
+      "n": 9,
+      "sum": 3.0,
+      "rate": 0.3333333333333333,
+      "ci_low": 0.1205838183869109,
+      "ci_high": 0.6457978644196036
+     },
+     "last": {
+      "n": 9,
+      "sum": 3.0,
+      "rate": 0.3333333333333333,
+      "ci_low": 0.1205838183869109,
+      "ci_high": 0.6457978644196036
+     },
+     "rank": {
+      "n": 9,
+      "mean": 2.0
+     }
+    },
+    "tier": {
+     "top1": {
+      "n": 9,
+      "sum": 2.8333333333333335,
+      "rate": 0.3148148148148148,
+      "ci_low": 0.11021902915157655,
+      "ci_high": 0.6302050628556621
+     },
+     "last": {
+      "n": 9,
+      "sum": 2.3333333333333335,
+      "rate": 0.2592592592592593,
+      "ci_low": 0.08100512130763071,
+      "ci_high": 0.5815461983017794
+     },
+     "rank": {
+      "n": 9,
+      "mean": 1.9444444444444444
+     }
+    },
+    "off": {
+     "top1": {
+      "n": 9,
+      "sum": 2.5,
+      "rate": 0.2777777777777778,
+      "ci_low": 0.09041825651928465,
+      "ci_high": 0.5980906538894015
+     },
+     "last": {
+      "n": 9,
+      "sum": 3.0,
+      "rate": 0.3333333333333333,
+      "ci_low": 0.1205838183869109,
+      "ci_high": 0.6457978644196036
+     },
+     "rank": {
+      "n": 9,
+      "mean": 2.0555555555555554
+     },
+     "within": {
+      "n": 9,
+      "sum": 5.0,
+      "rate": 0.5555555555555556,
+      "ci_low": 0.26665129349549305,
+      "ci_high": 0.8112214789023355
+     },
+     "within_random": {
+      "n": 9,
+      "mean": 0.5925925925925926
+     },
+     "group": {
+      "n": 9,
+      "mean": 1.7777777777777777
+     },
+     "bands": {
+      "sat_nut": {
+       "n": 6,
+       "sum": 1.5,
+       "rate": 0.25,
+       "ci_low": 0.05998970468842124,
+       "ci_high": 0.6351774392626615
+      },
+      "lech": {
+       "n": 3,
+       "sum": 1.0,
+       "rate": 0.3333333333333333,
+       "ci_low": 0.06149194472039621,
+       "ci_high": 0.7923403991979522
+      },
+      "xa": {
+       "n": 0,
+       "sum": 0.0,
+       "rate": NaN,
+       "ci_low": NaN,
+       "ci_high": NaN
+      }
+     }
+    },
+    "on": {
+     "top1": {
+      "n": 9,
+      "sum": 4.0,
+      "rate": 0.4444444444444444,
+      "ci_low": 0.18877852109766452,
+      "ci_high": 0.733348706504507
+     },
+     "last": {
+      "n": 9,
+      "sum": 2.0,
+      "rate": 0.2222222222222222,
+      "ci_low": 0.06322510711784671,
+      "ci_high": 0.5474110308930111
+     },
+     "rank": {
+      "n": 9,
+      "mean": 1.7777777777777777
+     },
+     "within": {
+      "n": 9,
+      "sum": 5.0,
+      "rate": 0.5555555555555556,
+      "ci_low": 0.26665129349549305,
+      "ci_high": 0.8112214789023355
+     },
+     "within_random": {
+      "n": 9,
+      "mean": 0.4444444444444444
+     },
+     "group": {
+      "n": 9,
+      "mean": 1.3333333333333333
+     },
+     "bands": {
+      "sat_nut": {
+       "n": 3,
+       "sum": 1.0,
+       "rate": 0.3333333333333333,
+       "ci_low": 0.06149194472039621,
+       "ci_high": 0.7923403991979522
+      },
+      "lech": {
+       "n": 5,
+       "sum": 3.0,
+       "rate": 0.6,
+       "ci_low": 0.2307242812760128,
+       "ci_high": 0.882379225767352
+      },
+      "xa": {
+       "n": 1,
+       "sum": 0.0,
+       "rate": 0.0,
+       "ci_low": 0.0,
+       "ci_high": 0.7934506856227626
+      }
+     }
+    }
+   },
+   "3-2": {
+    "n_screens": 9,
+    "n_games": 9,
+    "random": {
+     "top1": {
+      "n": 9,
+      "sum": 3.0,
+      "rate": 0.3333333333333333,
+      "ci_low": 0.1205838183869109,
+      "ci_high": 0.6457978644196036
+     },
+     "last": {
+      "n": 9,
+      "sum": 3.0,
+      "rate": 0.3333333333333333,
+      "ci_low": 0.1205838183869109,
+      "ci_high": 0.6457978644196036
+     },
+     "rank": {
+      "n": 9,
+      "mean": 2.0
+     }
+    },
+    "tier": {
+     "top1": {
+      "n": 9,
+      "sum": 3.8333333333333335,
+      "rate": 0.42592592592592593,
+      "ci_low": 0.1767255009310566,
+      "ci_high": 0.7194441358718389
+     },
+     "last": {
+      "n": 9,
+      "sum": 1.3333333333333333,
+      "rate": 0.14814814814814814,
+      "ci_low": 0.032426084739851146,
+      "ci_high": 0.47437969007390207
+     },
+     "rank": {
+      "n": 9,
+      "mean": 1.7222222222222223
+     }
+    },
+    "off": {
+     "top1": {
+      "n": 9,
+      "sum": 6.0,
+      "rate": 0.6666666666666666,
+      "ci_low": 0.3542021355803963,
+      "ci_high": 0.879416181613089
+     },
+     "last": {
+      "n": 9,
+      "sum": 0.0,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.2991450484195441
+     },
+     "rank": {
+      "n": 9,
+      "mean": 1.3333333333333333
+     },
+     "within": {
+      "n": 9,
+      "sum": 7.0,
+      "rate": 0.7777777777777778,
+      "ci_low": 0.45258896910698887,
+      "ci_high": 0.9367748928821533
+     },
+     "within_random": {
+      "n": 9,
+      "mean": 0.4074074074074074
+     },
+     "group": {
+      "n": 9,
+      "mean": 1.2222222222222223
+     },
+     "bands": {
+      "sat_nut": {
+       "n": 2,
+       "sum": 1.0,
+       "rate": 0.5,
+       "ci_low": 0.09453120573423074,
+       "ci_high": 0.9054687942657693
+      },
+      "lech": {
+       "n": 7,
+       "sum": 5.0,
+       "rate": 0.7142857142857143,
+       "ci_low": 0.35893445183261935,
+       "ci_high": 0.9177810759959433
+      },
+      "xa": {
+       "n": 0,
+       "sum": 0.0,
+       "rate": NaN,
+       "ci_low": NaN,
+       "ci_high": NaN
+      }
+     }
+    },
+    "on": {
+     "top1": {
+      "n": 9,
+      "sum": 6.5,
+      "rate": 0.7222222222222222,
+      "ci_low": 0.40190934611059836,
+      "ci_high": 0.9095817434807153
+     },
+     "last": {
+      "n": 9,
+      "sum": 0.0,
+      "rate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.2991450484195441
+     },
+     "rank": {
+      "n": 9,
+      "mean": 1.2777777777777777
+     },
+     "within": {
+      "n": 9,
+      "sum": 8.0,
+      "rate": 0.8888888888888888,
+      "ci_low": 0.5650002944233439,
+      "ci_high": 0.9801091123614551
+     },
+     "within_random": {
+      "n": 9,
+      "mean": 0.4444444444444444
+     },
+     "group": {
+      "n": 9,
+      "mean": 1.3333333333333333
+     },
+     "bands": {
+      "sat_nut": {
+       "n": 3,
+       "sum": 1.5,
+       "rate": 0.5,
+       "ci_low": 0.1253344719102632,
+       "ci_high": 0.8746655280897369
+      },
+      "lech": {
+       "n": 4,
+       "sum": 3.0,
+       "rate": 0.75,
+       "ci_low": 0.30064184258240184,
+       "ci_high": 0.9544127391902995
+      },
+      "xa": {
+       "n": 2,
+       "sum": 2.0,
+       "rate": 1.0,
+       "ci_low": 0.34238022750665303,
+       "ci_high": 1.0
+      }
+     }
+    }
+   },
+   "4-2": {
+    "n_screens": 9,
+    "n_games": 9,
+    "random": {
+     "top1": {
+      "n": 9,
+      "sum": 3.0,
+      "rate": 0.3333333333333333,
+      "ci_low": 0.1205838183869109,
+      "ci_high": 0.6457978644196036
+     },
+     "last": {
+      "n": 9,
+      "sum": 3.0,
+      "rate": 0.3333333333333333,
+      "ci_low": 0.1205838183869109,
+      "ci_high": 0.6457978644196036
+     },
+     "rank": {
+      "n": 9,
+      "mean": 2.0
+     }
+    },
+    "tier": {
+     "top1": {
+      "n": 9,
+      "sum": 4.333333333333333,
+      "rate": 0.48148148148148145,
+      "ci_low": 0.21368192243997525,
+      "ci_high": 0.7603604867607485
+     },
+     "last": {
+      "n": 9,
+      "sum": 1.8333333333333333,
+      "rate": 0.2037037037037037,
+      "ci_low": 0.05489425833982681,
+      "ci_high": 0.529784288871755
+     },
+     "rank": {
+      "n": 9,
+      "mean": 1.7222222222222223
+     }
+    },
+    "off": {
+     "top1": {
+      "n": 9,
+      "sum": 3.0,
+      "rate": 0.3333333333333333,
+      "ci_low": 0.1205838183869109,
+      "ci_high": 0.6457978644196036
+     },
+     "last": {
+      "n": 9,
+      "sum": 3.5,
+      "rate": 0.3888888888888889,
+      "ci_low": 0.15343055750857948,
+      "ci_high": 0.6908238976957636
+     },
+     "rank": {
+      "n": 9,
+      "mean": 2.0555555555555554
+     },
+     "within": {
+      "n": 9,
+      "sum": 7.0,
+      "rate": 0.7777777777777778,
+      "ci_low": 0.45258896910698887,
+      "ci_high": 0.9367748928821533
+     },
+     "within_random": {
+      "n": 9,
+      "mean": 0.6296296296296295
+     },
+     "group": {
+      "n": 9,
+      "mean": 1.8888888888888888
+     },
+     "bands": {
+      "sat_nut": {
+       "n": 5,
+       "sum": 1.0,
+       "rate": 0.2,
+       "ci_low": 0.03622410863243014,
+       "ci_high": 0.6244653702374747
+      },
+      "lech": {
+       "n": 3,
+       "sum": 1.0,
+       "rate": 0.3333333333333333,
+       "ci_low": 0.06149194472039621,
+       "ci_high": 0.7923403991979522
+      },
+      "xa": {
+       "n": 1,
+       "sum": 1.0,
+       "rate": 1.0,
+       "ci_low": 0.20654931437723745,
+       "ci_high": 1.0
+      }
+     }
+    },
+    "on": {
+     "top1": {
+      "n": 9,
+      "sum": 7.5,
+      "rate": 0.8333333333333334,
+      "ci_low": 0.5067020158060058,
+      "ci_high": 0.9605346185809651
+     },
+     "last": {
+      "n": 9,
+      "sum": 1.0,
+      "rate": 0.1111111111111111,
+      "ci_low": 0.019890887638544907,
+      "ci_high": 0.434999705576656
+     },
+     "rank": {
+      "n": 9,
+      "mean": 1.2777777777777777
+     },
+     "within": {
+      "n": 9,
+      "sum": 8.0,
+      "rate": 0.8888888888888888,
+      "ci_low": 0.5650002944233439,
+      "ci_high": 0.9801091123614551
+     },
+     "within_random": {
+      "n": 9,
+      "mean": 0.37037037037037035
+     },
+     "group": {
+      "n": 9,
+      "mean": 1.1111111111111112
+     },
+     "bands": {
+      "sat_nut": {
+       "n": 1,
+       "sum": 0.5,
+       "rate": 0.5,
+       "ci_low": 0.05462075552885198,
+       "ci_high": 0.945379244471148
+      },
+      "lech": {
+       "n": 6,
+       "sum": 5.0,
+       "rate": 0.8333333333333334,
+       "ci_low": 0.43649717781352987,
+       "ci_high": 0.9699466302516935
+      },
+      "xa": {
+       "n": 2,
+       "sum": 2.0,
+       "rate": 1.0,
+       "ci_low": 0.34238022750665303,
+       "ci_high": 1.0
+      }
+     }
+    }
+   },
+   "paired": [
+    {
+     "a": "on",
+     "b": "tier",
+     "n": 27,
+     "wins": 12,
+     "losses": 3,
+     "same": 12,
+     "p_two_sided": 0.03515625
+    },
+    {
+     "a": "on",
+     "b": "off",
+     "n": 27,
+     "wins": 9,
+     "losses": 1,
+     "same": 17,
+     "p_two_sided": 0.021484375
+    },
+    {
+     "a": "off",
+     "b": "tier",
+     "n": 27,
+     "wins": 7,
+     "losses": 9,
+     "same": 11,
+     "p_two_sided": 0.803619384765625
+    }
+   ],
+   "bottom_on": [
+    {
+     "video": "minh_02",
+     "group": "dev",
+     "stage": "4-2",
+     "picked": "DA_ChampDeliveryPlusPlus",
+     "top": "DA_ItemGrabBag",
+     "credit": 1.0
+    },
+    {
+     "video": "minh_07",
+     "group": "dev",
+     "stage": "2-1",
+     "picked": "DA_18_FloraFatalisAugment",
+     "top": "DA_Slammin",
+     "credit": 1.0
+    },
+    {
+     "video": "minh_08",
+     "group": "dev",
+     "stage": "2-1",
+     "picked": "DA_BodyguardTraining",
+     "top": "DA_TradeSector",
+     "credit": 1.0
+    }
+   ]
+  }
+ }
+}
