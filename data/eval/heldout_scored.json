@@ -1,0 +1,51 @@
+{
+ "scored": true,
+ "videos": [
+  "chien_01",
+  "dat_02",
+  "dat_03",
+  "dat_04",
+  "dat_05",
+  "maris_01",
+  "maris_02",
+  "maris_03",
+  "maris_04",
+  "maris_05",
+  "maris_06",
+  "maris_07",
+  "maris_08",
+  "minh_09",
+  "minh_10",
+  "minh_11",
+  "minh_12",
+  "minh_13",
+  "minh_14"
+ ],
+ "runs": [
+  {
+   "created_utc": "2026-12-23T04:18:20+00:00",
+   "run_file": "D:\\workspace\\TFT_Agent\\data\\eval\\runs\\advice_20261223T041820Z.json",
+   "videos": [
+    "chien_01",
+    "dat_02",
+    "dat_03",
+    "dat_04",
+    "dat_05",
+    "maris_01",
+    "maris_02",
+    "maris_03",
+    "maris_04",
+    "maris_05",
+    "maris_06",
+    "maris_07",
+    "maris_08",
+    "minh_09",
+    "minh_10",
+    "minh_11",
+    "minh_12",
+    "minh_13",
+    "minh_14"
+   ]
+  }
+ ]
+}
