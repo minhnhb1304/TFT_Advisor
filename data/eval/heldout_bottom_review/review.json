@@ -1,0 +1,112 @@
+{
+ "meta": {
+  "pack": "data/eval/heldout_bottom_review/pack.json",
+  "verdicts": {
+   "system": "Gợi ý hệ thống hợp lý hơn",
+   "equal": "Hai lựa chọn ngang nhau",
+   "player": "Lựa chọn người chơi tốt hơn rõ",
+   "bad_label": "Nhãn sai (plan/picked)"
+  },
+  "tags": {
+   "item_bias": "thiên lõi trang bị",
+   "no_utility": "bỏ lõi tiện ích",
+   "random_reward": "lõi thưởng ngẫu nhiên",
+   "wrong_plan": "sai hướng/plan",
+   "board_info": "thiếu thông tin bàn cờ",
+   "tier_skew": "tier list lệch",
+   "other": "khác"
+  }
+ },
+ "reviews": {
+  "minh_10@2-1": {
+   "verdict": "system",
+   "tags": [
+    "personal_route"
+   ],
+   "note": "",
+   "updated_utc": "2026-12-24T13:33:07+00:00"
+  },
+  "dat_04@3-2": {
+   "verdict": "system",
+   "tags": [
+    "comp_conditional"
+   ],
+   "note": "",
+   "updated_utc": "2026-12-24T13:33:18+00:00"
+  },
+  "maris_01@3-2": {
+   "verdict": "system",
+   "tags": [
+    "personal_route"
+   ],
+   "note": "",
+   "updated_utc": "2026-12-24T13:33:40+00:00"
+  },
+  "maris_03@3-2": {
+   "verdict": "player",
+   "tags": [],
+   "note": "",
+   "updated_utc": "2026-12-24T13:36:13+00:00"
+  },
+  "maris_05@2-1": {
+   "verdict": "player",
+   "tags": [
+    "random_reward"
+   ],
+   "note": "",
+   "updated_utc": "2026-12-24T14:03:35+00:00"
+  },
+  "maris_06@3-2": {
+   "verdict": "player",
+   "tags": [],
+   "note": "",
+   "updated_utc": "2026-12-24T14:04:44+00:00"
+  },
+  "maris_06@4-2": {
+   "verdict": "system",
+   "tags": [
+    "personal_route"
+   ],
+   "note": "lựa chọn mạo hiểm và rủi ro cao, trong khi hệ thống gợi ý 1 lõi chuẩn và an toàn",
+   "updated_utc": "2026-12-24T14:19:52+00:00"
+  },
+  "maris_07@4-2": {
+   "verdict": "player",
+   "tags": [
+    "item_bias"
+   ],
+   "note": "",
+   "updated_utc": "2026-12-24T14:21:50+00:00"
+  },
+  "minh_11@4-2": {
+   "verdict": "personal",
+   "tags": [
+    "personal_route"
+   ],
+   "note": "",
+   "updated_utc": "2026-12-24T14:29:48+00:00"
+  },
+  "minh_12@2-1": {
+   "verdict": "personal",
+   "tags": [
+    "personal_route"
+   ],
+   "note": "",
+   "updated_utc": "2026-12-24T14:30:58+00:00"
+  },
+  "minh_12@4-2": {
+   "verdict": "player",
+   "tags": [
+    "comp_conditional"
+   ],
+   "note": "",
+   "updated_utc": "2026-12-24T14:32:11+00:00"
+  },
+  "maris_03@2-1": {
+   "verdict": "equal",
+   "tags": [],
+   "note": "",
+   "updated_utc": "2026-12-24T14:42:12+00:00"
+  }
+ }
+}

@@ -77,6 +77,8 @@ data/live_logs/
 
 # Anh khung cho nhan do (tai tao duoc bang scripts/review_item_labels.py build)
 data/eval/items/frames/
+# Khung VOD giai cho trang duyet man xep bet (chua xin phep; tai tao bang scripts/heldout_bottom_pack.py)
+data/eval/heldout_bottom_review/frames/
 data/eval/level_timeline_cache/
 
 # Test trinh duyet admin hub (tests/js): npm install tai cho
