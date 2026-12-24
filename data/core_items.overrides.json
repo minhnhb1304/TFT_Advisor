@@ -560,7 +560,7 @@
      ]
     }
    ],
-   "damage": "AP",
+   "damage": "adaptive",
    "verified": true
   },
   "DA_KogMaw18_AD": {

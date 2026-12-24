@@ -116,6 +116,7 @@ core_off_damage_mild damage,plan neg
 core_missing_piece item pos
 core_main_carry_needs item pos
 core_no_piece item neu
+core_no_completed item neu
 off_plan plan neg
 combo_pair - pos L
 combo_conflict - neg L

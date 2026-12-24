@@ -46,6 +46,110 @@
     "minh_13",
     "minh_14"
    ]
+  },
+  {
+   "created_utc": "2026-12-24T14:37:05+00:00",
+   "run_file": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\claude\\D--workspace-TFT-Agent\\bd8fcf87-cc32-43bb-8c8a-9c62994a2f04\\scratchpad\\runs_cf0_ho\\advice_20261224T143705Z.json",
+   "videos": [
+    "chien_01",
+    "dat_02",
+    "dat_03",
+    "dat_04",
+    "dat_05",
+    "maris_01",
+    "maris_02",
+    "maris_03",
+    "maris_04",
+    "maris_05",
+    "maris_06",
+    "maris_07",
+    "maris_08",
+    "minh_09",
+    "minh_10",
+    "minh_11",
+    "minh_12",
+    "minh_13",
+    "minh_14"
+   ],
+   "note": "BIEN THE SAU CHAM 2026-12-24 (CoreFit trung lap khi chua ghep mon nao) - KHONG phai lan cham chinh; so chinh = advice_20261223T041820Z.json; script: local_docs/phan-tich-heldout/bien-the-corefit/"
+  },
+  {
+   "created_utc": "2026-12-24T14:49:59+00:00",
+   "run_file": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\claude\\D--workspace-TFT-Agent\\bd8fcf87-cc32-43bb-8c8a-9c62994a2f04\\scratchpad\\runs_both_ho\\advice_20261224T144959Z.json",
+   "videos": [
+    "chien_01",
+    "dat_02",
+    "dat_03",
+    "dat_04",
+    "dat_05",
+    "maris_01",
+    "maris_02",
+    "maris_03",
+    "maris_04",
+    "maris_05",
+    "maris_06",
+    "maris_07",
+    "maris_08",
+    "minh_09",
+    "minh_10",
+    "minh_11",
+    "minh_12",
+    "minh_13",
+    "minh_14"
+   ],
+   "note": "BIEN THE SAU CHAM 2026-12-24 (CoreFit trung lap khi chua ghep + tuong thich ung lay AD/AP theo do dang cam) - KHONG phai lan cham chinh; so chinh = advice_20261223T041820Z.json; script: local_docs/phan-tich-heldout/bien-the-corefit/"
+  },
+  {
+   "created_utc": "2026-12-24T14:55:28+00:00",
+   "run_file": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\claude\\D--workspace-TFT-Agent\\bd8fcf87-cc32-43bb-8c8a-9c62994a2f04\\scratchpad\\runs_off_ho\\advice_20261224T145528Z.json",
+   "videos": [
+    "chien_01",
+    "dat_02",
+    "dat_03",
+    "dat_04",
+    "dat_05",
+    "maris_01",
+    "maris_02",
+    "maris_03",
+    "maris_04",
+    "maris_05",
+    "maris_06",
+    "maris_07",
+    "maris_08",
+    "minh_09",
+    "minh_10",
+    "minh_11",
+    "minh_12",
+    "minh_13",
+    "minh_14"
+   ],
+   "note": "BIEN THE SAU CHAM 2026-12-24 (tat han CoreFit) - KHONG phai lan cham chinh; so chinh = advice_20261223T041820Z.json; script: local_docs/phan-tich-heldout/bien-the-corefit/"
+  },
+  {
+   "created_utc": "2026-12-24T15:24:04+00:00",
+   "run_file": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\claude\\D--workspace-TFT-Agent\\bd8fcf87-cc32-43bb-8c8a-9c62994a2f04\\scratchpad\\runs_fix_ho\\advice_20261224T152404Z.json",
+   "videos": [
+    "chien_01",
+    "dat_02",
+    "dat_03",
+    "dat_04",
+    "dat_05",
+    "maris_01",
+    "maris_02",
+    "maris_03",
+    "maris_04",
+    "maris_05",
+    "maris_06",
+    "maris_07",
+    "maris_08",
+    "minh_09",
+    "minh_10",
+    "minh_11",
+    "minh_12",
+    "minh_13",
+    "minh_14"
+   ],
+   "note": "BIEN THE SAU CHAM 2026-12-24 (BAN SUA CHINH THUC (1)+(2) trong core_fit.py - kiem khop bien the gop, diem lech 0) - KHONG phai lan cham chinh; so chinh = advice_20261223T041820Z.json; script: local_docs/phan-tich-heldout/bien-the-corefit/"
   }
  ]
 }

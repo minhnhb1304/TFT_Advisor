@@ -7,8 +7,11 @@ Giong PlanFit, thanh phan nay KHONG nam trong `AugmentAdvisor.scorers`: `rank()`
 `weight * bonus`. Chi cong THUONG nen khong tinh trung phan san cua ItemFit.
 
   ung_vien(huong) = comp TFT Academy co style khop huong, giu nhom co nhieu mon
-                    DA GHEP dang cam nhat; chua ghep mon nao -> moi comp cua huong;
-                    khong comp nao khop mon nao -> lui ve tuong theo gia (ghi `fallback`).
+                    DA GHEP dang cam nhat; khong comp nao khop mon nao -> lui ve tuong
+                    theo gia (ghi `fallback`). Carry Thich Ung (`adaptive`) lay AD/AP theo
+                    manh cua do da ghep dang cam, khong theo do trong comp mau.
+  chua ghep mon nao -> trung lap: chua biet doi hinh, trung binh moi comp cua huong
+                    chi la thuong theo phe dong (held-out 2026-12-24: maris_06 3-2).
   thuong(manh m)  = trung binh tren ung vien: weight bo core neu m con thieu de ghep bo do.
   chap loi        = moi ung vien cung mot loai sat thuong (AD/AP) va loi co carry_type
                     nguoc lai -> diem huong nay con `off_damage_factor` (mac dinh 15%).
@@ -17,7 +20,7 @@ Giong PlanFit, thanh phan nay KHONG nam trong `AugmentAdvisor.scorers`: `rank()`
 from __future__ import annotations
 
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from ...game_state.models import GameState
@@ -25,12 +28,13 @@ from ...knowledge import vi_names
 from ...knowledge.augment_features import CHOSEN_COMPONENT_GRANTS, GRANT_KIND, AugmentFeature
 from ...knowledge.core_items import Comp, CoreSet, CoreTable, short_name
 from ..ideas import part as idea      # `part` la ten bien cuc bo o day (manh trang bi)
-from .board_fit import DAMAGE_WORDS, component_key
+from .board_fit import COMPONENT_CARRY_TYPE, DAMAGE_WORDS, component_key
 from .types import ComponentScore, ScoringConfig, clamp01, neutral
 
 NAME = "core_fit"
 ANY_GRANTS = {k for k, kind in GRANT_KIND.items() if kind == "component"}
 DAMAGE_TYPES = ("AD", "AP")
+ADAPTIVE = "adaptive"
 
 
 @dataclass(frozen=True)
@@ -94,6 +98,14 @@ class CoreFit:
     def held_completed(self, state: GameState) -> list[str]:
         return [i for i in state.completed_items if self.table.is_completed(i)]
 
+    def held_damage(self, state: GameState) -> str | None:
+        """AD/AP theo manh cua do da ghep dang cam (cho carry Thich Ung); bang phieu -> None."""
+        votes = Counter(COMPONENT_CARRY_TYPE.get(component_key(c))
+                        for c in self.table.components_of(self.held_completed(state)).elements())
+        if votes["AD"] == votes["AP"]:
+            return None
+        return "AD" if votes["AD"] > votes["AP"] else "AP"
+
     def candidates(self, state: GameState, plan_key: str) -> Candidates:
         comps = [c for c in self.table.comps
                  if c.plan == plan_key and (c.public or not self.settings.public_only)]
@@ -103,7 +115,10 @@ class CoreFit:
         matched = {c.slug: sum((held & c.items).values()) for c in comps}
         best = max(matched.values())
         if best > 0:
-            return Candidates(tuple(c for c in comps if matched[c.slug] == best), matched=best)
+            dmg = self.held_damage(state)
+            picked = tuple(replace(c, damage=dmg) if self.table.damage(c.carry) == ADAPTIVE else c
+                           for c in comps if matched[c.slug] == best)
+            return Candidates(picked, matched=best)
         costs = self.settings.plan_costs.get(plan_key, ())
         pseudo = tuple(
             Comp(f"core:{api}", short_name(api), plan_key, True, api, self.table.damage(api),
@@ -166,6 +181,10 @@ class CoreFit:
         if not state.completed_items and not state.item_components:
             # Chua doc duoc do nao: khong biet carry thieu gi, khong phat.
             return neutral(NAME, idea("items_unread", "Chưa đọc được trang bị"), plan=plan_key, bonus=0.0)
+        if not self.held_completed(state):
+            # Chua ghep mon nao: khong loc duoc comp, khong biet carry thieu gi -> khong thuong.
+            return neutral(NAME, idea("core_no_completed", "Chưa ghép món nào, chưa biết đội hình"),
+                           plan=plan_key, bonus=0.0)
 
         cands = self.candidates(state, plan_key)
         detail: dict[str, Any] = {

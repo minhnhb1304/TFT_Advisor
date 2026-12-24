@@ -3,7 +3,7 @@
   "source": "tftacademy (data/tftacademy_guides.json) + cdragon en_us",
   "patch": "18.6",
   "guides_fetched_at": "2026-11-17T16:58:25+00:00",
-  "built_at": "2026-11-18T04:17:57+00:00",
+  "built_at": "2026-12-24T15:02:49+00:00",
   "pair": 0.6,
   "min_support": 2
  },
@@ -851,7 +851,7 @@
    ]
   },
   "DA_18_Akali_AD": {
-   "damage": "AP",
+   "damage": "adaptive",
    "cost": 1,
    "carry": [
     {

@@ -157,8 +157,8 @@ def feat(api, grants=(), carry_type="none") -> AugmentFeature:
 
 
 def test_bonus_only_for_missing_core_component():
-    fit = CoreFit(table(comp("a", "reroll", "X", "AD", [GUINSOO]), champions=CHAMPS), SETTINGS)
-    state = GameState(stage="2-1", item_components=["DA_Component_RecurveBow"])
+    fit = CoreFit(table(comp("a", "reroll", "X", "AD", [GUINSOO, IE]), champions=CHAMPS), SETTINGS)
+    state = GameState(stage="2-1", completed_items=[IE], item_components=["DA_Component_RecurveBow"])
     rod = fit(feat("ROD", ["NeedlesslyLargeRod"]), state=state, plan_key="reroll", api_name="ROD") \
         if False else fit("ROD", feat("ROD", ["NeedlesslyLargeRod"]), state, "reroll")
     sword = fit("SW", feat("SW", ["BFSword"]), state, "reroll")
@@ -170,6 +170,27 @@ def test_bonus_only_for_missing_core_component():
     assert anyc.detail["bonus"] == rod.detail["bonus"]
     assert anvil.detail["bonus"] == 1.0  # da toi tran: lo ren khong vuot 1
     assert done.detail["bonus"] == 0.0
+
+
+def test_nothing_completed_is_neutral():
+    """Chua ghep mon nao: khong loc duoc comp -> khong thuong theo phe dong (held-out maris_06 3-2)."""
+    t = table(comp("a", "fast8", "Y", "AP", [GUINSOO]), comp("b", "fast8", "Y", "AP", [GUINSOO]),
+              comp("c", "fast8", "X", "AD", [IE]), champions=CHAMPS)
+    state = GameState(stage="3-2", item_components=["DA_Component_BFSword", "DA_Component_RecurveBow"])
+    tear = CoreFit(t, SETTINGS)("TEAR", feat("TEAR", ["TearOfTheGoddess"]), state, "fast8")
+    assert tear.is_neutral and tear.detail["bonus"] == 0.0
+
+
+def test_adaptive_carry_takes_damage_from_held_items():
+    """Carry Thich Ung: AD/AP theo do da ghep dang cam, khong theo comp mau (maris_07 4-2)."""
+    champs = {**CHAMPS, "A": {"carry": [{"items": [GUINSOO], "weight": 1.0}], "damage": "adaptive", "cost": 1}}
+    t = table(comp("akali", "reroll", "A", "AP", [IE, KRAKEN]), comp("ww", "reroll", "X", "AD", [IE, KRAKEN]),
+              champions=champs)
+    fit = CoreFit(t, SETTINGS)
+    ad = fit.candidates(GameState(completed_items=[IE, KRAKEN]), "reroll")
+    assert {c.damage for c in ad.comps} == {"AD"} and ad.damage == "AD"
+    rod = fit("ROD", feat("ROD", carry_type="AP"), GameState(completed_items=[IE, KRAKEN]), "reroll")
+    assert rod.detail["off_damage"] and rod.score == 0.0
 
 
 def test_completed_items_narrow_candidates_and_fallback():
@@ -284,10 +305,11 @@ def test_without_core_table_rank_by_plan_is_unchanged(advisor):
 
 def test_anvil_is_slightly_more_than_any_component():
     """Mot nua ung vien can Gay -> manh bat ky 0,5; lo ren nhinh hon mot chut."""
-    t = table(comp("a", "reroll", "X", "AD", [GUINSOO]), comp("b", "reroll", "Z", "AP", [IE]))
+    t = table(comp("a", "reroll", "X", "AD", [GUINSOO, KRAKEN]), comp("b", "reroll", "Z", "AP", [IE, KRAKEN]))
     fit = CoreFit(t, SETTINGS)
-    state = GameState(stage="2-1", item_components=["DA_Component_RecurveBow", "DA_Component_BFSword",
-                                                    "DA_Component_SparringGloves"])
+    state = GameState(stage="2-1", completed_items=[KRAKEN],
+                      item_components=["DA_Component_RecurveBow", "DA_Component_BFSword",
+                                       "DA_Component_SparringGloves"])
     anyc = fit("ANY", feat("ANY", ["AnyComponent"]), state, "reroll")
     anvil = fit("ANV", feat("ANV", ["Anvil"]), state, "reroll")
     assert anyc.detail["bonus"] == 0.5

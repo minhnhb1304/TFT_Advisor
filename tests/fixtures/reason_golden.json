@@ -689,10 +689,10 @@
       ]
      },
      "fast9": {
-      "action": "CHỌN",
-      "slot": 2,
-      "edge": "Gần ngang Đam Mê Gậy — tùy đội hình",
-      "note": "Chọn ô 3 (Gói Trang Bị Bất Ngờ): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ bậc theo TFT Academy] Đổi thêm làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, trừ bản +/++ hay I/II/III.",
+      "action": "ĐỔI",
+      "slot": 0,
+      "edge": "Đam Mê Gậy gần ngang Gói Trang Bị Bất Ngờ — tùy đội hình",
+      "note": "Đổi ô 1 (Khảm Bảo Thạch II): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Đam Mê Gậy). [⚠ bậc theo TFT Academy]",
       "cards": [
        {
         "slot": 0,
@@ -705,27 +705,27 @@
         "slot": 1,
         "name": "Đam Mê Gậy",
         "reasons": [
-         "Lõi cho Gậy Quá Khổ, đúng món còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ",
          "Fast 9 nên có ít nhất 1 lõi kinh tế, lõi này không cho vàng",
-         "Tặng Gậy Quá Khổ, đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
+         "Tặng Gậy Quá Khổ, đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)",
+         "Bậc S theo chuyên gia"
         ]
        },
        {
         "slot": 2,
         "name": "Gói Trang Bị Bất Ngờ",
         "reasons": [
-         "Lõi cho chọn Gậy Quá Khổ, đúng món còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ",
          "Hợp Fast 9: lõi cho vàng",
-         "Chưa có lõi kinh tế, 4-2 sẽ ít lõi kinh tế để bù"
+         "Chưa có lõi kinh tế, 4-2 sẽ ít lõi kinh tế để bù",
+         "Tặng Búa Rèn Tạo Tác, mở xong được thêm Búa Rèn trang bị thành phần rồi 6 vàng, đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
         ]
        }
       ]
      },
      "fast8": {
-      "action": "CHỌN",
+      "action": "ĐỔI",
       "slot": 2,
-      "edge": "Gần ngang Đam Mê Gậy — tùy đội hình",
-      "note": "Chọn ô 3 (Gói Trang Bị Bất Ngờ): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ bậc theo TFT Academy] Đổi thêm làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, trừ bản +/++ hay I/II/III.",
+      "edge": "Đam Mê Gậy gần ngang Khảm Bảo Thạch II — tùy đội hình",
+      "note": "Đổi ô 3 (Gói Trang Bị Bất Ngờ): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Đam Mê Gậy). [⚠ bậc theo TFT Academy]",
       "cards": [
        {
         "slot": 0,
@@ -738,27 +738,27 @@
         "slot": 1,
         "name": "Đam Mê Gậy",
         "reasons": [
-         "Lõi cho Gậy Quá Khổ, đúng món còn thiếu để ghép Quyền Trượng Thiên Thần + Ngọn Giáo Shojin cho Zyra",
          "Hợp Fast 8: hướng này cần sức mạnh ngay",
-         "Tặng Gậy Quá Khổ, đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
+         "Tặng Gậy Quá Khổ, đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)",
+         "Bậc S theo chuyên gia"
         ]
        },
        {
         "slot": 2,
         "name": "Gói Trang Bị Bất Ngờ",
         "reasons": [
-         "Lõi cho chọn Kiếm B.F., đúng món còn thiếu để ghép Quyền Trượng Thiên Thần + Ngọn Giáo Shojin cho Zyra",
          "Hợp Fast 8: lõi cho Búa Rèn trang bị thành phần và Búa Rèn Tạo Tác",
-         "Chưa có lõi kinh tế, 4-2 sẽ ít lõi kinh tế để bù"
+         "Chưa có lõi kinh tế, 4-2 sẽ ít lõi kinh tế để bù",
+         "Tặng Búa Rèn Tạo Tác, mở xong được thêm Búa Rèn trang bị thành phần rồi 6 vàng, đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
         ]
        }
       ]
      },
      "reroll": {
-      "action": "CHỌN",
-      "slot": 1,
-      "edge": "Gần ngang Gói Trang Bị Bất Ngờ — tùy đội hình",
-      "note": "Chọn ô 2 (Đam Mê Gậy): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ bậc theo TFT Academy] Đổi thêm làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, trừ bản +/++ hay I/II/III.",
+      "action": "ĐỔI",
+      "slot": 2,
+      "edge": "Đam Mê Gậy gần ngang Khảm Bảo Thạch II — tùy đội hình",
+      "note": "Đổi ô 3 (Gói Trang Bị Bất Ngờ): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Đam Mê Gậy). [⚠ bậc theo TFT Academy]",
       "cards": [
        {
         "slot": 0,
@@ -771,18 +771,18 @@
         "slot": 1,
         "name": "Đam Mê Gậy",
         "reasons": [
-         "Lõi cho Gậy Quá Khổ, đúng món còn thiếu để ghép Bùa Xanh + Găng Bảo Thạch cho Veigar",
          "Hợp Reroll: hướng này cần sức mạnh ngay",
-         "Tặng Gậy Quá Khổ, đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
+         "Tặng Gậy Quá Khổ, đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)",
+         "Bậc S theo chuyên gia"
         ]
        },
        {
         "slot": 2,
         "name": "Gói Trang Bị Bất Ngờ",
         "reasons": [
-         "Lõi cho chọn Gậy Quá Khổ, đúng món còn thiếu để ghép Bùa Xanh + Găng Bảo Thạch cho Veigar",
          "Hợp Reroll: lõi cho vàng",
-         "Chưa có lõi kinh tế, 4-2 sẽ ít lõi kinh tế để bù"
+         "Chưa có lõi kinh tế, 4-2 sẽ ít lõi kinh tế để bù",
+         "Tặng Búa Rèn Tạo Tác, mở xong được thêm Búa Rèn trang bị thành phần rồi 6 vàng, đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
         ]
        }
       ]
@@ -2925,10 +2925,10 @@
       ]
      },
      "fast9": {
-      "action": "ĐỔI",
-      "slot": 2,
-      "edge": "Hạ Đo Ván gần ngang Quà Tặng Thêm — tùy đội hình",
-      "note": "Đổi ô 3 (Thực Vật Hấp Thụ): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Hạ Đo Ván). [⚠ bậc theo MetaTFT, TFT Academy]",
+      "action": "CHỌN",
+      "slot": 1,
+      "edge": "Gần ngang Quà Tặng Thêm — tùy đội hình",
+      "note": "Chọn ô 2 (Hạ Đo Ván): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ bậc theo MetaTFT, TFT Academy] Đổi thêm làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, trừ bản +/++ hay I/II/III.",
       "cards": [
        {
         "slot": 0,
@@ -3893,16 +3893,15 @@
       ]
      },
      "fast9": {
-      "action": "CHỌN",
-      "slot": 0,
-      "edge": "Hơn Cơn Khát Vàng vì hợp trang bị của tướng chủ lực hơn",
-      "note": "Chọn ô 1 (Sinh Nhật Đoàn Tụ): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ bậc theo MetaTFT, TFT Academy] Đổi thêm làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, trừ bản +/++ hay I/II/III.",
+      "action": "ĐỔI",
+      "slot": 1,
+      "edge": "Cơn Khát Vàng gần ngang Sinh Nhật Đoàn Tụ — tùy đội hình",
+      "note": "Đổi ô 2 (Bài Học Sơ Khai): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 3 (Cơn Khát Vàng). [⚠ bậc theo MetaTFT, TFT Academy]",
       "cards": [
        {
         "slot": 0,
         "name": "Sinh Nhật Đoàn Tụ",
         "reasons": [
-         "Lõi cho chọn Gậy Quá Khổ, đúng món còn thiếu để ghép Áo Choàng Bóng Tối + Cuồng Đao Guinsoo + Áo Choàng Thủy Ngân cho Bụi Gai Đỏ",
          "Hợp Fast 9: Fast 9 ưu tiên lõi kinh tế",
          "Lõi kinh tế mạnh, nhưng phần thưởng chính đến khi lên cấp 9, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi"
         ]
@@ -3936,7 +3935,6 @@
         "name": "Sinh Nhật Đoàn Tụ",
         "reasons": [
          "Không hợp Fast 8: dành cho Fast 9",
-         "Lõi cho chọn Găng Đấu Tập, đúng món còn thiếu để ghép Vô Cực Kiếm + Thịnh Nộ Thủy Quái cho Aphelios",
          "Lõi kinh tế mạnh, nhưng phần thưởng chính đến khi lên cấp 9, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi"
         ]
        },
@@ -3969,7 +3967,6 @@
         "name": "Sinh Nhật Đoàn Tụ",
         "reasons": [
          "Không hợp Reroll: dành cho Fast 9",
-         "Lõi cho chọn Gậy Quá Khổ, đúng món còn thiếu để ghép Bùa Xanh + Găng Bảo Thạch cho Veigar",
          "Lõi kinh tế mạnh, nhưng phần thưởng chính đến khi lên cấp 9, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi"
         ]
        },
