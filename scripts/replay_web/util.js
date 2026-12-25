@@ -3,7 +3,15 @@ export const PLANS = [["fast9", "F9"], ["fast8", "F8"], ["reroll", "R"]];
 export const PLAN_LABEL = { all: "Mọi hướng", fast9: "F9", fast8: "F8", reroll: "R" };
 // Ten day du trong cau (nut chon huong van dung token ngan PLAN_LABEL).
 export const PLAN_NAME = { all: "mọi hướng", fast9: "Fast 9", fast8: "Fast 8", reroll: "Reroll" };
-export const ROUTE_LABEL = { fast9: "Fast 9", fast8: "Fast 8", reroll: "Reroll", all: "Mọi hướng" };
+// Bang goi ten duy nhat: chu day du trong cau/cot trai; F9/F8/R chi o nut huong nho (PLAN_LABEL). Khoa tho cua nhan (reroll1...) cung qua day.
+export const ROUTE_LABEL = { fast9: "Fast 9", fast8: "Fast 8", reroll: "Reroll", all: "Mọi hướng", standard: "Fast 8", reroll1: "Reroll", reroll2: "Reroll", reroll3: "Reroll" };
+// Chip tren video: F9+F8 gop "Fast 8/9" (giong chip server), R -> "Reroll"
+export const chipPlans = (tokens) => {
+  const t = new Set(tokens), out = [];
+  if (t.has("F9") && t.has("F8")) out.push("Fast 8/9"); else if (t.has("F9")) out.push("Fast 9"); else if (t.has("F8")) out.push("Fast 8");
+  if (t.has("R")) out.push("Reroll");
+  return out;
+};
 export const BAND_COLOR = { match: "var(--ok)", close: "var(--close)", off: "var(--off)", far: "var(--off)" };
 
 export const fmt = (x) => (x == null || Number.isNaN(x) ? "—" : x.toFixed(2).replace(".", ","));

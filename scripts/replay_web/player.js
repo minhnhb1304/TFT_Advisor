@@ -42,15 +42,15 @@ export function sync(force = false) {
   renderCmp(scr, ev, pos.idle);
   renderChips(scr, ev, !pos.idle && !!ev);
   $("video").classList.toggle("dim", pos.idle);
-  $("ovmsg").textContent = pos.idle ? `Đang ngoài màn chọn lõi · giữ kết quả ${scr.stage}` : "";
   last = pos;
   flashState.on = false;
 }
-// bam 1/2/3 (hoac bam dau cot): ghi lai o doan cho man dang xem, tra true neu nhan
+// bam 1/2/3 (hoac bam dau cot): ghi lai o doan cho man dang xem, tra true neu nhan, "locked" neu man da doan
 export function makeGuess(j) {
   const pos = S.game && locate(vid().currentTime);
   const scr = pos && S.game.screens[pos.scr];
-  if (!scr || pos.idle || pos.ev < 0 || !S.guess.on || !hidden(scr)) return false;
+  if (!scr || pos.idle || pos.ev < 0 || !S.guess.on) return false;
+  if (!hidden(scr)) return "locked"; // man nay da doan: khoa, khong doi o
   S.guess.picks[scr.stage] = j;
   sync(true);
   return true;
@@ -71,15 +71,17 @@ export function seek(t) {
 export const togglePlay = () => { const v = vid(); if (v.paused) v.play().catch(() => {}); else v.pause(); };
 export const stepFrame = (dir) => { const v = vid(); if (v.paused) seek(v.currentTime + dir / ((S.game && S.game.fps) || 30)); };
 
-// man ke / truoc: nhay toi open_s - 2
+// Diem tiep can man: dang phat -> open_s - 2 (thay luc the hien ra); dang dung -> open_s + 0.5 (nam trong man de tieu de + cot trai dung man dich, khong o trang thai idle cua man truoc)
+const landing = (s) => (vid().paused ? s.open_s + 0.5 : Math.max(0, s.open_s - 2));
+// man ke / truoc: nhay toi diem tiep can
 export function jumpScreen(dir) {
   if (!S.game) return;
   const t = vid().currentTime, sc = S.game.screens;
-  const tgt = (s) => Math.max(0, s.open_s - 2);
+  const tgt = landing;
   if (dir > 0) { const n = sc.find((s) => tgt(s) > t + 0.5); if (n) seek(tgt(n)); }
   else { const p = [...sc].reverse().find((s) => tgt(s) < t - 1); if (p) seek(tgt(p)); }
 }
-export const gotoScreen = (i) => { const s = S.game && S.game.screens[i]; if (s) seek(Math.max(0, s.open_s - 2)); };
+export const gotoScreen = (i) => { const s = S.game && S.game.screens[i]; if (s) seek(landing(s)); };
 
 export function cycleSpeed() {
   const v = vid();

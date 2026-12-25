@@ -57,19 +57,26 @@ function renderPill(st) {
   else if (st.phase === "error") { cls = "err"; }
   else if (st.phase === "ready") {
     cls = "ok"; txt = (g && g.summary && g.summary.text) || "Sẵn sàng";
-    if (S.guess.on) { const { n, match } = guessTally(); txt = n ? `Đoán trước · đúng gợi ý ${match}/${n} màn đã đoán` : "Đoán trước · chưa đoán màn nào"; }
+    // nut tim "Đoán trước" da hien canh pill, khong lap chu o day
+    if (S.guess.on) { const { n, match } = guessTally(); txt = n ? `Đúng gợi ý ${match}/${n} màn đã đoán` : "Chưa đoán màn nào"; }
     if (g && !g.codec_ok) { cls = "warn"; txt = g.codec_hint || `Codec ${g.fourcc} trình duyệt có thể không phát được`; }
     else if (g && !g.screens.length) cls = "warn";
-    else if (st.stale) { cls = "warn"; txt = "Cache cũ · " + txt; }
+    else if (st.stale) { cls = "warn"; txt = "Kết quả đã lưu · " + txt; }
   }
   p.className = "pill " + cls;
   $("pillT").textContent = txt || "Chưa mở video";
-  p.title = (st.message || "") + (g && g.card_reader ? ` · đọc thẻ: ${READER_NAMES[g.card_reader] || g.card_reader}` : "");
+  p.title = (st.message || "") + (g && g.card_reader ? ` · đọc thẻ: ${READER_NAMES[g.card_reader] || g.card_reader}` : "") +
+    (st.phase === "ready" && st.stale ? "\nNạp kết quả quét lần trước (--trust-cache), code đã đổi từ đó" : "");
   document.querySelectorAll("#bReread").forEach((b) => { b.disabled = !g || st.phase === "scanning" || st.phase === "analyzing"; });
 }
 
 function guessToggle() { toggleGuess(); $("gpill").hidden = !S.guess.on; renderPill(S.status); }
-function guessPick(j) { if (makeGuess(j)) renderPill(S.status); }
+let noticeT = 0;
+function notice(msg) { // bao ngan tren pill, tu tra lai sau 1,6 giay
+  $("pillT").textContent = msg; clearTimeout(noticeT);
+  noticeT = setTimeout(() => renderPill(S.status), 1600);
+}
+function guessPick(j) { const r = makeGuess(j); if (r === "locked") notice("Đã khoá lượt đoán"); else if (r) renderPill(S.status); }
 
 let timer = 0;
 async function refreshGame() {
@@ -81,6 +88,7 @@ async function refreshGame() {
   if (newVideo) {
     S.videoId = g.id;
     S.sel = defaultSel(g);
+    if (S.guess.on) { S.guess.on = false; S.guess.picks = {}; $("gpill").hidden = true; } // video moi: tat Doan truoc (giu huong da chon)
     $("empty").parentElement.classList.remove("noclip");
     vid().src = "video/" + g.id;
     resetLast();
@@ -192,7 +200,7 @@ function wire() {
   $("mGuess").onclick = guessToggle;
   $("cmp").addEventListener("click", (e) => {
     const hd = e.target.closest(".h[data-k]");
-    if (hd && $("cmp").classList.contains("lock")) { guessPick(+hd.dataset.k.slice(1)); return; }
+    if (hd && S.guess.on) { guessPick(+hd.dataset.k.slice(1)); return; }
     if (e.target.closest("#bDet")) { S.detail = !S.detail; sync(true); return; }
     const ph = e.target.closest("#phr button");
     if (ph) { if (!ph.disabled) { lsSet("replay-phrase", ph.dataset.mode); sync(true); } return; }
