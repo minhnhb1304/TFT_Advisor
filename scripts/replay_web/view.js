@@ -1,14 +1,14 @@
 // Ve giao dien tu (man, moc): panel ket luan, bang 3 cot, cot man, chip tren video.
 import { S, nameOf, planData, judged, reScored, bandShown, hidden, guessOf, guessTally, phrMode } from "./model.js";
-import { $, esc, fmt, sgn, iconHtml, put, flash, flashState, PLANS, PLAN_LABEL, PLAN_NAME, ROUTE_LABEL, BAND_COLOR } from "./util.js";
+import { $, esc, fmt, sgn, iconHtml, markHtml, escW, CHECK_SVG, WARN_SVG, put, flash, flashState, PLANS, PLAN_LABEL, PLAN_NAME, ROUTE_LABEL, BAND_COLOR } from "./util.js";
 
 const CELLS = ["h", "s", "p", "r"];
 const setq = (el, html) => { if (el.innerHTML !== html) el.innerHTML = html; };
 
 // ---- cau Gemini (chi khi nut "Cau" = Gemini va server co ban da qua cong); thieu -> cau mau ----
-const CHK = '<i class="chk" title="Đã kiểm: qua cổng kiểm tất định">✓</i>';
+const CHK = `<i class="chk" title="Đã kiểm: qua cổng kiểm tất định">${CHECK_SVG}</i>`;
 const gem = (alt) => (phrMode() === "gemini" && alt && alt.gemini ? alt.gemini : null);
-const linesHtml = (lines, sep = " · ") => lines.map((l) => (l.src === "gemini" ? CHK : "") + esc(l.text)).join(sep);
+const linesHtml = (lines, sep = " · ") => lines.map((l) => (l.src === "gemini" ? CHK : "") + escW(l.text)).join(sep);
 const linesText = (lines, sep = " · ") => lines.map((l) => l.text).join(sep);
 
 // ---- khung bang: dung 1 lan, sau do chi doi noi dung tung o (khong xe dich) ----
@@ -46,7 +46,7 @@ export function renderSide(cur) {
     const b = bandShown(s), ready = s.status === "done", lock = hidden(s);
     const pick = lock ? `<span class="cl2 muted">${ready ? "Chưa đoán" : "Đang phân tích…"}</span>` : ready && s.picked ? `${iconHtml(s.picked, nameOf(s.picked))}<span class="cl2">${esc(nameOf(s.picked))}</span>`
       : `<span class="cl2 muted">${ready ? "Chưa rõ lõi đã chọn" : "Đang phân tích…"}</span>`;
-    const vd = lock ? `<span class="dot"></span><span class="muted">Gợi ý đang ẩn</span>` : ready && b ? `<span class="dot" style="background:${BAND_COLOR[b.key]}"></span>${esc(b.mark + " " + b.label)}`
+    const vd = lock ? `<span class="dot"></span><span class="muted">Gợi ý đang ẩn</span>` : ready && b ? `<span class="dot" style="background:${BAND_COLOR[b.key]}"></span>${markHtml(b.mark)} ${esc(b.label)}`
       : `<span class="dot"></span><span class="muted">${ready ? "Chưa kết luận" : s.status === "analyzing" ? "Đang phân tích" : "Chờ"}</span>`;
     const tip = lock || !(ready && s.picked) ? "" : ` title="${esc(nameOf(s.picked))}"`;
     return `<button class="scr${i === cur ? " on" : ""}" data-i="${i}"${i === cur ? ' aria-current="true"' : ""}${tip}><span class="st num">${esc(s.stage)}</span><span class="pk">${pick}</span><span class="vd">${vd}</span></button>`;
@@ -68,7 +68,7 @@ function vlineHtml(scr, ev, idle) {
   const g = guessOf(scr);
   if (g) { // phan "Nguoi choi chon" chuyen xuong tieu de, dong nay chi giu ket qua doan
     const line = g.line.split(" · Người chơi")[0];
-    return `<span style="color:${g.band ? BAND_COLOR[g.band.key] : "var(--t2)"}" title="${esc(g.line)}">${g.band ? esc(g.band.mark) + " " : ""}${esc(line)}</span>`;
+    return `<span style="color:${g.band ? BAND_COLOR[g.band.key] : "var(--t2)"}" title="${esc(g.line)}">${g.band ? markHtml(g.band.mark) + " " : ""}${escW(line)}</span>`;
   }
   const j = judged(scr, ev);
   if (!scr.picked || !j.c) return `<span class="muted">Chưa rõ lõi bạn chọn · gợi ý theo ${esc(PLAN_NAME[S.sel])}</span>`;
@@ -76,11 +76,11 @@ function vlineHtml(scr, ev, idle) {
   if (same) {
     const b = j.c.band;
     if (!b) return '<span class="muted">Lõi bạn chọn không nằm trong 3 ô lúc này</span>';
-    return `<span style="color:${BAND_COLOR[b.key]}">${esc(b.mark)} ${esc(b.label)} theo ${esc(PLAN_NAME[S.sel])}</span>`;
+    return `<span style="color:${BAND_COLOR[b.key]}">${markHtml(b.mark)} ${esc(b.label)} theo ${esc(PLAN_NAME[S.sel])}</span>`;
   }
   const r = reScored(scr, ev);
   if (!r) return `<span class="muted">Lõi bạn chọn không có trong 3 ô lúc này · theo ${esc(PLAN_NAME[S.sel])}</span>`;
-  return r.same ? `<span style="color:var(--ok)">✓ Khớp gợi ý theo ${esc(PLAN_NAME[S.sel])}</span>`
+  return r.same ? `<span style="color:var(--ok)">${CHECK_SVG} Khớp gợi ý theo ${esc(PLAN_NAME[S.sel])}</span>`
     : `<span style="color:var(--t2)">Khác gợi ý theo ${esc(PLAN_NAME[S.sel])}</span>`;
 }
 
@@ -132,8 +132,8 @@ export function renderPanel(scr, ev, idle, t) {
   // Thieu vang theo huong dang chon (plan-shortage.md): chi khi da chon F9/F8/R, Moi huong khong xet.
   const short = ev && pd && pd.shortage && S.sel !== "all" && !hidden(scr) ? pd.shortage.text : "";
   // Dong 2 dong: canh bao ngan ("thieu 24 vang") dung TRUOC de khong bi cat; cau day du o tooltip.
-  const shortTag = short ? `<span class="short">⚠ thiếu ${esc(pd.shortage.missing)} vàng</span>` : "";
-  put($("why"), shortTag + (shortTag && edge ? " · " : "") + (edgeAlt ? linesHtml([edgeAlt]) : esc(edge)));
+  const shortTag = short ? `<span class="short">${WARN_SVG} thiếu ${esc(pd.shortage.missing)} vàng</span>` : "";
+  put($("why"), shortTag + (shortTag && edge ? " · " : "") + (edgeAlt ? linesHtml([edgeAlt]) : escW(edge)));
   $("why").title = hidden(scr) ? "" : [edge, short && "⚠ " + short, ev && ev.summary].filter(Boolean).join("\n");
   put($("hud"), ev ? hudHtml(ev.hud, ev.t, scr) : ["Cấp", "Vàng", "Máu", "Chuỗi", "Đổi thẻ", "Thời điểm"].map((l) => `<div><span>${l}</span><b class="num muted">—</b></div>`).join(""));
   const held = ev ? ev.held || [] : [];
@@ -213,7 +213,7 @@ export function renderCmp(scr, ev, idle) {
       put(pc, '<span class="pl">' + PLANS.map(([k, lb]) => { const v = planHit[k]; return `<i class="${v && v.action === "CHỌN" && v.slot === j ? "" : "off"}">${lb}</i>`; }).join("") + "</span>");
       const alt = sl.unread ? null : gem(sl.reasons_alt);
       const why = sl.unread ? `Chưa đọc được${sl.raw_text ? ": “" + sl.raw_text + "”" : ""}` : alt && alt.length ? linesText(alt) : (sl.reasons || []).join(" · ") || "—";
-      put(rc, `<span class="rs cl2${sl.unread ? " raw" : ""}" title="${esc(why)}">${alt && alt.length ? linesHtml(alt) : esc(why)}</span>`);
+      put(rc, `<span class="rs cl2${sl.unread ? " raw" : ""}" title="${esc(why)}">${alt && alt.length ? linesHtml(alt) : escW(why)}</span>`);
     }
   }
 }

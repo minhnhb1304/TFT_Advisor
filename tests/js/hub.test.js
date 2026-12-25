@@ -167,7 +167,7 @@ test("ô gợi ý dùng chung ở core-items (itemlist) và item-labels (items)"
   await core.close();
 
   const il = await open("/review/item-labels/");
-  await il.click("#onlyTodo");                 // mac dinh chi khung chua kiem: bo tich de co khung
+  assert.equal(await il.$eval("#onlyTodo", (c) => c.checked), false, "mac dinh hien tat ca khung");
   await il.waitForSelector("input[data-ac=items]");
   const opt = await il.evaluate(() => state.options.find((o) => o.vi && /[^\x00-\x7F]/.test(o.vi)));
   const box = "input[data-ac=items]";

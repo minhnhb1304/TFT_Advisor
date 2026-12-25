@@ -59,7 +59,7 @@ trong `match_name`. Giống nhau → bỏ pha này.
 | `src/eval/metatft_tags.py` | Tách phần so tập-với-tập thành hàm dùng chung cho hai nguồn |
 | `scripts/compare_category_sources.py` (mới) hoặc mở rộng script cũ | Jaccard, P/R/F1 từng nhãn so với datatft |
 
-Chặn: phải xác nhận ý nghĩa 6 mã trên giao diện trang trước. Không so bằng ánh xạ đoán.
+Hết chặn: ý nghĩa 6 mã đã xác nhận từ `DatabaseView-*.js` (xem [overview.md](overview.md)).
 
 ## Thứ tự và công
 

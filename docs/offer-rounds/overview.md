@@ -53,7 +53,7 @@ Pool cùng bậc lớn hơn pool thật **1,8–2,6 lần**; pool thật nhỏ n
 | Việc | Kết luận |
 |---|---|
 | 38 lõi lệch bậc | Ba danh sách của họ xếp theo **bậc của icon** (số `_1_/_2_/_3_` trong tên ảnh, khớp 256/257). **Người dùng phán quyết 2026-10-06: datatft đúng ở cả 38.** `+`/`++` cùng bậc bản gốc, số La Mã chỉ là thứ hạng trong họ (31 lõi, sửa bằng luật); 7 lõi icon CDragon sai (sửa bằng `data/augment_tier_overrides.json`). Bậc mới 70/115/69, còn 0 lõi lệch. Chi tiết: [tier-mismatch.md](tier-mismatch.md) |
-| Ý nghĩa mã `type` 1–6 | **Sau đó đã xác nhận** từ `DatabaseView-*.js` (ánh xạ ở bảng trên). Lúc P1: **không xác nhận được.** Bundle `index-*.js` mà trang tham chiếu chỉ là bộ nạp (91 KB), không chứa nhãn bộ lọc; nhãn nằm trong chunk nạp trễ, cần thêm ≥ 2 request nên dừng. Ánh xạ ở bảng trên vẫn là **đoán**; xác nhận bằng mắt trên bộ lọc của trang trước khi làm P6 |
+| Ý nghĩa mã `type` 1–6 | **Sau đó đã xác nhận** từ `DatabaseView-*.js` (ánh xạ ở bảng trên). Lúc P1: **không xác nhận được.** Bundle `index-*.js` mà trang tham chiếu chỉ là bộ nạp (91 KB), không chứa nhãn bộ lọc; nhãn nằm trong chunk nạp trễ, cần thêm ≥ 2 request nên dừng. (Đã gỡ: ánh xạ ở bảng trên lấy thẳng từ `DatabaseView-*.js`, không còn là đoán.) |
 
 ## Điều vẫn chưa chắc
 

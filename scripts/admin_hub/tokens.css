@@ -19,6 +19,7 @@
   --c-ring: #2563EB;
 
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-6: 24px; --s-8: 32px;
+  --page-w: 1440px;             /* do rong noi dung chung: hub + moi trang duyet */
   --radius: 10px;
   --radius-sm: 6px;
   --shadow: 0 1px 2px rgb(15 23 42 / .05), 0 6px 20px -12px rgb(15 23 42 / .18);

@@ -23,6 +23,14 @@ export const prettyApi = (api) =>
 const initials = (name) =>
   String(name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
+// dau mark: "✓" ve bang SVG (font Be Vietnam Pro/Segoe UI khong co glyph, tuy trinh duyet ra o vuong); dau khac la chu thuong
+export const CHECK_SVG = '<svg class="ck" aria-hidden="true" viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.4"/></svg>';
+export const markHtml = (m) => (m === "✓" ? CHECK_SVG : esc(m));
+
+// canh bao "⚠" (U+26A0): cung ly do, ve bang SVG; escW = esc + doi moi ⚠ trong chu server (khong sua chu engine)
+export const WARN_SVG = '<svg class="ck" aria-hidden="true" viewBox="0 0 12 12"><path d="M6 1.4L11 10.4H1z"/><path d="M6 4.8v2.6M6 8.9v.1"/></svg>';
+export const escW = (s) => esc(s).replace(/⚠️?/g, WARN_SVG);
+
 // icon: img /icon/<api>; neu 404 thi doi thanh o chu cai dau (xem listener ben duoi)
 export const iconHtml = (api, name) =>
   api ? `<img src="icon/${encodeURIComponent(api)}" alt="" data-n="${esc(name || prettyApi(api))}" loading="lazy">`

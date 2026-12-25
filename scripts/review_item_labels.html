@@ -18,7 +18,7 @@
            padding:4px 10px; cursor:pointer; font:inherit; }
   button:hover { border-color:var(--accent); }
   button.primary { background:var(--c-primary-strong); border-color:var(--c-primary-strong); color:#fff; }
-  main { padding:16px; max-width:1500px; margin:0 auto; }
+  main { padding:16px; max-width:var(--page-w); margin:0 auto; }
   .frame { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; margin-bottom:16px; }
   .frame.pending { min-height:420px; }   /* giu cho truoc khi nap anh (nap khi cuon toi) */
   .frame.verified { border-color:var(--ok); }
@@ -51,7 +51,7 @@
 <header>
   <b>Nhãn đồ trên tướng</b>
   <span id="progress" class="dim"></span>
-  <label><input type="checkbox" id="onlyTodo" checked> chỉ khung chưa kiểm</label>
+  <label><input type="checkbox" id="onlyTodo"> chỉ khung chưa kiểm</label>
   <button class="primary" id="save">Lưu (Ctrl+S)</button>
   <span id="status" class="dim" role="status" aria-live="polite"></span>
 </header>

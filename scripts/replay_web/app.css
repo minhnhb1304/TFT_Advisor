@@ -194,6 +194,7 @@ button{font:inherit;color:inherit}
 .cmp .phc{flex-direction:column;gap:4px;padding-left:8px;padding-right:8px}
 .cmp .selc .seg button,.cmp .phc .seg button{font-size:11.5px}
 .seg button[disabled]{opacity:.4;cursor:default}
+.ck{width:.95em;height:.95em;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .chk{font-style:normal;font-weight:700;font-size:11px;color:var(--ok);margin-right:3px}
 
 /* hop thoai */
