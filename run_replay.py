@@ -2,7 +2,7 @@
 
     .venv\\Scripts\\python run_replay.py --video "D:\\tft_records\\van1.mp4"
     .venv\\Scripts\\python run_replay.py --video <file> --card-reader ocr|gemini|hybrid  (mac dinh ocr)
-    .venv\\Scripts\\python run_replay.py --web [--video <file>] [--port 8772] [--no-browser]  (ban web, docs/replay-web)
+    .venv\\Scripts\\python run_replay.py --web [--video <file>] [--port 8772] [--no-browser] [--trust-cache]  (ban web, docs/replay-web)
 
 Tu moc M1 (docs/playtest-fixes/core-session.md), file nay chi con la VO:
 toan bo phan quyet dinh nam trong `src/live/LiveSession` - dung lop ma vo live
@@ -42,6 +42,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--web", action="store_true", help="bản web chạy local (docs/replay-web); không cờ này = replay PyQt")
     ap.add_argument("--port", type=int, default=8772, help="cổng của bản web (chỉ 127.0.0.1)")
     ap.add_argument("--no-browser", action="store_true", help="bản web: không tự mở trình duyệt")
+    ap.add_argument("--trust-cache", action="store_true",
+                    help="bản web: nạp cache khớp video+patch+bộ đọc dù code/dữ liệu đã đổi (pill ghi 'cache cũ'); dùng cho buổi demo")
     args = ap.parse_args(argv)
     # Duong dan trong src/ tuong doi voi goc repo: chay tu thu muc khac van dung (audit A2).
     if args.video:
@@ -86,7 +88,7 @@ def _web(args: argparse.Namespace) -> int:
     from src.replay_web.service import ReplayService  # noqa: PLC0415
 
     service = ReplayService(regions_path=args.regions, card_reader=args.card_reader,
-                            analysis_fps=args.analysis_fps, patch=args.patch)
+                            analysis_fps=args.analysis_fps, patch=args.patch, trust_cache=args.trust_cache)
     if args.video:
         try:
             service.open(args.video)

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 import threading
 import webbrowser
 from dataclasses import dataclass
@@ -282,8 +283,17 @@ def make_handler(app: ReplayApp):
     return Handler
 
 
+class _Server(ThreadingHTTPServer):
+    """Trinh duyet bo ket noi giua chung (tua video huy yeu cau Range, tai lai trang) -> bo qua, khong in traceback."""
+
+    def handle_error(self, request: Any, client_address: Any) -> None:
+        if isinstance(sys.exc_info()[1], (ConnectionAbortedError, ConnectionResetError, BrokenPipeError)):
+            return
+        super().handle_error(request, client_address)
+
+
 def make_server(service: Any, port: int = DEFAULT_PORT, **kw: Any) -> ThreadingHTTPServer:
-    server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(ReplayApp(service, **kw)))
+    server = _Server(("127.0.0.1", port), make_handler(ReplayApp(service, **kw)))
     server.daemon_threads = True
     return server
 

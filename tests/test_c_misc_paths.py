@@ -36,3 +36,23 @@ def test_fingerprint_changes_when_icon_changes(tmp_path):
     icon.write_bytes(b"22")
     os.utime(icon, ns=(icon.stat().st_atime_ns, icon.stat().st_mtime_ns + 10**9))
     assert inputs_fingerprint(None, root=tmp_path) != before
+
+
+def test_fingerprint_ignores_mtime_but_not_content(tmp_path):
+    src = tmp_path / "src" / "m.py"
+    src.parent.mkdir(parents=True)
+    src.write_text("a = 1\n", encoding="utf-8")
+    before = inputs_fingerprint(None, root=tmp_path)
+    os.utime(src, ns=(10**9, 10**9))                                   # cham file: mtime doi, noi dung giu
+    assert inputs_fingerprint(None, root=tmp_path) == before
+    src.write_text("a = 2\n", encoding="utf-8")                # cung kich thuoc, noi dung khac
+    os.utime(src, ns=(2 * 10**9, 2 * 10**9))
+    assert inputs_fingerprint(None, root=tmp_path) != before
+
+
+def test_fingerprint_independent_of_root_location(tmp_path):
+    for name in ("x", "y"):
+        f = tmp_path / name / "config" / "c.yaml"
+        f.parent.mkdir(parents=True)
+        f.write_text("k: 1\n", encoding="utf-8")
+    assert inputs_fingerprint(None, root=tmp_path / "x") == inputs_fingerprint(None, root=tmp_path / "y")

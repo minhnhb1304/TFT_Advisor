@@ -157,6 +157,7 @@ button{font:inherit;color:inherit}
 .tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
 .tg{background:var(--suggest);color:var(--on-suggest)}
 .ty{border:1px solid var(--you);color:var(--you)}
+.tr{border:1px solid var(--warn);color:var(--warn)}
 .tier{font-weight:700;width:17px;height:17px;border-radius:4px;display:grid;place-items:center;font-size:10px;border:1.5px solid var(--surface)}
 .tA{background:var(--tierA-bg);color:var(--tierA-fg)}
 .tB{background:var(--tierB-bg);color:var(--tierB-fg)}
@@ -180,6 +181,7 @@ button{font:inherit;color:inherit}
 .cmp .selc{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:0 8px}
 .cmp .selc .lab{font-size:12px;line-height:14px;white-space:nowrap}
 .seg{display:flex;gap:2px;width:100%}
+.seg[hidden]{display:none}
 .seg button{flex:1;min-width:0;height:24px;padding:0;border:0;border-radius:5px;background:var(--surface-2);color:var(--t2);font-size:12px;font-weight:600;cursor:pointer;line-height:24px}
 .seg button:hover{color:var(--t1)}
 .seg button.on{background:var(--chip-on-bg);color:var(--chip-on-fg)}

@@ -60,6 +60,7 @@ function renderPill(st) {
     if (S.guess.on) { const { n, match } = guessTally(); txt = n ? `Đoán trước · đúng gợi ý ${match}/${n} màn đã đoán` : "Đoán trước · chưa đoán màn nào"; }
     if (g && !g.codec_ok) { cls = "warn"; txt = g.codec_hint || `Codec ${g.fourcc} trình duyệt có thể không phát được`; }
     else if (g && !g.screens.length) cls = "warn";
+    else if (st.stale) { cls = "warn"; txt = "Cache cũ · " + txt; }
   }
   p.className = "pill " + cls;
   $("pillT").textContent = txt || "Chưa mở video";

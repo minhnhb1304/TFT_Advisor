@@ -89,23 +89,42 @@ def video_key(path: Path) -> str:
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
 
 
+# (duong dan tuyet doi) -> (mtime_ns, kich thuoc, sha1 noi dung): mo lai video khong phai doc lai hang nghin icon
+_DIGESTS: dict[str, tuple[int, int, str]] = {}
+
+
+def _file_digest(path: Path) -> str | None:
+    try:
+        st = path.stat()
+        key = str(path)
+        hit = _DIGESTS.get(key)
+        if hit and hit[0] == st.st_mtime_ns and hit[1] == st.st_size:
+            return hit[2]
+        digest = hashlib.sha1(path.read_bytes()).hexdigest()
+    except OSError:
+        return None
+    _DIGESTS[key] = (st.st_mtime_ns, st.st_size, digest)
+    return digest
+
+
 def inputs_fingerprint(label: Path | None, root: Path = ROOT) -> str:
-    """sha1(mtime + kich thuoc) cua moi thu lam doi ket qua ngoai video: code `src/`, `config/`, du lieu
-    `data/*` (file cap 1) + `data/patches/` + thu muc icon/template (ten+kich thuoc+mtime), va file nhan cua video (`picked`). Doi gi cache cung het gia tri."""
+    """sha1(duong dan tuong doi + NOI DUNG) cua moi thu lam doi ket qua ngoai video: code `src/`, `config/`,
+    du lieu `data/*` (file cap 1) + `data/patches/` + thu muc icon/template, va file nhan cua video (`picked`).
+    Chi doi noi dung moi doi cache: git checkout / cham file (doi mtime) khong lam mat cache."""
     files = [*root.glob("src/**/*.py"), *root.glob("config/*"), *root.glob("data/*"),
              *root.glob("data/patches/**/*"), *root.glob("data/reason_llm/*"),
              *root.glob("data/item_icons/**/*"), *root.glob("data/item_templates/**/*"),
              *root.glob("data/augment_icons/**/*")]
+    entries = [(f.relative_to(root).as_posix(), f) for f in files]
     if label is not None:
-        files.append(label)
+        entries.append((f"label/{label.name}", label))
     h = hashlib.sha1()
-    for f in sorted(files):
-        try:
-            st = f.stat()
-        except OSError:
+    for rel, f in sorted(entries):
+        if not f.is_file():
             continue
-        if f.is_file():
-            h.update(f"{f.as_posix()}|{st.st_mtime_ns}|{st.st_size};".encode("utf-8"))
+        digest = _file_digest(f)
+        if digest is not None:
+            h.update(f"{rel}|{digest};".encode("utf-8"))
     return h.hexdigest()[:12]
 
 
@@ -141,10 +160,12 @@ class ReplayService:
                  web_icon_dir: str | Path | None = WEB_ICON_DIR,
                  video_dirs: tuple[Path, ...] = VIDEO_DIRS,
                  session_factory: SessionFactory | None = None, scanner: Scanner | None = None,
-                 gemini_available: Callable[[], bool] | None = None) -> None:
+                 gemini_available: Callable[[], bool] | None = None, trust_cache: bool = False) -> None:
         self.regions = ScreenRegions.load(ROOT / regions_path if not Path(regions_path).is_absolute()
                                           else regions_path)
         self.card_reader = card_reader
+        self.trust_cache = trust_cache              # --trust-cache: nap cache cu du dau van tay doi (pill ghi 'cache cu')
+        self._stale = False
         self._gemini_available = gemini_available or has_gemini_key
         self.analysis_fps = analysis_fps
         self.patch_mode = patch
@@ -208,6 +229,7 @@ class ReplayService:
             self._opened[info.id] = info.path
             self._route = label.route if label else None
             self._markers, self._screens = [], []
+            self._stale = False
             self._set_status("scanning", 0, 0, "Đang mở video…")
             gen = self._gen
             if card_reader is not None:
@@ -236,13 +258,14 @@ class ReplayService:
             self._gen += 1
             self.cache_path(self._video).unlink(missing_ok=True)
             self._markers, self._screens = [], []
+            self._stale = False
             self._set_status("scanning", 0, 0, "Đang quét lại…")
             self._queue.put(("open", self._gen, None))
         return True
 
     def status(self) -> dict:
         with self._lock:
-            return {**self._status, "video": self._video.id if self._video else None}
+            return {**self._status, "video": self._video.id if self._video else None, "stale": self._stale}
 
     def game(self) -> dict | None:
         """JSON toan van, ca man dang do. None = chua mo video."""
@@ -506,8 +529,13 @@ class ReplayService:
         except (OSError, ValueError):
             return False
         if (data.get("schema") != SCHEMA_VERSION or data.get("patch") != info.patch
-                or data.get("card_reader") != self.card_reader or data.get("analysis_fps") != self.analysis_fps
-                or data.get("inputs") != self._inputs(info)):
+                or data.get("card_reader") != self.card_reader or data.get("analysis_fps") != self.analysis_fps):
+            return False
+        inputs = self._inputs(info)
+        stale = data.get("inputs") != inputs
+        # tin cache: bo qua dau van tay code/du lieu, nhung van bo neu doi trang thai khoa held-out
+        if stale and not (self.trust_cache and str(data.get("inputs", "")).endswith("|heldout-locked")
+                          == inputs.endswith("|heldout-locked")):
             return False
         screens = data["game"]["screens"]
         with self._lock:
@@ -515,7 +543,9 @@ class ReplayService:
                 return True
             self._markers = [ScreenMarker(s["open_s"], s["close_s"], s.get("stage", "")) for s in screens]
             self._screens = screens
-        self._set_status("ready", len(screens), len(screens), "Nạp từ cache · " + data["game"]["summary"]["text"])
+            self._stale = stale
+        self._set_status("ready", len(screens), len(screens),
+                         ("Nạp từ cache cũ · " if stale else "Nạp từ cache · ") + data["game"]["summary"]["text"])
         return True
 
     def _inputs(self, info: VideoInfo) -> str:

@@ -146,8 +146,11 @@ export function renderPanel(scr, ev, idle, t) {
 const fmtT = (t) => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
 
 // ---- bang so sanh ----
-function tagHtml(slot, scr) {
-  if (slot.recommended) return '<span class="tag tg">Gợi ý</span>';
+// Ket luan DOI: o "recommended" la o nen reroll (thuong la o kem nhat), khong phai o nen chon
+const rerolls = (pd) => !!(pd && pd.verdict && pd.verdict.action === "ĐỔI");
+
+function tagHtml(slot, scr, reroll) {
+  if (slot.recommended) return reroll ? '<span class="tag tr">Nên đổi</span>' : '<span class="tag tg">Gợi ý</span>';
   if (scr.picked && slot.api_name === scr.picked) return '<span class="tag ty">Bạn chọn</span>';
   return "";
 }
@@ -186,7 +189,7 @@ export function renderCmp(scr, ev, idle) {
     const sl = slots.find((x) => x.slot === j);
     const d = det ? det.rows.find((r) => r.slot === j) : null;
     const hc = cell("h" + j), sc = cell("s" + j), pc = cell("p" + j), rc = cell("r" + j);
-    const sug = !!(sl && sl.recommended) && !lock;
+    const sug = !!(sl && sl.recommended) && !lock && !rerolls(pd);
     CELLS.forEach((c) => cell(c + j).classList.toggle("sug", sug));
     if (!sl) {
       const msg = ev ? "—" : j === 0 ? "đang phân tích" : "";
@@ -196,7 +199,7 @@ export function renderCmp(scr, ev, idle) {
     const nm = sl.unread ? "Chưa đọc được" : sl.name;
     const ic = sl.unread ? '<span class="ph">?</span>' : iconHtml(sl.api_name, sl.name);
     const tier = sl.tier && !sl.unread && !lock ? `<span class="tier t${/^[AB]$/.test(sl.tier) ? sl.tier : "C"}">${esc(sl.tier)}</span>` : "";
-    const tag = lock ? (idle || !ev ? "" : `<span class="tag ty">Bấm ${j + 1}</span>`) : tagHtml(sl, scr);
+    const tag = lock ? (idle || !ev ? "" : `<span class="tag ty">Bấm ${j + 1}</span>`) : tagHtml(sl, scr, rerolls(pd));
     put(hc, `<span class="ic">${ic}${tier}</span><b class="cl2" title="${esc(nm)}">${esc(nm)}</b><span class="tagslot">${tag}</span>`);
     if (lock) {
       const dash = '<span class="muted">—</span>';
@@ -231,7 +234,7 @@ export function renderChips(scr, ev, show) {
     const sl = pd && pd.slots.find((x) => x.slot === j);
     const on = show && chip && S.overlay === "compact" && !hidden(scr);
     c.classList.toggle("hide", !on);
-    c.classList.toggle("best", !!(on && sl && sl.recommended));
+    c.classList.toggle("best", !!(on && sl && sl.recommended && !rerolls(pd)));
     if (!chip) return;
     const toks = (chip.mark ? chip.mark.tokens : chip.tokens).join(" · ");
     c.innerHTML = `<span class="t" style="background:${chip.tier === "A" ? "#3ddc97" : "#9DD5D7"}">${esc(chip.tier || "?")}</span>${esc(toks)}`;

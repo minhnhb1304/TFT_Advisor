@@ -422,3 +422,62 @@ def test_reader_validation(tmp_path, video):
         assert svc.set_reader("ocr") is None and svc.readers_json()["gemini"] is False
     finally:
         svc.stop()
+
+
+def _stale_label(tmp_path, video):
+    labels = tmp_path / "labels"
+    labels.mkdir(exist_ok=True)
+    label = labels / f"{video.stem}.json"
+    label.write_text(json.dumps({"video": video.name, "screens": []}), encoding="utf-8")
+    return label
+
+
+def _change_label(label, video):
+    label.write_text(json.dumps({"video": video.name, "screens": [
+        {"stage": "3-2", "open_s": 20.0, "close_s": 26.0, "picked": "ECO"}]}), encoding="utf-8")
+
+
+def test_trust_cache_loads_stale_cache_and_flags_it(tmp_path, video):
+    label = _stale_label(tmp_path, video)
+    svc, _, _ = make(tmp_path)
+    svc.open(video)
+    svc.wait_idle()
+    svc.stop()
+    _change_label(label, video)                                 # dau van tay doi -> cache cu
+    again, again_calls, _ = make(tmp_path, trust_cache=True)
+    try:
+        again.open(video)
+        again.wait_idle()
+        assert not again_calls and again.status()["stale"] is True
+        assert "cache cũ" in again.status()["message"]
+    finally:
+        again.stop()
+
+
+def test_trust_cache_does_not_flag_fresh_cache_and_rescan_clears_flag(tmp_path, video):
+    svc, _, _ = make(tmp_path, trust_cache=True)
+    try:
+        svc.open(video)
+        svc.wait_idle()
+        svc.open(video)
+        svc.wait_idle()
+        assert svc.status()["stale"] is False
+    finally:
+        svc.stop()
+
+
+def test_trust_cache_still_rejects_other_patch(tmp_path, video):
+    label = _stale_label(tmp_path, video)
+    svc, _, _ = make(tmp_path)
+    svc.open(video)
+    svc.wait_idle()
+    svc.stop()
+    _change_label(label, video)
+    other, calls, _ = make(tmp_path, trust_cache=True)
+    other.patch_mode = "18.5"
+    try:
+        other.open(video)
+        other.wait_idle()
+        assert calls and other.status()["stale"] is False
+    finally:
+        other.stop()
