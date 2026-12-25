@@ -25511,7 +25511,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 1670,
+   "rows": 1754,
    "augments": [
     {
      "api": "DA_AdvancedLoan",
@@ -25566,21 +25566,106 @@
     {
      "api": "DA_18_WispRebatePlusPlus",
      "name": "Tinh Linh Hoàn Tiền+",
-     "n": 32
+     "n": 36
     },
     {
      "api": "DA_HeroicGrabBagPlus",
      "name": "Túi Đồ Siêu Hùng+",
-     "n": 32
+     "n": 36
     },
     {
      "api": "DA_NestingAnvilsPlus",
      "name": "Gói Trang Bị Bất Ngờ+",
-     "n": 32
+     "n": 36
     },
     {
      "api": "DA_TradeSectorPlus",
      "name": "Khu Giao Dịch+",
+     "n": 36
+    },
+    {
+     "api": "DA_ExclusiveCustomization",
+     "name": "Lựa Chọn Độc Quyền",
+     "n": 32
+    },
+    {
+     "api": "DA_ForgeAFriend",
+     "name": "Chế Tạo Bằng Hữu",
+     "n": 32
+    },
+    {
+     "api": "DA_GoldDestinyPlus",
+     "name": "Vận Mệnh Vàng+",
+     "n": 32
+    },
+    {
+     "api": "DA_GoldenGamblePlusPlus",
+     "name": "Ván Cược Hoàng Kim++",
+     "n": 32
+    },
+    {
+     "api": "DA_HeroicGrabBag",
+     "name": "Túi Đồ Siêu Hùng",
+     "n": 32
+    },
+    {
+     "api": "DA_InvestmentStrategy",
+     "name": "Chiến Thuật Đầu Tư II",
+     "n": 32
+    },
+    {
+     "api": "DA_LoadedDice",
+     "name": "Gian Lận",
+     "n": 32
+    },
+    {
+     "api": "DA_MaliciousMonetization",
+     "name": "Dòng Tiền Mờ Ám",
+     "n": 32
+    },
+    {
+     "api": "DA_MoneyHungry_NotBroken",
+     "name": "Cơn Khát Vàng",
+     "n": 32
+    },
+    {
+     "api": "DA_MoneyMonsoon",
+     "name": "Bão Vàng",
+     "n": 32
+    },
+    {
+     "api": "DA_NestingAnvils",
+     "name": "Gói Trang Bị Bất Ngờ",
+     "n": 32
+    },
+    {
+     "api": "DA_PandorasItemsIIPlusPlus",
+     "name": "Hộp Pandora II++",
+     "n": 32
+    },
+    {
+     "api": "DA_PrismaticDestinyPlus",
+     "name": "Vận Mệnh Kim Cương+",
+     "n": 32
+    },
+    {
+     "api": "DA_ShoppingSpree",
+     "name": "Tín Đồ Mua Sắm",
+     "n": 32
+    },
+    {
+     "api": "DA_SilverDestinyPlusPlus",
+     "name": "Vận Mệnh Bạc++",
+     "n": 32
+    },
+    {
+     "api": "DA_UrfsGrabBag",
+     "name": "Túi Đồ Urf",
+     "n": 32
+    },
+    {
+     "api": "DA_YoungAndWildAndFree",
+     "name": "Trẻ, Khỏe & Tự Do",
      "n": 32
     },
     {
@@ -25591,91 +25676,6 @@
     {
      "api": "DA_CalledShot",
      "name": "Đòn Quyết Định",
-     "n": 28
-    },
-    {
-     "api": "DA_ExclusiveCustomization",
-     "name": "Lựa Chọn Độc Quyền",
-     "n": 28
-    },
-    {
-     "api": "DA_ForgeAFriend",
-     "name": "Chế Tạo Bằng Hữu",
-     "n": 28
-    },
-    {
-     "api": "DA_GoldDestinyPlus",
-     "name": "Vận Mệnh Vàng+",
-     "n": 28
-    },
-    {
-     "api": "DA_GoldenGamblePlusPlus",
-     "name": "Ván Cược Hoàng Kim++",
-     "n": 28
-    },
-    {
-     "api": "DA_HeroicGrabBag",
-     "name": "Túi Đồ Siêu Hùng",
-     "n": 28
-    },
-    {
-     "api": "DA_InvestmentStrategy",
-     "name": "Chiến Thuật Đầu Tư II",
-     "n": 28
-    },
-    {
-     "api": "DA_LoadedDice",
-     "name": "Gian Lận",
-     "n": 28
-    },
-    {
-     "api": "DA_MaliciousMonetization",
-     "name": "Dòng Tiền Mờ Ám",
-     "n": 28
-    },
-    {
-     "api": "DA_MoneyHungry_NotBroken",
-     "name": "Cơn Khát Vàng",
-     "n": 28
-    },
-    {
-     "api": "DA_MoneyMonsoon",
-     "name": "Bão Vàng",
-     "n": 28
-    },
-    {
-     "api": "DA_NestingAnvils",
-     "name": "Gói Trang Bị Bất Ngờ",
-     "n": 28
-    },
-    {
-     "api": "DA_PandorasItemsIIPlusPlus",
-     "name": "Hộp Pandora II++",
-     "n": 28
-    },
-    {
-     "api": "DA_PrismaticDestinyPlus",
-     "name": "Vận Mệnh Kim Cương+",
-     "n": 28
-    },
-    {
-     "api": "DA_ShoppingSpree",
-     "name": "Tín Đồ Mua Sắm",
-     "n": 28
-    },
-    {
-     "api": "DA_SilverDestinyPlusPlus",
-     "name": "Vận Mệnh Bạc++",
-     "n": 28
-    },
-    {
-     "api": "DA_UrfsGrabBag",
-     "name": "Túi Đồ Urf",
-     "n": 28
-    },
-    {
-     "api": "DA_YoungAndWildAndFree",
-     "name": "Trẻ, Khỏe & Tự Do",
      "n": 28
     },
     {
@@ -25824,7 +25824,7 @@
      "n": 12
     }
    ],
-   "texts": 136,
+   "texts": 140,
    "samples": [
     {
      "id": "plan_short_fill|DA_AdvancedLoan|3-2|fast9|chuan|none",
@@ -25908,7 +25908,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 1323,
+   "rows": 1391,
    "augments": [
     {
      "api": "DA_BoosterPack",
@@ -25993,26 +25993,86 @@
     {
      "api": "DA_ChampDeliveryPlus",
      "name": "Phân Phối Tướng+",
-     "n": 32
+     "n": 36
     },
     {
      "api": "DA_CognitiveTax",
      "name": "Thuế Nhận Thức",
-     "n": 32
+     "n": 36
     },
     {
      "api": "DA_Epoch",
      "name": "Kỷ Nguyên",
-     "n": 32
+     "n": 36
     },
     {
      "api": "DA_ExplosiveGrowthPlus",
      "name": "Tăng Trưởng Bùng Nổ+",
-     "n": 32
+     "n": 36
     },
     {
      "api": "DA_LuxurySubscription",
      "name": "Gói Đăng Ký Hạng Sang",
+     "n": 36
+    },
+    {
+     "api": "DA_18_CovenTraitAugment",
+     "name": "Tín Đồ Tiên Hắc Ám",
+     "n": 32
+    },
+    {
+     "api": "DA_18_LunarTraitAugment",
+     "name": "Mặt Trời và Mặt Trăng",
+     "n": 32
+    },
+    {
+     "api": "DA_18_LunarTraitAugmentPlus",
+     "name": "Mặt Trời và Mặt Trăng+",
+     "n": 32
+    },
+    {
+     "api": "DA_18_OnesTwosThree",
+     "name": "Một, Hai, Ba",
+     "n": 32
+    },
+    {
+     "api": "DA_BirthdayReunion",
+     "name": "Sinh Nhật Đoàn Tụ",
+     "n": 32
+    },
+    {
+     "api": "DA_BonusGiftPlus",
+     "name": "Quà Tặng Thêm+",
+     "n": 32
+    },
+    {
+     "api": "DA_ChampDelivery",
+     "name": "Phân Phối Tướng",
+     "n": 32
+    },
+    {
+     "api": "DA_ExplosiveGrowth",
+     "name": "Tăng Trưởng Bùng Nổ",
+     "n": 32
+    },
+    {
+     "api": "DA_HardCommit",
+     "name": "Chỉ Một Con Đường",
+     "n": 32
+    },
+    {
+     "api": "DA_KickStart",
+     "name": "Khởi Động Nhanh",
+     "n": 32
+    },
+    {
+     "api": "DA_Recombobulator",
+     "name": "Xoay Bài Tự Động",
+     "n": 32
+    },
+    {
+     "api": "DA_Warpath",
+     "name": "Đường Ra Trận",
      "n": 32
     },
     {
@@ -26021,68 +26081,8 @@
      "n": 28
     },
     {
-     "api": "DA_18_CovenTraitAugment",
-     "name": "Tín Đồ Tiên Hắc Ám",
-     "n": 28
-    },
-    {
-     "api": "DA_18_LunarTraitAugment",
-     "name": "Mặt Trời và Mặt Trăng",
-     "n": 28
-    },
-    {
-     "api": "DA_18_LunarTraitAugmentPlus",
-     "name": "Mặt Trời và Mặt Trăng+",
-     "n": 28
-    },
-    {
-     "api": "DA_18_OnesTwosThree",
-     "name": "Một, Hai, Ba",
-     "n": 28
-    },
-    {
-     "api": "DA_BirthdayReunion",
-     "name": "Sinh Nhật Đoàn Tụ",
-     "n": 28
-    },
-    {
-     "api": "DA_BonusGiftPlus",
-     "name": "Quà Tặng Thêm+",
-     "n": 28
-    },
-    {
-     "api": "DA_ChampDelivery",
-     "name": "Phân Phối Tướng",
-     "n": 28
-    },
-    {
      "api": "DA_ClutteredMind",
      "name": "Bừa Bộn",
-     "n": 28
-    },
-    {
-     "api": "DA_ExplosiveGrowth",
-     "name": "Tăng Trưởng Bùng Nổ",
-     "n": 28
-    },
-    {
-     "api": "DA_HardCommit",
-     "name": "Chỉ Một Con Đường",
-     "n": 28
-    },
-    {
-     "api": "DA_KickStart",
-     "name": "Khởi Động Nhanh",
-     "n": 28
-    },
-    {
-     "api": "DA_Recombobulator",
-     "name": "Xoay Bài Tự Động",
-     "n": 28
-    },
-    {
-     "api": "DA_Warpath",
-     "name": "Đường Ra Trận",
      "n": 28
     },
     {
@@ -26111,7 +26111,7 @@
      "n": 20
     }
    ],
-   "texts": 250,
+   "texts": 263,
    "samples": [
     {
      "id": "plan_short_fill_value|DA_BuildABud|3-2|fast9|chuan|none",

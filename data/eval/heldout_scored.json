@@ -254,6 +254,32 @@
     "minh_14"
    ],
    "note": "BIEN THE SAU CHAM 2026-12-25 (b2 ap vao code that item_fit.py - kiem khop bien the c3c4b2, diem lech 0) - KHONG phai lan cham chinh; so chinh = advice_20261223T041820Z.json; script: local_docs/phan-tich-heldout/bien-the-corefit/"
+  },
+  {
+   "created_utc": "2026-12-25T07:26:52+00:00",
+   "run_file": "local_docs\\phan-tich-heldout\\bien-the-corefit\\runs\\reroll_need_ho\\advice_20261225T072652Z.json",
+   "videos": [
+    "chien_01",
+    "dat_02",
+    "dat_03",
+    "dat_04",
+    "dat_05",
+    "maris_01",
+    "maris_02",
+    "maris_03",
+    "maris_04",
+    "maris_05",
+    "maris_06",
+    "maris_07",
+    "maris_08",
+    "minh_09",
+    "minh_10",
+    "minh_11",
+    "minh_12",
+    "minh_13",
+    "minh_14"
+   ],
+   "note": "BIEN THE SAU CHAM 2026-12-25 (Reroll need chi tinh vang) - KHONG phai lan cham chinh; so chinh = advice_20261223T041820Z.json; script: local_docs/phan-tich-heldout/bien-the-corefit/"
   }
  ]
 }

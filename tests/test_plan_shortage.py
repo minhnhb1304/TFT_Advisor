@@ -69,6 +69,8 @@ def test_shortage_follows_the_need_table():
     assert SETTINGS.shortage(state(level=7, xp=12, xp_needed=56, gold=60), PLANS["fast9"])[0] == 24
     # reroll 4-2: L7 + 50
     assert SETTINGS.shortage(state(level=7, xp=12, xp_needed=56, gold=30), PLANS["reroll"])[0] == 20
+    # reroll 4-2 chi tinh vang (2026-12-25): L6 hay L7 deu khong thieu khi con 50
+    assert SETTINGS.shortage(state(level=6, xp=12, xp_needed=36, gold=50), PLANS["reroll"])[0] == 0
 
 
 def test_no_shortage_at_stage_2_or_5():
@@ -150,6 +152,9 @@ def test_unread_hud_means_no_shortage_and_no_text():
     for unread in (("gold",), ("level",), ("xp",)):
         s = state(level=7, xp=12, xp_needed=56, gold=0, hp=25, unread=unread)
         for plan in PLANS:
+            # Reroll chi can vang (2026-12-25): cap/XP khong doc duoc khong chan no.
+            if plan == "reroll" and unread != ("gold",):
+                continue
             got = fit("NOW", NOW, s, plan, tempo_delta=0.05)
             assert got.detail["shortage"] == 0 and got.detail["shortage_delta"] == 0
             assert "thiếu" not in got.reason

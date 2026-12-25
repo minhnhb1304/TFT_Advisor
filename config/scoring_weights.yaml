@@ -216,7 +216,8 @@ tuning:
         # Tu stage 4: bai reroll da roll xong -> du eco, thieu combat.
         by_stage:
           4: {eco: -0.10, power: 0.20, econ_type: {}}
-        need: {3: {gold: 50}, 4: {level: 7, gold: 50}}
+        # 2026-12-25: need chi tinh vang (reroll khong theo duong cap; dev: cap 4-2 luc 6, luc 7, van giu ~50 vang)
+        need: {3: {gold: 50}, 4: {gold: 50}}
         push_hp: 30
         # Nhu F8 nhung nhe hon; loi tich luy van duoc cong khi con nhieu mau.
         shortage: {k_now: 0.04, k_acc: 0.02}

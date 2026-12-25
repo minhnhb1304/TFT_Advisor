@@ -21,11 +21,14 @@
 |---|---|---|
 | Fast 9 | ≥ 50 vàng | lên L8 và còn ≥ 40 |
 | Fast 8 | ≥ 30 vàng | lên L8 và còn ~30 để roll down (chấp nhận được) |
-| Reroll | ≥ 50 vàng | L7 và ≥ 50 (slow roll) |
+| Reroll | ≥ 50 vàng | ≥ 50 vàng, không đòi cấp |
 
 Vàng lên cấp mục tiêu tính từ XP trên HUD. Reroll một hồ sơ cho cả 3 kiểu: 1 vàng xong form
 ~3-4/3-5, 2 vàng ~3-7/4-1, 3 vàng ~4-5/4-7, nên ở 3-2 cả ba cần tiền, ở 4-2 mốc trên bắt reroll 3 vàng
 đang slow roll và reroll 1–2 vàng "đen" chưa xong.
+
+Reroll 4-2 chỉ xét vàng (2026-12-25): reroll không đi theo đường cấp; 4 ván reroll dev giữ ~50 vàng suốt stage 3–4
+mà cấp ở 4-2 lúc 6 lúc 7, luật cũ đòi L7 gắn nhầm minh_01 4-2.
 
 ## Mạng (máu)
 
