@@ -150,6 +150,110 @@
     "minh_14"
    ],
    "note": "BIEN THE SAU CHAM 2026-12-24 (BAN SUA CHINH THUC (1)+(2) trong core_fit.py - kiem khop bien the gop, diem lech 0) - KHONG phai lan cham chinh; so chinh = advice_20261223T041820Z.json; script: local_docs/phan-tich-heldout/bien-the-corefit/"
+  },
+  {
+   "created_utc": "2026-12-24T16:30:29+00:00",
+   "run_file": "local_docs\\phan-tich-heldout\\bien-the-corefit\\runs\\c3c4b_ho\\advice_20261224T163029Z.json",
+   "videos": [
+    "chien_01",
+    "dat_02",
+    "dat_03",
+    "dat_04",
+    "dat_05",
+    "maris_01",
+    "maris_02",
+    "maris_03",
+    "maris_04",
+    "maris_05",
+    "maris_06",
+    "maris_07",
+    "maris_08",
+    "minh_09",
+    "minh_10",
+    "minh_11",
+    "minh_12",
+    "minh_13",
+    "minh_14"
+   ],
+   "note": "BIEN THE SAU CHAM 2026-12-24 (doi xung C3/C4 huong (b): ItemFit them phan gia tri dien hinh theo stage (tren ban sua CoreFit)) - KHONG phai lan cham chinh; so chinh = advice_20261223T041820Z.json; script: local_docs/phan-tich-heldout/bien-the-corefit/"
+  },
+  {
+   "created_utc": "2026-12-24T16:30:31+00:00",
+   "run_file": "local_docs\\phan-tich-heldout\\bien-the-corefit\\runs\\c3c4a_ho\\advice_20261224T163031Z.json",
+   "videos": [
+    "chien_01",
+    "dat_02",
+    "dat_03",
+    "dat_04",
+    "dat_05",
+    "maris_01",
+    "maris_02",
+    "maris_03",
+    "maris_04",
+    "maris_05",
+    "maris_06",
+    "maris_07",
+    "maris_08",
+    "minh_09",
+    "minh_10",
+    "minh_11",
+    "minh_12",
+    "minh_13",
+    "minh_14"
+   ],
+   "note": "BIEN THE SAU CHAM 2026-12-24 (doi xung C3/C4 huong (a): EconFit chi cham do lech (tren ban sua CoreFit)) - KHONG phai lan cham chinh; so chinh = advice_20261223T041820Z.json; script: local_docs/phan-tich-heldout/bien-the-corefit/"
+  },
+  {
+   "created_utc": "2026-12-24T16:59:25+00:00",
+   "run_file": "local_docs\\phan-tich-heldout\\bien-the-corefit\\runs\\c3c4b2_ho\\advice_20261224T165925Z.json",
+   "videos": [
+    "chien_01",
+    "dat_02",
+    "dat_03",
+    "dat_04",
+    "dat_05",
+    "maris_01",
+    "maris_02",
+    "maris_03",
+    "maris_04",
+    "maris_05",
+    "maris_06",
+    "maris_07",
+    "maris_08",
+    "minh_09",
+    "minh_10",
+    "minh_11",
+    "minh_12",
+    "minh_13",
+    "minh_14"
+   ],
+   "note": "BIEN THE SAU CHAM 2026-12-24 (doi xung C3/C4 huong (b2): nhu b, phan them nhan w_econ/w_item = 0,6 (tren ban sua CoreFit)) - KHONG phai lan cham chinh; so chinh = advice_20261223T041820Z.json; script: local_docs/phan-tich-heldout/bien-the-corefit/"
+  },
+  {
+   "created_utc": "2026-12-25T05:57:04+00:00",
+   "run_file": "local_docs\\phan-tich-heldout\\bien-the-corefit\\runs\\real_b2_ho\\advice_20261225T055704Z.json",
+   "videos": [
+    "chien_01",
+    "dat_02",
+    "dat_03",
+    "dat_04",
+    "dat_05",
+    "maris_01",
+    "maris_02",
+    "maris_03",
+    "maris_04",
+    "maris_05",
+    "maris_06",
+    "maris_07",
+    "maris_08",
+    "minh_09",
+    "minh_10",
+    "minh_11",
+    "minh_12",
+    "minh_13",
+    "minh_14"
+   ],
+   "note": "BIEN THE SAU CHAM 2026-12-25 (b2 ap vao code that item_fit.py - kiem khop bien the c3c4b2, diem lech 0) - KHONG phai lan cham chinh; so chinh = advice_20261223T041820Z.json; script: local_docs/phan-tich-heldout/bien-the-corefit/"
   }
  ]
 }

@@ -7234,7 +7234,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 4100,
+   "rows": 4103,
    "augments": [
     {
      "api": "DA_18_GoodForSomethingI",
@@ -8647,7 +8647,7 @@
    ],
    "polarity": "neg",
    "locked": false,
-   "rows": 4102,
+   "rows": 4105,
    "augments": [
     {
      "api": "DA_18_BigGrabBag",
@@ -13293,9 +13293,9 @@
    "criteria": [],
    "polarity": "neu",
    "locked": true,
-   "rows": 33,
+   "rows": 27,
    "augments": [],
-   "texts": 19,
+   "texts": 16,
    "samples": [
     {
      "id": "edge_close||2-1|none|minh_01 2-1|edge",
@@ -13346,18 +13346,6 @@
      "hash": "b69405dda5c9"
     },
     {
-     "id": "edge_close||3-2|none|minh_02 3-2|edge",
-     "kind": "edge_close",
-     "api": "",
-     "stage": "3-2",
-     "plan": "none",
-     "profile": "minh_02 3-2",
-     "held": "edge",
-     "text": "gần ngang Khảm Bảo Thạch II — tùy đội hình",
-     "name": "",
-     "hash": "ea13f371f57e"
-    },
-    {
      "id": "edge_close||3-2|fast9|minh_02 3-2|edge",
      "kind": "edge_close",
      "api": "",
@@ -13368,6 +13356,18 @@
      "text": "gần ngang Gói Trang Bị Bất Ngờ — tùy đội hình",
      "name": "",
      "hash": "f069b1bba39e"
+    },
+    {
+     "id": "edge_close||3-2|fast8|minh_04 3-2|edge",
+     "kind": "edge_close",
+     "api": "",
+     "stage": "3-2",
+     "plan": "fast8",
+     "profile": "minh_04 3-2",
+     "held": "edge",
+     "text": "gần ngang Kết Nối Gián Đoạn — tùy đội hình",
+     "name": "",
+     "hash": "91f340d0b80f"
     }
    ]
   },
@@ -13377,7 +13377,7 @@
    "locked": true,
    "rows": 5,
    "augments": [],
-   "texts": 4,
+   "texts": 5,
    "samples": [
     {
      "id": "edge_close_tradeoff||3-2|reroll|minh_01 3-2|edge",
@@ -13404,16 +13404,28 @@
      "hash": "7c2408b29939"
     },
     {
-     "id": "edge_close_tradeoff||2-1|none|minh_06 2-1|edge",
+     "id": "edge_close_tradeoff||2-1|reroll|minh_06 2-1|edge",
      "kind": "edge_close_tradeoff",
      "api": "",
      "stage": "2-1",
-     "plan": "none",
+     "plan": "reroll",
      "profile": "minh_06 2-1",
      "held": "edge",
      "text": "gần ngang Trượng Đại Thiên Sứ — còn nhiều Máu, mạnh ngay hay tích lũy đều được",
      "name": "",
      "hash": "0ba103fbf667"
+    },
+    {
+     "id": "edge_close_tradeoff||2-1|fast8|minh_07 2-1|edge",
+     "kind": "edge_close_tradeoff",
+     "api": "",
+     "stage": "2-1",
+     "plan": "fast8",
+     "profile": "minh_07 2-1",
+     "held": "edge",
+     "text": "gần ngang Thực Vật Hấp Thụ — còn nhiều Máu, mạnh ngay hay tích lũy đều được",
+     "name": "",
+     "hash": "e03dac0128c0"
     },
     {
      "id": "edge_close_tradeoff||3-2|fast8|minh_07 3-2|edge",
@@ -13433,9 +13445,9 @@
    "criteria": [],
    "polarity": "neu",
    "locked": true,
-   "rows": 14,
+   "rows": 22,
    "augments": [],
-   "texts": 9,
+   "texts": 13,
    "samples": [
     {
      "id": "edge_lead_far||4-2|fast9|minh_01 4-2|edge",
@@ -13448,6 +13460,30 @@
      "text": "Hơn hẳn Arcane Viktor-y",
      "name": "",
      "hash": "fa756f2d35f9"
+    },
+    {
+     "id": "edge_lead_far||2-1|none|minh_03 2-1|edge",
+     "kind": "edge_lead_far",
+     "api": "",
+     "stage": "2-1",
+     "plan": "none",
+     "profile": "minh_03 2-1",
+     "held": "edge",
+     "text": "hơn hẳn Tín Đồ Tiên Hắc Ám",
+     "name": "",
+     "hash": "73d18e80b520"
+    },
+    {
+     "id": "edge_lead_far||3-2|fast9|minh_03 3-2|edge",
+     "kind": "edge_lead_far",
+     "api": "",
+     "stage": "3-2",
+     "plan": "fast9",
+     "profile": "minh_03 3-2",
+     "held": "edge",
+     "text": "Hơn hẳn Thức Tỉnh Linh Hồn",
+     "name": "",
+     "hash": "9dbd564b9532"
     },
     {
      "id": "edge_lead_far||4-2|none|minh_03 4-2|edge",
@@ -13474,40 +13510,16 @@
      "hash": "72904cf8de2d"
     },
     {
-     "id": "edge_lead_far||4-2|fast9|minh_04 4-2|edge",
-     "kind": "edge_lead_far",
-     "api": "",
-     "stage": "4-2",
-     "plan": "fast9",
-     "profile": "minh_04 4-2",
-     "held": "edge",
-     "text": "Hơn hẳn Hang Ổ Baron",
-     "name": "",
-     "hash": "74508e81984a"
-    },
-    {
-     "id": "edge_lead_far||2-1|fast9|minh_05 2-1|edge",
+     "id": "edge_lead_far||2-1|reroll|minh_04 2-1|edge",
      "kind": "edge_lead_far",
      "api": "",
      "stage": "2-1",
-     "plan": "fast9",
-     "profile": "minh_05 2-1",
+     "plan": "reroll",
+     "profile": "minh_04 2-1",
      "held": "edge",
-     "text": "hơn hẳn Đường Ra Trận",
+     "text": "hơn hẳn Kỳ Vọng Bất Ngờ",
      "name": "",
-     "hash": "20868fc9600e"
-    },
-    {
-     "id": "edge_lead_far||3-2|fast9|minh_05 3-2|edge",
-     "kind": "edge_lead_far",
-     "api": "",
-     "stage": "3-2",
-     "plan": "fast9",
-     "profile": "minh_05 3-2",
-     "held": "edge",
-     "text": "hơn hẳn Xúc Xắc Ma Pháp",
-     "name": "",
-     "hash": "3f887bb3d9dd"
+     "hash": "f24f60c3e44b"
     }
    ]
   },
@@ -13515,7 +13527,7 @@
    "criteria": [],
    "polarity": "neu",
    "locked": true,
-   "rows": 56,
+   "rows": 54,
    "augments": [],
    "texts": 27,
    "samples": [
@@ -13556,6 +13568,18 @@
      "hash": "cfcc17f6a7eb"
     },
     {
+     "id": "edge_lead_near||3-2|none|minh_02 3-2|edge",
+     "kind": "edge_lead_near",
+     "api": "",
+     "stage": "3-2",
+     "plan": "none",
+     "profile": "minh_02 3-2",
+     "held": "edge",
+     "text": "Hơn Gói Trang Bị Bất Ngờ",
+     "name": "",
+     "hash": "d812999af972"
+    },
+    {
      "id": "edge_lead_near||4-2|none|minh_02 4-2|edge",
      "kind": "edge_lead_near",
      "api": "",
@@ -13568,28 +13592,16 @@
      "hash": "8bcc9082d3a4"
     },
     {
-     "id": "edge_lead_near||2-1|none|minh_03 2-1|edge",
+     "id": "edge_lead_near||2-1|fast9|minh_03 2-1|edge",
      "kind": "edge_lead_near",
      "api": "",
      "stage": "2-1",
-     "plan": "none",
+     "plan": "fast9",
      "profile": "minh_03 2-1",
      "held": "edge",
      "text": "hơn Tín Đồ Tiên Hắc Ám",
      "name": "",
      "hash": "73032fa46a49"
-    },
-    {
-     "id": "edge_lead_near||3-2|none|minh_03 3-2|edge",
-     "kind": "edge_lead_near",
-     "api": "",
-     "stage": "3-2",
-     "plan": "none",
-     "profile": "minh_03 3-2",
-     "held": "edge",
-     "text": "Hơn Thức Tỉnh Linh Hồn",
-     "name": "",
-     "hash": "8fae5292d2c1"
     }
    ]
   },
@@ -13597,9 +13609,9 @@
    "criteria": [],
    "polarity": "neu",
    "locked": true,
-   "rows": 88,
+   "rows": 86,
    "augments": [],
-   "texts": 38,
+   "texts": 37,
    "samples": [
     {
      "id": "edge_subject||2-1|none|minh_01 2-1|edge",
@@ -13681,17 +13693,17 @@
    ],
    "polarity": "neg",
    "locked": false,
-   "rows": 6,
+   "rows": 5,
    "augments": [],
    "texts": 1,
    "samples": [
     {
-     "id": "edge_trade_base||2-1|reroll|minh_06 2-1|edge",
+     "id": "edge_trade_base||3-2|none|minh_07 3-2|edge",
      "kind": "edge_trade_base",
      "api": "",
-     "stage": "2-1",
-     "plan": "reroll",
-     "profile": "minh_06 2-1",
+     "stage": "3-2",
+     "plan": "none",
+     "profile": "minh_07 3-2",
      "held": "edge",
      "text": "bậc",
      "name": "",
@@ -13728,7 +13740,7 @@
    ],
    "polarity": "neg",
    "locked": false,
-   "rows": 7,
+   "rows": 9,
    "augments": [],
    "texts": 1,
    "samples": [
@@ -13798,17 +13810,17 @@
    ],
    "polarity": "neg",
    "locked": false,
-   "rows": 4,
+   "rows": 5,
    "augments": [],
    "texts": 1,
    "samples": [
     {
-     "id": "edge_trade_plan||2-1|fast8|minh_05 2-1|edge",
+     "id": "edge_trade_plan||2-1|fast9|minh_04 2-1|edge",
      "kind": "edge_trade_plan",
      "api": "",
      "stage": "2-1",
-     "plan": "fast8",
-     "profile": "minh_05 2-1",
+     "plan": "fast9",
+     "profile": "minh_04 2-1",
      "held": "edge",
      "text": "độ hợp hướng",
      "name": "",
@@ -13859,7 +13871,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 30,
+   "rows": 31,
    "augments": [],
    "texts": 3,
    "samples": [
@@ -13974,22 +13986,10 @@
    "criteria": [],
    "polarity": "neu",
    "locked": true,
-   "rows": 10,
+   "rows": 9,
    "augments": [],
-   "texts": 6,
+   "texts": 5,
    "samples": [
-    {
-     "id": "edge_why_econ_fit_idea||2-1|reroll|minh_04 2-1|edge",
-     "kind": "edge_why_econ_fit_idea",
-     "api": "",
-     "stage": "2-1",
-     "plan": "reroll",
-     "profile": "minh_04 2-1",
-     "held": "edge",
-     "text": "lõi kinh tế vừa, nhưng phần thưởng chính đến sau 6 trận",
-     "name": "",
-     "hash": "d764bec2f01f"
-    },
     {
      "id": "edge_why_econ_fit_idea||3-2|none|minh_04 3-2|edge",
      "kind": "edge_why_econ_fit_idea",
@@ -14015,18 +14015,6 @@
      "hash": "a951dc3fa97a"
     },
     {
-     "id": "edge_why_econ_fit_idea||2-1|reroll|minh_06 2-1|edge",
-     "kind": "edge_why_econ_fit_idea",
-     "api": "",
-     "stage": "2-1",
-     "plan": "reroll",
-     "profile": "minh_06 2-1",
-     "held": "edge",
-     "text": "lõi kinh tế mạnh, trả vàng và lượt làm mới mỗi vòng, lấy sớm nhận nhiều lần",
-     "name": "",
-     "hash": "4383d8924bb5"
-    },
-    {
      "id": "edge_why_econ_fit_idea||3-2|reroll|minh_06 3-2|edge",
      "kind": "edge_why_econ_fit_idea",
      "api": "",
@@ -14037,6 +14025,18 @@
      "text": "lõi kinh tế mạnh, trả quả cầu mỗi lần mở quả cầu, lấy sớm nhận nhiều lần",
      "name": "",
      "hash": "55f1dae7c23f"
+    },
+    {
+     "id": "edge_why_econ_fit_idea||2-1|reroll|minh_07 2-1|edge",
+     "kind": "edge_why_econ_fit_idea",
+     "api": "",
+     "stage": "2-1",
+     "plan": "reroll",
+     "profile": "minh_07 2-1",
+     "held": "edge",
+     "text": "lõi kinh tế mạnh, còn nhiều vòng để vàng cộng dồn",
+     "name": "",
+     "hash": "fc309ebda826"
     },
     {
      "id": "edge_why_econ_fit_idea||2-1|reroll|dat_01 2-1|edge",
@@ -14058,17 +14058,17 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 2,
+   "rows": 1,
    "augments": [],
    "texts": 1,
    "samples": [
     {
-     "id": "edge_why_item_fit||2-1|reroll|minh_07 2-1|edge",
+     "id": "edge_why_item_fit||4-2|none|minh_08 4-2|edge",
      "kind": "edge_why_item_fit",
      "api": "",
-     "stage": "2-1",
-     "plan": "reroll",
-     "profile": "minh_07 2-1",
+     "stage": "4-2",
+     "plan": "none",
+     "profile": "minh_08 4-2",
      "held": "edge",
      "text": "trang bị có lợi hơn",
      "name": "",
@@ -14080,9 +14080,9 @@
    "criteria": [],
    "polarity": "neu",
    "locked": true,
-   "rows": 6,
+   "rows": 14,
    "augments": [],
-   "texts": 2,
+   "texts": 4,
    "samples": [
     {
      "id": "edge_why_item_fit_idea||4-2|none|minh_02 4-2|edge",
@@ -14097,6 +14097,18 @@
      "hash": "390e5dd2f8a0"
     },
     {
+     "id": "edge_why_item_fit_idea||2-1|none|minh_03 2-1|edge",
+     "kind": "edge_why_item_fit_idea",
+     "api": "",
+     "stage": "2-1",
+     "plan": "none",
+     "profile": "minh_03 2-1",
+     "held": "edge",
+     "text": "tặng Quyền Trượng Thiên Thần",
+     "name": "",
+     "hash": "34632fb5708a"
+    },
+    {
      "id": "edge_why_item_fit_idea||3-2|none|minh_03 3-2|edge",
      "kind": "edge_why_item_fit_idea",
      "api": "",
@@ -14107,6 +14119,18 @@
      "text": "tặng Búa Rèn Tạo Tác",
      "name": "",
      "hash": "ff690eea4422"
+    },
+    {
+     "id": "edge_why_item_fit_idea||2-1|none|minh_04 2-1|edge",
+     "kind": "edge_why_item_fit_idea",
+     "api": "",
+     "stage": "2-1",
+     "plan": "none",
+     "profile": "minh_04 2-1",
+     "held": "edge",
+     "text": "tặng trang bị Tạo Tác",
+     "name": "",
+     "hash": "dec40526bc34"
     }
    ]
   },
@@ -14149,7 +14173,7 @@
    "criteria": [],
    "polarity": "neu",
    "locked": true,
-   "rows": 9,
+   "rows": 8,
    "augments": [],
    "texts": 7,
    "samples": [
@@ -14166,18 +14190,6 @@
      "hash": "e1fa737b6215"
     },
     {
-     "id": "edge_why_plan_idea||2-1|fast9|minh_04 2-1|edge",
-     "kind": "edge_why_plan_idea",
-     "api": "",
-     "stage": "2-1",
-     "plan": "fast9",
-     "profile": "minh_04 2-1",
-     "held": "edge",
-     "text": "lõi cho vàng và Kinh nghiệm",
-     "name": "",
-     "hash": "586205c73f63"
-    },
-    {
      "id": "edge_why_plan_idea||4-2|fast9|minh_04 4-2|edge",
      "kind": "edge_why_plan_idea",
      "api": "",
@@ -14188,6 +14200,18 @@
      "text": "lõi cho vàng",
      "name": "",
      "hash": "d7241cd5486a"
+    },
+    {
+     "id": "edge_why_plan_idea||3-2|fast9|minh_05 3-2|edge",
+     "kind": "edge_why_plan_idea",
+     "api": "",
+     "stage": "3-2",
+     "plan": "fast9",
+     "profile": "minh_05 3-2",
+     "held": "edge",
+     "text": "lõi cho vàng và Kinh nghiệm",
+     "name": "",
+     "hash": "586205c73f63"
     },
     {
      "id": "edge_why_plan_idea||4-2|fast9|minh_05 4-2|edge",
@@ -21479,7 +21503,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 12563,
+   "rows": 12572,
    "augments": [
     {
      "api": "DA_18_BigGrabBag",
@@ -22011,7 +22035,7 @@
    ],
    "polarity": "pos",
    "locked": false,
-   "rows": 4038,
+   "rows": 4050,
    "augments": [
     {
      "api": "DA_18_BigGrabBag",
@@ -23021,7 +23045,7 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 4048,
+   "rows": 4045,
    "augments": [
     {
      "api": "DA_18_BigGrabBag",
@@ -35652,17 +35676,17 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 13,
+   "rows": 15,
    "augments": [],
    "texts": 1,
    "samples": [
     {
-     "id": "verdict_depletion||3-2|none|minh_03 3-2|note",
+     "id": "verdict_depletion||3-2|none|minh_02 3-2|note",
      "kind": "verdict_depletion",
      "api": "",
      "stage": "3-2",
      "plan": "none",
-     "profile": "minh_03 3-2",
+     "profile": "minh_02 3-2",
      "held": "note",
      "text": "Đổi thêm làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, trừ bản +/++ hay I/II/III.",
      "name": "",
@@ -35687,9 +35711,9 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 20,
+   "rows": 22,
    "augments": [],
-   "texts": 10,
+   "texts": 11,
    "samples": [
     {
      "id": "verdict_pick_good||4-2|fast9|minh_01 4-2|note",
@@ -35702,6 +35726,18 @@
      "text": "Chọn ô 3 (Túi Đồ Cỡ Đại): đủ tốt, đổi thêm khó ra lõi tốt hơn.",
      "name": "",
      "hash": "04fc77f57410"
+    },
+    {
+     "id": "verdict_pick_good||3-2|none|minh_02 3-2|note",
+     "kind": "verdict_pick_good",
+     "api": "",
+     "stage": "3-2",
+     "plan": "none",
+     "profile": "minh_02 3-2",
+     "held": "note",
+     "text": "Chọn ô 2 (Đam Mê Gậy): đủ tốt, đổi thêm khó ra lõi tốt hơn.",
+     "name": "",
+     "hash": "a6f8be2fbda1"
     },
     {
      "id": "verdict_pick_good||3-2|none|minh_03 3-2|note",
@@ -35750,18 +35786,6 @@
      "text": "Chọn ô 3 (Bão Vàng): đủ tốt, đổi thêm khó ra lõi tốt hơn.",
      "name": "",
      "hash": "cd37562cf950"
-    },
-    {
-     "id": "verdict_pick_good||3-2|none|minh_06 3-2|note",
-     "kind": "verdict_pick_good",
-     "api": "",
-     "stage": "3-2",
-     "plan": "none",
-     "profile": "minh_06 3-2",
-     "held": "note",
-     "text": "Chọn ô 3 (Tăng Trưởng Bùng Nổ): đủ tốt, đổi thêm khó ra lõi tốt hơn.",
-     "name": "",
-     "hash": "6133d13d0acc"
     }
    ]
   },
@@ -35782,9 +35806,9 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 88,
+   "rows": 86,
    "augments": [],
-   "texts": 40,
+   "texts": 41,
    "samples": [
     {
      "id": "verdict_reroll||2-1|none|minh_01 2-1|note",
@@ -35847,16 +35871,16 @@
      "hash": "38a1ef64cce7"
     },
     {
-     "id": "verdict_reroll||3-2|none|minh_02 3-2|note",
+     "id": "verdict_reroll||3-2|fast9|minh_02 3-2|note",
      "kind": "verdict_reroll",
      "api": "",
      "stage": "3-2",
-     "plan": "none",
+     "plan": "fast9",
      "profile": "minh_02 3-2",
      "held": "note",
-     "text": "Đổi ô 3 (Gói Trang Bị Bất Ngờ): yếu hơn mặt bằng lõi có thể ra.",
+     "text": "Đổi ô 1 (Khảm Bảo Thạch II): yếu hơn mặt bằng lõi có thể ra.",
      "name": "",
-     "hash": "bdfa266e2c16"
+     "hash": "d116e2699d2b"
     }
    ]
   },
@@ -35866,9 +35890,9 @@
    ],
    "polarity": "neu",
    "locked": false,
-   "rows": 88,
+   "rows": 86,
    "augments": [],
-   "texts": 41,
+   "texts": 40,
    "samples": [
     {
      "id": "verdict_reroll_fallback||2-1|none|minh_01 2-1|note",

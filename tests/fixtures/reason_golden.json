@@ -593,8 +593,8 @@
      "reroll": {
       "action": "ĐỔI",
       "slot": 1,
-      "edge": "Sơ Đồ Tuyến Sau gần ngang Thực Vật Hấp Thụ — tùy đội hình",
-      "note": "Đổi ô 2 (Quà Tặng Thêm): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 1 (Sơ Đồ Tuyến Sau). [⚠ bậc theo MetaTFT, TFT Academy]",
+      "edge": "Thực Vật Hấp Thụ gần ngang Sơ Đồ Tuyến Sau — tùy đội hình",
+      "note": "Đổi ô 2 (Quà Tặng Thêm): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 3 (Thực Vật Hấp Thụ). [⚠ bậc theo MetaTFT, TFT Academy]",
       "cards": [
        {
         "slot": 0,
@@ -659,10 +659,10 @@
     },
     "plans": {
      "none": {
-      "action": "ĐỔI",
-      "slot": 2,
-      "edge": "Đam Mê Gậy gần ngang Khảm Bảo Thạch II — tùy đội hình",
-      "note": "Đổi ô 3 (Gói Trang Bị Bất Ngờ): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Đam Mê Gậy). [⚠ bậc theo TFT Academy]",
+      "action": "CHỌN",
+      "slot": 1,
+      "edge": "Hơn Gói Trang Bị Bất Ngờ vì bậc cao hơn (S so với A)",
+      "note": "Chọn ô 2 (Đam Mê Gậy): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ bậc theo TFT Academy] Đổi thêm làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, trừ bản +/++ hay I/II/III.",
       "cards": [
        {
         "slot": 0,
@@ -673,17 +673,17 @@
         "slot": 1,
         "name": "Đam Mê Gậy",
         "reasons": [
-         "Tặng Gậy Quá Khổ, đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)",
-         "Bậc S theo chuyên gia"
+         "Bậc S theo chuyên gia",
+         "Tặng Gậy Quá Khổ, đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
         ]
        },
        {
         "slot": 2,
         "name": "Gói Trang Bị Bất Ngờ",
         "reasons": [
-         "Tặng Búa Rèn Tạo Tác, mở xong được thêm Búa Rèn trang bị thành phần rồi 6 vàng, đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)",
          "Lõi kinh tế vừa, vàng về ngay, nhưng đã đủ 5 lãi (53 vàng), vàng thêm không tăng lãi",
-         "Chưa có lõi kinh tế, 4-2 sẽ ít lõi kinh tế để bù"
+         "Chưa có lõi kinh tế, 4-2 sẽ ít lõi kinh tế để bù",
+         "Tặng Búa Rèn Tạo Tác, mở xong được thêm Búa Rèn trang bị thành phần rồi 6 vàng, đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
         ]
        }
       ]
@@ -706,8 +706,8 @@
         "name": "Đam Mê Gậy",
         "reasons": [
          "Fast 9 nên có ít nhất 1 lõi kinh tế, lõi này không cho vàng",
-         "Tặng Gậy Quá Khổ, đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)",
-         "Bậc S theo chuyên gia"
+         "Bậc S theo chuyên gia",
+         "Tặng Gậy Quá Khổ, đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
         ]
        },
        {
@@ -716,16 +716,16 @@
         "reasons": [
          "Hợp Fast 9: lõi cho vàng",
          "Chưa có lõi kinh tế, 4-2 sẽ ít lõi kinh tế để bù",
-         "Tặng Búa Rèn Tạo Tác, mở xong được thêm Búa Rèn trang bị thành phần rồi 6 vàng, đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
+         "Lõi kinh tế vừa, vàng về ngay, nhưng đã đủ 5 lãi (53 vàng), vàng thêm không tăng lãi"
         ]
        }
       ]
      },
      "fast8": {
-      "action": "ĐỔI",
-      "slot": 2,
-      "edge": "Đam Mê Gậy gần ngang Khảm Bảo Thạch II — tùy đội hình",
-      "note": "Đổi ô 3 (Gói Trang Bị Bất Ngờ): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Đam Mê Gậy). [⚠ bậc theo TFT Academy]",
+      "action": "CHỌN",
+      "slot": 1,
+      "edge": "Hơn Gói Trang Bị Bất Ngờ vì bậc cao hơn (S so với A)",
+      "note": "Chọn ô 2 (Đam Mê Gậy): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ bậc theo TFT Academy] Đổi thêm làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, trừ bản +/++ hay I/II/III.",
       "cards": [
        {
         "slot": 0,
@@ -739,8 +739,8 @@
         "name": "Đam Mê Gậy",
         "reasons": [
          "Hợp Fast 8: hướng này cần sức mạnh ngay",
-         "Tặng Gậy Quá Khổ, đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)",
-         "Bậc S theo chuyên gia"
+         "Bậc S theo chuyên gia",
+         "Tặng Gậy Quá Khổ, đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
         ]
        },
        {
@@ -749,16 +749,16 @@
         "reasons": [
          "Hợp Fast 8: lõi cho Búa Rèn trang bị thành phần và Búa Rèn Tạo Tác",
          "Chưa có lõi kinh tế, 4-2 sẽ ít lõi kinh tế để bù",
-         "Tặng Búa Rèn Tạo Tác, mở xong được thêm Búa Rèn trang bị thành phần rồi 6 vàng, đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
+         "Lõi kinh tế vừa, vàng về ngay, nhưng đã đủ 5 lãi (53 vàng), vàng thêm không tăng lãi"
         ]
        }
       ]
      },
      "reroll": {
-      "action": "ĐỔI",
-      "slot": 2,
-      "edge": "Đam Mê Gậy gần ngang Khảm Bảo Thạch II — tùy đội hình",
-      "note": "Đổi ô 3 (Gói Trang Bị Bất Ngờ): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Đam Mê Gậy). [⚠ bậc theo TFT Academy]",
+      "action": "CHỌN",
+      "slot": 1,
+      "edge": "Hơn Gói Trang Bị Bất Ngờ vì bậc cao hơn (S so với A)",
+      "note": "Chọn ô 2 (Đam Mê Gậy): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ bậc theo TFT Academy] Đổi thêm làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, trừ bản +/++ hay I/II/III.",
       "cards": [
        {
         "slot": 0,
@@ -772,8 +772,8 @@
         "name": "Đam Mê Gậy",
         "reasons": [
          "Hợp Reroll: hướng này cần sức mạnh ngay",
-         "Tặng Gậy Quá Khổ, đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)",
-         "Bậc S theo chuyên gia"
+         "Bậc S theo chuyên gia",
+         "Tặng Gậy Quá Khổ, đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
         ]
        },
        {
@@ -782,7 +782,7 @@
         "reasons": [
          "Hợp Reroll: lõi cho vàng",
          "Chưa có lõi kinh tế, 4-2 sẽ ít lõi kinh tế để bù",
-         "Tặng Búa Rèn Tạo Tác, mở xong được thêm Búa Rèn trang bị thành phần rồi 6 vàng, đang nhiều trang bị hơn thường lệ (1 hoàn chỉnh, 6 thành phần)"
+         "Lõi kinh tế vừa, vàng về ngay, nhưng đã đủ 5 lãi (53 vàng), vàng thêm không tăng lãi"
         ]
        }
       ]
@@ -980,7 +980,7 @@
      "none": {
       "action": "ĐỔI",
       "slot": 0,
-      "edge": "Trượng Đại Thiên Sứ hơn Tín Đồ Tiên Hắc Ám vì bậc cao hơn (S so với A), dù kém về kinh tế",
+      "edge": "Trượng Đại Thiên Sứ hơn hẳn Tín Đồ Tiên Hắc Ám vì tặng Quyền Trượng Thiên Thần, dù kém về kinh tế",
       "note": "Đổi ô 1 (Thông Thoáng): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Trượng Đại Thiên Sứ). [⚠ bậc theo MetaTFT, TFT Academy]",
       "cards": [
        {
@@ -1012,7 +1012,7 @@
      "fast9": {
       "action": "ĐỔI",
       "slot": 0,
-      "edge": "Trượng Đại Thiên Sứ hơn Tín Đồ Tiên Hắc Ám vì bậc cao hơn (S so với A), dù kém về kinh tế",
+      "edge": "Trượng Đại Thiên Sứ hơn Tín Đồ Tiên Hắc Ám vì tặng Quyền Trượng Thiên Thần, dù kém về kinh tế",
       "note": "Đổi ô 1 (Thông Thoáng): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Trượng Đại Thiên Sứ). [⚠ bậc theo MetaTFT, TFT Academy]",
       "cards": [
        {
@@ -1047,7 +1047,7 @@
      "fast8": {
       "action": "ĐỔI",
       "slot": 0,
-      "edge": "Trượng Đại Thiên Sứ hơn Tín Đồ Tiên Hắc Ám vì bậc cao hơn (S so với A), dù kém về kinh tế",
+      "edge": "Trượng Đại Thiên Sứ hơn hẳn Tín Đồ Tiên Hắc Ám vì tặng Quyền Trượng Thiên Thần, dù kém về kinh tế",
       "note": "Đổi ô 1 (Thông Thoáng): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Trượng Đại Thiên Sứ). [⚠ bậc theo MetaTFT, TFT Academy]",
       "cards": [
        {
@@ -1082,7 +1082,7 @@
      "reroll": {
       "action": "ĐỔI",
       "slot": 0,
-      "edge": "Trượng Đại Thiên Sứ hơn Tín Đồ Tiên Hắc Ám vì bậc cao hơn (S so với A), dù kém về kinh tế",
+      "edge": "Trượng Đại Thiên Sứ hơn hẳn Tín Đồ Tiên Hắc Ám vì tặng Quyền Trượng Thiên Thần, dù kém về kinh tế",
       "note": "Đổi ô 1 (Thông Thoáng): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Trượng Đại Thiên Sứ). [⚠ bậc theo MetaTFT, TFT Academy]",
       "cards": [
        {
@@ -1178,7 +1178,7 @@
      "fast9": {
       "action": "CHỌN",
       "slot": 1,
-      "edge": "Hơn Thức Tỉnh Linh Hồn vì tặng Búa Rèn Tạo Tác",
+      "edge": "Hơn hẳn Thức Tỉnh Linh Hồn vì tặng Búa Rèn Tạo Tác",
       "note": "Chọn ô 2 (Món Quà Ngọt Ngào): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ bậc theo TFT Academy] Đổi thêm làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, trừ bản +/++ hay I/II/III.",
       "cards": [
        {
@@ -1210,7 +1210,7 @@
      "fast8": {
       "action": "CHỌN",
       "slot": 1,
-      "edge": "Hơn Thức Tỉnh Linh Hồn vì tặng Búa Rèn Tạo Tác",
+      "edge": "Hơn hẳn Thức Tỉnh Linh Hồn vì tặng Búa Rèn Tạo Tác",
       "note": "Chọn ô 2 (Món Quà Ngọt Ngào): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ bậc theo TFT Academy] Đổi thêm làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, trừ bản +/++ hay I/II/III.",
       "cards": [
        {
@@ -1242,7 +1242,7 @@
      "reroll": {
       "action": "CHỌN",
       "slot": 1,
-      "edge": "Hơn Thức Tỉnh Linh Hồn vì tặng Búa Rèn Tạo Tác",
+      "edge": "Hơn hẳn Thức Tỉnh Linh Hồn vì tặng Búa Rèn Tạo Tác",
       "note": "Chọn ô 2 (Món Quà Ngọt Ngào): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ bậc theo TFT Academy] Đổi thêm làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, trừ bản +/++ hay I/II/III.",
       "cards": [
        {
@@ -1465,8 +1465,8 @@
      "none": {
       "action": "ĐỔI",
       "slot": 0,
-      "edge": "Thích Mở Rộng gần ngang Tinh Túy Kim Long — tùy đội hình",
-      "note": "Đổi ô 1 (Kỳ Vọng Bất Ngờ): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Thích Mở Rộng). [⚠ bậc theo MetaTFT, TFT Academy]",
+      "edge": "Tinh Túy Kim Long hơn Thích Mở Rộng vì tặng trang bị Tạo Tác",
+      "note": "Đổi ô 1 (Kỳ Vọng Bất Ngờ): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 3 (Tinh Túy Kim Long). [⚠ bậc theo MetaTFT, TFT Academy]",
       "cards": [
        {
         "slot": 0,
@@ -1486,7 +1486,8 @@
         "slot": 2,
         "name": "Tinh Túy Kim Long",
         "reasons": [
-         "Lõi kinh tế vừa, nhưng phần thưởng chính đến sau 6 trận, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi"
+         "Lõi kinh tế vừa, nhưng phần thưởng chính đến sau 6 trận, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi",
+         "Tặng trang bị Tạo Tác, đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)"
         ]
        }
       ]
@@ -1494,8 +1495,8 @@
      "fast9": {
       "action": "ĐỔI",
       "slot": 0,
-      "edge": "Thích Mở Rộng hơn Tinh Túy Kim Long vì lõi cho vàng và Kinh nghiệm",
-      "note": "Đổi ô 1 (Kỳ Vọng Bất Ngờ): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Thích Mở Rộng). [⚠ bậc theo MetaTFT, TFT Academy]",
+      "edge": "Tinh Túy Kim Long hơn Thích Mở Rộng vì tặng trang bị Tạo Tác, dù kém về độ hợp hướng",
+      "note": "Đổi ô 1 (Kỳ Vọng Bất Ngờ): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 3 (Tinh Túy Kim Long). [⚠ bậc theo MetaTFT, TFT Academy]",
       "cards": [
        {
         "slot": 0,
@@ -1518,7 +1519,8 @@
         "name": "Tinh Túy Kim Long",
         "reasons": [
          "Hợp Fast 9: Fast 9 ưu tiên lõi kinh tế",
-         "Lõi kinh tế vừa, nhưng phần thưởng chính đến sau 6 trận, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi"
+         "Lõi kinh tế vừa, nhưng phần thưởng chính đến sau 6 trận, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi",
+         "Tặng trang bị Tạo Tác, đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)"
         ]
        }
       ]
@@ -1526,7 +1528,7 @@
      "fast8": {
       "action": "ĐỔI",
       "slot": 0,
-      "edge": "Tinh Túy Kim Long gần ngang Thích Mở Rộng — tùy đội hình",
+      "edge": "Tinh Túy Kim Long hơn Thích Mở Rộng vì tặng trang bị Tạo Tác",
       "note": "Đổi ô 1 (Kỳ Vọng Bất Ngờ): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 3 (Tinh Túy Kim Long). [⚠ bậc theo MetaTFT, TFT Academy]",
       "cards": [
        {
@@ -1550,7 +1552,8 @@
         "name": "Tinh Túy Kim Long",
         "reasons": [
          "Hợp Fast 8: lõi cho trang bị Tạo Tác",
-         "Lõi kinh tế vừa, nhưng phần thưởng chính đến sau 6 trận, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi"
+         "Lõi kinh tế vừa, nhưng phần thưởng chính đến sau 6 trận, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi",
+         "Tặng trang bị Tạo Tác, đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)"
         ]
        }
       ]
@@ -1558,7 +1561,7 @@
      "reroll": {
       "action": "ĐỔI",
       "slot": 1,
-      "edge": "Tinh Túy Kim Long hơn Kỳ Vọng Bất Ngờ vì lõi kinh tế vừa, nhưng phần thưởng chính đến sau 6 trận",
+      "edge": "Tinh Túy Kim Long hơn hẳn Kỳ Vọng Bất Ngờ vì tặng trang bị Tạo Tác",
       "note": "Đổi ô 2 (Thích Mở Rộng): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 3 (Tinh Túy Kim Long). [⚠ bậc theo MetaTFT, TFT Academy]",
       "cards": [
        {
@@ -1583,7 +1586,8 @@
         "name": "Tinh Túy Kim Long",
         "reasons": [
          "Hợp Reroll: lõi cho trang bị Tạo Tác",
-         "Lõi kinh tế vừa, nhưng phần thưởng chính đến sau 6 trận, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi"
+         "Lõi kinh tế vừa, nhưng phần thưởng chính đến sau 6 trận, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi",
+         "Tặng trang bị Tạo Tác, đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)"
         ]
        }
       ]
@@ -2408,8 +2412,8 @@
      "none": {
       "action": "ĐỔI",
       "slot": 2,
-      "edge": "Khu Giao Dịch gần ngang Trượng Đại Thiên Sứ — còn nhiều Máu, mạnh ngay hay tích lũy đều được",
-      "note": "Đổi ô 3 (Sống Vội): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 1 (Khu Giao Dịch). [⚠ bậc theo MetaTFT, TFT Academy]",
+      "edge": "Trượng Đại Thiên Sứ hơn Khu Giao Dịch vì bậc cao hơn (S so với A), dù kém về kinh tế",
+      "note": "Đổi ô 3 (Sống Vội): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Trượng Đại Thiên Sứ). [⚠ bậc theo MetaTFT, TFT Academy]",
       "cards": [
        {
         "slot": 0,
@@ -2422,6 +2426,7 @@
         "slot": 1,
         "name": "Trượng Đại Thiên Sứ",
         "reasons": [
+         "Tặng Quyền Trượng Thiên Thần, đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)",
          "Bậc S theo chuyên gia"
         ]
        },
@@ -2438,8 +2443,8 @@
      "fast9": {
       "action": "ĐỔI",
       "slot": 0,
-      "edge": "Sống Vội gần ngang Trượng Đại Thiên Sứ — còn nhiều Máu, mạnh ngay hay tích lũy đều được",
-      "note": "Đổi ô 1 (Khu Giao Dịch): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 3 (Sống Vội). [⚠ bậc theo MetaTFT, TFT Academy]",
+      "edge": "Trượng Đại Thiên Sứ hơn Sống Vội vì bậc cao hơn (S so với B), dù kém về kinh tế",
+      "note": "Đổi ô 1 (Khu Giao Dịch): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Trượng Đại Thiên Sứ). [⚠ bậc theo MetaTFT, TFT Academy]",
       "cards": [
        {
         "slot": 0,
@@ -2454,6 +2459,7 @@
         "name": "Trượng Đại Thiên Sứ",
         "reasons": [
          "Fast 9 nên có ít nhất 1 lõi kinh tế, lõi này không cho vàng",
+         "Tặng Quyền Trượng Thiên Thần, đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)",
          "Bậc S theo chuyên gia"
         ]
        },
@@ -2471,7 +2477,7 @@
      "fast8": {
       "action": "ĐỔI",
       "slot": 0,
-      "edge": "Trượng Đại Thiên Sứ hơn Sống Vội vì bậc cao hơn (S so với B), dù kém về kinh tế",
+      "edge": "Trượng Đại Thiên Sứ hơn hẳn Sống Vội vì bậc cao hơn (S so với B), dù kém về kinh tế",
       "note": "Đổi ô 1 (Khu Giao Dịch): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Trượng Đại Thiên Sứ). [⚠ bậc theo MetaTFT, TFT Academy]",
       "cards": [
        {
@@ -2488,6 +2494,7 @@
         "name": "Trượng Đại Thiên Sứ",
         "reasons": [
          "Hợp Fast 8: hướng này cần sức mạnh ngay",
+         "Tặng Quyền Trượng Thiên Thần, đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)",
          "Bậc S theo chuyên gia"
         ]
        },
@@ -2505,7 +2512,7 @@
      "reroll": {
       "action": "ĐỔI",
       "slot": 2,
-      "edge": "Khu Giao Dịch hơn Trượng Đại Thiên Sứ vì lõi kinh tế mạnh, trả vàng và lượt làm mới mỗi vòng, lấy sớm nhận nhiều lần, dù kém về bậc",
+      "edge": "Khu Giao Dịch gần ngang Trượng Đại Thiên Sứ — còn nhiều Máu, mạnh ngay hay tích lũy đều được",
       "note": "Đổi ô 3 (Sống Vội): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 1 (Khu Giao Dịch). [⚠ bậc theo MetaTFT, TFT Academy]",
       "cards": [
        {
@@ -2521,6 +2528,7 @@
         "name": "Trượng Đại Thiên Sứ",
         "reasons": [
          "Hợp Reroll: hướng này cần sức mạnh ngay",
+         "Tặng Quyền Trượng Thiên Thần, đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)",
          "Bậc S theo chuyên gia"
         ]
        },
@@ -2634,10 +2642,10 @@
       ]
      },
      "fast8": {
-      "action": "CHỌN",
-      "slot": 2,
-      "edge": "Hơn Quà Tặng Thêm+ vì bậc cao hơn (S so với A)",
-      "note": "Chọn ô 3 (Tăng Trưởng Bùng Nổ): đủ tốt, đổi thêm khó ra lõi tốt hơn. [⚠ bậc theo MetaTFT, TFT Academy] Đổi thêm làm mất bớt lõi ở lượt chọn sau: lõi đã hiện không ra lại, trừ bản +/++ hay I/II/III.",
+      "action": "ĐỔI",
+      "slot": 0,
+      "edge": "Tăng Trưởng Bùng Nổ hơn Quà Tặng Thêm+ vì bậc cao hơn (S so với A)",
+      "note": "Đổi ô 1 (Ôm Tập Thể II): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 3 (Tăng Trưởng Bùng Nổ). [⚠ bậc theo MetaTFT, TFT Academy]",
       "cards": [
        {
         "slot": 0,
@@ -2959,9 +2967,9 @@
      },
      "fast8": {
       "action": "ĐỔI",
-      "slot": 2,
-      "edge": "Hạ Đo Ván gần ngang Quà Tặng Thêm — tùy đội hình",
-      "note": "Đổi ô 3 (Thực Vật Hấp Thụ): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Hạ Đo Ván). [⚠ bậc theo MetaTFT, TFT Academy]",
+      "slot": 0,
+      "edge": "Hạ Đo Ván gần ngang Thực Vật Hấp Thụ — còn nhiều Máu, mạnh ngay hay tích lũy đều được",
+      "note": "Đổi ô 1 (Quà Tặng Thêm): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 2 (Hạ Đo Ván). [⚠ bậc theo MetaTFT, TFT Academy]",
       "cards": [
        {
         "slot": 0,
@@ -2993,7 +3001,7 @@
      "reroll": {
       "action": "ĐỔI",
       "slot": 1,
-      "edge": "Quà Tặng Thêm hơn Thực Vật Hấp Thụ vì trang bị có lợi hơn",
+      "edge": "Quà Tặng Thêm hơn Thực Vật Hấp Thụ vì lõi kinh tế mạnh, còn nhiều vòng để vàng cộng dồn",
       "note": "Đổi ô 2 (Hạ Đo Ván): yếu hơn mặt bằng lõi có thể ra. Vẫn giữ được ô 1 (Quà Tặng Thêm). [⚠ bậc theo MetaTFT, TFT Academy]",
       "cards": [
        {
@@ -3873,7 +3881,8 @@
         "slot": 0,
         "name": "Sinh Nhật Đoàn Tụ",
         "reasons": [
-         "Lõi kinh tế mạnh, nhưng phần thưởng chính đến khi lên cấp 9, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi"
+         "Lõi kinh tế mạnh, nhưng phần thưởng chính đến khi lên cấp 9, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi",
+         "Tặng trang bị thành phần, đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)"
         ]
        },
        {
@@ -3903,7 +3912,8 @@
         "name": "Sinh Nhật Đoàn Tụ",
         "reasons": [
          "Hợp Fast 9: Fast 9 ưu tiên lõi kinh tế",
-         "Lõi kinh tế mạnh, nhưng phần thưởng chính đến khi lên cấp 9, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi"
+         "Lõi kinh tế mạnh, nhưng phần thưởng chính đến khi lên cấp 9, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi",
+         "Tặng trang bị thành phần, đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)"
         ]
        },
        {
@@ -3935,7 +3945,8 @@
         "name": "Sinh Nhật Đoàn Tụ",
         "reasons": [
          "Không hợp Fast 8: dành cho Fast 9",
-         "Lõi kinh tế mạnh, nhưng phần thưởng chính đến khi lên cấp 9, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi"
+         "Lõi kinh tế mạnh, nhưng phần thưởng chính đến khi lên cấp 9, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi",
+         "Tặng trang bị thành phần, đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)"
         ]
        },
        {
@@ -3967,7 +3978,8 @@
         "name": "Sinh Nhật Đoàn Tụ",
         "reasons": [
          "Không hợp Reroll: dành cho Fast 9",
-         "Lõi kinh tế mạnh, nhưng phần thưởng chính đến khi lên cấp 9, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi"
+         "Lõi kinh tế mạnh, nhưng phần thưởng chính đến khi lên cấp 9, đang chỉ 0 vàng, giữ được vàng giúp sớm lên mốc lãi",
+         "Tặng trang bị thành phần, đang đủ trang bị (0 hoàn chỉnh, 3 thành phần)"
         ]
        },
        {

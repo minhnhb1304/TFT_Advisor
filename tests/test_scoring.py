@@ -309,7 +309,8 @@ def test_econ_fit_scales_with_econ_value(config) -> None:
 def test_item_fit_values_grants_in_components(config) -> None:
     """Quy ra manh (audit-scoring cau 4): do ghep / An / hai manh = 1 do day, mot manh = nua."""
     scorer = ItemFitScorer(config)
-    empty = GameState()
+    # 4-2: he so stage = 0,5 nen phan gia tri dien hinh bang 0, diem khong bi chan tran o 1,0.
+    empty = GameState(stage="4-2")
     one = scorer("A", feature(item_grants=["BFSword"]), empty).score
     two = scorer("A", feature(item_grants=["BFSword", "RecurveBow"]), empty).score
     chosen = scorer("A", feature(item_grants=["CompletedAnvil"]), empty).score
@@ -320,7 +321,7 @@ def test_item_fit_values_grants_in_components(config) -> None:
 def test_item_fit_random_grants_fill_less_than_chosen(config) -> None:
     """Ngau nhien chua chac dung duoc: do ghep/An ngau nhien 0.8 < de (duoc chon) 1.0."""
     scorer = ItemFitScorer(config)
-    empty = GameState()
+    empty = GameState(stage="4-2")  # he so stage 0,5: khong co phan gia tri dien hinh, diem khong bi chan tran
     chosen = scorer("A", feature(item_grants=["CompletedAnvil"]), empty).score
     random_item = scorer("A", feature(item_grants=["CompletedItem"]), empty).score
     random_emblem = scorer("A", feature(item_grants=["Emblem"]), empty).score
@@ -355,7 +356,8 @@ def test_item_fit_neutral_at_typical_items(config) -> None:
     """Bac tier da tinh gia tri mon do o van dien hinh: dung muc dien hinh thi khong cong."""
     scorer = ItemFitScorer(config)
     feat = feature(item_grants=["CompletedItem"])
-    typical = GameState(stage="2-1", item_components=["x", "y", "z"])
+    # 4-2: he so stage 0,5 nen phan gia tri dien hinh (bien the b2) bang 0, chi con phan lech.
+    typical = GameState(stage="4-2", item_components=list("abcdefghijkl"))
     assert scorer("A", feat, typical).score == pytest.approx(0.5)
 
 
@@ -363,8 +365,8 @@ def test_item_fit_below_neutral_when_richer_than_typical(config) -> None:
     """Du do hon dien hinh thi tru, nhung toi da nua muc cong (do thua van dung duoc)."""
     scorer = ItemFitScorer(config)
     feat = feature(item_grants=["CompletedItem"])
-    rich = scorer("A", feat, GameState(stage="2-1", completed_items=["a", "b", "c", "d", "e"])).score
-    starved = scorer("A", feat, GameState(stage="2-1")).score
+    rich = scorer("A", feat, GameState(stage="4-2", completed_items=list("abcdefghij"))).score
+    starved = scorer("A", feat, GameState(stage="4-2")).score
     assert rich < 0.5
     assert 0.5 - rich == pytest.approx((starved - 0.5) / 2)
 
@@ -374,8 +376,8 @@ def test_item_fit_typical_grows_with_stage(config) -> None:
     scorer = ItemFitScorer(config)
     feat = feature(item_grants=["AnyComponent"])
     six = ["a", "b", "c", "d", "e", "f"]
-    assert scorer("A", feat, GameState(stage="3-2", item_components=six)).score == pytest.approx(0.5)
-    assert scorer("A", feat, GameState(stage="2-1", item_components=six)).score < 0.5
+    assert scorer("A", feat, GameState(stage="3-2", item_components=six)).detail["deviation"] == pytest.approx(0)
+    assert scorer("A", feat, GameState(stage="2-1", item_components=six)).detail["deviation"] < 0
 
 
 def test_item_fit_neutral_when_items_unread(config) -> None:
@@ -594,3 +596,13 @@ def test_item_fit_flips_for_augments_that_scale_with_items() -> None:
     assert scorer("DA_SweetTreats", feat, rich).score > 0.5
     assert scorer("DA_Other", feat, rich).score < 0.5
     assert scorer("DA_SweetTreats", feat, GameState(stage="3-2")).score < 0.5
+
+
+def test_item_fit_adds_stage_typical_value_like_econ_fit(config) -> None:
+    """Bien the b2 (2026-12-25): ItemFit cong phan gia tri dien hinh theo duong stage cua EconFit, nhan w_econ/w_item."""
+    feat = feature(item_grants=["CompletedItem"])
+    state = GameState(stage="2-1", item_components=list("abc"))  # dung muc dien hinh: phan lech = 0
+    d = ItemFitScorer(config)("A", feat, state).detail
+    assert ItemFitScorer(config)("A", feat, state).score == pytest.approx(0.5 + d["value"] * 0.5)
+    heavy = ScoringConfig(weights={"econ_fit": 0.15, "item_fit": 0.25}, tuning=config.tuning)
+    assert ItemFitScorer(heavy)("A", feat, state).score == pytest.approx(0.5 + d["value"] * 0.5 * 0.6)

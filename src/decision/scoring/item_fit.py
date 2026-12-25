@@ -28,6 +28,7 @@ from ...knowledge.item_grants import ItemGrantTable
 from .. import level_pace
 from ..ideas import line, part
 from .board_fit import component_key
+from .econ_fit import DEFAULT_CURVE as ECON_STAGE_CURVE
 from .types import ComponentScore, ScoringConfig, clamp01, neutral
 
 NAME = "item_fit"
@@ -90,6 +91,12 @@ class ItemFitScorer:
         self.typical_owned = {int(k): float(v) for k, v in typical.items()}
         # Nhieu do hon dien hinh van con gia tri, nen muc tru toi da nho hon muc cong.
         self.min_deviation = float(tune.get("min_deviation", -0.5))
+        # Phan "gia tri dien hinh theo stage" giong EconFit (2026-12-25, bien the b2): EconFit cong khoan co dinh
+        # theo duong stage cho loi kinh te, nen loi tang do cung phai cong nhu vay, neu khong kinh te duoc dem
+        # hai lan (tier + EconFit) con do chi mot lan. Nhan w_econ/w_item de dong gop vao diem cuoi bang EconFit.
+        self.stage_curve = [float(x) for x in (config.tune("econ_fit").get("stage_curve") or ECON_STAGE_CURVE)]
+        w_econ, w_item = config.weights.get("econ_fit"), config.weights.get("item_fit")
+        self.stage_scale = w_econ / w_item if w_econ and w_item else 1.0
         # Loi manh len theo so do dang cam (Sweet Treats...): dao dau do lech.
         self.scales_with_items = set(tune.get("scales_with_items") or ())
 
@@ -107,6 +114,10 @@ class ItemFitScorer:
         owned = len(state.item_components) + 2 * len(state.completed_items)
         typical = self.typical(state)
         return max(self.min_deviation, min(1.0, (typical - owned) / typical))
+
+    def stage_coefficient(self, state: GameState) -> float:
+        """He so stage cua EconFit (cung duong cong), dung cho phan gia tri dien hinh."""
+        return self.stage_curve[min(max(state.stage_number - 1, 0), len(self.stage_curve) - 1)]
 
     def reviewed_value(self, api_name: str, feature: AugmentFeature, state: GameState, reroll: bool) -> float | None:
         """v tu bang da duyet, chon loi o vong hien tai; None khi loi khong co trong bang."""
@@ -160,7 +171,8 @@ class ItemFitScorer:
         scales = api_name in self.scales_with_items
         if scales:
             deviation = max(self.min_deviation, -deviation)
-        score = clamp01(0.5 + 0.5 * best_value * deviation)
+        typical_part = self.stage_scale * best_value * (self.stage_coefficient(state) - 0.5)
+        score = clamp01(0.5 + typical_part + 0.5 * best_value * deviation)
 
         if scales:
             best_reason = line(best_reason, part("item_scales", "mạnh lên theo số trang bị đang có"), sep=", ")
