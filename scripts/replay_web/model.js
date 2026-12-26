@@ -87,6 +87,10 @@ export function bandOf(scr) { return scr.band || (scr.choice && scr.choice.band)
 // ---- doan truoc (W6) ----
 export const guessed = (scr) => scr.stage in S.guess.picks;
 export const hidden = (scr) => S.guess.on && !guessed(scr);          // man chua doan: an goi y
+// Moc con o "Chua doc duoc" trong khi moc sau cua man doc du 3 the: dang doc, chua dua ket luan (audit UI 2026-12-26 #2)
+export const reading = (scr, ev) => !!(ev && (ev.unread || []).length && (scr.events || []).some((e) => e.t > ev.t && !(e.unread || []).length));
+// Moc dau doc du 3 the - moc cham "Doan truoc" (server: serialize.first_read); cache cu khong co -> moc 0
+export const guessEv = (scr) => scr.guess_ev || 0;
 export const guessOf = (scr) => (S.guess.on && guessed(scr) && scr.guess ? scr.guess[S.guess.picks[scr.stage]] || null : null);
 // dai hien ra: dang doan thi chi dai cua o da doan (khop goi y?), khong thi dai that
 export const bandShown = (scr) => (S.guess.on ? (guessOf(scr) || {}).band || null : bandOf(scr));

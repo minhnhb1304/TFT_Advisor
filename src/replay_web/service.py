@@ -38,7 +38,7 @@ CACHE_DIR = ROOT / ".cache" / "replay_web"
 ICON_DIR = ROOT / "data" / "augment_icons"
 # icon chi de hien thi (scripts/fetch_web_icons.py), bo nhan dien loi khong doc thu muc nay
 WEB_ICON_DIR = ROOT / "data" / "augment_icons_web"
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3  # 3: guess_ev - doan truoc cham tren moc doc du 3 the
 VIDEO_SUFFIXES = (".mp4", ".mkv", ".avi", ".mov", ".webm")
 # Thu muc record da biet (scripts/eval_held_augments.py, draft_playtest_labels.py): tim video theo ten trong nhan.
 VIDEO_DIRS = (video_dir(), Path("D:/tft_records"))
@@ -495,7 +495,9 @@ class ReplayService:
         moc = [serialize.event_json(e, serialize.judge(e, choices.pick_for(e.t, e.stage)), rarity_of,
                                     reads.get(id(e)), self._phraser) for e in events]
         final = moc[-1]["choice"] if moc else None
-        guess = serialize.guess_json(events[0], serialize.choice_from_json(final)) if events else None
+        # doan truoc cham tren moc doc du 3 the (audit UI 2026-12-26 #3: moc 0 con o chua doc -> o duy nhat co diem thanh #1)
+        guess_ev = serialize.first_read(events) if events else 0
+        guess = serialize.guess_json(events[guess_ev], serialize.choice_from_json(final)) if events else None
         screen = {**self._screen_stub(i, marker),
                   "stage": marker.stage or (events[-1].stage if events else ""),
                   "status": status,
@@ -503,6 +505,7 @@ class ReplayService:
                   "pick_source": pick.source if pick else "none",
                   "choice": final,
                   "guess": guess,
+                  "guess_ev": guess_ev,
                   "band": final["band"] if final else None,
                   "held_after": list(held),
                   "events": moc}

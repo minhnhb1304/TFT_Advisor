@@ -1,5 +1,5 @@
 // Ve giao dien tu (man, moc): panel ket luan, bang 3 cot, cot man, chip tren video.
-import { S, nameOf, planData, judged, reScored, bandShown, hidden, guessOf, guessed, guessTally, phrMode } from "./model.js";
+import { S, nameOf, planData, judged, reScored, bandShown, hidden, guessOf, guessed, guessTally, phrMode, reading } from "./model.js";
 import { $, esc, fmt, sgn, iconHtml, markHtml, escW, CHECK_SVG, WARN_SVG, put, flash, flashState, PLANS, PLAN_LABEL, PLAN_NAME, ROUTE_LABEL, BAND_COLOR, chipPlans } from "./util.js";
 
 const CELLS = ["h", "s", "p", "r"];
@@ -64,10 +64,13 @@ export function renderSide(cur) {
 }
 
 // ---- panel ket luan ----
-function vlineHtml(scr, ev, idle) {
+const READING = '<span class="muted">Đang đọc thẻ…</span>';
+function vlineHtml(scr, ev, idle, before) {
+  if (before) return '<span class="muted">Chưa tới màn chọn lõi đầu tiên</span>';
   if (hidden(scr)) return `<span class="muted">${idle ? "Đoán trước · gợi ý màn " + esc(scr.stage) + " đang ẩn" : ev ? "Video đã dừng · gợi ý đang ẩn" : "Đang phân tích màn này…"}</span>`;
   if (idle) return `<span class="muted">Đang ngoài màn chọn lõi · giữ kết quả ${esc(scr.stage)}</span>`;
   if (!ev) return '<span class="muted">Đang phân tích màn này…</span>';
+  if (reading(scr, ev)) return READING;
   const g = guessOf(scr);
   const rr = rerolls(planData(ev));
   if (g) { // phan "Nguoi choi chon" chuyen xuong tieu de, dong nay chi giu ket qua doan
@@ -88,9 +91,9 @@ function vlineHtml(scr, ev, idle) {
   const r = reScored(scr, ev);
   if (!r) return `<span class="muted">Lõi bạn chọn không có trong 3 ô lúc này · theo ${esc(PLAN_NAME[S.sel])}</span>`;
   if (rr) { // scr.picked = lua chon CUOI cua man (nhan), khong phai o dang doi luc do
-    if (r.same) return `<span style="color:var(--close)">Bạn giữ ô hệ thống khuyên đổi · theo ${esc(PLAN_NAME[S.sel])}</span>`;
+    if (r.same) return `<span style="color:var(--close)">Bạn giữ ô hệ thống khuyên làm mới · theo ${esc(PLAN_NAME[S.sel])}</span>`;
     const pk = planData(ev).slots.find((x) => x.api_name === scr.picked);
-    return `<span style="color:var(--t2)">Ô nên đổi: ô ${planData(ev).slots.find((x) => x.recommended).slot + 1} · bạn lấy ô ${pk.slot + 1}</span>`;
+    return `<span style="color:var(--t2)">Ô nên làm mới: ô ${planData(ev).slots.find((x) => x.recommended).slot + 1} · bạn lấy ô ${pk.slot + 1}</span>`;
   }
   return r.same ? `<span style="color:var(--ok)">${CHECK_SVG} Khớp gợi ý theo ${esc(PLAN_NAME[S.sel])}</span>`
     : `<span style="color:var(--t2)">Khác gợi ý theo ${esc(PLAN_NAME[S.sel])}</span>`;
@@ -99,20 +102,21 @@ function vlineHtml(scr, ev, idle) {
 function headHtml(scr, ev, idle) {
   const pd = planData(ev);
   if (hidden(scr)) return `<span class="s">Đoán trước màn ${esc(scr.stage)}</span><br>${idle ? "Video sẽ dừng khi tới màn này" : "Bấm 1 / 2 / 3 để chọn ô bạn sẽ lấy"}`;
+  if (reading(scr, ev)) return READING;
   const g = guessOf(scr), gs = g && pd ? pd.slots.find((s) => s.slot === g.picked_slot) : null;
   if (gs && !gs.unread) {
     const rec = pd.slots.find((s) => s.recommended);
     if (rec) { // dung thi con cho ghi nguoi choi chon; sai thi tieu de da day 2 dong (nguoi choi chon: xem cot trai / the "Ban chon")
       const who = scr.picked ? ` <span class="muted">Người chơi chọn ${esc(nameOf(scr.picked))}.</span>` : "";
-      if (rerolls(pd)) return (gs.slot === rec.slot ? `Bạn đoán <span class="s">${esc(gs.name)}</span>, cũng là ô nên đổi.` : `Bạn đoán ${esc(gs.name)}. Nên đổi ô ${rec.slot + 1}: <span class="s">${esc(rec.name)}</span>.`) + who;
+      if (rerolls(pd)) return (gs.slot === rec.slot ? `Bạn đoán <span class="s">${esc(gs.name)}</span>, cũng là ô nên làm mới.` : `Bạn đoán ${esc(gs.name)}. Nên làm mới ô ${rec.slot + 1}: <span class="s">${esc(rec.name)}</span>.`) + who;
       return gs.slot === rec.slot ? `Bạn đoán <span class="s">${esc(gs.name)}</span>, đúng gợi ý.${who}` : `Bạn đoán ${esc(gs.name)}. Gợi ý: <span class="s">${esc(rec.name)}</span>.`;
     }
   }
   const j = judged(scr, ev);
   if (rerolls(pd)) { // o "recommended" la o nen DOI, khong phai goi y chon: khong in "dung goi y"
     const rec = pd.slots.find((s) => s.recommended);
-    if (j.pickedName && rec) return j.pickedName === rec.name ? `Bạn lấy <span class="s">${esc(j.pickedName)}</span>. Nên đổi chính ô này (ô ${rec.slot + 1}).`
-      : `Bạn lấy ${esc(j.pickedName)}. Nên đổi ô ${rec.slot + 1}: <span class="s">${esc(rec.name)}</span>.`;
+    if (j.pickedName && rec) return j.pickedName === rec.name ? `Bạn lấy <span class="s">${esc(j.pickedName)}</span>. Nên làm mới chính ô này (ô ${rec.slot + 1}).`
+      : `Bạn lấy ${esc(j.pickedName)}. Nên làm mới ô ${rec.slot + 1}: <span class="s">${esc(rec.name)}</span>.`;
     return esc(pd.verdict.headline || "");
   }
   let sug = null;
@@ -146,12 +150,14 @@ function hudHtml(h, t, scr) {
 
 export function renderPanel(scr, ev, idle, t) {
   $("crumbStage").textContent = scr.stage;
-  put($("vline"), vlineHtml(scr, ev, idle));
+  const before = idle && t < scr.open_s;   // truoc man dau: player da bo ev
+  put($("vline"), vlineHtml(scr, ev, idle, before));
   $("vline").title = $("vline").textContent;
   const pd = planData(ev);
-  put($("head"), ev ? headHtml(scr, ev, idle) : '<span class="muted">Đang phân tích…</span>');
-  const edgeAlt = ev && pd && pd.verdict && !hidden(scr) ? gem(pd.verdict.edge_alt) : null;
-  const edge = edgeAlt ? edgeAlt.text : ev && pd && pd.verdict && !hidden(scr) ? (pd.verdict.edge || "") : "";
+  put($("head"), ev ? headHtml(scr, ev, idle) : `<span class="muted">${before ? "Video chưa tới màn 2-1" : "Đang phân tích…"}</span>`);
+  const shown = ev && pd && pd.verdict && !hidden(scr) && !reading(scr, ev);
+  const edgeAlt = shown ? gem(pd.verdict.edge_alt) : null;
+  const edge = edgeAlt ? edgeAlt.text : shown ? (pd.verdict.edge || "") : "";
   // Thieu vang theo huong dang chon (plan-shortage.md): chi khi da chon F9/F8/R, Moi huong khong xet.
   const short = ev && pd && pd.shortage && S.sel !== "all" && !hidden(scr) ? pd.shortage.text : "";
   // Dong 2 dong: canh bao ngan ("Vang 18/70 cho moc 4-2 (len 8 + giu 40)") dung TRUOC de khong bi cat; cau day du o tooltip.
@@ -173,9 +179,9 @@ const fmtT = (t) => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padSta
 const rerolls = (pd) => !!(pd && pd.verdict && pd.verdict.action === "ĐỔI");
 
 // Moi o toi da 2 the: (Goi y | Nen doi) + (Ban doan | Ban chon). O nen doi trung o da chon van giu "Ban chon".
-function tagsHtml(slot, scr, reroll) {
+function tagsHtml(slot, scr, reroll, rd) {
   const out = [];
-  if (slot.recommended) out.push(reroll ? '<span class="tag tr" title="Ô nên đổi (reroll), không phải ô nên chọn">Nên đổi</span>' : '<span class="tag tg">Gợi ý</span>');
+  if (slot.recommended && !rd) out.push(reroll ? '<span class="tag tr" title="Ô nên làm mới (reroll), không phải ô nên chọn">Nên làm mới</span>' : '<span class="tag tg">Gợi ý</span>');
   const gi = S.guess.on && guessed(scr) ? S.guess.picks[scr.stage] : null;
   const isPick = !!(scr.picked && slot.api_name === scr.picked);
   if (gi === slot.slot) out.push(`<span class="tag tp" title="Ô bạn đoán${isPick ? " (cũng là lõi người chơi chọn)" : ""}">Bạn đoán</span>`);
@@ -230,7 +236,7 @@ export function renderCmp(scr, ev, idle) {
     const nm = sl.unread ? "Chưa đọc được" : sl.name;
     const ic = sl.unread ? '<span class="ph">?</span>' : iconHtml(sl.api_name, sl.name);
     const tier = sl.tier && !sl.unread && !lock ? `<span class="tier t${/^[AB]$/.test(sl.tier) ? sl.tier : "C"}">${esc(sl.tier)}</span>` : "";
-    const tags = lock ? (idle || !ev ? [] : [`<span class="tag ty">Bấm ${j + 1}</span>`]) : tagsHtml(sl, scr, rerolls(pd));
+    const tags = lock ? (idle || !ev ? [] : [`<span class="tag ty">Bấm ${j + 1}</span>`]) : tagsHtml(sl, scr, rerolls(pd), reading(scr, ev));
     put(hc, `<span class="ic">${ic}${tier}</span><b class="cl2" title="${esc(nm)}">${esc(nm)}</b><span class="tagslot${tags.length > 1 ? " two" : ""}">${tags.join("")}</span>`);
     if (lock) {
       const dash = '<span class="muted">—</span>';

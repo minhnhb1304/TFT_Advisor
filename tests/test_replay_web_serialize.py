@@ -145,3 +145,11 @@ def test_by_plan_carries_the_selected_plan_shortage_only():
     assert out["fast9"]["shortage"]["missing"] == 24
     assert out["all"]["shortage"] is None and out["fast8"]["shortage"] is None
     json.dumps(out)
+
+
+def test_guess_scored_on_first_fully_read_event():
+    """Doan truoc cham tren moc doc du 3 the; moc 0 con o chua doc (audit UI 2026-12-26 #3)."""
+    ev = lambda *names: NS(cards=[NS(api_names=[n] if n else []) for n in names])  # noqa: E731
+    assert serialize.first_read([ev("A", None, "C"), ev("A", "B", "C"), ev("A", "B", "D")]) == 1
+    assert serialize.first_read([ev("A", "B", "C")]) == 0
+    assert serialize.first_read([ev(None, "B", "C"), ev("A", None, "C")]) == 0  # khong moc nao du -> moc 0

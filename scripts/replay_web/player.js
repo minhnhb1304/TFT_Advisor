@@ -1,5 +1,5 @@
 // Phat video + dong bo su kien (timeupdate + rAF) + timeline.
-import { S, locate, hidden } from "./model.js";
+import { S, locate, hidden, reading, guessEv } from "./model.js";
 import { $, mmss, flashState } from "./util.js";
 import { renderSide, renderPanel, renderCmp, renderChips, renderMarks, placeChips, buildCmp } from "./view.js";
 
@@ -26,13 +26,15 @@ export function sync(force = false) {
   const same = pos.scr === last.scr && pos.ev === last.ev && pos.idle === last.idle;
   if (same && !force) return;
   const scr = S.game.screens[pos.scr];
-  const ev = pos.ev >= 0 ? scr.events[pos.ev] : null;
-  // doan truoc: vao man chua doan thi dung video, dua ve moc dau (the that cua lan doc dau)
+  // truoc man chon loi dau tien: chua co ket qua nao de hien (khong lo ket qua 2-1 luc 0:00)
+  const ev = pos.ev >= 0 && !(pos.idle && t < scr.open_s) ? scr.events[pos.ev] : null;
+  // doan truoc: vao man chua doan thi dung video, dua ve moc dau doc du 3 the
   if (S.guess.on && hidden(scr) && !pos.idle && ev) {
     if (lockStage !== scr.stage) {
       lockStage = scr.stage;
       if (!v.paused) v.pause();
-      if (pos.ev !== 0 || v.currentTime < scr.events[0].t) { v.currentTime = scr.events[0].t; return sync(true); }
+      const g = guessEv(scr);
+      if (pos.ev !== g || v.currentTime < scr.events[g].t) { v.currentTime = scr.events[g].t; return sync(true); }
     }
   } else lockStage = null;
   flashState.on = pos.scr === last.scr && !force;
@@ -51,6 +53,7 @@ export function makeGuess(j) {
   const scr = pos && S.game.screens[pos.scr];
   if (!scr || pos.idle || pos.ev < 0 || !S.guess.on) return false;
   if (!hidden(scr)) return "locked"; // man nay da doan: khoa, khong doi o
+  if (reading(scr, scr.events[pos.ev])) return "reading"; // con o chua doc: chua cho doan
   S.guess.picks[scr.stage] = j;
   sync(true);
   return true;

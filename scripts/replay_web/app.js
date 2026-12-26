@@ -76,7 +76,12 @@ function notice(msg) { // bao ngan tren pill, tu tra lai sau 1,6 giay
   $("pillT").textContent = msg; clearTimeout(noticeT);
   noticeT = setTimeout(() => renderPill(S.status), 1600);
 }
-function guessPick(j) { const r = makeGuess(j); if (r === "locked") notice("Đã khoá lượt đoán"); else if (r) renderPill(S.status); }
+function guessPick(j) {
+  const r = makeGuess(j);
+  if (r === "locked") notice("Đã khoá lượt đoán");
+  else if (r === "reading") notice("Đang đọc thẻ, đợi đọc đủ 3 ô rồi đoán");
+  else if (r) renderPill(S.status);
+}
 
 let timer = 0;
 async function refreshGame() {

@@ -203,6 +203,11 @@ def event_json(event: Any, choice: ChoiceVM | None, rarity_of: RarityOf | None =
     return out
 
 
+def first_read(events: Sequence[Any]) -> int:
+    """Moc dau tien doc du 3 the (moc 0 thuong con o "Chua doc duoc" vai tram ms); khong co thi moc 0."""
+    return next((i for i, e in enumerate(events) if all(c.api_names for c in e.cards)), 0)
+
+
 def guess_json(event: Any, real: ChoiceVM | None) -> list[dict | None]:
     """"Doan truoc" (W6): ket qua build_guess cho tung o 0..2 cua moc `event`, de web hien sau khi nguoi xem bam."""
     return [choice_json(build_guess(event, slot, real)) for slot in range(3)]
