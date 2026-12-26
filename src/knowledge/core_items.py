@@ -39,6 +39,11 @@ class Comp:
     carry: str | None
     damage: str | None
     units: dict[str, tuple[str, tuple[str, ...]]] = field(default_factory=dict)
+    # Moi huong comp thuoc ve (nhieu hon mot khi nguoi choi duyet); rong -> chi `plan`.
+    plans: tuple[str, ...] = ()
+
+    def in_plan(self, plan_key: str) -> bool:
+        return plan_key in self.plans if self.plans else self.plan == plan_key
 
     @property
     def items(self) -> Counter:
@@ -64,7 +69,8 @@ class CoreTable:
         rec = json.loads(Path(recipes).read_text(encoding="utf-8"))["recipes"]
         comps = [Comp(c["slug"], c["title"], c.get("plan"), bool(c.get("public")), c.get("carry"),
                       c.get("damage"),
-                      {a: (u["role"], tuple(u["items"])) for a, u in c["units"].items()})
+                      {a: (u["role"], tuple(u["items"])) for a, u in c["units"].items()},
+                      tuple(c.get("plans") or ()))
                  for c in data["comps"]]
         champs = data["champions"]
         return cls(champs, comps, frozenset(data.get("tank_items") or ()),

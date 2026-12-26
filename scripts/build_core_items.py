@@ -219,7 +219,7 @@ def apply_overrides(table: dict[str, dict], overrides: dict[str, dict]) -> None:
 
 
 def build(guides: list[dict], recipes: dict[str, list[str]], cdragon: dict,
-          overrides: dict[str, dict] | None = None) -> dict:
+          overrides: dict[str, dict] | None = None, comp_plans: dict[str, list[str]] | None = None) -> dict:
     guides = dedupe(guides)
     stats = item_stats({i["apiName"]: i for i in cdragon.get("items") or []})
     units = [[i for i in u["items"] if i in recipes] for g in guides for u in g["final"]]
@@ -236,6 +236,9 @@ def build(guides: list[dict], recipes: dict[str, list[str]], cdragon: dict,
             rows[(api, role)].append(damage_items(items, tank) if role != "tank" else items)
         comps.append({"slug": g["slug"], "title": g["title"], "style": g["style"],
                       "plan": STYLE_PLAN.get(g["style"] or ""), "public": g["public"],
+                      # comp danh duoc o nhieu huong (nguoi choi duyet) - mac dinh chi huong theo style
+                      "plans": (comp_plans or {}).get(g["slug"])
+                      or ([STYLE_PLAN[g["style"]]] if STYLE_PLAN.get(g["style"] or "") else []),
                       "tier": g["tier"],
                       "units": {api: {"role": r, "items": items} for api, (r, items) in roles.items()}})
 
@@ -306,8 +309,10 @@ def main(argv: list[str] | None = None) -> int:
     src = load_json(Path(args.guides))
     recipes = {r["item"]: r["components"] for r in load_json(ROOT / "data/item_recipes.json")["recipes"]}
     over = Path(args.overrides)
-    overrides = load_json(over)["champions"] if over.is_file() else {}
-    data = build(src["guides"], recipes, load_json(ROOT / "data/cdragon_cache/en_us.json"), overrides)
+    over_data = load_json(over) if over.is_file() else {}
+    overrides = over_data.get("champions") or {}
+    data = build(src["guides"], recipes, load_json(ROOT / "data/cdragon_cache/en_us.json"), overrides,
+                 over_data.get("comp_plans"))
     if args.report:
         report(data)
         return 0

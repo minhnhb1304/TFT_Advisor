@@ -108,7 +108,7 @@ class CoreFit:
 
     def candidates(self, state: GameState, plan_key: str) -> Candidates:
         comps = [c for c in self.table.comps
-                 if c.plan == plan_key and (c.public or not self.settings.public_only)]
+                 if c.in_plan(plan_key) and (c.public or not self.settings.public_only)]
         held = Counter(self.held_completed(state))
         if not comps or not held:
             return Candidates(tuple(comps))

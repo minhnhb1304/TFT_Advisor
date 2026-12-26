@@ -280,6 +280,110 @@
     "minh_14"
    ],
    "note": "BIEN THE SAU CHAM 2026-12-25 (Reroll need chi tinh vang) - KHONG phai lan cham chinh; so chinh = advice_20261223T041820Z.json; script: local_docs/phan-tich-heldout/bien-the-corefit/"
+  },
+  {
+   "created_utc": "2026-12-26T12:23:46+00:00",
+   "run_file": "local_docs\\phan-tich-heldout\\bien-the-corefit\\runs\\bramble_ad_ho\\advice_20261226T122346Z.json",
+   "videos": [
+    "chien_01",
+    "dat_02",
+    "dat_03",
+    "dat_04",
+    "dat_05",
+    "maris_01",
+    "maris_02",
+    "maris_03",
+    "maris_04",
+    "maris_05",
+    "maris_06",
+    "maris_07",
+    "maris_08",
+    "minh_09",
+    "minh_10",
+    "minh_11",
+    "minh_12",
+    "minh_13",
+    "minh_14"
+   ],
+   "note": "BIEN THE SAU CHAM 2026-12-26 (Bui Gai Do (DA_Brambleback18) damage AP->AD trong overrides) - KHONG phai lan cham chinh; so chinh = advice_20261223T041820Z.json; script: local_docs/phan-tich-heldout/bien-the-corefit/"
+  },
+  {
+   "created_utc": "2026-12-26T12:57:43+00:00",
+   "run_file": "local_docs\\phan-tich-heldout\\bien-the-corefit\\runs\\plancost_B_ho\\advice_20261226T125743Z.json",
+   "videos": [
+    "chien_01",
+    "dat_02",
+    "dat_03",
+    "dat_04",
+    "dat_05",
+    "maris_01",
+    "maris_02",
+    "maris_03",
+    "maris_04",
+    "maris_05",
+    "maris_06",
+    "maris_07",
+    "maris_08",
+    "minh_09",
+    "minh_10",
+    "minh_11",
+    "minh_12",
+    "minh_13",
+    "minh_14"
+   ],
+   "note": "BIEN THE SAU CHAM 2026-12-26 (ung vien CoreFit theo gia carry (B) - khong ap) - KHONG phai lan cham chinh; so chinh = advice_20261223T041820Z.json; script: local_docs/phan-tich-heldout/bien-the-corefit/"
+  },
+  {
+   "created_utc": "2026-12-26T13:19:21+00:00",
+   "run_file": "local_docs\\phan-tich-heldout\\bien-the-corefit\\runs\\plancost_A2_ho\\advice_20261226T131921Z.json",
+   "videos": [
+    "chien_01",
+    "dat_02",
+    "dat_03",
+    "dat_04",
+    "dat_05",
+    "maris_01",
+    "maris_02",
+    "maris_03",
+    "maris_04",
+    "maris_05",
+    "maris_06",
+    "maris_07",
+    "maris_08",
+    "minh_09",
+    "minh_10",
+    "minh_11",
+    "minh_12",
+    "minh_13",
+    "minh_14"
+   ],
+   "note": "BIEN THE SAU CHAM 2026-12-26 (Tempo Riftbeast + Ashe Juggernauts thuoc ca fast8 lan fast9 (A2)) - KHONG phai lan cham chinh; so chinh = advice_20261223T041820Z.json; script: local_docs/phan-tich-heldout/bien-the-corefit/"
+  },
+  {
+   "created_utc": "2026-12-26T13:40:46+00:00",
+   "run_file": "local_docs\\phan-tich-heldout\\bien-the-corefit\\runs\\real_a2_ho\\advice_20261226T134046Z.json",
+   "videos": [
+    "chien_01",
+    "dat_02",
+    "dat_03",
+    "dat_04",
+    "dat_05",
+    "maris_01",
+    "maris_02",
+    "maris_03",
+    "maris_04",
+    "maris_05",
+    "maris_06",
+    "maris_07",
+    "maris_08",
+    "minh_09",
+    "minh_10",
+    "minh_11",
+    "minh_12",
+    "minh_13",
+    "minh_14"
+   ],
+   "note": "BIEN THE SAU CHAM 2026-12-26 (BAN AP CHINH THUC A2 + Bui Gai AD (comp_plans trong overrides) - kiem khop bien the, diem lech 0) - KHONG phai lan cham chinh; so chinh = advice_20261223T041820Z.json; script: local_docs/phan-tich-heldout/bien-the-corefit/"
   }
  ]
 }

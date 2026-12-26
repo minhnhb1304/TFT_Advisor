@@ -3,7 +3,7 @@
   "source": "tftacademy (data/tftacademy_guides.json) + cdragon en_us",
   "patch": "18.6",
   "guides_fetched_at": "2026-11-17T16:58:25+00:00",
-  "built_at": "2026-12-24T15:02:49+00:00",
+  "built_at": "2026-12-26T13:20:13+00:00",
   "pair": 0.6,
   "min_support": 2
  },
@@ -738,7 +738,7 @@
      "source": "override"
     }
    ],
-   "damage": "AP",
+   "damage": "AD",
    "cost": 4
   },
   "DA_CrimsonRaptor18": {
@@ -989,6 +989,7 @@
    "style": "",
    "plan": null,
    "public": false,
+   "plans": [],
    "tier": "C",
    "units": {
     "DA_18_Elise": {
@@ -1031,6 +1032,9 @@
    "style": "1-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "C",
    "units": {
     "DA_18_RekSai": {
@@ -1066,6 +1070,9 @@
    "style": "1-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "B",
    "units": {
     "DA_18_Rakan": {
@@ -1115,6 +1122,9 @@
    "style": "1-Cost Reroll",
    "plan": "reroll",
    "public": false,
+   "plans": [
+    "reroll"
+   ],
    "tier": "C",
    "units": {
     "DA_18_Ornn": {
@@ -1150,6 +1160,9 @@
    "style": "1-Cost Reroll",
    "plan": "reroll",
    "public": false,
+   "plans": [
+    "reroll"
+   ],
    "tier": "C",
    "units": {
     "DA_18_Ornn": {
@@ -1186,6 +1199,9 @@
    "style": "1-Cost Reroll",
    "plan": "reroll",
    "public": false,
+   "plans": [
+    "reroll"
+   ],
    "tier": "C",
    "units": {
     "DA_Sentinel18": {
@@ -1221,6 +1237,9 @@
    "style": "1-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "C",
    "units": {
     "DA_Krug18": {
@@ -1263,6 +1282,9 @@
    "style": "1-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "B",
    "units": {
     "DA_18_Ornn": {
@@ -1307,6 +1329,9 @@
    "style": "1-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "X",
    "units": {
     "DA_18_Ornn": {
@@ -1341,6 +1366,9 @@
    "style": "2-Cost Reroll",
    "plan": "reroll",
    "public": false,
+   "plans": [
+    "reroll"
+   ],
    "tier": "C",
    "units": {
     "DA_18_Hecarim": {
@@ -1369,6 +1397,9 @@
    "style": "2-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "B",
    "units": {
     "DA_Scuttlecrab18": {
@@ -1405,6 +1436,9 @@
    "style": "2-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "X",
    "units": {
     "DA_18_Elise": {
@@ -1441,6 +1475,9 @@
    "style": "2-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "C",
    "units": {
     "DA_18_Sejuani": {
@@ -1475,6 +1512,9 @@
    "style": "2-Cost Reroll",
    "plan": "reroll",
    "public": false,
+   "plans": [
+    "reroll"
+   ],
    "tier": "X",
    "units": {
     "DA_Sentinel18": {
@@ -1524,6 +1564,9 @@
    "style": "2-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "X",
    "units": {
     "DA_18_Alistar": {
@@ -1560,6 +1603,9 @@
    "style": "2-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "C",
    "units": {
     "DA_18_Ornn": {
@@ -1595,6 +1641,9 @@
    "style": "2-Cost Reroll",
    "plan": "reroll",
    "public": false,
+   "plans": [
+    "reroll"
+   ],
    "tier": "X",
    "units": {
     "DA_18_Ornn": {
@@ -1631,6 +1680,9 @@
    "style": "2-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "A",
    "units": {
     "DA_18_Sejuani": {
@@ -1674,6 +1726,9 @@
    "style": "2-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "C",
    "units": {
     "DA_18_RekSai": {
@@ -1708,6 +1763,9 @@
    "style": "2-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "B",
    "units": {
     "DA_18_Alistar": {
@@ -1750,6 +1808,9 @@
    "style": "2-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "C",
    "units": {
     "DA_18_Malphite": {
@@ -1792,6 +1853,9 @@
    "style": "3-Cost Reroll",
    "plan": "reroll",
    "public": false,
+   "plans": [
+    "reroll"
+   ],
    "tier": "C",
    "units": {
     "DA_Fiddlesticks18": {
@@ -1828,6 +1892,9 @@
    "style": "3-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "A",
    "units": {
     "DA_Vi18": {
@@ -1871,6 +1938,9 @@
    "style": "3-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "A",
    "units": {
     "DA_Vi18": {
@@ -1915,6 +1985,9 @@
    "style": "3-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "B",
    "units": {
     "DA_18_Rammus": {
@@ -1950,6 +2023,9 @@
    "style": "3-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "B",
    "units": {
     "DA_Vi18": {
@@ -1984,6 +2060,9 @@
    "style": "3-Cost Reroll",
    "plan": "reroll",
    "public": false,
+   "plans": [
+    "reroll"
+   ],
    "tier": "X",
    "units": {
     "DA_Fiddlesticks18": {
@@ -2012,6 +2091,9 @@
    "style": "3-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "B",
    "units": {
     "DA_Fiddlesticks18": {
@@ -2054,6 +2136,9 @@
    "style": "3-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "C",
    "units": {
     "DA_18_Rammus": {
@@ -2096,6 +2181,9 @@
    "style": "3-Cost Reroll",
    "plan": "reroll",
    "public": false,
+   "plans": [
+    "reroll"
+   ],
    "tier": "C",
    "units": {
     "DA_Fiddlesticks18": {
@@ -2124,6 +2212,9 @@
    "style": "3-Cost Reroll",
    "plan": "reroll",
    "public": false,
+   "plans": [
+    "reroll"
+   ],
    "tier": "X",
    "units": {
     "DA_18_Malphite": {
@@ -2160,6 +2251,9 @@
    "style": "3-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "C",
    "units": {
     "DA_18_Hecarim": {
@@ -2204,6 +2298,9 @@
    "style": "3-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "X",
    "units": {
     "DA_18_Hecarim": {
@@ -2239,6 +2336,9 @@
    "style": "3-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "C",
    "units": {
     "DA_Krug18": {
@@ -2274,6 +2374,9 @@
    "style": "3-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "X",
    "units": {
     "DA_18_Hecarim": {
@@ -2310,6 +2413,9 @@
    "style": "3-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "C",
    "units": {
     "DA_18_Rakan": {
@@ -2344,6 +2450,9 @@
    "style": "3-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "C",
    "units": {
     "DA_18_Rammus": {
@@ -2380,6 +2489,9 @@
    "style": "3-Cost Reroll",
    "plan": "reroll",
    "public": true,
+   "plans": [
+    "reroll"
+   ],
    "tier": "X",
    "units": {
     "DA_18_Hecarim": {
@@ -2423,6 +2535,9 @@
    "style": "3-Cost Reroll",
    "plan": "reroll",
    "public": false,
+   "plans": [
+    "reroll"
+   ],
    "tier": "C",
    "units": {
     "DA_Vi18": {
@@ -2459,6 +2574,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": true,
+   "plans": [
+    "fast8"
+   ],
    "tier": "B",
    "units": {
     "DA_Amumu18": {
@@ -2502,6 +2620,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": false,
+   "plans": [
+    "fast8"
+   ],
    "tier": "B",
    "units": {
     "DA_Amumu18": {
@@ -2544,6 +2665,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": false,
+   "plans": [
+    "fast8"
+   ],
    "tier": "C",
    "units": {
     "DA_Sentinel18": {
@@ -2580,6 +2704,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": true,
+   "plans": [
+    "fast8"
+   ],
    "tier": "B",
    "units": {
     "DA_18_Lillia": {
@@ -2614,6 +2741,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": true,
+   "plans": [
+    "fast8"
+   ],
    "tier": "A",
    "units": {
     "DA_18_Sett": {
@@ -2649,6 +2779,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": true,
+   "plans": [
+    "fast8"
+   ],
    "tier": "B",
    "units": {
     "DA_18_Lillia": {
@@ -2691,6 +2824,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": false,
+   "plans": [
+    "fast8"
+   ],
    "tier": "B",
    "units": {
     "DA_Sentinel18": {
@@ -2725,6 +2861,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": true,
+   "plans": [
+    "fast8"
+   ],
    "tier": "B",
    "units": {
     "DA_Amumu18": {
@@ -2761,6 +2900,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": true,
+   "plans": [
+    "fast8"
+   ],
    "tier": "C",
    "units": {
     "DA_Sentinel18": {
@@ -2809,6 +2951,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": true,
+   "plans": [
+    "fast8"
+   ],
    "tier": "X",
    "units": {
     "DA_18_Hecarim": {
@@ -2857,6 +3002,10 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": true,
+   "plans": [
+    "fast8",
+    "fast9"
+   ],
    "tier": "B",
    "units": {
     "DA_Amumu18": {
@@ -2893,6 +3042,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": false,
+   "plans": [
+    "fast8"
+   ],
    "tier": "B",
    "units": {
     "DA_18_Malphite": {
@@ -2927,6 +3079,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": true,
+   "plans": [
+    "fast8"
+   ],
    "tier": "C",
    "units": {
     "DA_18_Malphite": {
@@ -2969,6 +3124,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": false,
+   "plans": [
+    "fast8"
+   ],
    "tier": "X",
    "units": {
     "DA_18_Malphite": {
@@ -3005,6 +3163,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": false,
+   "plans": [
+    "fast8"
+   ],
    "tier": "B",
    "units": {
     "DA_Sentinel18": {
@@ -3040,6 +3201,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": true,
+   "plans": [
+    "fast8"
+   ],
    "tier": "A",
    "units": {
     "DA_18_Hecarim": {
@@ -3088,6 +3252,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": true,
+   "plans": [
+    "fast8"
+   ],
    "tier": "B",
    "units": {
     "DA_Amumu18": {
@@ -3122,6 +3289,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": true,
+   "plans": [
+    "fast8"
+   ],
    "tier": "X",
    "units": {
     "DA_18_Lillia": {
@@ -3178,6 +3348,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": true,
+   "plans": [
+    "fast8"
+   ],
    "tier": "B",
    "units": {
     "DA_18_Malphite": {
@@ -3214,6 +3387,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": true,
+   "plans": [
+    "fast8"
+   ],
    "tier": "B",
    "units": {
     "DA_Sentinel18": {
@@ -3256,6 +3432,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": true,
+   "plans": [
+    "fast8"
+   ],
    "tier": "A",
    "units": {
     "DA_18_Lillia": {
@@ -3299,6 +3478,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": true,
+   "plans": [
+    "fast8"
+   ],
    "tier": "B",
    "units": {
     "DA_18_Lillia": {
@@ -3340,6 +3522,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": true,
+   "plans": [
+    "fast8"
+   ],
    "tier": "X",
    "units": {
     "DA_18_Lillia": {
@@ -3368,6 +3553,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": true,
+   "plans": [
+    "fast8"
+   ],
    "tier": "B",
    "units": {
     "DA_18_Malphite": {
@@ -3404,6 +3592,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": true,
+   "plans": [
+    "fast8"
+   ],
    "tier": "A",
    "units": {
     "DA_18_Lillia": {
@@ -3452,6 +3643,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": true,
+   "plans": [
+    "fast8"
+   ],
    "tier": "B",
    "units": {
     "DA_18_Sett": {
@@ -3488,6 +3682,9 @@
    "style": "4-Cost Fast 8",
    "plan": "fast8",
    "public": true,
+   "plans": [
+    "fast8"
+   ],
    "tier": "B",
    "units": {
     "DA_18_Soraka": {
@@ -3531,6 +3728,9 @@
    "style": "Fast 9",
    "plan": "fast9",
    "public": true,
+   "plans": [
+    "fast9"
+   ],
    "tier": "S",
    "units": {
     "DA_Sentinel18": {
@@ -3571,7 +3771,7 @@
     }
    },
    "carry": "DA_Brambleback18",
-   "damage": "AP"
+   "damage": "AD"
   },
   {
    "slug": "set-18-ap-95",
@@ -3579,6 +3779,9 @@
    "style": "Fast 9",
    "plan": "fast9",
    "public": true,
+   "plans": [
+    "fast9"
+   ],
    "tier": "A",
    "units": {
     "DA_Sentinel18": {
@@ -3621,6 +3824,9 @@
    "style": "Fast 9",
    "plan": "fast9",
    "public": true,
+   "plans": [
+    "fast9"
+   ],
    "tier": "C",
    "units": {
     "DA_18_Sett": {
@@ -3657,6 +3863,9 @@
    "style": "Fast 9",
    "plan": "fast9",
    "public": true,
+   "plans": [
+    "fast9"
+   ],
    "tier": "A",
    "units": {
     "DA_Sentinel18": {
@@ -3713,6 +3922,9 @@
    "style": "Fast 9",
    "plan": "fast9",
    "public": true,
+   "plans": [
+    "fast9"
+   ],
    "tier": "A",
    "units": {
     "DA_18_Maokai": {
@@ -3761,6 +3973,10 @@
    "style": "Fast 9",
    "plan": "fast9",
    "public": true,
+   "plans": [
+    "fast8",
+    "fast9"
+   ],
    "tier": "S",
    "units": {
     "DA_Krug18": {
@@ -3789,7 +4005,7 @@
     }
    },
    "carry": "DA_Brambleback18",
-   "damage": "AP"
+   "damage": "AD"
   },
   {
    "slug": "set-18-trait-ladder",
@@ -3797,6 +4013,9 @@
    "style": "Fast 9",
    "plan": "fast9",
    "public": false,
+   "plans": [
+    "fast9"
+   ],
    "tier": "X",
    "units": {
     "DA_Fiddlesticks18": {
@@ -3832,6 +4051,7 @@
    "style": "Lose Streak",
    "plan": null,
    "public": true,
+   "plans": [],
    "tier": "C",
    "units": {
     "DA_Sentinel18": {

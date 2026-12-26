@@ -193,6 +193,17 @@ def test_adaptive_carry_takes_damage_from_held_items():
     assert rod.detail["off_damage"] and rod.score == 0.0
 
 
+def test_comp_with_two_plans_is_candidate_in_both():
+    """Comp nguoi choi duyet danh duoc o hai huong (Tempo Riftbeast: style Fast 9, hay danh o 8)."""
+    import dataclasses
+    tempo = dataclasses.replace(comp("tempo", "fast9", "Y", "AP", [GUINSOO]), plans=("fast8", "fast9"))
+    t = table(tempo, comp("only9", "fast9", "Y", "AP", [GUINSOO]), champions=CHAMPS)
+    fit = CoreFit(t, SETTINGS)
+    state = GameState(completed_items=[GUINSOO])
+    assert {c.slug for c in fit.candidates(state, "fast8").comps} == {"tempo"}
+    assert {c.slug for c in fit.candidates(state, "fast9").comps} == {"tempo", "only9"}
+
+
 def test_completed_items_narrow_candidates_and_fallback():
     t = table(comp("ad", "fast8", "X", "AD", [GUINSOO, IE]), comp("ap", "fast8", "Y", "AP", [GUINSOO]),
               champions=CHAMPS)
