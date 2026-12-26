@@ -76,3 +76,11 @@ def test_unsure_group_falls_back_to_old_estimate():
     assert table.get("DA_TraitLadder") is None and table.get("DA_Expedition") is not None
     assert table.get("DA_GoldenGamble") is not None
     assert len(table.get("DA_ComponentQuest")) == 8                          # 1 manh ngay + 7 lan thang
+
+
+def test_stage_part_follows_econ_weight_under_ablation():
+    """Phan gia tri theo stage nhan w_econ/w_item: tat EconFit thi phan nay cung tat (khong roi ve 1,0)."""
+    w = CONFIG.weights
+    assert ItemFitScorer(CONFIG).stage_scale == pytest.approx(w["econ_fit"] / w["item_fit"])
+    assert ItemFitScorer(CONFIG.with_ablation("econ_fit")).stage_scale == 0.0
+    assert ItemFitScorer(CONFIG.only("item_fit")).stage_scale == 0.0

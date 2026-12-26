@@ -96,7 +96,8 @@ class ItemFitScorer:
         # hai lan (tier + EconFit) con do chi mot lan. Nhan w_econ/w_item de dong gop vao diem cuoi bang EconFit.
         self.stage_curve = [float(x) for x in (config.tune("econ_fit").get("stage_curve") or ECON_STAGE_CURVE)]
         w_econ, w_item = config.weights.get("econ_fit"), config.weights.get("item_fit")
-        self.stage_scale = w_econ / w_item if w_econ and w_item else 1.0
+        # Tat EconFit (ablation) -> tat luon phan nay: no chi de can voi EconFit.
+        self.stage_scale = (w_econ or 0.0) / w_item if w_item else 0.0
         # Loi manh len theo so do dang cam (Sweet Treats...): dao dau do lech.
         self.scales_with_items = set(tune.get("scales_with_items") or ())
 
